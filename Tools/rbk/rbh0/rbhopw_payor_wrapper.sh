@@ -50,7 +50,8 @@ rbho_payor_handbook() {
   buh_e
   buh_line "The scripted block runs about 30 minutes; the two founding guides add"
   buh_line "console time, and the organization guide's DNS verification bakes on its"
-  buh_line "own clock. Users who already administer a GCP organization skip Step 1."
+  buh_line "own clock. If you already administer a GCP organization, run its guide anyway"
+  buh_line "and do only the steps that read and record the organization's numeric ID."
   buh_e
   buh_line "Bring these before you start:"
   buh_line "  * A DNS domain you control, to found the GCP organization over"
@@ -76,8 +77,8 @@ rbho_payor_handbook() {
   buh_line "Run the guided setup:"
   buh_tt  "  " "${RBZ_PAYOR_ORGANIZATION}"
   buh_e
-  buh_line "SKIP this step entirely if you already administer a GCP organization —"
-  buh_line "the guide tells you how to read its numeric ID and record it."
+  buh_line "If you already administer a GCP organization, run the guide anyway and do only"
+  buh_line "the steps that read and record the organization's numeric ID."
   buh_line "Domain verification propagates on DNS's clock (minutes to hours); you may"
   buh_line "leave it baking and start Step 2, which touches a different vendor."
   buh_e
