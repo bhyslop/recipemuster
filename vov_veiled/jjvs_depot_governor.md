@@ -17,7 +17,9 @@ Every step before the Novate runs under that payor credential.
 The attendant's organization may lapse that credential under its own sign-in rule in the time between the two walks: where a door the track gives refuses saying the payor's sign-in has lapsed, the install's re-run below is owed before you go on, and otherwise no renewal of the payor's credential is owed before the Novate.
 The citizen the Gird seats is the attendant's own user at the Microsoft Entra tenant, the block's "Microsoft Entra administrator".
 Where the track asks for a value of your own choosing, choose it yourself and say what you chose.
-An organization holds one Recipe Bottle manor, standing on one workforce pool: the run at "Instaurate the Manor" takes up a pool standing at the ID the clone names as the manor's own, and refuses where a Recipe Bottle pool already stands in the organization under any other ID, rather than found a second.
+An organization holds one Recipe Bottle manor, standing on one workforce pool: the run at "Instaurate the Manor" founds that pool where none stands at the ID the clone names, and takes up as the manor's own a pool standing there only where Recipe Bottle founded it.
+It refuses any other pool standing at that ID, and refuses where a Recipe Bottle pool already stands in the organization under any other ID, rather than found a second.
+Its closing line says which it did, founded a pool or took one up, and where it took one up, whether it changed the pool's session duration.
 Where it takes up a standing pool whose session duration differs from the one the clone names, it changes that pool's duration to the clone's.
 
 ### The browser window
