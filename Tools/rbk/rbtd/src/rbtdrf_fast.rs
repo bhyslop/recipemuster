@@ -1660,7 +1660,7 @@ fn rbtchf_rs_burd(dir: &Path) -> rbtcee_Verdict {
 /// depot project IDs) rather than fail silent or opaque. BUW dispatch merges
 /// stderr→stdout via `2>&1` (bud_dispatch.sh:372), so the captured
 /// stdout carries the buc_warn/buc_info/buc_tabtarget/buc_die_now output
-/// from rbgp_depot_unmake's no-arg branch (rbgp_payor.sh:937-942).
+/// from rbgp_depot_unmake's no-arg branch in rbgp_payor.sh.
 ///
 /// Pure shell, no GCP traffic — refusal lands before authenticate.
 fn rbtchf_rs_unmake_empty_arg_refusal(dir: &Path) -> rbtcee_Verdict {

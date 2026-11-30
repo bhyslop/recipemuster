@@ -26,7 +26,6 @@
 #     rbgp_authenticate_die         (~266)  every caller's guard over that word
 #     rbgp_install            (~400)  full install ceremony
 #   Depot lifecycle operations:
-#     zrbgp_billing_attach/detach, liens, bucket helpers (~196-395)
 #     rbgp_depot_levy / unmake / list (~568-1163)
 
 set -euo pipefail
@@ -63,17 +62,6 @@ zrbgp_kindle() {
   readonly ZRBGP_PREFIX="${BURD_TEMP_DIR}/rbgp_"
   readonly ZRBGP_EMPTY_JSON="${ZRBGP_PREFIX}empty.json"
   printf '{}' > "${ZRBGP_EMPTY_JSON}" || buc_die_now "Failed to write empty JSON: ${ZRBGP_EMPTY_JSON}"
-
-  # Infix values for HTTP operations
-  readonly ZRBGP_INFIX_DELETE_LIEN="delete_lien"
-  readonly ZRBGP_INFIX_BILLING_ATTACH="billing_attach"
-  readonly ZRBGP_INFIX_BILLING_DETACH="billing_detach"
-  readonly ZRBGP_INFIX_PROJECT_INFO="project_info"
-  readonly ZRBGP_INFIX_BUCKET_CREATE="bucket_create"
-  readonly ZRBGP_INFIX_GOV_LIST_SA="gov_list_sa"
-  readonly ZRBGP_INFIX_GOV_DELETE_SA="gov_delete_sa"
-  readonly ZRBGP_INFIX_GOV_CREATE_SA="gov_create_sa"
-  readonly ZRBGP_INFIX_GOV_KEY="gov_key"
 
   # Pool build await budget — applies to any Cloud Build dispatched against
   # one of the depot's worker pools (probe at levy, posture check at info).
@@ -520,138 +508,6 @@ zrbgp_depot_list_update() {
 
 ######################################################################
 # External Functions (rbgp_*)
-
-zrbgp_billing_attach() {
-  zrbgp_sentinel
-
-  local -r z_billing_account="${1:-}"
-
-  buc_doc_brief "Attach a billing account to the project"
-  buc_doc_param "billing_account" "Billing account ID to attach"
-  buc_doc_shown || return 0
-
-  test -n "${z_billing_account}" || buc_die_now "Billing account ID required"
-
-  buc_step "Attaching billing account: ${z_billing_account}"
-
-  local zSECRET_token
-  zSECRET_token=$(rbau_token_capture "${RBCC_mantle_governor}") || buc_die_now "Failed to get admin token"
-  local -r z_billing_body="${BURD_TEMP_DIR}/rbgp_billing_attach.json"
-  jq -n --arg billingAccountName "billingAccounts/${z_billing_account}" \
-    --arg projectId "${RBDC_DEPOT_PROJECT_ID}" \
-    '{
-      billingAccountName: $billingAccountName,
-      projectId: $projectId,
-      billingEnabled: true
-    }' > "${z_billing_body}" || buc_die_now "Failed to build billing attach body"
-
-  local -r z_billing_url="${RBGC_API_ROOT_CRM}${RBGC_CRM_V1}/projects/${RBDC_DEPOT_PROJECT_ID}:setBillingInfo"
-  rbuh_json "PUT" "${z_billing_url}" "${zSECRET_token}" \
-                                  "${ZRBGP_INFIX_BILLING_ATTACH}" "${z_billing_body}"
-  rbuh_require_ok "Attach billing account" "${ZRBGP_INFIX_BILLING_ATTACH}"
-
-  buc_success "Billing account ${z_billing_account} attached to project"
-}
-
-zrbgp_billing_detach() {
-  zrbgp_sentinel
-
-  buc_doc_brief "Detach billing account from the project"
-  buc_doc_shown || return 0
-
-  buc_step "Detaching billing account from project"
-
-  local zSECRET_token
-  zSECRET_token=$(rbau_token_capture "${RBCC_mantle_governor}") || buc_die_now "Failed to get admin token"
-  local -r z_billing_body="${BURD_TEMP_DIR}/rbgp_billing_detach.json"
-  jq -n --arg projectId "${RBDC_DEPOT_PROJECT_ID}" \
-    '{
-      projectId: $projectId,
-      billingEnabled: false
-    }' > "${z_billing_body}" || buc_die_now "Failed to build billing detach body"
-
-  local -r z_billing_url="${RBGC_API_ROOT_CRM}${RBGC_CRM_V1}/projects/${RBDC_DEPOT_PROJECT_ID}:setBillingInfo"
-  rbuh_json "PUT" "${z_billing_url}" "${zSECRET_token}" \
-                                  "${ZRBGP_INFIX_BILLING_DETACH}" "${z_billing_body}"
-  rbuh_require_ok "Detach billing account" "${ZRBGP_INFIX_BILLING_DETACH}"
-
-  buc_success "Billing account detached from project"
-}
-
-
-
-zrbgp_lien_delete() {
-  zrbgp_sentinel
-
-  local -r z_lien_name="${1:-}"
-
-  buc_doc_brief "Delete a specific lien from the project"
-  buc_doc_param "lien_name" "Full resource name of the lien to delete"
-  buc_doc_shown || return 0
-
-  test -n "${z_lien_name}" || buc_die_now "Lien name required"
-
-  buc_step "Deleting lien: ${z_lien_name}"
-
-  local zSECRET_token
-  zSECRET_token=$(rbau_token_capture "${RBCC_mantle_governor}") || buc_die_now "Failed to get admin token"
-  rbuh_json "DELETE" "${RBGC_API_CRM_DELETE_LIEN}/${z_lien_name}" "${zSECRET_token}" "${ZRBGP_INFIX_DELETE_LIEN}"
-  rbuh_require_ok "Delete lien" "${ZRBGP_INFIX_DELETE_LIEN}" 404 "not found (already deleted)"
-
-  buc_success "Lien deleted: ${z_lien_name}"
-}
-
-
-######################################################################
-zrbgp_get_project_number_capture() {
-  zrbgp_sentinel
-
-  local zSECRET_token
-  zSECRET_token=$(rbau_token_capture "${RBCC_mantle_governor}") || return 1
-
-  rbuh_json "GET" "${RBGC_API_ROOT_CRM}${RBGC_CRM_V1}${RBGC_PATH_PROJECTS}/${RBDC_DEPOT_PROJECT_ID}" "${zSECRET_token}" "${ZRBGP_INFIX_PROJECT_INFO}"
-  rbuh_require_ok "Get project info" "${ZRBGP_INFIX_PROJECT_INFO}" || return 1
-
-  local z_project_number
-  z_project_number=$(rbuh_json_field_capture "${ZRBGP_INFIX_PROJECT_INFO}" '.projectNumber') || return 1
-  test -n "${z_project_number}" || return 1
-
-  echo "${z_project_number}"
-}
-
-
-zrbgp_create_gcs_bucket() {
-  zrbgp_sentinel
-
-  local -r zSECRET_token="${1}"
-  local -r z_bucket_name="${2}"
-
-  buc_log_args 'Create bucket request JSON for '"${z_bucket_name}"
-  local -r z_bucket_req="${BURD_TEMP_DIR}/rbgp_bucket_create_req.json"
-  jq -n --arg name "${z_bucket_name}" --arg location "${RBGC_GAR_LOCATION}" '
-    {
-      name: $name,
-      location: $location,
-      storageClass: "STANDARD",
-      lifecycle: { rule: [ { action: { type: "Delete" }, condition: { age: 1 } } ] }
-    }' > "${z_bucket_req}" || buc_die_now "Failed to create bucket request JSON"
-
-  buc_log_args 'Send bucket creation request'
-  local z_code
-  local z_err
-  rbuh_json "POST" "${RBGC_API_GCS_BUCKETS}?project=${RBDC_DEPOT_PROJECT_ID}" "${zSECRET_token}" \
-                                  "${ZRBGP_INFIX_BUCKET_CREATE}" "${z_bucket_req}"
-  z_code=$(rbuh_code_capture "${ZRBGP_INFIX_BUCKET_CREATE}") || buc_die_now "Bad bucket creation HTTP code"
-  local z_err_status=0
-  z_err=$(rbuh_json_field_capture "${ZRBGP_INFIX_BUCKET_CREATE}" '.error.message') || z_err_status=$?
-  test "${z_err_status}" -eq 0 || z_err="HTTP ${z_code}"
-
-  case "${z_code}" in
-    200|201) buc_info "Bucket ${z_bucket_name} created";                         return 0 ;;
-    409)     buc_die_now  "Bucket ${z_bucket_name} already exists (pristine-state violation)" ;;
-    *)       buc_die_now  "Failed to create bucket: ${z_err}"                                 ;;
-  esac
-}
 
 # Write the posture-check assertion script for a pool variant to the
 # caller-provided path. Side-effect only — caller hands the same path
