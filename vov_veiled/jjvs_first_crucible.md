@@ -25,7 +25,7 @@ Tell the attendant before you run the track's Quench, since it ends their sessio
 
 Each act below is the attendant's to perform, never yours.
 
-Reserved to the attendant, at their own terminal and then in a browser of their own, proving identity: the attendant runs the SSH door the track gives at their own terminal on this machine, from the clone's root, and at the prompt it lands at runs `claude`, as the track gives it.
+Reserved to the attendant, at their own terminal and then in a browser of their own, proving identity: the attendant runs the SSH door the track gives, `tt/rbw-cS.SshTo.ccyolo.sh`, at their own terminal on this machine, by the path you give them, which serves from any directory, and at the prompt it lands at runs `claude`, as the track gives it.
 Where Claude Code asks how to sign in, they choose their Claude subscription, as the track says; when it prints a sign-in address, they open it in a browser of their own, sign in there as the block's "Claude account", and paste the code that page gives back at Claude Code's prompt, or type it where the paste does not take, as the track says to.
 They read back to you each question Claude Code put on the way, and what it shows once signed in, before going on.
 
