@@ -389,9 +389,10 @@ fn zrbtcgl_tripwire_confirm_impl(ctx: &mut rbtcei_Context, dir: &Path) -> rbtcee
 // ── Case 5: live-disqualify refusal ──────────────────────────
 
 /// Recovery-diagnostic substring emitted by `rbgp_depot_unmake`'s
-/// live-disqualify branch. The branch names `RBRD_DEPOT_MONIKER` rename or
-/// `rbw-MZ` as recovery paths; the assertion matches on the field-name token,
-/// which is invariant across cosmetic message edits.
+/// live-disqualify branch. The branch names the `RBRD_DEPOT_MONIKER` rename,
+/// or another tree holding the same payor sign-in, as recovery paths; the
+/// assertion matches on the field-name token, which is invariant across
+/// cosmetic message edits.
 const RBTCGL_LIVE_DISQUALIFY_RECOVERY: &str = "RBRD_DEPOT_MONIKER";
 
 /// Case 5 — live-disqualify refusal. Pre-condition: depot levied by stand-up
