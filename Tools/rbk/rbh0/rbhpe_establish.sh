@@ -232,7 +232,9 @@ rbhpe_establish() {
   buh_line     "   The glob assumes one client_secret_*.json in the durable home."
   buh_line     "   If more than one exists (e.g. after rotating a compromised"
   buh_line     "   secret), pass its exact path instead."
-  buh_line     "   This will guide you through OAuth authorization and complete the setup."
+  buh_line     "   This will guide you through OAuth authorization, store the credential,"
+  buh_line     "   and check that it reaches the payor project. You enable no API by hand"
+  buh_line     "   for it."
   buh_line     "   Install then points you at the manor-setup finisher, which enables"
   buh_line     "   the payor project's APIs and links billing automatically."
 
