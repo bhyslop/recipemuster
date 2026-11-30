@@ -40,7 +40,10 @@
 // and URL and logs both. Each case plants what the organization's listing
 // returns, and what the verb asked of the cloud is read back from the log: an
 // empty listing is founded, a pool carrying the founding marker is taken up,
-// and one standing there without it is refused before any write reaches it.
+// and one standing there without it is refused before any write reaches it. The
+// manor's teardown verb rides the same child over the same planted pool, served
+// by its id: one without the marker is refused before any delete, and one
+// carrying it is deleted.
 //
 // The marshal refusals. Each case drives its door in a scratch clone of the
 // committed tree, beside a station of its own, the door stood from a shipped
@@ -692,10 +695,23 @@ const ZRBTDRT_GUARD_CREATE_URL: &str = "/workforcePools?workforcePoolId=zqguarde
 const ZRBTDRT_GUARD_PATCH: &str = "PATCH ";
 const ZRBTDRT_GUARD_PATCH_URL: &str = "/workforcePools/zqguarded?updateMask=sessionDuration";
 
+/// The teardown verb's lines the cases assert, each naming the planted pool.
+/// Mirror: rbgp_payor.sh `rbgp_manor_raze`, its refusal of an unmarked pool and
+/// its closing banner — same literals.
+const ZRBTDRT_GUARD_SPARED_FRAGMENT: &str = "Workforce pool zqguarded unmarked";
+const ZRBTDRT_GUARD_DELETED_FRAGMENT: &str = "workforce pool zqguarded force-deleted";
+
+/// The teardown verb's delete, as the stub logs it. Mirror: rbgp_payor.sh
+/// `rbgp_manor_raze`, its pool delete.
+const ZRBTDRT_GUARD_DELETE: &str = "DELETE ";
+const ZRBTDRT_GUARD_DELETE_URL: &str = "/workforcePools/zqguarded";
+
 /// The harness's stand-ins for the verb's other calls, the transport and the
 /// wait. `curl` takes its method, response file and URL from its options, drains
 /// the header list from its standard input, logs the method and the URL, and
-/// answers by them; a road it does not know is served a 404.
+/// answers by them; a road it does not know is served a 404. The pool asked for
+/// by its id stands as planted until a delete is logged and deleted after it,
+/// and is served a 404 where none is planted.
 const ZRBTDRT_GUARD_STUBS: &str = r#"sleep() { :; }
 rbgp_authenticate_capture() { printf '%s' 'zqtoken'; }
 rbge_api_enable() { :; }
@@ -723,6 +739,16 @@ curl() {
     "GET "*"/workforcePools?parent="*)         printf '%s' "${z_listing}" > "${z_stub_out}" ;;
     "POST "*"/workforcePools?workforcePoolId="*) printf '%s' '{"done":true}' > "${z_stub_out}" ;;
     "PATCH "*"/workforcePools/"*)              printf '%s' '{}' > "${z_stub_out}" ;;
+    "DELETE "*"/workforcePools/"*)             printf '%s' '{}' > "${z_stub_out}" ;;
+    "GET "*"/workforcePools/"*)
+      if test -z "${z_planted}"; then
+        printf '%s' '{}' > "${z_stub_out}"; z_stub_code="404"
+      elif grep -q '^DELETE ' "${z_asked}"; then
+        printf '%s' '{"state":"DELETED"}' > "${z_stub_out}"
+      else
+        printf '%s' "${z_planted}" > "${z_stub_out}"
+      fi
+      ;;
     *)                                         printf '%s' '{}' > "${z_stub_out}"; z_stub_code="404" ;;
   esac
   printf '%s' "${z_stub_code}"
@@ -777,13 +803,15 @@ impl zrbtdrt_Guarded {
     }
 }
 
-/// Drive the manor's setup verb once, the organization's listing holding one
-/// live pool at the configured id under `description` where one is given and no
-/// pool otherwise. A planted pool's session length is drifted, so a verb that
-/// takes it up has a reconcile to ask for.
-fn zrbtdrt_guard(
+/// Drive one of the manor's two pool verbs once, one live pool standing at the
+/// configured id under `description` where one is given, in the organization's
+/// listing and by its id alike, and no pool otherwise. A planted pool's session
+/// length is drifted, so a verb that takes it up has a reconcile to ask for. The
+/// confirmation is skipped, so a verb that confirms reads no terminal.
+fn zrbtdrt_guard_drive(
     dir: &Path,
     label: &str,
+    verb: &str,
     description: Option<&str>,
 ) -> Result<zrbtdrt_Guarded, String> {
     let root = zrbtchx_root()?;
@@ -800,14 +828,15 @@ fn zrbtdrt_guard(
 
     let listing = match description {
         Some(text) => format!(
-            "z_listing=$(jq -n --arg description \"{text}\" \
-             '{{workforcePools: [{{name: \"locations/global/workforcePools/{pool}\", \
-             state: \"ACTIVE\", sessionDuration: \"{drifted}\", description: $description}}]}}')\n",
+            "z_planted=$(jq -n --arg description \"{text}\" \
+             '{{name: \"locations/global/workforcePools/{pool}\", \
+             state: \"ACTIVE\", sessionDuration: \"{drifted}\", description: $description}}')\n\
+             z_listing=$(jq -n --argjson pool \"${{z_planted}}\" '{{workforcePools: [$pool]}}')\n",
             text = text,
             pool = ZRBTDRT_GUARD_POOL,
             drifted = ZRBTDRT_GUARD_DRIFTED, //
         ),
-        None => "z_listing='{}'\n".to_string(),
+        None => "z_planted=''\nz_listing='{}'\n".to_string(),
     };
     let script = format!(
         "{kindled}\
@@ -816,18 +845,20 @@ fn zrbtdrt_guard(
          RBRW_ORG_ID='{org}'\n\
          RBRW_WORKFORCE_POOL_ID='{pool}'\n\
          RBRW_SESSION_DURATION='{session}'\n\
+         BURE_CONFIRM='skip'\n\
          unset BURE_TWEAK_NAME BURE_TWEAK_VALUE\n\
          z_asked='{asked}'\n\
          {listing}\
          {stubs}\
-         rbgp_manor_instaurate\n",
+         {verb}\n",
         kindled = zrbtdrt_payor_kindled(&root, &temp),
         org = ZRBTDRT_GUARD_ORG,
         pool = ZRBTDRT_GUARD_POOL,
         session = ZRBTDRT_GUARD_SESSION,
         asked = rbtcep_native_to_posix(&asked_path),
         listing = listing,
-        stubs = ZRBTDRT_GUARD_STUBS, //
+        stubs = ZRBTDRT_GUARD_STUBS,
+        verb = verb, //
     );
     let (code, stdout, stderr) = rbtchf_run_bash(&root, &script, dir, label)?;
     let asked = std::fs::read_to_string(&asked_path)
@@ -850,6 +881,26 @@ fn zrbtdrt_guard(
         ),
         asked,
     })
+}
+
+/// Drive the manor's setup verb. Mirror: rbgp_payor.sh `rbgp_manor_instaurate`
+/// — same name.
+fn zrbtdrt_guard(
+    dir: &Path,
+    label: &str,
+    description: Option<&str>,
+) -> Result<zrbtdrt_Guarded, String> {
+    zrbtdrt_guard_drive(dir, label, "rbgp_manor_instaurate", description)
+}
+
+/// Drive the manor's teardown verb. Mirror: rbgp_payor.sh `rbgp_manor_raze` —
+/// same name.
+fn zrbtdrt_guard_teardown(
+    dir: &Path,
+    label: &str,
+    description: Option<&str>,
+) -> Result<zrbtdrt_Guarded, String> {
+    zrbtdrt_guard_drive(dir, label, "rbgp_manor_raze", description)
 }
 
 /// NO POOL AT THE CONFIGURED ID IS FOUNDED: the verb asks for the create and
@@ -907,6 +958,41 @@ fn rbtdrt_guard_refuses_unmarked(dir: &Path) -> rbtcee_Verdict {
             }
         }
         Ok(())
+    })())
+}
+
+/// THE TEARDOWN REFUSES A LIVE UNMARKED POOL: the verb dies naming the pool, and
+/// no delete was asked for.
+fn rbtdrt_guard_spares_unmarked(dir: &Path) -> rbtcee_Verdict {
+    zrbtdrt_verdict((|| {
+        let guarded =
+            zrbtdrt_guard_teardown(dir, "guard-spares-unmarked", Some(ZRBTDRT_GUARD_UNMARKED))?;
+        guarded.zrbtdrt_exits(false)?;
+        guarded.zrbtdrt_says(ZRBTDRT_GUARD_SPARED_FRAGMENT)?;
+        if guarded.zrbtdrt_asked_method(ZRBTDRT_GUARD_DELETE) {
+            return Err(format!(
+                "an unmarked pool stood and a delete was asked for: {:?}",
+                guarded.asked, //
+            ));
+        }
+        Ok(())
+    })())
+}
+
+/// THE TEARDOWN DELETES A LIVE MARKED POOL: the verb asks for the pool's delete
+/// and closes saying it deleted the pool.
+fn rbtdrt_guard_deletes_marked(dir: &Path) -> rbtcee_Verdict {
+    zrbtdrt_verdict((|| {
+        let guarded =
+            zrbtdrt_guard_teardown(dir, "guard-deletes-marked", Some(ZRBTDRT_GUARD_MARKER))?;
+        guarded.zrbtdrt_exits(true)?;
+        if !guarded.zrbtdrt_asked(ZRBTDRT_GUARD_DELETE, ZRBTDRT_GUARD_DELETE_URL) {
+            return Err(format!(
+                "a marked pool stood and its delete was not asked for: {:?}",
+                guarded.asked, //
+            ));
+        }
+        guarded.zrbtdrt_says(ZRBTDRT_GUARD_DELETED_FRAGMENT)
     })())
 }
 
@@ -1250,13 +1336,15 @@ pub static RBTDRT_CASES_PUBLISH_PATH: &[rbtcee_Case] = &[
     rbtcee_case!(rbtdrt_guard_refuses_unmarked),
     rbtcee_case!(rbtdrt_guard_founds),
     rbtcee_case!(rbtdrt_guard_takes_up),
+    rbtcee_case!(rbtdrt_guard_spares_unmarked),
+    rbtcee_case!(rbtdrt_guard_deletes_marked),
     rbtcee_case!(rbtdrt_marshal_zero_wrong_tree),
     rbtcee_case!(rbtdrt_marshal_feign_off_probe),
     rbtcee_case!(rbtdrt_marshal_feign_remote), //
 ];
 
 /// credless: a reveille member. Its three tabtarget launches are the marshal
-/// doors, each guarded; the poll's seam and the pool guard's verb ride
+/// doors, each guarded; the poll's seam and the pool guard's verbs ride
 /// direct-kindle children, never a launch.
 pub static RBTDRT_FIXTURE_PUBLISH_PATH: rbtcee_Fixture = rbtcee_Fixture {
     name: RBTDRT_NAME_PUBLISH_PATH,
