@@ -48,7 +48,7 @@ Reserved to the attendant at the terminal, granting access — seating the payor
 
 Reserved to the attendant at the terminal, founding the manor's workforce pool: that same Instaurate run founds the manor's workforce pool in the attendant's organization, and its terrier bucket with it, both standing after the walk, so the attendant's running it is this act too, and nothing further is asked of them.
 
-Reserved to the attendant at the terminal, granting access — seating the federation's provider under the workforce pool: the Affiance door the track gives, naming the federation directory the federation guide wrote the trust values into, whose provider ID is the block's "Federation provider ID".
+Reserved to the attendant at the terminal, granting access — seating the federation's provider under the workforce pool: the Affiance door the track gives, naming the federation directory the federation guide wrote the trust values into, whose provider ID is the block's "Federation provider ID", once you have committed whatever stands pending in the clone as the track directs.
 Where the door prints a line opening `Provider` that names that ID, gives its state and closes `ensuring current`, the provider stood under the pool before this walk: report that line whole, and that the door takes such a provider up as it stands and changes nothing on it, whatever application its trust names, then ends on its line opening `Manor affianced` as over one it founds.
 Where it says instead that it undeleted the provider, report that it restored one standing deleted.
 
