@@ -307,7 +307,8 @@ zrbgc_kindle() {
   # manor-setup finisher (rbgp_manor_instaurate) founds the pool; affiance founds no pool
   # and writes no marker. The finisher takes up only a pool carrying this exact string, and
   # recognizes the manor's pool by it among the org's others in its list-and-match drift
-  # guard. The value never changes: every standing Recipe Bottle pool carries it.
+  # guard; the manor's teardown (rbgp_manor_raze) deletes only a pool carrying it. The
+  # value never changes: every standing Recipe Bottle pool carries it.
   readonly RBGC_WORKFORCE_POOL_MARKER="Recipe Bottle manor federation pool"
 
   # DisplayName anchor used across depot-creation sites (depot project,
