@@ -1247,9 +1247,9 @@ pub static RBTDRT_CASES_PUBLISH_PATH: &[rbtcee_Case] = &[
     rbtcee_case!(rbtdrt_lustration_export_plant),
     rbtcee_case!(rbtdrt_poll_forced_503),
     rbtcee_case!(rbtdrt_poll_ended_failure),
+    rbtcee_case!(rbtdrt_guard_refuses_unmarked),
     rbtcee_case!(rbtdrt_guard_founds),
     rbtcee_case!(rbtdrt_guard_takes_up),
-    rbtcee_case!(rbtdrt_guard_refuses_unmarked),
     rbtcee_case!(rbtdrt_marshal_zero_wrong_tree),
     rbtcee_case!(rbtdrt_marshal_feign_off_probe),
     rbtcee_case!(rbtdrt_marshal_feign_remote), //
