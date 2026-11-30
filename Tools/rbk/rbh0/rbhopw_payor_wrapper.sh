@@ -127,17 +127,15 @@ rbho_payor_handbook() {
   buh_line "RBRD_GCB_MACHINE_TYPE ship set."
   buh_line "Together they name your ${RBYC_DEPOT}'s project, and they freeze at ${RBYC_LEVY}."
   buh_e
-  buh_line "Install it:"
+  buh_line "Install it, naming that one file in the client_secrets/ subdirectory of"
+  buh_line "RBRR_SECRETS_DIR by its full name, its path written from the root of your"
+  buh_line "clone (or in full from /), whatever folder you run the command from:"
   buh_e
-  buh_tt  "  " "${RBZ_PAYOR_INSTALL}" "" " «secrets-dir»/client_secrets/client_secret_*.json"
+  buh_tt  "  " "${RBZ_PAYOR_INSTALL}" "" " «secrets-dir»/client_secrets/«client-secret-file»"
   buh_e
   buh_line "This walks you through the OAuth authorization flow, stores the"
   buh_line "credential securely, and checks that it reaches your payor project."
   buh_line "You enable no API by hand for it: Step 5 does that."
-  buh_e
-  buh_line "The glob assumes one client_secret_*.json in the durable home. If"
-  buh_line "more than one exists (e.g. after rotating a compromised secret),"
-  buh_line "pass its exact path."
   buh_e
 
   buh_step1 "Instaurate the Manor"
@@ -171,7 +169,10 @@ rbho_payor_handbook() {
   buh_line "Step 2 registered the application at the IdP and landed the foedus's"
   buh_line "core trust values in the committed federation ${RBYC_REGIME}. Now that the"
   buh_line "workforce pool stands, pledge the trust — seat the foedus's provider"
-  buh_line "under the pool:"
+  buh_line "under the pool."
+  buh_e
+  buh_line "Commit everything pending first, the settings files you filled in the"
+  buh_line "steps above included; this command refuses on a dirty working tree:"
   buh_e
   buh_tt  "  " "${RBZ_AFFIANCE_MANOR}" "" " <foedus>"
   buh_e
@@ -213,19 +214,23 @@ rbho_payor_handbook() {
   buh_line "  Your local ${RBYC_RBRD} no longer matches what the Depot was"
   buh_line "  levied with. Restore the file to its inscribed contents (the"
   buh_line "  failure prints a diff), or if the change is intentional, unmake"
-  buh_line "  and re-levy the Depot — ${RBYC_RBRD} is frozen for its lifetime:"
+  buh_line "  and re-levy the Depot — ${RBYC_RBRD} is frozen for its lifetime."
+  buh_line "  Commit the change first: ${RBYC_LEVY} refuses on a dirty working tree"
+  buh_line "  only at its end, after the new project is made:"
   buh_tt  "    " "${RBZ_UNMAKE_DEPOT}" "" " <depot-project-id>"
   buh_tt  "    " "${RBZ_LEVY_DEPOT}"
   buh_e
   buh_warn "Missing tripwire — a cloud build dies reporting the image is absent."
   buh_line "  The Depot was levied before the tripwire existed, or the image"
   buh_line "  was removed. Incuse it once against the current ${RBYC_RBRD}"
-  buh_line "  (self-authenticates as ${RBYC_PAYOR}):"
+  buh_line "  (self-authenticates as ${RBYC_PAYOR}). Commit anything pending first;"
+  buh_line "  it refuses on a dirty working tree:"
   buh_tt  "    " "${RBZ_INCUSE_DEPOT}"
   buh_e
   buh_warn "Re-inscribe refused — re-running levy on an inscribed Depot dies."
   buh_line "  The tripwire is already present and is never overwritten in"
-  buh_line "  place. To refresh it, unmake the Depot and levy fresh:"
+  buh_line "  place. To refresh it, commit anything pending first, then unmake"
+  buh_line "  the Depot and levy fresh:"
   buh_tt  "    " "${RBZ_UNMAKE_DEPOT}" "" " <depot-project-id>"
   buh_tt  "    " "${RBZ_LEVY_DEPOT}"
   buh_e
