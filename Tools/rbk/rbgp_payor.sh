@@ -935,8 +935,8 @@ rbgp_install() {
 
   # Refused before any authorization flow: a client JSON copied in from another
   # station's secrets directory belongs to another payor project, as does another
-  # saved file passed where the payor's own client stands, and the glob the
-  # guides print would otherwise take either silently.
+  # saved file passed where the payor's own client stands, and either would
+  # otherwise be taken silently, whichever road it came by.
   test "${z_project_id}" = "${RBRP_PAYOR_PROJECT_ID}" \
     || buc_die_now "OAuth JSON ${z_oauth_json_file} is a client of project '${z_project_id}', not of RBRP_PAYOR_PROJECT_ID '${RBRP_PAYOR_PROJECT_ID}': if the payor project's own client stands and another saved file was passed, pass that client's own file instead, downloading it again from the client's page if that page still offers it; otherwise, the client being another payor project's, create a new OAuth client inside the payor project (the establish guide's client step) and install that one"
 
@@ -1572,7 +1572,8 @@ rbgp_manor_raze() {
   # danger lives in this separate, scary-gated verb so everyday jilt can never nuke
   # the pool. Reads the one configured pool from the kindled RBRW regime (manor-
   # level; the caller's furnish enforces it before dispatch, like manor_jilt) — no
-  # CLI folio: raze targets the regime's pool, never an operator-supplied one.
+  # CLI folio: raze targets the regime's pool, never an operator-supplied one, and
+  # deletes it only where it carries the founding marker.
   local -r z_org="organizations/${RBRW_ORG_ID}"
   local -r z_pool_id="${RBRW_WORKFORCE_POOL_ID}"
   local -r z_iam_root="${RBGC_API_ROOT_IAM}${RBGC_IAM_V1}"
@@ -1590,7 +1591,8 @@ rbgp_manor_raze() {
 
   # Probe the pool. Idempotent: an absent pool (404) or one already soft-deleted
   # (200, state DELETED) is reported razed and exits clean — no delete issued, so
-  # a release ladder can run raze unconditionally to reach a clean manor.
+  # a release ladder can run raze unconditionally to reach a clean manor. A live
+  # pool's marker is read past both, and one without it is refused, nothing deleted.
   buc_step 'Probe workforce identity pool'
   rbuh_json "GET" "${z_pool_url}" "${zSECRET_token}" "raze_pool_get"
   local z_pool_code
@@ -1616,6 +1618,16 @@ rbgp_manor_raze() {
       rbuh_require_ok "Workforce pool get" "raze_pool_get"
       ;;
   esac
+
+  local z_pool_desc_status=0
+  local z_pool_desc
+  z_pool_desc=$(rbuh_json_field_capture "raze_pool_get" '.description // ""') || z_pool_desc_status=$?
+  test "${z_pool_desc_status}" -eq 0 || z_pool_desc=""
+  if test "${z_pool_desc}" != "${RBGC_WORKFORCE_POOL_MARKER}"; then
+    buc_warn "Workforce pool ${z_pool_id} was not founded by Recipe ${RBCG_BOTTLE_BASE_LETTRINE}: its description does not carry the founding marker"
+    buc_info "The ${RBCG_MANOR_RAZE_BASE_LETTRINE} never deletes a pool Recipe ${RBCG_BOTTLE_BASE_LETTRINE} did not found. Point RBRW_WORKFORCE_POOL_ID at the pool Recipe ${RBCG_BOTTLE_BASE_LETTRINE} founded, commit, and re-run."
+    buc_die_now "Workforce pool ${z_pool_id} unmarked — refusing to delete it; nothing was deleted"
+  fi
 
   # Force-delete the pool. The provider is namespaced beneath the pool and cascades
   # with the deletion — no separate provider delete. workforcePools.delete returns
