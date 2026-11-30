@@ -30,7 +30,12 @@ You read the console in it yourself, save the acts below.
 
 Each act below is the attendant's to perform, never yours.
 
-Reserved to the attendant, at the terminal and then at the window, proving identity — renewing the payor's credential, owed only where a door refuses saying the payor's sign-in has lapsed: the install door waits for a paste at a hidden prompt your own terminal cannot answer, so the attendant runs it at their own terminal, from the clone's root, exactly as the payor track's step "Install OAuth credentials" gives it with the path of the JSON file, and reads back to you what it prints before going on.
+Reserved to the attendant at the window, proving identity — signing in to Google: where Google asks for a sign-in, lands on a page listing remembered accounts each marked signed out, or names an account other than the block's "Google account", the attendant signs in there, in the tab you opened, as that account.
+Where Google asks that account for its password again, on a page saying the organization wants to make sure it is really them, the attendant types it there, in the same tab: that is the organization's own rule, and it returns on its own timer.
+
+Reserved to the attendant at the window, proving identity — signing in to the Microsoft Entra admin center: where the admin center asks for a sign-in, or names an account other than the block's "Microsoft Entra administrator", the attendant signs in there, in the tab you opened, as that account.
+
+Reserved to the attendant, at the terminal and then at the window, proving identity — renewing the payor's credential, owed only where a door refuses saying the payor's sign-in has lapsed: the install door waits for a paste at a hidden prompt your own terminal cannot answer, so the attendant runs it, `tt/rbw-gPI.PayorInstall.sh`, at their own terminal, by the path you give them, which serves from any directory, exactly as the payor track's step "Install OAuth credentials" gives it with the path of the JSON file, and reads back to you what it prints before going on.
 At the window they open the address it printed, and where the page asks them to choose an account, they choose the block's "Google account".
 
 Reserved to the attendant at the window, granting access — consenting to the payor's permissions at that re-run: on the screens that follow, the attendant reviews the permissions the payor's application asks for, checks each one to grant it, and continues; when the window lands on a page saying the localhost site cannot be reached, they copy that page's whole address and paste it at the install door's waiting prompt.
@@ -64,5 +69,6 @@ Once every act above is done, confirm each of these, and report what each showed
 - `tt/rbw-rdc.CollateDepotRegime.sh` reports the clone's depot settings level with what the depot was levied with.
 - `tt/rbw-jd.FoedusDescry.sh`, naming the federation directory the Affiance named, reports the foedus healthy under the manor's workforce pool.
 - `tt/rbw-pr.GovernorRehearsesTerrier.sh` shows the attendant's user holding the governor mantle in this depot.
+- `git status --short`, run in the clone, prints nothing: every change the track had you make stands committed.
 - Name to the attendant what this walk and the payor walk before it founded outside the clone beyond the depot, since no check of the clone asks after any of it and each is theirs to account for by hand: the workforce pool and the federation's provider seated under it, the terrier bucket and the governor's entry in it, the payor project, by the Project ID the payor settings carry, with its consent screen and OAuth client, and the Entra application registration.
   The depot is the one thing a check of the clone asks after, by the cloud prefix its settings name.
