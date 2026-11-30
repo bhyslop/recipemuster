@@ -19,7 +19,7 @@ The citizen the Gird seats is the attendant's own user at the Microsoft Entra te
 Where the track asks for a value of your own choosing, choose it yourself and say what you chose.
 An organization holds one Recipe Bottle manor, standing on one workforce pool: the run at "Instaurate the Manor" founds that pool where none stands at the ID the clone names, and takes up as the manor's own a pool standing there only where Recipe Bottle founded it.
 It refuses any other pool standing at that ID, and refuses where a Recipe Bottle pool already stands in the organization under any other ID, rather than found a second.
-Its closing line says which it did, founded a pool or took one up, and where it took one up, whether it changed the pool's session duration.
+Its line opening `Manor instaurated` says which it did, founded a pool or took one up, and where it took one up, whether it changed the pool's session duration.
 Where it takes up a standing pool whose session duration differs from the one the clone names, it changes that pool's duration to the clone's.
 
 ### The browser window
