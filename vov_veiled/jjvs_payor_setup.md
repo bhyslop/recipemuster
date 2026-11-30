@@ -4,7 +4,7 @@
 
 ### Goal
 
-A payor stands for this clone: its manor project stands in the attendant's Google Cloud organization, with an OAuth consent screen whose audience is Internal and a desktop OAuth client of its own; the payor's OAuth credential is installed from that client; the Microsoft Entra application the federation trust will ride stands registered, allowing public client flows; and the payor, workforce, federation and depot settings the track has you fill stand filled.
+A payor stands for this clone: its manor project stands in the attendant's Google Cloud organization, with an OAuth consent screen whose audience is Internal and a desktop OAuth client of its own; the payor's OAuth credential is installed from that client; the Microsoft Entra application the federation trust will ride stands registered, allowing public client flows; the payor, workforce, federation and depot settings the track has you fill stand filled; and every settings change stands committed.
 
 The documents to take up, in this order: the `README.md` at the root of the clone; the onboarding guide it tells you to run; from that guide's start menu, the payor track; and the guided procedures the payor track names in its first four steps, each where the track names it.
 Walk the payor track from its first step through the step "Install OAuth credentials", and stop there, before "Instaurate the Manor": the steps after it belong to another walk.
@@ -16,6 +16,8 @@ The user the attendant signs in as at the tenant, the block's "Microsoft Entra a
 Where the track asks for a value of your own choosing, choose it yourself and say what you chose, save three the block carries: the cloud prefix is the block's "Cloud prefix" and the depot moniker its "Depot moniker", since the depots this clone founds are asked after later by that prefix alone; and the provider ID the federation guide has you fill in `RBRF_PROVIDER_ID` is the block's "Federation provider ID", fresh for this try.
 Where the track has you fill `RBRP_OPERATOR_EMAIL`, fill it with the block's "Google account": the install checks it against the account that authorizes it.
 The workforce pool's ID is not this walk's to fill: a later walk writes it ahead of "Instaurate the Manor", so leave it blank.
+The attendant's organization may already hold a Recipe Bottle payor project: this walk founds its own beside it, under its own Project ID, and never opens, changes or takes up the one standing.
+An organization holds one Recipe Bottle manor, standing on one workforce pool, and that pool is a later walk's to meet, at "Instaurate the Manor": this walk founds no pool.
 
 ### The browser window
 
@@ -27,6 +29,11 @@ Name a project, to the attendant and in what you report, by its Project ID and n
 ### Acts reserved to the attendant
 
 Each act below is the attendant's to perform, never yours.
+
+Reserved to the attendant at the window, proving identity — signing in to Google Cloud: where Google Cloud asks for a sign-in, lands on a page listing remembered accounts each marked signed out, or names an account other than the block's "Google account", the attendant signs in there, in the tab you opened, as that account.
+Where Google asks that account for its password again, on a page saying the organization wants to make sure it is really them, the attendant types it there, in the same tab: that is the organization's own rule, and it returns on its own timer.
+
+Reserved to the attendant at the window, proving identity — signing in to the Microsoft Entra admin center: where the admin center asks for a sign-in, or names an account other than the block's "Microsoft Entra administrator", the attendant signs in there, in the tab you opened, as that account.
 
 Reserved to the attendant at the window, granting access — admitting the application to the tenant: in the Microsoft Entra admin center, once you have filled the new application registration as the federation guide directs, the attendant clicks the button that registers it.
 
@@ -40,7 +47,7 @@ Reserved to the attendant at the window by name, as an act none of the kinds abo
 
 Reserved to the attendant at the window, bringing a secret into being: on the payor project's OAuth clients page, once you have set the application type and name as the establish guide directs, the attendant clicks the button that creates the client, downloads its JSON file, and moves that file from wherever their browser saved it into the `client_secrets` subdirectory of the secrets directory, whose path you tell them.
 
-Reserved to the attendant, at the terminal and then at the window, proving identity: the install door waits for a paste at a hidden prompt your own terminal cannot answer, so the attendant runs it at their own terminal, from the clone's root, exactly as the track gives it with the path of the JSON file, and reads back to you what it prints before going on.
+Reserved to the attendant, at the terminal and then at the window, proving identity: the install door waits for a paste at a hidden prompt your own terminal cannot answer, so the attendant runs it, `tt/rbw-gPI.PayorInstall.sh`, at their own terminal, by the path you give them, which serves from any directory, exactly as the track gives it with the path of the JSON file, and reads back to you what it prints before going on.
 At the window they open the address it printed, and where the page asks them to choose an account, they choose the block's "Google account".
 
 Reserved to the attendant at the window, granting access — consenting to the payor's permissions: on the screens that follow, the attendant reviews the permissions the payor's application asks for, checks each one to grant it, and continues; when the window lands on a page saying the localhost site cannot be reached, they copy that page's whole address and paste it at the install door's waiting prompt.
@@ -57,4 +64,5 @@ Once every act above is done, confirm each of these, and report what each showed
 - `tt/rbw-rwv.ValidateWorkforceRegime.sh` fails naming `RBRW_WORKFORCE_POOL_ID`, the blank pool ID a later walk's step fills, as the organization guide says it will, and names no fault in the organization ID.
 - At the window, the payor project, the one whose Project ID the payor settings carry as `RBRP_PAYOR_PROJECT_ID` in `rbmm_moorings/rbrp.env`, stands under the block's "Google Cloud organization, as the console shows it", its OAuth consent screen's audience reads Internal, and it holds exactly one OAuth client.
 - At the window, the Entra application registration shows public client flows enabled.
+- `git status --short`, run in the clone, prints nothing: every change the track had you make stands committed.
 - Name to the attendant what this walk founded outside the clone, since no check of the clone asks after any of it and each is theirs to account for by hand: the payor project, by its Project ID, with its consent screen and OAuth client, and the Entra application registration.
