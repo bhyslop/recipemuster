@@ -14,7 +14,7 @@ The ground this walk stands on: an earlier walk on this same clone left a payor 
 Its workforce settings, in `rbmm_moorings/rbrw.env`, hold the organization ID that walk filled, and the workforce pool's ID stands blank.
 Ahead of the step "Instaurate the Manor", write two of them from the block: `RBRW_WORKFORCE_POOL_ID` takes the block's "Workforce pool ID", and `RBRW_SESSION_DURATION` its "Workforce pool session duration".
 Every step before the Novate runs under that payor credential.
-The attendant's organization may lapse that credential under its own sign-in rule in the time between the two walks: where a door the track gives refuses saying the payor's sign-in has lapsed, the install's re-run below is owed before you go on, and otherwise no sign-in is owed until the Novate.
+The attendant's organization may lapse that credential under its own sign-in rule in the time between the two walks: where a door the track gives refuses saying the payor's sign-in has lapsed, the install's re-run below is owed before you go on, and otherwise no renewal of the payor's credential is owed before the Novate.
 The citizen the Gird seats is the attendant's own user at the Microsoft Entra tenant, the block's "Microsoft Entra administrator".
 Where the track asks for a value of your own choosing, choose it yourself and say what you chose.
 An organization holds one Recipe Bottle manor, standing on one workforce pool: the run at "Instaurate the Manor" takes up a pool standing at the ID the clone names as the manor's own, and refuses where a Recipe Bottle pool already stands in the organization under any other ID, rather than found a second.
