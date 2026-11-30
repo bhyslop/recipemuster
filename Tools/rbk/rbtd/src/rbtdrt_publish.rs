@@ -34,6 +34,14 @@
 // only a code-first await polls on to the SUCCESS that follows; a body-first
 // await, or a seam that rode inert, dies. The FAILURE arm is the served body's.
 //
+// The workforce pool guard. The manor's setup verb is driven whole in the same
+// kind of child, its token, its grants, its API enables and its bucket shadowed
+// by harness functions and `curl` by one that answers each road by its method
+// and URL and logs both. Each case plants what the organization's listing
+// returns, and what the verb asked of the cloud is read back from the log: an
+// empty listing is founded, a pool carrying the founding marker is taken up,
+// and one standing there without it is refused before any write reaches it.
+//
 // The marshal refusals. Each case drives its door in a scratch clone of the
 // committed tree, beside a station of its own, the door stood from a shipped
 // donor where the tree withholds it, under the skip confirmation so a refusal
@@ -433,6 +441,49 @@ struct zrbtdrt_Polled {
     served: Vec<String>,
 }
 
+/// The opening every payor child runs: the HTTP road and the payor module
+/// sourced and kindled, the regime values they read set synthetic, and no
+/// regime and no credential module kindled.
+fn zrbtdrt_payor_kindled(root: &Path, temp: &Path) -> String {
+    format!(
+        "set -euo pipefail\n\
+         BURD_TEMP_DIR='{temp}'\n\
+         BURD_MOORINGS_DIR='{moorings}'\n\
+         source '{buc}'\n\
+         source '{buym}'\n\
+         source '{bubc}'\n\
+         source '{buv}'\n\
+         source '{burd}'\n\
+         source '{rbk}/rbcc_constants.sh'\n\
+         source '{rbk}/rbgc_constants.sh'\n\
+         source '{rbk}/rbgo_oauth.sh'\n\
+         source '{rbk}/rbuh_http.sh'\n\
+         source '{rbk}/rbge_rest.sh'\n\
+         source '{rbk}/rbgi_iam.sh'\n\
+         source '{rbk}/rbgp_payor.sh'\n\
+         zbuv_kindle\n\
+         zburd_kindle\n\
+         RBRD_GCP_REGION='zqregion'\n\
+         RBDC_DEPOT_PROJECT_ID='zqdepot'\n\
+         RBRP_PAYOR_PROJECT_ID='zqpayor'\n\
+         zrbcc_kindle\n\
+         zrbgc_kindle\n\
+         zrbgo_kindle\n\
+         zrbuh_kindle\n\
+         zrbge_kindle\n\
+         zrbgi_kindle\n\
+         zrbgp_kindle\n",
+        temp = rbtcep_native_to_posix(temp),
+        moorings = RBTGEC_MOORINGS_DIR,
+        buc = zrbtdrt_module(root, ZRBTDRT_BUC_COMMAND),
+        buym = zrbtdrt_module(root, ZRBTDRT_BUYM_YELP),
+        bubc = zrbtdrt_module(root, ZRBTDRT_BUBC_CONSTANTS),
+        buv = zrbtdrt_module(root, RBTCHF_BUV_VALIDATION),
+        burd = zrbtdrt_module(root, ZRBTDRT_BURD_REGIME),
+        rbk = zrbtdrt_module(root, RBTCHF_RBK_ROOT), //
+    )
+}
+
 /// Drive the pool build await once over a served sequence, the fault seam aimed
 /// at `fault` where one is given and the slot left empty otherwise. The child
 /// kindles the HTTP road and the payor module and nothing that mints: the
@@ -481,33 +532,7 @@ fn zrbtdrt_poll(
         None => "unset BURE_TWEAK_NAME BURE_TWEAK_VALUE\n".to_string(),
     };
     let script = format!(
-        "set -euo pipefail\n\
-         BURD_TEMP_DIR='{temp}'\n\
-         BURD_MOORINGS_DIR='{moorings}'\n\
-         source '{buc}'\n\
-         source '{buym}'\n\
-         source '{bubc}'\n\
-         source '{buv}'\n\
-         source '{burd}'\n\
-         source '{rbk}/rbcc_constants.sh'\n\
-         source '{rbk}/rbgc_constants.sh'\n\
-         source '{rbk}/rbgo_oauth.sh'\n\
-         source '{rbk}/rbuh_http.sh'\n\
-         source '{rbk}/rbge_rest.sh'\n\
-         source '{rbk}/rbgi_iam.sh'\n\
-         source '{rbk}/rbgp_payor.sh'\n\
-         zbuv_kindle\n\
-         zburd_kindle\n\
-         RBRD_GCP_REGION='zqregion'\n\
-         RBDC_DEPOT_PROJECT_ID='zqdepot'\n\
-         RBRP_PAYOR_PROJECT_ID='zqpayor'\n\
-         zrbcc_kindle\n\
-         zrbgc_kindle\n\
-         zrbgo_kindle\n\
-         zrbuh_kindle\n\
-         zrbge_kindle\n\
-         zrbgi_kindle\n\
-         zrbgp_kindle\n\
+        "{kindled}\
          z_sequence='{sequence}'\n\
          z_served='{served}'\n\
          z_count='{count}'\n\
@@ -515,14 +540,7 @@ fn zrbtdrt_poll(
          {stubs}\
          {tweak}\
          zrbgp_pool_build_submit_await 'zqtoken' '{variant}' 'zqpool' '{build}' '{prefix}' '{op}' ''\n",
-        temp = rbtcep_native_to_posix(&temp),
-        moorings = RBTGEC_MOORINGS_DIR,
-        buc = zrbtdrt_module(&root, ZRBTDRT_BUC_COMMAND),
-        buym = zrbtdrt_module(&root, ZRBTDRT_BUYM_YELP),
-        bubc = zrbtdrt_module(&root, ZRBTDRT_BUBC_CONSTANTS),
-        buv = zrbtdrt_module(&root, RBTCHF_BUV_VALIDATION),
-        burd = zrbtdrt_module(&root, ZRBTDRT_BURD_REGIME),
-        rbk = zrbtdrt_module(&root, RBTCHF_RBK_ROOT),
+        kindled = zrbtdrt_payor_kindled(&root, &temp),
         sequence = rbtcep_native_to_posix(&sequence_path),
         served = rbtcep_native_to_posix(&served_path),
         count = rbtcep_native_to_posix(&count_path),
@@ -638,6 +656,255 @@ fn rbtdrt_poll_ended_failure(dir: &Path) -> rbtcee_Verdict {
                 ZRBTDRT_ENDED_FAILURE_FRAGMENT,
                 polled.said, //
             ));
+        }
+        Ok(())
+    })())
+}
+
+// ── The workforce pool guard ─────────────────────────────────
+
+/// The organization, the pool and the session length the guard runs under, all
+/// synthetic, and the session length a planted pool stands drifted to.
+const ZRBTDRT_GUARD_ORG: &str = "zqorg";
+const ZRBTDRT_GUARD_POOL: &str = "zqguarded";
+const ZRBTDRT_GUARD_SESSION: &str = "43200s";
+const ZRBTDRT_GUARD_DRIFTED: &str = "3600s";
+
+/// The description a pool no founding marked stands with.
+const ZRBTDRT_GUARD_UNMARKED: &str = "zq some other use";
+
+/// The founding marker, read by the child from its one home. Mirror:
+/// rbgc_constants.sh `RBGC_WORKFORCE_POOL_MARKER` — same name.
+const ZRBTDRT_GUARD_MARKER: &str = "${RBGC_WORKFORCE_POOL_MARKER}";
+
+/// The verb's lines the cases assert, each naming the planted pool. Mirror:
+/// rbgp_payor.sh `rbgp_manor_instaurate`, its closing banner and its refusal of
+/// an unmarked pool — same literals.
+const ZRBTDRT_GUARD_FOUNDED_FRAGMENT: &str = "founded workforce pool zqguarded";
+const ZRBTDRT_GUARD_TAKEN_FRAGMENT: &str = "took up standing workforce pool zqguarded";
+const ZRBTDRT_GUARD_REFUSED_FRAGMENT: &str = "Workforce pool zqguarded was not founded by";
+
+/// The requests the cases look for, as the stub logs them: the method, a space
+/// and the URL's own fragment. Mirror: rbgp_payor.sh `rbgp_manor_instaurate`,
+/// its pool create and its pool patch.
+const ZRBTDRT_GUARD_CREATE: &str = "POST ";
+const ZRBTDRT_GUARD_CREATE_URL: &str = "/workforcePools?workforcePoolId=zqguarded";
+const ZRBTDRT_GUARD_PATCH: &str = "PATCH ";
+const ZRBTDRT_GUARD_PATCH_URL: &str = "/workforcePools/zqguarded?updateMask=sessionDuration";
+
+/// The harness's stand-ins for the verb's other calls, the transport and the
+/// wait. `curl` takes its method, response file and URL from its options, drains
+/// the header list from its standard input, logs the method and the URL, and
+/// answers by them; a road it does not know is served a 404.
+const ZRBTDRT_GUARD_STUBS: &str = r#"sleep() { :; }
+rbgp_authenticate_capture() { printf '%s' 'zqtoken'; }
+rbge_api_enable() { :; }
+rbgi_add_project_iam_role() { :; }
+rbgb_bucket_ensure() { :; }
+curl() {
+  local z_stub_out=""
+  local z_stub_method=""
+  local z_stub_url=""
+  while test "$#" -gt 0; do
+    case "$1" in
+      -o) z_stub_out="${2:-}"; shift ;;
+      -X) z_stub_method="${2:-}"; shift ;;
+    esac
+    z_stub_url="$1"
+    shift
+  done
+  test -n "${z_stub_out}" || return 2
+  cat > /dev/null
+  printf '%s %s\n' "${z_stub_method}" "${z_stub_url}" >> "${z_asked}"
+  local z_stub_code="200"
+  case "${z_stub_method} ${z_stub_url}" in
+    "GET "*/brands)                            printf '%s' '{"brands":[{"orgInternalOnly":true}]}' > "${z_stub_out}" ;;
+    "GET "*/billingInfo)                       printf '%s' '{"billingAccountName":"billingAccounts/zqbilling"}' > "${z_stub_out}" ;;
+    "GET "*"/workforcePools?parent="*)         printf '%s' "${z_listing}" > "${z_stub_out}" ;;
+    "POST "*"/workforcePools?workforcePoolId="*) printf '%s' '{"done":true}' > "${z_stub_out}" ;;
+    "PATCH "*"/workforcePools/"*)              printf '%s' '{}' > "${z_stub_out}" ;;
+    *)                                         printf '%s' '{}' > "${z_stub_out}"; z_stub_code="404" ;;
+  esac
+  printf '%s' "${z_stub_code}"
+}
+"#;
+
+/// What one guard run left behind: its exit, both streams together, and the
+/// requests the stub logged, each the method, a space and the URL.
+struct zrbtdrt_Guarded {
+    code: i32,
+    said: String,
+    asked: Vec<String>,
+}
+
+impl zrbtdrt_Guarded {
+    fn zrbtdrt_asked(&self, method: &str, url: &str) -> bool {
+        self.asked
+            .iter()
+            .any(|row| row.starts_with(method) && row.ends_with(url))
+    }
+
+    fn zrbtdrt_asked_method(&self, method: &str) -> bool {
+        self.asked.iter().any(|row| row.starts_with(method))
+    }
+
+    fn zrbtdrt_says(&self, fragment: &str) -> Result<(), String> {
+        if self.said.contains(fragment) {
+            Ok(())
+        } else {
+            Err(format!(
+                "the verb exited {} without saying '{}'\nasked: {:?}\n{}",
+                self.code,
+                fragment,
+                self.asked,
+                self.said, //
+            ))
+        }
+    }
+
+    fn zrbtdrt_exits(&self, sound: bool) -> Result<(), String> {
+        if (self.code == 0) == sound {
+            Ok(())
+        } else {
+            Err(format!(
+                "the verb exited {} where it should have {}\nasked: {:?}\n{}",
+                self.code,
+                if sound { "succeeded" } else { "refused" },
+                self.asked,
+                self.said, //
+            ))
+        }
+    }
+}
+
+/// Drive the manor's setup verb once, the organization's listing holding one
+/// live pool at the configured id under `description` where one is given and no
+/// pool otherwise. A planted pool's session length is drifted, so a verb that
+/// takes it up has a reconcile to ask for.
+fn zrbtdrt_guard(
+    dir: &Path,
+    label: &str,
+    description: Option<&str>,
+) -> Result<zrbtdrt_Guarded, String> {
+    let root = zrbtchx_root()?;
+    let temp = dir.join(format!(
+        "{}-temp",
+        label, //
+    ));
+    zrbtdrt_mkdir(&temp)?;
+    let asked_path = dir.join(format!(
+        "{}-asked.txt",
+        label, //
+    ));
+    zrbtdrt_write(&asked_path, "")?;
+
+    let listing = match description {
+        Some(text) => format!(
+            "z_listing=$(jq -n --arg description \"{text}\" \
+             '{{workforcePools: [{{name: \"locations/global/workforcePools/{pool}\", \
+             state: \"ACTIVE\", sessionDuration: \"{drifted}\", description: $description}}]}}')\n",
+            text = text,
+            pool = ZRBTDRT_GUARD_POOL,
+            drifted = ZRBTDRT_GUARD_DRIFTED, //
+        ),
+        None => "z_listing='{}'\n".to_string(),
+    };
+    let script = format!(
+        "{kindled}\
+         RBRP_OPERATOR_EMAIL='zqpayor@invalid'\n\
+         RBRP_BILLING_ACCOUNT_ID='zqbilling'\n\
+         RBRW_ORG_ID='{org}'\n\
+         RBRW_WORKFORCE_POOL_ID='{pool}'\n\
+         RBRW_SESSION_DURATION='{session}'\n\
+         unset BURE_TWEAK_NAME BURE_TWEAK_VALUE\n\
+         z_asked='{asked}'\n\
+         {listing}\
+         {stubs}\
+         rbgp_manor_instaurate\n",
+        kindled = zrbtdrt_payor_kindled(&root, &temp),
+        org = ZRBTDRT_GUARD_ORG,
+        pool = ZRBTDRT_GUARD_POOL,
+        session = ZRBTDRT_GUARD_SESSION,
+        asked = rbtcep_native_to_posix(&asked_path),
+        listing = listing,
+        stubs = ZRBTDRT_GUARD_STUBS, //
+    );
+    let (code, stdout, stderr) = rbtchf_run_bash(&root, &script, dir, label)?;
+    let asked = std::fs::read_to_string(&asked_path)
+        .map_err(|e| {
+            format!(
+                "cannot read {}: {}",
+                asked_path.display(),
+                e, //
+            )
+        })?
+        .lines()
+        .map(str::to_string)
+        .collect();
+    Ok(zrbtdrt_Guarded {
+        code,
+        said: format!(
+            "--- stdout ---\n{}\n--- stderr ---\n{}",
+            stdout,
+            stderr, //
+        ),
+        asked,
+    })
+}
+
+/// NO POOL AT THE CONFIGURED ID IS FOUNDED: the verb asks for the create and
+/// closes saying it founded the pool.
+fn rbtdrt_guard_founds(dir: &Path) -> rbtcee_Verdict {
+    zrbtdrt_verdict((|| {
+        let guarded = zrbtdrt_guard(dir, "guard-founds", None)?;
+        guarded.zrbtdrt_exits(true)?;
+        if !guarded.zrbtdrt_asked(ZRBTDRT_GUARD_CREATE, ZRBTDRT_GUARD_CREATE_URL) {
+            return Err(format!(
+                "no pool stood and no create was asked for: {:?}",
+                guarded.asked, //
+            ));
+        }
+        guarded.zrbtdrt_says(ZRBTDRT_GUARD_FOUNDED_FRAGMENT)
+    })())
+}
+
+/// A LIVE MARKED POOL IS TAKEN UP: the verb reconciles its session length and
+/// nothing else, asks for no create, and closes saying it took the pool up.
+fn rbtdrt_guard_takes_up(dir: &Path) -> rbtcee_Verdict {
+    zrbtdrt_verdict((|| {
+        let guarded = zrbtdrt_guard(dir, "guard-takes-up", Some(ZRBTDRT_GUARD_MARKER))?;
+        guarded.zrbtdrt_exits(true)?;
+        if guarded.zrbtdrt_asked_method(ZRBTDRT_GUARD_CREATE) {
+            return Err(format!(
+                "a marked pool stood and a create was asked for: {:?}",
+                guarded.asked, //
+            ));
+        }
+        if !guarded.zrbtdrt_asked(ZRBTDRT_GUARD_PATCH, ZRBTDRT_GUARD_PATCH_URL) {
+            return Err(format!(
+                "a marked pool stood drifted and its session length alone was not reconciled: {:?}",
+                guarded.asked, //
+            ));
+        }
+        guarded.zrbtdrt_says(ZRBTDRT_GUARD_TAKEN_FRAGMENT)
+    })())
+}
+
+/// A LIVE UNMARKED POOL IS REFUSED: the verb dies naming the pool, and neither a
+/// patch nor a create was asked for.
+fn rbtdrt_guard_refuses_unmarked(dir: &Path) -> rbtcee_Verdict {
+    zrbtdrt_verdict((|| {
+        let guarded = zrbtdrt_guard(dir, "guard-refuses-unmarked", Some(ZRBTDRT_GUARD_UNMARKED))?;
+        guarded.zrbtdrt_exits(false)?;
+        guarded.zrbtdrt_says(ZRBTDRT_GUARD_REFUSED_FRAGMENT)?;
+        for method in [ZRBTDRT_GUARD_PATCH, ZRBTDRT_GUARD_CREATE] {
+            if guarded.zrbtdrt_asked_method(method) {
+                return Err(format!(
+                    "an unmarked pool stood and a {}was asked for: {:?}",
+                    method,
+                    guarded.asked, //
+                ));
+            }
         }
         Ok(())
     })())
@@ -980,14 +1247,17 @@ pub static RBTDRT_CASES_PUBLISH_PATH: &[rbtcee_Case] = &[
     rbtcee_case!(rbtdrt_lustration_export_plant),
     rbtcee_case!(rbtdrt_poll_forced_503),
     rbtcee_case!(rbtdrt_poll_ended_failure),
+    rbtcee_case!(rbtdrt_guard_founds),
+    rbtcee_case!(rbtdrt_guard_takes_up),
+    rbtcee_case!(rbtdrt_guard_refuses_unmarked),
     rbtcee_case!(rbtdrt_marshal_zero_wrong_tree),
     rbtcee_case!(rbtdrt_marshal_feign_off_probe),
     rbtcee_case!(rbtdrt_marshal_feign_remote), //
 ];
 
 /// credless: a reveille member. Its three tabtarget launches are the marshal
-/// doors, each guarded; the poll's seam rides a direct-kindle child, never a
-/// launch.
+/// doors, each guarded; the poll's seam and the pool guard's verb ride
+/// direct-kindle children, never a launch.
 pub static RBTDRT_FIXTURE_PUBLISH_PATH: rbtcee_Fixture = rbtcee_Fixture {
     name: RBTDRT_NAME_PUBLISH_PATH,
     disposition: rbtcee_Disposition::Independent,
