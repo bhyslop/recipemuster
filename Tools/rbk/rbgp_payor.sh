@@ -1099,7 +1099,7 @@ rbgp_install() {
   buc_doc_brief "Install Payor OAuth credentials from client JSON file following RBAGS specification"
   buc_doc_param "oauth_json_file" "Path to downloaded OAuth client JSON file from establish procedure"
   buc_doc_lines "REQUIREMENT: OAuth consent-screen audience must be Internal (instaurate gates it)"
-  buc_doc_lines "            (nothing need be enabled on the Payor project by hand: instaurate enables its APIs)"
+  buc_doc_lines "            (nothing need be enabled on the Payor project by hand)"
   buc_doc_lines "REQUIREMENT: RBRP_BILLING_ACCOUNT_ID must be set in environment"
   buc_doc_shown || return 0
 
