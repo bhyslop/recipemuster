@@ -56,7 +56,6 @@ zrbgg_kindle() {
 
   # Infix values for HTTP operations
   readonly ZRBGG_INFIX_PROJECT_INFO="project_info"
-  readonly ZRBGG_INFIX_API_CHECK="api_checking"
   readonly ZRBGG_INFIX_BUCKET_CREATE="bucket_create"
   readonly ZRBGG_INFIX_BUCKET_DELETE="bucket_delete"
   readonly ZRBGG_INFIX_BUCKET_LIST="bucket_list"
@@ -75,53 +74,6 @@ zrbgg_sentinel() {
 
 ######################################################################
 ######################################################################
-# Capture: list required services that are NOT enabled (blank = all enabled)
-zrbgg_required_apis_missing_capture() {
-  zrbgg_sentinel
-
-  local zSECRET_token="${1:-}"
-  test -n "${zSECRET_token}" || return 1
-
-  local z_missing=""
-  local z_api=""
-  local z_service=""
-  local z_infix=""
-  local z_state=""
-  local z_code=""
-
-  for z_api in                       \
-    "${RBGC_API_SU_VERIFY_CRM}"      \
-    "${RBGC_API_SU_VERIFY_GAR}"      \
-    "${RBGC_API_SU_VERIFY_IAM}"      \
-    "${RBGC_API_SU_VERIFY_BUILD}"    \
-    "${RBGC_API_SU_VERIFY_ANALYSIS}" \
-    "${RBGC_API_SU_VERIFY_STORAGE}"
-  do
-    z_service="${z_api##*/}"
-    z_infix="${ZRBGG_INFIX_API_CHECK}_${z_service}"
-
-    rbuh_json "GET" "${z_api}" "${zSECRET_token}" "${z_infix}" || return 1
-
-    buc_log_args 'If we cannot even read an HTTP code file, that is a processing failure.'
-    local z_code_status=0
-    z_code=$(rbuh_code_capture "${z_infix}") || z_code_status=$?
-    test "${z_code_status}" -eq 0 || z_code=""
-    test -n "${z_code}" || return 1
-
-    if test "${z_code}" = "200"; then
-      local z_state_status=0
-      z_state=$(rbuh_json_field_capture "${z_infix}" ".state") || z_state_status=$?
-      test "${z_state_status}" -eq 0 || z_state=""
-      test "${z_state}" = "ENABLED" || z_missing="${z_missing} ${z_service}"
-    else
-      buc_log_args 'Any non-200 (403/404/5xx/etc) => treat as NOT enabled'
-      z_missing="${z_missing} ${z_service}"
-    fi
-  done
-
-  printf '%s' "${z_missing# }"
-}
-
 zrbgg_create_gcs_bucket() {
   zrbgg_sentinel
 
