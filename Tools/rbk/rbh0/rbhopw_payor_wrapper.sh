@@ -157,9 +157,23 @@ rbho_payor_handbook() {
   buh_line "    RBRW_SESSION_DURATION, alongside the RBRW_ORG_ID from Step 1. This"
   buh_line "    command founds the pool from all three (ensure-exists)."
   buh_e
+  buh_line "The pool is your organization's lasting identity for ${RBYC_RECIPE_BOTTLE}."
+  buh_line "It is founded once and outlives any payor project: never point"
+  buh_line "RBRW_WORKFORCE_POOL_ID at a pool used for anything else."
+  buh_e
   buh_line "An organization holds one ${RBYC_MANOR}. If yours already holds one, set"
-  buh_line "RBRW_WORKFORCE_POOL_ID to the ID of the pool it stands on: this command"
-  buh_line "adopts that pool, and refuses to found a second under any other ID."
+  buh_line "RBRW_WORKFORCE_POOL_ID to the ID of the pool it stands on: this command takes"
+  buh_line "up that pool, and refuses to found a second under any other ID. It takes up"
+  buh_line "only a pool ${RBYC_RECIPE_BOTTLE} founded: any other standing at the ID is"
+  buh_line "refused, and the remedy is a free ID. Its closing report says which it did,"
+  buh_line "founded a pool or took one up."
+  buh_e
+  buh_line "Replacing the payor project costs you the terrier, which says who holds what."
+  buh_line "The terrier bucket goes with the payor project, and with it the muniment of every"
+  buh_line "admission and every ${RBYC_DEPOT}'s folder, and so does the OAuth client; under a"
+  buh_line "new payor project this command founds a fresh, empty terrier bucket. The pool"
+  buh_line "lives on, and each admission's grants, standing in the depot projects, live on"
+  buh_line "too, while the muniment saying who holds them does not."
   buh_e
   buh_line "Safe to re-run at any time:"
   buh_e

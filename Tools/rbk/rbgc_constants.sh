@@ -303,11 +303,11 @@ zrbgc_kindle() {
   readonly RBGC_STATE_DELETED="DELETED"
   readonly RBGC_STATE_UNSPECIFIED="STATE_UNSPECIFIED"
 
-  # Recipe Bottle marker written into the manor workforce pool's `description` at
-  # founding. The manor-setup finisher (rbgp_manor_instaurate) filters workforcePools.list
-  # on this exact string to isolate RB-marked pools under the org for its list-and-match
-  # drift guard, and affiance writes it at pool creation — both MUST reference this one
-  # home, or the finisher's filter and affiance's marker silently diverge.
+  # Recipe Bottle marker, the manor workforce pool's `description`, written once, when the
+  # manor-setup finisher (rbgp_manor_instaurate) founds the pool; affiance founds no pool
+  # and writes no marker. The finisher takes up only a pool carrying this exact string, and
+  # recognizes the manor's pool by it among the org's others in its list-and-match drift
+  # guard. The value never changes: every standing Recipe Bottle pool carries it.
   readonly RBGC_WORKFORCE_POOL_MARKER="Recipe Bottle manor federation pool"
 
   # DisplayName anchor used across depot-creation sites (depot project,

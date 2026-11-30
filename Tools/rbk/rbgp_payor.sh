@@ -1866,11 +1866,12 @@ rbgp_manor_raze() {
 # billing linkage — the two steps that need the payor credential), then founds three
 # things: the org-level workforcePoolAdmin grant (spike F1), the ONE workforce pool
 # (via a list-and-match drift guard, never a bare get-by-id — a drifted
-# RBRW_WORKFORCE_POOL_ID must surface, not silently spawn a
-# second empty pool), and the terrier bucket (manor-grain, in the payor project). The
-# depot-grain polity folder + grain IAM are founded at depot levy, not here. Ensure-
-# exists throughout — created when absent, reconciled when present, NEVER deleted
-# (clearing the ground is manor_raze). Reads the pool from RBRW and the bucket region
+# RBRW_WORKFORCE_POOL_ID must surface, not silently spawn a second empty pool; a
+# standing pool is taken up only where it carries the founding marker, and the
+# closing banner says which it did), and the terrier bucket (manor-grain, in the
+# payor project). The depot-grain polity folder + grain IAM are founded at depot
+# levy, not here. Ensure-exists throughout — created when absent, reconciled when
+# present, NEVER deleted (clearing the ground is manor_raze). Reads the pool from RBRW and the bucket region
 # from RBRD (enforced by the caller's furnish); RBRP supplies the payor project and
 # operator email.
 rbgp_manor_instaurate() {
@@ -1984,16 +1985,16 @@ rbgp_manor_instaurate() {
 
   # === Ensure the manor workforce pool via LIST-AND-MATCH (drift guard) ===
   # Page workforcePools.list under the org with showDeleted=true (so a soft-deleted
-  # pool squatting the id is visible as drift, never a silent create-over). The pool
-  # AT the expected id (RBRW_WORKFORCE_POOL_ID) is ours by COORDINATE — matched by id
-  # regardless of its description, so a pool predating the marker convention (a spike or
-  # hand-created pool) is recognized and reconciled, never create-over'd. The RB marker
-  # (description == the founding marker) is only how we recognize OUR pool among
-  # unrelated org pools for the DIFFERENT-id drift check. Then: expected-id + live ->
-  # reconcile sessionDuration and backfill the marker; expected-id + DELETED -> refuse
-  # (squatting, coordinate drift); a live RB-marked pool at a DIFFERENT id -> refuse
-  # (coordinate drift); none -> create. A bare get-by-id would silently found a second
-  # empty pool the moment RBRW_WORKFORCE_POOL_ID drifted — that is the guard's purpose.
+  # pool squatting the id is visible as drift, never a silent create-over). The marker
+  # (description == the founding marker) is the one sign a pool was founded here, so it
+  # decides twice: at the expected id (RBRW_WORKFORCE_POOL_ID) it parts the manor's own
+  # pool from any other standing there, and at any other id it recognizes the
+  # manor's pool among unrelated org pools. Then: expected-id + DELETED -> refuse
+  # (squatting, coordinate drift), marked or not; expected-id + live + marked -> take it
+  # up, reconciling sessionDuration; expected-id + live + unmarked -> refuse; a live
+  # marked pool at a DIFFERENT id -> refuse (coordinate drift); none -> found. A bare
+  # get-by-id would silently found a second empty pool the moment
+  # RBRW_WORKFORCE_POOL_ID drifted — that is the guard's purpose.
   buc_step 'Ensure workforce identity pool (list-and-match drift guard)'
   local z_org_enc=""
   z_org_enc=$(rbuh_urlencode_capture "${z_org}") || buc_die_now "Failed to URL-encode org parent"
@@ -2016,7 +2017,7 @@ rbgp_manor_instaurate() {
   local z_expected_session=""
   local z_expected_desc=""
   local z_other_live_id=""
-  local z_mask=""
+  local z_pool_outcome=""
 
   while :; do
     z_url="${z_pools_base}?parent=${z_org_enc}&showDeleted=true"
@@ -2056,16 +2057,15 @@ rbgp_manor_instaurate() {
       z_p_desc=$(rbuh_json_field_capture "${z_infix}" ".workforcePools[${z_index}].description // \"\"") || z_p_desc_status=$?
       test "${z_p_desc_status}" -eq 0 || z_p_desc=""
       if test "${z_p_id}" = "${z_pool_id}"; then
-        # The pool at the expected id is OURS by coordinate — matched by id, not marker,
-        # so a pool predating the marker convention still counts and is never
-        # created over.
+        # The pool at the expected id, whatever its marker — judged once the listing is
+        # read through, and never created over.
         z_expected_state="${z_p_state}"
         z_expected_session="${z_p_session}"
         z_expected_desc="${z_p_desc}"
       elif test -n "${z_p_id}" && test "${z_p_desc}" = "${RBGC_WORKFORCE_POOL_MARKER}" \
            && test "${z_p_state}" != "${RBGC_STATE_DELETED}" && test -z "${z_other_live_id}"; then
-        # A live RB-marked pool at a DIFFERENT id — the marker recognizes OUR pool among
-        # unrelated org pools for the drift check.
+        # A live RB-marked pool at a DIFFERENT id — the marker recognizes the manor's
+        # pool among unrelated org pools for the drift check.
         z_other_live_id="${z_p_id}"
       fi
       z_index=$((z_index + 1))
@@ -2083,37 +2083,33 @@ rbgp_manor_instaurate() {
   done
 
   if test -n "${z_expected_state}"; then
-    # An RB-marked pool stands at the expected id.
+    # A pool stands at the expected id.
     if test "${z_expected_state}" = "${RBGC_STATE_DELETED}"; then
       buc_warn "Workforce pool ${z_pool_id} is soft-deleted (state DELETED) — squatting its id through the ~30-day purge window"
       buc_info "The finisher never resurrects a dissolved pool (ensure-exists, never undelete). Set a free RBRW_WORKFORCE_POOL_ID and re-run, or wait for purge."
       buc_die_now "Workforce pool ${z_pool_id} soft-deleted — coordinate drift, refusing to found a second pool"
     fi
-    # Live at the expected id -> ours. Reconcile session-duration (config drives cloud)
-    # and backfill the RB marker if this pool predates the convention, both in one
-    # non-destructive PATCH whose updateMask names only the fields that actually differ.
-    z_mask=""
-    test "${z_expected_session}" = "${RBRW_SESSION_DURATION}" || z_mask="sessionDuration"
     if test "${z_expected_desc}" != "${RBGC_WORKFORCE_POOL_MARKER}"; then
-      if test -n "${z_mask}"; then
-        z_mask="${z_mask},description"
-      else
-        z_mask="description"
-      fi
+      buc_warn "Workforce pool ${z_pool_id} was not founded by Recipe ${RBCG_BOTTLE_BASE_LETTRINE}: its description does not carry the founding marker"
+      buc_info "The finisher never takes up a pool Recipe ${RBCG_BOTTLE_BASE_LETTRINE} did not found. Set RBRW_WORKFORCE_POOL_ID to a free id, commit, and re-run."
+      buc_die_now "Workforce pool ${z_pool_id} unmarked — refusing to take it up"
     fi
-    if test -z "${z_mask}"; then
+    # Live and marked at the expected id -> taken up. Reconcile session-duration (config
+    # drives cloud) in a non-destructive PATCH, and only where it differs.
+    if test "${z_expected_session}" = "${RBRW_SESSION_DURATION}"; then
       buc_info "Workforce pool ${z_pool_id} present (state ${z_expected_state}, session ${z_expected_session}) — already conformant, leaving in place"
+      z_pool_outcome="took up standing workforce pool ${z_pool_id} under ${z_org}, already conformant"
     else
-      buc_step "Reconcile pool ${z_pool_id} (updateMask=${z_mask})"
+      buc_step "Reconcile pool ${z_pool_id} (updateMask=sessionDuration)"
       local -r z_patch_body="${BURD_TEMP_DIR}/rbgp_instaurate_pool_patch.json"
       jq -n \
         --arg sessionDuration "${RBRW_SESSION_DURATION}" \
-        --arg description     "${RBGC_WORKFORCE_POOL_MARKER}" \
-        '{ sessionDuration: $sessionDuration, description: $description }' > "${z_patch_body}" \
+        '{ sessionDuration: $sessionDuration }' > "${z_patch_body}" \
         || buc_die_now "Failed to build workforce pool patch body"
-      rbuh_json "PATCH" "${z_pool_url}?updateMask=${z_mask}" "${zSECRET_token}" "instaurate_pool_patch" "${z_patch_body}"
+      rbuh_json "PATCH" "${z_pool_url}?updateMask=sessionDuration" "${zSECRET_token}" "instaurate_pool_patch" "${z_patch_body}"
       rbuh_require_ok "Reconcile pool" "instaurate_pool_patch"
-      buc_info "Workforce pool ${z_pool_id} reconciled (updateMask=${z_mask})"
+      buc_info "Workforce pool ${z_pool_id} reconciled (updateMask=sessionDuration)"
+      z_pool_outcome="took up standing workforce pool ${z_pool_id} under ${z_org}, its session duration reconciled to ${RBRW_SESSION_DURATION}"
     fi
   elif test -n "${z_other_live_id}"; then
     # A live RB pool stands under a different id — refuse rather than found a second.
@@ -2149,6 +2145,7 @@ rbgp_manor_instaurate() {
       "${RBGC_EVENTUAL_CONSISTENCY_SEC}" \
       "${RBGC_MAX_CONSISTENCY_SEC}"
     buc_info "Workforce pool ${z_pool_id} created under ${z_org}"
+    z_pool_outcome="founded workforce pool ${z_pool_id} under ${z_org}"
   fi
 
   # === Ensure the terrier bucket (manor-grain, in the payor project) ===
@@ -2157,8 +2154,8 @@ rbgp_manor_instaurate() {
   buc_step "Ensure terrier bucket ${RBGP_TERRIER_BUCKET} in payor project ${RBRP_PAYOR_PROJECT_ID}"
   rbgb_bucket_ensure "${zSECRET_token}" "${RBRP_PAYOR_PROJECT_ID}" "${RBGP_TERRIER_BUCKET}" "${RBRD_GCP_REGION}"
 
-  buc_step 'Manor instaurated'
-  buc_success "Manor instaurated: workforce pool ${z_pool_id} under ${z_org}, terrier bucket ${RBGP_TERRIER_BUCKET}"
+  buc_step "Manor ${RBCG_MANOR_INSTAURATE_PAST}"
+  buc_success "Manor ${RBCG_MANOR_INSTAURATE_PAST}: ${z_pool_outcome}; terrier bucket ${RBGP_TERRIER_BUCKET}"
   buc_info "A foedus is now affianceable under the standing pool (rbw-mA); raze (rbw-mR) is the inverse teardown"
 }
 
