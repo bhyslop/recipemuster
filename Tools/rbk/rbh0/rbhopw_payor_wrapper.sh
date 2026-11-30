@@ -131,8 +131,9 @@ rbho_payor_handbook() {
   buh_e
   buh_tt  "  " "${RBZ_PAYOR_INSTALL}" "" " «secrets-dir»/client_secrets/client_secret_*.json"
   buh_e
-  buh_line "This walks you through the OAuth authorization flow and stores"
-  buh_line "the credential securely."
+  buh_line "This walks you through the OAuth authorization flow, stores the"
+  buh_line "credential securely, and checks that it reaches your payor project."
+  buh_line "You enable no API by hand for it: Step 5 does that."
   buh_e
   buh_line "The glob assumes one client_secret_*.json in the durable home. If"
   buh_line "more than one exists (e.g. after rotating a compromised secret),"

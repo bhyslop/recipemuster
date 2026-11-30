@@ -1099,7 +1099,7 @@ rbgp_install() {
   buc_doc_brief "Install Payor OAuth credentials from client JSON file following RBAGS specification"
   buc_doc_param "oauth_json_file" "Path to downloaded OAuth client JSON file from establish procedure"
   buc_doc_lines "REQUIREMENT: OAuth consent-screen audience must be Internal (instaurate gates it)"
-  buc_doc_lines "            and the Payor project must have required APIs enabled"
+  buc_doc_lines "            (nothing need be enabled on the Payor project by hand)"
   buc_doc_lines "REQUIREMENT: RBRP_BILLING_ACCOUNT_ID must be set in environment"
   buc_doc_shown || return 0
 
@@ -1272,14 +1272,15 @@ rbgp_install() {
   test -n "${z_operator_email}" || buc_die_now "Userinfo response missing email"
   buc_info "Operator email: ${z_operator_email}"
 
+  # Asked of Service Usage, which Google enables on every project made at the
+  # console: the project is its own token's quota project, and the instaurate
+  # that enables its other APIs runs after this. An answer proves what the
+  # refresh and the userinfo read do not: that the cloud-platform scope was
+  # granted at consent, and that the authorized account reaches this project.
   buc_step 'Verify payor project access'
-  local -r z_project_info_url="${RBGC_API_ROOT_CRM}${RBGC_CRM_V1}/projects/${z_project_id}"
-  rbuh_json "GET" "${z_project_info_url}" "${zSECRET_access_token}" "payor_verify" 
+  local -r z_service_url="${RBGC_API_ROOT_SERVICEUSAGE}${RBGC_SERVICEUSAGE_V1}/projects/${z_project_id}${RBGC_SERVICEUSAGE_PATH_SERVICES}/serviceusage.googleapis.com"
+  rbuh_json "GET" "${z_service_url}" "${zSECRET_access_token}" "payor_verify"
   rbuh_require_ok "Verify payor project" "payor_verify"
-  
-  local z_project_state
-  z_project_state=$(rbuh_json_field_capture "payor_verify" '.lifecycleState') || buc_die_now "Failed to get project state"
-  test "${z_project_state}" = "${RBGC_STATE_ACTIVE}" || buc_die_now "Payor project is not ACTIVE (state: ${z_project_state})"
 
   buc_success "Payor OAuth installation completed successfully"
   buc_info "Credentials stored: ${z_rbro_file}"
