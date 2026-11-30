@@ -2882,7 +2882,7 @@ rbgp_depot_unmake() {
 
   if test "${z_project_id}" = "${RBDC_DEPOT_PROJECT_ID}"; then
     buc_warn "Refusing to unmake the live RBRD-selected depot: ${z_project_id}"
-    buc_info "Recovery: rename RBRD_DEPOT_MONIKER in rbrd.env, or run rbw-MZ to zero regime, then retry."
+    buc_info "Recovery: rename RBRD_DEPOT_MONIKER in ${RBCC_rbrd_file} and retry, setting it back after if this tree must stand as committed; or run this from another tree that holds the same payor sign-in and whose settings name another depot."
     buc_die_now "Live depot cannot be unmade — would orphan local regime state"
   fi
 

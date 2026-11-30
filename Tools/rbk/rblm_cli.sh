@@ -530,8 +530,9 @@ rblm_voorloper_leftovers() {
     return 0
   fi
   if test "${z_ask_status}" -eq "${BUBG_BARRED_PSEPHOS}"; then
-    buc_warn "Something stands: the depots named above stand under this tree's cloud prefix — ${RBCG_DEPOT_UNMAKE_BASE} each, then ask again:"
+    buc_warn "Something stands: the depots named above stand under this tree's cloud prefix — ${RBCG_DEPOT_UNMAKE_BASE} each by its project ID, then ask again:"
     buc_tabtarget "${RBZ_UNMAKE_DEPOT}" "<depot-project-id>"
+    buc_warn "That door refuses the one depot this tree's own settings name. For that one, rename RBRD_DEPOT_MONIKER in ${RBCC_rbrd_file}, ${RBCG_DEPOT_UNMAKE_BASE} the depot by its project ID, then set the moniker back so this tree stands as committed"
     return "${BUBG_BARRED_PSEPHOS}"
   fi
   buc_die_now "Could not ask: a payor credential stands at ${z_credential}, and the payor's ask ended with exit ${z_ask_status}, so this door does not answer that nothing stands"
