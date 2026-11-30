@@ -40,8 +40,8 @@ rbhpo_organization() {
   buh_line     "Everything here is Google-side, human-only console work; the one value it yields"
   buh_line     "is the organization's numeric ID, which becomes RBRW_ORG_ID."
   buh_e
-  buh_line     "SKIP THIS WHOLE GUIDE if you already administer a GCP organization — read its"
-  buh_line     "numeric ID from step 4 and record it (step 5)."
+  buh_line     "If you already administer a GCP organization, do only the steps that read and"
+  buh_line     "save the organization's numeric ID: steps 4 and 5."
   buh_e
   buh_section  "Key:"
   buym_ui_yawp "precise words you see on the web page."; local -r z_ui_key_words="${z_buym_yelp}"
