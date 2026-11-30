@@ -1161,7 +1161,7 @@ rbgp_install() {
     buym_ui_yawp "${RBRP_OPERATOR_EMAIL:-}"; local -r z_yelp_operator_email="${z_buym_yelp}"
     buh_line "  1. ${z_yelp_choose} - Select ${z_yelp_operator_email}, the RBRP_OPERATOR_EMAIL of ${RBCC_rbrp_file}"
   else
-    buh_line "  1. ${z_yelp_choose} - Select the Google account the establish guide's step 8 had you record"
+    buh_line "  1. ${z_yelp_choose} - Select the Google account the establish guide's step 8 had you save"
   fi
   buym_ui_yawp "Sign in to Recipe Bottle Payor"; local -r z_yelp_signin="${z_buym_yelp}"
   buym_ui_yawp "Continue"; local -r z_yelp_continue="${z_buym_yelp}"
