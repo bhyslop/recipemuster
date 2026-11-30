@@ -2640,6 +2640,33 @@ pub const RBTGEB_TERRIER_REHEARSE_NOMINALIZATION_VERSAL: &str = rbtgeb_terrier_r
 macro_rules! rbtgeb_terrier_rehearse_nominalization_lettrine { () => { "Rehearsal" }; }
 pub(crate) use rbtgeb_terrier_rehearse_nominalization_lettrine;
 pub const RBTGEB_TERRIER_REHEARSE_NOMINALIZATION_LETTRINE: &str = rbtgeb_terrier_rehearse_nominalization_lettrine!();
+macro_rules! rbtgeb_adyton_base { () => { "adyton" }; }
+pub(crate) use rbtgeb_adyton_base;
+pub const RBTGEB_ADYTON_BASE: &str = rbtgeb_adyton_base!();
+macro_rules! rbtgeb_adyton_base_versal { () => { "ADYTON" }; }
+pub(crate) use rbtgeb_adyton_base_versal;
+pub const RBTGEB_ADYTON_BASE_VERSAL: &str = rbtgeb_adyton_base_versal!();
+macro_rules! rbtgeb_adyton_base_lettrine { () => { "Adyton" }; }
+pub(crate) use rbtgeb_adyton_base_lettrine;
+pub const RBTGEB_ADYTON_BASE_LETTRINE: &str = rbtgeb_adyton_base_lettrine!();
+macro_rules! rbtgeb_adyton_plural { () => { "adyta" }; }
+pub(crate) use rbtgeb_adyton_plural;
+pub const RBTGEB_ADYTON_PLURAL: &str = rbtgeb_adyton_plural!();
+macro_rules! rbtgeb_adyton_plural_versal { () => { "ADYTA" }; }
+pub(crate) use rbtgeb_adyton_plural_versal;
+pub const RBTGEB_ADYTON_PLURAL_VERSAL: &str = rbtgeb_adyton_plural_versal!();
+macro_rules! rbtgeb_adyton_plural_lettrine { () => { "Adyta" }; }
+pub(crate) use rbtgeb_adyton_plural_lettrine;
+pub const RBTGEB_ADYTON_PLURAL_LETTRINE: &str = rbtgeb_adyton_plural_lettrine!();
+macro_rules! rbtgeb_adyton_possessive { () => { "adyton's" }; }
+pub(crate) use rbtgeb_adyton_possessive;
+pub const RBTGEB_ADYTON_POSSESSIVE: &str = rbtgeb_adyton_possessive!();
+macro_rules! rbtgeb_adyton_possessive_versal { () => { "ADYTON'S" }; }
+pub(crate) use rbtgeb_adyton_possessive_versal;
+pub const RBTGEB_ADYTON_POSSESSIVE_VERSAL: &str = rbtgeb_adyton_possessive_versal!();
+macro_rules! rbtgeb_adyton_possessive_lettrine { () => { "Adyton's" }; }
+pub(crate) use rbtgeb_adyton_possessive_lettrine;
+pub const RBTGEB_ADYTON_POSSESSIVE_LETTRINE: &str = rbtgeb_adyton_possessive_lettrine!();
 macro_rules! rbtgeb_agora_base { () => { "agora" }; }
 pub(crate) use rbtgeb_agora_base;
 pub const RBTGEB_AGORA_BASE: &str = rbtgeb_agora_base!();
@@ -2721,6 +2748,33 @@ pub const RBTGEB_DOCIMASY_POSSESSIVE_VERSAL: &str = rbtgeb_docimasy_possessive_v
 macro_rules! rbtgeb_docimasy_possessive_lettrine { () => { "Docimasy's" }; }
 pub(crate) use rbtgeb_docimasy_possessive_lettrine;
 pub const RBTGEB_DOCIMASY_POSSESSIVE_LETTRINE: &str = rbtgeb_docimasy_possessive_lettrine!();
+macro_rules! rbtgeb_ephebeia_base { () => { "ephebeia" }; }
+pub(crate) use rbtgeb_ephebeia_base;
+pub const RBTGEB_EPHEBEIA_BASE: &str = rbtgeb_ephebeia_base!();
+macro_rules! rbtgeb_ephebeia_base_versal { () => { "EPHEBEIA" }; }
+pub(crate) use rbtgeb_ephebeia_base_versal;
+pub const RBTGEB_EPHEBEIA_BASE_VERSAL: &str = rbtgeb_ephebeia_base_versal!();
+macro_rules! rbtgeb_ephebeia_base_lettrine { () => { "Ephebeia" }; }
+pub(crate) use rbtgeb_ephebeia_base_lettrine;
+pub const RBTGEB_EPHEBEIA_BASE_LETTRINE: &str = rbtgeb_ephebeia_base_lettrine!();
+macro_rules! rbtgeb_ephebeia_plural { () => { "ephebeiai" }; }
+pub(crate) use rbtgeb_ephebeia_plural;
+pub const RBTGEB_EPHEBEIA_PLURAL: &str = rbtgeb_ephebeia_plural!();
+macro_rules! rbtgeb_ephebeia_plural_versal { () => { "EPHEBEIAI" }; }
+pub(crate) use rbtgeb_ephebeia_plural_versal;
+pub const RBTGEB_EPHEBEIA_PLURAL_VERSAL: &str = rbtgeb_ephebeia_plural_versal!();
+macro_rules! rbtgeb_ephebeia_plural_lettrine { () => { "Ephebeiai" }; }
+pub(crate) use rbtgeb_ephebeia_plural_lettrine;
+pub const RBTGEB_EPHEBEIA_PLURAL_LETTRINE: &str = rbtgeb_ephebeia_plural_lettrine!();
+macro_rules! rbtgeb_ephebeia_possessive { () => { "ephebeia's" }; }
+pub(crate) use rbtgeb_ephebeia_possessive;
+pub const RBTGEB_EPHEBEIA_POSSESSIVE: &str = rbtgeb_ephebeia_possessive!();
+macro_rules! rbtgeb_ephebeia_possessive_versal { () => { "EPHEBEIA'S" }; }
+pub(crate) use rbtgeb_ephebeia_possessive_versal;
+pub const RBTGEB_EPHEBEIA_POSSESSIVE_VERSAL: &str = rbtgeb_ephebeia_possessive_versal!();
+macro_rules! rbtgeb_ephebeia_possessive_lettrine { () => { "Ephebeia's" }; }
+pub(crate) use rbtgeb_ephebeia_possessive_lettrine;
+pub const RBTGEB_EPHEBEIA_POSSESSIVE_LETTRINE: &str = rbtgeb_ephebeia_possessive_lettrine!();
 macro_rules! rbtgeb_essai_base { () => { "essai" }; }
 pub(crate) use rbtgeb_essai_base;
 pub const RBTGEB_ESSAI_BASE: &str = rbtgeb_essai_base!();
@@ -2748,6 +2802,33 @@ pub const RBTGEB_ESSAI_POSSESSIVE_VERSAL: &str = rbtgeb_essai_possessive_versal!
 macro_rules! rbtgeb_essai_possessive_lettrine { () => { "Essai's" }; }
 pub(crate) use rbtgeb_essai_possessive_lettrine;
 pub const RBTGEB_ESSAI_POSSESSIVE_LETTRINE: &str = rbtgeb_essai_possessive_lettrine!();
+macro_rules! rbtgeb_exedra_base { () => { "exedra" }; }
+pub(crate) use rbtgeb_exedra_base;
+pub const RBTGEB_EXEDRA_BASE: &str = rbtgeb_exedra_base!();
+macro_rules! rbtgeb_exedra_base_versal { () => { "EXEDRA" }; }
+pub(crate) use rbtgeb_exedra_base_versal;
+pub const RBTGEB_EXEDRA_BASE_VERSAL: &str = rbtgeb_exedra_base_versal!();
+macro_rules! rbtgeb_exedra_base_lettrine { () => { "Exedra" }; }
+pub(crate) use rbtgeb_exedra_base_lettrine;
+pub const RBTGEB_EXEDRA_BASE_LETTRINE: &str = rbtgeb_exedra_base_lettrine!();
+macro_rules! rbtgeb_exedra_plural { () => { "exedrae" }; }
+pub(crate) use rbtgeb_exedra_plural;
+pub const RBTGEB_EXEDRA_PLURAL: &str = rbtgeb_exedra_plural!();
+macro_rules! rbtgeb_exedra_plural_versal { () => { "EXEDRAE" }; }
+pub(crate) use rbtgeb_exedra_plural_versal;
+pub const RBTGEB_EXEDRA_PLURAL_VERSAL: &str = rbtgeb_exedra_plural_versal!();
+macro_rules! rbtgeb_exedra_plural_lettrine { () => { "Exedrae" }; }
+pub(crate) use rbtgeb_exedra_plural_lettrine;
+pub const RBTGEB_EXEDRA_PLURAL_LETTRINE: &str = rbtgeb_exedra_plural_lettrine!();
+macro_rules! rbtgeb_exedra_possessive { () => { "exedra's" }; }
+pub(crate) use rbtgeb_exedra_possessive;
+pub const RBTGEB_EXEDRA_POSSESSIVE: &str = rbtgeb_exedra_possessive!();
+macro_rules! rbtgeb_exedra_possessive_versal { () => { "EXEDRA'S" }; }
+pub(crate) use rbtgeb_exedra_possessive_versal;
+pub const RBTGEB_EXEDRA_POSSESSIVE_VERSAL: &str = rbtgeb_exedra_possessive_versal!();
+macro_rules! rbtgeb_exedra_possessive_lettrine { () => { "Exedra's" }; }
+pub(crate) use rbtgeb_exedra_possessive_lettrine;
+pub const RBTGEB_EXEDRA_POSSESSIVE_LETTRINE: &str = rbtgeb_exedra_possessive_lettrine!();
 macro_rules! rbtgeb_harbinger_base { () => { "harbinger" }; }
 pub(crate) use rbtgeb_harbinger_base;
 pub const RBTGEB_HARBINGER_BASE: &str = rbtgeb_harbinger_base!();
