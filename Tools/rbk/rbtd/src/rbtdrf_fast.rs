@@ -2424,7 +2424,13 @@ fn rbtdrf_gm_stage(scratch: &Path, remote_url: Option<&str>) -> Result<(), Strin
     zrbtchf_kc_git(scratch, &["config", "--local", "commit.gpgsign", "false"])?;
     zrbtchf_kc_git(
         scratch,
-        &["commit", "--quiet", "--allow-empty", "--message", "baseline"],
+        &[
+            "commit",
+            "--quiet",
+            "--allow-empty",
+            "--message",
+            "baseline",
+        ],
     )?;
     if let Some(url) = remote_url {
         zrbtchf_kc_git(scratch, &["remote", "add", "origin", url])?;
