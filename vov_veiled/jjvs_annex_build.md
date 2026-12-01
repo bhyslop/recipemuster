@@ -11,7 +11,6 @@ Walk that track from its first line to its last step, "The pattern", and stop th
 Other documents stand in the clone — the other tracks, the guides other commands print, and the project's code and configuration files beyond those a direction names — and are left unopened, as a newcomer might not think to open them.
 
 The ground this walk stands on: the first-cloud-build walk on this same clone left what this track assumes: the depot it built in, the attendant's own user wearing the director and retriever Mantles in it, the build tools' Lode captured and its Touchmark written into the settings of every Vessel, the PlantUML Vessel among them, and every change committed.
-That walk removed the Sentry Hallmark it built from the depot, by the Abjure its track ends on, so where this track offers to Mitre a Sentry already standing in the depot, there is none to name: take the track's primary road, the Kludge, and say so where you meet the choice.
 Other walks may have run on this clone, and this walk uses nothing they left.
 In the pluml Nameplate, the Sentry and Bottle Hallmark fields stand blank, as the clone shipped them.
 Docker stands installed and running on this machine, and no pluml Crucible stands Charged on it, from this clone or from any other.
@@ -37,7 +36,8 @@ Once you have walked the track to its end and the act above is done, confirm eac
 - `tt/rbw-as.EspySederunt.sh` reports a Sederunt standing, with runway left.
 - `RBRN_SENTRY_HALLMARK` in `rbmm_moorings/rben_pluml/rbrn.env` reads the Hallmark the Kludge of the Sentry printed, and `RBRN_BOTTLE_HALLMARK` there reads the Hallmark the Ordain printed.
 - `git status --short`, run in the clone, prints nothing: every change the track had you make stands committed.
-- `tt/rbw-ft.RetrieverTalliesHallmarks.sh` lists the Hallmark the Ordain printed as vouched: quote what it shows of that Hallmark's verdict, beside the track's "digest-pin".
+- `tt/rbw-ft.RetrieverTalliesHallmarks.sh` lists the Hallmark the Ordain printed as vouched.
+- The Compact Plumb the track gives of that Hallmark: quote the method and the verdict it shows, beside those the track says it reads.
 - The diagram you rendered at `http://localhost:8001` while the Crucible stood: say what you gave the page and what it showed.
 - `docker ps` lists no container whose name begins `rb-pluml-`.
 - Name to the attendant what this walk left outside the clone, since no check of the clone asks after any of it and each is theirs to account for by hand: the Sentry image the Kludge built and the PlantUML images the Charge pulled into this machine's Docker.

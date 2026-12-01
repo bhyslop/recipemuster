@@ -24,7 +24,7 @@ Where it takes up a standing pool whose session duration differs from the one th
 
 ### The browser window
 
-A browser window on a profile of its own, signed in to Google as the block's "Google account", the account that administers the attendant's organization, and to the Microsoft Entra admin center, at `https://entra.microsoft.com/`, as the block's "Microsoft Entra administrator", the tenant's administrator, and to no other account.
+A browser window on a profile of its own, signed in to Google Cloud, at `https://console.cloud.google.com/`, as the block's "Google account", the account that administers the attendant's organization, and to the Microsoft Entra admin center, at `https://entra.microsoft.com/`, as the block's "Microsoft Entra administrator", the tenant's administrator, and to no other account.
 The profile is the browser profile named `rbvp_mystagogue`, so the window's profile badge should read that name.
 You read the console in it yourself, save the acts below.
 
