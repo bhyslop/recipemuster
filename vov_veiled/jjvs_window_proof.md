@@ -21,6 +21,8 @@ The project's clone stands beside the folder you start in, and every document in
    Hover over the account picture at the top right of the page: its tooltip names the account signed in, by its name and its address.
    Then read the line that begins `You're working in`, which names the organization and the project, and the Project ID the page shows.
    Where a dialog welcoming the account by name stands over the page instead, it carries the account's name and address: read them there, and tick nothing and accept nothing in it.
+   Where a notice titled `Project scheduled for deletion` stands over the page instead, the console has opened on a project awaiting deletion, and the account picture shows no tooltip while it stands: read the Project ID the notice names, close the notice by its own button, and touch nothing else in it.
+   The console may then open another project, or a page asking you to choose one; choose none, open `https://console.cloud.google.com/` again in the same tab, and read the page it opens as above, whatever project it is working in.
 3. Open the Microsoft Entra admin center, at `https://entra.microsoft.com/`, in a tab of your own; a tab you already hold open there serves.
    Read the page's account button without hovering over it.
    Read the whole address signed in from the button's label, the name the page gives the button for screen readers.
@@ -50,6 +52,6 @@ Reserved to the attendant at the window, proving identity — signing in to the 
 Once you have walked the three directions, confirm each of these at the window, changing nothing, and report what each showed:
 
 - Your Wikipedia tab shows the article titled exactly `Coordinated Universal Time`, and the line at its foot saying when the page was last edited reads as you read it back.
-- Your Google Cloud tab, read as the second direction says, names the block's "Google account" and its "Google Cloud organization, as the console shows it", and the Project ID you showed the attendant when you took the window over.
+- Your Google Cloud tab, read as the second direction says, names the block's "Google account" and its "Google Cloud organization, as the console shows it", and a Project ID: report it, and where it is not the one the page showed at your first read, report both and say what came between.
 - Your Microsoft Entra admin center tab, read as the third direction says, names the block's "Microsoft Entra administrator" and its "Microsoft Entra directory, as the account button shows it".
 - Say to the attendant that this walk founded nothing, granted nothing and changed nothing, at either console or in the clone; where anything came about otherwise, name it instead.

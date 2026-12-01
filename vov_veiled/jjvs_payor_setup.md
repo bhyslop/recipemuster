@@ -22,8 +22,9 @@ An organization holds one Recipe Bottle manor, standing on one workforce pool, a
 
 ### The browser window
 
-A browser window on a profile of its own, signed in to Google Cloud, at `https://console.cloud.google.com/`, as the block's "Google account", the account that administers the attendant's organization and holds the billing account, and to the Microsoft Entra admin center, at `https://entra.microsoft.com/`, as the block's "Microsoft Entra administrator", the tenant's administrator, and to no other account.
+A browser window on a profile of its own, signed in to Google Cloud, at `https://console.cloud.google.com/`, as the block's "Google account", the account that administers the attendant's organization and holds the billing account, and to the Microsoft Entra admin center, at `https://entra.microsoft.com/`, as the block's "Microsoft Entra administrator", the tenant's administrator.
 The profile is the browser profile named `rbvp_mystagogue`, so the window's profile badge should read that name.
+Whatever other account the profile holds signed in, this walk opens no page of it.
 You work the consoles in it yourself, save the acts below.
 Name a project, to the attendant and in what you report, by its Project ID and never by its name alone: more than one project may wear one name.
 
@@ -48,8 +49,8 @@ Reserved to the attendant at the window by name, as an act none of the kinds abo
 
 Reserved to the attendant at the window, bringing a secret into being: on the payor project's Credentials page, under APIs & Services, once you have started a new OAuth client there from "Create credentials" and then "OAuth client ID", and set the application type and name, as the establish guide directs, the attendant clicks the button that creates the client, downloads its JSON file, and moves that file from wherever their browser saved it into the `client_secrets` subdirectory of the secrets directory, whose path you tell them.
 
-Reserved to the attendant, at the terminal and then at the window, proving identity: the install door waits for a paste at a hidden prompt your own terminal cannot answer, so the attendant runs it, `tt/rbw-gPI.PayorInstall.sh`, at their own terminal, by the path you give them, which serves from any directory, exactly as the track gives it with the path of the JSON file, and reads back to you what it prints before going on.
-At the window they open the address it printed, and where the page asks them to choose an account, they choose the block's "Google account".
+Reserved to the attendant, at the window whose profile badge reads the profile's name above and at their own terminal, proving identity: the install door waits for a paste at a hidden prompt your own terminal cannot answer, so the attendant runs it, `tt/rbw-gPI.PayorInstall.sh`, at their own terminal, by the path you give them, which serves from any directory, exactly as the track gives it with the path of the JSON file, and reads back to you what it prints before going on.
+It prints an address to open in a browser and names none: they open it in that window, and in no other browser, and where the page asks them to choose an account, they choose the block's "Google account".
 
 Reserved to the attendant at the window, granting access — consenting to the payor's permissions: on the screens that follow, the attendant reviews the permissions the payor's application asks for, checks each one to grant it, and continues; when the window lands on a page saying the localhost site cannot be reached, they copy that page's whole address and paste it at the install door's waiting prompt.
 

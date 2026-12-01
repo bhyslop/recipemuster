@@ -24,5 +24,5 @@ Once you have walked the track to its end, confirm each of these, and report wha
 - `RBRN_SENTRY_HALLMARK` and `RBRN_BOTTLE_HALLMARK` in `rbmm_moorings/rben_tadmor/rbrn.env` each read the Hallmark its Kludge printed.
 - `git status --short`, run in the clone, prints nothing: every change the track had you make stands committed.
 - `docker images` lists a Sentry image and a Bottle image, each tagged with the Hallmark the tadmor Nameplate carries for it.
-- The full suite's run closed on a line saying how many cases ran and that none failed: quote that line, and set its count beside the count the track gives.
+- The full suite's run closed on the line the track says counts the cases that passed, failed and were skipped, and it counts none failed: quote that line.
 - `docker ps` lists no container whose name begins `rb-tadmor-`.
