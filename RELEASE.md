@@ -8,8 +8,8 @@ The words in capitals are defined in the glossary at the end.
 Run every command from the maintainer repository, or in practice from the practice seat where one stands, with its tree committed and pushed: each [hierophant](#Hierophant) command refuses an uncommitted tree, [essai](#Essai) also refuses an unpushed one, and each builds itself before it runs.
 Run the long commands inside a terminal multiplexer session, and keep a second pane open beside it for the lines you type.
 
-Some acts need your own hands: every console act, every push, every answer to a prompt, launching the real introits and the yomp, the private reading of the [regulus](#Regulus) before the reveal, and ruling each finding.
-An agent working beside you may conduct the rest: the commands that prompt nothing, reading what they print against this procedure, committing findings memos, and in practice the introit and the reading of the [regulus](#Regulus).
+Some acts need your own hands: every console act, every push, every answer to a prompt, launching the real confirmation introit and the yomp, the private reading of the [regulus](#Regulus) before the reveal, and ruling each finding.
+An agent working beside you may conduct the rest: the commands that prompt nothing, reading what they print against this procedure, committing findings memos, and in practice the confirmation introit and the reading of the [regulus](#Regulus).
 
 Every command conducts in the world its tabtarget names last: a door ending `.agora.sh` conducts the real ceremony in the [agora](#Agora), and one ending `.palaestra.sh` the practice ceremony in the [palaestra](#Palaestra), against a private stand-in for the public repository.
 There is no default world, and the two never mix: each world has its own repositories, its own working directories and its own [cachet](#Cachet), and every banner the tool prints names the world it is in.
@@ -62,7 +62,7 @@ Once per station, before the first cohobation.
 The whole ceremony is practiced end to end in the [palaestra](#Palaestra) before the real cycle, from the first [cohobation](#Cohobation) through the promotion, the confirmation introit and the hygiene deletes, round after round until a round surfaces nothing.
 Practice protects against a fumble (a wrong push, a misread prompt, a hygiene step that bites) and nothing against a secret riding the candidate's own bytes, which a practice round and a real round publish alike; reading the [regulus](#Regulus) and the private [narthex](#Narthex) guard that.
 
-Practice differs from the real ceremony in these ways alone: [essai](#Essai) reads the stand-in before it cuts and refuses one that has drifted, printing the steps to recreate it; [docimasy](#Docimasy) skips the sign-in and the `gauntlet`, and prints the steps to recreate the practice [narthex](#Narthex) when it refuses one that is not fresh; the [cachet](#Cachet) it grants admits a showing in the [palaestra](#Palaestra) alone; and the practice [regulus](#Regulus) stands in its own directory, `../palaestra_regulus/regulus`.
+Practice differs from the real ceremony in these ways alone: [essai](#Essai) reads the stand-in before it cuts and refuses one that has drifted, printing the steps to recreate it; [docimasy](#Docimasy) skips the sign-in and the `gauntlet`, and prints the steps to recreate the practice [narthex](#Narthex) when it refuses one that is not fresh; the [cachet](#Cachet) it grants admits a showing in the [palaestra](#Palaestra) alone; the practice [regulus](#Regulus) stands in its own directory, `../palaestra_regulus/regulus`; and no run of the walk scripts is made on a practice cohobation.
 Two gaps are accepted: the private stand-in cannot be cloned anonymously, so the practice [harbinger](#Harbinger) clones it over SSH; and the stand-in carries no copy of the real repository's branch ruleset, so the refused staging-branch delete is never met in practice.
 
 ### <a id="PracticeGround"></a>Practice standing ground
@@ -124,7 +124,7 @@ Run the four commands under their practice doors, reading each stop as the real 
 1. Run `tt/rbvw-e.Essai.palaestra.sh`.
    It cuts the [regulus](#Regulus) into `../palaestra_regulus/regulus` atop the stand-in and stands its [temenos](#Temenos) in `../../infield-introit/palaestra_temenos_«date»`.
    Run from a practice seat, it also warns that the one-home corpus check stands down for want of a kraal register; a seat never stands beside one, and the warning costs the cohobation nothing.
-   Walk the introit and read the [regulus](#Regulus) as the cohobations below describe, with those paths.
+   Read the [regulus](#Regulus) as the cohobations below describe, at that practice path.
 2. At the console, delete the stand-in's `POSTULANT_LOCAL` branch, as the reveal's preparation deletes the real one.
 3. Run `tt/rbvw-d.Docimasy.palaestra.sh`.
    It gates the practice [narthex](#Narthex), confirms the [regulus](#Regulus) still matches the maintainer tree, and stops once, for the preview push line into the practice [narthex](#Narthex): type it in the second pane, then answer `y`.
@@ -133,10 +133,10 @@ Run the four commands under their practice doors, reading each stop as the real 
    It stops three times, exactly as the real [ostend](#Ostend) does (the file list, the staging push line, the promotion line), but every push it prints targets the stand-in, never the public repository.
 5. Run `tt/rbvw-h.Harbinger.palaestra.sh`, and walk the confirmation introit it stands up.
 
-A practice introit, the cohobation's and the confirmation's alike, proves the rig and not the product.
+The practice confirmation introit proves the rig and not the product.
 Walk it until the walking session hands you the cloud setup, and stop it there.
 Commit its findings memo where the hand-off directs and carry its findings about the shipped product to the cohobations; they never stop the round.
-A practice cohobation whose battery is green and whose walk reached that hand-off has run dry for the round.
+A practice cohobation whose battery is green has run dry for the round.
 In practice an agent may take the reading of the [regulus](#Regulus): it runs the three lines, reports the summary and anything that should not be public, and the full private reading of `regulus.diff` waits for the real dry cohobation.
 
 <a id="PracticeCloneRecipe"></a>At the practice promotion stop, ostend prints the lines that clone the stand-in and fetch its staging branch into a local branch of the same name, then the promotion line.
@@ -164,15 +164,14 @@ Once ostend confirms the promotion, discard the clone with `rm -rf "${FRESH_CLON
    A [regulus](#Regulus) already standing there is first moved aside by [sepose](#Sepose).
 2. Read its verdict and the base inventory it prints.
    On any red, repair on the maintainer tree, commit and push, and run it again.
+3. On a green battery, have a run of the walk scripts made on the commit the cohobation cut, from the guide `RBSEO-ephebeia_order.adoc` and its handbook `RBSEG-ephebeia_ground.adoc`.
+   No further run is owed where one has already run dry on the delivered tree this [regulus](#Regulus) carries.
+   Every step of the run stands in those two and the texts they cite, and none stands here.
+   The [temenos](#Temenos) the cohobation stood up is not walked, and the launch line and prompt it printed go unused.
+4. Where the run did not run dry, run another cohobation once its repairs have landed, and have a fresh run made on the commit that one cuts.
 
-### <a id="TheIntroit"></a>The introit
-
-Every green cohobation ends with a [temenos](#Temenos) waiting to be walked.
-The cohobation prints the clone's `HEAD`; nothing is promoted at a cohobation, so match it to the [regulus](#Regulus) tip, which `git -C ../rbthdr_regulus/regulus rev-parse HEAD` prints.
-Launch the introit by hand from the launch line and prompt the cohobation printed: a fresh agent session wearing the `mcmp_theoros` walks the shipped onboarding literally, with you at the keyboard.
-Its findings go to the dated memo path the cohobation named; when the walk ends, commit the memo where the hand-off directs, since a later cohobation moves the [temenos](#Temenos) aside.
-A finding means a repair and another cohobation.
-A cohobation whose battery is green and whose introit finds nothing has run dry, and only then do the three steps below follow.
+A cohobation has run dry when its battery is green and a run made from the guide has run dry, as the guide defines that, on a cut carrying the same delivered tree as the cohobation's [regulus](#Regulus); only then do the three steps below follow.
+A cohobation whose delivered tree no run has judged still owes its run.
 
 ### <a id="CensusInquest"></a>The census inquest
 
@@ -323,7 +322,7 @@ The repair command: gates, cuts the [regulus](#Regulus), proves it and stands up
 
 <a id="Cohobation"></a>**Cohobation**
 
-One run of [essai](#Essai), repeated until one runs dry: green, with an introit that finds nothing.
+One run of [essai](#Essai), repeated until one runs dry: green, with a run of the walk scripts that has run dry on a cut carrying the same delivered tree as its [regulus](#Regulus).
 
 <a id="Docimasy"></a>**Docimasy**
 
