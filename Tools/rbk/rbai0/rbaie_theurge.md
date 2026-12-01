@@ -118,7 +118,7 @@ Once all tests pass with the kludge hallmark, ordain for a production-grade Clou
    ```
 2. Summon the ordained hallmark locally:
    ```
-   tt/rbw-fs.RetrieverSummonsHallmark.sh rbev_bottle_ifrit_tether <hallmark>
+   tt/rbw-fs.RetrieverSummonsHallmark.sh <hallmark>
    ```
 3. Write the ordained hallmark into the nameplate with the `mitre` door, `tt/rbw-nm.MitreNameplateHallmark.sh tadmor bottle <hallmark>` (or omit `<hallmark>` to chain-read it from the ordain you just ran), commit, and re-run the full fixture to verify.
 
