@@ -88,6 +88,10 @@ rbho_first_crucible() {
   buh_e
   buh_line "   ${z_cmd_ssh}"
   buh_e
+  buh_line "Only this workstation can reach that SSH port, and anyone signed"
+  buh_line "in here gets in with no password asked. Another machine reaches it"
+  buh_line "only through an SSH tunnel to this workstation."
+  buh_e
   buh_line "You land in the claude user's home, /home/claude. Your prompt may"
   buh_line "name the user node: the ${RBYC_BOTTLE} gives claude your workstation's"
   buh_line "user number, and the base image's node user can hold the same one."
