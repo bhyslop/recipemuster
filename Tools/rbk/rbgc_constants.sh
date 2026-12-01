@@ -274,6 +274,7 @@ zrbgc_kindle() {
   readonly RBGC_RELIQUARY_TOOL_ALPINE="alpine"
   readonly RBGC_RELIQUARY_TOOL_SYFT="syft"
   readonly RBGC_RELIQUARY_TOOL_BINFMT="binfmt"
+  readonly RBGC_RELIQUARY_TOOL_BUILDKIT="buildkit"
   readonly RBGC_RELIQUARY_TOOL_GCRANE="gcrane"
 
   # Fact-file filenames (written to BURD_OUTPUT_DIR by producers)

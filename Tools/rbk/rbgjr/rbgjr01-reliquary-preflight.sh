@@ -27,7 +27,7 @@
 # execution.
 #
 # Coverage:
-#   - Reliquary tool images (5 of 6): gcloud, docker, syft, binfmt, gcrane.
+#   - Reliquary tool images (6 of 7): gcloud, docker, syft, binfmt, buildkit, gcrane.
 #     Alpine (this step's own image) is implicitly validated by Cloud Build
 #     pulling it for step execution; failure to pull alpine produces Cloud
 #     Build's own "image not pullable" error before this script runs.
@@ -72,7 +72,7 @@ REGISTRY_API_BASE="https://${_RBGR_GAR_HOST}/v2/${_RBGR_GAR_PATH}"
 MISSES=""
 
 # Tool list mirrors the conclave cohort manifest (rbgjl03) minus alpine.
-for TOOL in gcloud docker syft binfmt gcrane; do
+for TOOL in gcloud docker syft binfmt buildkit gcrane; do
   PKG_PATH="${_RBGR_LODES_ROOT}/${_RBGR_RELIQUARY}"
   MEMBER_TAG="${_RBGR_TAG_SPRUE}${TOOL}"
   URL="${REGISTRY_API_BASE}/${PKG_PATH}/manifests/${MEMBER_TAG}"

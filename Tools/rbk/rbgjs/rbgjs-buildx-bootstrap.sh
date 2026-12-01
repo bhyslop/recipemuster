@@ -17,9 +17,11 @@
 # RBGJS buildx-bootstrap — ensure the shared docker-container buildx builder
 # exists and is selected. Idempotent under Cloud Build retry: inspect-or-create,
 # then use. Run once per step before any push; safe to re-run (a second inspect
-# succeeds, create is skipped, use is a no-op).
-#   requires: (none)
+# succeeds, create is skipped, use is a no-op). The builder runs from the image
+# the caller names, the reliquary's builder member (RBr_p7c).
+#   requires: BOOTSTRAP_IMAGE  the builder image the docker-container driver runs
 #   provides: the "rb-builder" buildx builder, created if absent and selected
+test -n "${BOOTSTRAP_IMAGE}" || { echo "FATAL: BOOTSTRAP_IMAGE missing" >&2; exit 1; }
 docker buildx inspect rb-builder >/dev/null 2>&1 \
-  || docker buildx create --driver docker-container --name rb-builder
+  || docker buildx create --driver docker-container --driver-opt "image=${BOOTSTRAP_IMAGE}" --name rb-builder
 docker buildx use rb-builder

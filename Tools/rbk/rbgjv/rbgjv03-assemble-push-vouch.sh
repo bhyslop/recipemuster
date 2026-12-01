@@ -58,6 +58,7 @@ else
 fi
 
 # Ensure the shared buildx builder — shared library snippet (run once).
+BOOTSTRAP_IMAGE="${ZRBF_TOOL_BUILDKIT}"
 #@rbgjs_include buildx-bootstrap
 
 # Push the FROM-scratch vouch context — shared library snippet.

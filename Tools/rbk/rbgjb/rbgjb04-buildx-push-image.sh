@@ -96,8 +96,9 @@ docker images --no-trunc --format '{{json .}}' > cache_before_raw.txt
 rm -f cache_before_raw.txt
 echo "cache_before.json written ($(wc -c < cache_before.json | tr -d ' ') bytes)"
 
-# Create docker-container driver for multi-platform builds (QEMU emulation)
-docker buildx create --driver docker-container --name rb-builder --use
+# Create docker-container driver for multi-platform builds (QEMU emulation),
+# its builder image named from the reliquary (RBr_p7c)
+docker buildx create --driver docker-container --driver-opt "image=${ZRBF_TOOL_BUILDKIT}" --name rb-builder --use
 
 # Build all platforms and push consumer-facing image manifest list
 # --metadata-file captures BuildKit's resolved base image references, digests,

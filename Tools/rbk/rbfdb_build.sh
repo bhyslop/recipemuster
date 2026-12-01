@@ -284,6 +284,7 @@ zrbfdb_stitch_build_json() {
   local z_accumulator_file="${ZRBFD0_STITCH_PREFIX}steps.json"
 
   case "${z_rbfc_tool_binfmt}" in *[\&\\]*) buc_die_now "Binfmt tool image ref carries & or backslash: ${z_rbfc_tool_binfmt}" ;; esac
+  case "${z_rbfc_tool_buildkit}" in *[\&\\]*) buc_die_now "Buildkit tool image ref carries & or backslash: ${z_rbfc_tool_buildkit}" ;; esac
   case "${z_build_strategy}" in *[\&\\]*) buc_die_now "Build strategy carries & or backslash: ${z_build_strategy}" ;; esac
 
   buc_log_args "Initializing empty steps array"
@@ -306,6 +307,7 @@ zrbfdb_stitch_build_json() {
 
     buc_log_args "Baking pinned image refs and build strategy into script text"
     z_body="${z_body//\$\{ZRBF_TOOL_BINFMT\}/${z_rbfc_tool_binfmt}}"
+    z_body="${z_body//\$\{ZRBF_TOOL_BUILDKIT\}/${z_rbfc_tool_buildkit}}"
     z_body="${z_body//\$\{ZRBF_BUILD_STRATEGY\}/${z_build_strategy}}"
 
     case "${z_entrypoint}" in

@@ -127,8 +127,8 @@ rbho_director_first_build() {
 
   buh_step1 "Conclave the ${RBYC_RELIQUARY}"
   buh_e
-  buh_line "The ${RBYC_RELIQUARY} is a set of six builder tool images (gcloud,"
-  buh_line "docker, alpine, syft, binfmt, gcrane) that Cloud Build uses during"
+  buh_line "The ${RBYC_RELIQUARY} is a set of seven builder tool images (gcloud,"
+  buh_line "docker, alpine, syft, binfmt, buildkit, gcrane) that Cloud Build uses during"
   buh_line "${RBYC_VESSEL} construction. Without it, the ${RBYC_CONJURE} preflight"
   buh_line "check fails."
   buh_e
