@@ -822,7 +822,11 @@ fn rbtdrj_cli_case_listing_uncharged(dir: &Path) -> rbtcee_Verdict {
             false,
         )?;
         zrbtcct_expect_zero(&child, label)?;
-        zrbtcct_expect_contains(&child.stdout, "declared tariff", "cli-case-list-uncharged stdout")?;
+        zrbtcct_expect_contains(
+            &child.stdout,
+            "declared tariff",
+            "cli-case-list-uncharged stdout",
+        )?;
         for case in RBTCCC_FIXTURE_TADMOR.cases {
             zrbtcct_expect_contains(&child.stdout, case.name, "cli-case-list-uncharged stdout")?;
         }
