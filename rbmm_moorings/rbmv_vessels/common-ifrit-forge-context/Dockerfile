@@ -1,7 +1,7 @@
 # Ifrit forge — pre-stages apt packages and warms cargo dependency cache
 #
 # Build-time fixture, not a runtime vessel. The forge image is conjured
-# tethered, then enshrined into GAR as a base for the airgap ifrit build.
+# tethered, ordained into GAR as a base for the airgap ifrit build.
 # By pre-staging all apt packages and compiled Rust dependencies, the
 # airgap build needs zero network access — only project source compiles.
 #

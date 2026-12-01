@@ -141,30 +141,6 @@ rbho_director_annex() {
 
   buh_step_style "Step " " — "
 
-  buh_step1 "Ready a ${RBYC_SENTRY} for the ${z_lk_pluml} ${RBYC_CRUCIBLE}"
-  buh_e
-  buh_line "Before you can ${RBYC_CHARGE} ${z_lk_pluml}, the ${RBYC_NAMEPLATE} needs a"
-  buh_line "${RBYC_SENTRY} ${RBYC_HALLMARK}. ${RBYC_KLUDGE} the ${RBYC_SENTRY} locally — the same"
-  buh_line "pattern you met in ${RBHO_TRACK_FIRST_CRUCIBLE}: the host builds the"
-  buh_line "image and writes the resulting ${RBYC_HALLMARK} into the ${z_lk_pluml}"
-  buh_line "${RBYC_NAMEPLATE} automatically. ${RBYC_KLUDGE} refuses on a dirty working tree,"
-  buh_line "so commit anything pending first:"
-  buh_e
-  buh_tt "   " "${RBZ_CRUCIBLE_KLUDGE_SENTRY}" "" " ${z_moniker}"
-  buh_e
-  buh_line "Commit the ${RBYC_RBRN} change — ${RBYC_CHARGE} below refuses a ${RBYC_NAMEPLATE}"
-  buh_line "with uncommitted changes."
-  buh_e
-  buh_line "A ${RBYC_KLUDGE_D} ${RBYC_SENTRY} is fine for learning ${RBYC_ANNEX}. The ${RBCG_VESSEL_MODE_ANNEX_BASE}"
-  buh_line "lesson is about the ${RBYC_BOTTLE}, not the ${RBYC_SENTRY}."
-  buh_e
-  if test "${z_sentry_ready}" = "1"; then
-    buh_line "${RBYC_PROBE_YES}${z_lk_pluml} ${RBYC_SENTRY} ${RBYC_HALLMARK} installed"
-  else
-    buh_line "${RBYC_PROBE_NO}${z_lk_pluml} ${RBYC_SENTRY} ${RBYC_HALLMARK} not set — ${RBYC_KLUDGE} it above"
-  fi
-  buh_e
-
   buh_step1 "Yoke every ${RBYC_VESSEL} to a ${RBYC_RELIQUARY}"
   buh_e
   buh_line "Every ${RBYC_ORDAIN}-path ${RBYC_VESSEL} — ${RBYC_CONJURE}, ${RBYC_ANNEX}, and"
@@ -192,6 +168,10 @@ rbho_director_annex() {
   buh_line "Yoke validates the stamp once against GAR, then rewrites RBRV_RELIQUARY"
   buh_line "in every ${RBYC_VESSEL}'s ${RBYC_RBRV}. Commit the changes."
   buh_e
+  buh_line "${RBCG_DIRECTOR_YOKE_BASE_LETTRINE} comes before the ${RBYC_KLUDGE} of the next step: it rewrites the ${RBYC_SENTRY}"
+  buh_line "${RBYC_VESSEL}'s ${RBYC_RBRV}, and ${RBYC_CHARGE} refuses a ${RBYC_KLUDGE} pinned before that"
+  buh_line "rewrite as stale."
+  buh_e
   buh_line "Reminder: yoking links the new ${RBYC_RELIQUARY} into the ${RBYC_VESSEL}"
   buh_line "${RBYC_REGIME}, but existing ${RBYC_VESSEL} images still embed the old tool"
   buh_line "versions until you rebuild them via ${RBYC_ORDAIN}."
@@ -200,6 +180,30 @@ rbho_director_annex() {
     buh_line "${RBYC_PROBE_YES}${z_lk_vessel} ${RBYC_RELIQUARY} touchmark set"
   else
     buh_line "${RBYC_PROBE_NO}${z_lk_vessel} ${RBYC_RELIQUARY} touchmark not set — yoke above before ${RBYC_ORDAIN}"
+  fi
+  buh_e
+
+  buh_step1 "Ready a ${RBYC_SENTRY} for the ${z_lk_pluml} ${RBYC_CRUCIBLE}"
+  buh_e
+  buh_line "Before you can ${RBYC_CHARGE} ${z_lk_pluml}, the ${RBYC_NAMEPLATE} needs a"
+  buh_line "${RBYC_SENTRY} ${RBYC_HALLMARK}. ${RBYC_KLUDGE} the ${RBYC_SENTRY} locally — the same"
+  buh_line "pattern you met in ${RBHO_TRACK_FIRST_CRUCIBLE}: the host builds the"
+  buh_line "image and writes the resulting ${RBYC_HALLMARK} into the ${z_lk_pluml}"
+  buh_line "${RBYC_NAMEPLATE} automatically. ${RBYC_KLUDGE} refuses on a dirty working tree,"
+  buh_line "so commit anything pending first:"
+  buh_e
+  buh_tt "   " "${RBZ_CRUCIBLE_KLUDGE_SENTRY}" "" " ${z_moniker}"
+  buh_e
+  buh_line "Commit the ${RBYC_RBRN} change — ${RBYC_CHARGE} below refuses a ${RBYC_NAMEPLATE}"
+  buh_line "with uncommitted changes."
+  buh_e
+  buh_line "A ${RBYC_KLUDGE_D} ${RBYC_SENTRY} is fine for learning ${RBYC_ANNEX}. The ${RBCG_VESSEL_MODE_ANNEX_BASE}"
+  buh_line "lesson is about the ${RBYC_BOTTLE}, not the ${RBYC_SENTRY}."
+  buh_e
+  if test "${z_sentry_ready}" = "1"; then
+    buh_line "${RBYC_PROBE_YES}${z_lk_pluml} ${RBYC_SENTRY} ${RBYC_HALLMARK} installed"
+  else
+    buh_line "${RBYC_PROBE_NO}${z_lk_pluml} ${RBYC_SENTRY} ${RBYC_HALLMARK} not set — ${RBYC_KLUDGE} it above"
   fi
   buh_e
 
