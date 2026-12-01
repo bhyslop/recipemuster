@@ -449,7 +449,6 @@ zrbfcb_ensure_git_metadata() {
   local z_remote=""
   read -r z_remote < "${z_remote_file}" \
     || buc_die_now "Failed to read git remote from ${z_remote_file}"
-  test -n "${z_remote}" || buc_die_now "No git remotes found"
 
   git config --get "remote.${z_remote}.url" > "${z_url_file}" \
     || buc_die_now "Failed to get git repo URL"
