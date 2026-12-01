@@ -65,12 +65,14 @@ zrbgc_kindle() {
   readonly RBGC_SA_KEY_CREATE_RETRY_MAX=7
   readonly RBGC_SA_KEY_CREATE_RETRY_DELAY_SEC=10
 
-  # IAM-grant propagation retry — exponential-backoff budget shared by every
+  # Propagation retry — exponential-backoff budget shared by every
   # get-modify-set IAM grant site in rbgi_iam.sh, the capabilities GAR IAM
-  # loops in rbgw_capabilities.sh, and the theurge's post-admission
-  # invocations (projected to Rust via rbgc_emit_consts). The spec locks the
-  # profile and homes the rationale (the propagation classes; why the 403
-  # wait is blind).
+  # loops in rbgw_capabilities.sh, the theurge's post-admission
+  # invocations (projected to Rust via rbgc_emit_consts), and the first read
+  # after an API enable: rbge_api_first_read in rbge_rest.sh, and the levy's
+  # two polls after its enables, which take the deadline alone. The spec locks
+  # the profile and homes the rationale (the propagation classes; why the 403
+  # wait is blind; the call contexts).
   readonly RBGC_PROPAGATION_INITIAL_DELAY_SEC=3
   readonly RBGC_PROPAGATION_MAX_DELAY_SEC=20
   readonly RBGC_PROPAGATION_DEADLINE_SEC=420
@@ -91,6 +93,12 @@ zrbgc_kindle() {
   # The surveyed moby/moby#44350 premature-timeout signature the docker
   # transient membrane matches on (RBr_5b8 / RBr_2f8).
   readonly RBGC_DOCKER_LOGIN_TRANSIENT_SIGNATURE='Client.Timeout exceeded while awaiting headers'
+
+  # The surveyed words of a 403 refusing an API its project has not enabled, or
+  # whose enable has not yet reached it: the one answer the first read after an
+  # enable waits on (RBr_a5m / RBr_m50). An extended regex, the project's id
+  # standing between its two halves.
+  readonly RBGC_API_DISABLED_SIGNATURE='has not been used in project [^ ]+ before or it is disabled'
 
   # URL Roots & Well-known Endpoints
   readonly RBGC_OAUTH_TOKEN_URL="https://oauth2.googleapis.com/token"
