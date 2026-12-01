@@ -706,13 +706,46 @@ const ZRBTDRT_GUARD_DELETED_FRAGMENT: &str = "workforce pool zqguarded force-del
 const ZRBTDRT_GUARD_DELETE: &str = "DELETE ";
 const ZRBTDRT_GUARD_DELETE_URL: &str = "/workforcePools/zqguarded";
 
+/// Google's words refusing a read of an API its project has not yet enabled, as
+/// the founding run of 261130 logged them for the brands read, the project made
+/// synthetic. Mirror: rbgc_constants.sh `RBGC_API_DISABLED_SIGNATURE` — the
+/// text it matches.
+const ZRBTDRT_GUARD_UNENABLED_WORDS: &str = "Cloud Identity-Aware Proxy API has not been used in project zqpayor before or it is disabled. Enable it by visiting https://console.developers.google.com/apis/api/iap.googleapis.com/overview?project=zqpayor then retry. If you enabled this API recently, wait a few minutes for the action to propagate to our systems and retry.";
+
+/// How many brands requests are refused before the answer, where the refusal
+/// lifts.
+const ZRBTDRT_GUARD_REFUSALS_LIFTED: usize = 2;
+
+/// The brands read, as the stub logs it. Mirror: rbgp_payor.sh
+/// `rbgp_manor_instaurate`, its audience gate.
+const ZRBTDRT_GUARD_READ: &str = "GET ";
+const ZRBTDRT_GUARD_BRANDS_URL: &str = "/brands";
+
+/// The epoch the stub's clock starts from.
+const ZRBTDRT_GUARD_CLOCK_START: i64 = 1_000_000_000;
+
 /// The harness's stand-ins for the verb's other calls, the transport and the
-/// wait. `curl` takes its method, response file and URL from its options, drains
-/// the header list from its standard input, logs the method and the URL, and
-/// answers by them; a road it does not know is served a 404. The pool asked for
-/// by its id stands as planted until a delete is logged and deleted after it,
-/// and is served a 404 where none is planted.
-const ZRBTDRT_GUARD_STUBS: &str = r#"sleep() { :; }
+/// wait. `sleep` returns at once, advancing the clock file by the seconds it was
+/// asked for, and `date +%s` reads that clock, so a wait read off the wall clock
+/// spends its whole budget in no real time. `curl` takes its method, response
+/// file and URL from its options, drains the header list from its standard
+/// input, logs the method and the URL, and answers by them; a road it does not
+/// know is served a 404. The brands road serves the planted refusal for as many
+/// of its requests as are planted, counted in a file, and the brands after
+/// them. The pool asked for by its id stands as planted until a delete is
+/// logged and deleted after it, and is served a 404 where none is planted.
+const ZRBTDRT_GUARD_STUBS: &str = r#"sleep() {
+  local z_stub_now=""
+  z_stub_now=$(<"${z_clock}")
+  printf '%s' "$((z_stub_now + ${1:-0}))" > "${z_clock}"
+}
+date() {
+  if test "${1:-}" = "+%s"; then
+    printf '%s\n' "$(<"${z_clock}")"
+  else
+    command date "$@"
+  fi
+}
 rbgp_authenticate_capture() { printf '%s' 'zqtoken'; }
 rbge_api_enable() { :; }
 rbgi_add_project_iam_role() { :; }
@@ -734,7 +767,17 @@ curl() {
   printf '%s %s\n' "${z_stub_method}" "${z_stub_url}" >> "${z_asked}"
   local z_stub_code="200"
   case "${z_stub_method} ${z_stub_url}" in
-    "GET "*/brands)                            printf '%s' '{"brands":[{"orgInternalOnly":true}]}' > "${z_stub_out}" ;;
+    "GET "*/brands)
+      local z_stub_n=""
+      z_stub_n=$(<"${z_brands_count}")
+      z_stub_n=$((z_stub_n + 1))
+      printf '%s' "${z_stub_n}" > "${z_brands_count}"
+      if test "${z_stub_n}" -le "${z_refusals}"; then
+        printf '%s' "${z_refusal}" > "${z_stub_out}"; z_stub_code="403"
+      else
+        printf '%s' '{"brands":[{"orgInternalOnly":true}]}' > "${z_stub_out}"
+      fi
+      ;;
     "GET "*/billingInfo)                       printf '%s' '{"billingAccountName":"billingAccounts/zqbilling"}' > "${z_stub_out}" ;;
     "GET "*"/workforcePools?parent="*)         printf '%s' "${z_listing}" > "${z_stub_out}" ;;
     "POST "*"/workforcePools?workforcePoolId="*) printf '%s' '{"done":true}' > "${z_stub_out}" ;;
@@ -755,15 +798,41 @@ curl() {
 }
 "#;
 
-/// What one guard run left behind: its exit, both streams together, and the
-/// requests the stub logged, each the method, a space and the URL.
+/// What one guard run left behind: its exit, both streams together, the
+/// requests the stub logged, each the method, a space and the URL, and the
+/// seconds its clock stood at when the verb ended.
 struct zrbtdrt_Guarded {
     code: i32,
     said: String,
     asked: Vec<String>,
+    clock: i64,
+}
+
+/// A refusal the brands road serves: how many of its requests are refused, and
+/// the error message each refusal carries.
+struct zrbtdrt_Refusal<'a> {
+    count: usize,
+    message: &'a str,
 }
 
 impl zrbtdrt_Guarded {
+    /// The positions in the log of every brands read.
+    fn zrbtdrt_brands_asked(&self) -> Vec<usize> {
+        self.asked
+            .iter()
+            .enumerate()
+            .filter(|(_, row)| {
+                row.starts_with(ZRBTDRT_GUARD_READ) && row.ends_with(ZRBTDRT_GUARD_BRANDS_URL)
+            })
+            .map(|(index, _)| index)
+            .collect()
+    }
+
+    /// The seconds the verb's waits spent on the stub's clock.
+    fn zrbtdrt_waited(&self) -> i64 {
+        self.clock - ZRBTDRT_GUARD_CLOCK_START
+    }
+
     fn zrbtdrt_asked(&self, method: &str, url: &str) -> bool {
         self.asked
             .iter()
@@ -807,12 +876,15 @@ impl zrbtdrt_Guarded {
 /// configured id under `description` where one is given, in the organization's
 /// listing and by its id alike, and no pool otherwise. A planted pool's session
 /// length is drifted, so a verb that takes it up has a reconcile to ask for. The
-/// confirmation is skipped, so a verb that confirms reads no terminal.
+/// brands road serves `refusal` where one is given and answers at once
+/// otherwise. The confirmation is skipped, so a verb that confirms reads no
+/// terminal.
 fn zrbtdrt_guard_drive(
     dir: &Path,
     label: &str,
     verb: &str,
     description: Option<&str>,
+    refusal: Option<&zrbtdrt_Refusal>,
 ) -> Result<zrbtdrt_Guarded, String> {
     let root = zrbtchx_root()?;
     let temp = dir.join(format!(
@@ -825,6 +897,27 @@ fn zrbtdrt_guard_drive(
         label, //
     ));
     zrbtdrt_write(&asked_path, "")?;
+    let clock_path = dir.join(format!(
+        "{}-clock.txt",
+        label, //
+    ));
+    zrbtdrt_write(&clock_path, &ZRBTDRT_GUARD_CLOCK_START.to_string())?;
+    let brands_count_path = dir.join(format!(
+        "{}-brands-count.txt",
+        label, //
+    ));
+    zrbtdrt_write(&brands_count_path, "0")?;
+
+    let refused = match refusal {
+        Some(planted) => format!(
+            "z_refusals='{count}'\n\
+             z_refusal=$(jq -n --arg message '{message}' \
+             '{{error: {{code: 403, message: $message, status: \"PERMISSION_DENIED\"}}}}')\n",
+            count = planted.count,
+            message = planted.message, //
+        ),
+        None => "z_refusals='0'\nz_refusal=''\n".to_string(),
+    };
 
     let listing = match description {
         Some(text) => format!(
@@ -848,7 +941,10 @@ fn zrbtdrt_guard_drive(
          BURE_CONFIRM='skip'\n\
          unset BURE_TWEAK_NAME BURE_TWEAK_VALUE\n\
          z_asked='{asked}'\n\
+         z_clock='{clock}'\n\
+         z_brands_count='{brands_count}'\n\
          {listing}\
+         {refused}\
          {stubs}\
          {verb}\n",
         kindled = zrbtdrt_payor_kindled(&root, &temp),
@@ -856,7 +952,10 @@ fn zrbtdrt_guard_drive(
         pool = ZRBTDRT_GUARD_POOL,
         session = ZRBTDRT_GUARD_SESSION,
         asked = rbtcep_native_to_posix(&asked_path),
+        clock = rbtcep_native_to_posix(&clock_path),
+        brands_count = rbtcep_native_to_posix(&brands_count_path),
         listing = listing,
+        refused = refused,
         stubs = ZRBTDRT_GUARD_STUBS,
         verb = verb, //
     );
@@ -872,6 +971,21 @@ fn zrbtdrt_guard_drive(
         .lines()
         .map(str::to_string)
         .collect();
+    let clock_read = std::fs::read_to_string(&clock_path).map_err(|e| {
+        format!(
+            "cannot read {}: {}",
+            clock_path.display(),
+            e, //
+        )
+    })?;
+    let clock = clock_read.trim().parse::<i64>().map_err(|e| {
+        format!(
+            "the clock in {} reads '{}', not seconds: {}",
+            clock_path.display(),
+            clock_read,
+            e, //
+        )
+    })?;
     Ok(zrbtdrt_Guarded {
         code,
         said: format!(
@@ -880,6 +994,7 @@ fn zrbtdrt_guard_drive(
             stderr, //
         ),
         asked,
+        clock,
     })
 }
 
@@ -890,7 +1005,17 @@ fn zrbtdrt_guard(
     label: &str,
     description: Option<&str>,
 ) -> Result<zrbtdrt_Guarded, String> {
-    zrbtdrt_guard_drive(dir, label, "rbgp_manor_instaurate", description)
+    zrbtdrt_guard_drive(dir, label, "rbgp_manor_instaurate", description, None)
+}
+
+/// Drive the manor's setup verb over an empty listing, its brands read served
+/// `refusal`. Mirror: rbgp_payor.sh `rbgp_manor_instaurate` — same name.
+fn zrbtdrt_guard_refused(
+    dir: &Path,
+    label: &str,
+    refusal: &zrbtdrt_Refusal,
+) -> Result<zrbtdrt_Guarded, String> {
+    zrbtdrt_guard_drive(dir, label, "rbgp_manor_instaurate", None, Some(refusal))
 }
 
 /// Drive the manor's teardown verb. Mirror: rbgp_payor.sh `rbgp_manor_raze` —
@@ -900,7 +1025,7 @@ fn zrbtdrt_guard_teardown(
     label: &str,
     description: Option<&str>,
 ) -> Result<zrbtdrt_Guarded, String> {
-    zrbtdrt_guard_drive(dir, label, "rbgp_manor_raze", description)
+    zrbtdrt_guard_drive(dir, label, "rbgp_manor_raze", description, None)
 }
 
 /// NO POOL AT THE CONFIGURED ID IS FOUNDED: the verb asks for the create and
@@ -993,6 +1118,52 @@ fn rbtdrt_guard_deletes_marked(dir: &Path) -> rbtcee_Verdict {
             ));
         }
         guarded.zrbtdrt_says(ZRBTDRT_GUARD_DELETED_FRAGMENT)
+    })())
+}
+
+/// A REFUSAL AS NOT YET ENABLED IS WAITED OUT: the brands read is refused twice
+/// in Google's words for an API its project has not yet enabled, then answered;
+/// the verb founds the pool on three brands requests, pausing between them, and
+/// nothing is written before the third.
+fn rbtdrt_guard_watch_lifts(dir: &Path) -> rbtcee_Verdict {
+    zrbtdrt_verdict((|| {
+        let guarded = zrbtdrt_guard_refused(
+            dir,
+            "guard-watch-lifts",
+            &zrbtdrt_Refusal {
+                count: ZRBTDRT_GUARD_REFUSALS_LIFTED,
+                message: ZRBTDRT_GUARD_UNENABLED_WORDS,
+            },
+        )?;
+        guarded.zrbtdrt_exits(true)?;
+        let brands = guarded.zrbtdrt_brands_asked();
+        if brands.len() != ZRBTDRT_GUARD_REFUSALS_LIFTED + 1 {
+            return Err(format!(
+                "the brands read was refused {} times and asked {} times, not {}: {:?}",
+                ZRBTDRT_GUARD_REFUSALS_LIFTED,
+                brands.len(),
+                ZRBTDRT_GUARD_REFUSALS_LIFTED + 1,
+                guarded.asked, //
+            ));
+        }
+        let answered = brands[ZRBTDRT_GUARD_REFUSALS_LIFTED];
+        if let Some(write) = guarded.asked[..answered]
+            .iter()
+            .find(|row| !row.starts_with(ZRBTDRT_GUARD_READ))
+        {
+            return Err(format!(
+                "'{}' was asked before the brands read was answered: {:?}",
+                write,
+                guarded.asked, //
+            ));
+        }
+        if guarded.zrbtdrt_waited() <= 0 {
+            return Err(format!(
+                "the brands read was asked again with no pause between: {:?}",
+                guarded.asked, //
+            ));
+        }
+        guarded.zrbtdrt_says(ZRBTDRT_GUARD_FOUNDED_FRAGMENT)
     })())
 }
 
@@ -1338,6 +1509,7 @@ pub static RBTDRT_CASES_PUBLISH_PATH: &[rbtcee_Case] = &[
     rbtcee_case!(rbtdrt_guard_takes_up),
     rbtcee_case!(rbtdrt_guard_spares_unmarked),
     rbtcee_case!(rbtdrt_guard_deletes_marked),
+    rbtcee_case!(rbtdrt_guard_watch_lifts),
     rbtcee_case!(rbtdrt_marshal_zero_wrong_tree),
     rbtcee_case!(rbtdrt_marshal_feign_off_probe),
     rbtcee_case!(rbtdrt_marshal_feign_remote), //
