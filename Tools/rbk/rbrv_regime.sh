@@ -71,11 +71,11 @@ zrbrv_kindle() {
   buv_group_enroll "Image Group"
   buv_gate_enroll   RBRV_VESSEL_MODE  rbnve_conjure
   buv_string_enroll RBRV_IMAGE_1_ORIGIN   0  512  "Upstream base image tag slot 1 (e.g., python:3.11-slim)"
-  buv_string_enroll RBRV_IMAGE_1_ANCHOR   0  512  "GAR base locator slot 1 (package-path:tag, e.g. rbi_ld/<touchmark>:rbi_bole; written by the bole derived-pull election at ordain time)"
+  buv_string_enroll RBRV_IMAGE_1_ANCHOR   0  512  "GAR base locator slot 1 (package-path:tag: rbi_ld/<touchmark>:rbi_bole, elected by ${RBCG_DIRECTOR_FEOFF_BASE} from the touchmark of an ${RBCG_LODE_ENSCONCE_BASE}, or rbi_hm/<hallmark>/image:<hallmark>, set by hand)"
   buv_string_enroll RBRV_IMAGE_2_ORIGIN   0  512  "Upstream base image tag slot 2"
-  buv_string_enroll RBRV_IMAGE_2_ANCHOR   0  512  "GAR base locator slot 2 (package-path:tag, e.g. rbi_ld/<touchmark>:rbi_bole; written by the bole derived-pull election at ordain time)"
+  buv_string_enroll RBRV_IMAGE_2_ANCHOR   0  512  "GAR base locator slot 2 (package-path:tag: rbi_ld/<touchmark>:rbi_bole, elected by ${RBCG_DIRECTOR_FEOFF_BASE} from the touchmark of an ${RBCG_LODE_ENSCONCE_BASE}, or rbi_hm/<hallmark>/image:<hallmark>, set by hand)"
   buv_string_enroll RBRV_IMAGE_3_ORIGIN   0  512  "Upstream base image tag slot 3"
-  buv_string_enroll RBRV_IMAGE_3_ANCHOR   0  512  "GAR base locator slot 3 (package-path:tag, e.g. rbi_ld/<touchmark>:rbi_bole; written by the bole derived-pull election at ordain time)"
+  buv_string_enroll RBRV_IMAGE_3_ANCHOR   0  512  "GAR base locator slot 3 (package-path:tag: rbi_ld/<touchmark>:rbi_bole, elected by ${RBCG_DIRECTOR_FEOFF_BASE} from the touchmark of an ${RBCG_LODE_ENSCONCE_BASE}, or rbi_hm/<hallmark>/image:<hallmark>, set by hand)"
 
   buv_group_enroll "Grafting Configuration"
   buv_gate_enroll   RBRV_VESSEL_MODE  rbnve_graft

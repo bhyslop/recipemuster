@@ -900,7 +900,7 @@ rbob_kludge_bottle() {
 
   buc_step "Kludge: ${RBRN_MONIKER} (${RBRN_BOTTLE_VESSEL})"
 
-  BUZ_FOLIO="${RBRN_BOTTLE_VESSEL}" rbfk_kludge
+  BUZ_FOLIO="${RBRN_BOTTLE_VESSEL}" rbfk_kludge_build
 
   # Read the hallmark the in-process build head just wrote to current/ and `mitre`
   # it express into this nameplate. Express, not chain: the build head ran in THIS
@@ -928,7 +928,7 @@ rbob_kludge_sentry() {
 
   buc_step "Kludge: ${RBRN_MONIKER} (${RBRN_SENTRY_VESSEL})"
 
-  BUZ_FOLIO="${RBRN_SENTRY_VESSEL}" rbfk_kludge
+  BUZ_FOLIO="${RBRN_SENTRY_VESSEL}" rbfk_kludge_build
 
   # Read the hallmark the in-process build head just wrote to current/ and `mitre`
   # it express into this nameplate (see rbob_kludge_bottle for the express-not-

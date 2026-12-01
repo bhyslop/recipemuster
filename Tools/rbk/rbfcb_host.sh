@@ -438,6 +438,14 @@ zrbfcb_ensure_git_metadata() {
 
   git remote > "${z_remote_file}" \
     || buc_die_now "Failed to list git remotes"
+
+  # A clone holding no remote records that none stands, never a repository name
+  if ! test -s "${z_remote_file}"; then
+    echo "(no remote configured)" > "${ZRBFC0_GIT_REPO_FILE}" \
+      || buc_die_now "Failed to write derived git repo"
+    return 0
+  fi
+
   local z_remote=""
   read -r z_remote < "${z_remote_file}" \
     || buc_die_now "Failed to read git remote from ${z_remote_file}"
