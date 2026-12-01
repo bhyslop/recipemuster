@@ -2541,6 +2541,208 @@ fn rbtdrf_rt_vacant_reliquary_refusal(dir: &Path) -> rbtcee_Verdict {
     }
 }
 
+// Builder named from the reliquary. A container builder created with no image
+// named makes its driver pull the default builder image by its upstream name,
+// which a pool with no public egress cannot always reach, so every step that
+// creates one must name the cohort's builder member through the driver's image
+// option. The case resolves the tools from a fixed touchmark, stitches a
+// conjure (its about steps ride inside it) and assembles the vouch steps, then
+// reads every builder-creating line of their scripts. A shell variable standing
+// as the image is read through its assignment in the same script, the channel a
+// spliced snippet takes. It kindles as the vacant-reliquary case does, adding
+// the director module the stitcher belongs to, over a vessel state written
+// directly in place of a vessel load; no door is launched and nothing is
+// submitted.
+
+/// The builder member's tool name. Mirror: rbgc_constants.sh
+/// RBGC_RELIQUARY_TOOL_BUILDKIT — same literal.
+const RBTDRF_BX_MEMBER_TOOL: &str = "buildkit";
+/// A fixed reliquary touchmark; the resolve composes refs from it and checks
+/// nothing in the registry.
+const RBTDRF_BX_TOUCHMARK: &str = "r260101000000";
+/// The text of a builder-creating command.
+const RBTDRF_BX_CREATE: &str = "buildx create";
+/// The driver option that names the builder image.
+const RBTDRF_BX_IMAGE_OPT: &str = "image=";
+/// Files the harness writes into the case dir.
+const RBTDRF_BX_STITCH_SCRIPTS: &str = "bx-scripts-b.txt";
+const RBTDRF_BX_STEPS_SCRIPTS: &str = "bx-scripts-v.txt";
+const RBTDRF_BX_MEMBER_STEM: &str = "bx-member-stem.txt";
+
+/// The image a builder-creating line names, read through one shell-variable
+/// assignment in the same script where the line names a variable. None where
+/// the line names no image.
+fn rbtdrf_bx_named_image(line: &str, script: &str) -> Option<String> {
+    let at = line.find(RBTDRF_BX_IMAGE_OPT)?;
+    let value: String = line[at + RBTDRF_BX_IMAGE_OPT.len()..]
+        .chars()
+        .take_while(|c| !c.is_whitespace() && *c != '"' && *c != '\'')
+        .collect();
+    if value.is_empty() {
+        return None;
+    }
+    let name = match value.strip_prefix("${").and_then(|v| v.strip_suffix('}')) {
+        Some(n) => n,
+        None => return Some(value),
+    };
+    let assign = format!(
+        "{}=",
+        name, //
+    );
+    script
+        .lines()
+        .map(str::trim)
+        .find_map(|l| l.strip_prefix(assign.as_str()))
+        .map(|v| v.trim_matches(|c| c == '"' || c == '\'').to_string())
+}
+
+/// Every builder-creating line of one stitch's scripts must name the member;
+/// a stitch creating no builder fails, the reading being vacuous.
+fn rbtdrf_bx_judge(label: &str, scripts: &str, member: &str) -> Result<usize, String> {
+    let mut creates = 0;
+    for line in scripts.lines().filter(|l| l.contains(RBTDRF_BX_CREATE)) {
+        creates += 1;
+        match rbtdrf_bx_named_image(line, scripts) {
+            None => {
+                return Err(format!(
+                    "{}: a builder is created naming no image: {}",
+                    label,
+                    line.trim(), //
+                ));
+            }
+            Some(named) if named != member => {
+                return Err(format!(
+                    "{}: a builder is created naming {} and not the member {}: {}",
+                    label,
+                    named,
+                    member,
+                    line.trim(), //
+                ));
+            }
+            Some(_) => {}
+        }
+    }
+    if creates == 0 {
+        return Err(format!(
+            "{}: the stitch creates no builder",
+            label, //
+        ));
+    }
+    Ok(creates)
+}
+
+fn rbtdrf_bx_builder_named(dir: &Path) -> rbtcee_Verdict {
+    let root = match std::env::current_dir() {
+        Ok(r) => r,
+        Err(e) => {
+            return rbtcee_Verdict::Fail(format!(
+                "cannot get cwd: {}",
+                e, //
+            ));
+        }
+    };
+    let dir_p = rbtcep_native_to_posix(dir);
+    let buc_p = rbtcep_native_to_posix(&root.join(RBTCHF_BUC_COMMAND));
+    let buym_p = rbtcep_native_to_posix(&root.join(RBTCHF_BUYM_YELP));
+    let bubc_p = rbtcep_native_to_posix(&root.join(RBTCHF_BUBC_CONSTANTS));
+    let buv_p = rbtcep_native_to_posix(&root.join(RBTCHF_BUV_VALIDATION));
+    let burd_p = rbtcep_native_to_posix(&root.join(RBTCHF_BURD_REGIME));
+    let rbk_p = rbtcep_native_to_posix(&root.join(RBTCHF_RBK_ROOT));
+
+    let script = format!(
+        "set -euo pipefail\n\
+         BURD_TEMP_DIR='{dir_p}'\n\
+         BURD_OUTPUT_DIR='{dir_p}'\n\
+         BURD_MOORINGS_DIR='{moorings}'\n\
+         BURD_TABTARGET_DIR='{tt}'\n\
+         source '{buc_p}'\n\
+         source '{buym_p}'\n\
+         source '{bubc_p}'\n\
+         source '{buv_p}'\n\
+         source '{burd_p}'\n\
+         source '{rbk_p}/rbcc_constants.sh'\n\
+         source '{rbk_p}/rbgc_constants.sh'\n\
+         source '{rbk_p}/rbgl_layout.sh'\n\
+         source '{rbk_p}/rbgd_depot.sh'\n\
+         source '{rbk_p}/rbrr_regime.sh'\n\
+         source '{rbk_p}/rbrd_regime.sh'\n\
+         source '{rbk_p}/rbdc_derived.sh'\n\
+         source '{rbk_p}/rbfd0_director.sh'\n\
+         zbuv_kindle\n\
+         zburd_kindle\n\
+         source \"${{PWD}}/{moorings}/rbrr.env\"\n\
+         source \"${{PWD}}/{moorings}/rbrd.env\"\n\
+         zrbcc_kindle\n\
+         zrbrr_kindle\n\
+         zrbrd_kindle\n\
+         zrbdc_kindle\n\
+         zrbgc_kindle\n\
+         zrbgl_kindle\n\
+         zrbgd_kindle\n\
+         zrbfd0_kindle\n\
+         RBRV_RELIQUARY='{touchmark}'\n\
+         RBRV_CONJURE_DOCKERFILE='Dockerfile'\n\
+         RBRV_CONJURE_PLATFORMS='linux/amd64 linux/arm64'\n\
+         RBRV_EGRESS_MODE='rbnve_airgap'\n\
+         zrbfca_resolve_tool_images_from \"${{RBRV_RELIQUARY}}\"\n\
+         printf '%s' 'bx-vessel' > \"${{ZRBFC0_VESSEL_SIGIL_FILE}}\"\n\
+         printf '%s' '{{\"commit\":\"0\",\"branch\":\"b\",\"repo\":\"r\"}}' > \"${{ZRBFC0_GIT_INFO_FILE}}\"\n\
+         zrbfdb_stitch_build_json \"${{BURD_TEMP_DIR}}/bx-stitch-b.json\" 'h260101000000-r0' 'bx-context:tag'\n\
+         zrbfca_assemble_vouch_steps \"${{BURD_TEMP_DIR}}/bx-steps-v.json\" \"${{BURD_TEMP_DIR}}/bx-v-\"\n\
+         jq -r '.steps[].script // empty' \"${{BURD_TEMP_DIR}}/bx-stitch-b.json\" > \"${{BURD_TEMP_DIR}}/{stitch}\"\n\
+         jq -r '.[].script // empty' \"${{BURD_TEMP_DIR}}/bx-steps-v.json\" > \"${{BURD_TEMP_DIR}}/{steps}\"\n\
+         printf '%s' \"${{ZRBFC0_REGISTRY_HOST}}/${{ZRBFC0_REGISTRY_PATH}}/${{RBGL_LODES_ROOT}}/${{RBRV_RELIQUARY}}:${{RBGC_LODE_TAG_SPRUE}}\" > \"${{BURD_TEMP_DIR}}/{stem}\"\n",
+        moorings = crate::rbtgec_consts::RBTGEC_MOORINGS_DIR,
+        tt = RBTDRF_RT_TABTARGET_DIR,
+        touchmark = RBTDRF_BX_TOUCHMARK,
+        stitch = RBTDRF_BX_STITCH_SCRIPTS,
+        steps = RBTDRF_BX_STEPS_SCRIPTS,
+        stem = RBTDRF_BX_MEMBER_STEM, //
+    );
+
+    match rbtchf_run_bash(&root, &script, dir, "bx-builder-named") {
+        Ok((0, _, _)) => {}
+        Ok((code, stdout, stderr)) => {
+            return rbtcee_Verdict::Fail(format!(
+                "bx-builder-named: the stitch exited {}:\n{}{}",
+                code,
+                stderr,
+                stdout, //
+            ));
+        }
+        Err(e) => {
+            return rbtcee_Verdict::Fail(format!(
+                "bx-builder-named: {}",
+                e, //
+            ));
+        }
+    }
+
+    let read = |name: &str| {
+        std::fs::read_to_string(dir.join(name)).map_err(|e| {
+            format!(
+                "bx-builder-named: cannot read {}: {}",
+                name,
+                e, //
+            )
+        })
+    };
+    let readings = read(RBTDRF_BX_MEMBER_STEM).and_then(|stem| {
+        let member = format!(
+            "{}{}",
+            stem,
+            RBTDRF_BX_MEMBER_TOOL, //
+        );
+        rbtdrf_bx_judge("rbgjb and rbgja stitch", &read(RBTDRF_BX_STITCH_SCRIPTS)?, &member)?;
+        rbtdrf_bx_judge("rbgjv steps", &read(RBTDRF_BX_STEPS_SCRIPTS)?, &member)?;
+        Ok(())
+    });
+    match readings {
+        Ok(()) => rbtcee_Verdict::Pass,
+        Err(e) => rbtcee_Verdict::Fail(e),
+    }
+}
+
 // Git metadata capture. Every caller that records where a build was struck from
 // enters by zrbfcb_ensure_git_metadata, which writes the commit, the branch and
 // a source label derived from the first remote's address. A clone holding no
@@ -3588,6 +3790,7 @@ pub static RBTCHF_CASES_FOUNDRY_PATH: &[rbtcee_Case] = &[
     rbtcee_case!(rbtchf_rt_lapse_advisory),
     rbtcee_case!(rbtdrf_rt_don_refusal_words),
     rbtcee_case!(rbtdrf_rt_vacant_reliquary_refusal),
+    rbtcee_case!(rbtdrf_bx_builder_named),
     rbtcee_case!(rbtdrf_gm_no_remote),
     rbtcee_case!(rbtdrf_gm_https_remote),
     rbtcee_case!(rbtchf_kc_readme_leaves_current),
