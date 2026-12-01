@@ -82,6 +82,8 @@ rbhpf_federation_entra() {
   buh_line     "      - Leave ${z_ui_redirect_uri} EMPTY — the device flow needs none, and this"
   buh_line     "        path never uses Google's browser-console sign-in (whose docs prescribe a"
   buh_line     "        redirect URI and client secret — deliberately not this registration's shape)"
+  buh_line     "      - The page also carries a line on the Microsoft Platform Policies; read it"
+  buh_line     "        before you register"
   buym_ui_yawp "Register"; local -r z_ui_register="${z_buym_yelp}"
   buh_line     "   5. Click ${z_ui_register}"
   buh_e
