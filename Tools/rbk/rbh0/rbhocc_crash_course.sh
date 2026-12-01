@@ -79,8 +79,8 @@ rbho_crash_course() {
 
   buh_step1 "View your personal station"
   buh_e
-  buh_line "${RBYC_BURS} is your per-developer station file: local, gitignored,"
-  buh_line "holds things that vary per machine."
+  buh_line "${RBYC_BURS} is your per-developer station file: it stands outside your"
+  buh_line "clone, where no ignore rule reaches it, and holds things that vary per machine."
   buh_e
   buh_line "On a genuinely fresh clone there is no station file yet. Create one"
   buh_line "with the fresh-station bootstrap:"
@@ -106,10 +106,9 @@ rbho_crash_course() {
   buh_e
   buh_tt   "   " "${BUWZ_RS_VALIDATE}"
   buh_e
-  buh_line "Read the error if it fails — it names the field and tells you"
-  buh_line "what to fill in. That is the mark of an expected failure: it"
-  buh_line "names a field and its fix. A failure that names no field to"
-  buh_line "fill is a real problem, not setup residue — stop and read it."
+  buh_line "Read the error if it fails — it names the field that failed. That is"
+  buh_line "the mark of an expected failure: it names a field. A failure that"
+  buh_line "names no field is a real problem, not setup residue — stop and read it."
   buh_e
   buh_line "A live probe of this machine — [*] holds, [ ] needs action:"
   if test "${z_station_present}" = "1"; then
@@ -176,13 +175,16 @@ rbho_crash_course() {
   buh_line "capturing key decision points and state transitions. When a"
   buh_line "command fails, the transcript is the first thing to read."
   buh_e
-  buh_line "A command that handles a secret, or one that can run before a ${BUBG_STATION_BASE}"
-  buh_line "file stands, writes no ${RBYC_LOGS} and prints no paths. The ${RBYC_BURC} and"
-  buh_line "${RBYC_BURS} commands you ran in Steps 2 to 4 are of that kind, so the"
-  buh_line "validators of Step 5 were the first to print them."
-  buh_e
-  buh_line "Handbook display commands (like this one) do not log — teaching"
-  buh_line "output is ephemeral by design."
+  buh_line "A few commands are marked to keep no ${RBYC_LOGS} and print no paths, each"
+  buh_line "marked for its own reason. The ${RBYC_BURC} and ${RBYC_BURS} ${RBYC_REGIME} commands can run"
+  buh_line "before a ${BUBG_STATION_BASE} file stands, and so can the onboarding"
+  buh_line "${RBYC_TABTARGETS}, this one among them, whose teaching output is ephemeral."
+  buh_line "The payor install takes a secret, the SSH door needs its terminal, and"
+  buh_line "the ${RBYC_NAMEPLATE} listing was held not worth a ${RBYC_LOG}. Every other command"
+  buh_line "keeps ${RBYC_LOGS}, a command that reads a secret included, and so do the ${RBYC_PAYOR} guides."
+  buh_line "The ${RBYC_BURC} and ${RBYC_BURS} commands you ran in Steps 2 to 4 wrote none,"
+  buh_line "the ${BUBG_STATION_BASE} bootstrap of Step 3 dispatching nothing to log,"
+  buh_line "so the validators of Step 5 were the first to print them."
   buh_e
 
   buh_step1 "The pattern"
