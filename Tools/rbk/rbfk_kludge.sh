@@ -25,6 +25,8 @@ set -euo pipefail
 test -z "${ZRBFK_SOURCED:-}" || buc_die_now "Module rbfk multiply sourced - check sourcing hierarchy"
 ZRBFK_SOURCED=1
 
+source "${BASH_SOURCE[0]%/*}/rbcg_breviary.sh" || buc_die_now "Failed to source rbcg_breviary.sh"
+
 ######################################################################
 # Internal Functions (zrbfk_*)
 
@@ -91,6 +93,28 @@ rbfk_kludge() {
 
   buc_doc_brief "Kludge a vessel image locally for development (no Cloud Build, no GAR push)"
   buc_doc_param "vessel" "Vessel sigil or path to vessel directory"
+  buc_doc_shown || return 0
+
+  rbfk_kludge_build
+
+  local z_hallmark=""
+  z_hallmark=$(<"${BURD_OUTPUT_DIR}/${RBF_FACT_HALLMARK}") \
+    || buc_die_now "Failed to read hallmark from ${RBCG_ARK_KLUDGE_BASE} output"
+  test -n "${z_hallmark}" || buc_die_now "Empty hallmark from ${RBCG_ARK_KLUDGE_BASE} output"
+
+  # Beckon the consumers of the local hallmark this kludge just wrote
+  rbfb_kludge_hallmark "${z_hallmark}"
+}
+
+# Build the vessel BUZ_FOLIO names into a local image, tag it with a fresh
+# kludge hallmark, and write the hallmark facts to BURD_OUTPUT_DIR.
+#
+# The build alone, raising no beckon: the kludge door raises its own, and the
+# crucible kludge doors, which mitre the hallmark themselves, raise none.
+rbfk_kludge_build() {
+  zrbfk_sentinel
+
+  buc_doc_brief "Build the vessel BUZ_FOLIO names into a local image and write its hallmark facts"
   buc_doc_shown || return 0
 
   # Dirty-tree guard — kludge images must correspond to a committed state
@@ -234,7 +258,10 @@ rbfk_kludge() {
   local z_norm_context=""
   z_norm_context=$(buc_native_path_capture "${RBRV_CONJURE_BLDCONTEXT}") \
     || buc_die_now "Cannot normalize conjure build-context path for docker: ${RBRV_CONJURE_BLDCONTEXT}"
+  # The base image arrives as a build argument, so buildx's check that a FROM
+  # names an image by default cannot see it; the check is skipped by name.
   docker build \
+    --build-arg "BUILDKIT_DOCKERFILE_CHECK=skip=InvalidDefaultArgInFrom" \
     "${z_build_args[@]}" \
     -f "${z_norm_dockerfile}" \
     -t "${z_image_ref}" \
@@ -257,13 +284,6 @@ rbfk_kludge() {
   buc_bare "  Hallmark: ${z_hallmark}"
   buc_bare "  Image:        ${z_image_ref}"
   buc_bare "  Vouch:        ${z_vouch_ref}"
-  buc_bare ""
-  buc_bare "  Auto-install via:"
-  buc_bare "    tt/rbw-cKB.KludgeBottle.sh <moniker>   (bottle vessel)"
-  buc_bare "    tt/rbw-cKS.KludgeSentry.sh <moniker>   (sentry vessel)"
-
-  # Beckon the consumers of the hallmark this kludge just wrote
-  rbfb_hallmark "${z_hallmark}"
 }
 
 # eof

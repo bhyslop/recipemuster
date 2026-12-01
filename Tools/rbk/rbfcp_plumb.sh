@@ -212,42 +212,43 @@ zrbfcp_plumb_show_sections() {
   local -r z_vs="${z_dir}/vouch_summary.json"
   local -r z_bkmeta="${z_dir}/buildkit_metadata.json"
 
-  # Determine vessel mode from build_info.json
-  local z_vessel_mode="rbnve_conjure"
+  # Determine vessel mode from the vessel_mode build_info.json records
+  local z_vessel_mode=""
   if test -f "${z_bi}"; then
-    local z_mode_raw
     local -r z_mode_stderr="${ZRBFC0_PLUMB_PREFIX}_mode_stderr.txt"
-    jq -r '.mode // "rbnve_conjure"' "${z_bi}" > "${ZRBFC0_SCRATCH_FILE}" 2>"${z_mode_stderr}" \
-      || echo "rbnve_conjure" > "${ZRBFC0_SCRATCH_FILE}" \
-      || buc_die_now "Failed to write fallback vessel mode to ${ZRBFC0_SCRATCH_FILE}"
-    local z_mode_raw_status=0
-    z_mode_raw=$(<"${ZRBFC0_SCRATCH_FILE}") || z_mode_raw_status=$?
-    test "${z_mode_raw_status}" -eq 0 || z_mode_raw=""
-    z_vessel_mode="${z_mode_raw}"
+    jq -r '.vessel_mode // ""' "${z_bi}" > "${ZRBFC0_SCRATCH_FILE}" 2>"${z_mode_stderr}" \
+      || buc_die_now "Failed to read vessel_mode from ${z_bi} — see ${z_mode_stderr}"
+    z_vessel_mode=$(<"${ZRBFC0_SCRATCH_FILE}") || buc_die_now "Failed to read: ${ZRBFC0_SCRATCH_FILE}"
   fi
 
   if test -f "${z_bi}" && test "${z_vessel_mode}" = "rbnve_annex"; then
     # ── Annex vessel sections ──────────────────────────────────────────
     # Batch extract annex fields from build_info.json
-    local z_bi_moniker="" z_bi_source_img="" z_bi_mirror_ts="" z_bi_hallmark=""
-    local z_bi_image_uri="" z_bi_git_repo="" z_bi_git_branch="" z_bi_git_commit=""
+    local z_bi_vessel=""
+    local z_bi_source_img=""
+    local z_bi_recorded_ts=""
+    local z_bi_hallmark=""
+    local z_bi_image_digest=""
+    local z_bi_git_repo=""
+    local z_bi_git_branch=""
+    local z_bi_git_commit=""
     local -r z_bi_stderr="${ZRBFC0_PLUMB_PREFIX}_annex_fields_stderr.txt"
     jq -r '
-      (.moniker // "?"),
-      (.source.image_ref // "?"),
-      (.build.inscribe_timestamp // "?"),
-      (.build.hallmark // "?"),
-      (.image.uri // "?"),
+      (.vessel_name // "?"),
+      (.annex.source // "?"),
+      (.about_timestamp // "?"),
+      (.hallmark // "?"),
+      (.image_digest // "?"),
       (.git.repo // "?"),
       (.git.branch // "?"),
       (.git.commit // "?")
     ' "${z_bi}" > "${ZRBFC0_SCRATCH_FILE}" 2>"${z_bi_stderr}" \
       || buc_die_now "Failed to extract ${RBCG_VESSEL_MODE_ANNEX_BASE} fields from ${z_bi} — see ${z_bi_stderr}"
-    { read -r z_bi_moniker     || buc_die_now "Failed to read ${RBCG_VESSEL_MODE_ANNEX_BASE} fields from ${ZRBFC0_SCRATCH_FILE}"
-      read -r z_bi_source_img  || buc_die_now "Failed to read ${RBCG_VESSEL_MODE_ANNEX_BASE} fields from ${ZRBFC0_SCRATCH_FILE}"
-      read -r z_bi_mirror_ts   || buc_die_now "Failed to read ${RBCG_VESSEL_MODE_ANNEX_BASE} fields from ${ZRBFC0_SCRATCH_FILE}"
-      read -r z_bi_hallmark    || buc_die_now "Failed to read ${RBCG_VESSEL_MODE_ANNEX_BASE} fields from ${ZRBFC0_SCRATCH_FILE}"
-      read -r z_bi_image_uri   || buc_die_now "Failed to read ${RBCG_VESSEL_MODE_ANNEX_BASE} fields from ${ZRBFC0_SCRATCH_FILE}"
+    { read -r z_bi_vessel       || buc_die_now "Failed to read ${RBCG_VESSEL_MODE_ANNEX_BASE} fields from ${ZRBFC0_SCRATCH_FILE}"
+      read -r z_bi_source_img   || buc_die_now "Failed to read ${RBCG_VESSEL_MODE_ANNEX_BASE} fields from ${ZRBFC0_SCRATCH_FILE}"
+      read -r z_bi_recorded_ts  || buc_die_now "Failed to read ${RBCG_VESSEL_MODE_ANNEX_BASE} fields from ${ZRBFC0_SCRATCH_FILE}"
+      read -r z_bi_hallmark     || buc_die_now "Failed to read ${RBCG_VESSEL_MODE_ANNEX_BASE} fields from ${ZRBFC0_SCRATCH_FILE}"
+      read -r z_bi_image_digest || buc_die_now "Failed to read ${RBCG_VESSEL_MODE_ANNEX_BASE} fields from ${ZRBFC0_SCRATCH_FILE}"
       read -r z_bi_git_repo    || buc_die_now "Failed to read ${RBCG_VESSEL_MODE_ANNEX_BASE} fields from ${ZRBFC0_SCRATCH_FILE}"
       read -r z_bi_git_branch  || buc_die_now "Failed to read ${RBCG_VESSEL_MODE_ANNEX_BASE} fields from ${ZRBFC0_SCRATCH_FILE}"
       read -r z_bi_git_commit  || buc_die_now "Failed to read ${RBCG_VESSEL_MODE_ANNEX_BASE} fields from ${ZRBFC0_SCRATCH_FILE}"
@@ -258,7 +259,7 @@ zrbfcp_plumb_show_sections() {
     echo "  How this image was produced." || buc_die_now
     echo "" || buc_die_now
     echo "  Mode:           ${RBCG_VESSEL_MODE_ANNEX_BASE} (upstream image mirrored to GAR)" || buc_die_now
-    echo "  Moniker:        ${z_bi_moniker}" || buc_die_now
+    echo "  Vessel:         ${z_bi_vessel}" || buc_die_now
 
     echo "" || buc_die_now
     echo "  -- Upstream Source -----------------------------------------------" || buc_die_now
@@ -269,11 +270,11 @@ zrbfcp_plumb_show_sections() {
 
     echo "" || buc_die_now
     echo "  -- Mirror -------------------------------------------------------" || buc_die_now
-    echo "  When the image was mirrored from upstream into GAR." || buc_die_now
+    echo "  When the mirrored image was recorded, and its digest in GAR." || buc_die_now
     echo "" || buc_die_now
-    echo "  Mirror time:    ${z_bi_mirror_ts}" || buc_die_now
-    echo "  Hallmark:   ${z_bi_hallmark}" || buc_die_now
-    echo "  Image URI:      ${z_bi_image_uri}" || buc_die_now
+    echo "  Recorded:       ${z_bi_recorded_ts}" || buc_die_now
+    echo "  Hallmark:       ${z_bi_hallmark}" || buc_die_now
+    echo "  Image digest:   ${z_bi_image_digest}" || buc_die_now
 
     echo "" || buc_die_now
     echo "  -- Git Context --------------------------------------------------" || buc_die_now
@@ -291,25 +292,94 @@ zrbfcp_plumb_show_sections() {
     echo "  SLSA provenance:  not applicable (no build step)" || buc_die_now
     echo "  Verification:     image digest matches the pin in the vessel definition" || buc_die_now
 
-  elif test -f "${z_bi}"; then
+  elif test -f "${z_bi}" && test "${z_vessel_mode}" = "rbnve_graft"; then
+    # ── Graft vessel sections ─────────────────────────────────────────
+    local z_gb_vessel=""
+    local z_gb_source_img=""
+    local z_gb_recorded_ts=""
+    local z_gb_hallmark=""
+    local z_gb_image_digest=""
+    local z_gb_git_repo=""
+    local z_gb_git_branch=""
+    local z_gb_git_commit=""
+    local -r z_gb_stderr="${ZRBFC0_PLUMB_PREFIX}_graft_fields_stderr.txt"
+    jq -r '
+      (.vessel_name // "?"),
+      (.graft.source // "?"),
+      (.about_timestamp // "?"),
+      (.hallmark // "?"),
+      (.image_digest // "?"),
+      (.git.repo // "?"),
+      (.git.branch // "?"),
+      (.git.commit // "?")
+    ' "${z_bi}" > "${ZRBFC0_SCRATCH_FILE}" 2>"${z_gb_stderr}" \
+      || buc_die_now "Failed to extract ${RBCG_ARK_GRAFT_BASE} fields from ${z_bi} — see ${z_gb_stderr}"
+    { read -r z_gb_vessel       || buc_die_now "Failed to read ${RBCG_ARK_GRAFT_BASE} fields from ${ZRBFC0_SCRATCH_FILE}"
+      read -r z_gb_source_img   || buc_die_now "Failed to read ${RBCG_ARK_GRAFT_BASE} fields from ${ZRBFC0_SCRATCH_FILE}"
+      read -r z_gb_recorded_ts  || buc_die_now "Failed to read ${RBCG_ARK_GRAFT_BASE} fields from ${ZRBFC0_SCRATCH_FILE}"
+      read -r z_gb_hallmark     || buc_die_now "Failed to read ${RBCG_ARK_GRAFT_BASE} fields from ${ZRBFC0_SCRATCH_FILE}"
+      read -r z_gb_image_digest || buc_die_now "Failed to read ${RBCG_ARK_GRAFT_BASE} fields from ${ZRBFC0_SCRATCH_FILE}"
+      read -r z_gb_git_repo     || buc_die_now "Failed to read ${RBCG_ARK_GRAFT_BASE} fields from ${ZRBFC0_SCRATCH_FILE}"
+      read -r z_gb_git_branch   || buc_die_now "Failed to read ${RBCG_ARK_GRAFT_BASE} fields from ${ZRBFC0_SCRATCH_FILE}"
+      read -r z_gb_git_commit   || buc_die_now "Failed to read ${RBCG_ARK_GRAFT_BASE} fields from ${ZRBFC0_SCRATCH_FILE}"
+    } < "${ZRBFC0_SCRATCH_FILE}"
+
+    echo "" || buc_die_now
+    echo "  -- Vessel Type -------------------------------------------------" || buc_die_now
+    echo "  How this image was produced." || buc_die_now
+    echo "" || buc_die_now
+    echo "  Mode:           ${RBCG_ARK_GRAFT_BASE} (locally built image pushed to GAR)" || buc_die_now
+    echo "  Vessel:         ${z_gb_vessel}" || buc_die_now
+
+    echo "" || buc_die_now
+    echo "  -- ${RBCG_ARK_GRAFT_BASE_LETTRINE} Source --------------------------------------------------" || buc_die_now
+    echo "  The local image that was pushed." || buc_die_now
+    echo "" || buc_die_now
+    echo "  Source image:   ${z_gb_source_img}" || buc_die_now
+
+    echo "" || buc_die_now
+    echo "  -- Push ---------------------------------------------------------" || buc_die_now
+    echo "  When the pushed image was recorded, and its digest in GAR." || buc_die_now
+    echo "" || buc_die_now
+    echo "  Recorded:       ${z_gb_recorded_ts}" || buc_die_now
+    echo "  Hallmark:       ${z_gb_hallmark}" || buc_die_now
+    echo "  Image digest:   ${z_gb_image_digest}" || buc_die_now
+
+    echo "" || buc_die_now
+    echo "  -- Git Context --------------------------------------------------" || buc_die_now
+    echo "  The repository state when the push was performed." || buc_die_now
+    echo "" || buc_die_now
+    echo "  Repository:     ${z_gb_git_repo}" || buc_die_now
+    echo "  Branch:         ${z_gb_git_branch}" || buc_die_now
+    echo "  Commit:         ${z_gb_git_commit}" || buc_die_now
+
+    echo "" || buc_die_now
+    echo "  -- Trust Boundary -----------------------------------------------" || buc_die_now
+    echo "  ${RBCG_ARK_GRAFT_BASE_LETTRINE} vessels are NOT built by Cloud Build. Trust ends at the" || buc_die_now
+    echo "  machine that pushed the image; no build transcript exists." || buc_die_now
+    echo "" || buc_die_now
+    echo "  SLSA provenance:  not applicable (no build step)" || buc_die_now
+    echo "  Verification:     none — the verdict is ${RBCG_ARK_GRAFT_PAST_VERSAL}" || buc_die_now
+
+  elif test -f "${z_bi}" && test "${z_vessel_mode}" = "rbnve_conjure"; then
     # ── Conjure vessel sections ───────────────────────────────────────
     # Batch extract build-info fields from build_info.json
-    local z_platform="" z_qemu="" z_cj_moniker=""
+    local z_platform="" z_qemu="" z_cj_vessel=""
     local z_cj_git_repo="" z_cj_git_branch="" z_cj_git_commit=""
-    local z_cj_build_id="" z_cj_build_ts="" z_cj_inscribe_ts="" z_cj_image_uri=""
+    local z_cj_build_id="" z_cj_recorded_ts="" z_cj_inscribe_ts="" z_cj_image_digest=""
     local z_slsa_level="" z_slsa_invocation="" z_slsa_builder=""
     local -r z_cj_stderr="${ZRBFC0_PLUMB_PREFIX}_conjure_fields_stderr.txt"
     jq -r '
       (.platform // "unknown"),
-      (.qemu_used // "false"),
-      (.moniker // "?"),
+      (.build.qemu_used // "false"),
+      (.vessel_name // "?"),
       (.git.repo // "?"),
       (.git.branch // "?"),
       (.git.commit // "?"),
       (.build.build_id // "?"),
-      (.build.timestamp // "?"),
+      (.about_timestamp // "?"),
       (.build.inscribe_timestamp // "?"),
-      (.image.uri // "?"),
+      (.image_digest // "?"),
       (.slsa.build_level // "?"),
       (.slsa.build_invocation_id // "?"),
       (.slsa.provenance_builder_id // "?")
@@ -317,14 +387,14 @@ zrbfcp_plumb_show_sections() {
       || buc_die_now "Failed to extract build-info fields from ${z_bi} — see ${z_cj_stderr}"
     { read -r z_platform         || buc_die_now "Failed to read build-info fields from ${ZRBFC0_SCRATCH_FILE}"
       read -r z_qemu             || buc_die_now "Failed to read build-info fields from ${ZRBFC0_SCRATCH_FILE}"
-      read -r z_cj_moniker       || buc_die_now "Failed to read build-info fields from ${ZRBFC0_SCRATCH_FILE}"
+      read -r z_cj_vessel        || buc_die_now "Failed to read build-info fields from ${ZRBFC0_SCRATCH_FILE}"
       read -r z_cj_git_repo      || buc_die_now "Failed to read build-info fields from ${ZRBFC0_SCRATCH_FILE}"
       read -r z_cj_git_branch    || buc_die_now "Failed to read build-info fields from ${ZRBFC0_SCRATCH_FILE}"
       read -r z_cj_git_commit    || buc_die_now "Failed to read build-info fields from ${ZRBFC0_SCRATCH_FILE}"
       read -r z_cj_build_id      || buc_die_now "Failed to read build-info fields from ${ZRBFC0_SCRATCH_FILE}"
-      read -r z_cj_build_ts      || buc_die_now "Failed to read build-info fields from ${ZRBFC0_SCRATCH_FILE}"
+      read -r z_cj_recorded_ts   || buc_die_now "Failed to read build-info fields from ${ZRBFC0_SCRATCH_FILE}"
       read -r z_cj_inscribe_ts   || buc_die_now "Failed to read build-info fields from ${ZRBFC0_SCRATCH_FILE}"
-      read -r z_cj_image_uri     || buc_die_now "Failed to read build-info fields from ${ZRBFC0_SCRATCH_FILE}"
+      read -r z_cj_image_digest  || buc_die_now "Failed to read build-info fields from ${ZRBFC0_SCRATCH_FILE}"
       read -r z_slsa_level       || buc_die_now "Failed to read build-info fields from ${ZRBFC0_SCRATCH_FILE}"
       read -r z_slsa_invocation  || buc_die_now "Failed to read build-info fields from ${ZRBFC0_SCRATCH_FILE}"
       read -r z_slsa_builder     || buc_die_now "Failed to read build-info fields from ${ZRBFC0_SCRATCH_FILE}"
@@ -339,7 +409,7 @@ zrbfcp_plumb_show_sections() {
     if test "${z_qemu}" = "true"; then z_strategy="emulated (QEMU)"; fi
     echo "  Platform:       ${z_platform} (host-platform view)" || buc_die_now
     echo "  Build strategy: ${z_strategy}" || buc_die_now
-    echo "  Moniker:        ${z_cj_moniker}" || buc_die_now
+    echo "  Vessel:         ${z_cj_vessel}" || buc_die_now
 
     echo "" || buc_die_now
     echo "  -- Source -------------------------------------------------------" || buc_die_now
@@ -354,9 +424,9 @@ zrbfcp_plumb_show_sections() {
     echo "  The Cloud Build job that executed this build, with timestamps." || buc_die_now
     echo "" || buc_die_now
     echo "  Build ID:       ${z_cj_build_id}" || buc_die_now
-    echo "  Build time:     ${z_cj_build_ts}" || buc_die_now
+    echo "  Recorded:       ${z_cj_recorded_ts}" || buc_die_now
     echo "  Inscribe time:  ${z_cj_inscribe_ts}" || buc_die_now
-    echo "  Image URI:      ${z_cj_image_uri}" || buc_die_now
+    echo "  Image digest:   ${z_cj_image_digest}" || buc_die_now
 
     echo "" || buc_die_now
     echo "  -- SLSA Provenance ----------------------------------------------" || buc_die_now
@@ -385,6 +455,9 @@ zrbfcp_plumb_show_sections() {
     echo "    - Package integrity within the image" || buc_die_now
     echo "    - Absence of vulnerabilities" || buc_die_now
     echo "    - Correctness or security of the Dockerfile" || buc_die_now
+  elif test -f "${z_bi}"; then
+    echo "" || buc_die_now
+    echo "  build_info.json holds vessel_mode '${z_vessel_mode}', which this display does not read" || buc_die_now
   else
     echo "" || buc_die_now
     echo "  build_info.json not found in -about artifact" || buc_die_now
@@ -632,33 +705,30 @@ zrbfcp_plumb_show_sections() {
     echo "  ${RBCG_VESSEL_MODE_ANNEX_BASE_LETTRINE} verification: was the mirrored image verified against its digest pin?" || buc_die_now
     echo "" || buc_die_now
     if test "${z_has_vouch}" = "true" && test -f "${z_vs}"; then
-      local z_vf_method="" z_vf_result="" z_vf_pin="" z_vf_gar=""
-      local z_vf_match="" z_vf_ts="" z_vf_source=""
+      local z_vf_method=""
+      local z_vf_result=""
+      local z_vf_pin=""
+      local z_vf_gar=""
+      local z_vf_source=""
       local -r z_vf_stderr="${ZRBFC0_PLUMB_PREFIX}_annex_vouch_stderr.txt"
       jq -r '
         (.verification.method // "?"),
-        (.verification.result // .verification.verdict // "?"),
-        (.verification.pin_digest // .verification.pinned_digest // "?"),
-        (.verification.gar_digest // .verification.actual_digest // "?"),
-        (.verification.digest_match // "?"),
-        (.verification.timestamp // "?"),
-        (.verification.source_image // .verification.annex_source // "?")
+        (.verification.verdict // "?"),
+        (.verification.pinned_digest // "?"),
+        (.verification.actual_digest // "?"),
+        (.verification.annex_source // "?")
       ' "${z_vs}" > "${ZRBFC0_SCRATCH_FILE}" 2>"${z_vf_stderr}" \
         || buc_die_now "Failed to extract ${RBCG_VESSEL_MODE_ANNEX_BASE} verification from ${z_vs} — see ${z_vf_stderr}"
       { read -r z_vf_method  || buc_die_now "Failed to read ${RBCG_VESSEL_MODE_ANNEX_BASE} verification from ${ZRBFC0_SCRATCH_FILE}"
         read -r z_vf_result  || buc_die_now "Failed to read ${RBCG_VESSEL_MODE_ANNEX_BASE} verification from ${ZRBFC0_SCRATCH_FILE}"
         read -r z_vf_pin     || buc_die_now "Failed to read ${RBCG_VESSEL_MODE_ANNEX_BASE} verification from ${ZRBFC0_SCRATCH_FILE}"
         read -r z_vf_gar     || buc_die_now "Failed to read ${RBCG_VESSEL_MODE_ANNEX_BASE} verification from ${ZRBFC0_SCRATCH_FILE}"
-        read -r z_vf_match   || buc_die_now "Failed to read ${RBCG_VESSEL_MODE_ANNEX_BASE} verification from ${ZRBFC0_SCRATCH_FILE}"
-        read -r z_vf_ts      || buc_die_now "Failed to read ${RBCG_VESSEL_MODE_ANNEX_BASE} verification from ${ZRBFC0_SCRATCH_FILE}"
         read -r z_vf_source  || buc_die_now "Failed to read ${RBCG_VESSEL_MODE_ANNEX_BASE} verification from ${ZRBFC0_SCRATCH_FILE}"
       } < "${ZRBFC0_SCRATCH_FILE}"
       echo "  Method:      ${z_vf_method}" || buc_die_now
       echo "  Verdict:     ${z_vf_result}" || buc_die_now
       echo "  Pin digest:  ${z_vf_pin}" || buc_die_now
       echo "  GAR digest:  ${z_vf_gar}" || buc_die_now
-      echo "  Match:       ${z_vf_match}" || buc_die_now
-      echo "  Timestamp:   ${z_vf_ts}" || buc_die_now
       echo "  Source:      ${z_vf_source}" || buc_die_now
     else
       echo "  Vouch artifact not found in GAR" || buc_die_now

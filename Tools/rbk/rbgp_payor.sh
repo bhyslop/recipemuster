@@ -909,10 +909,13 @@ rbgp_install() {
   buc_doc_lines "REQUIREMENT: OAuth consent-screen audience must be Internal (instaurate gates it)"
   buc_doc_lines "            (nothing need be enabled on the Payor project by hand)"
   buc_doc_lines "REQUIREMENT: RBRP_BILLING_ACCOUNT_ID must be set in environment"
+  buc_doc_lines "REQUIREMENT: RBRP_OPERATOR_EMAIL must name the Google account that authorizes"
   buc_doc_shown || return 0
 
   buc_step 'Validate environment prerequisites'
   test -n "${RBRP_BILLING_ACCOUNT_ID:-}" || buc_die_now "RBRP_BILLING_ACCOUNT_ID not set in environment - obtain from Cloud Console Billing and set before proceeding"
+  test -n "${RBRP_OPERATOR_EMAIL:-}" \
+    || buc_die_now "RBRP_OPERATOR_EMAIL is blank in ${RBCC_rbrp_file} - set it to the address of the Google account that will authorize this install, then run it again"
 
   buc_step 'Validate input parameters'
   test -n "${z_oauth_json_file}" || buc_die_now "OAuth JSON file path required as first argument"
@@ -940,10 +943,31 @@ rbgp_install() {
   test "${z_project_id}" = "${RBRP_PAYOR_PROJECT_ID}" \
     || buc_die_now "OAuth JSON ${z_oauth_json_file} is a client of project '${z_project_id}', not of RBRP_PAYOR_PROJECT_ID '${RBRP_PAYOR_PROJECT_ID}': if the payor project's own client stands and another saved file was passed, pass that client's own file instead, downloading it again from the client's page if that page still offers it; otherwise, the client being another payor project's, create a new OAuth client inside the payor project (the establish guide's client step) and install that one"
 
+  buc_step 'Validate public configuration'
+  buc_log_args "Validating RBRP_OAUTH_CLIENT_ID matches OAuth JSON"
+
+  if test -z "${RBRP_OAUTH_CLIENT_ID:-}"; then
+    buc_info "RBRP_OAUTH_CLIENT_ID missing from ${RBCC_rbrp_file}"
+    buc_info "Add this line to ${RBCC_rbrp_file} and commit:"
+    buc_code "echo 'RBRP_OAUTH_CLIENT_ID=${z_client_id}' >> ${RBCC_rbrp_file}"
+    buc_die_now "RBRP_OAUTH_CLIENT_ID must be configured before payor_install"
+  fi
+
+  if test "${RBRP_OAUTH_CLIENT_ID}" != "${z_client_id}"; then
+    buc_info "RBRP_OAUTH_CLIENT_ID mismatch"
+    buc_info "  ${RBCC_rbrp_file} has: ${RBRP_OAUTH_CLIENT_ID}"
+    buc_info "  OAuth JSON:   ${z_client_id}"
+    buc_info "Fix by editing ${RBCC_rbrp_file} so the field reads:"
+    buc_code "RBRP_OAUTH_CLIENT_ID=${z_client_id}"
+    buc_die_now "RBRP_OAUTH_CLIENT_ID in ${RBCC_rbrp_file} does not match OAuth JSON"
+  fi
+
+  buc_log_args "RBRP_OAUTH_CLIENT_ID validated: ${z_client_id}"
+
   buc_step 'Check existing credentials'
   local -r z_rbro_file="${RBDC_PAYOR_RBRO_FILE}"
   if test -f "${z_rbro_file}"; then
-    buc_log_args "Existing RBRO credentials will be replaced"
+    buc_log_args "Existing RBRO credentials will be replaced once the authorizing account is confirmed"
   fi
 
   local zSECRET_refresh_token=""
@@ -965,12 +989,9 @@ rbgp_install() {
   buh_e
   buh_line "You will see four or five screens:"
   buym_ui_yawp "Choose an account"; local -r z_yelp_choose="${z_buym_yelp}"
-  if test -n "${RBRP_OPERATOR_EMAIL:-}"; then
-    buym_ui_yawp "${RBRP_OPERATOR_EMAIL:-}"; local -r z_yelp_operator_email="${z_buym_yelp}"
-    buh_line "  1. ${z_yelp_choose} - Select ${z_yelp_operator_email}, the RBRP_OPERATOR_EMAIL of ${RBCC_rbrp_file}"
-  else
-    buh_line "  1. ${z_yelp_choose} - Select the Google account the establish guide's step 8 had you save"
-  fi
+  buym_ui_yawp "${RBRP_OPERATOR_EMAIL}"; local -r z_yelp_operator_email="${z_buym_yelp}"
+  buh_line "  1. ${z_yelp_choose} - Select ${z_yelp_operator_email}, the RBRP_OPERATOR_EMAIL of ${RBCC_rbrp_file}"
+  buh_line "     (install refuses any other account, storing nothing)"
   buym_ui_yawp "Sign in to Recipe Bottle Payor"; local -r z_yelp_signin="${z_buym_yelp}"
   buym_ui_yawp "Continue"; local -r z_yelp_continue="${z_buym_yelp}"
   buh_line "  2. ${z_yelp_signin} - Confirms account selection and previews the email-address scope; click ${z_yelp_continue}"
@@ -1023,6 +1044,29 @@ rbgp_install() {
 
   zSECRET_refresh_token=$(printf '%s' "${zSECRET_response}" | jq -r '.refresh_token // empty') || buc_die_now "Failed to parse OAuth token exchange response"
   test -n "${zSECRET_refresh_token}" || buc_die_now "OAuth response missing refresh_token field"
+  local zSECRET_exchange_token
+  zSECRET_exchange_token=$(printf '%s' "${zSECRET_response}" | jq -r '.access_token // empty') || buc_die_now "Failed to parse OAuth token exchange response"
+  test -n "${zSECRET_exchange_token}" || buc_die_now "OAuth response missing access_token field"
+
+  # Read with the exchange's own access token, held in memory, before anything
+  # is written: an account other than the configured one leaves the credential
+  # directory and any credential standing in it exactly as they were.
+  buc_step 'Confirm the authorizing account'
+  rbuh_json "GET" "${RBGC_OAUTH_USERINFO_URL}" "${zSECRET_exchange_token}" "payor_userinfo"
+  rbuh_require_ok "Read the authorizing account" "payor_userinfo"
+  local z_authorized_email
+  z_authorized_email=$(rbuh_json_field_capture "payor_userinfo" '.email') \
+    || buc_die_now "Userinfo response carries no email - nothing was stored; run the install again"
+  if test "${z_authorized_email}" != "${RBRP_OPERATOR_EMAIL}"; then
+    buc_info "Nothing was stored, and a credential standing at ${z_rbro_file} is untouched."
+    buc_info "Either run the install again and choose ${RBRP_OPERATOR_EMAIL} at the account screen,"
+    buc_info "or, if ${z_authorized_email} is the account meant to authorize the payor, set"
+    buc_code "RBRP_OPERATOR_EMAIL=${z_authorized_email}"
+    buc_info "in ${RBCC_rbrp_file} and run the install again."
+    buc_info "The consent ${z_authorized_email} gave stands at Google until its owner removes it there."
+    buc_die_now "Install authorized as ${z_authorized_email}, not as RBRP_OPERATOR_EMAIL ${RBRP_OPERATOR_EMAIL}: nothing was stored"
+  fi
+  buc_info "Authorizing account: ${z_authorized_email}"
 
   buc_step 'Create credentials directory'
   local -r z_rbro_dir="${z_rbro_file%/*}"
@@ -1044,41 +1088,11 @@ rbgp_install() {
   mv -f "${z_rbro_tmp}" "${z_rbro_file}" \
     || buc_die_now "Failed to place RBRO credentials file: ${z_rbro_file}"
   chmod 600 "${z_rbro_file}" || buc_die_now "Failed to set RBRO file permissions"
-  
-  buc_step 'Validate public configuration'
-  buc_log_args "Validating RBRP_OAUTH_CLIENT_ID matches OAuth JSON"
 
-  if test -z "${RBRP_OAUTH_CLIENT_ID:-}"; then
-    buc_info "RBRP_OAUTH_CLIENT_ID missing from ${RBCC_rbrp_file}"
-    buc_info "Add this line to ${RBCC_rbrp_file} and commit:"
-    buc_code "echo 'RBRP_OAUTH_CLIENT_ID=${z_client_id}' >> ${RBCC_rbrp_file}"
-    buc_die_now "RBRP_OAUTH_CLIENT_ID must be configured before payor_install"
-  fi
-
-  if test "${RBRP_OAUTH_CLIENT_ID}" != "${z_client_id}"; then
-    buc_info "RBRP_OAUTH_CLIENT_ID mismatch"
-    buc_info "  ${RBCC_rbrp_file} has: ${RBRP_OAUTH_CLIENT_ID}"
-    buc_info "  OAuth JSON:   ${z_client_id}"
-    buc_info "Fix by editing ${RBCC_rbrp_file} so the field reads:"
-    buc_code "RBRP_OAUTH_CLIENT_ID=${z_client_id}"
-    buc_die_now "RBRP_OAUTH_CLIENT_ID in ${RBCC_rbrp_file} does not match OAuth JSON"
-  fi
-
-  buc_log_args "RBRP_OAUTH_CLIENT_ID validated: ${z_client_id}"
-  
   buc_step 'Test OAuth authentication'
   local zSECRET_access_token
   zSECRET_access_token=$(rbgp_authenticate_capture) || rbgp_authenticate_die "${zSECRET_access_token}"
   test -n "${zSECRET_access_token}" || buc_die_now "OAuth authentication test returned empty token"
-  
-  buc_step 'Discover operator email'
-  rbuh_json "GET" "${RBGC_OAUTH_USERINFO_URL}" "${zSECRET_access_token}" "payor_userinfo"
-  rbuh_require_ok "Discover operator email" "payor_userinfo"
-  local z_operator_email
-  z_operator_email=$(rbuh_json_field_capture "payor_userinfo" '.email') \
-    || buc_die_now "Userinfo response missing email — ensure OAuth scope includes email"
-  test -n "${z_operator_email}" || buc_die_now "Userinfo response missing email"
-  buc_info "Operator email: ${z_operator_email}"
 
   # Asked of Service Usage, which Google enables on every project made at the
   # console: the project is its own token's quota project, and the instaurate
@@ -1093,46 +1107,20 @@ rbgp_install() {
   buc_success "Payor OAuth installation completed successfully"
   buc_info "Credentials stored: ${z_rbro_file}"
   buc_info ""
-  buc_info "Verifying ${RBCC_rbrp_file} against the installed credentials:"
-
-  local z_config_ok="true"
-
+  buc_info "Checked in ${RBCC_rbrp_file} against the client file and the authorizing account:"
   buc_info "  RBRP_PAYOR_PROJECT_ID=${z_project_id}"
-
-  if test "${RBRP_OAUTH_CLIENT_ID:-}" = "${z_client_id}"; then
-    buc_info "  RBRP_OAUTH_CLIENT_ID=${z_client_id}"
-  else
-    buc_warn "RBRP_OAUTH_CLIENT_ID is '${RBRP_OAUTH_CLIENT_ID:-<unset>}'; expected '${z_client_id}'"
-    z_config_ok="false"
-  fi
-
-  if test "${RBRP_OPERATOR_EMAIL:-}" = "${z_operator_email}"; then
-    buc_info "  RBRP_OPERATOR_EMAIL=${z_operator_email}"
-  else
-    buc_warn "RBRP_OPERATOR_EMAIL is '${RBRP_OPERATOR_EMAIL:-<unset>}'; expected '${z_operator_email}' (the authorized account)"
-    z_config_ok="false"
-  fi
-
-  if test -n "${RBRP_BILLING_ACCOUNT_ID:-}"; then
-    buc_info "  RBRP_BILLING_ACCOUNT_ID=${RBRP_BILLING_ACCOUNT_ID}"
-  else
-    buc_warn "RBRP_BILLING_ACCOUNT_ID is unset; obtain it from the Cloud Console Billing page and set it in ${RBCC_rbrp_file}"
-    z_config_ok="false"
-  fi
-
+  buc_info "  RBRP_OAUTH_CLIENT_ID=${z_client_id}"
+  buc_info "  RBRP_OPERATOR_EMAIL=${z_authorized_email}"
+  buc_info "  RBRP_BILLING_ACCOUNT_ID=${RBRP_BILLING_ACCOUNT_ID}"
   buc_info ""
-  if test "${z_config_ok}" = "true"; then
-    buc_info "If this install renewed a lapsed credential on a manor already standing, nothing further is owed:"
-    buc_info "re-run the command that refused."
-    buc_info ""
-    buc_info "If this was the first install, instaurate the manor — idempotently enables payor-project APIs, links billing, and founds the manor substrate"
-    buc_info "(set RBRD_DEPOT_MONIKER and RBRD_GCP_REGION in rbrd.env first — the depot regime is enforced and the terrier bucket's region rides RBRD_GCP_REGION):"
-    buc_tabtarget "${RBZ_INSTAURATE_MANOR}"
-    buc_info "Then levy the depot:"
-    buc_tabtarget "${RBZ_LEVY_DEPOT}"
-  else
-    buc_warn "Resolve the items above in ${RBCC_rbrp_file} before instaurating the manor."
-  fi
+  buc_info "If this install renewed a lapsed credential on a manor already standing, nothing further is owed:"
+  buc_info "re-run the command that refused."
+  buc_info ""
+  buc_info "If this was the first install, instaurate the manor — idempotently enables payor-project APIs, links billing, and founds the manor substrate"
+  buc_info "(set RBRD_DEPOT_MONIKER and RBRD_GCP_REGION in rbrd.env first — the depot regime is enforced and the terrier bucket's region rides RBRD_GCP_REGION):"
+  buc_tabtarget "${RBZ_INSTAURATE_MANOR}"
+  buc_info "Then levy the depot:"
+  buc_tabtarget "${RBZ_LEVY_DEPOT}"
 }
 
 # Establish one mantle service account at levy: create + propagation poll.
@@ -1441,8 +1429,10 @@ rbgp_manor_affiance() {
 
   buc_step 'Manor affianced'
   buc_info "Manor affianced: provider=${z_provider_id} under pool=${z_pool_id} org=${z_org}"
+  buym_tt_yawp "${RBZ_NOVATE_SEDERUNT}"; local -r z_novate_tt="${z_buym_yelp}"
   buym_tt_yawp "${RBZ_CHECK_AVOWAL}"; local -r z_acf_tt="${z_buym_yelp}"
-  buc_info "Verify the trust by avowing — run ${z_acf_tt}"
+  buc_info "The trust is proven by the first sign-in through it: once RBRR_ACTIVE_FOEDUS names this foedus,"
+  buc_info "${z_novate_tt} opens a ${RBCC_noun_sederunt} through it, and ${z_acf_tt} then reports that ${RBCC_noun_sederunt} live"
 }
 
 rbgp_manor_jilt() {
@@ -2731,8 +2721,8 @@ rbgp_depot_levy() {
   rbndb_inscribe "${zSECRET_token}"
 
   buc_success 'Depot creation successful'
-  buc_info "Next: gird the first Governor for this depot:"
-  buc_tabtarget "${RBZ_GIRD_POLITY}"
+  buc_info "Next: gird the first Governor for this depot, naming the citizen's subject at your identity provider:"
+  buc_tabtarget "${RBZ_GIRD_POLITY}" "<subject>"
 }
 
 rbgp_depot_unmake() {
