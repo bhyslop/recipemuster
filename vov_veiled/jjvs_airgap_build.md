@@ -1,4 +1,4 @@
-# Build an Image in the Cloud With No Network
+# Build an Image in the Cloud on the Airgap Pool
 
 ## The walk
 
