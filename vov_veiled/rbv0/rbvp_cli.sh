@@ -380,11 +380,11 @@ rbvp_catechesis() {
   buh_e
 
   buh_section  "9. When a Walk's Session Lists No Browser:"
-  buh_line     "   The walk's ready card has you type ${z_cmd_chrome} at the walk's own chat before"
+  buh_line     "   The walk's sheet has you type ${z_cmd_chrome} at the walk's own chat before"
   buh_line     "   every windowed walk, after the values are pasted there and before the"
-  buh_line     "   session's first listing. That is the card's step and no remedy. This section"
+  buh_line     "   session's first listing. That is the sheet's step and no remedy. This section"
   buh_line     "   is for a walk's session that says it lists no browser even so; act 1 makes good"
-  buh_line     "   a card's step that was missed."
+  buh_line     "   a sheet's step that was missed."
   buh_line     "   Take the acts below in order, all five of them, even where an early one seems"
   buh_line     "   to have cured it. The session lists only once more, when you tell it you are"
   buh_line     "   done, so tell it so at act 5 and not before. Typing ${z_cmd_chrome} at its chat is a"
