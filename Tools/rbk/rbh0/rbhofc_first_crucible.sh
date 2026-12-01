@@ -42,6 +42,7 @@ rbho_first_crucible() {
   buym_cmd_yawp "${z_ssh_tabtarget}";     local -r z_cmd_ssh="${z_buym_yelp}"
 
   local -r z_test_domain="www.internic.net"
+  local -r z_blocked_address="1.1.1.1"
 
   local z_has_docker=0
   if command -v docker >/dev/null; then
@@ -79,11 +80,6 @@ rbho_first_crucible() {
     return 0
   fi
 
-  buh_line "Each ${RBYC_KLUDGE} below may print a buildx warning, InvalidDefaultArgInFrom, about"
-  buh_line "an empty base image name. It is expected: the base image arrives as a build"
-  buh_line "argument the warning cannot see, and the build proceeds."
-  buh_e
-
   rbhoct_crucible_trunk "${z_moniker}" "${z_sentry_vessel}" "${z_bottle_vessel}" "${z_nameplate_file}"
 
   buh_step1 "Enter the container and run Claude Code"
@@ -92,9 +88,14 @@ rbho_first_crucible() {
   buh_e
   buh_line "   ${z_cmd_ssh}"
   buh_e
-  buh_line "You land as the claude user in ~/workspace, which contains"
-  buh_line "a small sample project. Run Claude Code:"
+  buh_line "You land in the claude user's home, /home/claude. Your prompt may"
+  buh_line "name the user node: the ${RBYC_BOTTLE} gives claude your workstation's"
+  buh_line "user number, and the base image's node user can hold the same one."
   buh_e
+  buh_line "The small sample project is in workspace, beneath that home. Move"
+  buh_line "there and run Claude Code:"
+  buh_e
+  buh_code "   cd workspace"
   buh_code "   claude"
   buh_e
   buh_line "Claude Code will prompt you to authenticate. It opens a URL —"
@@ -150,18 +151,24 @@ rbho_first_crucible() {
   buh_line "   Expected: 403 (web app)"
   buh_e
   buh_code "   curl -s -o /dev/null -w '%{http_code}' http://${z_test_domain}"
-  buh_line "   Expected: 200 (test target on allowlist)"
+  buh_line "   Expected: any status but 000 (the test target on the allowlist"
+  buh_line "   answered; what it answers is the site's own, a redirect today)"
   buh_e
-  buh_code "   curl -s -o /dev/null -w '%{http_code}' --max-time 5 https://google.com"
-  buh_line "   Expected: 000 or timeout (blocked)"
+  buh_code "   curl -s -o /dev/null -w '%{http_code}' --max-time 5 https://google.com; echo \" exit \$?\""
+  buh_line "   Expected: 000 exit 6 (blocked: the name did not resolve)"
   buh_e
-  buh_code "   curl -s -o /dev/null -w '%{http_code}' --max-time 5 https://registry.npmjs.org"
-  buh_line "   Expected: 000 or timeout (blocked)"
+  buh_code "   curl -s -o /dev/null -w '%{http_code}' --max-time 5 http://${z_blocked_address}; echo \" exit \$?\""
+  buh_line "   Expected: 000 exit 28 (blocked: no answer within the 5 seconds)"
   buh_e
   buh_line "The ${RBYC_SENTRY} enforces this with two layers:"
   buh_line "dnsmasq resolves only whitelisted domains; iptables drops"
   buh_line "packets to any IP not in the CIDR allowlist. Both layers"
   buh_line "must agree for traffic to pass."
+  buh_e
+  buh_line "The two blocked probes meet one layer each. google.com stops at"
+  buh_line "dnsmasq, its name never resolving, so curl exits 6. ${z_blocked_address}"
+  buh_line "is an address, needing no name, so it reaches iptables, which"
+  buh_line "drops it, and curl gives up waiting with exit 28."
   buh_e
   buh_line "${z_test_domain} is included in the ${RBYC_CCYOLO} ${RBYC_NAMEPLATE}"
   buh_line "specifically for this verification step — it proves the"
