@@ -30,7 +30,7 @@ Once you have walked the track to its end and the act above is done, confirm eac
 - `RBRN_BOTTLE_HALLMARK` in `rbmm_moorings/rben_moriah/rbrn.env` reads the Hallmark of the airgap Bottle, and `RBRN_SENTRY_HALLMARK` there is filled.
 - `git status --short`, run in the clone, prints nothing: every change the track had you make stands committed.
 - `tt/rbw-ft.RetrieverTalliesHallmarks.sh` lists the toolchain's Hallmark and that of the airgap Bottle, each as vouched.
-- `docker ps` lists a container named `moriah-bottle`.
+- `docker ps` lists a container named `rb-moriah-bottle`.
 - The full suite's run against moriah closed on a line saying how many cases ran and that none failed: quote that line, and set its count beside the count the track gives.
 - Name to the attendant what this walk left outside the clone, since no check of the clone asks after any of it and each is theirs to account for by hand: the moriah Crucible, still Charged on this machine, and the images it stands on.
   The base's Lode, the toolchain's Hallmark and that of the airgap Bottle stand in the depot, the one thing a check of the clone asks after, by the cloud prefix its settings name.
