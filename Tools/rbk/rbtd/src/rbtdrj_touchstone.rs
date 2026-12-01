@@ -54,7 +54,10 @@ use std::path::{
     PathBuf, //
 };
 
-use crate::rbtccc_crucible::rbtccc_with_ctx;
+use crate::rbtccc_crucible::{
+    rbtccc_with_ctx,
+    RBTCCC_FIXTURE_TADMOR, //
+};
 use crate::rbtcea_almanac::RBTCEA_SUITE_NAME_CALIBRANT;
 use crate::rbtcee_case;
 use crate::rbtcee_engine::{
@@ -83,6 +86,7 @@ use crate::rbtcem_manifest::{
     RBTCEM_FIXTURE_CALIBRANT_PROGRESSING,
     RBTCEM_FIXTURE_CALIBRANT_TARIFF_DRIFT,
     RBTCEM_FIXTURE_CALIBRANT_VERDICTS,
+    RBTCEM_FIXTURE_TADMOR,
     RBTCEM_FIXTURE_TOUCHSTONE, //
 };
 use crate::rbtcep_platform::rbtcep_native_to_posix;
@@ -803,6 +807,29 @@ fn rbtcct_cli_case_listing(dir: &Path) -> rbtcee_Verdict {
     })
 }
 
+/// Listing a crucible fixture's cases asks for no charge: the listing stands
+/// ahead of the charge probe, so the tadmor fixture lists its cases whether or
+/// not its crucible runs.
+fn rbtdrj_cli_case_listing_uncharged(dir: &Path) -> rbtcee_Verdict {
+    zrbtcct_run(|| {
+        let label = "cli-case-list-uncharged";
+        let child = zrbtcct_child(
+            dir,
+            label,
+            RBTGEC_THEURGE_CASE,
+            None,
+            &[RBTCEM_FIXTURE_TADMOR],
+            false,
+        )?;
+        zrbtcct_expect_zero(&child, label)?;
+        zrbtcct_expect_contains(&child.stdout, "declared tariff", "cli-case-list-uncharged stdout")?;
+        for case in RBTCCC_FIXTURE_TADMOR.cases {
+            zrbtcct_expect_contains(&child.stdout, case.name, "cli-case-list-uncharged stdout")?;
+        }
+        Ok(())
+    })
+}
+
 /// The single-case runner with no arguments yields usage plus the fixture
 /// listing, exiting nonzero.
 fn rbtcct_cli_single_usage_lists_fixtures(dir: &Path) -> rbtcee_Verdict {
@@ -1132,6 +1159,7 @@ pub static RBTCCT_CASES_TOUCHSTONE: &[rbtcee_Case] = &[
     rbtcee_case!(rbtcct_cli_unknown_fixture_errors),
     rbtcee_case!(rbtcct_cli_missing_fixture_usage),
     rbtcee_case!(rbtcct_cli_case_listing),
+    rbtcee_case!(rbtdrj_cli_case_listing_uncharged),
     rbtcee_case!(rbtcct_cli_single_usage_lists_fixtures),
     // coverage
     rbtcee_case!(rbtcct_coverage_aligned_exits_zero),
@@ -1159,7 +1187,7 @@ pub static RBTCCT_FIXTURE_TOUCHSTONE: rbtcee_Fixture = rbtcee_Fixture {
     tariff: rbtcee_Tariff {
         min_secs: None,
         max_secs: None,
-        invocations: Some(21),
+        invocations: Some(22),
     },
 };
-const _: () = assert!(RBTCCT_FIXTURE_TOUCHSTONE.cases.len() == 21);
+const _: () = assert!(RBTCCT_FIXTURE_TOUCHSTONE.cases.len() == 22);
