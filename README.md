@@ -519,7 +519,6 @@ Licensed under the Apache License, Version 2.0.
 ## Glossary
 
 Recipe Bottle's own terms, in alphabetical order.
-The three words of the bash utilities kit are defined where the page uses them.
 
 <a id="Abjure"></a>**Abjure**
 
