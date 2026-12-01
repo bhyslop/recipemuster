@@ -518,12 +518,7 @@ Licensed under the Apache License, Version 2.0.
 
 ## Glossary
 
-Every term this page defines, in alphabetical order.
-
-<a id="About"></a>**About**
-
-The artifact beside a [hallmark](#Hallmark) image that holds its build metadata: a per-platform [software bill of materials](#SBOM), the build info and the build recipe.
-Every [ordain](#Ordain) produces an [about](#About) alongside the image.
+Recipe Bottle's own terms, in alphabetical order.
 
 <a id="Abjure"></a>**Abjure**
 
@@ -531,10 +526,30 @@ Remove a [hallmark's](#Hallmark) artifacts from the [depot's](#Depot) registry, 
 [Abjuring](#Abjure) is the reverse of [ordaining](#Ordain): it formally renounces a build instance.
 The [director](#Director) [abjures](#Abjure) [hallmarks](#Hallmark) that are superseded, broken, or no longer needed.
 
+<a id="About"></a>**About**
+
+The artifact beside a [hallmark](#Hallmark) image that holds its build metadata: a per-platform [software bill of materials](#SBOM), the build info and the build recipe.
+Every [ordain](#Ordain) produces an [about](#About) alongside the image.
+
 <a id="Affiance"></a>**Affiance**
 
 Betroth the [manor](#Manor) to an external identity provider by seating a [foedus](#Foedus): a provider with its attribute mapping under the [manor's](#Manor) standing workforce pool.
 A [payor](#Payor) ceremony with founding gravity, run once per [foedus](#Foedus); the pool it hangs under must already stand ([instaurate](#Instaurate)), and it is the trust every federated sign-in through that provider depends on.
+
+**[Airgap](#Airgap)**: build egress mode with no public internet access during Cloud Build.
+Defined under [depot](#Depot), with the two build egress profiles it supports.
+
+<a id="StaleDeleteRead"></a>**"Already Exists" After a Delete**
+
+An operation that fails with "already exists" immediately after you deleted a same-named service account is almost always GCP's [post-delete read flap](#EventualConsistency), not leftover local state.
+Wait a few seconds and retry rather than hunting for a stale resource.
+A deleted [depot](#Depot) project is another matter: it stands in a thirty-day pending deletion, so choose a new depot moniker rather than wait.
+
+<a id="Annex"></a>**Annex**
+
+Mirror an upstream image pinned by digest.
+[Annexing](#Annex) captures an external image at a specific digest into the [depot's](#Depot) registry.
+Trust is established through digest-pin verification rather than build [provenance](#Provenance).
 
 <a id="Anoint"></a>**Anoint**
 
@@ -571,12 +586,6 @@ A cloud operation finding no live [sederunt](#Sederunt) never signs in on its ow
 
 Delete a whole [lode](#Lode) from the registry.
 
-<a id="Annex"></a>**Annex**
-
-Mirror an upstream image pinned by digest.
-[Annexing](#Annex) captures an external image at a specific digest into the [depot's](#Depot) registry.
-Trust is established through digest-pin verification rather than build [provenance](#Provenance).
-
 <a id="Bottle"></a>**Bottle**
 
 Your workload container in a [crucible](#Crucible), running unmodified with no network path but through the [sentry](#Sentry).
@@ -600,6 +609,9 @@ One [station's](#Station) own configuration, not in git: its log directory and l
 
 Mirror an upstream artifact into your [depot's](#Depot) registry as a [lode](#Lode), so builds draw from project-owned copies rather than depending on third-party registry availability at build time.
 Each artifact kind (base image, builder toolset, OS substrate, VM disk image) has its own capture operation, but every capture produces the same thing: a [lode](#Lode) with a provenance record, named by its [touchmark](#Touchmark).
+
+**[ccyolo](#ccyolo)**: the Claude Code sandbox.
+Defined under Reference Nameplates, among the shipped [nameplate](#Nameplate) set.
 
 <a id="Census"></a>**Census**
 
@@ -682,6 +694,9 @@ Read-only: never opens a [sederunt](#Sederunt), never prompts, touches no networ
 Guided setup of a new [manor](#Manor). It creates the [manor's](#Manor) GCP project, its billing account link, the OAuth consent screen and the OAuth client through the Google Cloud Console.
 [Establishing](#Establish) walks the [payor](#Payor) through the manual prerequisites before any automated operations can run.
 
+**[fdkyclk](#fdkyclk)**: the Keycloak synthetic-federation test identity provider.
+Defined under Reference Nameplates, among the shipped [nameplate](#Nameplate) set.
+
 <a id="Feoff"></a>**Feoff**
 
 Elect a [conjure](#Conjure) [vessel's](#Vessel) base-image anchor from an [ensconced](#Ensconce) [lode](#Lode) [touchmark](#Touchmark).
@@ -692,6 +707,9 @@ The ceremony is [ensconce](#Ensconce), [feoff](#Feoff), commit, [ordain](#Ordain
 One standing trust between the [manor](#Manor) and an identity provider: a provider seated under the [manor's](#Manor) one workforce pool, with the attribute mapping that names trusted principals.
 Each [foedus](#Foedus) is configured in its own federation [regime](#Regime) file ([RBRF](#RBRF)) in the foedera library, and the repository selects the active one; several foedera can stand under the same pool at once.
 Founded by [affiance](#Affiance), dissolved by [jilt](#Jilt).
+
+**[Foundry](#Foundry)**: Recipe Bottle's remote build orchestration system.
+Defined under its own heading, with [depot](#Depot), [vessel](#Vessel) and [hallmark](#Hallmark) beneath it.
 
 <a id="Gird"></a>**Gird**
 
@@ -789,6 +807,9 @@ Record a fresh [hallmark](#Hallmark) into a [nameplate's](#Nameplate) [sentry](#
 The chain's terminus (in the joiner's sense, the joint that closes a frame): what [charge](#Charge) consumes is exactly what was [mitred](#Mitre) and committed.
 [Kludge](#Kludge) composes a [mitre](#Mitre) automatically; after a cloud [ordain](#Ordain), the new [hallmark](#Hallmark) is [mitred](#Mitre) explicitly.
 
+**[moriah](#moriah)**: the adversarial testing [nameplate](#Nameplate) for the airgap supply chain.
+Defined under Reference Nameplates, among the shipped [nameplate](#Nameplate) set.
+
 <a id="Muniment"></a>**Muniment**
 
 One [terrier](#Terrier) entry: the record that a given [citizen](#Citizen) holds a given [mantle](#Mantle) (in the old sense, a deed kept as proof of a right).
@@ -797,6 +818,9 @@ A muniment names a holding, not a secret; with no keys minted, there is nothing 
 <a id="Nameplate"></a>**Nameplate**
 
 The configuration that ties a [sentry](#Sentry) and a [bottle](#Bottle) together into one runnable [crucible](#Crucible), named by its moniker.
+
+**[nineveh](#nineveh)**: a Kroki diagram render server.
+Defined under Reference Nameplates, among the shipped [nameplate](#Nameplate) set.
 
 <a id="Novate"></a>**Novate**
 
@@ -827,6 +851,9 @@ The privileged container that prepares the network namespace the [bottle](#Bottl
 Inspect an artifact's [provenance](#Provenance): [SBOM](#SBOM), build info, and [vouch](#Vouch) results.
 [Plumbing](#Plumb) provides full transparency into how an image was built and what it contains.
 Two views are available: full ([SBOM](#SBOM), build info, Dockerfile) and compact (trust-posture summary).
+
+**[pluml](#pluml)**: a PlantUML diagram server.
+Defined under Reference Nameplates, among the shipped [nameplate](#Nameplate) set.
 
 <a id="Pouch"></a>**Pouch**
 
@@ -938,16 +965,13 @@ The security container that enforces a [crucible's](#Crucible) network policy wi
 
 One named escape attempt in the [ifrit's](#Ifrit) repertoire: a single attack vector, carried through end to end, returning its own verdict on whether the [sentry's](#Sentry) containment held.
 
+**[srjcl](#srjcl)**: a Jupyter notebook server.
+Defined under Reference Nameplates, among the shipped [nameplate](#Nameplate) set.
+
 <a id="Station"></a>**Station**
 
 The machine you run Recipe Bottle's commands on, described by its [BURS](#BURS) station file.
 Any machine carrying a station file is a station; the one you type on is the usual case.
-
-<a id="StaleDeleteRead"></a>**"Already Exists" After a Delete**
-
-An operation that fails with "already exists" immediately after you deleted a same-named service account is almost always GCP's [post-delete read flap](#EventualConsistency), not leftover local state.
-Wait a few seconds and retry rather than hunting for a stale resource.
-A deleted [depot](#Depot) project is another matter: it stands in a thirty-day pending deletion, so choose a new depot moniker rather than wait.
 
 <a id="Summon"></a>**Summon**
 
@@ -957,6 +981,9 @@ The [retriever](#Retriever) [summons](#Summon) each artifact the [hallmark](#Hal
 <a id="Tabtarget"></a>**Tabtarget**
 
 A shell script in `tt/` that launches one operation, named so that tab completion finds the command you want.
+
+**[tadmor](#tadmor)**: the adversarial testing [nameplate](#Nameplate) for daily iteration.
+Defined under Reference Nameplates, among the shipped [nameplate](#Nameplate) set.
 
 <a id="Tally"></a>**Tally**
 
@@ -968,6 +995,9 @@ It is a [retriever](#Retriever) operation.
 
 The [manor's](#Manor) register of who holds what: one [muniment](#Muniment) per [citizen](#Citizen) and [mantle](#Mantle) held, across every [depot](#Depot).
 Read by [rehearse](#Rehearse); written by the admission acts.
+
+**[Tethered](#Tethered)**: build egress mode allowing public internet access during Cloud Build.
+Defined under [depot](#Depot), with the two build egress profiles it supports.
 
 <a id="Theurge"></a>**Theurge**
 
