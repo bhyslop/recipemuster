@@ -25,4 +25,4 @@ Once you have walked the track to its end, confirm each of these, and report wha
 - `git status --short`, run in the clone, prints nothing: every change the track had you make stands committed.
 - `docker images` lists a Sentry image and a Bottle image, each tagged with the Hallmark the tadmor Nameplate carries for it.
 - The full suite's run closed on a line saying how many cases ran and that none failed: quote that line, and set its count beside the count the track gives.
-- `docker ps` lists no container whose name begins `tadmor-`.
+- `docker ps` lists no container whose name begins `rb-tadmor-`.

@@ -18,7 +18,7 @@ The attendant holds a Claude subscription on the block's "Claude account", and a
 
 Your own terminal holds no interactive session, so two parts of the track are reached otherwise than as the track gives them.
 Entering the Bottle by the SSH door the track gives, and running Claude Code there, wait on a person's typing at a terminal that holds the session open: they are the attendant's, in the acts below.
-Where the track has you run the network probes inside the Bottle while signed in there by SSH, run each yourself as `docker exec ccyolo-bottle` followed by the probe exactly as the track spells it, from any folder: it runs inside the Bottle, on the network the Sentry gives it, as a command typed in the SSH session would, and it leaves the attendant's session alone.
+Where the track has you run the network probes inside the Bottle while signed in there by SSH, run each yourself as `docker exec rb-ccyolo-bottle` followed by the probe exactly as the track spells it, from any folder: it runs inside the Bottle, on the network the Sentry gives it, as a command typed in the SSH session would, and it leaves the attendant's session alone.
 Tell the attendant before you run the track's Quench, since it ends their session in the Bottle.
 
 ### Acts reserved to the attendant
@@ -40,5 +40,5 @@ Once you have walked the track to its end and every act above is done, confirm e
 - `git status --short`, run in the clone, names no file outside `rbmm_moorings/rbmv_vessels/rbev_bottle_ccyolo/workspace/`, every change the track had you make standing committed, and names at least one file inside it: the edits Claude Code made inside the Bottle stand in the clone, as the track says they will.
 - `docker images` lists a Sentry image and a Bottle image, each tagged with the Hallmark the ccyolo Nameplate carries for it.
 - Each of the five probes printed what the track expects of it: quote what each printed beside what the track expects.
-- `docker ps` lists no container whose name begins `ccyolo-`.
+- `docker ps` lists no container whose name begins `rb-ccyolo-`.
 - Name to the attendant what this walk left outside the clone, since no check of the clone asks after any of it and each is theirs to account for by hand: the images each Kludge built and pulled into this machine's Docker, and the sign-in their Claude account made for Claude Code inside the Bottle, which the Quench took down with the Bottle on this machine and which their account may still list.

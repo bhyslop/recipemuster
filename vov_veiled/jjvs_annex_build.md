@@ -39,6 +39,6 @@ Once you have walked the track to its end and the act above is done, confirm eac
 - `git status --short`, run in the clone, prints nothing: every change the track had you make stands committed.
 - `tt/rbw-ft.RetrieverTalliesHallmarks.sh` lists the Hallmark the Ordain printed as vouched: quote what it shows of that Hallmark's verdict, beside the track's "digest-pin".
 - The diagram you rendered at `http://localhost:8001` while the Crucible stood: say what you gave the page and what it showed.
-- `docker ps` lists no container whose name begins `pluml-`.
+- `docker ps` lists no container whose name begins `rb-pluml-`.
 - Name to the attendant what this walk left outside the clone, since no check of the clone asks after any of it and each is theirs to account for by hand: the Sentry image the Kludge built and the PlantUML images the Charge pulled into this machine's Docker.
   The PlantUML Hallmark stands in the depot, the one thing a check of the clone asks after, by the cloud prefix its settings name.
