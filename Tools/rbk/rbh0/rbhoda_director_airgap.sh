@@ -99,9 +99,10 @@ rbho_director_airgap() {
   buh_e
   buh_line "In ${RBHO_TRACK_FIRST_BUILD} you ${RBYC_ORDAIN}ed a ${RBYC_VESSEL} on the"
   buh_line "${RBYC_TETHERED} pool — Cloud Build pulled base images from the"
-  buh_line "public internet during the build. ${RBYC_AIRGAP} removes that"
-  buh_line "dependency: zero network during the build, every input pre-staged"
-  buh_line "in your ${RBYC_DEPOT}."
+  buh_line "public internet during the build. The ${RBYC_AIRGAP} pool removes that"
+  buh_line "dependency: every input is pre-staged in your ${RBYC_DEPOT}, and when"
+  buh_line "measured on 261201 none of the addresses outside Google tried from"
+  buh_line "that pool answered."
   buh_e
   buh_line "This track builds ${z_lk_airgap} — the ${RBYC_BOTTLE} variant that"
   buh_line "matches the ifrit you met in the ${z_lk_tadmor} adversarial suite,"
@@ -252,19 +253,17 @@ rbho_director_airgap() {
   buh_code "   FROM \${RBF_IMAGE_1}"
   buh_e
   buh_line "RBF_IMAGE_1 is resolved from RBRV_IMAGE_1_ANCHOR at build time."
-  buh_line "The airgap pool has zero external network — Cloud Build reaches"
-  buh_line "your ${RBYC_DEPOT} and nothing else."
+  buh_line "The ${RBYC_AIRGAP} pool has no public egress: when measured on 261201,"
+  buh_line "none of the addresses outside Google tried from it answered, while"
+  buh_line "Google's own services did, its mirror of Docker Hub among them."
   buh_e
   buh_line "${RBYC_ORDAIN}:"
   buh_e
   buh_tt "   " "${RBZ_ORDAIN_HALLMARK}" "" " ${z_airgap_vessel}"
   buh_e
-  buh_line "Another 5-10 minutes. The ${RBYC_VOUCH} at the end attests both"
-  buh_line "the SLSA ${RBYC_PROVENANCE} chain and the airgap condition — that"
-  buh_line "the build saw no public internet."
-  buh_e
-  buh_line "Your customer code was compiled against a supply chain you"
-  buh_line "controlled end-to-end."
+  buh_line "Another 5-10 minutes. The ${RBYC_VOUCH} at the end verifies the"
+  buh_line "SLSA ${RBYC_PROVENANCE} chain; it says nothing of the pool the"
+  buh_line "build ran on."
   buh_e
   buh_line "Straight after the ${RBYC_ORDAIN}, before you run anything else from tt/,"
   buh_line "read the airgap ${RBYC_BOTTLE}'s ${RBYC_HALLMARK} from the fact file ${RBYC_ORDAIN} wrote:"
@@ -368,10 +367,8 @@ rbho_director_airgap() {
   buh_line "  ${RBYC_VOUCH}       Both are ${RBYC_CONJURED}: each reads method dsse-envelope"
   buh_line "              and a per-platform verdict of pass."
   buh_e
-  buh_line "  ${RBYC_PROVENANCE}  The airgap ${RBYC_VOUCH} attests the airgap condition"
-  buh_line "              in addition to the standard SLSA chain. ${RBYC_TETHERED}"
-  buh_line "              ${RBYC_VOUCHED} ${RBYC_HALLMARKS} carry SLSA without that"
-  buh_line "              extra attestation."
+  buh_line "  ${RBYC_PROVENANCE}  Both carry an SLSA chain of the same kind. Neither"
+  buh_line "              ${RBYC_VOUCH} names the pool its build ran on."
   buh_e
   buh_line "For the same sections without the package inventory, licensing and Dockerfile:"
   buh_e
