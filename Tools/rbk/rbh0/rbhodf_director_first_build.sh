@@ -119,6 +119,9 @@ rbho_director_first_build() {
   buh_e
   buh_tt "   " "${RBZ_NOVATE_SEDERUNT}"
   buh_e
+  buh_line "${RBYC_TALLY}, ${RBYC_PLUMB} and ${RBYC_SUMMON} below sign in as ${RBYC_RETRIEVER}, and the rest"
+  buh_line "as ${RBYC_DIRECTOR}, so your citizen needs both mantles."
+  buh_e
 
   buh_step_style "Step " " — "
 
@@ -196,7 +199,7 @@ rbho_director_first_build() {
   buh_line "  4. SLSA ${RBYC_PROVENANCE} is generated per platform digest"
   buh_line "  5. ${RBYC_VOUCH} verifies the ${RBYC_PROVENANCE} chain"
   buh_e
-  buh_warn "Wall-clock: ~15-20 minutes for a 3-platform build."
+  buh_warn "Wall-clock: about 5-10 minutes for the two platforms this ${RBYC_VESSEL} declares, ${RBYC_VOUCH} included."
   buh_line "The command blocks until Cloud Build finishes. Use the time"
   buh_line "to read ahead — the next steps explain what to look for."
   buh_e
@@ -295,12 +298,13 @@ rbho_director_first_build() {
   buh_line "${RBYC_PLUMB} displays the ${RBYC_SBOM}, build info, and Dockerfile"
   buh_line "that produced the ${RBYC_HALLMARK}. Two modes:"
   buh_e
-  buh_tt "   " "${RBZ_PLUMB_FULL}" "" " ${RBYC_HANDBOOK_VESSEL_REF} ${RBYC_HANDBOOK_HALLMARK_REF}"
+  buh_tt "   " "${RBZ_PLUMB_FULL}" "" " ${RBYC_HANDBOOK_HALLMARK_REF}"
   buh_line "   Full ${RBYC_PROVENANCE} display — ${RBYC_SBOM} packages, build parameters,"
   buh_line "   Dockerfile content."
   buh_e
-  buh_tt "   " "${RBZ_PLUMB_COMPACT}" "" " ${RBYC_HANDBOOK_VESSEL_REF} ${RBYC_HANDBOOK_HALLMARK_REF}"
-  buh_line "   Compact summary — one-line-per-artifact overview."
+  buh_tt "   " "${RBZ_PLUMB_COMPACT}" "" " ${RBYC_HANDBOOK_HALLMARK_REF}"
+  buh_line "   Compact summary — the same sections without the package inventory,"
+  buh_line "   licensing and Dockerfile."
   buh_e
 
   buh_step1 "${RBYC_SUMMON} the ${RBYC_HALLMARK}"
@@ -309,7 +313,7 @@ rbho_director_first_build() {
   buh_line "${RBYC_HALLMARK} that has been ${RBYC_VOUCHED} to your local"
   buh_line "Docker image cache:"
   buh_e
-  buh_tt "   " "${RBZ_SUMMON_HALLMARK}" "" " ${RBYC_HANDBOOK_VESSEL_REF} ${RBYC_HANDBOOK_HALLMARK_REF}"
+  buh_tt "   " "${RBZ_SUMMON_HALLMARK}" "" " ${RBYC_HANDBOOK_HALLMARK_REF}"
   buh_e
   buym_cmd_yawp "${RBGC_GAR_CATEGORY_HALLMARKS}/{hallmark}/${RBGC_ARK_BASENAME_IMAGE}:{hallmark}"; local -r z_sfx_img2="${z_buym_yelp}"
   buh_line "   ${z_sfx_img2}"
@@ -340,9 +344,11 @@ rbho_director_first_build() {
   buh_e
   buh_line "${RBYC_ABJURE} removes all artifacts for a ${RBYC_HALLMARK}"
   buh_line "from GAR. This is permanent — the ${RBYC_HALLMARK} and all its"
-  buh_line "tags are deleted:"
+  buh_line "tags are deleted. ${RBYC_ABJURE} first lists every package it will delete"
+  buh_line "and asks you to type yes; it reads the answer from your terminal, so"
+  buh_line "run it in a terminal of your own:"
   buh_e
-  buh_tt "   " "${RBZ_ABJURE_HALLMARK}" "" " ${RBYC_HANDBOOK_VESSEL_REF} ${RBYC_HANDBOOK_HALLMARK_REF}"
+  buh_tt "   " "${RBZ_ABJURE_HALLMARK}" "" " ${RBYC_HANDBOOK_HALLMARK_REF}"
   buh_e
   buh_line "After ${RBYC_ABJURE}, run ${RBYC_REKON} again:"
   buh_e
@@ -367,8 +373,8 @@ rbho_director_first_build() {
   buh_e
   buym_tt_yawp "${RBZ_PLUMB_FULL}";     local -r z_tt_plumb_full="${z_buym_yelp}"
   buym_tt_yawp "${RBZ_PLUMB_COMPACT}";  local -r z_tt_plumb_compact="${z_buym_yelp}"
-  buh_line "${RBYC_PLUMB} is the pattern-driven inspector — ${z_tt_plumb_full}"
-  buh_line "walks every ark, ${z_tt_plumb_compact} names them at a glance."
+  buh_line "${RBYC_PLUMB} reads a ${RBYC_HALLMARK}'s ${RBGC_ARK_BASENAME_ABOUT} and ${RBGC_ARK_BASENAME_VOUCH} arks — ${z_tt_plumb_full}"
+  buh_line "shows everything in them, ${z_tt_plumb_compact} its trust posture alone."
   buh_e
 
   buh_tt "Return to start: " "${RBZ_ONBOARD_START_HERE}"
