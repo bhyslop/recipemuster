@@ -172,8 +172,8 @@ impl rbtcei_Context {
     /// operations but breaks the depth-1 cross-tabtarget chain a real operator
     /// gets for free by sharing one `../output-buk` root: the chaining fact one
     /// tabtarget writes to `current/` never reaches the next tabtarget's
-    /// `previous/`. The bole derived-pull base-anchor election is the consumer —
-    /// `ensconce` writes the touchmark to `current/`, the following `ordain`
+    /// `previous/`. Feoff's base-anchor election is the consumer — `ensconce`
+    /// writes the touchmark to `current/`, the `feoff` run straight after it
     /// reads it from `previous/`.
     ///
     /// Calling this before such a pair makes the next invoke reuse the prior

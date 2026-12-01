@@ -426,8 +426,8 @@ const ZRBTCGP_ARK_BASENAMES_ALL: &[&str] = &[
 const RBTCGP_FACT_EXT_AUDIT_HALLMARK: &str = "audit-hallmark";
 
 /// Single-form chaining fact emitted host-side by `rbw-lE` (rbldb_ensconce): the
-/// captured Lode touchmark. The derived-pull base-anchor election reads it at
-/// conjure; the provenance envelope lives only in GAR (:rbi_vouch), never
+/// captured Lode touchmark. Feoff's base-anchor election reads it when run
+/// straight after the ensconce; the provenance envelope lives only in GAR (:rbi_vouch), never
 /// host-side. Mirrors rbgc_constants.sh RBF_FACT_LODE_TOUCHMARK.
 const RBTCGP_FACT_LODE_TOUCHMARK: &str = "rbgc_fact_lode_touchmark";
 
