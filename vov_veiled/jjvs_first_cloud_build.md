@@ -24,6 +24,8 @@ Reserved to the attendant at the terminal, granting access — admitting their o
 
 Reserved to the attendant at the terminal, granting access — admitting their own user onto the retriever Mantle: the same door, naming the same subject and then `retriever`.
 
+Reserved to the attendant at their own terminal, destroying beyond recall — removing the Hallmark this walk built from the depot: the Abjure door the track gives, `tt/rbw-fA.DirectorAbjuresHallmark.sh`, naming that Hallmark, run at their own terminal on this machine by the path you give them, since the door reads its answer from a terminal; it lists every package it will delete, and the attendant types `yes` beneath that list.
+
 ### Confirmations
 
 Once you have walked the track to its end and every act above is done, confirm each of these, and report what each showed:
@@ -34,5 +36,5 @@ Once you have walked the track to its end and every act above is done, confirm e
 - `git status --short`, run in the clone, prints nothing: every change the track had you make stands committed.
 - `tt/rbw-ft.RetrieverTalliesHallmarks.sh` no longer lists the Hallmark this walk built, and `tt/rbw-irh.DirectorRekonsHallmark.sh`, naming it, finds nothing standing under it.
 - `docker images` lists each image the Summon reported on a `Retrieved:` line, by that same reference.
-- Name to the attendant what this walk left outside the clone, since no check of the clone asks after any of it and each is theirs to account for by hand: the director and retriever entries this walk added to the manor's terrier for their own user, and the images the Summon pulled into this machine's Docker.
+- Name to the attendant what this walk left outside the clone, since no check of the clone asks after any of it and each is theirs to account for by hand: the director and retriever entries this walk added to the manor's terrier for their own user, the images the Summon pulled into this machine's Docker, and the local image of the Ark Pouch Artifact the Ordain built there and pushed.
   The build tools' Lode stands in the depot, the one thing a check of the clone asks after, by the cloud prefix its settings name.
