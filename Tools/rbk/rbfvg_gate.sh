@@ -43,7 +43,7 @@ rbfvg_vouch_gate() {
 
   local zSECRET_token
   zSECRET_token=$(rbau_token_capture "${RBCC_mantle_director}") \
-    || buc_die_now "rbfvg_vouch_gate: failed to get Director OAuth token"
+    || rbau_don_die "${RBCC_mantle_director}"
 
   local z_vouch_http_code
   local -r z_stderr_file="${ZRBFC0_SCRATCH_FILE}.stderr"

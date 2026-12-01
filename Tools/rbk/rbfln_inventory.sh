@@ -40,7 +40,7 @@ rbfln_tally() {
   buc_step "Authenticating as Retriever"
   local zSECRET_token=""
   zSECRET_token=$(rbau_token_capture "${RBCC_mantle_retriever}") \
-    || buc_die_now "Failed to get Retriever OAuth token"
+    || rbau_don_die "${RBCC_mantle_retriever}"
 
   buc_step "Enumerating hallmarks under ${RBGL_HALLMARKS_ROOT}/"
   local z_list_out
@@ -167,7 +167,7 @@ rbfln_rekon_hallmark() {
   buc_step "Authenticating as Director"
   local zSECRET_token=""
   zSECRET_token=$(rbau_token_capture "${RBCC_mantle_director}") \
-    || buc_die_now "Failed to get Director OAuth token"
+    || rbau_don_die "${RBCC_mantle_director}"
 
   buc_step "Enumerating arks under ${RBGL_HALLMARKS_ROOT}/${z_hallmark}/"
   local z_list_out
@@ -229,7 +229,7 @@ rbfln_audit_hallmarks() {
   buc_step "Authenticating as Director"
   local zSECRET_token=""
   zSECRET_token=$(rbau_token_capture "${RBCC_mantle_director}") \
-    || buc_die_now "Failed to get Director OAuth token"
+    || rbau_don_die "${RBCC_mantle_director}"
 
   buc_step "Enumerating hallmarks under ${RBGL_HALLMARKS_ROOT}/"
   local z_list_out
@@ -301,7 +301,7 @@ rbfln_list() {
   buc_step "Authenticating as Director"
   local zSECRET_token=""
   zSECRET_token=$(rbau_token_capture "${RBCC_mantle_director}") \
-    || buc_die_now "Failed to get Director OAuth token"
+    || rbau_don_die "${RBCC_mantle_director}"
 
   # One enumeration of every package (decoded names, slashes restored, sorted).
   buc_step "Enumerating GAR packages"

@@ -97,7 +97,7 @@ rbgg_destroy_project() {
 
   buc_step 'Mint admin OAuth token'
   local zSECRET_token
-  zSECRET_token=$(rbau_token_capture "${RBCC_mantle_governor}") || buc_die_now "Failed to get admin token"
+  zSECRET_token=$(rbau_token_capture "${RBCC_mantle_governor}") || rbau_don_die "${RBCC_mantle_governor}"
 
   buc_step 'Triple confirmation required'
   buc_warn ""
@@ -163,7 +163,7 @@ rbgg_restore_project() {
 
   buc_step 'Mint admin OAuth token'
   local zSECRET_token
-  zSECRET_token=$(rbau_token_capture "${RBCC_mantle_governor}") || buc_die_now "Failed to get admin token"
+  zSECRET_token=$(rbau_token_capture "${RBCC_mantle_governor}") || rbau_don_die "${RBCC_mantle_governor}"
 
   buc_step 'Check current project state'
   rbuh_json "GET" "${RBGD_API_CRM_GET_PROJECT}" "${zSECRET_token}" "${ZRBGG_INFIX_PROJECT_STATE}"

@@ -57,7 +57,7 @@ zrbfcp_plumb_core() {
   buc_step "Authenticating as Retriever"
   local zSECRET_token=""
   zSECRET_token=$(rbau_token_capture "${RBCC_mantle_retriever}") \
-    || buc_die_now "Failed to get Retriever OAuth token"
+    || rbau_don_die "${RBCC_mantle_retriever}"
 
   local -r z_vouch_pkg="${RBGL_HALLMARKS_ROOT}/${z_hallmark}/${RBGC_ARK_BASENAME_VOUCH}"
   zrbfcg_manifest_code_fetch "${zSECRET_token}" "${z_vouch_pkg}" "${z_hallmark}" "${ZRBFC0_PLUMB_PREFIX}_vouch_head_code.txt"
