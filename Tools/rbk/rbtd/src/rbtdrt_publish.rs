@@ -43,7 +43,10 @@
 // and one standing there without it is refused before any write reaches it. The
 // manor's teardown verb rides the same child over the same planted pool, served
 // by its id: one without the marker is refused before any delete, and one
-// carrying it is deleted.
+// carrying it is deleted. Three cases plant a refusal on the setup verb's first
+// read after its API enables, the stub's clock standing in for the wall clock:
+// Google's words for an API not yet enabled, lifting, are waited out; other
+// words die on one request; Google's words never lifting die at the deadline.
 //
 // The marshal refusals. Each case drives its door in a scratch clone of the
 // committed tree, beside a station of its own, the door stood from a shipped
@@ -94,6 +97,7 @@ use crate::rbtgec_consts::{
     RBTGEC_MARSHAL_FEIGN,
     RBTGEC_MARSHAL_ZERO,
     RBTGEC_MOORINGS_DIR,
+    RBTGEC_PROPAGATION_DEADLINE_SEC,
     RBTGEC_QUALIFY_FAST, //
 };
 
@@ -712,14 +716,24 @@ const ZRBTDRT_GUARD_DELETE_URL: &str = "/workforcePools/zqguarded";
 /// text it matches.
 const ZRBTDRT_GUARD_UNENABLED_WORDS: &str = "Cloud Identity-Aware Proxy API has not been used in project zqpayor before or it is disabled. Enable it by visiting https://console.developers.google.com/apis/api/iap.googleapis.com/overview?project=zqpayor then retry. If you enabled this API recently, wait a few minutes for the action to propagate to our systems and retry.";
 
-/// How many brands requests are refused before the answer, where the refusal
-/// lifts.
-const ZRBTDRT_GUARD_REFUSALS_LIFTED: usize = 2;
+/// A refusal in any other words.
+const ZRBTDRT_GUARD_OTHER_WORDS: &str = "The caller does not have permission";
 
-/// The brands read, as the stub logs it. Mirror: rbgp_payor.sh
-/// `rbgp_manor_instaurate`, its audience gate.
+/// How many brands requests are refused before the answer, where the refusal
+/// lifts, and a count no budget outlasts, where it never does.
+const ZRBTDRT_GUARD_REFUSALS_LIFTED: usize = 2;
+const ZRBTDRT_GUARD_REFUSALS_ENDLESS: usize = 1000;
+
+/// The brands read, as the stub logs it, and the verb's die line for a refusal
+/// it does not wait on, the refusal's words following it. Mirror: rbgp_payor.sh
+/// `rbgp_manor_instaurate`, its audience gate — same literals.
 const ZRBTDRT_GUARD_READ: &str = "GET ";
 const ZRBTDRT_GUARD_BRANDS_URL: &str = "/brands";
+const ZRBTDRT_GUARD_BRANDS_REFUSED_FRAGMENT: &str = "List payor OAuth brands (HTTP 403): ";
+
+/// The console line the watch says once it waits. Mirror: rbge_rest.sh
+/// `rbge_api_first_read` — same literal.
+const ZRBTDRT_GUARD_WATCH_WAIT_FRAGMENT: &str = "Google answers that the API is not yet enabled";
 
 /// The epoch the stub's clock starts from.
 const ZRBTDRT_GUARD_CLOCK_START: i64 = 1_000_000_000;
@@ -1163,7 +1177,78 @@ fn rbtdrt_guard_watch_lifts(dir: &Path) -> rbtcee_Verdict {
                 guarded.asked, //
             ));
         }
+        guarded.zrbtdrt_says(ZRBTDRT_GUARD_WATCH_WAIT_FRAGMENT)?;
         guarded.zrbtdrt_says(ZRBTDRT_GUARD_FOUNDED_FRAGMENT)
+    })())
+}
+
+/// A REFUSAL IN OTHER WORDS IS NOT WAITED ON: the brands read is refused 403 in
+/// words that are not an API's not yet enabled, and the verb dies on that one
+/// request, printing them.
+fn rbtdrt_guard_watch_other_words(dir: &Path) -> rbtcee_Verdict {
+    zrbtdrt_verdict((|| {
+        let guarded = zrbtdrt_guard_refused(
+            dir,
+            "guard-watch-other-words",
+            &zrbtdrt_Refusal {
+                count: ZRBTDRT_GUARD_REFUSALS_ENDLESS,
+                message: ZRBTDRT_GUARD_OTHER_WORDS,
+            },
+        )?;
+        guarded.zrbtdrt_exits(false)?;
+        let brands = guarded.zrbtdrt_brands_asked();
+        if brands.len() != 1 {
+            return Err(format!(
+                "a refusal in other words was asked {} times, not once: {:?}",
+                brands.len(),
+                guarded.asked, //
+            ));
+        }
+        guarded.zrbtdrt_says(&format!(
+            "{}{}",
+            ZRBTDRT_GUARD_BRANDS_REFUSED_FRAGMENT,
+            ZRBTDRT_GUARD_OTHER_WORDS, //
+        ))
+    })())
+}
+
+/// A REFUSAL THAT NEVER LIFTS DIES AT THE BUDGET: the brands read is refused in
+/// Google's words for an API not yet enabled on every request, and the verb
+/// waits the propagation deadline on the stub's clock, says it waits, writes
+/// nothing, and dies printing Google's words.
+fn rbtdrt_guard_watch_exhausts(dir: &Path) -> rbtcee_Verdict {
+    zrbtdrt_verdict((|| {
+        let guarded = zrbtdrt_guard_refused(
+            dir,
+            "guard-watch-exhausts",
+            &zrbtdrt_Refusal {
+                count: ZRBTDRT_GUARD_REFUSALS_ENDLESS,
+                message: ZRBTDRT_GUARD_UNENABLED_WORDS,
+            },
+        )?;
+        guarded.zrbtdrt_exits(false)?;
+        let deadline = i64::from(RBTGEC_PROPAGATION_DEADLINE_SEC);
+        if guarded.zrbtdrt_waited() < deadline {
+            return Err(format!(
+                "the verb died after waiting {}s, short of the {}s deadline: {:?}",
+                guarded.zrbtdrt_waited(),
+                deadline,
+                guarded.asked, //
+            ));
+        }
+        if let Some(other) = guarded
+            .asked
+            .iter()
+            .find(|row| !(row.starts_with(ZRBTDRT_GUARD_READ) && row.ends_with(ZRBTDRT_GUARD_BRANDS_URL)))
+        {
+            return Err(format!(
+                "'{}' was asked though the brands read was never answered: {:?}",
+                other,
+                guarded.asked, //
+            ));
+        }
+        guarded.zrbtdrt_says(ZRBTDRT_GUARD_WATCH_WAIT_FRAGMENT)?;
+        guarded.zrbtdrt_says(ZRBTDRT_GUARD_UNENABLED_WORDS)
     })())
 }
 
@@ -1510,6 +1595,8 @@ pub static RBTDRT_CASES_PUBLISH_PATH: &[rbtcee_Case] = &[
     rbtcee_case!(rbtdrt_guard_spares_unmarked),
     rbtcee_case!(rbtdrt_guard_deletes_marked),
     rbtcee_case!(rbtdrt_guard_watch_lifts),
+    rbtcee_case!(rbtdrt_guard_watch_other_words),
+    rbtcee_case!(rbtdrt_guard_watch_exhausts),
     rbtcee_case!(rbtdrt_marshal_zero_wrong_tree),
     rbtcee_case!(rbtdrt_marshal_feign_off_probe),
     rbtcee_case!(rbtdrt_marshal_feign_remote), //

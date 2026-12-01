@@ -369,4 +369,76 @@ rbge_api_enable() {
   buc_log_args "API ${z_api_service} confirmed enabled"
 }
 
+# The first read of an API this run just enabled, a GET registered under the
+# infix. While it is answered 403 in the surveyed words of an API not yet
+# enabled (RBGC_API_DISABLED_SIGNATURE), the read is asked again under the
+# propagation backoff, said once on the console, and at the deadline dies in
+# Google's words. Any other answer returns at once, registered under the infix
+# for the caller to judge, so a true refusal still dies there in Google's words
+# — RBr_a5m (signature) / RBr_m50 (membrane).
+rbge_api_first_read() {
+  zrbge_sentinel
+
+  local -r z_label="${1:-}"
+  local -r z_url="${2:-}"
+  local -r zSECRET_token="${3:-}"
+  local -r z_infix="${4:-}"
+
+  buc_doc_brief "GET the first read of an API just enabled, asking again while Google answers that the API is not yet enabled"
+  buc_doc_param "label" "What the read is, for the console and the die message"
+  buc_doc_param "url"   "Endpoint read with GET"
+  buc_doc_param "token" "OAuth bearer token"
+  buc_doc_param "infix" "Temp-file infix the last answer registers under"
+  buc_doc_shown || return 0
+
+  test -n "${z_label}"       || buc_die_now "rbge_api_first_read: label required"
+  test -n "${z_url}"         || buc_die_now "rbge_api_first_read: url required"
+  test -n "${zSECRET_token}" || buc_die_now "rbge_api_first_read: token required"
+  test -n "${z_infix}"       || buc_die_now "rbge_api_first_read: infix required"
+
+  # Elapsed is read off the wall clock, as rbuh_poll_until_ok reads it.
+  local -r z_clock_file="${ZRBUH_PREFIX}${z_infix}_first_read_clock.txt"
+  date +%s > "${z_clock_file}" || buc_die_now "${z_label}: failed to read the clock"
+  local z_start
+  z_start=$(<"${z_clock_file}") || buc_die_now "${z_label}: failed to read: ${z_clock_file}"
+  case "${z_start}" in ''|*[!0123456789]*) buc_die_now "${z_label}: the clock read is not decimal: ${z_start}" ;; esac
+
+  local z_now=""
+  local z_elapsed=0
+  local z_delay="${RBGC_PROPAGATION_INITIAL_DELAY_SEC}"
+  local z_said_wait=0
+  local z_code=""
+  local z_message=""
+  while :; do
+    rbuh_json "GET" "${z_url}" "${zSECRET_token}" "${z_infix}"
+
+    local z_code_status=0
+    z_code=$(rbuh_code_capture "${z_infix}") || z_code_status=$?
+    test "${z_code_status}" -eq 0 || return 0
+    test "${z_code}" = "403" || return 0
+
+    local z_message_status=0
+    z_message=$(rbge_error_message_capture "${z_infix}") || z_message_status=$?
+    test "${z_message_status}" -eq 0 || return 0
+    [[ "${z_message}" =~ ${RBGC_API_DISABLED_SIGNATURE} ]] || return 0
+
+    date +%s > "${z_clock_file}" || buc_die_now "${z_label}: failed to read the clock"
+    z_now=$(<"${z_clock_file}") || buc_die_now "${z_label}: failed to read: ${z_clock_file}"
+    case "${z_now}" in ''|*[!0123456789]*) buc_die_now "${z_label}: the clock read is not decimal: ${z_now}" ;; esac
+    z_elapsed=$(( 10#${z_now} - 10#${z_start} ))
+
+    test "${z_elapsed}" -lt "${RBGC_PROPAGATION_DEADLINE_SEC}" \
+      || buc_die_now "${z_label} (HTTP ${z_code}), still refused after ${z_elapsed}s: ${z_message}"
+
+    if test "${z_said_wait}" = "0"; then
+      buc_info "${z_label}: Google answers that the API is not yet enabled, the enable still reaching it; waiting up to ${RBGC_PROPAGATION_DEADLINE_SEC}s"
+      z_said_wait=1
+    fi
+    buc_log_args "${z_label}: not yet enabled at ${z_elapsed}s, asking again in ${z_delay}s"
+    sleep "${z_delay}" || buc_die_now "${z_label}: failed to pause between reads"
+    z_delay=$((z_delay * 2))
+    test "${z_delay}" -le "${RBGC_PROPAGATION_MAX_DELAY_SEC}" || z_delay="${RBGC_PROPAGATION_MAX_DELAY_SEC}"
+  done
+}
+
 # eof

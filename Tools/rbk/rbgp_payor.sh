@@ -1721,6 +1721,9 @@ rbgp_manor_instaurate() {
   # serviceusage leads: enabling rides the Service Usage API itself, so a project
   # with it off entirely fails loud on the first call (new projects ship it on; one
   # manual Console enable recovers, and the finisher re-runs cleanly).
+  # Google may refuse an API for minutes after its enable reads ENABLED, so each
+  # step's first call to an API enabled here is a watched read, or stands behind
+  # one where the call writes (RBr_a5m / RBr_m50).
   buc_step 'Ensure payor-project APIs enabled'
   local -ra z_payor_api_services=("serviceusage" "cloudresourcemanager" "cloudbilling" "iam" "iamcredentials" "storage" "artifactregistry" "cloudbuild" "iap")
   local z_api_i=0
@@ -1739,7 +1742,7 @@ rbgp_manor_instaurate() {
   # enablement.
   buc_step 'Gate the consent-screen audience (Internal-only)'
   local -r z_brands_url="${RBGC_API_ROOT_IAP}${RBGC_IAP_V1}/projects/${RBRP_PAYOR_PROJECT_ID}/brands"
-  rbuh_json "GET" "${z_brands_url}" "${zSECRET_token}" "instaurate_brands_list"
+  rbge_api_first_read "List payor OAuth brands" "${z_brands_url}" "${zSECRET_token}" "instaurate_brands_list"
   rbuh_require_ok "List payor OAuth brands" "instaurate_brands_list"
   local z_brand_count
   local z_brand_count_status=0
@@ -1768,7 +1771,7 @@ rbgp_manor_instaurate() {
   # reconcile posture as the pool's session-duration.
   buc_step "Ensure billing linked to payor project ${RBRP_PAYOR_PROJECT_ID}"
   local -r z_billing_url="${RBGC_API_ROOT_CLOUDBILLING}${RBGC_CLOUDBILLING_V1}/projects/${RBRP_PAYOR_PROJECT_ID}/billingInfo"
-  rbuh_json "GET" "${z_billing_url}" "${zSECRET_token}" "instaurate_billing_read"
+  rbge_api_first_read "Read payor billing info" "${z_billing_url}" "${zSECRET_token}" "instaurate_billing_read"
   rbuh_require_ok "Read payor billing info" "instaurate_billing_read"
   # An unlinked project reads back an absent/empty billingAccountName; the capture
   # helper signals empty-or-null as nonzero, so fold that to "" (not linked) here.
@@ -1795,6 +1798,9 @@ rbgp_manor_instaurate() {
   # Idempotent (etag read-modify-write) — a payor already holding it passes straight
   # through. Affiance assumes the finisher already seated this (F1 NOTE).
   buc_step 'Seat org-level workforcePoolAdmin (spike F1 — must precede pool founding)'
+  rbge_api_first_read "Read payor project" \
+    "${RBGC_API_ROOT_CRM}${RBGC_CRM_V3}/projects/${RBRP_PAYOR_PROJECT_ID}" \
+    "${zSECRET_token}" "instaurate_crm_first_read"
   rbgi_add_project_iam_role \
     "${zSECRET_token}" \
     "Instaurate: seat workforcePoolAdmin" \
@@ -1848,7 +1854,7 @@ rbgp_manor_instaurate() {
     fi
 
     z_infix="instaurate_pools_list_${z_page}"
-    rbuh_json "GET" "${z_url}" "${zSECRET_token}" "${z_infix}" || buc_die_now "HTTP GET request failed (${z_infix})"
+    rbge_api_first_read "List workforce pools under ${z_org}" "${z_url}" "${zSECRET_token}" "${z_infix}"
     z_code=$(rbuh_code_capture "${z_infix}") \
       || buc_die_now "No HTTP code from workforcePools.list under ${z_org}"
     test "${z_code}" = "200" \
@@ -1972,6 +1978,8 @@ rbgp_manor_instaurate() {
   # Bucket only: the per-polity managed folder inside it is depot-grain — named by
   # a depot, granted to that depot's governor mantle — and is founded at depot levy.
   buc_step "Ensure terrier bucket ${RBGP_TERRIER_BUCKET} in payor project ${RBRP_PAYOR_PROJECT_ID}"
+  rbge_api_first_read "Read terrier bucket" "${RBGC_API_BASE_GCS}/b/${RBGP_TERRIER_BUCKET}" \
+    "${zSECRET_token}" "instaurate_storage_first_read"
   rbgb_bucket_ensure "${zSECRET_token}" "${RBRP_PAYOR_PROJECT_ID}" "${RBGP_TERRIER_BUCKET}" "${RBRD_GCP_REGION}"
 
   buc_step "Manor ${RBCG_MANOR_INSTAURATE_PAST}"
@@ -2476,6 +2484,10 @@ rbgp_depot_levy() {
   buc_step 'Create dual worker pools (tether + airgap)'
   local -r z_pool_parent="${RBGC_API_ROOT_CLOUDBUILD}${RBGC_CLOUDBUILD_V1}/projects/${RBDC_DEPOT_PROJECT_ID}/locations/${z_region}${RBGC_PATH_WORKER_POOLS}"
 
+  # The pool create is cloudbuild's first call since its enable, so a watched
+  # read of the same API stands ahead of it (RBr_a5m / RBr_m50).
+  rbge_api_first_read "List depot worker pools" "${z_pool_parent}" "${zSECRET_token}" "depot_cloudbuild_first_read"
+
   # Tether pool (default egress — public internet access)
   local -r z_tether_id="${RBDC_GCB_POOL_STEM}${RBGC_POOL_SUFFIX_TETHER}"
   local -r z_tether_create_url="${z_pool_parent}?workerPoolId=${z_tether_id}"
@@ -2539,7 +2551,10 @@ rbgp_depot_levy() {
 
   buc_step 'Verify IAM propagation before resource creation'
   local -r z_preflight_url="${RBGC_API_ROOT_ARTIFACTREGISTRY}${RBGC_ARTIFACTREGISTRY_V1}/projects/${RBDC_DEPOT_PROJECT_ID}/locations/${z_region}/repositories"
-  rbuh_poll_until_ok "AR IAM propagation" "${z_preflight_url}" "${zSECRET_token}" "iam_preflight"
+  # This poll and the IAM API poll below are their APIs' first reads since the
+  # enables, polled blind under the propagation deadline (RBr_m50).
+  rbuh_poll_until_ok "AR IAM propagation" "${z_preflight_url}" "${zSECRET_token}" "iam_preflight" \
+    "${RBGC_PROPAGATION_DEADLINE_SEC}"
 
   buc_step 'Create container repository'
   local -r z_parent="projects/${RBDC_DEPOT_PROJECT_ID}/locations/${z_region}"
@@ -2578,7 +2593,8 @@ rbgp_depot_levy() {
 
   buc_step 'Verify IAM API is ready for service account creation'
   local -r z_iam_preflight_url="${RBGC_API_ROOT_IAM}${RBGC_IAM_V1}/projects/${RBDC_DEPOT_PROJECT_ID}/serviceAccounts"
-  rbuh_poll_until_ok "IAM API" "${z_iam_preflight_url}" "${zSECRET_token}" "iam_sa_preflight"
+  rbuh_poll_until_ok "IAM API" "${z_iam_preflight_url}" "${zSECRET_token}" "iam_sa_preflight" \
+    "${RBGC_PROPAGATION_DEADLINE_SEC}"
 
   buc_step 'Create Mason service account'
   local -r z_mason_name="${RBCC_account_unhewn_mason}-${RBRD_DEPOT_MONIKER}"

@@ -505,18 +505,21 @@ rbuh_poll_until_ok() {
   local -r z_url="${2:-}"
   local -r zSECRET_token="${3:-}"
   local -r z_infix="${4:-}"
+  local -r z_timeout="${5:-${RBGC_MAX_CONSISTENCY_SEC}}"
 
-  buc_doc_brief "Poll a GET endpoint until it answers HTTP 200, dying at the consistency timeout"
-  buc_doc_param "label" "What is awaited, for the log and the die message"
-  buc_doc_param "url"   "Endpoint polled with GET"
-  buc_doc_param "token" "OAuth bearer token"
-  buc_doc_param "infix" "Temp-file infix each poll's ordinal extends"
+  buc_doc_brief "Poll a GET endpoint until it answers HTTP 200, dying at the timeout"
+  buc_doc_param "label"   "What is awaited, for the log and the die message"
+  buc_doc_param "url"     "Endpoint polled with GET"
+  buc_doc_param "token"   "OAuth bearer token"
+  buc_doc_param "infix"   "Temp-file infix each poll's ordinal extends"
+  buc_doc_oparm "timeout" "Seconds before the poll dies, by default RBGC_MAX_CONSISTENCY_SEC"
   buc_doc_shown || return 0
 
   test -n "${z_label}" || buc_die_now "rbuh_poll_until_ok: label required"
   test -n "${z_url}"   || buc_die_now "rbuh_poll_until_ok: url required"
   test -n "${zSECRET_token}" || buc_die_now "rbuh_poll_until_ok: token required"
   test -n "${z_infix}" || buc_die_now "rbuh_poll_until_ok: infix required"
+  case "${z_timeout}" in ''|*[!0123456789]*) buc_die_now "rbuh_poll_until_ok: timeout must be decimal seconds, got: ${z_timeout}" ;; esac
 
   # Elapsed is read off the wall clock, through a file since bash 3.2 carries no
   # clock variable, so the time each request takes counts toward the timeout as
@@ -549,7 +552,7 @@ rbuh_poll_until_ok() {
       return 0
     fi
 
-    test "${z_elapsed}" -lt "${RBGC_MAX_CONSISTENCY_SEC}" || buc_die_now "${z_label}: timeout after ${RBGC_MAX_CONSISTENCY_SEC}s"
+    test "${z_elapsed}" -lt "${z_timeout}" || buc_die_now "${z_label}: timeout after ${z_timeout}s"
     buc_log_args "${z_label} not ready (HTTP ${z_code}), waiting ${RBGC_EVENTUAL_CONSISTENCY_SEC}s..."
     sleep "${RBGC_EVENTUAL_CONSISTENCY_SEC}" || buc_die_now "${z_label}: failed to pause between polls"
   done
