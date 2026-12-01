@@ -1236,11 +1236,9 @@ fn rbtdrt_guard_watch_exhausts(dir: &Path) -> rbtcee_Verdict {
                 guarded.asked, //
             ));
         }
-        if let Some(other) = guarded
-            .asked
-            .iter()
-            .find(|row| !(row.starts_with(ZRBTDRT_GUARD_READ) && row.ends_with(ZRBTDRT_GUARD_BRANDS_URL)))
-        {
+        if let Some(other) = guarded.asked.iter().find(|row| {
+            !(row.starts_with(ZRBTDRT_GUARD_READ) && row.ends_with(ZRBTDRT_GUARD_BRANDS_URL))
+        }) {
             return Err(format!(
                 "'{}' was asked though the brands read was never answered: {:?}",
                 other,
