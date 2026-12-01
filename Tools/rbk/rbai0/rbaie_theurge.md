@@ -99,7 +99,7 @@ When iterating on a specific failing test case:
    ```
    tt/rbw-tc.FixtureCase.sh tadmor case-name
    ```
-   Omit the case name to list all available cases.
+   Omit the case name to list all available cases; the listing needs no charge.
    Omit the fixture name to list all available fixtures.
 3. Edit code, rebuild as needed (kludge for ifrit, `tt/rbw-tb.Build.sh` for theurge), re-run the single case. Repeat.
 4. Quench when done:

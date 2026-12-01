@@ -95,7 +95,7 @@ rbhoct_crucible_trunk() {
   local -r z_ct_ps_err="${ZRBHO_DOCKER_STDERR_PREFIX}ct2_ps.txt"
   if docker ps --format "{{.Names}}" > "${z_ct_ps_out}" 2>"${z_ct_ps_err}"; then
     while IFS= read -r z_line || test -n "${z_line}"; do
-      case "${z_line}" in "${z_moniker}-bottle") z_crucible_charged=1; break ;; esac
+      case "${z_line}" in "${RBRR_RUNTIME_PREFIX}${z_moniker}-bottle") z_crucible_charged=1; break ;; esac
     done < "${z_ct_ps_out}"
   fi
 
