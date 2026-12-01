@@ -661,7 +661,7 @@ rbfdb_build() {
   buc_step "Authenticating as Director"
   local zSECRET_token=""
   zSECRET_token=$(rbau_token_capture "${RBCC_mantle_director}") \
-    || buc_die_now "Failed to get Director OAuth token"
+    || rbau_don_die "${RBCC_mantle_director}"
 
   # Quota preflight -- warn if insufficient capacity
   zrbfdb_quota_preflight "${zSECRET_token}"

@@ -218,7 +218,7 @@ zrbfcb_wait_build_completion() {
 
   buc_log_args 'Get fresh token for polling'
   local zSECRET_token=""
-  zSECRET_token=$(rbau_token_capture "${RBCC_mantle_director}") || buc_die_now "Failed to get GCB OAuth token"
+  zSECRET_token=$(rbau_token_capture "${RBCC_mantle_director}") || rbau_don_die "${RBCC_mantle_director}"
 
   # Re-don cadence — kindled default, or the BURE test seam's override so a
   # short real build exercises the tick (a malformed
