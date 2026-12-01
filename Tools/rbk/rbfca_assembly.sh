@@ -47,6 +47,7 @@ zrbfca_resolve_tool_images_from() {
   z_rbfc_tool_alpine="${z_lode_pkg}:${RBGC_LODE_TAG_SPRUE}${RBGC_RELIQUARY_TOOL_ALPINE}"
   z_rbfc_tool_syft="${z_lode_pkg}:${RBGC_LODE_TAG_SPRUE}${RBGC_RELIQUARY_TOOL_SYFT}"
   z_rbfc_tool_binfmt="${z_lode_pkg}:${RBGC_LODE_TAG_SPRUE}${RBGC_RELIQUARY_TOOL_BINFMT}"
+  z_rbfc_tool_buildkit="${z_lode_pkg}:${RBGC_LODE_TAG_SPRUE}${RBGC_RELIQUARY_TOOL_BUILDKIT}"
   z_rbfc_tool_gcrane="${z_lode_pkg}:${RBGC_LODE_TAG_SPRUE}${RBGC_RELIQUARY_TOOL_GCRANE}"
   buc_log_args "Tool images resolved from reliquary Lode: ${RBGL_LODES_ROOT}/${z_reliquary}"
 }
@@ -89,6 +90,7 @@ zrbfca_assemble_about_steps() {
   )
 
   case "${z_rbfc_tool_syft}" in *[\&\\]*) buc_die_now "Syft tool image ref carries & or backslash: ${z_rbfc_tool_syft}" ;; esac
+  case "${z_rbfc_tool_buildkit}" in *[\&\\]*) buc_die_now "Buildkit tool image ref carries & or backslash: ${z_rbfc_tool_buildkit}" ;; esac
 
   echo "[]" > "${z_output_file}" || buc_die_now "Failed to initialize about steps JSON"
 
@@ -122,6 +124,7 @@ zrbfca_assemble_about_steps() {
 
     buc_log_args "Baking pinned image refs into script text"
     z_abody="${z_abody//\$\{ZRBF_TOOL_SYFT\}/${z_rbfc_tool_syft}}"
+    z_abody="${z_abody//\$\{ZRBF_TOOL_BUILDKIT\}/${z_rbfc_tool_buildkit}}"
 
     case "${z_aentrypoint}" in
       bash)    z_ashebang="#!/bin/bash" ;;
@@ -164,6 +167,8 @@ zrbfca_assemble_vouch_steps() {
     "rbgjv03-assemble-push-vouch.sh|${z_rbfc_tool_docker}|bash|assemble-push-vouch"
   )
 
+  case "${z_rbfc_tool_buildkit}" in *[\&\\]*) buc_die_now "Buildkit tool image ref carries & or backslash: ${z_rbfc_tool_buildkit}" ;; esac
+
   echo "[]" > "${z_output_file}" || buc_die_now "Failed to initialize vouch steps JSON"
 
   local z_vdef=""
@@ -195,6 +200,9 @@ zrbfca_assemble_vouch_steps() {
       || buc_die_now "Failed to expand snippet includes in vouch step: ${z_vscript_path}"
     z_vbody=$(<"${z_vbody_file}") || buc_die_now "Failed to read: ${z_vbody_file}"
     test -n "${z_vbody}" || buc_die_now "Empty vouch script body: ${z_vscript_path}"
+
+    buc_log_args "Baking pinned image refs into script text"
+    z_vbody="${z_vbody//\$\{ZRBF_TOOL_BUILDKIT\}/${z_rbfc_tool_buildkit}}"
 
     case "${z_ventrypoint}" in
       bash)    z_vshebang="#!/bin/bash" ;;

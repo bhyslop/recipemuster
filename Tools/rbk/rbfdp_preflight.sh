@@ -51,6 +51,7 @@ zrbfdp_preflight_reliquary() {
     "${RBGC_RELIQUARY_TOOL_ALPINE}"
     "${RBGC_RELIQUARY_TOOL_SYFT}"
     "${RBGC_RELIQUARY_TOOL_BINFMT}"
+    "${RBGC_RELIQUARY_TOOL_BUILDKIT}"
     "${RBGC_RELIQUARY_TOOL_GCRANE}"
   )
 
@@ -94,7 +95,7 @@ zrbfdp_preflight_reliquary() {
 
   buc_warn "Reliquary integrity check failed: ${z_reliquary} (${#z_missing[@]}/${#z_canonical_tools[@]} tools missing)"
   buc_bare "  The reliquary is a co-versioned set of builder tool images (gcloud, docker,"
-  buc_bare "  syft, alpine, binfmt, gcrane) captured from upstream into your private GAR."
+  buc_bare "  syft, alpine, binfmt, buildkit, gcrane) captured from upstream into your private GAR."
   buc_bare "  Air-gapped worker pools cannot pull from the public internet — the reliquary"
   buc_bare "  stages these tools so builds can run without egress. Piecemeal jettison is"
   buc_bare "  allowed but unrecoverable surgically: re-conclave the whole cohort."
