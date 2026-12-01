@@ -139,6 +139,9 @@ rbho_payor_handbook() {
   buh_line "credential securely, and checks that it reaches your payor project."
   buh_line "You enable no API by hand for it: Step 5 does that."
   buh_e
+  buh_line "Once install has passed, commit the payor and depot settings files,"
+  buh_line "${RBCC_rbrp_file} and ${RBCC_rbrd_file}, with your usual workflow."
+  buh_e
 
   buh_step1 "Instaurate the Manor"
   buh_e
@@ -193,6 +196,8 @@ rbho_payor_handbook() {
   buh_tt  "  " "${RBZ_AFFIANCE_MANOR}" "" " <foedus>"
   buh_e
   buh_line "Once per foedus — every citizen sign-in afterward rides this trust."
+  buh_line "Its closing lines name how the trust is proven, by a sign-in through it;"
+  buh_line "on this track that sign-in is the one that ends Step 7, so go on to Step 7."
   buh_e
 
   buh_step1 "Provision the Depot"
