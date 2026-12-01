@@ -56,8 +56,10 @@ Each [tabtarget](#Tabtarget) moves to the root of your clone before it runs, so 
 The plain commands the onboarding tracks give, and any file path you hand a [tabtarget](#Tabtarget), are written from that root too, so run everything from the root of your clone, as `tt/...`.
 
 <a id="Log"></a>A [tabtarget](#Tabtarget) that logs writes three [log](#Log) files to the directory named by `BURS_LOG_DIR` in your [BURS](#BURS) station file: a stable-name file overwritten by every dispatch, a per-command file overwritten by the next run of the same command (tools like SlickEdit sense diffs between executions), and a timestamped historical file that is never overwritten, the one to read.
-Disk space is cheap, so commands log by default and the diagnostic evidence is there when something fails; a command handling secrets, or one that runs before a station file stands, does not.
-Handbooks don't [log](#Log); teaching output is ephemeral.
+Disk space is cheap, so commands keep a [log](#Log) by default and the diagnostic evidence is there when something fails.
+A few commands are marked to keep no [log](#Log), each for its own reason: those that can run before a [station](#Station) file stands, the install that ingests the client secret file, the SSH door that needs its terminal, and the [nameplate](#Nameplate) listing, held not worth a [log](#Log).
+A command that handles a secret and bears no mark keeps a [log](#Log).
+The onboarding tracks keep none, their teaching output being ephemeral; the guides `rbw-gPO`, `rbw-gPE`, `rbw-gPF` and `rbw-gPQ` do.
 
 <a id="Transcript"></a>A [transcript](#Transcript) is a single file capturing key decision points and state transitions within a [tabtarget's](#Tabtarget) execution.
 Where [logs](#Log) preserve full terminal output, a [transcript](#Transcript) records the structured progress of sophisticated orchestration commands; it is the first thing to read when debugging a multi-step failure.
