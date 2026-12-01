@@ -20,7 +20,8 @@
 # Recipe Bottle Foundry - beckon cluster (guard-free): the per-fact "next
 # tabtargets" signpost — after a fact is written, the emitter for that fact
 # announces the tabtargets that CONSUME it. One emitter per fact type owns its
-# consumer roster; today only the hallmark fact (RBF_FACT_HALLMARK) has one.
+# consumer roster; today only the hallmark fact (RBF_FACT_HALLMARK) has one,
+# with a narrower roster for the local hallmark a kludge writes.
 # Composes the BUK buc_tabtarget primitive — no BUK change. Sourced by the
 # hallmark-fact producers (rbfd director ordain, rbfk kludge).
 
@@ -29,10 +30,12 @@ set -euo pipefail
 test -z "${ZRBFB_SOURCED:-}" || buc_die_now "Module rbfb multiply sourced - check sourcing hierarchy"
 ZRBFB_SOURCED=1
 
+source "${BASH_SOURCE[0]%/*}/rbcg_breviary.sh" || buc_die_now "Failed to source rbcg_breviary.sh"
+
 ######################################################################
 # Beckon (rbfb_*)
 
-# Announce the consumers of the hallmark fact just written (ordain or kludge).
+# Announce the consumers of the hallmark fact an ordain just wrote.
 #
 # The roster is exactly the RBF_FACT_HALLMARK chain consumers: the rbsbc_palpate readers (summon, plumb, rekon)
 # and the rbsbc_enchase writers that resolve THIS fact (anoint, `mitre`). It MUST
@@ -62,6 +65,30 @@ rbfb_hallmark() {
   # `mitre`'s folio is the nameplate to receive it)
   buc_tabtarget "${RBZ_ANOINT_GRAFT}"    "<graft-vessel>"
   buc_tabtarget "${RBZ_MITRE_HALLMARK}"  "<nameplate> bottle"
+}
+
+# Announce the consumers of a local hallmark the kludge door just wrote.
+#
+# A local hallmark stands in no registry, so the registry readers and the graft
+# writer of the roster above cannot reach it: of the RBF_FACT_HALLMARK chain
+# consumers, only `mitre` resolves it, writing it into a nameplate's sentry or
+# bottle field. The crucible kludge doors mitre it themselves and raise no
+# beckon.
+#
+# Args: hallmark (the tag the kludge just wrote)
+rbfb_kludge_hallmark() {
+  buc_doc_brief "Announce the consumers of a local hallmark the ${RBCG_ARK_KLUDGE_BASE} door just wrote"
+  buc_doc_param "hallmark" "The tag the ${RBCG_ARK_KLUDGE_BASE} just wrote"
+  buc_doc_shown || return 0
+
+  local -r z_hallmark="${1:-}"
+  test -n "${z_hallmark}" || buc_die_now "rbfb_kludge_hallmark: hallmark required"
+
+  buc_bare ""
+  buc_bare "  This hallmark feeds:"
+
+  # rbsbc_enchase writer of RBF_FACT_HALLMARK — folio is the nameplate to receive it
+  buc_tabtarget "${RBZ_MITRE_HALLMARK}"  "<nameplate> <${RBCG_SENTRY_BASE}|${RBCG_BOTTLE_BASE}>"
 }
 
 # eof
