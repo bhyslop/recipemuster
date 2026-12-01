@@ -165,11 +165,13 @@ Once ostend confirms the promotion, discard the clone with `rm -rf "${FRESH_CLON
 2. Read its verdict and the base inventory it prints.
    On any red, repair on the maintainer tree, commit and push, and run it again.
 3. On a green battery, have a run of the walk scripts made on the commit the cohobation cut, from the guide `RBSEO-ephebeia_order.adoc` and its handbook `RBSEG-ephebeia_ground.adoc`.
+   No further run is owed where one has already run dry on the delivered tree this [regulus](#Regulus) carries.
    Every step of the run stands in those two and the texts they cite, and none stands here.
    The [temenos](#Temenos) the cohobation stood up is not walked, and the launch line and prompt it printed go unused.
 4. Where the run did not run dry, run another cohobation once its repairs have landed, and have a fresh run made on the commit that one cuts.
 
-A cohobation has run dry when its battery is green and the run made on its commit ran dry, as the guide defines that; only then do the three steps below follow.
+A cohobation has run dry when its battery is green and a run made from the guide has run dry, as the guide defines that, on a cut carrying the same delivered tree as the cohobation's [regulus](#Regulus); only then do the three steps below follow.
+A cohobation whose delivered tree no run has judged still owes its run.
 
 ### <a id="CensusInquest"></a>The census inquest
 
@@ -320,7 +322,7 @@ The repair command: gates, cuts the [regulus](#Regulus), proves it and stands up
 
 <a id="Cohobation"></a>**Cohobation**
 
-One run of [essai](#Essai), repeated until one runs dry: green, with a run of the walk scripts made on its commit that also ran dry.
+One run of [essai](#Essai), repeated until one runs dry: green, with a run of the walk scripts that has run dry on a cut carrying the same delivered tree as its [regulus](#Regulus).
 
 <a id="Docimasy"></a>**Docimasy**
 
