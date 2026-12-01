@@ -2733,7 +2733,11 @@ fn rbtdrf_bx_builder_named(dir: &Path) -> rbtcee_Verdict {
             stem,
             RBTDRF_BX_MEMBER_TOOL, //
         );
-        rbtdrf_bx_judge("rbgjb and rbgja stitch", &read(RBTDRF_BX_STITCH_SCRIPTS)?, &member)?;
+        rbtdrf_bx_judge(
+            "rbgjb and rbgja stitch",
+            &read(RBTDRF_BX_STITCH_SCRIPTS)?,
+            &member,
+        )?;
         rbtdrf_bx_judge("rbgjv steps", &read(RBTDRF_BX_STEPS_SCRIPTS)?, &member)?;
         Ok(())
     });
