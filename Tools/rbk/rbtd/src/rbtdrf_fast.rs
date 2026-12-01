@@ -2381,6 +2381,192 @@ fn rbtdrf_rt_vacant_reliquary_refusal(dir: &Path) -> rbtcee_Verdict {
     }
 }
 
+// Git metadata capture. Every caller that records where a build was struck from
+// enters by zrbfcb_ensure_git_metadata, which writes the commit, the branch and
+// a source label derived from the first remote's address. A clone holding no
+// remote must still reach the captures: the label then reads as a recorded
+// absence and the commit and branch are gathered as ever. Each case stages a
+// throwaway repository, kindles the foundry core the way the vacant-reliquary
+// case does without the zipper, and enters the repository for the call alone.
+
+/// Label recorded where the clone holds no remote. Mirror: rbfcb_host.sh
+/// `zrbfcb_ensure_git_metadata` — same literal.
+const RBTDRF_GM_NO_REMOTE_LABEL: &str = "(no remote configured)";
+
+/// An https address of an owner and a repository, and the label it derives to.
+const RBTDRF_GM_HTTPS_URL: &str = "https://example.invalid/owner/repo.git";
+const RBTDRF_GM_HTTPS_LABEL: &str = "owner/repo";
+
+/// Stage a throwaway repository holding one commit, with `remote_url` as its
+/// origin where one is given.
+fn rbtdrf_gm_stage(scratch: &Path, remote_url: Option<&str>) -> Result<(), String> {
+    std::fs::create_dir_all(scratch).map_err(|e| {
+        format!(
+            "mkdir {}: {}",
+            scratch.display(),
+            e, //
+        )
+    })?;
+    zrbtchf_kc_git(scratch, &["init", "--quiet"])?;
+    zrbtchf_kc_git(
+        scratch,
+        &["config", "--local", "user.name", "git-metadata-case"],
+    )?;
+    zrbtchf_kc_git(
+        scratch,
+        &[
+            "config",
+            "--local",
+            "user.email",
+            "git-metadata-case@example.invalid",
+        ],
+    )?;
+    zrbtchf_kc_git(scratch, &["config", "--local", "commit.gpgsign", "false"])?;
+    zrbtchf_kc_git(
+        scratch,
+        &["commit", "--quiet", "--allow-empty", "--message", "baseline"],
+    )?;
+    if let Some(url) = remote_url {
+        zrbtchf_kc_git(scratch, &["remote", "add", "origin", url])?;
+    }
+    Ok(())
+}
+
+/// One case: stage a repository, call the capture inside it, and assert the
+/// commit, the branch and the label the three files hold.
+fn rbtdrf_gm_run(
+    dir: &Path,
+    label: &str,
+    remote_url: Option<&str>,
+    expect_label: &str,
+) -> rbtcee_Verdict {
+    let root = match std::env::current_dir() {
+        Ok(r) => r,
+        Err(e) => {
+            return rbtcee_Verdict::Fail(format!(
+                "cannot get cwd: {}",
+                e, //
+            ));
+        }
+    };
+    let scratch = dir.join(format!("{}-repo", label));
+    let temp = dir.join(format!("{}-temp", label));
+    if let Err(e) = std::fs::create_dir_all(&temp) {
+        return rbtcee_Verdict::Fail(format!(
+            "{}: mkdir {}: {}",
+            label,
+            temp.display(),
+            e, //
+        ));
+    }
+    if let Err(e) = rbtdrf_gm_stage(&scratch, remote_url) {
+        return rbtcee_Verdict::Fail(format!(
+            "{}: staging: {}",
+            label,
+            e, //
+        ));
+    }
+    let want_commit = match zrbtchf_kc_git(&scratch, &["rev-parse", "HEAD"]) {
+        Ok(s) => s,
+        Err(e) => return rbtcee_Verdict::Fail(format!("{}: {}", label, e)),
+    };
+    let want_branch = match zrbtchf_kc_git(&scratch, &["rev-parse", "--abbrev-ref", "HEAD"]) {
+        Ok(s) => s,
+        Err(e) => return rbtcee_Verdict::Fail(format!("{}: {}", label, e)),
+    };
+
+    let temp_p = rbtcep_native_to_posix(&temp);
+    let scratch_p = rbtcep_native_to_posix(&scratch);
+    let buc_p = rbtcep_native_to_posix(&root.join(RBTCHF_BUC_COMMAND));
+    let buym_p = rbtcep_native_to_posix(&root.join(RBTCHF_BUYM_YELP));
+    let bubc_p = rbtcep_native_to_posix(&root.join(RBTCHF_BUBC_CONSTANTS));
+    let buv_p = rbtcep_native_to_posix(&root.join(RBTCHF_BUV_VALIDATION));
+    let burd_p = rbtcep_native_to_posix(&root.join(RBTCHF_BURD_REGIME));
+    let rbk_p = rbtcep_native_to_posix(&root.join(RBTCHF_RBK_ROOT));
+
+    let script = format!(
+        "set -euo pipefail\n\
+         BURD_TEMP_DIR='{temp_p}'\n\
+         BURD_OUTPUT_DIR='{temp_p}'\n\
+         BURD_MOORINGS_DIR='{moorings}'\n\
+         source '{buc_p}'\n\
+         source '{buym_p}'\n\
+         source '{bubc_p}'\n\
+         source '{buv_p}'\n\
+         source '{burd_p}'\n\
+         source '{rbk_p}/rbcc_constants.sh'\n\
+         source '{rbk_p}/rbgc_constants.sh'\n\
+         source '{rbk_p}/rbgd_depot.sh'\n\
+         source '{rbk_p}/rbrr_regime.sh'\n\
+         source '{rbk_p}/rbrd_regime.sh'\n\
+         source '{rbk_p}/rbdc_derived.sh'\n\
+         source '{rbk_p}/rbfc0_core.sh'\n\
+         zbuv_kindle\n\
+         zburd_kindle\n\
+         source \"${{PWD}}/{moorings}/rbrr.env\"\n\
+         source \"${{PWD}}/{moorings}/rbrd.env\"\n\
+         zrbcc_kindle\n\
+         zrbrr_kindle\n\
+         zrbrd_kindle\n\
+         zrbdc_kindle\n\
+         zrbgc_kindle\n\
+         zrbgd_kindle\n\
+         zrbfc0_kindle\n\
+         ( cd '{scratch_p}' && zrbfcb_ensure_git_metadata )\n\
+         echo \"commit=$(<\"${{ZRBFC0_GIT_COMMIT_FILE}}\")\"\n\
+         echo \"branch=$(<\"${{ZRBFC0_GIT_BRANCH_FILE}}\")\"\n\
+         echo \"label=$(<\"${{ZRBFC0_GIT_REPO_FILE}}\")\"\n",
+        moorings = crate::rbtgec_consts::RBTGEC_MOORINGS_DIR, //
+    );
+
+    match rbtchf_run_bash(&root, &script, dir, label) {
+        Ok((code, stdout, stderr)) => {
+            if code != 0 {
+                return rbtcee_Verdict::Fail(format!(
+                    "{}: the capture refused, exit {}:\nstderr:\n{}",
+                    label,
+                    code,
+                    stderr, //
+                ));
+            }
+            let want = [
+                format!("commit={}", want_commit),
+                format!("branch={}", want_branch),
+                format!("label={}", expect_label),
+            ];
+            for line in &want {
+                if !stdout.lines().any(|l| l == line) {
+                    return rbtcee_Verdict::Fail(format!(
+                        "{}: expected the line '{}':\nstdout:\n{}",
+                        label,
+                        line,
+                        stdout, //
+                    ));
+                }
+            }
+            rbtcee_Verdict::Pass
+        }
+        Err(e) => rbtcee_Verdict::Fail(format!(
+            "{}: {}",
+            label,
+            e, //
+        )),
+    }
+}
+
+fn rbtdrf_gm_no_remote(dir: &Path) -> rbtcee_Verdict {
+    rbtdrf_gm_run(dir, "gm-no-remote", None, RBTDRF_GM_NO_REMOTE_LABEL)
+}
+
+fn rbtdrf_gm_https_remote(dir: &Path) -> rbtcee_Verdict {
+    rbtdrf_gm_run(
+        dir,
+        "gm-https-remote",
+        Some(RBTDRF_GM_HTTPS_URL),
+        RBTDRF_GM_HTTPS_LABEL,
+    )
+}
+
 // ── Currency-gate cases ─────────────────────────────────────
 //
 // Drives the pin-currency gate (rbob_bottle.sh `zrbob_kludge_currency_gate`)
@@ -3235,6 +3421,8 @@ pub static RBTCHF_CASES_FOUNDRY_PATH: &[rbtcee_Case] = &[
     rbtcee_case!(rbtchf_np_bare_absolute_unsurveyed),
     rbtcee_case!(rbtchf_rt_lapse_advisory),
     rbtcee_case!(rbtdrf_rt_vacant_reliquary_refusal),
+    rbtcee_case!(rbtdrf_gm_no_remote),
+    rbtcee_case!(rbtdrf_gm_https_remote),
     rbtcee_case!(rbtchf_kc_readme_leaves_current),
     rbtcee_case!(rbtchf_kc_other_vessel_leaves_current),
     rbtcee_case!(rbtchf_kc_shared_context_stales),
