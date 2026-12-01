@@ -45,6 +45,16 @@
 // by its id: one without the marker is refused before any delete, and one
 // carrying it is deleted.
 //
+// The payor install's account check. The install verb is driven whole in the
+// same kind of child, the handbook kindled beside it, a synthetic client JSON its
+// folio, its credential file under the case's own directory and the pasted
+// address on its standard input. `curl` answers both of its roads: the token
+// endpoint on its standard output and a bearer read to its output file, the
+// userinfo read answering the account the case says authorized. An account other
+// than the configured one is refused with nothing stored and no project read
+// asked, beside a standing credential as where none stands; a blank configured
+// account is refused before anything is asked; the configured account stores.
+//
 // The marshal refusals. Each case drives its door in a scratch clone of the
 // committed tree, beside a station of its own, the door stood from a shipped
 // donor where the tree withholds it, under the skip confirmation so a refusal
@@ -996,6 +1006,365 @@ fn rbtdrt_guard_deletes_marked(dir: &Path) -> rbtcee_Verdict {
     })())
 }
 
+// ── The payor install's account check ────────────────────────
+
+/// The accounts the install meets, all synthetic: the one the settings name and
+/// another that authorizes in its place.
+const ZRBTDRT_INSTALL_CONFIGURED: &str = "zqoperator@invalid";
+const ZRBTDRT_INSTALL_OTHER: &str = "zqother@invalid";
+
+/// The client the synthetic client JSON names, its secret, and the address the
+/// case pastes. The JSON's project is the payor project the opening sets.
+const ZRBTDRT_INSTALL_CLIENT: &str = "zqclient.apps.googleusercontent.com";
+const ZRBTDRT_INSTALL_CLIENT_SECRET: &str = "zqclientsecret";
+const ZRBTDRT_INSTALL_PASTE: &str = "http://localhost:8085/?code=zqcode&scope=email\n";
+
+/// The bytes a standing credential holds before the install runs.
+const ZRBTDRT_INSTALL_STANDING: &str =
+    "RBRO_zSECRET_CLIENT_SECRET=zqstanding\nRBRO_zSECRET_REFRESH_TOKEN=zqstanding\n";
+
+/// The line a stored credential carries, from the refresh token the stub's
+/// token endpoint returns.
+const ZRBTDRT_INSTALL_STORED_LINE: &str = "RBRO_zSECRET_REFRESH_TOKEN=zqrefresh";
+
+/// The verb's refusals the cases assert. Mirror: rbgp_payor.sh `rbgp_install`,
+/// its refusal of another account and of a blank setting — same literals.
+const ZRBTDRT_INSTALL_OTHER_FRAGMENT: &str =
+    "authorized as zqother@invalid, not as RBRP_OPERATOR_EMAIL zqoperator@invalid";
+const ZRBTDRT_INSTALL_BLANK_FRAGMENT: &str = "RBRP_OPERATOR_EMAIL is blank";
+
+/// The project read, as the stub logs its URL. Mirror: rbgp_payor.sh
+/// `rbgp_install`, its payor project read.
+const ZRBTDRT_INSTALL_PROJECT_READ: &str = "/projects/zqpayor/services/serviceusage.googleapis.com";
+
+/// The harness's stand-ins for the transport and the wait. `curl` reads its
+/// output file, method and URL from its options, drains its standard input and
+/// logs the method and the URL. Asked with no output file, it is the token
+/// endpoint and answers on its standard output; asked with one, it is a bearer
+/// read, answering the userinfo read with the authorizing account and every
+/// other read with an empty document, and printing the code.
+const ZRBTDRT_INSTALL_STUBS: &str = r#"sleep() { :; }
+curl() {
+  local z_stub_out=""
+  local z_stub_method="GET"
+  local z_stub_url=""
+  while test "$#" -gt 0; do
+    case "$1" in
+      -o) z_stub_out="${2:-}"; shift ;;
+      -X) z_stub_method="${2:-}"; shift ;;
+    esac
+    z_stub_url="$1"
+    shift
+  done
+  cat > /dev/null
+  printf '%s %s\n' "${z_stub_method}" "${z_stub_url}" >> "${z_asked}"
+  if test -z "${z_stub_out}"; then
+    printf '%s' '{"access_token":"zqaccess","refresh_token":"zqrefresh","token_type":"Bearer"}'
+    return 0
+  fi
+  case "${z_stub_url}" in
+    */userinfo) jq -n --arg email "${z_authorized}" '{email: $email}' > "${z_stub_out}" ;;
+    *)          printf '%s' '{}' > "${z_stub_out}" ;;
+  esac
+  printf '%s' '200'
+}
+buc_tabtarget() { printf '%s\n' "$*" >&2; }
+RBZ_INSTAURATE_MANOR='zqinstaurate'
+RBZ_LEVY_DEPOT='zqlevy'
+"#;
+
+/// What one install run left behind: its exit, both streams together, the
+/// requests the stub logged, and the credential directory and file it was given.
+struct zrbtdrt_Installed {
+    code: i32,
+    said: String,
+    asked: Vec<String>,
+    secrets: PathBuf,
+    rbro: PathBuf,
+}
+
+impl zrbtdrt_Installed {
+    fn zrbtdrt_says(&self, fragment: &str) -> Result<(), String> {
+        if self.said.contains(fragment) {
+            Ok(())
+        } else {
+            Err(format!(
+                "the install exited {} without saying '{}'\nasked: {:?}\n{}",
+                self.code,
+                fragment,
+                self.asked,
+                self.said, //
+            ))
+        }
+    }
+
+    fn zrbtdrt_exits(&self, sound: bool) -> Result<(), String> {
+        if (self.code == 0) == sound {
+            Ok(())
+        } else {
+            Err(format!(
+                "the install exited {} where it should have {}\nasked: {:?}\n{}",
+                self.code,
+                if sound { "stored" } else { "refused" },
+                self.asked,
+                self.said, //
+            ))
+        }
+    }
+
+    fn zrbtdrt_read_project(&self) -> bool {
+        self.asked
+            .iter()
+            .any(|row| row.ends_with(ZRBTDRT_INSTALL_PROJECT_READ))
+    }
+
+    fn zrbtdrt_no_temp(&self) -> Result<(), String> {
+        let temp = PathBuf::from(format!(
+            "{}.tmp",
+            self.rbro.display(), //
+        ));
+        if temp.exists() {
+            Err(format!(
+                "the install left {} standing",
+                temp.display(), //
+            ))
+        } else {
+            Ok(())
+        }
+    }
+
+    /// A refusal asked no project read.
+    fn zrbtdrt_no_project_read(&self) -> Result<(), String> {
+        if self.zrbtdrt_read_project() {
+            Err(format!(
+                "the install refused and still asked the project read: {:?}",
+                self.asked, //
+            ))
+        } else {
+            Ok(())
+        }
+    }
+}
+
+/// Drive the install once, `authorized` the account the userinfo read answers
+/// and `configured` the operator's setting, a standing credential planted where
+/// `standing` is given and no credential directory otherwise.
+fn zrbtdrt_install(
+    dir: &Path,
+    label: &str,
+    configured: &str,
+    authorized: &str,
+    standing: Option<&str>,
+) -> Result<zrbtdrt_Installed, String> {
+    let root = zrbtchx_root()?;
+    let temp = dir.join(format!(
+        "{}-temp",
+        label, //
+    ));
+    zrbtdrt_mkdir(&temp)?;
+    let asked_path = dir.join(format!(
+        "{}-asked.txt",
+        label, //
+    ));
+    zrbtdrt_write(&asked_path, "")?;
+    let json_path = dir.join(format!(
+        "{}-client.json",
+        label, //
+    ));
+    let json = format!(
+        "{{\"installed\":{{\"client_id\":\"{}\",\"client_secret\":\"{}\",\"project_id\":\"zqpayor\"}}}}",
+        ZRBTDRT_INSTALL_CLIENT,
+        ZRBTDRT_INSTALL_CLIENT_SECRET, //
+    );
+    zrbtdrt_write(&json_path, &json)?;
+    let paste_path = dir.join(format!(
+        "{}-paste.txt",
+        label, //
+    ));
+    zrbtdrt_write(&paste_path, ZRBTDRT_INSTALL_PASTE)?;
+    let secrets = dir.join(format!(
+        "{}-secrets",
+        label, //
+    ));
+    let rbro = secrets.join("rbro.env");
+    if let Some(bytes) = standing {
+        zrbtdrt_mkdir(&secrets)?;
+        zrbtdrt_write(&rbro, bytes)?;
+    }
+
+    let script = format!(
+        "{kindled}\
+         source '{buh}'\n\
+         zbuh_kindle\n\
+         RBDC_PAYOR_RBRO_FILE='{rbro}'\n\
+         RBRP_OAUTH_CLIENT_ID='{client}'\n\
+         RBRP_BILLING_ACCOUNT_ID='zqbilling'\n\
+         RBRP_OPERATOR_EMAIL='{configured}'\n\
+         BUZ_FOLIO='{json}'\n\
+         unset BURE_TWEAK_NAME BURE_TWEAK_VALUE\n\
+         z_asked='{asked}'\n\
+         z_authorized='{authorized}'\n\
+         {stubs}\
+         rbgp_install < '{paste}'\n",
+        kindled = zrbtdrt_payor_kindled(&root, &temp),
+        buh = zrbtdrt_module(&root, ZRBTDRT_BUH_HANDBOOK),
+        rbro = rbtcep_native_to_posix(&rbro),
+        client = ZRBTDRT_INSTALL_CLIENT,
+        configured = configured,
+        json = rbtcep_native_to_posix(&json_path),
+        asked = rbtcep_native_to_posix(&asked_path),
+        authorized = authorized,
+        stubs = ZRBTDRT_INSTALL_STUBS,
+        paste = rbtcep_native_to_posix(&paste_path), //
+    );
+    let (code, stdout, stderr) = rbtchf_run_bash(&root, &script, dir, label)?;
+    let asked = std::fs::read_to_string(&asked_path)
+        .map_err(|e| {
+            format!(
+                "cannot read {}: {}",
+                asked_path.display(),
+                e, //
+            )
+        })?
+        .lines()
+        .map(str::to_string)
+        .collect();
+    Ok(zrbtdrt_Installed {
+        code,
+        said: format!(
+            "--- stdout ---\n{}\n--- stderr ---\n{}",
+            stdout,
+            stderr, //
+        ),
+        asked,
+        secrets,
+        rbro,
+    })
+}
+
+/// ANOTHER ACCOUNT IS REFUSED WITH NOTHING STORED: the install dies naming both
+/// addresses, and no credential directory, file or temporary file was made and
+/// no project read asked.
+fn rbtdrt_install_refuses_other_account(dir: &Path) -> rbtcee_Verdict {
+    zrbtdrt_verdict((|| {
+        let installed = zrbtdrt_install(
+            dir,
+            "install-refuses-other",
+            ZRBTDRT_INSTALL_CONFIGURED,
+            ZRBTDRT_INSTALL_OTHER,
+            None,
+        )?;
+        installed.zrbtdrt_exits(false)?;
+        installed.zrbtdrt_says(ZRBTDRT_INSTALL_OTHER_FRAGMENT)?;
+        if installed.secrets.exists() {
+            return Err(format!(
+                "another account authorized and the credential directory {} was made",
+                installed.secrets.display(), //
+            ));
+        }
+        installed.zrbtdrt_no_temp()?;
+        installed.zrbtdrt_no_project_read()
+    })())
+}
+
+/// ANOTHER ACCOUNT LEAVES A STANDING CREDENTIAL UNTOUCHED: the install dies, the
+/// standing file's bytes are unchanged, no temporary file stands beside it and
+/// no project read was asked.
+fn rbtdrt_install_spares_standing(dir: &Path) -> rbtcee_Verdict {
+    zrbtdrt_verdict((|| {
+        let installed = zrbtdrt_install(
+            dir,
+            "install-spares-standing",
+            ZRBTDRT_INSTALL_CONFIGURED,
+            ZRBTDRT_INSTALL_OTHER,
+            Some(ZRBTDRT_INSTALL_STANDING),
+        )?;
+        installed.zrbtdrt_exits(false)?;
+        installed.zrbtdrt_says(ZRBTDRT_INSTALL_OTHER_FRAGMENT)?;
+        let held = std::fs::read_to_string(&installed.rbro).map_err(|e| {
+            format!(
+                "cannot read the standing credential {}: {}",
+                installed.rbro.display(),
+                e, //
+            )
+        })?;
+        if held != ZRBTDRT_INSTALL_STANDING {
+            return Err(format!(
+                "another account authorized and the standing credential changed: {:?}",
+                held, //
+            ));
+        }
+        installed.zrbtdrt_no_temp()?;
+        installed.zrbtdrt_no_project_read()
+    })())
+}
+
+/// A BLANK SETTING IS REFUSED BEFORE ANYTHING IS ASKED: the install dies naming
+/// the setting, the stub logged no request, and no credential directory was made.
+fn rbtdrt_install_refuses_blank_setting(dir: &Path) -> rbtcee_Verdict {
+    zrbtdrt_verdict((|| {
+        let installed = zrbtdrt_install(
+            dir,
+            "install-refuses-blank",
+            "",
+            ZRBTDRT_INSTALL_CONFIGURED,
+            None,
+        )?;
+        installed.zrbtdrt_exits(false)?;
+        installed.zrbtdrt_says(ZRBTDRT_INSTALL_BLANK_FRAGMENT)?;
+        if !installed.asked.is_empty() {
+            return Err(format!(
+                "the setting stood blank and the install asked: {:?}",
+                installed.asked, //
+            ));
+        }
+        if installed.secrets.exists() {
+            return Err(format!(
+                "the setting stood blank and the credential directory {} was made",
+                installed.secrets.display(), //
+            ));
+        }
+        Ok(())
+    })())
+}
+
+/// THE CONFIGURED ACCOUNT STORES: the install succeeds, the credential carries
+/// the refresh token the exchange returned, no temporary file stands, and the
+/// project read was asked.
+fn rbtdrt_install_stores_configured(dir: &Path) -> rbtcee_Verdict {
+    zrbtdrt_verdict((|| {
+        let installed = zrbtdrt_install(
+            dir,
+            "install-stores-configured",
+            ZRBTDRT_INSTALL_CONFIGURED,
+            ZRBTDRT_INSTALL_CONFIGURED,
+            None,
+        )?;
+        installed.zrbtdrt_exits(true)?;
+        let held = std::fs::read_to_string(&installed.rbro).map_err(|e| {
+            format!(
+                "the configured account authorized and no credential reads at {}: {}",
+                installed.rbro.display(),
+                e, //
+            )
+        })?;
+        if !held.lines().any(|line| line == ZRBTDRT_INSTALL_STORED_LINE) {
+            return Err(format!(
+                "the stored credential does not carry '{}'",
+                ZRBTDRT_INSTALL_STORED_LINE, //
+            ));
+        }
+        installed.zrbtdrt_no_temp()?;
+        if !installed.zrbtdrt_read_project() {
+            return Err(format!(
+                "the configured account stored and no project read was asked: {:?}",
+                installed.asked, //
+            ));
+        }
+        Ok(())
+    })())
+}
+
 // ── The marshal refusals ─────────────────────────────────────
 
 /// The scratch clone's basename, and the folio zero is handed, which is not it.
@@ -1338,14 +1707,18 @@ pub static RBTDRT_CASES_PUBLISH_PATH: &[rbtcee_Case] = &[
     rbtcee_case!(rbtdrt_guard_takes_up),
     rbtcee_case!(rbtdrt_guard_spares_unmarked),
     rbtcee_case!(rbtdrt_guard_deletes_marked),
+    rbtcee_case!(rbtdrt_install_refuses_other_account),
+    rbtcee_case!(rbtdrt_install_spares_standing),
+    rbtcee_case!(rbtdrt_install_refuses_blank_setting),
+    rbtcee_case!(rbtdrt_install_stores_configured),
     rbtcee_case!(rbtdrt_marshal_zero_wrong_tree),
     rbtcee_case!(rbtdrt_marshal_feign_off_probe),
     rbtcee_case!(rbtdrt_marshal_feign_remote), //
 ];
 
 /// credless: a reveille member. Its three tabtarget launches are the marshal
-/// doors, each guarded; the poll's seam and the pool guard's verbs ride
-/// direct-kindle children, never a launch.
+/// doors, each guarded; the poll's seam, the pool guard's verbs and the payor
+/// install ride direct-kindle children, never a launch.
 pub static RBTDRT_FIXTURE_PUBLISH_PATH: rbtcee_Fixture = rbtcee_Fixture {
     name: RBTDRT_NAME_PUBLISH_PATH,
     disposition: rbtcee_Disposition::Independent,
