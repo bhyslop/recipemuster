@@ -179,8 +179,11 @@ zrbfdp_registry_preflight() {
           buc_bare "  Airgap conjure cannot reach upstream — base images must be captured (ensconced) first."
           buc_bare "  The anchor locator points at the captured base Lode inside GAR. Without it,"
           buc_bare "  the airgap worker pool has no source for the base image and the build fails."
-          buc_bare "  Run ensconce, then re-run ordain:"
+          buc_bare "  ${RBCG_LODE_ENSCONCE_BASE_LETTRINE} the base, then ${RBCG_DIRECTOR_FEOFF_BASE} its touchmark into ${z_anchor_var} straight after,"
+          buc_bare "  before you run anything else from tt/; commit the ${RBCC_rbrv_file} change, then ${RBCG_ARK_ORDAIN_BASE} again:"
           buc_tabtarget "${RBZ_ENSCONCE_BOLE}" "${z_vessel_dir}"
+          buc_tabtarget "${RBZ_FEOFF_BOLE}" "${z_vessel_dir}"
+          buc_bare "    # commit ${z_vessel_dir}/${RBCC_rbrv_file}, then:"
           buc_tabtarget "${RBZ_ORDAIN_HALLMARK}" "${z_vessel_dir}"
           buc_die_now "Registry preflight failed — airgap vessel missing required anchor"
         fi
@@ -213,14 +216,33 @@ zrbfdp_registry_preflight() {
     test -n "${z_http_code}" || buc_die_now "HTTP status code is empty for base image check"
 
     if test "${z_http_code}" = "404"; then
+      case "${z_pkg_path}" in
+        "${RBGL_HALLMARKS_ROOT}"/*)
+          buc_warn "Base hallmark not found: ${z_anchor} (from ${z_origin})"
+          buc_bare "  ${z_anchor_var} is a hallmark-pin, and that hallmark is not in GAR — it was ${RBCG_ARK_ABJURE_PAST} or never built."
+          buc_bare "  An ${RBCG_LODE_ENSCONCE_BASE} does not refill a hallmark-pin. ${RBCG_ARK_ORDAIN_BASE_LETTRINE} the producer vessel, write its"
+          buc_bare "  hallmark into ${z_anchor_var}, commit the change, then ${RBCG_ARK_ORDAIN_BASE} this vessel again:"
+          if test -d "${RBRR_VESSEL_DIR}/${z_origin}"; then
+            buc_tabtarget "${RBZ_ORDAIN_HALLMARK}" "${RBRR_VESSEL_DIR}/${z_origin}"
+          fi
+          buc_bare "    export PRODUCER_HALLMARK=\$(cat \${BURD_OUTPUT_DIR}/${RBF_FACT_HALLMARK})"
+          buc_bare "    # set ${z_anchor_var}=${RBGL_HALLMARKS_ROOT}/\${PRODUCER_HALLMARK}/image:\${PRODUCER_HALLMARK}"
+          buc_bare "    # in ${z_vessel_dir}/${RBCC_rbrv_file}, commit it, then:"
+          buc_tabtarget "${RBZ_ORDAIN_HALLMARK}" "${z_vessel_dir}"
+          buc_die_now "Registry preflight failed — base hallmark missing from GAR"
+          ;;
+      esac
       buc_warn "Base image Lode not found: ${z_anchor} (from ${z_origin})"
       buc_bare "  Ensconce captures upstream base images (e.g., busybox:latest from Docker Hub) into"
       buc_bare "  a bole Lode in your private GAR, pinned by content hash. Like the reliquary, this"
       buc_bare "  ensures air-gapped builds never reach the public internet. The anchor locator is"
       buc_bare "  stable until you deliberately re-ensconce to pick up a newer upstream version."
       buc_bare "  Multiple vessels sharing the same base image reuse one Lode."
-      buc_bare "  Run ensconce, then re-run ordain:"
+      buc_bare "  ${RBCG_LODE_ENSCONCE_BASE_LETTRINE} the base, then ${RBCG_DIRECTOR_FEOFF_BASE} its touchmark into ${z_anchor_var} straight after,"
+      buc_bare "  before you run anything else from tt/; commit the ${RBCC_rbrv_file} change, then ${RBCG_ARK_ORDAIN_BASE} again:"
       buc_tabtarget "${RBZ_ENSCONCE_BOLE}" "${z_vessel_dir}"
+      buc_tabtarget "${RBZ_FEOFF_BOLE}" "${z_vessel_dir}"
+      buc_bare "    # commit ${z_vessel_dir}/${RBCC_rbrv_file}, then:"
       buc_tabtarget "${RBZ_ORDAIN_HALLMARK}" "${z_vessel_dir}"
       buc_die_now "Registry preflight failed — base image Lode missing from GAR"
     elif test "${z_http_code}" != "200"; then
