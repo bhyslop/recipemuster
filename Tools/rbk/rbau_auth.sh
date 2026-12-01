@@ -838,4 +838,39 @@ rbau_don_capture() {
   echo "${zSECRET_mantle}"
 }
 
+# Guard the one form over rbau_token_capture and rbau_don_capture at every
+# caller that dies over them, as rbgp_authenticate_die guards the payor's
+# capture: read the status the capture returned, say on the terminal what the
+# don's forensic line says, and leave the shell every band code it was handed.
+# It prints literals alone and never a token.
+rbau_don_die() {
+  local -r z_status=$?
+  local -r z_identity="${1:-}"
+
+  buc_doc_brief "Die or reject over the status a mantle token capture returned"
+  buc_doc_param "mantle" "The mantle token the capture was asked to ${RBCG_DON_BASE} (${RBCC_mantle_governor} | ${RBCC_mantle_director} | ${RBCC_mantle_retriever})"
+  buc_doc_shown || return 0
+
+  zrbau_sentinel
+  zrbcc_sentinel
+
+  local z_mantle=""
+  case "${z_identity}" in
+    "${RBCC_mantle_governor}")  z_mantle="governor"  ;;
+    "${RBCC_mantle_director}")  z_mantle="director"  ;;
+    "${RBCC_mantle_retriever}") z_mantle="retriever" ;;
+    *) buc_die_now "rbau_don_die: unknown mantle token '${z_identity}' (expected ${RBCC_mantle_governor} | ${RBCC_mantle_director} | ${RBCC_mantle_retriever})" ;;
+  esac
+
+  test "${z_status}" -ne "${RBCG_ADMISSION_DENTIL}" \
+    || buc_reject "${RBCG_ADMISSION_DENTIL}" "${RBCG_DON_NOMINALIZATION_LETTRINE} the ${z_mantle} mantle was refused (HTTP 403), for one of two causes: a governor admitted you onto it in the last few minutes and the grant is still settling, so wait a minute and run this again; or you hold no admission onto it, so a governor must ${RBCG_CITIZEN_BREVET_BASE} you (rbw-pB), and rbw-pr shows who holds what"
+  test "${z_status}" -ne "${RBCG_RUNWAY_DENTIL}" \
+    || buc_reject "${RBCG_RUNWAY_DENTIL}" "Cannot ${RBCG_DON_BASE} the ${z_mantle} mantle without a ${RBCC_noun_sederunt} that has the runway: ${RBCG_SEDERUNT_NOVATE_BASE} a fresh one with rbw-aN, as the refusal above says, then run this again"
+  if test "${z_status}" -ge "${BUBG_BAND_FRIEZE_BASE}" \
+     && test "${z_status}" -lt "$((BUBG_BAND_FRIEZE_BASE + BUBG_BAND_FRIEZE_WIDTH))"; then
+    buc_reject "${z_status}" "Cannot ${RBCG_DON_BASE} the ${z_mantle} mantle: the refusal above says why"
+  fi
+  buc_die_now "${RBCG_DON_NOMINALIZATION_LETTRINE} the ${z_mantle} mantle failed; its cause stands in the transcript: ${BURD_TRANSCRIPT:-}"
+}
+
 # eof

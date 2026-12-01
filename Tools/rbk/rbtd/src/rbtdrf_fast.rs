@@ -49,10 +49,12 @@ use crate::rbtcem_manifest::{
 };
 use crate::rbtcep_platform::rbtcep_native_to_posix;
 use crate::rbtgeb_breviary::{
+    RBTGEB_ADMISSION_DENTIL,
     RBTGEB_BUSX_ENROLL_DENTIL,
     RBTGEB_CREDLESS_DENTIL,
     RBTGEB_DOCKERFILE_HYGIENE_DENTIL,
-    RBTGEB_RECIPE_DENTIL, //
+    RBTGEB_RECIPE_DENTIL,
+    RBTGEB_RUNWAY_DENTIL, //
 };
 use crate::rbtgec_consts::{
     BUWGC_RC_RENDER,
@@ -2269,6 +2271,164 @@ fn rbtchf_rt_lapse_advisory(dir: &Path) -> rbtcee_Verdict {
     }
 }
 
+// Don refusal words. The guard every dying caller of the two mantle token
+// captures takes, rbau_don_die (rbau_auth.sh), is handed each status a capture
+// returns and must keep its exit while saying on the terminal what the don's
+// transcript says. Credless and deterministic: each status is set by a bare
+// `(exit N)` ahead of the guard, so no capture runs and nothing is reached. The
+// furnish mirrors the lapse-advisory case above, kindling rbau and its
+// dependencies over the committed regime files; no door is launched.
+
+/// Transcript path the plain failure must name. Fabricated: nothing writes it.
+const RBTDRF_RT_DON_TRANSCRIPT: &str = "rbtdrf-don-transcript.txt";
+/// Admission fragments. Mirror: rbau_auth.sh `rbau_don_die` admission
+/// buc_reject — same literals.
+const RBTDRF_RT_DON_SETTLING: &str = "wait a minute and run this again";
+const RBTDRF_RT_DON_BREVET: &str = concat!(
+    "a governor must ",
+    crate::rbtgeb_breviary::rbtgeb_citizen_brevet_base!(),
+    " you (rbw-pB)", //
+);
+/// Runway fragment. Mirror: rbau_auth.sh `rbau_don_die` runway buc_reject.
+const RBTDRF_RT_DON_NOVATE: &str = concat!(
+    crate::rbtgeb_breviary::rbtgeb_sederunt_novate_base!(),
+    " a fresh one with rbw-aN", //
+);
+/// Plain-failure fragment. Mirror: rbau_auth.sh `rbau_don_die` buc_die_now.
+const RBTDRF_RT_DON_CAUSE: &str = "its cause stands in the transcript: ";
+
+fn rbtdrf_rt_don_refusal_words(dir: &Path) -> rbtcee_Verdict {
+    let root = match std::env::current_dir() {
+        Ok(r) => r,
+        Err(e) => {
+            return rbtcee_Verdict::Fail(format!(
+                "cannot get cwd: {}",
+                e, //
+            ));
+        }
+    };
+    let dir_p = rbtcep_native_to_posix(dir);
+    let buc_p = rbtcep_native_to_posix(&root.join(RBTCHF_BUC_COMMAND));
+    let buym_p = rbtcep_native_to_posix(&root.join(RBTCHF_BUYM_YELP));
+    let bubc_p = rbtcep_native_to_posix(&root.join(RBTCHF_BUBC_CONSTANTS));
+    let buv_p = rbtcep_native_to_posix(&root.join(RBTCHF_BUV_VALIDATION));
+    let burd_p = rbtcep_native_to_posix(&root.join(RBTCHF_BURD_REGIME));
+    let rbk_p = rbtcep_native_to_posix(&root.join(RBTCHF_RBK_ROOT));
+    let transcript = format!(
+        "{}/{}",
+        dir_p,
+        RBTDRF_RT_DON_TRANSCRIPT, //
+    );
+
+    // (label, status handed, exit expected, fragments the words must carry)
+    let transcript_fragment = format!(
+        "{}{}",
+        RBTDRF_RT_DON_CAUSE,
+        transcript, //
+    );
+    let statuses: [(&str, i32, i32, Vec<&str>); 3] = [
+        (
+            "admission",
+            RBTGEB_ADMISSION_DENTIL,
+            RBTGEB_ADMISSION_DENTIL,
+            vec![RBTDRF_RT_DON_SETTLING, RBTDRF_RT_DON_BREVET],
+        ),
+        (
+            "runway",
+            RBTGEB_RUNWAY_DENTIL,
+            RBTGEB_RUNWAY_DENTIL,
+            vec![RBTDRF_RT_DON_NOVATE],
+        ),
+        ("plain", 1, 1, vec![transcript_fragment.as_str()]),
+    ];
+
+    for (label, status, expected, fragments) in statuses.iter() {
+        let script = format!(
+            "set -euo pipefail\n\
+             BURD_TEMP_DIR='{dir_p}'\n\
+             BURD_MOORINGS_DIR='{moorings}'\n\
+             BURD_TRANSCRIPT='{transcript}'\n\
+             source '{buc_p}'\n\
+             source '{buym_p}'\n\
+             source '{bubc_p}'\n\
+             source '{buv_p}'\n\
+             source '{burd_p}'\n\
+             source '{rbk_p}/rbrr_regime.sh'\n\
+             source '{rbk_p}/rbrd_regime.sh'\n\
+             source '{rbk_p}/rbrf_regime.sh'\n\
+             source '{rbk_p}/rbrw_regime.sh'\n\
+             source '{rbk_p}/rbcc_constants.sh'\n\
+             source '{rbk_p}/rbgc_constants.sh'\n\
+             source '{rbk_p}/rbdc_derived.sh'\n\
+             source '{rbk_p}/rbgo_oauth.sh'\n\
+             source '{rbk_p}/rbuh_http.sh'\n\
+             source '{rbk_p}/rbau_auth.sh'\n\
+             zbuv_kindle\n\
+             zburd_kindle\n\
+             source \"${{PWD}}/{moorings}/rbrr.env\"\n\
+             source \"${{PWD}}/{moorings}/rbrd.env\"\n\
+             zrbrr_kindle\n\
+             zrbrd_kindle\n\
+             zrbrr_enforce\n\
+             zrbrd_enforce\n\
+             zrbcc_kindle\n\
+             zrbgc_kindle\n\
+             zrbdc_kindle\n\
+             zrbgo_kindle\n\
+             zrbuh_kindle\n\
+             zrbau_kindle\n\
+             rbcc_source_active_rbrf_flint \"${{RBRR_ACTIVE_FOEDUS:-}}\"\n\
+             source \"${{RBCC_rbrw_file}}\"\n\
+             zrbrf_kindle\n\
+             zrbrw_kindle\n\
+             (exit {status}) || rbau_don_die \"${{RBCC_mantle_director}}\"\n",
+            moorings = crate::rbtgec_consts::RBTGEC_MOORINGS_DIR, //
+        );
+        let trace = format!(
+            "rt-mantle-refusal-{}",
+            label, //
+        );
+        match rbtchf_run_bash(&root, &script, dir, &trace) {
+            Ok((code, stdout, stderr)) => {
+                let said = format!(
+                    "{}{}",
+                    stderr,
+                    stdout, //
+                );
+                if code != *expected {
+                    return rbtcee_Verdict::Fail(format!(
+                        "rt-mantle-refusal: status {} ({}) left exit {}, expected {}:\n{}",
+                        status,
+                        label,
+                        code,
+                        expected,
+                        said, //
+                    ));
+                }
+                for fragment in fragments.iter() {
+                    if !said.contains(fragment) {
+                        return rbtcee_Verdict::Fail(format!(
+                            "rt-mantle-refusal: status {} ({}) printed no '{}':\n{}",
+                            status,
+                            label,
+                            fragment,
+                            said, //
+                        ));
+                    }
+                }
+            }
+            Err(e) => {
+                return rbtcee_Verdict::Fail(format!(
+                    "rt-mantle-refusal: {}: {}",
+                    label,
+                    e, //
+                ));
+            }
+        }
+    }
+    rbtcee_Verdict::Pass
+}
+
 // Reliquary refusal at use. A vessel's reliquary stands vacant until the yoke
 // writes it, so the tool-image resolve every ordain and ensconce passes through
 // must refuse a vacant one, naming the acts that fill it in their order: the
@@ -3234,6 +3394,7 @@ pub static RBTCHF_CASES_FOUNDRY_PATH: &[rbtcee_Case] = &[
     rbtcee_case!(rbtchf_np_offcygwin_identity),
     rbtcee_case!(rbtchf_np_bare_absolute_unsurveyed),
     rbtcee_case!(rbtchf_rt_lapse_advisory),
+    rbtcee_case!(rbtdrf_rt_don_refusal_words),
     rbtcee_case!(rbtdrf_rt_vacant_reliquary_refusal),
     rbtcee_case!(rbtchf_kc_readme_leaves_current),
     rbtcee_case!(rbtchf_kc_other_vessel_leaves_current),
