@@ -49,7 +49,7 @@ rbflw_wrest() {
   buc_step "Authenticating as Director"
   local zSECRET_token
   zSECRET_token=$(rbau_token_capture "${RBCC_mantle_director}") \
-    || buc_die_now "Failed to get OAuth token"
+    || rbau_don_die "${RBCC_mantle_director}"
 
   buc_step "Logging into container registry"
   local -r z_full_ref="${ZRBFC0_REGISTRY_HOST}/${ZRBFC0_REGISTRY_PATH}/${z_locator}"

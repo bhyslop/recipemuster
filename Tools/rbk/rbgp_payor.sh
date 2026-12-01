@@ -3288,6 +3288,8 @@ rbgp_collate() {
   zSECRET_token=$(rbgp_authenticate_capture) || rbgp_authenticate_die "${zSECRET_token}"
 
   rbndb_check "${zSECRET_token}"
+
+  buc_success "Tripwire match: the local ${RBCC_rbrd_file} is the copy inscribed in ${RBDC_DEPOT_PROJECT_ID}'s registry"
 }
 
 # Require one (role, member) binding present in a captured IAM policy, or die
@@ -3585,7 +3587,7 @@ rbgp_brevet() {
   rbau_avow
   local zSECRET_token
   zSECRET_token=$(rbau_don_capture "${RBCC_mantle_governor}") \
-    || buc_die_now "Failed to don the governor mantle — avow if the ${RBCC_noun_sederunt} lapsed, or brevet this identity onto the governor mantle if admission is denied"
+    || rbau_don_die "${RBCC_mantle_governor}"
 
   zrbgp_brevet_core "${zSECRET_token}" "${z_mantle}" "${z_subject}"
 
@@ -3611,7 +3613,7 @@ rbgp_unseat() {
   rbau_avow
   local zSECRET_token
   zSECRET_token=$(rbau_don_capture "${RBCC_mantle_governor}") \
-    || buc_die_now "Failed to don the governor mantle — avow if the ${RBCC_noun_sederunt} lapsed, or brevet this identity onto the governor mantle if admission is denied"
+    || rbau_don_die "${RBCC_mantle_governor}"
 
   zrbgp_unseat_core "${zSECRET_token}" "${z_mantle}" "${z_subject}"
 
@@ -3634,7 +3636,7 @@ rbgp_attaint() {
   rbau_avow
   local zSECRET_token
   zSECRET_token=$(rbau_don_capture "${RBCC_mantle_governor}") \
-    || buc_die_now "Failed to don the governor mantle — avow if the ${RBCC_noun_sederunt} lapsed, or brevet this identity onto the governor mantle if admission is denied"
+    || rbau_don_die "${RBCC_mantle_governor}"
 
   zrbgp_attaint_core "${zSECRET_token}" "${z_subject}"
 
@@ -3652,7 +3654,7 @@ rbgp_rehearse() {
   rbau_avow
   local zSECRET_token
   zSECRET_token=$(rbau_don_capture "${RBCC_mantle_governor}") \
-    || buc_die_now "Failed to don the governor mantle — avow if the ${RBCC_noun_sederunt} lapsed, or brevet this identity onto the governor mantle if admission is denied"
+    || rbau_don_die "${RBCC_mantle_governor}"
 
   buc_step 'Rehearse the manor terrier (manor-wide muniment roll)'
   local -r z_muniments_file="${ZRBGP_PREFIX}rehearse_muniments.txt"

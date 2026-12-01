@@ -68,7 +68,7 @@ rbfly_yoke() {
   buc_step "Authenticating as Director"
   local zSECRET_token=""
   zSECRET_token=$(rbau_token_capture "${RBCC_mantle_director}") \
-    || buc_die_now "Failed to get Director OAuth token"
+    || rbau_don_die "${RBCC_mantle_director}"
 
   buc_step "Validating reliquary Lode: ${z_stamp}"
   local -r z_pkg="${RBGL_LODES_ROOT}/${z_stamp}"

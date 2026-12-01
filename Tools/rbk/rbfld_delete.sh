@@ -57,7 +57,7 @@ rbfld_jettison() {
 
   # Get OAuth token using Director credentials
   local zSECRET_token
-  zSECRET_token=$(rbau_token_capture "${RBCC_mantle_director}") || buc_die_now "Failed to get OAuth token"
+  zSECRET_token=$(rbau_token_capture "${RBCC_mantle_director}") || rbau_don_die "${RBCC_mantle_director}"
 
   buc_require "Will jettison: ${z_locator}" "yes"
 
@@ -110,7 +110,7 @@ rbfld_abjure() {
 
   buc_step "Authenticating as Director"
   local zSECRET_token
-  zSECRET_token=$(rbau_token_capture "${RBCC_mantle_director}") || buc_die_now "Failed to get OAuth token"
+  zSECRET_token=$(rbau_token_capture "${RBCC_mantle_director}") || rbau_don_die "${RBCC_mantle_director}"
 
   # Enumerate packages under rbi_hm/<hallmark>/ via GAR REST API.
   # Each immediate child of the subtree is one ark (image, vouch, pouch,
@@ -151,7 +151,7 @@ rbfld_abjure() {
   local z_confirm_msg="Will abjure ${z_count} packages under ${z_subtree}:"
   local z_pkg_path=""
   while IFS= read -r z_pkg_path || test -n "${z_pkg_path}"; do
-    z_confirm_msg="${z_confirm_msg}\n  - ${z_pkg_path}"
+    z_confirm_msg="${z_confirm_msg}"$'\n'"  - ${z_pkg_path}"
   done < "${z_pkg_file}"
   buc_require "${z_confirm_msg}" "yes"
 

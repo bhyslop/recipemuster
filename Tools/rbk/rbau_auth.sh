@@ -136,7 +136,7 @@ zrbau_sentinel() {
 # only; the don emits the token straight to stdout) — and the reveille-tier
 # credless guard's in-band buc_reject still propagates: avow's exit
 # terminates the caller's command substitution with the credless band code,
-# which the caller's `|| buc_die_now` re-exits through the band membrane. The sederunt
+# which the caller's `|| rbau_don_die` re-exits in that band. The sederunt
 # cache rbau_avow writes is a file, so it survives this command-substitution
 # subshell and the next caller takes the cache-hit path.
 rbau_token_capture() {
@@ -360,10 +360,19 @@ zrbau_leg1_idtoken_capture() {
   z_verification_uri=$(printf '%s' "${zSECRET_device}" | jq -r '.verification_uri // .verification_url // empty' 2>"${ZRBAU_FED_JQ_STDERR_FILE}") || return 1
   local z_interval=""
   z_interval=$(printf '%s' "${zSECRET_device}" | jq -r '.interval // 5' 2>"${ZRBAU_FED_JQ_STDERR_FILE}") || return 1
+  local z_code_life=""
+  z_code_life=$(printf '%s' "${zSECRET_device}" | jq -r '.expires_in // empty' 2>"${ZRBAU_FED_JQ_STDERR_FILE}") || return 1
   test -n "${zSECRET_device_code}" || return 1
   test -n "${z_user_code}"         || return 1
   test -n "${z_verification_uri}"  || return 1
   case "${z_interval}" in ''|*[!0123456789]*) buc_log_args "Device-flow interval is not a decimal number: ${z_interval}"; return 1 ;; esac
+
+  # The code lives as long as the IdP says, and no longer than this loop polls.
+  test -n "${z_code_life}" || z_code_life="${ZRBAU_DEVICE_POLL_MAX_SEC}"
+  case "${z_code_life}" in ''|*[!0123456789]*) buc_log_args "Device-flow expires_in is not a decimal number: ${z_code_life}"; return 1 ;; esac
+  test "$((10#${z_code_life}))" -le "${ZRBAU_DEVICE_POLL_MAX_SEC}" || z_code_life="${ZRBAU_DEVICE_POLL_MAX_SEC}"
+  local z_code_life_words="$((10#${z_code_life})) seconds"
+  test "$((10#${z_code_life}))" -lt 120 || z_code_life_words="about $((10#${z_code_life} / 60)) minutes"
 
   # Surface the prompt as a yawp on the shared progress stream — console, log,
   # and any watching relay alike — so a headless-but-human-reachable caller can
@@ -376,7 +385,7 @@ zrbau_leg1_idtoken_capture() {
   buym_ui_yawp   "${z_user_code}";                                local -r z_code_yp="${z_buym_yelp}"
   buc_step "Avowal — sign in to open your ${RBCC_noun_sederunt}:"
   buc_step "    ${z_uri_yp}"
-  buc_step "    code: ${z_code_yp}"
+  buc_step "    code: ${z_code_yp} (good for ${z_code_life_words})"
   zrbau_user_code_clipboard "${z_user_code}"
   buc_log_args "Avowal prompt emitted; polling for sign-in"
 
@@ -612,7 +621,7 @@ zrbau_sederunt_open() {
     rbnfe_interactive)
       buc_step "Opening a ${RBCC_noun_sederunt} via device-flow avowal"
       zSECRET_idtoken=$(zrbau_leg1_idtoken_capture) \
-        || buc_die_now "Avowal failed at Leg 1 (device flow); see the transcript"
+        || buc_die_now "${RBCG_AVOW_NOMINALIZATION_LETTRINE} failed at Leg 1 (device flow): no ${RBCC_noun_sederunt} was opened, and any that stood is untouched; ${RBCG_SEDERUNT_NOVATE_BASE} again with rbw-aN for a fresh code; the cause stands in the transcript: ${BURD_TRANSCRIPT:-}"
       ;;
     rbnfe_programmatic)
       buc_step "Acquiring a ${RBCC_noun_sederunt} via the RFC 7523 programmatic grant"
@@ -711,8 +720,14 @@ rbau_novate() {
   test "${BURE_TWEAK_NAME:-}" != "${RBCC_tweak_credless_guard}" \
     || buc_reject "${RBCG_CREDLESS_DENTIL}" "Credless guard: ${RBCC_noun_sederunt} acquisition refused — this run carries the reveille-tier guard (reveille cases must never reach the IdP)"
 
-  buc_step "Novating the ${RBCC_noun_sederunt} — opening a fresh one, extinguishing any preexisting ${RBCC_noun_sederunt}"
+  local z_stood=1
+  zrbau_sederunt_live_predicate || z_stood=0
+
+  buc_step "${RBCG_SEDERUNT_NOVATE_PROGRESSIVE_LETTRINE} the ${RBCC_noun_sederunt}: opening a fresh one"
   zrbau_sederunt_open
+
+  test "${z_stood}" -eq 0 \
+    || buc_step "The ${RBCC_noun_sederunt} that stood is extinguished, replaced by the one just opened"
 }
 
 ######################################################################
@@ -724,11 +739,9 @@ rbau_novate() {
 # token via iamcredentials generateAccessToken. Emits the mantle token on stdout
 # once on success; failure returns 1, except the Leg-3 403 admission deficit,
 # which returns the distinguished RBCG_ADMISSION_DENTIL code — never buc_die_now,
-# never stderr; the consuming verb supplies the loud
-# buc_die_now (or a band-aware buc_reject) over the returned code, and the
-# forensic lines below carry the operator instruction it dies with
-# (matching rbau_avow's "failed at Leg N; see the transcript" division of
-# labor). The unknown-identity guard returns 1 behind a forensic line — a caller
+# never stderr; the consuming verb supplies the loud death over the returned
+# code, by rbau_don_die below (or a band-aware buc_reject of its own), which
+# says on the terminal what the forensic lines below carry. The unknown-identity guard returns 1 behind a forensic line — a caller
 # bug, not a runtime condition — exactly as rbau_token_capture does.
 #
 # Custody: the mantle token reaches only this function's stdout, read in memory
