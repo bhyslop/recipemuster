@@ -124,6 +124,7 @@ zrbfc0_kindle() {
   z_rbfc_tool_alpine=""
   z_rbfc_tool_syft=""
   z_rbfc_tool_binfmt=""
+  z_rbfc_tool_buildkit=""
   z_rbfc_tool_gcrane=""
 
   # Foundry build LRO poll policy — host-side wait_build_completion governance,
