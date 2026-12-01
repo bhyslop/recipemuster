@@ -38,7 +38,7 @@ services:
       enclave:
         ipv4_address: ${RBRN_ENCLAVE_SENTRY_IP}
     ports:
-      - "${RBRN_ENTRY_PORT_WORKSTATION}:${RBRN_ENTRY_PORT_WORKSTATION}"
+      - "127.0.0.1:${RBRN_ENTRY_PORT_WORKSTATION}:${RBRN_ENTRY_PORT_WORKSTATION}"
     environment:
       - RBRN_ENCLAVE_BASE_IP
       - RBRN_ENCLAVE_NETMASK
