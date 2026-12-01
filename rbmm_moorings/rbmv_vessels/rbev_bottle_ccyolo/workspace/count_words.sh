@@ -31,17 +31,24 @@ echo "=== Word Frequency Analysis ==="
 echo "File: $1"
 echo
 
+# Split into lowercase words, one per line, dropping punctuation and blanks
+normalize() {
+    tr '[:upper:]' '[:lower:]' < "$1" \
+      | tr -cs "[:alnum:]'" '\n' \
+      | sed "s/^'*//; s/'*\$//" \
+      | grep -v '^$'
+}
+
 # Count unique words and sort by frequency (descending)
-cat "$1" \
-  | tr -s '[:space:]' '\n' \
+normalize "$1" \
   | sort \
   | uniq -c \
   | sort -rn \
   | head -20
 
 echo
-total_unique=$(cat "$1" | tr -s '[:space:]' '\n' | sort | uniq | wc -l)
-total_words=$(cat "$1" | wc -w)
+total_unique=$(normalize "$1" | sort -u | wc -l)
+total_words=$(normalize "$1" | wc -l)
 
 echo "Total unique words: ${total_unique}"
 echo "Total words:        ${total_words}"
