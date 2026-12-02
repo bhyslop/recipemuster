@@ -97,7 +97,7 @@ zrbfdp_preflight_reliquary() {
   buc_bare "  The reliquary is a co-versioned set of builder tool images (gcloud, docker,"
   buc_bare "  syft, alpine, binfmt, buildkit, gcrane) captured from upstream into your private GAR."
   buc_bare "  From the airgap worker pool, no registry outside Google that was tried"
-  buc_bare "  answered (measured 261201): the reliquary stages these tools in your GAR, and"
+  buc_bare "  answered when measured: the reliquary stages these tools in your GAR, and"
   buc_bare "  every build step takes them from there. Piecemeal jettison is"
   buc_bare "  allowed but unrecoverable surgically: re-conclave the whole cohort."
   buc_bare ""
@@ -179,7 +179,7 @@ zrbfdp_registry_preflight() {
         else
           buc_warn "Airgap vessel ${RBRV_SIGIL} has empty ${z_anchor_var} but non-empty ${z_origin_var}=${z_origin}"
           buc_bare "  An airgap conjure asks for an unanchored base of its upstream registry, and"
-          buc_bare "  Docker Hub gave no answer from the airgap worker pool (measured 261201):"
+          buc_bare "  Docker Hub gave no answer from the airgap worker pool when measured:"
           buc_bare "  capture the base first. The anchor locator points at the captured"
           buc_bare "  base Lode inside GAR."
           buc_bare "  ${RBCG_LODE_ENSCONCE_BASE_LETTRINE} the base, then ${RBCG_DIRECTOR_FEOFF_BASE} its touchmark into ${z_anchor_var} straight after,"

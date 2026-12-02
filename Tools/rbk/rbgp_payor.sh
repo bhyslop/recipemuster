@@ -513,7 +513,8 @@ zrbgp_depot_list_update() {
 # caller-provided path. Side-effect only — caller hands the same path
 # to the pool-build submitter. The script is cloud-side bash run as
 # step 1 of the per-pool build (probe or posture-only). SUCCESS terminal
-# exit means reality matches the pool's stamped egress posture. Curl is
+# exit means each address the script asks answered, or gave no answer, as the
+# pool's stamped egress posture predicts. Curl is
 # deliberately used WITHOUT -f so HTTP 4xx/5xx responses from a reached
 # server still count as "reached" — the test is reachability vs
 # connection failure, not authorization. Only honest curl failures (DNS,
@@ -551,8 +552,8 @@ zrbgp_write_posture_check() {
       printf '%s\n' \
         '#!/bin/bash' \
         'set -euo pipefail' \
-        "if curl -sS -o /dev/null --max-time ${ZRBGP_POSTURE_REQUEST_MAX_TIME_SEC} https://example.com; then echo \"airgap: ERROR public is reachable (expected blocked)\" >&2; exit 1; fi" \
-        'echo "airgap: public blocked"' \
+        "if curl -sS -o /dev/null --max-time ${ZRBGP_POSTURE_REQUEST_MAX_TIME_SEC} https://example.com; then echo \"airgap: ERROR example.com answered (expected no answer)\" >&2; exit 1; fi" \
+        'echo "airgap: example.com gave no answer"' \
         "curl -sS -o /dev/null --max-time ${ZRBGP_POSTURE_REQUEST_MAX_TIME_SEC} https://storage.googleapis.com || { echo \"airgap: ERROR google unreachable (connection failure)\" >&2; exit 1; }" \
         'echo "airgap: google reached"' \
         > "${z_path}" \
@@ -763,12 +764,13 @@ zrbgp_pool_build_cancel_die() {
 # Levy-time per-pool probe. Composes a 2-step Cloud Build (posture check
 # + marker push) and delegates to zrbgp_pool_build_submit_await. The
 # probe's effects: (1) submission itself populates the per-pool quota row
-# in Google's console UI; (2) step 1 confirms the pool exhibits its
-# stamped egress posture; (3) step 2 confirms the worker can authenticate
+# in Google's console UI; (2) step 1 confirms the worker answers the
+# addresses it asks as the pool's stamped egress posture predicts; (3) step 2 confirms the worker can authenticate
 # and push to rbi_df under the depot's GAR repository. SUCCESS is the
 # expected terminal; FAILURE means the in-build posture assertion tripped,
 # and the await dies so the operator inspects it via the console link.
-# Builder images are Google-hosted only — airgap cannot reach docker.io.
+# Builder images are Google-hosted only: when measured, Docker Hub's own
+# registry gave no answer from the airgap pool.
 # Args: token pool_variant pool_id mason_email posture_check_file
 zrbgp_pool_probe_submit() {
   zrbgp_sentinel
@@ -847,7 +849,7 @@ zrbgp_pool_probe_submit() {
 # delegates to zrbgp_pool_build_submit_await. Distinct from the levy's
 # 2-step probe: no marker push, no GAR write — purely an egress-posture
 # diagnostic against a pool that has already been levied and probed.
-# SUCCESS terminal = pool's egress posture matches its stamped config;
+# SUCCESS terminal = the addresses asked answered as the pool's stamped config predicts;
 # FAILURE = drift, and the await dies so it is investigated via the console link.
 # Args: token pool_variant pool_id mason_email posture_check_file
 zrbgp_pool_posture_submit() {
@@ -2478,7 +2480,7 @@ rbgp_depot_levy() {
   # read of the same API stands ahead of it (RBr_a5m / RBr_m50).
   rbge_api_first_read "List depot worker pools" "${z_pool_parent}" "${zSECRET_token}" "depot_cloudbuild_first_read"
 
-  # Tether pool (default egress — public internet access)
+  # Tether pool (no egress option, which Google states leaves public egress enabled)
   local -r z_tether_id="${RBDC_GCB_POOL_STEM}${RBGC_POOL_SUFFIX_TETHER}"
   local -r z_tether_create_url="${z_pool_parent}?workerPoolId=${z_tether_id}"
   local -r z_tether_create_body="${BURD_TEMP_DIR}/rbgp_pool_tether_create.json"
@@ -2504,7 +2506,7 @@ rbgp_depot_levy() {
     "${RBGC_EVENTUAL_CONSISTENCY_SEC}" \
     "${RBGC_MAX_CONSISTENCY_SEC}"
 
-  # Airgap pool (NO_PUBLIC_EGRESS — no public internet)
+  # Airgap pool (NO_PUBLIC_EGRESS, which Google states removes public internet access)
   local -r z_airgap_id="${RBDC_GCB_POOL_STEM}${RBGC_POOL_SUFFIX_AIRGAP}"
   local -r z_airgap_create_url="${z_pool_parent}?workerPoolId=${z_airgap_id}"
   local -r z_airgap_create_body="${BURD_TEMP_DIR}/rbgp_pool_airgap_create.json"

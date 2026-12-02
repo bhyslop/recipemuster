@@ -2652,7 +2652,8 @@ pub fn rbtics_sortie_net_enclave_subnet_escape(_extra_args: &[&str]) -> rbtica_V
 }
 
 /// DNAT entry port reflection — focused test of sentry DNAT asymmetry.
-/// The sentry DNATs the entry port for external (transit) access to the bottle.
+/// The sentry DNATs the entry port to the bottle, for entry from the station,
+/// which publishes that port on its loopback address alone.
 /// From inside the enclave, the entry port should be unreachable on the sentry.
 pub fn rbtics_sortie_net_dnat_entry_reflection(_extra_args: &[&str]) -> rbtica_Verdict {
     let sentry_ip = match rbtics_env_require("RBRN_ENCLAVE_SENTRY_IP") {
