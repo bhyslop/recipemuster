@@ -6,7 +6,7 @@
 #
 # Build context: rbmv_vessels/common-ifrit-context/ (shared between tether and
 # airgap variants — companion Dockerfile.airgap builds FROM a pre-warmed forge
-# image to satisfy airgap egress discipline).
+# image, which leaves a build on the airgap pool nothing to install or fetch).
 
 ARG RBF_IMAGE_1
 FROM ${RBF_IMAGE_1}

@@ -131,7 +131,7 @@ zrbfdb_stitch_build_json() {
   # paths within a GAR repo are prefix-free, so the locator is used as-is.
   # Locator captures (z_image_locator_n) feed _RBGR_BASE_LOCATOR_n substitutions
   # for the in-pool preflight step — anchored slots get HEAD-checked, pass-through
-  # slots stay empty (preflight cannot reach upstream from the worker pool).
+  # slots stay empty (the preflight checks only what the depot's registry holds).
   local -r z_gar_repo_base="${RBGD_GAR_LOCATION}${RBGC_GAR_HOST_SUFFIX}/${RBGD_GAR_PROJECT_ID}/${RBDC_GAR_REPOSITORY}"
   local z_image_ref_1="" z_image_ref_2="" z_image_ref_3=""
   local z_image_locator_1="" z_image_locator_2="" z_image_locator_3=""

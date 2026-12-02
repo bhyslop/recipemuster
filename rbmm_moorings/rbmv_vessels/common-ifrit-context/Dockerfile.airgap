@@ -1,8 +1,9 @@
 # Ifrit (airgap variant) — in-bottle attack binary for Recipe Bottle crucible testing
 #
 # Builds FROM the ordained forge image, named by RBRV_IMAGE_1_ANCHOR, which pre-stages all apt packages and
-# a warm cargo dependency cache. This build needs zero network access — only
-# the project's own rbti crate compiles.
+# a warm cargo dependency cache, which leaves this build nothing to install or
+# fetch while Cargo.lock matches the forge's — only the project's own rbti crate
+# compiles.
 #
 # Build context: rbmv_vessels/common-ifrit-context/ (shared with tether variant)
 

@@ -67,7 +67,7 @@ zrbrn_kindle() {
   buv_enum_enroll    RBRN_ENTRY_MODE                           "Entry functionality: disabled or enabled" \
                      rbnne_disabled rbnne_enabled
   buv_gate_enroll    RBRN_ENTRY_MODE  rbnne_enabled
-  buv_port_enroll    RBRN_ENTRY_PORT_WORKSTATION               "External port on Transit Network"
+  buv_port_enroll    RBRN_ENTRY_PORT_WORKSTATION               "Port published on 127.0.0.1 for entry"
   buv_port_enroll    RBRN_ENTRY_PORT_ENCLAVE                   "Enclave port between Sentry and Bottle"
 
   buv_group_enroll "Enclave Network Configuration"

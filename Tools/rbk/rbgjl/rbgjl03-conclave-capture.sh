@@ -52,10 +52,10 @@ echo "Lode package: ${PKG}"
 # gcloud, docker, and gcrane are Google-hosted (gcr.io); the rest are third-party. gcrane
 # rides the :debug variant so the resolved cohort member keeps the /busybox/sh shell
 # its capture steps need.
-# The cohort is the heredoc feeding the while-read loop at its `done`, below — this
-# step runs under /busybox/sh (gcrane:debug's only shell), which has no bash arrays,
-# so the cohort cannot be expressed as a bash `MANIFEST=( … )` array; a while-read
-# over a `|`-split heredoc is the POSIX form, matching rbgjl02's stamp loop.
+# The cohort is the word list of the `for SPEC in` loop below — this step runs
+# under /busybox/sh (gcrane:debug's only shell), which has no bash arrays, so the
+# cohort cannot be expressed as a bash `MANIFEST=( … )` array; a `for` over quoted
+# `|`-split words is the POSIX form.
 
 # Acquisition moment, attested once for the whole cohort.
 ACQUIRED_AT=$(date -u +%Y-%m-%dT%H:%M:%SZ)
