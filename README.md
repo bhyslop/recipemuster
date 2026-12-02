@@ -182,7 +182,7 @@ The [payor](#Payor) begins by [establishing](#Establish) a GCP project and OAuth
 With [payor](#Payor) credentials in place, the [payor](#Payor) [instaurates](#Instaurate) the [manor's](#Manor) identity substrate, [affiances](#Affiance) an external identity provider as a [foedus](#Foedus), then [levies](#Levy) a [depot](#Depot) and raises its three [mantle](#Mantle) service accounts.
 The [payor's](#Payor) last founding act is to [gird](#Gird) the first [governor](#Governor), seating a federated [citizen](#Citizen) in the governor mantle.
 
-Before the first build can run, the [depot](#Depot) needs its supply-chain infrastructure in place: upstream base images and the cohort of builder tool images must be [captured](#Capture) into the registry as [lodes](#Lode).
+Before the first build can run, the [depot](#Depot) needs its supply-chain infrastructure in place: the cohort of builder tool images must be [captured](#Capture) into the registry as a [lode](#Lode), and an upstream base image must be [captured](#Capture) too before a build on the [airgap](#Airgap) pool can take it.
 
 #### Admission and Access
 
@@ -206,7 +206,7 @@ The [retriever](#Retriever) [summons](#Summon) a [hallmark's](#Hallmark) images 
 - [SLSA provenance](#Provenance) attestation and verification
 - [Software Bills of Material (SBOM)](#SBOM) for every build
 - Build metadata (the [SBOM](#SBOM), the build info and the build recipe) kept in an [about](#About) artifact beside the image
-- Upstream base images [captured](#Capture) into the [depot's](#Depot) registry as [lodes](#Lode), so builds do not depend on third-party registry availability at build time
+- Upstream base images [captured](#Capture) into the [depot's](#Depot) registry as [lodes](#Lode), so a build whose [vessel](#Vessel) anchors one does not depend on a third-party registry for its base
 - `gcloud` never runs on the [station](#Station): REST calls via `curl` and `jq` drive all remote operations, and the Google-supplied `gcloud` binary is confined to Cloud Build step containers on the server side
 
 Each build's source context is packaged as a [pouch](#Pouch), the security boundary between the [station](#Station) and build infrastructure.
