@@ -521,6 +521,23 @@ fn rbtm_run_single(args: &[String]) -> ExitCode {
         ),
     };
 
+    let cases = fixture_def.cases;
+
+    // No case argument — list all cases. A listing runs no case, so it asks
+    // for no charge and stands ahead of the charge probe.
+    let case_name = match args.get(1) {
+        None => {
+            rbt::rbtcel_info_now!(
+                "fixture '{}' declared tariff: [{}]",
+                fixture,
+                rbtcee_tariff_declared(&fixture_def.tariff), //
+            );
+            rbtcee_list_cases(cases);
+            return ExitCode::SUCCESS;
+        }
+        Some(n) => n,
+    };
+
     if fixture_def.setup.is_some() {
         match rbtcei_invoke_global(&mut ctx, RBTGEC_CRUCIBLE_ACTIVE, &[fixture], &[]) {
             Ok(r) if r.exit_code == 0 => {}
@@ -534,22 +551,6 @@ fn rbtm_run_single(args: &[String]) -> ExitCode {
     }
 
     rbtccc_set_context(ctx);
-
-    let cases = fixture_def.cases;
-
-    // No case argument — list all cases
-    let case_name = match args.get(1) {
-        None => {
-            rbt::rbtcel_info_now!(
-                "fixture '{}' declared tariff: [{}]",
-                fixture,
-                rbtcee_tariff_declared(&fixture_def.tariff), //
-            );
-            rbtcee_list_cases(cases);
-            return ExitCode::SUCCESS;
-        }
-        Some(n) => n,
-    };
 
     // Find the case
     let case = match rbtcee_find_case(cases, case_name) {

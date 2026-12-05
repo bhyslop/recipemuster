@@ -48,7 +48,7 @@
 //! whatever else might be lying around or reporting a converge that did not
 //! happen.
 
-use bkp::bkprs_scrivener::bkprs_program_copy;
+use brp::brprs_scrivener::brprs_program_copy;
 use std::ffi::{
     OsStr,
     OsString, //
@@ -484,7 +484,7 @@ pub fn bkch_install(converge: &bkch_Converge) -> Result<bool, String> {
         })?;
     }
 
-    bkprs_program_copy(&converge.struck, &converge.residence).map_err(|err| {
+    brprs_program_copy(&converge.struck, &converge.residence).map_err(|err| {
         format!(
             "could not install {} at {}: {}",
             converge.struck.display(),
@@ -1444,10 +1444,11 @@ pub fn bkch_python_at(
     if !project.join(crate::bkcx_python::BKCX_LOCK_FILE).is_file() {
         return Err(format!(
             "the interpreter the project pins ({}) stands installed, and the project at {} carries \
-             no {}, so nothing was synced — author its first lock, notch it, and converge again: {}",
+             no {}, so nothing was synced — author its first lock, {} it, and converge again: {}",
             pinned,
             collar.bkcx_project().display(),
             crate::bkcx_python::BKCX_LOCK_FILE,
+            crate::bkcf_guard::BKCF_REMEDY,
             crate::bkco_output::bkco_call(dispatch.bkcr_tabtargets(), crate::bkco_output::BKCO_VERB_GANGLINE, Some(&collar.name)), //
         ));
     }

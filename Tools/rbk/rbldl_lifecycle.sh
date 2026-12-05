@@ -41,7 +41,7 @@ rbldl_divine() {
   buc_step "Authenticating as Director"
   local zSECRET_token=""
   zSECRET_token=$(rbau_token_capture "${RBCC_mantle_director}") \
-    || buc_die_now "Failed to get Director OAuth token"
+    || rbau_don_die "${RBCC_mantle_director}"
 
   buc_step "Enumerating Lodes under ${RBGL_LODES_ROOT}/"
   local z_list_out
@@ -164,7 +164,7 @@ rbldl_augur() {
   buc_step "Authenticating as Director"
   local zSECRET_token=""
   zSECRET_token=$(rbau_token_capture "${RBCC_mantle_director}") \
-    || buc_die_now "Failed to get Director OAuth token"
+    || rbau_don_die "${RBCC_mantle_director}"
 
   local -r z_pkg="${RBGL_LODES_ROOT}/${z_touchmark}"
   local -r z_pkg_encoded="${z_pkg//\//%2F}"
@@ -287,7 +287,7 @@ rbldl_banish() {
   buc_step "Authenticating as Director"
   local zSECRET_token=""
   zSECRET_token=$(rbau_token_capture "${RBCC_mantle_director}") \
-    || buc_die_now "Failed to get Director OAuth token"
+    || rbau_don_die "${RBCC_mantle_director}"
 
   local -r z_pkg="${RBGL_LODES_ROOT}/${z_touchmark}"
   local -r z_pkg_encoded="${z_pkg//\//%2F}"

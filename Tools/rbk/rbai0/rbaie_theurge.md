@@ -99,7 +99,7 @@ When iterating on a specific failing test case:
    ```
    tt/rbw-tc.FixtureCase.sh tadmor case-name
    ```
-   Omit the case name to list all available cases.
+   Omit the case name to list all available cases; the listing needs no charge.
    Omit the fixture name to list all available fixtures.
 3. Edit code, rebuild as needed (kludge for ifrit, `tt/rbw-tb.Build.sh` for theurge), re-run the single case. Repeat.
 4. Quench when done:
@@ -118,7 +118,7 @@ Once all tests pass with the kludge hallmark, ordain for a production-grade Clou
    ```
 2. Summon the ordained hallmark locally:
    ```
-   tt/rbw-fs.RetrieverSummonsHallmark.sh rbev_bottle_ifrit_tether <hallmark>
+   tt/rbw-fs.RetrieverSummonsHallmark.sh <hallmark>
    ```
 3. Write the ordained hallmark into the nameplate with the `mitre` door, `tt/rbw-nm.MitreNameplateHallmark.sh tadmor bottle <hallmark>` (or omit `<hallmark>` to chain-read it from the ordain you just ran), commit, and re-run the full fixture to verify.
 

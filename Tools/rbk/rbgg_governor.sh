@@ -55,12 +55,6 @@ zrbgg_kindle() {
   zrbgi_sentinel
 
   # Infix values for HTTP operations
-  readonly ZRBGG_INFIX_PROJECT_INFO="project_info"
-  readonly ZRBGG_INFIX_API_CHECK="api_checking"
-  readonly ZRBGG_INFIX_BUCKET_CREATE="bucket_create"
-  readonly ZRBGG_INFIX_BUCKET_DELETE="bucket_delete"
-  readonly ZRBGG_INFIX_BUCKET_LIST="bucket_list"
-  readonly ZRBGG_INFIX_OBJECT_DELETE="object_delete"
   readonly ZRBGG_INFIX_LIST_LIENS="list_liens"
   readonly ZRBGG_INFIX_PROJECT_DELETE="project_delete"
   readonly ZRBGG_INFIX_PROJECT_STATE="project_state"
@@ -71,225 +65,6 @@ zrbgg_kindle() {
 
 zrbgg_sentinel() {
   test "${ZRBGG_KINDLED:-}" = "1" || buc_die_now "Module rbgg not kindled - call zrbgg_kindle first"
-}
-
-######################################################################
-######################################################################
-# Capture: list required services that are NOT enabled (blank = all enabled)
-zrbgg_required_apis_missing_capture() {
-  zrbgg_sentinel
-
-  local zSECRET_token="${1:-}"
-  test -n "${zSECRET_token}" || return 1
-
-  local z_missing=""
-  local z_api=""
-  local z_service=""
-  local z_infix=""
-  local z_state=""
-  local z_code=""
-
-  for z_api in                       \
-    "${RBGC_API_SU_VERIFY_CRM}"      \
-    "${RBGC_API_SU_VERIFY_GAR}"      \
-    "${RBGC_API_SU_VERIFY_IAM}"      \
-    "${RBGC_API_SU_VERIFY_BUILD}"    \
-    "${RBGC_API_SU_VERIFY_ANALYSIS}" \
-    "${RBGC_API_SU_VERIFY_STORAGE}"
-  do
-    z_service="${z_api##*/}"
-    z_infix="${ZRBGG_INFIX_API_CHECK}_${z_service}"
-
-    rbuh_json "GET" "${z_api}" "${zSECRET_token}" "${z_infix}" || return 1
-
-    buc_log_args 'If we cannot even read an HTTP code file, that is a processing failure.'
-    local z_code_status=0
-    z_code=$(rbuh_code_capture "${z_infix}") || z_code_status=$?
-    test "${z_code_status}" -eq 0 || z_code=""
-    test -n "${z_code}" || return 1
-
-    if test "${z_code}" = "200"; then
-      local z_state_status=0
-      z_state=$(rbuh_json_field_capture "${z_infix}" ".state") || z_state_status=$?
-      test "${z_state_status}" -eq 0 || z_state=""
-      test "${z_state}" = "ENABLED" || z_missing="${z_missing} ${z_service}"
-    else
-      buc_log_args 'Any non-200 (403/404/5xx/etc) => treat as NOT enabled'
-      z_missing="${z_missing} ${z_service}"
-    fi
-  done
-
-  printf '%s' "${z_missing# }"
-}
-
-zrbgg_create_gcs_bucket() {
-  zrbgg_sentinel
-
-  local zSECRET_token="${1}"
-  local z_bucket_name="${2}"
-
-  buc_log_args 'Create bucket request JSON for '"${z_bucket_name}"
-  local z_bucket_req="${BURD_TEMP_DIR}/rbgg_bucket_create_req.json"
-  jq -n --arg name "${z_bucket_name}" --arg location "${RBGC_GAR_LOCATION}" '
-{
-  name: $name,
-  location: $location,
-  storageClass: "STANDARD",
-  lifecycle: { rule: [ { action: { type: "Delete" }, condition: { age: 1 } } ] }
-}' > "${z_bucket_req}" || buc_die_now "Failed to create bucket request JSON"
-
-  buc_log_args 'Send bucket creation request'
-  local z_code
-  local z_err
-  rbuh_json "POST" "${RBGD_API_GCS_BUCKET_CREATE}" "${zSECRET_token}" \
-                                  "${ZRBGG_INFIX_BUCKET_CREATE}" "${z_bucket_req}"
-  z_code=$(rbuh_code_capture "${ZRBGG_INFIX_BUCKET_CREATE}") || buc_die_now "Bad bucket creation HTTP code"
-  local z_err_status=0
-  z_err=$(rbuh_json_field_capture "${ZRBGG_INFIX_BUCKET_CREATE}" '.error.message') || z_err_status=$?
-  test "${z_err_status}" -eq 0 || z_err="HTTP ${z_code}"
-
-  case "${z_code}" in
-    200|201) buc_info "Bucket ${z_bucket_name} created";                    return 0 ;;
-    409)     buc_die_now  "Bucket ${z_bucket_name} already exists (pristine-state violation)" ;;
-    *)       buc_die_now  "Failed to create bucket: ${z_err}"                             ;;
-  esac
-}
-
-zrbgg_list_bucket_objects_capture() {
-  zrbgg_sentinel
-
-  local zSECRET_token="${1}"
-  local z_bucket_name="${2}"
-
-  local z_list_url_base="${RBGC_API_ROOT_STORAGE}${RBGC_STORAGE_JSON_V1}/b/${z_bucket_name}/o"
-  local z_page_token=""
-  local z_first=1
-
-  while :; do
-    buc_log_args "Build URL with optional pageToken -> ${z_first}"
-    local z_url="${z_list_url_base}"
-    if test -n "${z_page_token}"; then
-      buc_log_args 'pageToken must be URL-encoded'
-      local z_tok_enc
-      z_tok_enc=$(rbuh_urlencode_capture "${z_page_token}") || return 1
-      z_url="${z_url}?pageToken=${z_tok_enc}"
-    fi
-
-    buc_log_args 'Use a unique infix per page to avoid clobbering files'
-    local z_infix="${ZRBGG_INFIX_BUCKET_LIST}${z_first}"
-    rbuh_json "GET" "${z_url}" "${zSECRET_token}" "${z_infix}"
-
-    local z_code
-    z_code=$(rbuh_code_capture "${z_infix}") || return 1
-    test "${z_code}" = "200" || return 1
-
-    buc_log_args 'Print names from this page (if any)'
-    buc_log_args 'Next page?'
-    jq -r                '.items[]?.name // empty' "${ZRBUH_PREFIX}${z_infix}${ZRBUH_POSTFIX_JSON}"  || return 1
-    local z_page_token_status=0
-    z_page_token=$(rbuh_json_field_capture "${z_infix}" '.nextPageToken') || z_page_token_status=$?
-    test "${z_page_token_status}" -eq 0 || z_page_token=""
-
-    test -n "${z_page_token}" || break
-    z_first=$((z_first + 1))
-  done
-}
-
-zrbgg_get_project_number_capture() {
-  zrbgg_sentinel
-
-  local zSECRET_token
-  zSECRET_token=$(rbau_token_capture "${RBCC_mantle_governor}") || return 1
-
-  rbuh_json "GET" "${RBGD_API_CRM_GET_PROJECT}" "${zSECRET_token}" "${ZRBGG_INFIX_PROJECT_INFO}"
-  rbuh_require_ok "Get project info"                         "${ZRBGG_INFIX_PROJECT_INFO}" || return 1
-
-  local z_project_number
-  z_project_number=$(rbuh_json_field_capture "${ZRBGG_INFIX_PROJECT_INFO}" '.projectNumber') || return 1
-  test -n "${z_project_number}" || return 1
-
-  echo "${z_project_number}"
-}
-
-zrbgg_empty_gcs_bucket() {
-  zrbgg_sentinel
-
-  local zSECRET_token="${1}"
-  local z_bucket_name="${2}"
-
-  buc_log_args 'Get list of objects to delete'
-  local z_objects
-  local z_objects_status=0
-  z_objects=$(zrbgg_list_bucket_objects_capture "${zSECRET_token}" "${z_bucket_name}") || z_objects_status=$?
-  test "${z_objects_status}" -eq 0 || {
-    buc_log_args 'No objects found or bucket not accessible'
-    return 0
-  }
-
-  test -n "${z_objects}" || { buc_log_args 'Bucket is empty'; return 0; }
-
-  buc_log_args 'Delete each object'
-  local z_object_lines=()
-  local z_line=""
-  while IFS= read -r z_line || test -n "${z_line}"; do
-    z_object_lines+=("${z_line}")
-  done <<< "${z_objects}"
-
-  local z_i=0
-  local z_object=""
-  local z_delete_url=""
-  local z_delete_code=""
-  for z_i in "${!z_object_lines[@]}"; do
-    z_object="${z_object_lines[${z_i}]}"
-    test -n "${z_object}" || continue
-    buc_log_args "Deleting object: ${z_object}"
-
-    local z_object_enc
-    local z_object_enc_status=0
-    z_object_enc=$(rbuh_urlencode_capture "${z_object}") || z_object_enc_status=$?
-    test "${z_object_enc_status}" -eq 0 || z_object_enc=""
-    test -n "${z_object_enc}" || { buc_warn "Failed to encode object name: ${z_object}"; continue; }
-    z_delete_url="${RBGC_API_ROOT_STORAGE}${RBGC_STORAGE_JSON_V1}/b/${z_bucket_name}/o/${z_object_enc}"
-
-    rbuh_json "DELETE" "${z_delete_url}" \
-                              "${zSECRET_token}" "${ZRBGG_INFIX_OBJECT_DELETE}"
-    local z_delete_code_status=0
-    z_delete_code=$(rbuh_code_capture "${ZRBGG_INFIX_OBJECT_DELETE}") || z_delete_code_status=$?
-    test "${z_delete_code_status}" -eq 0 || z_delete_code=""
-    case "${z_delete_code}" in
-      204|404) buc_log_args "Object ${z_object}: deleted or not found"                     ;;
-      *)       buc_warn     "Object ${z_object}: Failed to delete (HTTP ${z_delete_code})" ;;
-    esac
-  done
-}
-
-zrbgg_delete_gcs_bucket_predicate() {
-  zrbgg_sentinel
-
-  local zSECRET_token="${1}"
-  local z_bucket_name="${2}"
-
-  buc_log_args 'Empty bucket before deletion: '"${z_bucket_name}"
-  zrbgg_empty_gcs_bucket "${zSECRET_token}" "${z_bucket_name}"
-
-  buc_log_args 'Delete the bucket'
-  local z_code
-  local z_err
-  local z_delete_url="${RBGC_API_ROOT_STORAGE}${RBGC_STORAGE_JSON_V1}/b/${z_bucket_name}"
-  rbuh_json "DELETE" "${z_delete_url}" \
-                      "${zSECRET_token}" "${ZRBGG_INFIX_BUCKET_DELETE}"
-  local z_code_status=0
-  z_code=$(rbuh_code_capture "${ZRBGG_INFIX_BUCKET_DELETE}") || z_code_status=$?
-  test "${z_code_status}" -eq 0 || z_code=""
-  local z_err_status=0
-  z_err=$(rbuh_json_field_capture "${ZRBGG_INFIX_BUCKET_DELETE}" '.error.message') || z_err_status=$?
-  test "${z_err_status}" -eq 0 || z_err="HTTP ${z_code}"
-  case "${z_code}" in
-    204) buc_info "Bucket ${z_bucket_name} deleted";                           return 0 ;;
-    404) buc_warn "Bucket ${z_bucket_name} not found (already deleted)";       return 0 ;;
-    409) buc_warn "Bucket ${z_bucket_name} not empty or has retention policy"; return 1 ;;
-    *)   buc_warn "Bucket ${z_bucket_name} failed delete";                     return 1 ;;
-  esac
 }
 
 ######################################################################
@@ -322,7 +97,7 @@ rbgg_destroy_project() {
 
   buc_step 'Mint admin OAuth token'
   local zSECRET_token
-  zSECRET_token=$(rbau_token_capture "${RBCC_mantle_governor}") || buc_die_now "Failed to get admin token"
+  zSECRET_token=$(rbau_token_capture "${RBCC_mantle_governor}") || rbau_don_die "${RBCC_mantle_governor}"
 
   buc_step 'Triple confirmation required'
   buc_warn ""
@@ -388,7 +163,7 @@ rbgg_restore_project() {
 
   buc_step 'Mint admin OAuth token'
   local zSECRET_token
-  zSECRET_token=$(rbau_token_capture "${RBCC_mantle_governor}") || buc_die_now "Failed to get admin token"
+  zSECRET_token=$(rbau_token_capture "${RBCC_mantle_governor}") || rbau_don_die "${RBCC_mantle_governor}"
 
   buc_step 'Check current project state'
   rbuh_json "GET" "${RBGD_API_CRM_GET_PROJECT}" "${zSECRET_token}" "${ZRBGG_INFIX_PROJECT_STATE}"

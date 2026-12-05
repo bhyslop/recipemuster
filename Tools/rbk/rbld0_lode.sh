@@ -78,7 +78,8 @@ zrbld0_kindle() {
   # as the Mason SA, so the step needs no token fetch, no crane auth login, and no
   # credential-helper image. The :debug variant carries /busybox/sh and busybox
   # sha256sum for the orchestration (the non-debug image is distroless — no shell).
-  # gcr.io is always-pullable under Private Google Access, and the persistent :debug
+  # gcr.io is Google's own registry, which answered even from the airgap pool when
+  # measured, and the persistent :debug
   # tag is the name we ride — version-freezing belongs to the reliquary gather, not a
   # bash-frozen digest here. This is the sole floating capture builder: bole and the
   # vessel-less substrate captures (underpin, immure) resolve pinned builders from a

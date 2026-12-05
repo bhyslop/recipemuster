@@ -6,7 +6,7 @@
 //
 // RBVTEM — the perambulation's self-proofs, ported from the retired theurge
 // fixture when the cut was absorbed (the 260718 re-ruling). They, not a green
-// lap, are what prove the sweep — the 292-MiB catch: clean tip, leaking
+// cohobation, are what prove the sweep — the 292-MiB catch: clean tip, leaking
 // history.
 //
 //   TOTALITY  every tracked path is ruled ship or withhold, and every row
@@ -172,16 +172,17 @@ fn rbvtem_totality() {
 /// withheld tabtarget — against a delivered face that must pass untouched. The
 /// veiled-spec datum carries a SYNTHETIC basename: what it exercises is the
 /// tree row at the root, which is a property of the directory and not of any
-/// document sitting in it. The fdkyclk proof script below is the longest-wins
-/// override in this list — a withheld file inside a shipping directory. The
-/// study datum pairs with the root README below: same basename, opposite
-/// verdict, so the directory grain is what is being read and not the filename.
+/// document sitting in it. The utilities kit's estate-geography text below is
+/// the longest-wins override in this list — a withheld file inside a shipping
+/// directory. The study datum pairs with the root README below: same
+/// basename, opposite verdict, so the directory grain is what is being read
+/// and not the filename.
 const ZRBVTEM_SWEEP_PLANTED: &[&str] = &[
     "vov_veiled/planted-spec.adoc",
     "Study/study-model-prompt-tuning/README.md",
     "Tools/vslk/vslw_workbench.sh",
     "tt/rbw-MZ.MarshalZeroes.sh",
-    "rbmm_moorings/rben_fdkyclk/fdkyclk-proof.sh", //
+    "Tools/buk/buai0/buais_oikoumene.md", //
 ];
 const ZRBVTEM_SWEEP_CLEAN: &[&str] = &[
     "README.md",
@@ -276,10 +277,22 @@ fn rbvtem_matcher_longest_wins() {
         "the shipped tabtarget family ships", //
     );
 
-    let floor_crate = rbvcem_judge("Tools/bkk/bk0/bkp/src/lib.rs");
+    let floor_crate = rbvcem_judge("Tools/brk/brp0/src/lib.rs");
     assert!(
         matches!(floor_crate, Some((rbvcem_Disposition::Ship, _))),
-        "the floor crate must outrank the withheld kennel", //
+        "the bash Rust kit ships its floor crate while the kennel is withheld", //
+    );
+
+    let parcel_engine = rbvcem_judge("Tools/brk/bpe/src/main.rs");
+    assert!(
+        matches!(parcel_engine, Some((rbvcem_Disposition::Withhold, _))),
+        "the bash Rust kit withholds the parcel engine", //
+    );
+
+    let engine_collar = rbvcem_judge("Tools/brk/bkd_brood/bpen_suite/bkrr.env");
+    assert!(
+        matches!(engine_collar, Some((rbvcem_Disposition::Withhold, _))),
+        "the bash Rust kit withholds the parcel engine's collars", //
     );
 
     let kennel = rbvcem_judge("Tools/bkk/bk0/bkw_workbench.sh");

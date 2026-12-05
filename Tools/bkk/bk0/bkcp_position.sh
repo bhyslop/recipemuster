@@ -84,7 +84,7 @@ bkcp_door_law_or_die() {
   # only that the bash may no longer say it the other way - the estate's word is
   # generated vocabulary homed in a kit no parcel carries, and the source line
   # reaching for it killed this bootstrap on every receiving station.
-  buc_die_now "Every kennel door refuses an uncommitted repository, so that each record maps to a position - commit it and drive again"
+  buc_die_now "Every kennel door refuses an uncommitted repository, so that each verdict maps to a position - commit it and drive again"
 }
 
 # Read the channel a repository pins, from its own pin file.
@@ -203,7 +203,7 @@ bkcp_standing_seat_capture() {
 #
 # THE SEAT'S OWN LINE, never the trunk counterpart. Tools/buk/bue_exergue.sh
 # walks landings so a reader holding a record rather than the repository can
-# resolve its answer - the DELIVERED reading. A commit made at a billet never
+# resolve its answer - the DELIVERED reading. A commit made at a linked worktree never
 # enters that walk, so a seat-built binary carrying it would sit still while
 # its own source moved.
 #

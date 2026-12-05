@@ -17,7 +17,8 @@
 #
 # Author: Brad Hyslop <bhyslop@scaleinvariant.org>
 #
-# RBLM CLI - Lifecycle Marshal operations (zero, feign, expede, harbinger)
+# RBLM CLI - Lifecycle Marshal operations (zero, feign, expede, harbinger, and
+# the two voorloper doors, prepare and leftovers)
 
 set -euo pipefail
 
@@ -429,6 +430,112 @@ rblm_feign() {
   buh_line "  Next: run the consumer's credless suite against this tree:"
   buc_tabtarget "${RBZ_THEURGE_SUITE}" "reveille"
   buc_success "Station feigned — the candidate can now validate"
+}
+
+######################################################################
+# Command: voorloper prepare - Prepare a fresh clone's station for a newcomer
+
+# Prepares a fresh clone for a newcomer: writes its station file, sets the fixed tincture, and validates the station.
+rblm_voorloper_prepare() {
+  buc_doc_brief "Prepares a fresh clone for a newcomer: writes its ${BUBG_STATION_BASE} file, sets the fixed tincture, and validates the ${BUBG_STATION_BASE}."
+  buc_doc_shown || return 0
+
+  local -r z_station="${BURD_STATION_FILE}"
+  test ! -e "${z_station}" \
+    || buc_die_now "Voorloper prepare refuses: a ${BUBG_STATION_BASE} file already stands at ${z_station} — this door prepares a fresh clone, and never overwrites one"
+
+  mkdir -p "${BURD_TEMP_DIR}" || buc_die_now "Failed to create temp directory"
+
+  # A newcomer's tree is the one the release cuts, so the clone is judged by the
+  # proscription the cut lustrates by: every site field and source constant at
+  # its sterile value, the runtime prefix's working default among them.
+  buc_step "Checking that every site field and constant stands as a delivered tree carries it"
+  rblm_lustrate_vet
+
+  buc_step "Writing the ${BUBG_STATION_BASE} file through the ${BUBG_STATION_BASE} init"
+  buym_tt_path "${BUBG_STATION_INIT_PEDIMENT}"
+  test -n "${z_buym_tt_path}" \
+    || buc_die_now "Voorloper prepare found no door for colophon ${BUBG_STATION_INIT_PEDIMENT}"
+  "${z_buym_tt_path}" || buc_die_now "The ${BUBG_STATION_BASE} init failed: ${z_buym_tt_path}"
+  test -f "${z_station}" || buc_die_now "The ${BUBG_STATION_BASE} init wrote no file at ${z_station}"
+
+  buc_step "Setting the ${BUBG_STATION_POSSESSIVE} tincture to ${RBCC_voorloper_tincture}"
+  local -r z_rewrite="${BURD_TEMP_DIR}/rblm_voorloper_station.env"
+  local z_line=""
+  local z_found=0
+  while IFS= read -r z_line || test -n "${z_line}"; do
+    case "${z_line}" in
+      BURS_TINCTURE=*) z_line="BURS_TINCTURE=${RBCC_voorloper_tincture}"; z_found=$((z_found + 1)) ;;
+    esac
+    printf '%s\n' "${z_line}" || buc_die_now "Failed to write: ${z_rewrite}"
+  done < "${z_station}" > "${z_rewrite}" || buc_die_now "Failed to rewrite the tincture: ${z_station}"
+  test "${z_found}" -eq 1 \
+    || buc_die_now "The ${BUBG_STATION_BASE} init wrote ${z_found} BURS_TINCTURE lines into ${z_station}, where one was expected"
+  mv "${z_rewrite}" "${z_station}" || buc_die_now "Failed to replace: ${z_station}"
+
+  buc_step "Validating the ${BUBG_STATION_BASE}"
+  local z_validate_status=0
+  "${BURD_BUK_DIR}/burs_cli.sh" burs_validate || z_validate_status=$?
+  if test "${z_validate_status}" -ne 0; then
+    buc_warn "The ${BUBG_STATION_BASE} file this door wrote does not validate: ${z_station}"
+    return "${z_validate_status}"
+  fi
+
+  buc_success "${BUBG_STATION_BASE_LETTRINE} prepared for a newcomer: ${z_station}"
+}
+
+######################################################################
+# Command: voorloper leftovers - Ask whether a depot under this tree's cloud prefix stands
+
+# Asks, through this station's payor credential, whether any depot under this tree's cloud prefix still stands, answering by its exit: 0 where none stands, 3 where one does, 1 where it could not ask.
+rblm_voorloper_leftovers() {
+  buc_doc_brief "Asks, through this ${BUBG_STATION_POSSESSIVE} payor credential, whether any depot under this tree's cloud prefix still stands, answering by its exit: 0 where none stands, ${BUBG_BARRED_PSEPHOS} where one does, 1 where it could not ask."
+  buc_doc_shown || return 0
+
+  # The answer is the door's exit, a verdict for a caller that acts on it without
+  # reading the output. The no-credential test reads the repo regime raw, ahead
+  # of anything that kindles, since a tree in marshal-zero state refuses the repo
+  # regime's kindle. The ask itself is the payor CLI's, called as a sibling, and
+  # its status is classified here and never handed to the membrane.
+
+  local -r z_rbrr="${RBCC_rbrr_file}"
+  test -f "${z_rbrr}" || buc_die_now "RBRR file not found: ${z_rbrr}"
+
+  mkdir -p "${BURD_TEMP_DIR}" || buc_die_now "Failed to create temp directory"
+
+  local -r z_secrets_temp="${BURD_TEMP_DIR}/rblm_voorloper_secrets_dir.txt"
+  (
+    source "${z_rbrr}" || buc_die_now "Failed to source RBRR: ${z_rbrr}"
+    printf '%s' "${RBRR_SECRETS_DIR:-}" > "${z_secrets_temp}" || buc_die_now "Failed to write: ${z_secrets_temp}"
+  ) || buc_die_now "Voorloper leftovers could not source ${z_rbrr}"
+  local z_secrets_dir
+  z_secrets_dir=$(<"${z_secrets_temp}") || buc_die_now "Failed to read: ${z_secrets_temp}"
+  test -n "${z_secrets_dir}" \
+    || buc_die_now "Voorloper leftovers could not ask: RBRR_SECRETS_DIR stands blank in ${z_rbrr}"
+
+  local -r z_credential="${z_secrets_dir}/${RBCC_account_unhewn_payor}/${RBCC_rbro_file}"
+  if ! test -e "${z_credential}"; then
+    buc_step "No payor credential stands at ${z_credential}"
+    buc_success "Nothing stands: this ${BUBG_STATION_BASE} holds no credential, so it founded nothing a door could reach"
+    return 0
+  fi
+
+  buc_step "Asking the payor which depots under this tree's cloud prefix stand"
+  local -r z_rbk_dir="${BASH_SOURCE[0]%/*}"
+  local z_ask_status=0
+  "${z_rbk_dir}/rbgp_cli.sh" rbgp_depot_leftovers || z_ask_status=$?
+
+  if test "${z_ask_status}" -eq 0; then
+    buc_success "Nothing stands: the payor answered that no depot under this tree's cloud prefix stands"
+    return 0
+  fi
+  if test "${z_ask_status}" -eq "${BUBG_BARRED_PSEPHOS}"; then
+    buc_warn "Something stands: the depots named above stand under this tree's cloud prefix — ${RBCG_DEPOT_UNMAKE_BASE} each by its project ID, then ask again:"
+    buc_tabtarget "${RBZ_UNMAKE_DEPOT}" "<depot-project-id>"
+    buc_warn "That door refuses the one depot this tree's own settings name. For that one, rename RBRD_DEPOT_MONIKER in ${RBCC_rbrd_file}, ${RBCG_DEPOT_UNMAKE_BASE} the depot by its project ID, then set the moniker back so this tree stands as committed"
+    return "${BUBG_BARRED_PSEPHOS}"
+  fi
+  buc_die_now "Could not ask: a payor credential stands at ${z_credential}, and the payor's ask ended with exit ${z_ask_status}, so this door does not answer that nothing stands"
 }
 
 

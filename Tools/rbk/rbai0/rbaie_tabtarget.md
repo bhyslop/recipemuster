@@ -45,6 +45,7 @@ The Folio column shows how each tabtarget receives it:
 | `rbw-dL` | PayorLeviesDepot | — | Provision GCP depot project |
 | `rbw-dU` | PayorUnmakesDepot | param1 | Permanently remove a depot (operator supplies depot project ID) |
 | `rbw-dl` | PayorListsDepots | — | List all active depots |
+| `rbw-db` | PayorListsBillingLinks | — | Lists the projects linked to the GCP Billing Account of the Payor Role and counts them, linking and unlinking none. |
 | `rbw-di` | DepotInfo | — | Run egress posture checks against the live depot's worker pools |
 | `rbw-dr` | DepotRecognosce | — | Recognosce a depot's founding — confirm mantle SAs, capability-sets, and AR audit config against live GCP |
 | `rbw-da` | DepotAttribution | — | Print the depot's AR Data-Access attribution trail — recent audit entries naming the acting mantle SA and the human federate subject |
@@ -160,7 +161,7 @@ The Folio column shows how each tabtarget receives it:
 |----------|-------------|-------|---------|
 | `rbw-MZ` | MarshalZeroes | param1 | Zero regime to blank template (args: the intended tree's basename) |
 | `rbw-MF` | MarshalFeigns | — | Feign a station on the probe branch — write shape-valid stand-ins over the lustrated site fields |
-| `rbw-MH` | MarshalHarbingers | — | Harbinger the cold-agent onboarding shakedown — stand up a guarded disposable clone of promoted public main and print the launch line and stranger prompt |
+| `rbw-MH` | MarshalHarbingers | — | Harbinger the cold-agent onboarding shakedown — stand up a guarded disposable clone of promoted public main and print the launch line and prompt |
 
 ### Nameplate — Cross-nameplate operations (`rbw-n`)
 
@@ -217,4 +218,11 @@ The Folio column shows how each tabtarget receives it:
 | `rbw-tq` | QualifyFast | — | Fast qualify: tabtargets, colophons, nameplate health |
 | `rbw-tr` | QualifyRelease | — | Release qualify: + shellcheck, full test suite |
 | `rbw-tl` | Shellcheck | — | Shellcheck only: static analysis, no test suite |
+
+### Voorloper — Doors that prepare a fresh clone for a newcomer and ask whether a depot under its cloud prefix still stands (`rbw-v`)
+
+| Colophon | Frontispiece | Folio | Purpose |
+|----------|-------------|-------|---------|
+| `rbw-vP` | VoorloperPrepare | — | Prepares a fresh clone for a newcomer: writes its station file, sets the fixed tincture, and validates the station. |
+| `rbw-vl` | VoorloperLeftovers | — | Asks, through this station's payor credential, whether any depot under this tree's cloud prefix still stands, answering by its exit: 0 where none stands, 3 where one does, 1 where it could not ask. |
 

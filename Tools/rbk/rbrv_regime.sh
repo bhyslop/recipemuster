@@ -51,7 +51,7 @@ zrbrv_kindle() {
                     rbnve_annex rbnve_conjure rbnve_graft
 
   buv_group_enroll "Tool Image Reliquary"
-  buv_string_enroll RBRV_RELIQUARY             1   14  "Reliquary Lode touchmark (e.g., r260324193326) — identifies the conclave tool-image Lode in GAR"
+  buv_string_enroll RBRV_RELIQUARY             0   14  "Reliquary Lode touchmark (e.g., r260324193326) — identifies the conclave tool-image Lode in GAR; legal-empty until ${RBCG_DIRECTOR_YOKE_PAST}, and an ${RBCG_ARK_ORDAIN_BASE} against an empty one rejects at use time"
 
   buv_group_enroll "Egress Mode"
   buv_enum_enroll   RBRV_EGRESS_MODE                   "Pool routing for primary build operation" \
@@ -71,15 +71,15 @@ zrbrv_kindle() {
   buv_group_enroll "Image Group"
   buv_gate_enroll   RBRV_VESSEL_MODE  rbnve_conjure
   buv_string_enroll RBRV_IMAGE_1_ORIGIN   0  512  "Upstream base image tag slot 1 (e.g., python:3.11-slim)"
-  buv_string_enroll RBRV_IMAGE_1_ANCHOR   0  512  "GAR base locator slot 1 (package-path:tag, e.g. rbi_ld/<touchmark>:rbi_bole; written by the bole derived-pull election at ordain time)"
+  buv_string_enroll RBRV_IMAGE_1_ANCHOR   0  512  "GAR base locator slot 1 (package-path:tag: rbi_ld/<touchmark>:rbi_bole, elected by ${RBCG_DIRECTOR_FEOFF_BASE} from the touchmark of an ${RBCG_LODE_ENSCONCE_BASE}, or rbi_hm/<hallmark>/image:<hallmark>, set by hand)"
   buv_string_enroll RBRV_IMAGE_2_ORIGIN   0  512  "Upstream base image tag slot 2"
-  buv_string_enroll RBRV_IMAGE_2_ANCHOR   0  512  "GAR base locator slot 2 (package-path:tag, e.g. rbi_ld/<touchmark>:rbi_bole; written by the bole derived-pull election at ordain time)"
+  buv_string_enroll RBRV_IMAGE_2_ANCHOR   0  512  "GAR base locator slot 2 (package-path:tag: rbi_ld/<touchmark>:rbi_bole, elected by ${RBCG_DIRECTOR_FEOFF_BASE} from the touchmark of an ${RBCG_LODE_ENSCONCE_BASE}, or rbi_hm/<hallmark>/image:<hallmark>, set by hand)"
   buv_string_enroll RBRV_IMAGE_3_ORIGIN   0  512  "Upstream base image tag slot 3"
-  buv_string_enroll RBRV_IMAGE_3_ANCHOR   0  512  "GAR base locator slot 3 (package-path:tag, e.g. rbi_ld/<touchmark>:rbi_bole; written by the bole derived-pull election at ordain time)"
+  buv_string_enroll RBRV_IMAGE_3_ANCHOR   0  512  "GAR base locator slot 3 (package-path:tag: rbi_ld/<touchmark>:rbi_bole, elected by ${RBCG_DIRECTOR_FEOFF_BASE} from the touchmark of an ${RBCG_LODE_ENSCONCE_BASE}, or rbi_hm/<hallmark>/image:<hallmark>, set by hand)"
 
   buv_group_enroll "Grafting Configuration"
   buv_gate_enroll   RBRV_VESSEL_MODE  rbnve_graft
-  buv_string_enroll RBRV_GRAFT_IMAGE                1  512  "Local image reference for graft operations"
+  buv_string_enroll RBRV_GRAFT_IMAGE                0  512  "Local image reference for graft operations — legal-empty until ${RBCG_DIRECTOR_ANOINT_PAST} or set by hand; a ${RBCG_ARK_GRAFT_BASE} against an empty one rejects at use time"
   buv_string_enroll RBRV_GRAFT_OPTIONAL_DOCKERFILE  0  512  "Optional Dockerfile for about recipe.txt"
 
   # Guard against unexpected RBRV_ variables not in enrollment

@@ -33,6 +33,11 @@ set -euo pipefail
 test -z "${ZRBHODG_SOURCED:-}" || return 0
 ZRBHODG_SOURCED=1
 
+# The verb words this module prints, from rb's generated constants. The
+# sourced file carries its own inclusion guard, so a sibling sourcing it costs
+# nothing.
+source "${BASH_SOURCE[0]%/*}/../rbcg_breviary.sh" || buc_die_now "Failed to source rbcg_breviary.sh"
+
 rbho_director_graft() {
   zrbho_sentinel
 
@@ -72,18 +77,25 @@ rbho_director_graft() {
 
   local z_grafted_installed=0
   if command -v docker >/dev/null; then
-    local z_project_id=""
+    local z_cloud_prefix=""
+    local z_depot_moniker=""
     local z_region=""
     if test -f "${RBCC_rbrd_file}"; then
-      local z_project_id_status=0
-      z_project_id=$(zrbho_po_extract_capture "${RBCC_rbrd_file}" "RBRD_DEPOT_MONIKER") || z_project_id_status=$?
-      test "${z_project_id_status}" -eq 0 || z_project_id=""
+      local z_cloud_prefix_status=0
+      z_cloud_prefix=$(zrbho_po_extract_capture "${RBCC_rbrd_file}" "RBRD_CLOUD_PREFIX") || z_cloud_prefix_status=$?
+      test "${z_cloud_prefix_status}" -eq 0 || z_cloud_prefix=""
+      local z_depot_moniker_status=0
+      z_depot_moniker=$(zrbho_po_extract_capture "${RBCC_rbrd_file}" "RBRD_DEPOT_MONIKER") || z_depot_moniker_status=$?
+      test "${z_depot_moniker_status}" -eq 0 || z_depot_moniker=""
       local z_region_status=0
       z_region=$(zrbho_po_extract_capture "${RBCC_rbrd_file}" "RBRD_GCP_REGION") || z_region_status=$?
       test "${z_region_status}" -eq 0 || z_region=""
     fi
-    if test -n "${z_region}" && test -n "${z_project_id}"; then
-      local -r z_gar_prefix="${z_region}${RBGC_GAR_HOST_SUFFIX}/${z_project_id}/"
+    if test -n "${z_region}" && test -n "${z_cloud_prefix}" && test -n "${z_depot_moniker}"; then
+      # The depot's project ID and registry repository, composed as rbdc_derived.sh derives them.
+      local -r z_project_id="${z_cloud_prefix}${RBGC_depot_project_infix}${z_depot_moniker}"
+      local -r z_gar_repository="${z_cloud_prefix}${z_depot_moniker}-gar"
+      local -r z_gar_prefix="${z_region}${RBGC_GAR_HOST_SUFFIX}/${z_project_id}/${z_gar_repository}/${RBGC_GAR_CATEGORY_HALLMARKS}/"
       local -r z_df_out="${ZRBHO_DOCKER_IMAGES_PREFIX}9_graft_repotag.txt"
       local -r z_df_err="${ZRBHO_DOCKER_STDERR_PREFIX}9_graft_repotag.txt"
       if docker images --format "{{.Repository}}:{{.Tag}}" \
@@ -91,7 +103,7 @@ rbho_director_graft() {
         local z_line=""
         while IFS= read -r z_line || test -n "${z_line}"; do
           case "${z_line}" in
-            "${z_gar_prefix}"*"${z_vessel}:g"[0123456789]*) z_grafted_installed=1; break ;;
+            "${z_gar_prefix}g"[0123456789]*"/${RBGC_ARK_BASENAME_IMAGE}:g"[0123456789]*) z_grafted_installed=1; break ;;
           esac
         done < "${z_df_out}"
       fi
@@ -166,7 +178,7 @@ rbho_director_graft() {
 
   buh_step_style "Step " " — "
 
-  buh_step1 "Build a local image"
+  buh_step1 "Tag a local image"
   buh_e
   buh_line "${z_lk_vessel} ships with no Dockerfile. The ${RBYC_VESSEL} ${RBYC_REGIME}"
   buh_line "declares RBRV_VESSEL_MODE=rbnve_graft and names the local image tag the"
@@ -198,6 +210,9 @@ rbho_director_graft() {
   buh_line "skips Cloud Build for the image push, but the about+vouch metadata"
   buh_line "that follows runs on ${RBYC_RELIQUARY} tool images (gcloud, docker,"
   buh_line "alpine, syft) just like the other modes."
+  buh_e
+  buh_line "If the probe at the end of this step shows the touchmark set, every"
+  buh_line "${RBYC_VESSEL} is already ${RBCG_DIRECTOR_YOKE_PAST}: skip to the next step."
   buh_e
   buh_line "If you completed ${RBHO_TRACK_FIRST_BUILD}, your ${RBYC_RELIQUARY} is already"
   buh_line "conclaved. Otherwise conclave it now — once per ${RBYC_DEPOT}, shared"
@@ -237,8 +252,13 @@ rbho_director_graft() {
   buh_line "record the GRAFTED verdict."
   buh_e
   buh_line "The ${RBYC_HALLMARK} format encodes two timestamps: the image's own"
-  buh_line "creation time (from ${RBYC_DEPOT} layer metadata) and the push time."
-  buh_line "Both come from the host — there is no server-side notary."
+  buh_line "creation time, which docker image inspect reads from the local image"
+  buh_line "before the push, and the push time. Both come from the host — there"
+  buh_line "is no server-side notary."
+  buh_e
+  buh_line "Commit your RBRV_GRAFT_IMAGE edit, and the yoke's changes, before you"
+  buh_line "${RBYC_ORDAIN}: ${RBYC_GRAFT} does not refuse an uncommitted tree, so nothing"
+  buh_line "else will tell you."
   buh_e
   buh_line "${RBYC_ORDAIN}:"
   buh_e
@@ -246,6 +266,11 @@ rbho_director_graft() {
   buh_e
   buh_line "Wall-clock: a few minutes — the image push completes in seconds, and"
   buh_line "the combined about+vouch Cloud Build job that follows takes the rest."
+  buh_e
+  buh_line "Straight after the ${RBYC_ORDAIN}, before you run anything else from tt/,"
+  buh_line "read the ${RBYC_HALLMARK} from the fact file ${RBYC_ORDAIN} wrote:"
+  buh_e
+  buh_code "   export ${RBYC_HANDBOOK_HALLMARK_NAME}=\$(cat ${BURD_OUTPUT_DIR}/${RBF_FACT_HALLMARK})"
   buh_e
 
   buh_step1 "Inspect the ${RBYC_VOUCH} verdict"
@@ -257,23 +282,30 @@ rbho_director_graft() {
   buh_line "just an image the ${RBYC_DIRECTOR} asserted is theirs. The verdict"
   buh_line "records that honestly as GRAFTED."
   buh_e
-  buh_line "${RBYC_VOUCH} the ${RBYC_HALLMARKS}:"
+  buh_line "The ${RBYC_ORDAIN} above ran the ${RBYC_VOUCH} in its combined job, so nothing"
+  buh_line "is left to ${RBCG_ARK_VOUCH_BASE}. This door is for a build interrupted before its"
+  buh_line "${RBYC_VOUCH}; otherwise it reports 0 hallmarks processed:"
   buh_e
   buh_tt "   " "${RBZ_VOUCH_HALLMARKS}"
   buh_e
-  buh_line "Then ${RBYC_TALLY} to read each ${RBYC_HALLMARK}'s health:"
+  buh_line "${RBYC_TALLY} reads each ${RBYC_HALLMARK}'s health — look for the ${z_lk_vessel}"
+  buh_line "${RBYC_HALLMARK} as ${RBCG_ARK_VOUCH_PAST}:"
   buh_e
   buh_tt "   " "${RBZ_TALLY_HALLMARKS}"
   buh_e
-  buh_line "Look for the ${z_lk_vessel} ${RBYC_HALLMARK} with verdict GRAFTED. The"
+  buh_line "${RBYC_PLUMB} shows the verdict itself:"
+  buh_e
+  buh_tt "   " "${RBZ_PLUMB_COMPACT}" "" " ${RBYC_HANDBOOK_HALLMARK_REF}"
+  buh_e
+  buh_line "Its ${RBYC_VOUCH} Results read Verdict GRAFTED. The"
   buh_line "verdict is not a warning and not a defect — it is the ${RBYC_DEPOT}"
   buh_line "telling anyone reading it that this image's trust chain ends at"
   buh_line "the local machine that pushed it."
   buh_e
   if test "${z_grafted_installed}" = "1"; then
-    buh_line "${RBYC_PROBE_YES}${z_lk_vessel} grafted ${RBYC_HALLMARK} present in the local ${RBYC_DEPOT} cache"
+    buh_line "${RBYC_PROBE_YES}A grafted ${RBYC_HALLMARK} of this ${RBYC_DEPOT} stands in the local image store"
   else
-    buh_line "${RBYC_PROBE_NO}No grafted ${RBYC_HALLMARK} for ${z_lk_vessel} seen locally — run ${RBYC_ORDAIN} above"
+    buh_line "${RBYC_PROBE_NO}No grafted ${RBYC_HALLMARK} of this ${RBYC_DEPOT} in the local image store — run ${RBYC_ORDAIN} above"
   fi
   buh_e
 
@@ -281,7 +313,7 @@ rbho_director_graft() {
   buh_e
   buh_line "You completed the least-trusted ${RBYC_ORDAIN} mode end to end:"
   buh_e
-  buh_line "  1. Built a local image — your machine, your Docker, your call"
+  buh_line "  1. Tagged a local image — your machine, your Docker, your call"
   buh_line "  2. ${RBYC_GRAFT} pushed it to the ${RBYC_DEPOT} — bytes as they left your workstation"
   buh_line "  3. ${RBYC_VOUCH} reports GRAFTED — honest signal that SLSA cannot cover this"
   buh_e

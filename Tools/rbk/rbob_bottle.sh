@@ -400,7 +400,7 @@ zrbob_summon_full_hallmark() {
   local z_registry_host="${RBGD_GAR_LOCATION}${RBGC_GAR_HOST_SUFFIX}"
 
   local zSECRET_token
-  zSECRET_token=$(rbau_token_capture "${RBCC_mantle_retriever}") || buc_die_now "Failed to get OAuth token for auto-summon"
+  zSECRET_token=$(rbau_token_capture "${RBCC_mantle_retriever}") || rbau_don_die "${RBCC_mantle_retriever}"
 
   buc_step "Auto-summoning hallmark ${z_hallmark} (image + about + vouch)"
 
@@ -445,7 +445,7 @@ zrbob_vouch_gate_and_summon() {
   local z_registry_host="${RBGD_GAR_LOCATION}${RBGC_GAR_HOST_SUFFIX}"
 
   local zSECRET_token
-  zSECRET_token=$(rbau_token_capture "${RBCC_mantle_retriever}") || buc_die_now "Failed to get OAuth token for auto-summon"
+  zSECRET_token=$(rbau_token_capture "${RBCC_mantle_retriever}") || rbau_don_die "${RBCC_mantle_retriever}"
 
   # Pull the image
   buc_step "Auto-summoning ${z_image_ref}"
@@ -900,7 +900,7 @@ rbob_kludge_bottle() {
 
   buc_step "Kludge: ${RBRN_MONIKER} (${RBRN_BOTTLE_VESSEL})"
 
-  BUZ_FOLIO="${RBRN_BOTTLE_VESSEL}" rbfk_kludge
+  BUZ_FOLIO="${RBRN_BOTTLE_VESSEL}" rbfk_kludge_build
 
   # Read the hallmark the in-process build head just wrote to current/ and `mitre`
   # it express into this nameplate. Express, not chain: the build head ran in THIS
@@ -928,7 +928,7 @@ rbob_kludge_sentry() {
 
   buc_step "Kludge: ${RBRN_MONIKER} (${RBRN_SENTRY_VESSEL})"
 
-  BUZ_FOLIO="${RBRN_SENTRY_VESSEL}" rbfk_kludge
+  BUZ_FOLIO="${RBRN_SENTRY_VESSEL}" rbfk_kludge_build
 
   # Read the hallmark the in-process build head just wrote to current/ and `mitre`
   # it express into this nameplate (see rbob_kludge_bottle for the express-not-

@@ -40,8 +40,8 @@ rbhpo_organization() {
   buh_line     "Everything here is Google-side, human-only console work; the one value it yields"
   buh_line     "is the organization's numeric ID, which becomes RBRW_ORG_ID."
   buh_e
-  buh_line     "SKIP THIS WHOLE GUIDE if you already administer a GCP organization — read its"
-  buh_line     "numeric ID from step 4 and record it (step 5)."
+  buh_line     "If you already administer a GCP organization, do only steps 4 to 6, which read,"
+  buh_line     "save and validate the organization's numeric ID and commit the settings file."
   buh_e
   buh_section  "Key:"
   buym_ui_yawp "precise words you see on the web page."; local -r z_ui_key_words="${z_buym_yelp}"
@@ -89,11 +89,12 @@ rbhpo_organization() {
   buh_section  "4. Read the Organization Numeric ID:"
   buym_href_yawp "https://console.cloud.google.com/cloud-resource-manager" "https://console.cloud.google.com/cloud-resource-manager"; local -r z_href_crm="${z_buym_yelp}"
   buh_line     "   1. Open: ${z_href_crm} signed in as the Cloud Identity administrator"
-  buym_ui_yawp "Organization"; local -r z_ui_organization="${z_buym_yelp}"
-  buh_line     "   2. At the top, the ${z_ui_organization} picker shows your domain as the org node"
+  buh_line     "   2. The page shows a table of resources; find the row of your organization,"
+  buh_line     "      named for your domain"
   buym_ui_yawp "ID"; local -r z_ui_id="${z_buym_yelp}"
-  buh_line     "   3. Read its numeric ${z_ui_id} (all digits) beside the organization name"
-  buh_line     "   The equivalent one-liner, if you prefer the CLI:"
+  buh_line     "   3. Read the organization's numeric ${z_ui_id} (all digits) in that row"
+  buh_line     "   Optional, only if you already use Google's gcloud CLI (no step of this"
+  buh_line     "   project needs it), the equivalent one-liner is:"
   buh_code     "   gcloud organizations list"
   buh_e
   buh_section  "5. Record the Organization ID:"
@@ -104,15 +105,19 @@ rbhpo_organization() {
   buh_line     "   Set the organization field from the numeric ID above:"
   buym_cmd_yawp "RBRW_ORG_ID=«organization-numeric-id»"; local -r z_cmd_field_org="${z_buym_yelp}"
   buh_line     "   ${z_cmd_field_org}"
-  buh_line     "   The pool ID and session duration in the same file are set later, at Instaurate,"
-  buh_line     "   where the manor-setup finisher founds the pool from all three."
+  buh_line     "   The session duration in the same file ships set. The pool ID is left blank"
+  buh_line     "   here and filled later, at Instaurate, where the manor-setup finisher founds"
+  buh_line     "   the pool from all three. An organization holds one manor, so an organization"
+  buh_line     "   that already holds one names there the ID of the pool that manor stands on,"
+  buh_line     "   and never a new one."
   buh_e
   buh_section  "6. Validate:"
-  buh_line     "   Confirm the field is well-formed (numeric organization ID):"
+  buh_line     "   Run the validator:"
   buh_tt       "      " "${RBZ_VALIDATE_WORKFORCE}" "" ""
-  buh_line     "   The pool-id and session-duration checks also run; they pass once those are"
-  buh_line     "   set at Instaurate. Every value is a public identifier, so the file ships"
-  buh_line     "   committed — commit it with your usual workflow."
+  buh_line     "   Until Instaurate it fails naming RBRW_WORKFORCE_POOL_ID, the blank pool ID:"
+  buh_line     "   that failure is expected here. A failure naming RBRW_ORG_ID instead means the"
+  buh_line     "   organization field needs fixing. Every value is a public identifier, so the"
+  buh_line     "   file ships committed — commit it with your usual workflow."
   buh_e
 
 }

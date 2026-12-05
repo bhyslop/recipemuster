@@ -65,12 +65,14 @@ zrbgc_kindle() {
   readonly RBGC_SA_KEY_CREATE_RETRY_MAX=7
   readonly RBGC_SA_KEY_CREATE_RETRY_DELAY_SEC=10
 
-  # IAM-grant propagation retry — exponential-backoff budget shared by every
+  # Propagation retry — exponential-backoff budget shared by every
   # get-modify-set IAM grant site in rbgi_iam.sh, the capabilities GAR IAM
-  # loops in rbgw_capabilities.sh, and the theurge's post-admission
-  # invocations (projected to Rust via rbgc_emit_consts). The spec locks the
-  # profile and homes the rationale (the propagation classes; why the 403
-  # wait is blind).
+  # loops in rbgw_capabilities.sh, the theurge's post-admission
+  # invocations (projected to Rust via rbgc_emit_consts), and the first read
+  # after an API enable: rbge_api_first_read in rbge_rest.sh, and the levy's
+  # two polls after its enables, which take the deadline alone. The spec locks
+  # the profile and homes the rationale (the propagation classes; why the 403
+  # wait is blind; the call contexts).
   readonly RBGC_PROPAGATION_INITIAL_DELAY_SEC=3
   readonly RBGC_PROPAGATION_MAX_DELAY_SEC=20
   readonly RBGC_PROPAGATION_DEADLINE_SEC=420
@@ -91,6 +93,12 @@ zrbgc_kindle() {
   # The surveyed moby/moby#44350 premature-timeout signature the docker
   # transient membrane matches on (RBr_5b8 / RBr_2f8).
   readonly RBGC_DOCKER_LOGIN_TRANSIENT_SIGNATURE='Client.Timeout exceeded while awaiting headers'
+
+  # The surveyed words of a 403 refusing an API its project has not enabled, or
+  # whose enable has not yet reached it: the one answer the first read after an
+  # enable waits on (RBr_a5m / RBr_m50). An extended regex, the project's id
+  # standing between its two halves.
+  readonly RBGC_API_DISABLED_SIGNATURE='has not been used in project [^ ]+ before or it is disabled'
 
   # URL Roots & Well-known Endpoints
   readonly RBGC_OAUTH_TOKEN_URL="https://oauth2.googleapis.com/token"
@@ -266,6 +274,7 @@ zrbgc_kindle() {
   readonly RBGC_RELIQUARY_TOOL_ALPINE="alpine"
   readonly RBGC_RELIQUARY_TOOL_SYFT="syft"
   readonly RBGC_RELIQUARY_TOOL_BINFMT="binfmt"
+  readonly RBGC_RELIQUARY_TOOL_BUILDKIT="buildkit"
   readonly RBGC_RELIQUARY_TOOL_GCRANE="gcrane"
 
   # Fact-file filenames (written to BURD_OUTPUT_DIR by producers)
@@ -303,11 +312,12 @@ zrbgc_kindle() {
   readonly RBGC_STATE_DELETED="DELETED"
   readonly RBGC_STATE_UNSPECIFIED="STATE_UNSPECIFIED"
 
-  # Recipe Bottle marker written into the manor workforce pool's `description` at
-  # founding. The manor-setup finisher (rbgp_manor_instaurate) filters workforcePools.list
-  # on this exact string to isolate RB-marked pools under the org for its list-and-match
-  # drift guard, and affiance writes it at pool creation — both MUST reference this one
-  # home, or the finisher's filter and affiance's marker silently diverge.
+  # Recipe Bottle marker, the manor workforce pool's `description`, written once, when the
+  # manor-setup finisher (rbgp_manor_instaurate) founds the pool; affiance founds no pool
+  # and writes no marker. The finisher takes up only a pool carrying this exact string, and
+  # recognizes the manor's pool by it among the org's others in its list-and-match drift
+  # guard; the manor's teardown (rbgp_manor_raze) deletes only a pool carrying it. The
+  # value never changes: every standing Recipe Bottle pool carries it.
   readonly RBGC_WORKFORCE_POOL_MARKER="Recipe Bottle manor federation pool"
 
   # DisplayName anchor used across depot-creation sites (depot project,

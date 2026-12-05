@@ -48,7 +48,7 @@ use super::bktu_lure::{
     bktu_Lure,
     bktu_Stationed, //
 };
-use bkp::bkprc_catena::bkprc_admit;
+use brp::brprc_catena::brprc_admit;
 use std::ffi::OsStr;
 use std::path::{
     Path,
@@ -122,7 +122,7 @@ fn zbkth_collar(name: &str, text: &str) -> bkcr_Collar {
     bkcr_Collar {
         name: name.to_string(),
         instance: PathBuf::from(name),
-        regime: bkprc_admit(text, "composed").expect("the collar stands inside the subset"),
+        regime: brprc_admit(text, "composed").expect("the collar stands inside the subset"),
         measure: crate::bkcr_resolve::bkcr_Measure::Elected(vec!["Tools/lure/src".to_string()]),
     }
 }
@@ -292,7 +292,7 @@ fn bkth_a_suite_collar_refuses_the_converge() {
 }
 
 /// HEEL WRITES THE SEAT'S OWN RESIDENCE AND REFUSES A TARGET INSIDE THE DELIVERED
-/// ROOT. A billet's build never lands on a delivered tree, whatever any position
+/// ROOT. A linked worktree's build never lands on a delivered tree, whatever any position
 /// says: the delivered root is the borrow candidate EVERY linked worktree reads,
 /// so a binary written there is written into all of their elections at once.
 ///
@@ -654,7 +654,7 @@ fn zbkth_release(
     let kibble = bkcq_Kibble {
         name: name.to_string(),
         instance: PathBuf::from("Tools").join("bkk"),
-        regime: bkprc_admit(&declared, "a posed prebuilt kibble").expect("the posed text admits"),
+        regime: brprc_admit(&declared, "a posed prebuilt kibble").expect("the posed text admits"),
     };
 
     assert!(
@@ -1561,7 +1561,7 @@ fn bkth_a_manifest_the_lock_does_not_answer_refuses_and_authors_nothing() {
 /// between the install and the sync.
 #[test]
 fn bkth_the_converge_refuses_an_unhitched_project_and_builds_no_environment() {
-    let seated = bkth_python_seated("heel-python-unhitched", ">=3.12", BKTH_PYTHON_UNHITCHED, "");
+    let seated = bkth_python_seated("heel-python-glandrop", ">=3.12", BKTH_PYTHON_UNHITCHED, "");
 
     let refused = match bkch_python_at(
         seated.lure.bktu_root(),
@@ -1570,7 +1570,11 @@ fn bkth_the_converge_refuses_an_unhitched_project_and_builds_no_environment() {
         &seated.seat,
     ) {
         Ok(environed) => panic!(
-            "the converge synced a project whose declaration no station satisfies, at {}",
+            concat!(
+                "the converge synced a project whose declaration no ",
+                crate::bkg_breviary::bkg_bus_station_base!(),
+                " satisfies, at {}"
+            ),
             environed.environment.display(), //
         ),
         Err(refused) => refused,

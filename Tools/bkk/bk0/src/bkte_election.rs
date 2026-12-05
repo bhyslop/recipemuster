@@ -46,8 +46,8 @@ use super::bkch_heel::BKCH_COLLAR_POSITION_VAR;
 use super::bkcr_resolve::bkcr_Collar;
 use super::bktd_preflight::bktd_strike_at;
 use super::bktu_lure::bktu_Lure;
-use bkp::bkprc_catena::bkprc_admit;
-use bkp::bkprs_scrivener::bkprs_program_write;
+use brp::brprc_catena::brprc_admit;
+use brp::brprs_scrivener::brprs_program_write;
 use std::path::{
     Path,
     PathBuf, //
@@ -305,7 +305,7 @@ fn zbkte_plant(lure: &bktu_Lure, name: &str, answer: &str) -> std::path::PathBuf
 /// files, so what a posed residence answers is composed in one place.
 pub(crate) fn bkte_plant_at(lure: &bktu_Lure, relative: &str, answer: &str) -> std::path::PathBuf {
     let planted = lure.bktu_root().join(relative);
-    bkprs_program_write(
+    brprs_program_write(
         &planted,
         format!(
             "#!/bin/sh\ntest \"$1\" = \"{}\" || exit 64\ncat <<'ANSWER'\n{}\nANSWER\n",
@@ -353,7 +353,7 @@ fn bkte_the_residence_joins_the_byname_rather_than_the_target() {
     let collar = bkcr_Collar {
         name: "app-lure".to_string(),
         instance: PathBuf::from("app-lure"),
-        regime: bkprc_admit(ZBKTE_RENAMED, "composed")
+        regime: brprc_admit(ZBKTE_RENAMED, "composed")
             .expect("the collar stands inside the subset"),
         measure: crate::bkcr_resolve::bkcr_Measure::Elected(vec!["src".to_string()]),
     };
@@ -426,7 +426,7 @@ BKRR_BYNAME=\"answerer\"
     bkcr_Collar {
         name: "app-lure".to_string(),
         instance: PathBuf::from("app-lure"),
-        regime: bkprc_admit(&text, "composed").expect("the collar stands inside the subset"),
+        regime: brprc_admit(&text, "composed").expect("the collar stands inside the subset"),
         measure: crate::bkcr_resolve::bkcr_Measure::Elected(
             measured.split_whitespace().map(str::to_string).collect(),
         ),
@@ -481,10 +481,10 @@ fn bkte_a_seat_forked_behind_a_moved_trunk_elects_its_own_build() {
 /// THAT TRUNK MERGED INTO THE SEAT BORROWS, and this is the arm an exact stamp
 /// match would get wrong forever.
 ///
-/// A refit is a merge, and a merge commit stands on no trunk line, so a reading
+/// Taking the trunk in is a merge, and a merge commit stands on no trunk line, so a reading
 /// comparing positions could never find these two equal however identical the
 /// trees. The `assert_ne!` below is not decoration: it is what says this hurdle
-/// composed the refit shape rather than a fast-forward that would have made the
+/// composed the merged shape rather than a fast-forward that would have made the
 /// borrow trivially true.
 #[test]
 fn bkte_a_seat_that_merged_the_moved_trunk_borrows() {
@@ -509,7 +509,7 @@ fn bkte_a_seat_that_merged_the_moved_trunk_borrows() {
     assert_ne!(
         zbkte_head(&lure),
         struck,
-        "the refit's own shape: HEAD is a merge commit standing on no trunk line, so a position \
+        "the merged shape: HEAD is a merge commit standing on no trunk line, so a position \
          comparison has nothing to match", //
     );
 
@@ -530,7 +530,7 @@ fn bkte_a_seat_that_merged_the_moved_trunk_borrows() {
 
 /// A LOCAL COMMIT UNDER THE ROOTS ELECTS ITS OWN BUILD, whatever line it stands
 /// on. This is the arm that must survive the widening — a reading loose enough to
-/// forgive a refit must still refuse the seat's own edit.
+/// forgive a trunk merge must still refuse the seat's own edit.
 #[test]
 fn bkte_a_local_commit_under_the_roots_elects_its_own_build() {
     let lure = bktu_Lure::bktu_compose("election-edited");
@@ -836,7 +836,7 @@ fn bkte_a_dispatched_seat_runs_a_current_own_build() {
 /// A LINKED WORKTREE RUNS ITS CURRENT OWN BUILD AHEAD OF AN IDENTICAL BORROW,
 /// and the plaint says why. A delivered binary matching the seat's tree was
 /// borrowed whatever the seat had built, which is the road that ran a binary its
-/// own staleness fence then refused while the billet's own fresh build stood
+/// own staleness fence then refused while the worktree's own fresh build stood
 /// beside it, unasked.
 ///
 /// THE CONTROL IS THE SAME SEAT WITH ITS OWN BUILD OUTRUN, which borrows: without
@@ -958,7 +958,7 @@ BKRR_BYNAME=\"answerer\"
     let collar = bkcr_Collar {
         name: "app-lure".to_string(),
         instance: PathBuf::from("app-lure"),
-        regime: bkprc_admit(text, "composed").expect("the collar stands inside the subset"),
+        regime: brprc_admit(text, "composed").expect("the collar stands inside the subset"),
         measure: crate::bkcr_resolve::bkcr_Measure::Elected(vec!["src".to_string()]),
     };
     let geography = bkce_Geography::Dispatched(delivered.bktu_root().to_path_buf());
@@ -1176,8 +1176,8 @@ fn zbkte_real(path: &Path) -> PathBuf {
 /// root being that main worktree.
 ///
 /// GEOGRAPHY IS DERIVED FROM A REAL TREE, NEVER POSED. The worktree is stood by
-/// git's own worktree add, the same act that stands every work billet inside its
-/// sire's standing clone, so the reading here is the reading a dispatched door
+/// git's own worktree add, the same act that stands every linked worktree beside its
+/// main worktree, so the reading here is the reading a dispatched door
 /// takes and not a stand-in for it.
 ///
 /// THE CONTROL IS THE MAIN WORKTREE ITSELF, asked the same question: a reader
@@ -1187,10 +1187,10 @@ fn zbkte_real(path: &Path) -> PathBuf {
 #[test]
 fn bkte_a_linked_worktree_derives_its_main_worktree_as_the_delivered_root() {
     let main = bktu_Lure::bktu_compose("geography-derived");
-    let billet = main.bktu_billet("geography-derived");
+    let worktree = main.bktu_worktree("geography-derived");
 
     assert_eq!(
-        bkce_geography(billet.bktu_root()).expect("a linked worktree derives"),
+        bkce_geography(worktree.bktu_root()).expect("a linked worktree derives"),
         bkce_Geography::Dispatched(zbkte_real(main.bktu_root())),
         "a linked worktree's delivered root is its main worktree", //
     );
@@ -1221,9 +1221,9 @@ fn bkte_a_plain_clone_is_self_geography() {
 #[test]
 fn bkte_a_derived_geography_states_its_word_and_root() {
     let main = bktu_Lure::bktu_compose("geography-stated");
-    let billet = main.bktu_billet("geography-stated");
+    let worktree = main.bktu_worktree("geography-stated");
 
-    let read = bkce_geography(billet.bktu_root()).expect("a linked worktree derives");
+    let read = bkce_geography(worktree.bktu_root()).expect("a linked worktree derives");
 
     assert_eq!(
         read.bkce_stated(),
@@ -1253,9 +1253,9 @@ fn bkte_a_derived_geography_states_its_word_and_root() {
 #[test]
 fn bkte_a_worktree_of_a_bare_repository_refuses() {
     let main = bktu_Lure::bktu_compose("geography-bare");
-    let billet = main.bktu_billet_of_bare("geography-bare");
+    let worktree = main.bktu_worktree_of_bare("geography-bare");
 
-    let said = bkce_geography(billet.bktu_root())
+    let said = bkce_geography(worktree.bktu_root())
         .expect_err("a worktree of a bare repository names no delivered root");
 
     assert!(
@@ -1266,7 +1266,7 @@ fn bkte_a_worktree_of_a_bare_repository_refuses() {
 
     // THE CONTROL IS A WORKTREE OF THE SAME CONTENT ADDED FROM A MAIN WORKTREE,
     // so the refusal above is the bareness and not the worktree.
-    let control = main.bktu_billet("geography-bare-control");
+    let control = main.bktu_worktree("geography-bare-control");
 
     assert!(
         bkce_geography(control.bktu_root()).is_ok(),
@@ -1283,22 +1283,22 @@ fn bkte_a_worktree_of_a_bare_repository_refuses() {
 #[test]
 fn bkte_a_worktree_whose_main_worktree_is_gone_refuses() {
     let main = bktu_Lure::bktu_compose("geography-orphan");
-    let billet = main.bktu_billet("geography-orphan");
+    let worktree = main.bktu_worktree("geography-orphan");
 
     // THE CONTROL COMES FIRST, over the same worktree while its main worktree
     // stands: the refusal below is then the removal and not the worktree.
     assert!(
-        bkce_geography(billet.bktu_root()).is_ok(),
+        bkce_geography(worktree.bktu_root()).is_ok(),
         "the control: the worktree derives while its main worktree stands", //
     );
 
     std::fs::remove_dir_all(main.bktu_root()).expect("the main worktree comes away");
 
-    let said = bkce_geography(billet.bktu_root())
+    let said = bkce_geography(worktree.bktu_root())
         .expect_err("a worktree whose main worktree is gone derives nothing");
 
     assert!(
-        said.contains(&billet.bktu_root().display().to_string()),
+        said.contains(&worktree.bktu_root().display().to_string()),
         "the refusal names the tree whose geography could not be derived: {}",
         said, //
     );
@@ -1428,10 +1428,10 @@ fn zbkte_derived() -> crate::bkcr_resolve::bkcr_Set {
 
 /// AT A LINKED WORKTREE, A RECORD NAMING A FILE THE SET LACKS REWRITES THE SET,
 /// at every home together, and the verdict names what was added so the door can
-/// refuse naming the notch.
+/// refuse naming the commit it is owed.
 #[test]
-fn bkte_a_billet_record_naming_a_file_the_set_lacks_rewrites_the_set() {
-    let lure = bktu_Lure::bktu_compose("scent-billet");
+fn bkte_a_worktree_record_naming_a_file_the_set_lacks_rewrites_the_set() {
+    let lure = bktu_Lure::bktu_compose("scent-worktree");
     let homes = zbkte_standing_set(&lure);
 
     let scent = crate::bkce_election::bkce_settle(
@@ -1536,6 +1536,192 @@ fn bkte_a_record_the_set_covers_writes_nothing() {
             geography, //
         );
     }
+}
+
+/// A lure whose crate stood at `old` with its manifest tracked and an ignore
+/// rule committed over every `target` directory, then left `old` for `new`
+/// through git, with an ignored file standing in the build directory beneath
+/// `old` — the tree a build at the old path leaves once git moves the crate.
+fn zbkte_manifest_left(lure: &bktu_Lure) {
+    lure.bktu_write(".gitignore", "target/\n");
+    lure.bktu_write(
+        "old/Cargo.toml",
+        "[package]\nname = \"old\"\nversion = \"0.0.1\"\n",
+    );
+    lure.bktu_write("old/src/lib.rs", "// the crate's source\n");
+    lure.bktu_commit("stand the crate");
+
+    lure.bktu_git(&["mv", "old", "new"]);
+    lure.bktu_write("old/target/release/left.d", "// ignored build output\n");
+    lure.bktu_commit("move the crate");
+
+    assert!(
+        lure.bktu_root().join("old").is_dir(),
+        "the old directory still stands, holding ignored build output alone", //
+    );
+}
+
+/// Stand one set at the weaned copy and its brood, committed, and name both
+/// homes.
+fn zbkte_set_at_homes(
+    lure: &bktu_Lure,
+    set: &crate::bkcr_resolve::bkcr_Set,
+) -> Vec<std::path::PathBuf> {
+    let standing = crate::bkcr_resolve::bkcr_set_render(set);
+    let weaned = lure.bktu_weaned_at("app-lure/bkrs.env");
+    let brood = lure.bktu_brood_at("lk", "app-lure/bkrs.env");
+    lure.bktu_write(&weaned, &standing);
+    lure.bktu_write(&brood, &standing);
+    lure.bktu_commit("stand the set");
+
+    vec![lure.bktu_root().join(weaned), lure.bktu_root().join(brood)]
+}
+
+/// The set a build of the crate at `new` derives, before its union.
+fn zbkte_derived_after_the_move() -> crate::bkcr_resolve::bkcr_Set {
+    crate::bkcr_resolve::bkcr_Set {
+        files: vec!["new/Cargo.toml".to_string(), "new/src/lib.rs".to_string()],
+        packages: vec!["new".to_string()],
+    }
+}
+
+/// AT A LINKED WORKTREE, A PACKAGE WHOSE OWN MANIFEST GIT NO LONGER TRACKS
+/// LEAVES THE SETTLED SET, though its directory stands holding ignored build
+/// output: the directory is no package, and the set the settle writes is the
+/// set the next commit carries.
+#[test]
+fn bkte_a_worktree_settle_drops_a_package_whose_manifest_left_though_its_directory_stands() {
+    let lure = bktu_Lure::bktu_compose("scent-manifest-left");
+    zbkte_manifest_left(&lure);
+    let homes = zbkte_set_at_homes(
+        &lure,
+        &crate::bkcr_resolve::bkcr_Set {
+            files: vec!["old/Cargo.toml".to_string(), "old/src/lib.rs".to_string()],
+            packages: vec!["old".to_string()],
+        },
+    );
+
+    let scent = crate::bkce_election::bkce_settle(
+        lure.bktu_root(),
+        &bkce_Geography::Dispatched(lure.bktu_temp().to_path_buf()),
+        &homes,
+        &zbkte_derived_after_the_move(),
+    )
+    .expect("the settle answers");
+
+    assert!(
+        matches!(scent, crate::bkce_election::bkce_Scent::Rewritten { .. }),
+        "a set naming the old files is rewritten there: {:?}",
+        scent, //
+    );
+
+    let settled = crate::bkcr_resolve::bkcr_set_read(&homes[0])
+        .expect("the settled set reads")
+        .expect("the settled set stands");
+    assert_eq!(
+        settled.packages,
+        vec!["new".to_string()],
+        "the package whose manifest left is no longer named, though its directory stands", //
+    );
+    assert_eq!(
+        settled.files,
+        vec!["new/Cargo.toml".to_string(), "new/src/lib.rs".to_string()],
+        "the files git no longer tracks left too", //
+    );
+}
+
+/// A SET ALREADY NAMING A PACKAGE WHOSE OWN MANIFEST GIT NO LONGER TRACKS IS
+/// NEVER CURRENT, at a main checkout where nothing is written, however its
+/// directory stands: the stale entry is shown rather than hidden.
+#[test]
+fn bkte_a_set_naming_a_package_whose_manifest_left_is_never_current() {
+    let lure = bktu_Lure::bktu_compose("scent-manifest-left-main");
+    zbkte_manifest_left(&lure);
+    let homes = zbkte_set_at_homes(
+        &lure,
+        &crate::bkcr_resolve::bkcr_Set {
+            files: vec!["new/Cargo.toml".to_string(), "new/src/lib.rs".to_string()],
+            packages: vec!["new".to_string(), "old".to_string()],
+        },
+    );
+    let before: Vec<String> = homes
+        .iter()
+        .map(|home| std::fs::read_to_string(home).expect("the set reads"))
+        .collect();
+
+    let scent = crate::bkce_election::bkce_settle(
+        lure.bktu_root(),
+        &bkce_Geography::Undispatched,
+        &homes,
+        &zbkte_derived_after_the_move(),
+    )
+    .expect("the settle answers");
+
+    assert!(
+        matches!(scent, crate::bkce_election::bkce_Scent::Unwritten { .. }),
+        "a set naming the package whose manifest left does not read current: {:?}",
+        scent, //
+    );
+
+    let after: Vec<String> = homes
+        .iter()
+        .map(|home| std::fs::read_to_string(home).expect("the set reads"))
+        .collect();
+    assert_eq!(before, after, "neither home was touched"); //
+}
+
+/// A STANDING PACKAGE WHOSE OWN MANIFEST GIT TRACKS STAYS IN THE SETTLED SET,
+/// though this derivation does not name it — the root package's manifest
+/// spelled bare at the repository's root, as the settle asks git for it.
+#[test]
+fn bkte_a_package_whose_manifest_is_tracked_stays_in_the_settled_set() {
+    let lure = bktu_Lure::bktu_compose("scent-manifest-tracked");
+    lure.bktu_write(
+        "Cargo.toml",
+        "[package]\nname = \"top\"\nversion = \"0.0.1\"\n",
+    );
+    lure.bktu_write(
+        "kept/Cargo.toml",
+        "[package]\nname = \"kept\"\nversion = \"0.0.1\"\n",
+    );
+    lure.bktu_write(
+        "used/Cargo.toml",
+        "[package]\nname = \"used\"\nversion = \"0.0.1\"\n",
+    );
+    lure.bktu_write("used/src/lib.rs", "// the crate's source\n");
+    let homes = zbkte_set_at_homes(
+        &lure,
+        &crate::bkcr_resolve::bkcr_Set {
+            files: vec!["used/Cargo.toml".to_string()],
+            packages: vec![".".to_string(), "kept".to_string(), "used".to_string()],
+        },
+    );
+
+    let scent = crate::bkce_election::bkce_settle(
+        lure.bktu_root(),
+        &bkce_Geography::Dispatched(lure.bktu_temp().to_path_buf()),
+        &homes,
+        &crate::bkcr_resolve::bkcr_Set {
+            files: vec!["used/Cargo.toml".to_string(), "used/src/lib.rs".to_string()],
+            packages: vec!["used".to_string()],
+        },
+    )
+    .expect("the settle answers");
+
+    assert!(
+        matches!(scent, crate::bkce_election::bkce_Scent::Rewritten { .. }),
+        "a set standing short is rewritten there: {:?}",
+        scent, //
+    );
+
+    let settled = crate::bkcr_resolve::bkcr_set_read(&homes[0])
+        .expect("the settled set reads")
+        .expect("the settled set stands");
+    assert_eq!(
+        settled.packages,
+        vec![".".to_string(), "kept".to_string(), "used".to_string()],
+        "every package whose own manifest git tracks stays", //
+    );
 }
 
 // eof

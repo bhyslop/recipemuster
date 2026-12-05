@@ -218,7 +218,7 @@ zrbfcb_wait_build_completion() {
 
   buc_log_args 'Get fresh token for polling'
   local zSECRET_token=""
-  zSECRET_token=$(rbau_token_capture "${RBCC_mantle_director}") || buc_die_now "Failed to get GCB OAuth token"
+  zSECRET_token=$(rbau_token_capture "${RBCC_mantle_director}") || rbau_don_die "${RBCC_mantle_director}"
 
   # Re-don cadence — kindled default, or the BURE test seam's override so a
   # short real build exercises the tick (a malformed
@@ -438,10 +438,17 @@ zrbfcb_ensure_git_metadata() {
 
   git remote > "${z_remote_file}" \
     || buc_die_now "Failed to list git remotes"
+
+  # A clone holding no remote records that none stands, never a repository name
+  if ! test -s "${z_remote_file}"; then
+    echo "(no remote configured)" > "${ZRBFC0_GIT_REPO_FILE}" \
+      || buc_die_now "Failed to write derived git repo"
+    return 0
+  fi
+
   local z_remote=""
   read -r z_remote < "${z_remote_file}" \
     || buc_die_now "Failed to read git remote from ${z_remote_file}"
-  test -n "${z_remote}" || buc_die_now "No git remotes found"
 
   git config --get "remote.${z_remote}.url" > "${z_url_file}" \
     || buc_die_now "Failed to get git repo URL"

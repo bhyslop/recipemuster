@@ -67,7 +67,7 @@ zrbrn_kindle() {
   buv_enum_enroll    RBRN_ENTRY_MODE                           "Entry functionality: disabled or enabled" \
                      rbnne_disabled rbnne_enabled
   buv_gate_enroll    RBRN_ENTRY_MODE  rbnne_enabled
-  buv_port_enroll    RBRN_ENTRY_PORT_WORKSTATION               "External port on Transit Network"
+  buv_port_enroll    RBRN_ENTRY_PORT_WORKSTATION               "Port published on 127.0.0.1 for entry"
   buv_port_enroll    RBRN_ENTRY_PORT_ENCLAVE                   "Enclave port between Sentry and Bottle"
 
   buv_group_enroll "Enclave Network Configuration"
@@ -176,16 +176,32 @@ rbrn_require_armed() {
   local -r z_sentry_hallmark="${2:-}"
   local -r z_bottle_hallmark="${3:-}"
 
-  buc_doc_brief "Refuse a nameplate whose Sentry or Bottle hallmark is vacant"
+  buc_doc_brief "Refuse a nameplate whose Sentry or Bottle hallmark is vacant, naming the commands that fill it"
   buc_doc_param "moniker" "The nameplate moniker the refusal names"
   buc_doc_param "sentry_hallmark" "The nameplate's RBRN_SENTRY_HALLMARK value"
   buc_doc_param "bottle_hallmark" "The nameplate's RBRN_BOTTLE_HALLMARK value"
   buc_doc_shown || return 0
 
-  rbrn_hallmark_armed_flint_predicate "${z_sentry_hallmark}" \
-    || buc_die_now "Nameplate '${z_moniker}' is not armed: RBRN_SENTRY_HALLMARK is vacant — kludge or ordain the Sentry vessel and mitre its hallmark (rbw-nm), then recharge"
-  rbrn_hallmark_armed_flint_predicate "${z_bottle_hallmark}" \
-    || buc_die_now "Nameplate '${z_moniker}' is not armed: RBRN_BOTTLE_HALLMARK is vacant — kludge or ordain the Bottle vessel and mitre its hallmark (rbw-nm), then recharge"
+  if ! rbrn_hallmark_armed_flint_predicate "${z_sentry_hallmark}"; then
+    buc_warn "Nameplate '${z_moniker}' is not armed: RBRN_SENTRY_HALLMARK is vacant"
+    buc_bare "  ${RBCG_ARK_KLUDGE_BASE_LETTRINE} the ${RBCG_SENTRY_BASE_LETTRINE} locally, which ${RBCG_NAMEPLATE_MITRE_THIRD_SINGULAR} its hallmark into ${z_moniker} for you:"
+    buc_tabtarget "${RBZ_CRUCIBLE_KLUDGE_SENTRY}" "${z_moniker}"
+    buc_bare "  or ${RBCG_ARK_ORDAIN_BASE} the ${RBCG_SENTRY_BASE_LETTRINE} vessel in the cloud and ${RBCG_NAMEPLATE_MITRE_BASE} its hallmark straight after:"
+    buc_tabtarget "${RBZ_ORDAIN_HALLMARK}" "${RBRN_SENTRY_VESSEL}"
+    buc_tabtarget "${RBZ_MITRE_HALLMARK}" "${z_moniker}" "${RBCG_SENTRY_BASE}"
+    buc_bare "  Commit the ${RBCC_rbrn_file} change, then ${RBCG_CHARGE_BASE} again."
+    buc_die_now "Nameplate '${z_moniker}' is not armed: RBRN_SENTRY_HALLMARK is vacant"
+  fi
+  if ! rbrn_hallmark_armed_flint_predicate "${z_bottle_hallmark}"; then
+    buc_warn "Nameplate '${z_moniker}' is not armed: RBRN_BOTTLE_HALLMARK is vacant"
+    buc_bare "  ${RBCG_ARK_KLUDGE_BASE_LETTRINE} the ${RBCG_BOTTLE_BASE_LETTRINE} locally, which ${RBCG_NAMEPLATE_MITRE_THIRD_SINGULAR} its hallmark into ${z_moniker} for you:"
+    buc_tabtarget "${RBZ_CRUCIBLE_KLUDGE_BOTTLE}" "${z_moniker}"
+    buc_bare "  or ${RBCG_ARK_ORDAIN_BASE} the ${RBCG_BOTTLE_BASE_LETTRINE} vessel in the cloud and ${RBCG_NAMEPLATE_MITRE_BASE} its hallmark straight after:"
+    buc_tabtarget "${RBZ_ORDAIN_HALLMARK}" "${RBRN_BOTTLE_VESSEL}"
+    buc_tabtarget "${RBZ_MITRE_HALLMARK}" "${z_moniker}" "${RBCG_BOTTLE_BASE}"
+    buc_bare "  Commit the ${RBCC_rbrn_file} change, then ${RBCG_CHARGE_BASE} again."
+    buc_die_now "Nameplate '${z_moniker}' is not armed: RBRN_BOTTLE_HALLMARK is vacant"
+  fi
 }
 
 ######################################################################

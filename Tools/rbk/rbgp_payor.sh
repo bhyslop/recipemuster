@@ -26,7 +26,6 @@
 #     rbgp_authenticate_die         (~266)  every caller's guard over that word
 #     rbgp_install            (~400)  full install ceremony
 #   Depot lifecycle operations:
-#     zrbgp_billing_attach/detach, liens, bucket helpers (~196-395)
 #     rbgp_depot_levy / unmake / list (~568-1163)
 
 set -euo pipefail
@@ -63,18 +62,6 @@ zrbgp_kindle() {
   readonly ZRBGP_PREFIX="${BURD_TEMP_DIR}/rbgp_"
   readonly ZRBGP_EMPTY_JSON="${ZRBGP_PREFIX}empty.json"
   printf '{}' > "${ZRBGP_EMPTY_JSON}" || buc_die_now "Failed to write empty JSON: ${ZRBGP_EMPTY_JSON}"
-
-  # Infix values for HTTP operations
-  readonly ZRBGP_INFIX_DELETE_LIEN="delete_lien"
-  readonly ZRBGP_INFIX_BILLING_ATTACH="billing_attach"
-  readonly ZRBGP_INFIX_BILLING_DETACH="billing_detach"
-  readonly ZRBGP_INFIX_PROJECT_INFO="project_info"
-  readonly ZRBGP_INFIX_BUCKET_CREATE="bucket_create"
-  readonly ZRBGP_INFIX_API_CHECK="api_checking"
-  readonly ZRBGP_INFIX_GOV_LIST_SA="gov_list_sa"
-  readonly ZRBGP_INFIX_GOV_DELETE_SA="gov_delete_sa"
-  readonly ZRBGP_INFIX_GOV_CREATE_SA="gov_create_sa"
-  readonly ZRBGP_INFIX_GOV_KEY="gov_key"
 
   # Pool build await budget — applies to any Cloud Build dispatched against
   # one of the depot's worker pools (probe at levy, posture check at info).
@@ -522,190 +509,12 @@ zrbgp_depot_list_update() {
 ######################################################################
 # External Functions (rbgp_*)
 
-zrbgp_billing_attach() {
-  zrbgp_sentinel
-
-  local -r z_billing_account="${1:-}"
-
-  buc_doc_brief "Attach a billing account to the project"
-  buc_doc_param "billing_account" "Billing account ID to attach"
-  buc_doc_shown || return 0
-
-  test -n "${z_billing_account}" || buc_die_now "Billing account ID required"
-
-  buc_step "Attaching billing account: ${z_billing_account}"
-
-  local zSECRET_token
-  zSECRET_token=$(rbau_token_capture "${RBCC_mantle_governor}") || buc_die_now "Failed to get admin token"
-  local -r z_billing_body="${BURD_TEMP_DIR}/rbgp_billing_attach.json"
-  jq -n --arg billingAccountName "billingAccounts/${z_billing_account}" \
-    --arg projectId "${RBDC_DEPOT_PROJECT_ID}" \
-    '{
-      billingAccountName: $billingAccountName,
-      projectId: $projectId,
-      billingEnabled: true
-    }' > "${z_billing_body}" || buc_die_now "Failed to build billing attach body"
-
-  local -r z_billing_url="${RBGC_API_ROOT_CRM}${RBGC_CRM_V1}/projects/${RBDC_DEPOT_PROJECT_ID}:setBillingInfo"
-  rbuh_json "PUT" "${z_billing_url}" "${zSECRET_token}" \
-                                  "${ZRBGP_INFIX_BILLING_ATTACH}" "${z_billing_body}"
-  rbuh_require_ok "Attach billing account" "${ZRBGP_INFIX_BILLING_ATTACH}"
-
-  buc_success "Billing account ${z_billing_account} attached to project"
-}
-
-zrbgp_billing_detach() {
-  zrbgp_sentinel
-
-  buc_doc_brief "Detach billing account from the project"
-  buc_doc_shown || return 0
-
-  buc_step "Detaching billing account from project"
-
-  local zSECRET_token
-  zSECRET_token=$(rbau_token_capture "${RBCC_mantle_governor}") || buc_die_now "Failed to get admin token"
-  local -r z_billing_body="${BURD_TEMP_DIR}/rbgp_billing_detach.json"
-  jq -n --arg projectId "${RBDC_DEPOT_PROJECT_ID}" \
-    '{
-      projectId: $projectId,
-      billingEnabled: false
-    }' > "${z_billing_body}" || buc_die_now "Failed to build billing detach body"
-
-  local -r z_billing_url="${RBGC_API_ROOT_CRM}${RBGC_CRM_V1}/projects/${RBDC_DEPOT_PROJECT_ID}:setBillingInfo"
-  rbuh_json "PUT" "${z_billing_url}" "${zSECRET_token}" \
-                                  "${ZRBGP_INFIX_BILLING_DETACH}" "${z_billing_body}"
-  rbuh_require_ok "Detach billing account" "${ZRBGP_INFIX_BILLING_DETACH}"
-
-  buc_success "Billing account detached from project"
-}
-
-
-
-zrbgp_lien_delete() {
-  zrbgp_sentinel
-
-  local -r z_lien_name="${1:-}"
-
-  buc_doc_brief "Delete a specific lien from the project"
-  buc_doc_param "lien_name" "Full resource name of the lien to delete"
-  buc_doc_shown || return 0
-
-  test -n "${z_lien_name}" || buc_die_now "Lien name required"
-
-  buc_step "Deleting lien: ${z_lien_name}"
-
-  local zSECRET_token
-  zSECRET_token=$(rbau_token_capture "${RBCC_mantle_governor}") || buc_die_now "Failed to get admin token"
-  rbuh_json "DELETE" "${RBGC_API_CRM_DELETE_LIEN}/${z_lien_name}" "${zSECRET_token}" "${ZRBGP_INFIX_DELETE_LIEN}"
-  rbuh_require_ok "Delete lien" "${ZRBGP_INFIX_DELETE_LIEN}" 404 "not found (already deleted)"
-
-  buc_success "Lien deleted: ${z_lien_name}"
-}
-
-
-######################################################################
-# Capture: list required services that are NOT enabled (blank = all enabled)
-zrbgp_required_apis_missing_capture() {
-  zrbgp_sentinel
-
-  local -r zSECRET_token="${1:-}"
-  test -n "${zSECRET_token}" || return 1
-
-  local z_missing=""
-  local z_api=""
-  local z_service=""
-  local z_infix=""
-  local z_state=""
-  local z_code=""
-
-  for z_api in                       \
-    "${RBGC_API_SU_VERIFY_CRM}"      \
-    "${RBGC_API_SU_VERIFY_GAR}"      \
-    "${RBGC_API_SU_VERIFY_IAM}"      \
-    "${RBGC_API_SU_VERIFY_BUILD}"    \
-    "${RBGC_API_SU_VERIFY_ANALYSIS}" \
-    "${RBGC_API_SU_VERIFY_STORAGE}"
-  do
-    z_service="${z_api##*/}"
-    z_infix="${ZRBGP_INFIX_API_CHECK}_${z_service}"
-
-    rbuh_json "GET" "${z_api}" "${zSECRET_token}" "${z_infix}" || return 1
-
-    buc_log_args 'If we cannot even read an HTTP code file, that is a processing failure.' || return 1
-    local z_code_status=0
-    z_code=$(rbuh_code_capture "${z_infix}") || z_code_status=$?
-    test "${z_code_status}" -eq 0 || z_code=""
-    test -n "${z_code}" || return 1
-
-    if test "${z_code}" = "200"; then
-      local z_state_status=0
-      z_state=$(rbuh_json_field_capture "${z_infix}" ".state") || z_state_status=$?
-      test "${z_state_status}" -eq 0 || z_state=""
-      test "${z_state}" = "ENABLED" || z_missing="${z_missing} ${z_service}"
-    else
-      buc_log_args 'Any non-200 (403/404/5xx/etc) => treat as NOT enabled' || return 1
-      z_missing="${z_missing} ${z_service}"
-    fi
-  done
-
-  printf '%s' "${z_missing# }"
-}
-
-zrbgp_get_project_number_capture() {
-  zrbgp_sentinel
-
-  local zSECRET_token
-  zSECRET_token=$(rbau_token_capture "${RBCC_mantle_governor}") || return 1
-
-  rbuh_json "GET" "${RBGC_API_ROOT_CRM}${RBGC_CRM_V1}${RBGC_PATH_PROJECTS}/${RBDC_DEPOT_PROJECT_ID}" "${zSECRET_token}" "${ZRBGP_INFIX_PROJECT_INFO}"
-  rbuh_require_ok "Get project info" "${ZRBGP_INFIX_PROJECT_INFO}" || return 1
-
-  local z_project_number
-  z_project_number=$(rbuh_json_field_capture "${ZRBGP_INFIX_PROJECT_INFO}" '.projectNumber') || return 1
-  test -n "${z_project_number}" || return 1
-
-  echo "${z_project_number}"
-}
-
-
-zrbgp_create_gcs_bucket() {
-  zrbgp_sentinel
-
-  local -r zSECRET_token="${1}"
-  local -r z_bucket_name="${2}"
-
-  buc_log_args 'Create bucket request JSON for '"${z_bucket_name}"
-  local -r z_bucket_req="${BURD_TEMP_DIR}/rbgp_bucket_create_req.json"
-  jq -n --arg name "${z_bucket_name}" --arg location "${RBGC_GAR_LOCATION}" '
-    {
-      name: $name,
-      location: $location,
-      storageClass: "STANDARD",
-      lifecycle: { rule: [ { action: { type: "Delete" }, condition: { age: 1 } } ] }
-    }' > "${z_bucket_req}" || buc_die_now "Failed to create bucket request JSON"
-
-  buc_log_args 'Send bucket creation request'
-  local z_code
-  local z_err
-  rbuh_json "POST" "${RBGC_API_GCS_BUCKETS}?project=${RBDC_DEPOT_PROJECT_ID}" "${zSECRET_token}" \
-                                  "${ZRBGP_INFIX_BUCKET_CREATE}" "${z_bucket_req}"
-  z_code=$(rbuh_code_capture "${ZRBGP_INFIX_BUCKET_CREATE}") || buc_die_now "Bad bucket creation HTTP code"
-  local z_err_status=0
-  z_err=$(rbuh_json_field_capture "${ZRBGP_INFIX_BUCKET_CREATE}" '.error.message') || z_err_status=$?
-  test "${z_err_status}" -eq 0 || z_err="HTTP ${z_code}"
-
-  case "${z_code}" in
-    200|201) buc_info "Bucket ${z_bucket_name} created";                         return 0 ;;
-    409)     buc_die_now  "Bucket ${z_bucket_name} already exists (pristine-state violation)" ;;
-    *)       buc_die_now  "Failed to create bucket: ${z_err}"                                 ;;
-  esac
-}
-
 # Write the posture-check assertion script for a pool variant to the
 # caller-provided path. Side-effect only — caller hands the same path
 # to the pool-build submitter. The script is cloud-side bash run as
 # step 1 of the per-pool build (probe or posture-only). SUCCESS terminal
-# exit means reality matches the pool's stamped egress posture. Curl is
+# exit means each address the script asks answered, or gave no answer, as the
+# pool's stamped egress posture predicts. Curl is
 # deliberately used WITHOUT -f so HTTP 4xx/5xx responses from a reached
 # server still count as "reached" — the test is reachability vs
 # connection failure, not authorization. Only honest curl failures (DNS,
@@ -743,8 +552,8 @@ zrbgp_write_posture_check() {
       printf '%s\n' \
         '#!/bin/bash' \
         'set -euo pipefail' \
-        "if curl -sS -o /dev/null --max-time ${ZRBGP_POSTURE_REQUEST_MAX_TIME_SEC} https://example.com; then echo \"airgap: ERROR public is reachable (expected blocked)\" >&2; exit 1; fi" \
-        'echo "airgap: public blocked"' \
+        "if curl -sS -o /dev/null --max-time ${ZRBGP_POSTURE_REQUEST_MAX_TIME_SEC} https://example.com; then echo \"airgap: ERROR example.com answered (expected no answer)\" >&2; exit 1; fi" \
+        'echo "airgap: example.com gave no answer"' \
         "curl -sS -o /dev/null --max-time ${ZRBGP_POSTURE_REQUEST_MAX_TIME_SEC} https://storage.googleapis.com || { echo \"airgap: ERROR google unreachable (connection failure)\" >&2; exit 1; }" \
         'echo "airgap: google reached"' \
         > "${z_path}" \
@@ -955,12 +764,13 @@ zrbgp_pool_build_cancel_die() {
 # Levy-time per-pool probe. Composes a 2-step Cloud Build (posture check
 # + marker push) and delegates to zrbgp_pool_build_submit_await. The
 # probe's effects: (1) submission itself populates the per-pool quota row
-# in Google's console UI; (2) step 1 confirms the pool exhibits its
-# stamped egress posture; (3) step 2 confirms the worker can authenticate
+# in Google's console UI; (2) step 1 confirms the worker answers the
+# addresses it asks as the pool's stamped egress posture predicts; (3) step 2 confirms the worker can authenticate
 # and push to rbi_df under the depot's GAR repository. SUCCESS is the
 # expected terminal; FAILURE means the in-build posture assertion tripped,
 # and the await dies so the operator inspects it via the console link.
-# Builder images are Google-hosted only — airgap cannot reach docker.io.
+# Builder images are Google-hosted only: when measured, Docker Hub's own
+# registry gave no answer from the airgap pool.
 # Args: token pool_variant pool_id mason_email posture_check_file
 zrbgp_pool_probe_submit() {
   zrbgp_sentinel
@@ -1039,7 +849,7 @@ zrbgp_pool_probe_submit() {
 # delegates to zrbgp_pool_build_submit_await. Distinct from the levy's
 # 2-step probe: no marker push, no GAR write — purely an egress-posture
 # diagnostic against a pool that has already been levied and probed.
-# SUCCESS terminal = pool's egress posture matches its stamped config;
+# SUCCESS terminal = the addresses asked answered as the pool's stamped config predicts;
 # FAILURE = drift, and the await dies so it is investigated via the console link.
 # Args: token pool_variant pool_id mason_email posture_check_file
 zrbgp_pool_posture_submit() {
@@ -1099,12 +909,15 @@ rbgp_install() {
   buc_doc_brief "Install Payor OAuth credentials from client JSON file following RBAGS specification"
   buc_doc_param "oauth_json_file" "Path to downloaded OAuth client JSON file from establish procedure"
   buc_doc_lines "REQUIREMENT: OAuth consent-screen audience must be Internal (instaurate gates it)"
-  buc_doc_lines "            and the Payor project must have required APIs enabled"
+  buc_doc_lines "            (nothing need be enabled on the Payor project by hand)"
   buc_doc_lines "REQUIREMENT: RBRP_BILLING_ACCOUNT_ID must be set in environment"
+  buc_doc_lines "REQUIREMENT: RBRP_OPERATOR_EMAIL must name the Google account that authorizes"
   buc_doc_shown || return 0
 
   buc_step 'Validate environment prerequisites'
   test -n "${RBRP_BILLING_ACCOUNT_ID:-}" || buc_die_now "RBRP_BILLING_ACCOUNT_ID not set in environment - obtain from Cloud Console Billing and set before proceeding"
+  test -n "${RBRP_OPERATOR_EMAIL:-}" \
+    || buc_die_now "RBRP_OPERATOR_EMAIL is blank in ${RBCC_rbrp_file} - set it to the address of the Google account that will authorize this install, then run it again"
 
   buc_step 'Validate input parameters'
   test -n "${z_oauth_json_file}" || buc_die_now "OAuth JSON file path required as first argument"
@@ -1125,10 +938,38 @@ rbgp_install() {
   test -n "${zSECRET_client_secret}" || buc_die_now "OAuth JSON file missing client_secret field"
   test -n "${z_project_id}" || buc_die_now "OAuth JSON file missing project_id field"
 
+  # Refused before any authorization flow: a client JSON copied in from another
+  # station's secrets directory belongs to another payor project, as does another
+  # saved file passed where the payor's own client stands, and either would
+  # otherwise be taken silently, whichever road it came by.
+  test "${z_project_id}" = "${RBRP_PAYOR_PROJECT_ID}" \
+    || buc_die_now "OAuth JSON ${z_oauth_json_file} is a client of project '${z_project_id}', not of RBRP_PAYOR_PROJECT_ID '${RBRP_PAYOR_PROJECT_ID}': if the payor project's own client stands and another saved file was passed, pass that client's own file instead, downloading it again from the client's page if that page still offers it; otherwise, the client being another payor project's, create a new OAuth client inside the payor project (the establish guide's client step) and install that one"
+
+  buc_step 'Validate public configuration'
+  buc_log_args "Validating RBRP_OAUTH_CLIENT_ID matches OAuth JSON"
+
+  if test -z "${RBRP_OAUTH_CLIENT_ID:-}"; then
+    buc_info "RBRP_OAUTH_CLIENT_ID missing from ${RBCC_rbrp_file}"
+    buc_info "Add this line to ${RBCC_rbrp_file} and commit:"
+    buc_code "echo 'RBRP_OAUTH_CLIENT_ID=${z_client_id}' >> ${RBCC_rbrp_file}"
+    buc_die_now "RBRP_OAUTH_CLIENT_ID must be configured before payor_install"
+  fi
+
+  if test "${RBRP_OAUTH_CLIENT_ID}" != "${z_client_id}"; then
+    buc_info "RBRP_OAUTH_CLIENT_ID mismatch"
+    buc_info "  ${RBCC_rbrp_file} has: ${RBRP_OAUTH_CLIENT_ID}"
+    buc_info "  OAuth JSON:   ${z_client_id}"
+    buc_info "Fix by editing ${RBCC_rbrp_file} so the field reads:"
+    buc_code "RBRP_OAUTH_CLIENT_ID=${z_client_id}"
+    buc_die_now "RBRP_OAUTH_CLIENT_ID in ${RBCC_rbrp_file} does not match OAuth JSON"
+  fi
+
+  buc_log_args "RBRP_OAUTH_CLIENT_ID validated: ${z_client_id}"
+
   buc_step 'Check existing credentials'
   local -r z_rbro_file="${RBDC_PAYOR_RBRO_FILE}"
   if test -f "${z_rbro_file}"; then
-    buc_log_args "Existing RBRO credentials will be replaced"
+    buc_log_args "Existing RBRO credentials will be replaced once the authorizing account is confirmed"
   fi
 
   local zSECRET_refresh_token=""
@@ -1150,7 +991,9 @@ rbgp_install() {
   buh_e
   buh_line "You will see four or five screens:"
   buym_ui_yawp "Choose an account"; local -r z_yelp_choose="${z_buym_yelp}"
-  buh_line "  1. ${z_yelp_choose} - Select the Google account for this payor"
+  buym_ui_yawp "${RBRP_OPERATOR_EMAIL}"; local -r z_yelp_operator_email="${z_buym_yelp}"
+  buh_line "  1. ${z_yelp_choose} - Select ${z_yelp_operator_email}, the RBRP_OPERATOR_EMAIL of ${RBCC_rbrp_file}"
+  buh_line "     (install refuses any other account, storing nothing)"
   buym_ui_yawp "Sign in to Recipe Bottle Payor"; local -r z_yelp_signin="${z_buym_yelp}"
   buym_ui_yawp "Continue"; local -r z_yelp_continue="${z_buym_yelp}"
   buh_line "  2. ${z_yelp_signin} - Confirms account selection and previews the email-address scope; click ${z_yelp_continue}"
@@ -1203,6 +1046,29 @@ rbgp_install() {
 
   zSECRET_refresh_token=$(printf '%s' "${zSECRET_response}" | jq -r '.refresh_token // empty') || buc_die_now "Failed to parse OAuth token exchange response"
   test -n "${zSECRET_refresh_token}" || buc_die_now "OAuth response missing refresh_token field"
+  local zSECRET_exchange_token
+  zSECRET_exchange_token=$(printf '%s' "${zSECRET_response}" | jq -r '.access_token // empty') || buc_die_now "Failed to parse OAuth token exchange response"
+  test -n "${zSECRET_exchange_token}" || buc_die_now "OAuth response missing access_token field"
+
+  # Read with the exchange's own access token, held in memory, before anything
+  # is written: an account other than the configured one leaves the credential
+  # directory and any credential standing in it exactly as they were.
+  buc_step 'Confirm the authorizing account'
+  rbuh_json "GET" "${RBGC_OAUTH_USERINFO_URL}" "${zSECRET_exchange_token}" "payor_userinfo"
+  rbuh_require_ok "Read the authorizing account" "payor_userinfo"
+  local z_authorized_email
+  z_authorized_email=$(rbuh_json_field_capture "payor_userinfo" '.email') \
+    || buc_die_now "Userinfo response carries no email - nothing was stored; run the install again"
+  if test "${z_authorized_email}" != "${RBRP_OPERATOR_EMAIL}"; then
+    buc_info "Nothing was stored, and a credential standing at ${z_rbro_file} is untouched."
+    buc_info "Either run the install again and choose ${RBRP_OPERATOR_EMAIL} at the account screen,"
+    buc_info "or, if ${z_authorized_email} is the account meant to authorize the payor, set"
+    buc_code "RBRP_OPERATOR_EMAIL=${z_authorized_email}"
+    buc_info "in ${RBCC_rbrp_file} and run the install again."
+    buc_info "The consent ${z_authorized_email} gave stands at Google until its owner removes it there."
+    buc_die_now "Install authorized as ${z_authorized_email}, not as RBRP_OPERATOR_EMAIL ${RBRP_OPERATOR_EMAIL}: nothing was stored"
+  fi
+  buc_info "Authorizing account: ${z_authorized_email}"
 
   buc_step 'Create credentials directory'
   local -r z_rbro_dir="${z_rbro_file%/*}"
@@ -1224,99 +1090,39 @@ rbgp_install() {
   mv -f "${z_rbro_tmp}" "${z_rbro_file}" \
     || buc_die_now "Failed to place RBRO credentials file: ${z_rbro_file}"
   chmod 600 "${z_rbro_file}" || buc_die_now "Failed to set RBRO file permissions"
-  
-  buc_step 'Validate public configuration'
-  buc_log_args "Validating RBRP_OAUTH_CLIENT_ID matches OAuth JSON"
 
-  if test -z "${RBRP_OAUTH_CLIENT_ID:-}"; then
-    buc_info "RBRP_OAUTH_CLIENT_ID missing from ${RBCC_rbrp_file}"
-    buc_info "Add this line to ${RBCC_rbrp_file} and commit:"
-    buc_code "echo 'RBRP_OAUTH_CLIENT_ID=${z_client_id}' >> ${RBCC_rbrp_file}"
-    buc_die_now "RBRP_OAUTH_CLIENT_ID must be configured before payor_install"
-  fi
-
-  if test "${RBRP_OAUTH_CLIENT_ID}" != "${z_client_id}"; then
-    buc_info "RBRP_OAUTH_CLIENT_ID mismatch"
-    buc_info "  ${RBCC_rbrp_file} has: ${RBRP_OAUTH_CLIENT_ID}"
-    buc_info "  OAuth JSON:   ${z_client_id}"
-    buc_info "Fix with:"
-    buc_code "sed -i '' 's|^RBRP_OAUTH_CLIENT_ID=.*|RBRP_OAUTH_CLIENT_ID=${z_client_id}|' ${RBCC_rbrp_file}"
-    buc_die_now "RBRP_OAUTH_CLIENT_ID in ${RBCC_rbrp_file} does not match OAuth JSON"
-  fi
-
-  buc_log_args "RBRP_OAUTH_CLIENT_ID validated: ${z_client_id}"
-  
   buc_step 'Test OAuth authentication'
   local zSECRET_access_token
   zSECRET_access_token=$(rbgp_authenticate_capture) || rbgp_authenticate_die "${zSECRET_access_token}"
   test -n "${zSECRET_access_token}" || buc_die_now "OAuth authentication test returned empty token"
-  
-  buc_step 'Discover operator email'
-  rbuh_json "GET" "${RBGC_OAUTH_USERINFO_URL}" "${zSECRET_access_token}" "payor_userinfo"
-  rbuh_require_ok "Discover operator email" "payor_userinfo"
-  local z_operator_email
-  z_operator_email=$(rbuh_json_field_capture "payor_userinfo" '.email') \
-    || buc_die_now "Userinfo response missing email — ensure OAuth scope includes email"
-  test -n "${z_operator_email}" || buc_die_now "Userinfo response missing email"
-  buc_info "Operator email: ${z_operator_email}"
 
+  # Asked of Service Usage, which Google enables on every project made at the
+  # console: the project is its own token's quota project, and the instaurate
+  # that enables its other APIs runs after this. An answer proves what the
+  # refresh and the userinfo read do not: that the cloud-platform scope was
+  # granted at consent, and that the authorized account reaches this project.
   buc_step 'Verify payor project access'
-  local -r z_project_info_url="${RBGC_API_ROOT_CRM}${RBGC_CRM_V1}/projects/${z_project_id}"
-  rbuh_json "GET" "${z_project_info_url}" "${zSECRET_access_token}" "payor_verify" 
+  local -r z_service_url="${RBGC_API_ROOT_SERVICEUSAGE}${RBGC_SERVICEUSAGE_V1}/projects/${z_project_id}${RBGC_SERVICEUSAGE_PATH_SERVICES}/serviceusage.googleapis.com"
+  rbuh_json "GET" "${z_service_url}" "${zSECRET_access_token}" "payor_verify"
   rbuh_require_ok "Verify payor project" "payor_verify"
-  
-  local z_project_state
-  z_project_state=$(rbuh_json_field_capture "payor_verify" '.lifecycleState') || buc_die_now "Failed to get project state"
-  test "${z_project_state}" = "${RBGC_STATE_ACTIVE}" || buc_die_now "Payor project is not ACTIVE (state: ${z_project_state})"
 
   buc_success "Payor OAuth installation completed successfully"
   buc_info "Credentials stored: ${z_rbro_file}"
   buc_info ""
-  buc_info "Verifying ${RBCC_rbrp_file} against the installed credentials:"
-
-  local z_config_ok="true"
-
-  if test "${RBRP_PAYOR_PROJECT_ID:-}" = "${z_project_id}"; then
-    buc_info "  RBRP_PAYOR_PROJECT_ID=${z_project_id}"
-  else
-    buc_warn "RBRP_PAYOR_PROJECT_ID is '${RBRP_PAYOR_PROJECT_ID:-<unset>}'; expected '${z_project_id}'"
-    z_config_ok="false"
-  fi
-
-  if test "${RBRP_OAUTH_CLIENT_ID:-}" = "${z_client_id}"; then
-    buc_info "  RBRP_OAUTH_CLIENT_ID=${z_client_id}"
-  else
-    buc_warn "RBRP_OAUTH_CLIENT_ID is '${RBRP_OAUTH_CLIENT_ID:-<unset>}'; expected '${z_client_id}'"
-    z_config_ok="false"
-  fi
-
-  if test "${RBRP_OPERATOR_EMAIL:-}" = "${z_operator_email}"; then
-    buc_info "  RBRP_OPERATOR_EMAIL=${z_operator_email}"
-  else
-    buc_warn "RBRP_OPERATOR_EMAIL is '${RBRP_OPERATOR_EMAIL:-<unset>}'; expected '${z_operator_email}' (the authorized account)"
-    z_config_ok="false"
-  fi
-
-  if test -n "${RBRP_BILLING_ACCOUNT_ID:-}"; then
-    buc_info "  RBRP_BILLING_ACCOUNT_ID=${RBRP_BILLING_ACCOUNT_ID}"
-  else
-    buc_warn "RBRP_BILLING_ACCOUNT_ID is unset; obtain it from the Cloud Console Billing page and set it in ${RBCC_rbrp_file}"
-    z_config_ok="false"
-  fi
-
+  buc_info "Checked in ${RBCC_rbrp_file} against the client file and the authorizing account:"
+  buc_info "  RBRP_PAYOR_PROJECT_ID=${z_project_id}"
+  buc_info "  RBRP_OAUTH_CLIENT_ID=${z_client_id}"
+  buc_info "  RBRP_OPERATOR_EMAIL=${z_authorized_email}"
+  buc_info "  RBRP_BILLING_ACCOUNT_ID=${RBRP_BILLING_ACCOUNT_ID}"
   buc_info ""
-  if test "${z_config_ok}" = "true"; then
-    buc_info "If this install renewed a lapsed credential on a manor already standing, nothing further is owed:"
-    buc_info "re-run the command that refused."
-    buc_info ""
-    buc_info "If this was the first install, instaurate the manor — idempotently enables payor-project APIs, links billing, and founds the manor substrate"
-    buc_info "(set RBRD_DEPOT_MONIKER and RBRD_GCP_REGION in rbrd.env first — the depot regime is enforced and the terrier bucket's region rides RBRD_GCP_REGION):"
-    buc_tabtarget "${RBZ_INSTAURATE_MANOR}"
-    buc_info "Then levy the depot:"
-    buc_tabtarget "${RBZ_LEVY_DEPOT}"
-  else
-    buc_warn "Resolve the items above in ${RBCC_rbrp_file} before instaurating the manor."
-  fi
+  buc_info "If this install renewed a lapsed credential on a manor already standing, nothing further is owed:"
+  buc_info "re-run the command that refused."
+  buc_info ""
+  buc_info "If this was the first install, instaurate the manor — idempotently enables payor-project APIs, links billing, and founds the manor substrate"
+  buc_info "(set RBRD_DEPOT_MONIKER and RBRD_GCP_REGION in rbrd.env first — the depot regime is enforced and the terrier bucket's region rides RBRD_GCP_REGION):"
+  buc_tabtarget "${RBZ_INSTAURATE_MANOR}"
+  buc_info "Then levy the depot:"
+  buc_tabtarget "${RBZ_LEVY_DEPOT}"
 }
 
 # Establish one mantle service account at levy: create + propagation poll.
@@ -1625,8 +1431,10 @@ rbgp_manor_affiance() {
 
   buc_step 'Manor affianced'
   buc_info "Manor affianced: provider=${z_provider_id} under pool=${z_pool_id} org=${z_org}"
+  buym_tt_yawp "${RBZ_NOVATE_SEDERUNT}"; local -r z_novate_tt="${z_buym_yelp}"
   buym_tt_yawp "${RBZ_CHECK_AVOWAL}"; local -r z_acf_tt="${z_buym_yelp}"
-  buc_info "Verify the trust by avowing — run ${z_acf_tt}"
+  buc_info "The trust is proven by the first sign-in through it: once RBRR_ACTIVE_FOEDUS names this foedus,"
+  buc_info "${z_novate_tt} opens a ${RBCC_noun_sederunt} through it, and ${z_acf_tt} then reports that ${RBCC_noun_sederunt} live"
 }
 
 rbgp_manor_jilt() {
@@ -1756,7 +1564,8 @@ rbgp_manor_raze() {
   # danger lives in this separate, scary-gated verb so everyday jilt can never nuke
   # the pool. Reads the one configured pool from the kindled RBRW regime (manor-
   # level; the caller's furnish enforces it before dispatch, like manor_jilt) — no
-  # CLI folio: raze targets the regime's pool, never an operator-supplied one.
+  # CLI folio: raze targets the regime's pool, never an operator-supplied one, and
+  # deletes it only where it carries the founding marker.
   local -r z_org="organizations/${RBRW_ORG_ID}"
   local -r z_pool_id="${RBRW_WORKFORCE_POOL_ID}"
   local -r z_iam_root="${RBGC_API_ROOT_IAM}${RBGC_IAM_V1}"
@@ -1774,7 +1583,8 @@ rbgp_manor_raze() {
 
   # Probe the pool. Idempotent: an absent pool (404) or one already soft-deleted
   # (200, state DELETED) is reported razed and exits clean — no delete issued, so
-  # a release ladder can run raze unconditionally to reach a clean manor.
+  # a release ladder can run raze unconditionally to reach a clean manor. A live
+  # pool's marker is read past both, and one without it is refused, nothing deleted.
   buc_step 'Probe workforce identity pool'
   rbuh_json "GET" "${z_pool_url}" "${zSECRET_token}" "raze_pool_get"
   local z_pool_code
@@ -1800,6 +1610,16 @@ rbgp_manor_raze() {
       rbuh_require_ok "Workforce pool get" "raze_pool_get"
       ;;
   esac
+
+  local z_pool_desc_status=0
+  local z_pool_desc
+  z_pool_desc=$(rbuh_json_field_capture "raze_pool_get" '.description // ""') || z_pool_desc_status=$?
+  test "${z_pool_desc_status}" -eq 0 || z_pool_desc=""
+  if test "${z_pool_desc}" != "${RBGC_WORKFORCE_POOL_MARKER}"; then
+    buc_warn "Workforce pool ${z_pool_id} was not founded by Recipe ${RBCG_BOTTLE_BASE_LETTRINE}: its description does not carry the founding marker"
+    buc_info "The ${RBCG_MANOR_RAZE_BASE_LETTRINE} never deletes a pool Recipe ${RBCG_BOTTLE_BASE_LETTRINE} did not found. Point RBRW_WORKFORCE_POOL_ID at the pool Recipe ${RBCG_BOTTLE_BASE_LETTRINE} founded, commit, and re-run."
+    buc_die_now "Workforce pool ${z_pool_id} unmarked — refusing to delete it; nothing was deleted"
+  fi
 
   # Force-delete the pool. The provider is namespaced beneath the pool and cascades
   # with the deletion — no separate provider delete. workforcePools.delete returns
@@ -1858,11 +1678,12 @@ rbgp_manor_raze() {
 # billing linkage — the two steps that need the payor credential), then founds three
 # things: the org-level workforcePoolAdmin grant (spike F1), the ONE workforce pool
 # (via a list-and-match drift guard, never a bare get-by-id — a drifted
-# RBRW_WORKFORCE_POOL_ID must surface, not silently spawn a
-# second empty pool), and the terrier bucket (manor-grain, in the payor project). The
-# depot-grain polity folder + grain IAM are founded at depot levy, not here. Ensure-
-# exists throughout — created when absent, reconciled when present, NEVER deleted
-# (clearing the ground is manor_raze). Reads the pool from RBRW and the bucket region
+# RBRW_WORKFORCE_POOL_ID must surface, not silently spawn a second empty pool; a
+# standing pool is taken up only where it carries the founding marker, and the
+# closing banner says which it did), and the terrier bucket (manor-grain, in the
+# payor project). The depot-grain polity folder + grain IAM are founded at depot
+# levy, not here. Ensure-exists throughout — created when absent, reconciled when
+# present, NEVER deleted (clearing the ground is manor_raze). Reads the pool from RBRW and the bucket region
 # from RBRD (enforced by the caller's furnish); RBRP supplies the payor project and
 # operator email.
 rbgp_manor_instaurate() {
@@ -1892,6 +1713,9 @@ rbgp_manor_instaurate() {
   # serviceusage leads: enabling rides the Service Usage API itself, so a project
   # with it off entirely fails loud on the first call (new projects ship it on; one
   # manual Console enable recovers, and the finisher re-runs cleanly).
+  # Google may refuse an API for minutes after its enable reads ENABLED, so each
+  # step's first call to an API enabled here is a watched read, or stands behind
+  # one where the call writes (RBr_a5m / RBr_m50).
   buc_step 'Ensure payor-project APIs enabled'
   local -ra z_payor_api_services=("serviceusage" "cloudresourcemanager" "cloudbilling" "iam" "iamcredentials" "storage" "artifactregistry" "cloudbuild" "iap")
   local z_api_i=0
@@ -1910,7 +1734,7 @@ rbgp_manor_instaurate() {
   # enablement.
   buc_step 'Gate the consent-screen audience (Internal-only)'
   local -r z_brands_url="${RBGC_API_ROOT_IAP}${RBGC_IAP_V1}/projects/${RBRP_PAYOR_PROJECT_ID}/brands"
-  rbuh_json "GET" "${z_brands_url}" "${zSECRET_token}" "instaurate_brands_list"
+  rbge_api_first_read "List payor OAuth brands" "${z_brands_url}" "${zSECRET_token}" "instaurate_brands_list"
   rbuh_require_ok "List payor OAuth brands" "instaurate_brands_list"
   local z_brand_count
   local z_brand_count_status=0
@@ -1939,7 +1763,7 @@ rbgp_manor_instaurate() {
   # reconcile posture as the pool's session-duration.
   buc_step "Ensure billing linked to payor project ${RBRP_PAYOR_PROJECT_ID}"
   local -r z_billing_url="${RBGC_API_ROOT_CLOUDBILLING}${RBGC_CLOUDBILLING_V1}/projects/${RBRP_PAYOR_PROJECT_ID}/billingInfo"
-  rbuh_json "GET" "${z_billing_url}" "${zSECRET_token}" "instaurate_billing_read"
+  rbge_api_first_read "Read payor billing info" "${z_billing_url}" "${zSECRET_token}" "instaurate_billing_read"
   rbuh_require_ok "Read payor billing info" "instaurate_billing_read"
   # An unlinked project reads back an absent/empty billingAccountName; the capture
   # helper signals empty-or-null as nonzero, so fold that to "" (not linked) here.
@@ -1966,6 +1790,9 @@ rbgp_manor_instaurate() {
   # Idempotent (etag read-modify-write) — a payor already holding it passes straight
   # through. Affiance assumes the finisher already seated this (F1 NOTE).
   buc_step 'Seat org-level workforcePoolAdmin (spike F1 — must precede pool founding)'
+  rbge_api_first_read "Read payor project" \
+    "${RBGC_API_ROOT_CRM}${RBGC_CRM_V3}/projects/${RBRP_PAYOR_PROJECT_ID}" \
+    "${zSECRET_token}" "instaurate_crm_first_read"
   rbgi_add_project_iam_role \
     "${zSECRET_token}" \
     "Instaurate: seat workforcePoolAdmin" \
@@ -1976,16 +1803,16 @@ rbgp_manor_instaurate() {
 
   # === Ensure the manor workforce pool via LIST-AND-MATCH (drift guard) ===
   # Page workforcePools.list under the org with showDeleted=true (so a soft-deleted
-  # pool squatting the id is visible as drift, never a silent create-over). The pool
-  # AT the expected id (RBRW_WORKFORCE_POOL_ID) is ours by COORDINATE — matched by id
-  # regardless of its description, so a pool predating the marker convention (a spike or
-  # hand-created pool) is recognized and reconciled, never create-over'd. The RB marker
-  # (description == the founding marker) is only how we recognize OUR pool among
-  # unrelated org pools for the DIFFERENT-id drift check. Then: expected-id + live ->
-  # reconcile sessionDuration and backfill the marker; expected-id + DELETED -> refuse
-  # (squatting, coordinate drift); a live RB-marked pool at a DIFFERENT id -> refuse
-  # (coordinate drift); none -> create. A bare get-by-id would silently found a second
-  # empty pool the moment RBRW_WORKFORCE_POOL_ID drifted — that is the guard's purpose.
+  # pool squatting the id is visible as drift, never a silent create-over). The marker
+  # (description == the founding marker) is the one sign a pool was founded here, so it
+  # decides twice: at the expected id (RBRW_WORKFORCE_POOL_ID) it parts the manor's own
+  # pool from any other standing there, and at any other id it recognizes the
+  # manor's pool among unrelated org pools. Then: expected-id + DELETED -> refuse
+  # (squatting, coordinate drift), marked or not; expected-id + live + marked -> take it
+  # up, reconciling sessionDuration; expected-id + live + unmarked -> refuse; a live
+  # marked pool at a DIFFERENT id -> refuse (coordinate drift); none -> found. A bare
+  # get-by-id would silently found a second empty pool the moment
+  # RBRW_WORKFORCE_POOL_ID drifted — that is the guard's purpose.
   buc_step 'Ensure workforce identity pool (list-and-match drift guard)'
   local z_org_enc=""
   z_org_enc=$(rbuh_urlencode_capture "${z_org}") || buc_die_now "Failed to URL-encode org parent"
@@ -2008,7 +1835,7 @@ rbgp_manor_instaurate() {
   local z_expected_session=""
   local z_expected_desc=""
   local z_other_live_id=""
-  local z_mask=""
+  local z_pool_outcome=""
 
   while :; do
     z_url="${z_pools_base}?parent=${z_org_enc}&showDeleted=true"
@@ -2019,7 +1846,7 @@ rbgp_manor_instaurate() {
     fi
 
     z_infix="instaurate_pools_list_${z_page}"
-    rbuh_json "GET" "${z_url}" "${zSECRET_token}" "${z_infix}" || buc_die_now "HTTP GET request failed (${z_infix})"
+    rbge_api_first_read "List workforce pools under ${z_org}" "${z_url}" "${zSECRET_token}" "${z_infix}"
     z_code=$(rbuh_code_capture "${z_infix}") \
       || buc_die_now "No HTTP code from workforcePools.list under ${z_org}"
     test "${z_code}" = "200" \
@@ -2048,16 +1875,15 @@ rbgp_manor_instaurate() {
       z_p_desc=$(rbuh_json_field_capture "${z_infix}" ".workforcePools[${z_index}].description // \"\"") || z_p_desc_status=$?
       test "${z_p_desc_status}" -eq 0 || z_p_desc=""
       if test "${z_p_id}" = "${z_pool_id}"; then
-        # The pool at the expected id is OURS by coordinate — matched by id, not marker,
-        # so a pool predating the marker convention still counts and is never
-        # created over.
+        # The pool at the expected id, whatever its marker — judged once the listing is
+        # read through, and never created over.
         z_expected_state="${z_p_state}"
         z_expected_session="${z_p_session}"
         z_expected_desc="${z_p_desc}"
       elif test -n "${z_p_id}" && test "${z_p_desc}" = "${RBGC_WORKFORCE_POOL_MARKER}" \
            && test "${z_p_state}" != "${RBGC_STATE_DELETED}" && test -z "${z_other_live_id}"; then
-        # A live RB-marked pool at a DIFFERENT id — the marker recognizes OUR pool among
-        # unrelated org pools for the drift check.
+        # A live RB-marked pool at a DIFFERENT id — the marker recognizes the manor's
+        # pool among unrelated org pools for the drift check.
         z_other_live_id="${z_p_id}"
       fi
       z_index=$((z_index + 1))
@@ -2075,37 +1901,33 @@ rbgp_manor_instaurate() {
   done
 
   if test -n "${z_expected_state}"; then
-    # An RB-marked pool stands at the expected id.
+    # A pool stands at the expected id.
     if test "${z_expected_state}" = "${RBGC_STATE_DELETED}"; then
       buc_warn "Workforce pool ${z_pool_id} is soft-deleted (state DELETED) — squatting its id through the ~30-day purge window"
       buc_info "The finisher never resurrects a dissolved pool (ensure-exists, never undelete). Set a free RBRW_WORKFORCE_POOL_ID and re-run, or wait for purge."
       buc_die_now "Workforce pool ${z_pool_id} soft-deleted — coordinate drift, refusing to found a second pool"
     fi
-    # Live at the expected id -> ours. Reconcile session-duration (config drives cloud)
-    # and backfill the RB marker if this pool predates the convention, both in one
-    # non-destructive PATCH whose updateMask names only the fields that actually differ.
-    z_mask=""
-    test "${z_expected_session}" = "${RBRW_SESSION_DURATION}" || z_mask="sessionDuration"
     if test "${z_expected_desc}" != "${RBGC_WORKFORCE_POOL_MARKER}"; then
-      if test -n "${z_mask}"; then
-        z_mask="${z_mask},description"
-      else
-        z_mask="description"
-      fi
+      buc_warn "Workforce pool ${z_pool_id} was not founded by Recipe ${RBCG_BOTTLE_BASE_LETTRINE}: its description does not carry the founding marker"
+      buc_info "The finisher never takes up a pool Recipe ${RBCG_BOTTLE_BASE_LETTRINE} did not found. Set RBRW_WORKFORCE_POOL_ID to a free id, commit, and re-run."
+      buc_die_now "Workforce pool ${z_pool_id} unmarked — refusing to take it up"
     fi
-    if test -z "${z_mask}"; then
+    # Live and marked at the expected id -> taken up. Reconcile session-duration (config
+    # drives cloud) in a non-destructive PATCH, and only where it differs.
+    if test "${z_expected_session}" = "${RBRW_SESSION_DURATION}"; then
       buc_info "Workforce pool ${z_pool_id} present (state ${z_expected_state}, session ${z_expected_session}) — already conformant, leaving in place"
+      z_pool_outcome="took up standing workforce pool ${z_pool_id} under ${z_org}, already conformant"
     else
-      buc_step "Reconcile pool ${z_pool_id} (updateMask=${z_mask})"
+      buc_step "Reconcile pool ${z_pool_id} (updateMask=sessionDuration)"
       local -r z_patch_body="${BURD_TEMP_DIR}/rbgp_instaurate_pool_patch.json"
       jq -n \
         --arg sessionDuration "${RBRW_SESSION_DURATION}" \
-        --arg description     "${RBGC_WORKFORCE_POOL_MARKER}" \
-        '{ sessionDuration: $sessionDuration, description: $description }' > "${z_patch_body}" \
+        '{ sessionDuration: $sessionDuration }' > "${z_patch_body}" \
         || buc_die_now "Failed to build workforce pool patch body"
-      rbuh_json "PATCH" "${z_pool_url}?updateMask=${z_mask}" "${zSECRET_token}" "instaurate_pool_patch" "${z_patch_body}"
+      rbuh_json "PATCH" "${z_pool_url}?updateMask=sessionDuration" "${zSECRET_token}" "instaurate_pool_patch" "${z_patch_body}"
       rbuh_require_ok "Reconcile pool" "instaurate_pool_patch"
-      buc_info "Workforce pool ${z_pool_id} reconciled (updateMask=${z_mask})"
+      buc_info "Workforce pool ${z_pool_id} reconciled (updateMask=sessionDuration)"
+      z_pool_outcome="took up standing workforce pool ${z_pool_id} under ${z_org}, its session duration reconciled to ${RBRW_SESSION_DURATION}"
     fi
   elif test -n "${z_other_live_id}"; then
     # A live RB pool stands under a different id — refuse rather than found a second.
@@ -2141,16 +1963,19 @@ rbgp_manor_instaurate() {
       "${RBGC_EVENTUAL_CONSISTENCY_SEC}" \
       "${RBGC_MAX_CONSISTENCY_SEC}"
     buc_info "Workforce pool ${z_pool_id} created under ${z_org}"
+    z_pool_outcome="founded workforce pool ${z_pool_id} under ${z_org}"
   fi
 
   # === Ensure the terrier bucket (manor-grain, in the payor project) ===
   # Bucket only: the per-polity managed folder inside it is depot-grain — named by
   # a depot, granted to that depot's governor mantle — and is founded at depot levy.
   buc_step "Ensure terrier bucket ${RBGP_TERRIER_BUCKET} in payor project ${RBRP_PAYOR_PROJECT_ID}"
+  rbge_api_first_read "Read terrier bucket" "${RBGC_API_BASE_GCS}/b/${RBGP_TERRIER_BUCKET}" \
+    "${zSECRET_token}" "instaurate_storage_first_read"
   rbgb_bucket_ensure "${zSECRET_token}" "${RBRP_PAYOR_PROJECT_ID}" "${RBGP_TERRIER_BUCKET}" "${RBRD_GCP_REGION}"
 
-  buc_step 'Manor instaurated'
-  buc_success "Manor instaurated: workforce pool ${z_pool_id} under ${z_org}, terrier bucket ${RBGP_TERRIER_BUCKET}"
+  buc_step "Manor ${RBCG_MANOR_INSTAURATE_PAST}"
+  buc_success "Manor ${RBCG_MANOR_INSTAURATE_PAST}: ${z_pool_outcome}; terrier bucket ${RBGP_TERRIER_BUCKET}"
   buc_info "A foedus is now affianceable under the standing pool (rbw-mA); raze (rbw-mR) is the inverse teardown"
 }
 
@@ -2651,7 +2476,11 @@ rbgp_depot_levy() {
   buc_step 'Create dual worker pools (tether + airgap)'
   local -r z_pool_parent="${RBGC_API_ROOT_CLOUDBUILD}${RBGC_CLOUDBUILD_V1}/projects/${RBDC_DEPOT_PROJECT_ID}/locations/${z_region}${RBGC_PATH_WORKER_POOLS}"
 
-  # Tether pool (default egress — public internet access)
+  # The pool create is cloudbuild's first call since its enable, so a watched
+  # read of the same API stands ahead of it (RBr_a5m / RBr_m50).
+  rbge_api_first_read "List depot worker pools" "${z_pool_parent}" "${zSECRET_token}" "depot_cloudbuild_first_read"
+
+  # Tether pool (no egress option, which Google states leaves public egress enabled)
   local -r z_tether_id="${RBDC_GCB_POOL_STEM}${RBGC_POOL_SUFFIX_TETHER}"
   local -r z_tether_create_url="${z_pool_parent}?workerPoolId=${z_tether_id}"
   local -r z_tether_create_body="${BURD_TEMP_DIR}/rbgp_pool_tether_create.json"
@@ -2677,7 +2506,7 @@ rbgp_depot_levy() {
     "${RBGC_EVENTUAL_CONSISTENCY_SEC}" \
     "${RBGC_MAX_CONSISTENCY_SEC}"
 
-  # Airgap pool (NO_PUBLIC_EGRESS — no public internet)
+  # Airgap pool (NO_PUBLIC_EGRESS, which Google states removes public internet access)
   local -r z_airgap_id="${RBDC_GCB_POOL_STEM}${RBGC_POOL_SUFFIX_AIRGAP}"
   local -r z_airgap_create_url="${z_pool_parent}?workerPoolId=${z_airgap_id}"
   local -r z_airgap_create_body="${BURD_TEMP_DIR}/rbgp_pool_airgap_create.json"
@@ -2714,7 +2543,10 @@ rbgp_depot_levy() {
 
   buc_step 'Verify IAM propagation before resource creation'
   local -r z_preflight_url="${RBGC_API_ROOT_ARTIFACTREGISTRY}${RBGC_ARTIFACTREGISTRY_V1}/projects/${RBDC_DEPOT_PROJECT_ID}/locations/${z_region}/repositories"
-  rbuh_poll_until_ok "AR IAM propagation" "${z_preflight_url}" "${zSECRET_token}" "iam_preflight"
+  # This poll and the IAM API poll below are their APIs' first reads since the
+  # enables, polled blind under the propagation deadline (RBr_m50).
+  rbuh_poll_until_ok "AR IAM propagation" "${z_preflight_url}" "${zSECRET_token}" "iam_preflight" \
+    "${RBGC_PROPAGATION_DEADLINE_SEC}"
 
   buc_step 'Create container repository'
   local -r z_parent="projects/${RBDC_DEPOT_PROJECT_ID}/locations/${z_region}"
@@ -2753,7 +2585,8 @@ rbgp_depot_levy() {
 
   buc_step 'Verify IAM API is ready for service account creation'
   local -r z_iam_preflight_url="${RBGC_API_ROOT_IAM}${RBGC_IAM_V1}/projects/${RBDC_DEPOT_PROJECT_ID}/serviceAccounts"
-  rbuh_poll_until_ok "IAM API" "${z_iam_preflight_url}" "${zSECRET_token}" "iam_sa_preflight"
+  rbuh_poll_until_ok "IAM API" "${z_iam_preflight_url}" "${zSECRET_token}" "iam_sa_preflight" \
+    "${RBGC_PROPAGATION_DEADLINE_SEC}"
 
   buc_step 'Create Mason service account'
   local -r z_mason_name="${RBCC_account_unhewn_mason}-${RBRD_DEPOT_MONIKER}"
@@ -2890,8 +2723,8 @@ rbgp_depot_levy() {
   rbndb_inscribe "${zSECRET_token}"
 
   buc_success 'Depot creation successful'
-  buc_info "Next: gird the first Governor for this depot:"
-  buc_tabtarget "${RBZ_GIRD_POLITY}"
+  buc_info "Next: gird the first Governor for this depot, naming the citizen's subject at your identity provider:"
+  buc_tabtarget "${RBZ_GIRD_POLITY}" "<subject>"
 }
 
 rbgp_depot_unmake() {
@@ -2922,7 +2755,7 @@ rbgp_depot_unmake() {
 
   if test "${z_project_id}" = "${RBDC_DEPOT_PROJECT_ID}"; then
     buc_warn "Refusing to unmake the live RBRD-selected depot: ${z_project_id}"
-    buc_info "Recovery: rename RBRD_DEPOT_MONIKER in rbrd.env, or run rbw-MZ to zero regime, then retry."
+    buc_info "Recovery: rename RBRD_DEPOT_MONIKER in ${RBCC_rbrd_file} and retry, setting it back after if this tree must stand as committed; or run this from another tree that holds the same payor sign-in and whose settings name another depot."
     buc_die_now "Live depot cannot be unmade — would orphan local regime state"
   fi
 
@@ -3237,6 +3070,170 @@ rbgp_depot_list() {
   buc_info "Delete-requested: ${z_delete_requested_count}"
 }
 
+# Lists the projects linked to the GCP Billing Account of the Payor Role and
+# counts them, linking and unlinking none.
+rbgp_billing_links() {
+  zrbgp_sentinel
+
+  buc_doc_brief "Lists the projects linked to the GCP Billing Account of the Payor Role and counts them, linking and unlinking none."
+  buc_doc_shown || return 0
+
+  test -n "${RBRP_BILLING_ACCOUNT_ID:-}" \
+    || buc_die_now "RBRP_BILLING_ACCOUNT_ID is unset; obtain it from the Cloud Console Billing page and set it in ${RBCC_rbrp_file}"
+
+  buc_step 'Authenticate as Payor'
+  local zSECRET_token
+  zSECRET_token=$(rbgp_authenticate_capture) || rbgp_authenticate_die "${zSECRET_token}"
+
+  # The Cloud Billing list of the account's project links, one row per project
+  # and then their count, paginated via nextPageToken with per-page infixes
+  # keeping response files distinct. The account's ceiling on links is read
+  # nowhere; a short ceiling is met as a refused link at levy. A project whose
+  # unlink failed at unmake holds its link until the project is purged, so it
+  # may still be listed here.
+  buc_step "List the projects linked to billingAccounts/${RBRP_BILLING_ACCOUNT_ID}"
+  local -r z_links_url_base="${RBGC_API_ROOT_CLOUDBILLING}${RBGC_CLOUDBILLING_V1}/billingAccounts/${RBRP_BILLING_ACCOUNT_ID}/projects"
+
+  # Per-iteration synthesized locals (declare outside, assign inside)
+  local z_links_page=1
+  local z_links_page_token=""
+  local z_links_url=""
+  local z_tok_enc=""
+  local z_links_infix=""
+  local z_page_count=0
+  local z_index=0
+  local z_project_id=""
+  local z_enabled=""
+  local z_total_count=0
+
+  buc_info ""
+  printf "%-40s %s\n" "PROJECT_ID" "BILLING_ENABLED" || buc_die_now "Failed to print the billing link header"
+
+  while :; do
+    z_links_url="${z_links_url_base}"
+    if test -n "${z_links_page_token}"; then
+      z_tok_enc=$(rbuh_urlencode_capture "${z_links_page_token}") \
+        || buc_die_now "Failed to URL-encode Cloud Billing pageToken"
+      z_links_url="${z_links_url}?pageToken=${z_tok_enc}"
+    fi
+
+    z_links_infix="billing_links_${z_links_page}"
+    rbuh_json "GET" "${z_links_url}" "${zSECRET_token}" "${z_links_infix}" || buc_die_now "HTTP GET request failed (${z_links_infix})"
+    rbuh_require_ok "Cloud Billing billingAccounts.projects.list" "${z_links_infix}" || buc_die_now "Response check failed: Cloud Billing billingAccounts.projects.list"
+
+    z_page_count=$(rbuh_json_field_capture "${z_links_infix}" '.projectBillingInfo // [] | length') \
+      || buc_die_now "Failed to read the project count from ${z_links_infix}"
+
+    z_index=0
+    while test "${z_index}" -lt "${z_page_count}"; do
+      z_project_id=$(rbuh_json_field_capture "${z_links_infix}" ".projectBillingInfo[${z_index}].projectId") \
+        || buc_die_now "Failed to read projectId of link ${z_index} from ${z_links_infix}"
+      z_enabled=$(rbuh_json_field_capture "${z_links_infix}" ".projectBillingInfo[${z_index}].billingEnabled // false") \
+        || buc_die_now "Failed to read billingEnabled of ${z_project_id} from ${z_links_infix}"
+      printf "%-40s %s\n" "${z_project_id}" "${z_enabled}" || buc_die_now "Failed to print billing link row for ${z_project_id}"
+      z_total_count=$((z_total_count + 1))
+      z_index=$((z_index + 1))
+    done
+
+    local z_links_page_token_status=0
+    z_links_page_token=$(rbuh_json_field_capture "${z_links_infix}" '.nextPageToken') || z_links_page_token_status=$?
+    if test "${z_links_page_token_status}" -ne 0; then
+      test "${z_links_page_token}" = "${RBUH_refusal_absent}" \
+        || buc_die_now "Failed to read the next page token from ${z_links_infix}"
+      z_links_page_token=""
+    fi
+    test -n "${z_links_page_token}" || break
+    z_links_page=$((z_links_page + 1))
+  done
+
+  buc_info ""
+  buc_info "Projects linked to billingAccounts/${RBRP_BILLING_ACCOUNT_ID}: ${z_total_count}"
+}
+
+# The ask the leftovers door makes of the payor: which depots under this tree's
+# own cloud prefix still stand. The listing it rides searches everything the
+# payor's identity can see and exits 0 at zero, so neither its exit nor its
+# whole result is the answer: the facts it files under this prefix's own
+# subdirectory are read through zrbgp_depot_leftovers_read, and that reading's
+# status is this verb's.
+rbgp_depot_leftovers() {
+  zrbgp_sentinel
+
+  buc_doc_brief "Ask which depots under this tree's own cloud prefix still stand: 0 where none does, ${BUBG_BARRED_PSEPHOS} where one does"
+  buc_doc_shown || return 0
+
+  test -n "${RBRD_CLOUD_PREFIX:-}" \
+    || buc_die_now "${RBCC_rbrd_file} names no RBRD_CLOUD_PREFIX, so the ask cannot be scoped to this tree's own depots"
+
+  buc_step 'Authenticate as Payor'
+  local zSECRET_token
+  zSECRET_token=$(rbgp_authenticate_capture) || rbgp_authenticate_die "${zSECRET_token}"
+
+  buc_step 'Probe depot states and emit per-moniker fact files'
+  zrbgp_depot_state_emit "${zSECRET_token}"
+
+  buc_step "Read the depots under cloud prefix ${RBRD_CLOUD_PREFIX}"
+  local z_read_status=0
+  zrbgp_depot_leftovers_read "${BURD_OUTPUT_DIR}" "${RBRD_CLOUD_PREFIX}" || z_read_status=$?
+  return "${z_read_status}"
+}
+
+# zrbgp_depot_leftovers_read FACTS_ROOT CLOUD_PREFIX — the one reading of the
+# leftovers ask's answer: the depot facts zrbgp_depot_state_emit files under the
+# prefix's own subdirectory, the prefix with its structural trailing hyphen
+# removed. A depot in the complete state stands and is named; one in the
+# delete-requested state has been unmade, its deletion pending in Google's
+# retention, and does not stand. Returns BUBG_BARRED_PSEPHOS where any depot
+# stands and 0 where none does; a state it does not know dies, never guessed.
+zrbgp_depot_leftovers_read() {
+  zrbgp_sentinel
+
+  local -r z_root="${1:-}"
+  local -r z_prefix="${2:-}"
+  test -n "${z_root}"   || buc_die_now "zrbgp_depot_leftovers_read: the facts root is required"
+  test -n "${z_prefix}" || buc_die_now "zrbgp_depot_leftovers_read: the cloud prefix is required"
+  test -d "${z_root}"   || buc_die_now "zrbgp_depot_leftovers_read: no facts root at ${z_root}"
+
+  local -r z_dir="${z_root}/${z_prefix%-}"
+  local z_fact_path=""
+  local z_basename=""
+  local z_moniker=""
+  local z_project_fact_path=""
+  local z_project_id=""
+  local z_state=""
+  local z_standing=0
+
+  shopt -s nullglob
+  for z_fact_path in "${z_dir}"/*."${RBCC_fact_ext_depot}"; do
+    z_basename="${z_fact_path##*/}"
+    z_moniker="${z_basename%."${RBCC_fact_ext_depot}"}"
+    z_project_fact_path="${z_dir}/${z_moniker}.${RBCC_fact_ext_depot_project}"
+    z_state=$(<"${z_fact_path}") || buc_die_now "Failed to read: ${z_fact_path}"
+    test -f "${z_project_fact_path}" || buc_die_now "Missing depot-project fact file: ${z_project_fact_path}"
+    z_project_id=$(<"${z_project_fact_path}") || buc_die_now "Failed to read: ${z_project_fact_path}"
+    test -n "${z_project_id}" || buc_die_now "Empty project_id in fact file: ${z_project_fact_path}"
+    case "${z_state}" in
+      "${RBGP_DEPOT_STATE_COMPLETE}")
+        buc_warn "Depot stands: ${z_project_id}"
+        z_standing=$((z_standing + 1))
+        ;;
+      "${RBGP_DEPOT_STATE_DELETE_REQUESTED}")
+        buc_info "Depot ${RBCG_DEPOT_UNMAKE_PAST}, its deletion pending in Google's retention: ${z_project_id}"
+        ;;
+      *)
+        buc_die_now "Unrecognized depot state '${z_state}' in ${z_fact_path}"
+        ;;
+    esac
+  done
+  shopt -u nullglob
+
+  if test "${z_standing}" -ne 0; then
+    buc_warn "${z_standing} depot(s) stand under cloud prefix ${z_prefix}"
+    return "${BUBG_BARRED_PSEPHOS}"
+  fi
+  buc_info "No depot stands under cloud prefix ${z_prefix}"
+}
+
 rbgp_depot_info() {
   zrbgp_sentinel
 
@@ -3299,6 +3296,8 @@ rbgp_collate() {
   zSECRET_token=$(rbgp_authenticate_capture) || rbgp_authenticate_die "${zSECRET_token}"
 
   rbndb_check "${zSECRET_token}"
+
+  buc_success "Tripwire match: the local ${RBCC_rbrd_file} is the copy inscribed in ${RBDC_DEPOT_PROJECT_ID}'s registry"
 }
 
 # Require one (role, member) binding present in a captured IAM policy, or die
@@ -3596,7 +3595,7 @@ rbgp_brevet() {
   rbau_avow
   local zSECRET_token
   zSECRET_token=$(rbau_don_capture "${RBCC_mantle_governor}") \
-    || buc_die_now "Failed to don the governor mantle — avow if the ${RBCC_noun_sederunt} lapsed, or brevet this identity onto the governor mantle if admission is denied"
+    || rbau_don_die "${RBCC_mantle_governor}"
 
   zrbgp_brevet_core "${zSECRET_token}" "${z_mantle}" "${z_subject}"
 
@@ -3622,7 +3621,7 @@ rbgp_unseat() {
   rbau_avow
   local zSECRET_token
   zSECRET_token=$(rbau_don_capture "${RBCC_mantle_governor}") \
-    || buc_die_now "Failed to don the governor mantle — avow if the ${RBCC_noun_sederunt} lapsed, or brevet this identity onto the governor mantle if admission is denied"
+    || rbau_don_die "${RBCC_mantle_governor}"
 
   zrbgp_unseat_core "${zSECRET_token}" "${z_mantle}" "${z_subject}"
 
@@ -3645,7 +3644,7 @@ rbgp_attaint() {
   rbau_avow
   local zSECRET_token
   zSECRET_token=$(rbau_don_capture "${RBCC_mantle_governor}") \
-    || buc_die_now "Failed to don the governor mantle — avow if the ${RBCC_noun_sederunt} lapsed, or brevet this identity onto the governor mantle if admission is denied"
+    || rbau_don_die "${RBCC_mantle_governor}"
 
   zrbgp_attaint_core "${zSECRET_token}" "${z_subject}"
 
@@ -3663,7 +3662,7 @@ rbgp_rehearse() {
   rbau_avow
   local zSECRET_token
   zSECRET_token=$(rbau_don_capture "${RBCC_mantle_governor}") \
-    || buc_die_now "Failed to don the governor mantle — avow if the ${RBCC_noun_sederunt} lapsed, or brevet this identity onto the governor mantle if admission is denied"
+    || rbau_don_die "${RBCC_mantle_governor}"
 
   buc_step 'Rehearse the manor terrier (manor-wide muniment roll)'
   local -r z_muniments_file="${ZRBGP_PREFIX}rehearse_muniments.txt"

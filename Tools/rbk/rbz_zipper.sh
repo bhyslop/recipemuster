@@ -78,6 +78,7 @@ zrbz_kindle() {
   buz_enroll RBZ_LEVY_DEPOT             "rbw-dL"  "${z_mod}" "rbgp_depot_levy"   ""  "Provision GCP depot project"
   buz_enroll RBZ_UNMAKE_DEPOT           "rbw-dU"  "${z_mod}" "rbgp_depot_unmake"  "param1"  "Permanently remove a depot (operator supplies depot project ID)"
   buz_enroll RBZ_LIST_DEPOT             "rbw-dl"  "${z_mod}" "rbgp_depot_list"    ""  "List all active depots"
+  buz_enroll RBZ_LIST_BILLING_LINKS     "rbw-db"  "${z_mod}" "rbgp_billing_links" ""  "Lists the projects linked to the GCP Billing Account of the Payor Role and counts them, linking and unlinking none."
   buz_enroll RBZ_INFO_DEPOT             "rbw-di"  "${z_mod}" "rbgp_depot_info"    ""  "Run egress posture checks against the live depot's worker pools"
   buz_enroll RBZ_RECOGNOSCE_DEPOT       "rbw-dr"  "${z_mod}" "rbgp_depot_recognosce"  ""  "Recognosce a depot's founding — confirm mantle SAs, capability-sets, and AR audit config against live GCP"
   buz_enroll RBZ_ATTRIBUTION_DEPOT      "rbw-da"  "${z_mod}" "rbgp_attribution_trail" ""  "Print the depot's AR Data-Access attribution trail — recent audit entries naming the acting mantle SA and the human federate subject"
@@ -228,7 +229,7 @@ zrbz_kindle() {
   buz_group RBZ__GROUP_MARSHAL    "rbw-M"   "Marshal — Lifecycle"
   buz_enroll RBZ_MARSHAL_ZERO           "rbw-MZ"  "rblm_cli.sh" "rblm_zero"      "param1"  "Zero regime to blank template (args: the intended tree's basename)"
   buz_enroll RBZ_MARSHAL_FEIGN          "rbw-MF"  "rblm_cli.sh" "rblm_feign"     ""  "Feign a station on the probe branch — write shape-valid stand-ins over the lustrated site fields"
-  buz_enroll RBZ_MARSHAL_HARBINGER      "rbw-MH"  "rblm_cli.sh" "rblm_harbinger" ""  "Harbinger the cold-agent onboarding shakedown — stand up a guarded disposable clone of promoted public main and print the launch line and stranger prompt"
+  buz_enroll RBZ_MARSHAL_HARBINGER      "rbw-MH"  "rblm_cli.sh" "rblm_harbinger" ""  "Harbinger the cold-agent onboarding shakedown — stand up a guarded disposable clone of promoted public main and print the launch line and prompt"
 
   # Nameplate — cross-nameplate operations (rbw-n)
   buz_group RBZ__GROUP_NAMEPLATE  "rbw-n"   "Nameplate — Cross-nameplate operations"
@@ -305,6 +306,15 @@ zrbz_kindle() {
   buz_enroll RBZ_QUALIFY_FAST       "rbw-tq"   "${z_mod}" "rbq_fast"        ""        "Fast qualify: tabtargets, colophons, nameplate health"
   buz_enroll RBZ_QUALIFY_RELEASE    "rbw-tr"   "${z_mod}" "rbq_release"     ""        "Release qualify: + shellcheck, full test suite"
   buz_enroll RBZ_QUALIFY_SHELLCHECK "rbw-tl"   "${z_mod}" "rbq_shellcheck"  ""        "Shellcheck only: static analysis, no test suite"
+
+  # Voorloper — the two doors a fresh clone carries for a newcomer (rbw-v):
+  # prepare (UPPER: writes the station file, run before any station stands, so
+  # its tabtarget carries the no-log word) and leftovers (lower: reads, asking
+  # the payor alone and changing nothing).
+  buz_group RBZ__GROUP_VOORLOPER  "rbw-v"   "Voorloper — Doors that prepare a fresh clone for a newcomer and ask whether a depot under its cloud prefix still stands"
+  z_mod="rblm_cli.sh"
+  buz_enroll RBZ_VOORLOPER_PREPARE    "rbw-vP"  "${z_mod}" "rblm_voorloper_prepare"    ""  "Prepares a fresh clone for a newcomer: writes its ${BUBG_STATION_BASE} file, sets the fixed tincture, and validates the ${BUBG_STATION_BASE}."
+  buz_enroll RBZ_VOORLOPER_LEFTOVERS  "rbw-vl"  "${z_mod}" "rblm_voorloper_leftovers"  ""  "Asks, through this ${BUBG_STATION_POSSESSIVE} payor credential, whether any depot under this tree's cloud prefix still stands, answering by its exit: 0 where none stands, ${BUBG_BARRED_PSEPHOS} where one does, 1 where it could not ask."
 
   readonly ZRBZ_KINDLED=1
 }

@@ -75,9 +75,10 @@ echo "=== Building about container ==="
 echo "Platforms: ${PLATFORMS}"
 echo "Target: ${META_URI}"
 
-# Create buildx builder (inspect-or-create pattern)
+# Create buildx builder (inspect-or-create pattern), its builder image named
+# from the reliquary (RBr_p7c)
 docker buildx inspect rb-about-builder >/dev/null 2>&1 \
-  || docker buildx create --driver docker-container --name rb-about-builder
+  || docker buildx create --driver docker-container --driver-opt "image=${ZRBF_TOOL_BUILDKIT}" --name rb-about-builder
 docker buildx use rb-about-builder
 
 docker buildx build \

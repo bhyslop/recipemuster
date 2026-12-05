@@ -28,8 +28,9 @@
 # rbi_ld/<stamp> under the clean member tag :rbi_<tool>, and push. Author the
 # batch provenance envelope (members[] one per tool — the cardinality axis) and
 # stage it for step 02 (the :rbi_vouch artifact) and for the host capture-file via
-# /builder/outputs/output. Single-platform (linux/amd64) — tool images run as GCB
-# steps on amd64 workers; gcrane cp --platform linux/amd64 copies just the amd64
+# /builder/outputs/output. Single-platform (linux/amd64) — tool images run on amd64
+# workers, as GCB steps or as the container a step's buildx builder runs; gcrane cp
+# --platform linux/amd64 copies just the amd64
 # manifest registry->registry (daemonless — no docker daemon, no pull/tag/push).
 #
 # Package shape:  <host>/<path>/<LODES_ROOT>/<stamp>     (one package = one Lode)
@@ -47,14 +48,14 @@ PKG="${_RBGL_GAR_HOST}/${_RBGL_GAR_PATH}/${_RBGL_LODES_ROOT}/${STAMP}"
 echo "Lode package: ${PKG}"
 
 # Tool image cohort (short-name|upstream-ref) — the authoritative co-versioned set
-# for GCB step execution. gcloud,
-# docker, and gcrane are Google-hosted (gcr.io); the rest are third-party. gcrane
+# for GCB step execution, buildkit being the image every step's buildx builder runs.
+# gcloud, docker, and gcrane are Google-hosted (gcr.io); the rest are third-party. gcrane
 # rides the :debug variant so the resolved cohort member keeps the /busybox/sh shell
 # its capture steps need.
-# The cohort is the heredoc feeding the while-read loop at its `done`, below — this
-# step runs under /busybox/sh (gcrane:debug's only shell), which has no bash arrays,
-# so the cohort cannot be expressed as a bash `MANIFEST=( … )` array; a while-read
-# over a `|`-split heredoc is the POSIX form, matching rbgjl02's stamp loop.
+# The cohort is the word list of the `for SPEC in` loop below — this step runs
+# under /busybox/sh (gcrane:debug's only shell), which has no bash arrays, so the
+# cohort cannot be expressed as a bash `MANIFEST=( … )` array; a `for` over quoted
+# `|`-split words is the POSIX form.
 
 # Acquisition moment, attested once for the whole cohort.
 ACQUIRED_AT=$(date -u +%Y-%m-%dT%H:%M:%SZ)
@@ -109,6 +110,7 @@ for SPEC in \
   'alpine|docker.io/library/alpine:latest' \
   'syft|docker.io/anchore/syft:latest' \
   'binfmt|docker.io/tonistiigi/binfmt:latest' \
+  'buildkit|docker.io/moby/buildkit:buildx-stable-1' \
   'gcrane|gcr.io/go-containerregistry/gcrane:debug' \
 ; do
   NAME="${SPEC%%|*}"
@@ -122,8 +124,9 @@ for SPEC in \
   # gcrane cp copies registry->registry by digest, daemonless (no docker pull/tag/push).
   # --platform linux/amd64 flattens a multi-arch upstream to the SINGLE amd64 manifest.
   # This is conclave-ONLY and must not leak to other Lode kinds (bole/wsl keep full-
-  # fidelity capture): the reliquary cohort is consumed solely as GCB step images on
-  # amd64 workers, so the other platforms are dead bytes — and a full multi-arch index
+  # fidelity capture): the reliquary cohort is consumed solely on amd64 workers, as GCB
+  # step images or as the container a buildx builder runs, so the other platforms are
+  # dead bytes — and a full multi-arch index
   # makes the Lode package a parent-index/child-manifest web, where GAR refuses to
   # delete a child while its parent index exists (FAILED_PRECONDITION, "referenced by
   # parent manifests") and a single packages.delete removes nothing — banish then

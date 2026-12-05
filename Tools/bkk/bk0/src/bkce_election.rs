@@ -62,12 +62,13 @@
 //!   equivalent and was not.
 //!
 //!   AN EXACT STAMP MATCH BORROWS TOO LITTLE, and it fails the case this estate
-//!   makes constantly. A refit is a merge, and a merge commit stands on no trunk
-//!   line, so a refitted billet could never borrow again however identical its
-//!   tree — a rebuild demanded for a merge that moved nothing it measures.
+//!   makes constantly. Taking the trunk in is a merge, and a merge commit stands
+//!   on no trunk line, so a linked worktree that merged the trunk could never
+//!   borrow again however identical its tree — a rebuild demanded for a merge
+//!   that moved nothing it measures.
 //!
 //! Comparing the trees answers all three cases with one question: it survives a
-//! refit, a merge that moved nothing measured leaving the trees identical;
+//! trunk merge that moved nothing measured, leaving the trees identical;
 //! it refuses a seat forked behind a trunk that moved them; and it refuses a
 //! local edit, whoever made it and whatever line it stands on.
 //!
@@ -90,7 +91,7 @@
 //!
 //! A LINKED WORKTREE HAS TWO, and the election reads them both. The
 //! BORROW CANDIDATE joins onto the delivered root — the worktree's main worktree, which is the
-//! standing clone every work billet is added from, and whose binaries are what
+//! clone every linked worktree is added from, and whose binaries are what
 //! a seat borrows rather than rebuilding. The OWN RESIDENCE joins onto the work
 //! tree by the same join, and is what the seat's own converge writes. The own
 //! residence is asked the same content question, and a CURRENT OWN BUILD RUNS,
@@ -259,8 +260,8 @@ impl bkce_Geography {
 /// common git directory stand. A main worktree or a plain clone answers the same
 /// directory twice, which is self-geography. A linked worktree answers its own
 /// administrative directory and, as the common one, the main worktree's `.git`,
-/// whose parent is the delivered root — the estate stands every work billet up
-/// by a worktree add inside its sire's standing clone, so the tree a billet
+/// whose parent is the delivered root — every linked worktree is stood up
+/// by a worktree add inside its main worktree, so the tree a linked worktree
 /// borrows from and the tree it was added from are one fact by construction.
 ///
 /// NOTHING STATES THIS A SECOND TIME. No file, no variable and no walk of the
@@ -757,7 +758,7 @@ pub fn bkce_trunk(repository: &Path) -> Result<String, String> {
 
     if !recorded.status.success() {
         return Err(format!(
-            "{} records no head for the remote '{}', so the trunk counterpart cannot be named — \
+            "{} holds no head for the remote '{}', so the trunk counterpart cannot be named — \
              run: git -C {} remote set-head {} -a",
             repository.display(),
             BKCE_REMOTE,
@@ -938,10 +939,10 @@ pub fn bkce_elect(
     //
     // A PINNED COLLAR IS PINNED TO THE BLESSED RESIDENCE AND NOT TO THE SEAT'S
     // OWN, which is the whole of what pinning means under dispatch: a wrong
-    // vintage writing shared durable state writes corruption, and a billet-built
-    // engine is exactly the wrong vintage the pin exists to keep away from the
+    // vintage writing shared durable state writes corruption, and an engine built in
+    // a linked worktree is exactly the wrong vintage the pin exists to keep away from the
     // live store.
-    if spend == BKCE_SPEND_WRITER {
+    if bkce_pinned(collar) {
         return Ok(bkce_Verdict {
             elected: BKCE_ELECTED_PINNED,
             answers: Some(residence.clone()),
@@ -1259,7 +1260,7 @@ fn zbkce_quoted(line: &str) -> Option<String> {
 ///
 /// A SUITE ALWAYS ELECTS ITS OWN BUILD, and that is the true answer rather than
 /// a slot filled to keep the shape. The runner compiles a suite from the source
-/// the seat holds, so a billet's suite tests the billet's code and no suite is
+/// the seat holds, so a linked worktree's suite tests that worktree's code and no suite is
 /// ever borrowed; there is no standing artifact between the source and the
 /// verdict for a vintage question to be asked about. It reaches the same word the
 /// app arm reaches when a seat has outrun its binary, because it is the same
@@ -1306,6 +1307,17 @@ pub fn bkce_residence(root: &Path, collar: &bkcr_Collar) -> PathBuf {
         .join(collar.bkcr_field("BKRR_BYNAME"))
 }
 
+/// Whether a collar is pinned to the blessed residence: its spend class names a
+/// writer.
+///
+/// ONE HOME FOR THE PIN'S TEST. The election answers a pinned collar without
+/// asking a position, and the preflight must know which collars are pinned
+/// before any election is held — an absent residence is reported ahead of one —
+/// so the test the two share is stated here once rather than spelled twice.
+pub fn bkce_pinned(collar: &bkcr_Collar) -> bool {
+    collar.bkcr_field("BKRR_SPEND") == BKCE_SPEND_WRITER
+}
+
 /// The seat's own position: its newest first-parent commit touching an elected
 /// root.
 ///
@@ -1314,8 +1326,8 @@ pub fn bkce_residence(root: &Path, collar: &bkcr_Collar) -> PathBuf {
 /// position for every commit anywhere in the repository and call an artifact that
 /// did not change outrun.
 ///
-/// THE SEAT'S OWN LINE, never the trunk counterpart. A commit made at a billet
-/// never enters the landed walk `Tools/buk/bue_exergue.sh` takes, so a seat
+/// THE SEAT'S OWN LINE, never the trunk counterpart. A commit made at a linked
+/// worktree never enters the landed walk `Tools/buk/bue_exergue.sh` takes, so a seat
 /// judging itself by landings would sit still while its own source moved.
 ///
 /// The election's grammar is git's own — a directory reaches everything beneath
@@ -1441,7 +1453,7 @@ pub enum bkce_Scent {
     /// The standing set already names everything the derivation composed.
     Current,
     /// The set stood short and this seat is a linked worktree, so it was
-    /// rewritten at every home named; the door refuses, naming the notch.
+    /// rewritten at every home named; the door refuses, naming the commit it is owed.
     Rewritten {
         written: Vec<PathBuf>,
         added: Vec<String>,
@@ -1745,15 +1757,7 @@ pub fn bkce_scent(
 
     let mut files = record.files;
     for package in &packages {
-        files.push(if package.is_empty() {
-            ZBKCE_MANIFEST.to_string()
-        } else {
-            format!(
-                "{}/{}",
-                package,
-                ZBKCE_MANIFEST, //
-            )
-        });
+        files.push(zbkce_own_manifest(package));
     }
 
     let lockfile = crate_dir.join(ZBKCE_LOCKFILE);
@@ -1788,6 +1792,22 @@ pub fn bkce_scent(
 const ZBKCE_MANIFEST: &str = "Cargo.toml";
 const ZBKCE_LOCKFILE: &str = "Cargo.lock";
 
+/// A package's own manifest as git spells it: inside the package's directory,
+/// and bare at the repository's root for the root package, which the closure
+/// answers as the empty directory and a set carries as ".". Git's own listing
+/// never wears a leading "./", so a path asked with one would never match.
+fn zbkce_own_manifest(package: &str) -> String {
+    if package.is_empty() || package == "." {
+        ZBKCE_MANIFEST.to_string()
+    } else {
+        format!(
+            "{}/{}",
+            package,
+            ZBKCE_MANIFEST, //
+        )
+    }
+}
+
 /// Settle a derived set against the set standing at its homes: write nothing
 /// where it already stands current, write every home at a linked worktree, and
 /// write nothing anywhere else.
@@ -1798,8 +1818,10 @@ const ZBKCE_LOCKFILE: &str = "Cargo.lock";
 /// A UNION, AND A UNION PRUNED ONLY OF WHAT THE TREE NO LONGER HOLDS. A file
 /// compiled under one target alone appears in one station's record alone, so
 /// the standing set keeps what another station proved; a file git no longer
-/// tracks is read by no build anywhere, so it leaves, as a package directory
-/// that no longer stands does.
+/// tracks is read by no build anywhere, so it leaves, and a package leaves
+/// where git no longer tracks its own manifest, whatever directory still
+/// stands at its path: a crate moved after a build leaves its ignored build
+/// output standing where it was, and that directory is no package.
 ///
 /// `homes` is every place the set stands, the weaned copy first: the copy and
 /// its brood are written together, so the two never part.
@@ -1822,12 +1844,19 @@ pub fn bkce_settle(
     files.sort();
     files.dedup();
 
+    let manifests: Vec<String> = standing
+        .packages
+        .iter()
+        .map(|held| zbkce_own_manifest(held))
+        .collect();
+    let tracked = bkce_tracked(repository, &manifests)?;
+
     let mut packages: Vec<String> = derived.packages.clone();
     packages.extend(
         standing
             .packages
             .iter()
-            .filter(|held| repository.join(held).is_dir())
+            .filter(|held| tracked.contains(&zbkce_own_manifest(held)))
             .cloned(),
     );
     packages.sort();

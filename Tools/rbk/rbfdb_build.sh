@@ -131,7 +131,7 @@ zrbfdb_stitch_build_json() {
   # paths within a GAR repo are prefix-free, so the locator is used as-is.
   # Locator captures (z_image_locator_n) feed _RBGR_BASE_LOCATOR_n substitutions
   # for the in-pool preflight step — anchored slots get HEAD-checked, pass-through
-  # slots stay empty (preflight cannot reach upstream from the worker pool).
+  # slots stay empty (the preflight checks only what the depot's registry holds).
   local -r z_gar_repo_base="${RBGD_GAR_LOCATION}${RBGC_GAR_HOST_SUFFIX}/${RBGD_GAR_PROJECT_ID}/${RBDC_GAR_REPOSITORY}"
   local z_image_ref_1="" z_image_ref_2="" z_image_ref_3=""
   local z_image_locator_1="" z_image_locator_2="" z_image_locator_3=""
@@ -284,6 +284,7 @@ zrbfdb_stitch_build_json() {
   local z_accumulator_file="${ZRBFD0_STITCH_PREFIX}steps.json"
 
   case "${z_rbfc_tool_binfmt}" in *[\&\\]*) buc_die_now "Binfmt tool image ref carries & or backslash: ${z_rbfc_tool_binfmt}" ;; esac
+  case "${z_rbfc_tool_buildkit}" in *[\&\\]*) buc_die_now "Buildkit tool image ref carries & or backslash: ${z_rbfc_tool_buildkit}" ;; esac
   case "${z_build_strategy}" in *[\&\\]*) buc_die_now "Build strategy carries & or backslash: ${z_build_strategy}" ;; esac
 
   buc_log_args "Initializing empty steps array"
@@ -306,6 +307,7 @@ zrbfdb_stitch_build_json() {
 
     buc_log_args "Baking pinned image refs and build strategy into script text"
     z_body="${z_body//\$\{ZRBF_TOOL_BINFMT\}/${z_rbfc_tool_binfmt}}"
+    z_body="${z_body//\$\{ZRBF_TOOL_BUILDKIT\}/${z_rbfc_tool_buildkit}}"
     z_body="${z_body//\$\{ZRBF_BUILD_STRATEGY\}/${z_build_strategy}}"
 
     case "${z_entrypoint}" in
@@ -661,7 +663,7 @@ rbfdb_build() {
   buc_step "Authenticating as Director"
   local zSECRET_token=""
   zSECRET_token=$(rbau_token_capture "${RBCC_mantle_director}") \
-    || buc_die_now "Failed to get Director OAuth token"
+    || rbau_don_die "${RBCC_mantle_director}"
 
   # Quota preflight -- warn if insufficient capacity
   zrbfdb_quota_preflight "${zSECRET_token}"

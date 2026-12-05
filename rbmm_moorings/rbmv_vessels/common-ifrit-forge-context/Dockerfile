@@ -1,9 +1,9 @@
 # Ifrit forge — pre-stages apt packages and warms cargo dependency cache
 #
 # Build-time fixture, not a runtime vessel. The forge image is conjured
-# tethered, then enshrined into GAR as a base for the airgap ifrit build.
-# By pre-staging all apt packages and compiled Rust dependencies, the
-# airgap build needs zero network access — only project source compiles.
+# tethered, ordained into GAR as a base for the airgap ifrit build.
+# By pre-staging all apt packages and compiled Rust dependencies, it leaves
+# the airgap build nothing to install or fetch — only project source compiles.
 #
 # Build context: rbmv_vessels/common-ifrit-forge-context/
 # Cargo.toml + Cargo.lock must stay in sync with common-ifrit-context/.

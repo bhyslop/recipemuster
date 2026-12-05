@@ -9,13 +9,13 @@ A small team can stand up a hardened build pipeline and a sandboxed runtime with
 
 It extends a container's control to its two edges:
 
-- **[Foundry](#Foundry)**: *where images come from.* Orchestrates Google Cloud Build to produce multiplatform images (x86 + ARM) with verifiable [SLSA provenance](#Provenance), serves them from a role-managed private cloud registry, and can build [egress-locked](#BuildIsolation) so a compromised build step cannot phone home.
+- **[Foundry](#Foundry)**: *where images come from.* Orchestrates Google Cloud Build to produce multiplatform images (x86 + ARM) with verifiable [SLSA provenance](#Provenance), serves them from a role-managed private cloud registry, and can build on the [airgap](#Airgap) pool, from which none of the addresses outside Google asked of it answered when measured, though Google's own services did (see [build isolation](#BuildIsolation)).
 - **[Crucible](#Crucible)**: *what images can reach.* Runs untrusted containers, even images pulled unmodified "in the wild", behind enforced network isolation: DNS and IP filtering that a compromised workload cannot bypass.
 
 The two compose, but neither requires the other.
 
 > [!IMPORTANT]
-> **Early-stage project. Security review is welcome in both domains.** The [foundry's](#Foundry) egress-locked Cloud Build configuration (including the [SLSA](#Provenance) attestation chain, [build isolation](#BuildIsolation), and digest-pinned toolchains) has not yet had broad independent review.
+> **Early-stage project. Security review is welcome in both domains.** The [foundry's](#Foundry) Cloud Build configuration (including the [SLSA](#Provenance) attestation chain, [build isolation](#BuildIsolation), and digest-pinned toolchains) has not yet had broad independent review.
 > The [crucible](#Crucible) runtime containment, a multi-container apparatus where the workload runs unprivileged in a network namespace it does not control, has also not had broad review, particularly the network isolation rules, privileged namespace setup, and egress enforcement.
 > If you evaluate or deploy this, you are contributing to its hardening.
 > Security-focused contributors and responsible disclosure are especially valued.
@@ -52,10 +52,14 @@ Every operation is launched through a [tabtarget](#Tabtarget), a shell script in
 The critical property: tab completion finds the command you want.
 Type `tt/rbw-<TAB>` and the shell narrows to all [Recipe Bottle](#RecipeBottle) operations; type `tt/rbw-f<TAB>` to see just the [foundry](#Foundry) build and [hallmark](#Hallmark) commands.
 Each [tabtarget](#Tabtarget) is named `{colophon}.{frontispiece}[.{imprint}].sh`: the colophon routes to the right module, the frontispiece tells you what it does, and an optional imprint names the target it acts on.
+Each [tabtarget](#Tabtarget) moves to the root of your clone before it runs, so it runs alike from any directory, and resolves the paths it reads from that root, your [station](#Station) file beside the clone among them.
+The plain commands the onboarding tracks give, and any file path you hand a [tabtarget](#Tabtarget), are written from that root too, so run everything from the root of your clone, as `tt/...`.
 
 <a id="Log"></a>A [tabtarget](#Tabtarget) that logs writes three [log](#Log) files to the directory named by `BURS_LOG_DIR` in your [BURS](#BURS) station file: a stable-name file overwritten by every dispatch, a per-command file overwritten by the next run of the same command (tools like SlickEdit sense diffs between executions), and a timestamped historical file that is never overwritten, the one to read.
-Disk space is cheap, so commands log by default and the diagnostic evidence is there when something fails; a command handling secrets, or one that runs before a station file stands, does not.
-Handbooks don't [log](#Log); teaching output is ephemeral.
+Disk space is cheap, so commands keep a [log](#Log) by default and the diagnostic evidence is there when something fails.
+A few commands are marked to keep no [log](#Log), each for its own reason: those that can run before a [station](#Station) file stands, the install that ingests the client secret file, the SSH door that needs its terminal, and the [nameplate](#Nameplate) listing, held not worth a [log](#Log).
+A command that handles a secret and bears no mark keeps a [log](#Log).
+The onboarding tracks keep none, their teaching output being ephemeral; the guides `rbw-gPO`, `rbw-gPE`, `rbw-gPF` and `rbw-gPQ` do.
 
 <a id="Transcript"></a>A [transcript](#Transcript) is a single file capturing key decision points and state transitions within a [tabtarget's](#Tabtarget) execution.
 Where [logs](#Log) preserve full terminal output, a [transcript](#Transcript) records the structured progress of sophisticated orchestration commands; it is the first thing to read when debugging a multi-step failure.
@@ -80,7 +84,7 @@ Three vessel modes determine how images enter the [depot](#Depot): conjure (buil
 Peer to [crucible](#Crucible), which handles local runtime containment.
 
 The [foundry](#Foundry) orchestrates Google Cloud Build to produce container images with [SLSA](#Provenance) attestation, software bills of material, multi-architecture builds, and digest-pinned toolchains, so every image has a verifiable origin story.
-Builds can run [egress-locked](#BuildIsolation), and every build draws its base images from copies captured into a project-owned [depot](#Depot) registry: a fixed, self-contained supply chain independent of third-party registry availability.
+Builds can run on the [airgap](#Airgap) pool (see [build isolation](#BuildIsolation)), and a build there draws every base image from a copy captured into the project-owned [depot](#Depot) registry, the preflight refusing a base the registry holds no copy of.
 
 ### Depot
 
@@ -90,10 +94,24 @@ Each [depot](#Depot) operates as an independent supply-chain boundary with its o
 
 Each [depot](#Depot) supports two build egress profiles:
 
-- <a id="Tethered"></a>**[Tethered](#Tethered)**: build egress mode allowing public internet access during Cloud Build, for build steps that fetch what they need from the internet. [Tethered](#Tethered) builds still take their base images from [lodes](#Lode) in the [depot's](#Depot) registry. They are simpler to write for, but depend on the internet at build time.
-- <a id="Airgap"></a>**[Airgap](#Airgap)**: build egress mode with no public internet access during Cloud Build.
-  [Airgap](#Airgap) builds draw everything from [lodes](#Lode) in the [depot's](#Depot) registry, so they are fully self-contained and independent of upstream availability.
-  See [Build Isolation](#BuildIsolation) for the security rationale behind these profiles.
+<a id="Tethered"></a>**Tethered**
+
+The build worker pool of a [depot](#Depot) whose configuration carries no egress option, and the build egress mode a [vessel](#Vessel) names to build there.
+Google states that a private pool configured without that option has public egress enabled ([Cloud Build: private pool config file schema](https://docs.cloud.google.com/build/docs/private-pools/private-pool-config-file-schema)).
+A build there can fetch from the internet as well as from the depot's registry: a base image comes from a [lode](#Lode) where its [vessel](#Vessel) anchors one, and from its upstream registry at build time where the anchor stands empty.
+Every capture of a [lode](#Lode) runs here.
+What a build on this pool can reach has not been measured.
+
+<a id="Airgap"></a>**Airgap**
+
+The build worker pool of a [depot](#Depot) whose configuration sets `egressOption` to `NO_PUBLIC_EGRESS`, and the build egress mode a [vessel](#Vessel) names to build there.
+Google states that the setting removes the pool's access to the public internet ([Cloud Build: private pools in a private network](https://docs.cloud.google.com/build/docs/private-pools/use-in-private-network)), and its pages name no Google service the pool still reaches.
+Measured on one depot's pool, none of the addresses outside Google asked of it answered, Docker Hub's own registry among them, while these addresses Google fronts did: its storage, its APIs, its registries, names under its Cloud Run, App Engine and Cloud Functions domains, and its mirror of Docker Hub, which served an image manifest over plain HTTPS.
+In the same measurement a build step there read a public object from another owner's bucket, and so did a `RUN` instruction of a Dockerfile built there.
+Not known: whether data can be written out through a Google service, and by which road the pool reaches Google.
+Every [vouch](#Vouch) runs here, and so does each [ordain](#Ordain) whose [vessel](#Vessel) names it.
+
+See [Build Isolation](#BuildIsolation) for what each profile keeps out and what it does not.
 
 ### Manor
 
@@ -164,7 +182,7 @@ The [payor](#Payor) begins by [establishing](#Establish) a GCP project and OAuth
 With [payor](#Payor) credentials in place, the [payor](#Payor) [instaurates](#Instaurate) the [manor's](#Manor) identity substrate, [affiances](#Affiance) an external identity provider as a [foedus](#Foedus), then [levies](#Levy) a [depot](#Depot) and raises its three [mantle](#Mantle) service accounts.
 The [payor's](#Payor) last founding act is to [gird](#Gird) the first [governor](#Governor), seating a federated [citizen](#Citizen) in the governor mantle.
 
-Before the first build can run, the [depot](#Depot) needs its supply-chain infrastructure in place: upstream base images and the cohort of builder tool images must be [captured](#Capture) into the registry as [lodes](#Lode).
+Before the first build can run, the [depot](#Depot) needs its supply-chain infrastructure in place: the cohort of builder tool images must be [captured](#Capture) into the registry as a [lode](#Lode), and an upstream base image must be [captured](#Capture) too before a build on the [airgap](#Airgap) pool can take it.
 
 #### Admission and Access
 
@@ -188,7 +206,7 @@ The [retriever](#Retriever) [summons](#Summon) a [hallmark's](#Hallmark) images 
 - [SLSA provenance](#Provenance) attestation and verification
 - [Software Bills of Material (SBOM)](#SBOM) for every build
 - Build metadata (the [SBOM](#SBOM), the build info and the build recipe) kept in an [about](#About) artifact beside the image
-- Upstream base images [captured](#Capture) into the [depot's](#Depot) registry as [lodes](#Lode), so builds do not depend on third-party registry availability at build time
+- Upstream base images [captured](#Capture) into the [depot's](#Depot) registry as [lodes](#Lode), so a build whose [vessel](#Vessel) anchors one does not depend on a third-party registry for its base
 - `gcloud` never runs on the [station](#Station): REST calls via `curl` and `jq` drive all remote operations, and the Google-supplied `gcloud` binary is confined to Cloud Build step containers on the server side
 
 Each build's source context is packaged as a [pouch](#Pouch), the security boundary between the [station](#Station) and build infrastructure.
@@ -361,22 +379,28 @@ The [plumb](#Plumb) command surfaces [SBOM](#SBOM) contents: the full view shows
 
 ## <a id="BuildIsolation"></a>Appendix: Build Isolation
 
-[Recipe Bottle](#RecipeBottle) supports two build egress profiles, [tethered](#Tethered) and [airgap](#Airgap), that determine whether a Cloud Build job can reach the public internet.
-The distinction is not primarily about availability; it is a security boundary that controls what can enter and exit the build environment.
+[Recipe Bottle](#RecipeBottle) supports two build egress profiles, [tethered](#Tethered) and [airgap](#Airgap), each a worker pool of the [depot](#Depot).
+The [airgap](#Airgap) pool carries the one setting Google offers to remove a private pool's access to the public internet ([Cloud Build: private pools in a private network](https://docs.cloud.google.com/build/docs/private-pools/use-in-private-network)).
+That setting is the whole of the boundary: it shuts the public internet, and leaves Google's own services open.
 
-**What [airgap](#Airgap) protects: exfiltration and supply chain injection.** If a compromised dependency, build plugin, or Dockerfile instruction executes during your build, an [airgapped](#Airgap) build cannot phone home: it cannot transmit source code, secrets, or intermediate artifacts to an external endpoint, and it cannot silently fetch malicious payloads.
-This is defense-in-depth for proprietary code: even if a build step is compromised, the network is not available as an exfiltration channel.
+**What the [airgap](#Airgap) pool keeps out, and what it does not.** Measured on one depot's pool, none of the addresses outside Google asked of it answered, Docker Hub's own registry among them.
+Addresses Google fronts did answer: its storage, its APIs, its registries, names under its Cloud Run, App Engine and Cloud Functions domains, and its mirror of Docker Hub.
+A build step there read a public object from another owner's bucket, and so did a `RUN` instruction of a Dockerfile built there; Google's storage answered a request carrying data toward a bucket that does not exist with its own `NoSuchBucket` error.
+Whether data can be written out through a Google service is not known: no write to a bucket outside the [depot](#Depot) was tried.
+Google names the service perimeter, not the pool's setting, as the guard against data exfiltration ([Cloud Build: private pools in a private network](https://docs.cloud.google.com/build/docs/private-pools/use-in-private-network)), and [Recipe Bottle](#RecipeBottle) builds no perimeter (see [VPC Service Controls](#VpcServiceControls)).
 
-**The curated gate principle.** [Airgap](#Airgap) does not mean "nothing external." It means all external content enters through a single auditable gate ([lode](#Lode) [capture](#Capture)) rather than ad-hoc network fetches during build.
-The attack surface collapses from "any URL a Dockerfile mentions" to "the specific digests the [director](#Director) [captured](#Capture)."
-Builder tool images enter through the same gate: [captured](#Capture) as a co-versioned [lode](#Lode) and pinned by digest for all subsequent builds.
+**What enters a build, and by what road.** A build on the [airgap](#Airgap) pool takes its images from the [depot](#Depot): when measured, every step image, the build context and the base of an airgap build came from the [depot's](#Depot) registry, and a container builder created from a copy held there started on the pool.
+Builder tool images are [captured](#Capture) as a co-versioned [lode](#Lode), the [reliquary](#Reliquary), and pinned by digest for every later build, the container builder among them.
+That is a rule of [Recipe Bottle's](#RecipeBottle) own steps, not of the pool.
+The worker starts each build holding images Google placed there, and Cloud Build checks Google's mirror for an image asked for by its Docker Hub name ([Artifact Registry: cached Docker Hub images](https://docs.cloud.google.com/artifact-registry/docs/pull-cached-dockerhub-images)).
+When measured, such an image came in through the worker's Docker daemon whenever the mirror held it, and that pull left no audit entry in the [depot's](#Depot) registry; inside a container builder the same name was asked of Docker Hub directly, and failed.
 
-**What [airgap](#Airgap) does not protect: the base image contents.** Base images like `debian-slim` were themselves built with full internet access: `apt-get install` already ran inside them.
-The [airgap](#Airgap) protects *your* build steps on top of those bases, not the base image contents themselves.
+**What the [airgap](#Airgap) pool does not govern: the base image contents.** Base images like `debian-slim` were themselves built with full internet access: `apt-get install` already ran inside them.
+The pool's setting governs what *your* build steps can reach, never what the base images hold.
 Base images are vetted separately: digest-pinned at [capture](#Capture) time and held as [lodes](#Lode) in the [depot's](#Depot) registry.
-A [tethered](#Tethered) build of the base image followed by an [airgapped](#Airgap) build of your application is the expected pattern: the base image is a known input, and your proprietary layers are the protected output.
+A [tethered](#Tethered) build of the base image followed by a build of your application on the [airgap](#Airgap) pool is the expected pattern: the base image is a known input, captured before your own layers are built.
 
-**Regulatory alignment.** No framework mandates build-time network blocking by name, but egress-locked builds are the simplest way to evidence several common controls: FedRAMP CM-7 (least functionality) and SC-7 (boundary protection), SOC 2 CC6.1 (logical access) and CC8.1 (change management), and SLSA Level 3's hermetic build requirement.
+**Regulatory alignment.** Whether a build on the [airgap](#Airgap) pool evidences any framework's control (FedRAMP, SOC 2, SLSA) is not known: no assessment has been made.
 
 ## <a id="EventualConsistency"></a>Appendix: Eventual Consistency and the Missing Completion Contract
 
@@ -428,7 +452,7 @@ The following features are not yet implemented but are under consideration:
 - <a id="AwsNativeBuilder"></a>**[AWS-Native Builder](#AwsNativeBuilder)** - A second [foundry](#Foundry) realized on AWS, with CodeBuild and ECR standing where Cloud Build and Artifact Registry stand today and the same roles and admission verbs on AWS primitives; variations from the Google backend are expected, build provenance among them.
 - <a id="CrucibleConduit"></a>**[Crucible Conduit for Cloud Services](#CrucibleConduit)** - An encrypted tunnel, its local end a dedicated vessel rather than the [sentry](#Sentry), that lets [bottles](#Bottle) reach cloud AI services (AWS Bedrock, Vertex AI, Azure OpenAI) without listing floating cloud IP ranges in the CIDR allowlist.
 - <a id="BottleCredentialCustody"></a>**[Bottle Credential Custody](#BottleCredentialCustody)** - Move the service secrets a [bottle](#Bottle) workload uses (cloud API keys, IAM keys, SSH keys) off the [station](#Station) and into the [bottle](#Bottle) itself, so a compromised [station](#Station), holding only permission to [charge](#Charge), cannot leak them.
-- <a id="VpcServiceControls"></a>**[VPC Service Controls](#VpcServiceControls)** - Google Cloud security perimeters that prevent data from being copied out of a project even if an attacker holds valid credentials.
+- <a id="VpcServiceControls"></a>**[VPC Service Controls](#VpcServiceControls)** - A Google Cloud service perimeter around the [depot](#Depot) project, which Google names as the guard against data exfiltration ([Cloud Build: private pools in a private network](https://docs.cloud.google.com/build/docs/private-pools/use-in-private-network)); Google's mirror of Docker Hub stands outside a perimeter unless an egress rule opens it ([Artifact Registry: securing with VPC Service Controls](https://docs.cloud.google.com/artifact-registry/docs/securing-with-vpc-sc)). [Recipe Bottle](#RecipeBottle) builds none today.
 - <a id="CosignSigning"></a>**[Cosign Container Signing](#CosignSigning)** - Cryptographic image signatures independent of registry trust.
 - <a id="CdnAwareIpGating"></a>**[CDN-Aware IP Gating](#CdnAwareIpGating)** - Precise IP-level gating for allowed domains served by shared CDN address ranges (e.g. Cloudflare), where the [sentry's](#Sentry) CIDR allowlist is necessarily coarse.
 - <a id="PodmanSupport"></a>**[Podman Support](#PodmanSupport)** - Podman as an alternative container runtime to Docker.
@@ -483,14 +507,14 @@ The annotated tree below maps its files to the concepts defined above.
 | `        │   └── rbrv.env` | [RBRV](#RBRV): [conjure](#Conjure) mode |
 | `        ├── common-ifrit-context/` | Shared [ifrit](#Ifrit) build context (tether + airgap variants) |
 | `        │   ├── Dockerfile.tether` | Rust binary + network attack tools (tether build) |
-| `        │   ├── Dockerfile.airgap` | Same image built `FROM` the forge ([airgap](#Airgap) build, no upstream pull) |
+| `        │   ├── Dockerfile.airgap` | Same image built `FROM` the forge's [hallmark](#Hallmark) in the [depot](#Depot) ([airgap](#Airgap) build) |
 | `        │   ├── Cargo.toml` | Ifrit crate manifest |
 | `        │   └── src/` | [Ifrit](#Ifrit) attack-binary source |
 | `        ├── common-ifrit-forge-context/` | Build context for the [ifrit](#Ifrit) forge: warms cargo cache + pre-stages apt deps |
 | `        │   └── Dockerfile` | Forge image; consumed by `Dockerfile.airgap` as its base |
 | `        ├── rbev_bottle_ifrit_tether/` | [Conjure](#Conjure) (tether): [ifrit](#Ifrit) attack binary |
 | `        │   └── rbrv.env` | [RBRV](#RBRV): [conjure](#Conjure) mode, tether egress |
-| `        ├── rbev_bottle_ifrit_airgap/` | [Conjure](#Conjure) (airgap): [ifrit](#Ifrit) attack binary, [ordained](#Ordain) without upstream pull |
+| `        ├── rbev_bottle_ifrit_airgap/` | [Conjure](#Conjure) (airgap): [ifrit](#Ifrit) attack binary, [ordained](#Ordain) `FROM` the forge's [hallmark](#Hallmark) |
 | `        │   └── rbrv.env` | [RBRV](#RBRV): [conjure](#Conjure) mode, airgap egress |
 | `        ├── rbev_bottle_ifrit_forge/` | [Conjure](#Conjure) (tether): build-time forge fixture for the airgap [ifrit](#Ifrit) |
 | `        │   └── rbrv.env` | [RBRV](#RBRV): [conjure](#Conjure) mode, tether egress |
@@ -514,12 +538,7 @@ Licensed under the Apache License, Version 2.0.
 
 ## Glossary
 
-Every term this page defines, in alphabetical order.
-
-<a id="About"></a>**About**
-
-The artifact beside a [hallmark](#Hallmark) image that holds its build metadata: a per-platform [software bill of materials](#SBOM), the build info and the build recipe.
-Every [ordain](#Ordain) produces an [about](#About) alongside the image.
+Recipe Bottle's own terms, in alphabetical order.
 
 <a id="Abjure"></a>**Abjure**
 
@@ -527,10 +546,30 @@ Remove a [hallmark's](#Hallmark) artifacts from the [depot's](#Depot) registry, 
 [Abjuring](#Abjure) is the reverse of [ordaining](#Ordain): it formally renounces a build instance.
 The [director](#Director) [abjures](#Abjure) [hallmarks](#Hallmark) that are superseded, broken, or no longer needed.
 
+<a id="About"></a>**About**
+
+The artifact beside a [hallmark](#Hallmark) image that holds its build metadata: a per-platform [software bill of materials](#SBOM), the build info and the build recipe.
+Every [ordain](#Ordain) produces an [about](#About) alongside the image.
+
 <a id="Affiance"></a>**Affiance**
 
 Betroth the [manor](#Manor) to an external identity provider by seating a [foedus](#Foedus): a provider with its attribute mapping under the [manor's](#Manor) standing workforce pool.
 A [payor](#Payor) ceremony with founding gravity, run once per [foedus](#Foedus); the pool it hangs under must already stand ([instaurate](#Instaurate)), and it is the trust every federated sign-in through that provider depends on.
+
+**[Airgap](#Airgap)**: the [depot](#Depot) build pool set to `NO_PUBLIC_EGRESS`.
+Defined under [depot](#Depot), with the two build egress profiles it supports.
+
+<a id="StaleDeleteRead"></a>**"Already Exists" After a Delete**
+
+An operation that fails with "already exists" immediately after you deleted a same-named service account is almost always GCP's [post-delete read flap](#EventualConsistency), not leftover local state.
+Wait a few seconds and retry rather than hunting for a stale resource.
+A deleted [depot](#Depot) project is another matter: it stands in a thirty-day pending deletion, so choose a new depot moniker rather than wait.
+
+<a id="Annex"></a>**Annex**
+
+Mirror an upstream image pinned by digest.
+[Annexing](#Annex) captures an external image at a specific digest into the [depot's](#Depot) registry.
+Trust is established through digest-pin verification rather than build [provenance](#Provenance).
 
 <a id="Anoint"></a>**Anoint**
 
@@ -567,12 +606,6 @@ A cloud operation finding no live [sederunt](#Sederunt) never signs in on its ow
 
 Delete a whole [lode](#Lode) from the registry.
 
-<a id="Annex"></a>**Annex**
-
-Mirror an upstream image pinned by digest.
-[Annexing](#Annex) captures an external image at a specific digest into the [depot's](#Depot) registry.
-Trust is established through digest-pin verification rather than build [provenance](#Provenance).
-
 <a id="Bottle"></a>**Bottle**
 
 Your workload container in a [crucible](#Crucible), running unmodified with no network path but through the [sentry](#Sentry).
@@ -596,6 +629,9 @@ One [station's](#Station) own configuration, not in git: its log directory and l
 
 Mirror an upstream artifact into your [depot's](#Depot) registry as a [lode](#Lode), so builds draw from project-owned copies rather than depending on third-party registry availability at build time.
 Each artifact kind (base image, builder toolset, OS substrate, VM disk image) has its own capture operation, but every capture produces the same thing: a [lode](#Lode) with a provenance record, named by its [touchmark](#Touchmark).
+
+**[ccyolo](#ccyolo)**: the Claude Code sandbox.
+Defined under Reference Nameplates, among the shipped [nameplate](#Nameplate) set.
 
 <a id="Census"></a>**Census**
 
@@ -678,6 +714,9 @@ Read-only: never opens a [sederunt](#Sederunt), never prompts, touches no networ
 Guided setup of a new [manor](#Manor). It creates the [manor's](#Manor) GCP project, its billing account link, the OAuth consent screen and the OAuth client through the Google Cloud Console.
 [Establishing](#Establish) walks the [payor](#Payor) through the manual prerequisites before any automated operations can run.
 
+**[fdkyclk](#fdkyclk)**: the Keycloak synthetic-federation test identity provider.
+Defined under Reference Nameplates, among the shipped [nameplate](#Nameplate) set.
+
 <a id="Feoff"></a>**Feoff**
 
 Elect a [conjure](#Conjure) [vessel's](#Vessel) base-image anchor from an [ensconced](#Ensconce) [lode](#Lode) [touchmark](#Touchmark).
@@ -688,6 +727,9 @@ The ceremony is [ensconce](#Ensconce), [feoff](#Feoff), commit, [ordain](#Ordain
 One standing trust between the [manor](#Manor) and an identity provider: a provider seated under the [manor's](#Manor) one workforce pool, with the attribute mapping that names trusted principals.
 Each [foedus](#Foedus) is configured in its own federation [regime](#Regime) file ([RBRF](#RBRF)) in the foedera library, and the repository selects the active one; several foedera can stand under the same pool at once.
 Founded by [affiance](#Affiance), dissolved by [jilt](#Jilt).
+
+**[Foundry](#Foundry)**: Recipe Bottle's remote build orchestration system.
+Defined under its own heading, with [depot](#Depot), [vessel](#Vessel) and [hallmark](#Hallmark) beneath it.
 
 <a id="Gird"></a>**Gird**
 
@@ -785,6 +827,9 @@ Record a fresh [hallmark](#Hallmark) into a [nameplate's](#Nameplate) [sentry](#
 The chain's terminus (in the joiner's sense, the joint that closes a frame): what [charge](#Charge) consumes is exactly what was [mitred](#Mitre) and committed.
 [Kludge](#Kludge) composes a [mitre](#Mitre) automatically; after a cloud [ordain](#Ordain), the new [hallmark](#Hallmark) is [mitred](#Mitre) explicitly.
 
+**[moriah](#moriah)**: the adversarial testing [nameplate](#Nameplate) for the airgap supply chain.
+Defined under Reference Nameplates, among the shipped [nameplate](#Nameplate) set.
+
 <a id="Muniment"></a>**Muniment**
 
 One [terrier](#Terrier) entry: the record that a given [citizen](#Citizen) holds a given [mantle](#Mantle) (in the old sense, a deed kept as proof of a right).
@@ -793,6 +838,9 @@ A muniment names a holding, not a secret; with no keys minted, there is nothing 
 <a id="Nameplate"></a>**Nameplate**
 
 The configuration that ties a [sentry](#Sentry) and a [bottle](#Bottle) together into one runnable [crucible](#Crucible), named by its moniker.
+
+**[nineveh](#nineveh)**: a Kroki diagram render server.
+Defined under Reference Nameplates, among the shipped [nameplate](#Nameplate) set.
 
 <a id="Novate"></a>**Novate**
 
@@ -823,6 +871,9 @@ The privileged container that prepares the network namespace the [bottle](#Bottl
 Inspect an artifact's [provenance](#Provenance): [SBOM](#SBOM), build info, and [vouch](#Vouch) results.
 [Plumbing](#Plumb) provides full transparency into how an image was built and what it contains.
 Two views are available: full ([SBOM](#SBOM), build info, Dockerfile) and compact (trust-posture summary).
+
+**[pluml](#pluml)**: a PlantUML diagram server.
+Defined under Reference Nameplates, among the shipped [nameplate](#Nameplate) set.
 
 <a id="Pouch"></a>**Pouch**
 
@@ -934,16 +985,13 @@ The security container that enforces a [crucible's](#Crucible) network policy wi
 
 One named escape attempt in the [ifrit's](#Ifrit) repertoire: a single attack vector, carried through end to end, returning its own verdict on whether the [sentry's](#Sentry) containment held.
 
+**[srjcl](#srjcl)**: a Jupyter notebook server.
+Defined under Reference Nameplates, among the shipped [nameplate](#Nameplate) set.
+
 <a id="Station"></a>**Station**
 
 The machine you run Recipe Bottle's commands on, described by its [BURS](#BURS) station file.
 Any machine carrying a station file is a station; the one you type on is the usual case.
-
-<a id="StaleDeleteRead"></a>**"Already Exists" After a Delete**
-
-An operation that fails with "already exists" immediately after you deleted a same-named service account is almost always GCP's [post-delete read flap](#EventualConsistency), not leftover local state.
-Wait a few seconds and retry rather than hunting for a stale resource.
-A deleted [depot](#Depot) project is another matter: it stands in a thirty-day pending deletion, so choose a new depot moniker rather than wait.
 
 <a id="Summon"></a>**Summon**
 
@@ -953,6 +1001,9 @@ The [retriever](#Retriever) [summons](#Summon) each artifact the [hallmark](#Hal
 <a id="Tabtarget"></a>**Tabtarget**
 
 A shell script in `tt/` that launches one operation, named so that tab completion finds the command you want.
+
+**[tadmor](#tadmor)**: the adversarial testing [nameplate](#Nameplate) for daily iteration.
+Defined under Reference Nameplates, among the shipped [nameplate](#Nameplate) set.
 
 <a id="Tally"></a>**Tally**
 
@@ -964,6 +1015,9 @@ It is a [retriever](#Retriever) operation.
 
 The [manor's](#Manor) register of who holds what: one [muniment](#Muniment) per [citizen](#Citizen) and [mantle](#Mantle) held, across every [depot](#Depot).
 Read by [rehearse](#Rehearse); written by the admission acts.
+
+**[Tethered](#Tethered)**: the [depot](#Depot) build pool left at Cloud Build's default egress.
+Defined under [depot](#Depot), with the two build egress profiles it supports.
 
 <a id="Theurge"></a>**Theurge**
 

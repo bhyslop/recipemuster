@@ -46,9 +46,12 @@ use std::path::{
     PathBuf, //
 };
 
-use bkp::bkprc_catena;
+use brp::brprc_catena;
 
-use crate::bkg_breviary::BKG_BUS_LOOSEBOX_BASE;
+use crate::bkg_breviary::{
+    BKG_BUS_LOOSEBOX_BASE,
+    BKG_COURSE_RECORD_BASE, //
+};
 
 /// The dispatch's output directory — the latest-command copy, cleared on the
 /// next dispatch, and the one the engine reads the moment a door returns.
@@ -142,8 +145,8 @@ pub fn bkcc_loosebox_root(
     if said.is_empty() {
         return Err(format!(
             "this door has no {} root to hand a child: {} names no directory. The dispatch \
-             records the root it folded beside the {} it keyed beneath it, and a door reached \
-             without that record has no root of its own to compose",
+             names the root it folded beside the {} it keyed beneath it, and a door reached \
+             without that variable has no root of its own to compose",
             BKG_BUS_LOOSEBOX_BASE,
             BKCC_LOOSEBOX_ROOT_DIR_VAR,
             BKG_BUS_LOOSEBOX_BASE, //
@@ -155,7 +158,7 @@ pub fn bkcc_loosebox_root(
     if !root.is_dir() {
         return Err(format!(
             "{} names {}, which is no directory that stands — the dispatch makes its {} \
-             beneath the root it records, so a root naming nothing is a misprovisioned seat",
+             beneath the root it names, so a root naming nothing is a misprovisioned seat",
             BKCC_LOOSEBOX_ROOT_DIR_VAR,
             root.display(),
             BKG_BUS_LOOSEBOX_BASE, //
@@ -268,16 +271,17 @@ impl bkcc_Course {
 /// disposition, and a reader that tolerated an extra field would be admitting a
 /// record whose writer meant something this one does not know.
 pub fn bkcc_admit(source: &str, whence: &str) -> Result<bkcc_Course, String> {
-    let regime = bkprc_catena::bkprc_admit(source, whence)?;
+    let regime = brprc_catena::brprc_admit(source, whence)?;
 
-    for key in regime.bkprc_keys() {
+    for key in regime.brprc_keys() {
         if !bkcc_roster().contains(&key) {
             return Err(format!(
                 "{} declares '{}', which no field of the course record's roster names — the \
                  roster is the one definition of what the studbook keeps about a test \
-                 disposition, so a field outside it is a record this reader cannot vouch for",
+                 disposition, so a field outside it is a {} this reader cannot vouch for",
                 whence,
-                key, //
+                key,
+                BKG_COURSE_RECORD_BASE, //
             ));
         }
     }
@@ -316,7 +320,7 @@ pub fn bkcc_admit(source: &str, whence: &str) -> Result<bkcc_Course, String> {
     if narrowing.is_none() != wall.is_some() {
         return Err(format!(
             "{} disagrees with itself: {} and {} carry one fact between them — a whole course \
-             takes a time and a narrowed one takes the token '{}' — and this record spells the \
+             takes a time and a narrowed one takes the token '{}' — and it spells the \
              two halves differently",
             whence,
             BKCC_NARROWING,
@@ -434,11 +438,11 @@ pub fn bkcc_roster() -> [&'static str; 7] {
 
 /// A field the roster demands, refused by name where it does not stand.
 fn zbkcc_demand<'a>(
-    regime: &'a bkprc_catena::bkprc_Regime,
+    regime: &'a brprc_catena::brprc_Regime,
     key: &str,
     whence: &str,
 ) -> Result<&'a str, String> {
-    regime.bkprc_scalar(key).ok_or_else(|| {
+    regime.brprc_scalar(key).ok_or_else(|| {
         format!(
             "{} carries no {} — every field of the course record's roster is required and never \
              vacant, a reader deriving a value from an absence being unable to tell a declaration \
@@ -451,7 +455,7 @@ fn zbkcc_demand<'a>(
 
 /// A field the roster types as a count.
 fn zbkcc_counted(
-    regime: &bkprc_catena::bkprc_Regime,
+    regime: &brprc_catena::brprc_Regime,
     key: &str,
     whence: &str,
 ) -> Result<usize, String> {
@@ -474,12 +478,16 @@ fn zbkcc_directory(
 ) -> Result<PathBuf, String> {
     let said = dispatch.bkcr_said(variable).ok_or_else(|| {
         format!(
-            "the course ran green and its record has nowhere to land: {} names no directory. \
+            "the course ran green and its {} has nowhere to land: {} names no directory. \
                  A door reached outside a dispatch has no output seat, and this one writes into no \
-                 ambient directory — a record written where nothing looks is indistinguishable \
-                 from a record never written. Reach the door through its tabtarget, or state the \
-                 directory the record is to land in",
-            variable, //
+                 ambient directory — a {} written where nothing looks is indistinguishable \
+                 from a {} never written. Reach the door through its tabtarget, or state the \
+                 directory the {} is to land in",
+            BKG_COURSE_RECORD_BASE,
+            variable,
+            BKG_COURSE_RECORD_BASE,
+            BKG_COURSE_RECORD_BASE,
+            BKG_COURSE_RECORD_BASE, //
         )
     })?;
 

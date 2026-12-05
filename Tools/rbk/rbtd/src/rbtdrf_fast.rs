@@ -49,16 +49,19 @@ use crate::rbtcem_manifest::{
 };
 use crate::rbtcep_platform::rbtcep_native_to_posix;
 use crate::rbtgeb_breviary::{
+    RBTGEB_ADMISSION_DENTIL,
     RBTGEB_BUSX_ENROLL_DENTIL,
     RBTGEB_CREDLESS_DENTIL,
     RBTGEB_DOCKERFILE_HYGIENE_DENTIL,
-    RBTGEB_RECIPE_DENTIL, //
+    RBTGEB_RECIPE_DENTIL,
+    RBTGEB_RUNWAY_DENTIL, //
 };
 use crate::rbtgec_consts::{
     BUWGC_RC_RENDER,
     BUWGC_RC_VALIDATE,
     BUWGC_RS_RENDER,
     BUWGC_RS_VALIDATE,
+    RBTGEC_CONCLAVE_RELIQUARY,
     RBTGEC_HYGIENE_CHECK_DOCKERFILE,
     RBTGEC_HYGIENE_CHECK_VESSEL,
     RBTGEC_JETTISON_IMAGE,
@@ -73,7 +76,8 @@ use crate::rbtgec_consts::{
     RBTGEC_VALIDATE_NAMEPLATE,
     RBTGEC_VALIDATE_PAYOR,
     RBTGEC_VALIDATE_REPO,
-    RBTGEC_VALIDATE_VESSEL, //
+    RBTGEC_VALIDATE_VESSEL,
+    RBTGEC_YOKE_RELIQUARY, //
 };
 
 // Repo-root-relative kit paths. Test harnesses run with cwd = repo root, so
@@ -1658,7 +1662,7 @@ fn rbtchf_rs_burd(dir: &Path) -> rbtcee_Verdict {
 /// depot project IDs) rather than fail silent or opaque. BUW dispatch merges
 /// stderr→stdout via `2>&1` (bud_dispatch.sh:372), so the captured
 /// stdout carries the buc_warn/buc_info/buc_tabtarget/buc_die_now output
-/// from rbgp_depot_unmake's no-arg branch (rbgp_payor.sh:937-942).
+/// from rbgp_depot_unmake's no-arg branch in rbgp_payor.sh.
 ///
 /// Pure shell, no GCP traffic — refusal lands before authenticate.
 fn rbtchf_rs_unmake_empty_arg_refusal(dir: &Path) -> rbtcee_Verdict {
@@ -2265,6 +2269,674 @@ fn rbtchf_rt_lapse_advisory(dir: &Path) -> rbtcee_Verdict {
             e, //
         )),
     }
+}
+
+// Don refusal words. The guard every dying caller of the two mantle token
+// captures takes, rbau_don_die (rbau_auth.sh), is handed each status a capture
+// returns and must keep its exit while saying on the terminal what the don's
+// transcript says. Credless and deterministic: each status is set by a bare
+// `(exit N)` ahead of the guard, so no capture runs and nothing is reached. The
+// furnish mirrors the lapse-advisory case above, kindling rbau and its
+// dependencies over the committed regime files; no door is launched.
+
+/// Transcript path the plain failure must name. Fabricated: nothing writes it.
+const RBTDRF_RT_DON_TRANSCRIPT: &str = "rbtdrf-don-transcript.txt";
+/// Admission fragments. Mirror: rbau_auth.sh `rbau_don_die` admission
+/// buc_reject — same literals.
+const RBTDRF_RT_DON_SETTLING: &str = "wait a minute and run this again";
+const RBTDRF_RT_DON_BREVET: &str = concat!(
+    "a governor must ",
+    crate::rbtgeb_breviary::rbtgeb_citizen_brevet_base!(),
+    " you (rbw-pB)", //
+);
+/// Runway fragment. Mirror: rbau_auth.sh `rbau_don_die` runway buc_reject.
+const RBTDRF_RT_DON_NOVATE: &str = concat!(
+    crate::rbtgeb_breviary::rbtgeb_sederunt_novate_base!(),
+    " a fresh one with rbw-aN", //
+);
+/// Plain-failure fragment. Mirror: rbau_auth.sh `rbau_don_die` buc_die_now.
+const RBTDRF_RT_DON_CAUSE: &str = "its cause stands in the transcript: ";
+
+fn rbtdrf_rt_don_refusal_words(dir: &Path) -> rbtcee_Verdict {
+    let root = match std::env::current_dir() {
+        Ok(r) => r,
+        Err(e) => {
+            return rbtcee_Verdict::Fail(format!(
+                "cannot get cwd: {}",
+                e, //
+            ));
+        }
+    };
+    let dir_p = rbtcep_native_to_posix(dir);
+    let buc_p = rbtcep_native_to_posix(&root.join(RBTCHF_BUC_COMMAND));
+    let buym_p = rbtcep_native_to_posix(&root.join(RBTCHF_BUYM_YELP));
+    let bubc_p = rbtcep_native_to_posix(&root.join(RBTCHF_BUBC_CONSTANTS));
+    let buv_p = rbtcep_native_to_posix(&root.join(RBTCHF_BUV_VALIDATION));
+    let burd_p = rbtcep_native_to_posix(&root.join(RBTCHF_BURD_REGIME));
+    let rbk_p = rbtcep_native_to_posix(&root.join(RBTCHF_RBK_ROOT));
+    let transcript = format!(
+        "{}/{}",
+        dir_p,
+        RBTDRF_RT_DON_TRANSCRIPT, //
+    );
+
+    // (label, status handed, exit expected, fragments the words must carry)
+    let transcript_fragment = format!(
+        "{}{}",
+        RBTDRF_RT_DON_CAUSE,
+        transcript, //
+    );
+    let statuses: [(&str, i32, i32, Vec<&str>); 3] = [
+        (
+            "admission",
+            RBTGEB_ADMISSION_DENTIL,
+            RBTGEB_ADMISSION_DENTIL,
+            vec![RBTDRF_RT_DON_SETTLING, RBTDRF_RT_DON_BREVET],
+        ),
+        (
+            "runway",
+            RBTGEB_RUNWAY_DENTIL,
+            RBTGEB_RUNWAY_DENTIL,
+            vec![RBTDRF_RT_DON_NOVATE],
+        ),
+        ("plain", 1, 1, vec![transcript_fragment.as_str()]),
+    ];
+
+    for (label, status, expected, fragments) in statuses.iter() {
+        let script = format!(
+            "set -euo pipefail\n\
+             BURD_TEMP_DIR='{dir_p}'\n\
+             BURD_MOORINGS_DIR='{moorings}'\n\
+             BURD_TRANSCRIPT='{transcript}'\n\
+             source '{buc_p}'\n\
+             source '{buym_p}'\n\
+             source '{bubc_p}'\n\
+             source '{buv_p}'\n\
+             source '{burd_p}'\n\
+             source '{rbk_p}/rbrr_regime.sh'\n\
+             source '{rbk_p}/rbrd_regime.sh'\n\
+             source '{rbk_p}/rbrf_regime.sh'\n\
+             source '{rbk_p}/rbrw_regime.sh'\n\
+             source '{rbk_p}/rbcc_constants.sh'\n\
+             source '{rbk_p}/rbgc_constants.sh'\n\
+             source '{rbk_p}/rbdc_derived.sh'\n\
+             source '{rbk_p}/rbgo_oauth.sh'\n\
+             source '{rbk_p}/rbuh_http.sh'\n\
+             source '{rbk_p}/rbau_auth.sh'\n\
+             zbuv_kindle\n\
+             zburd_kindle\n\
+             source \"${{PWD}}/{moorings}/rbrr.env\"\n\
+             source \"${{PWD}}/{moorings}/rbrd.env\"\n\
+             zrbrr_kindle\n\
+             zrbrd_kindle\n\
+             zrbrr_enforce\n\
+             zrbrd_enforce\n\
+             zrbcc_kindle\n\
+             zrbgc_kindle\n\
+             zrbdc_kindle\n\
+             zrbgo_kindle\n\
+             zrbuh_kindle\n\
+             zrbau_kindle\n\
+             rbcc_source_active_rbrf_flint \"${{RBRR_ACTIVE_FOEDUS:-}}\"\n\
+             source \"${{RBCC_rbrw_file}}\"\n\
+             zrbrf_kindle\n\
+             zrbrw_kindle\n\
+             (exit {status}) || rbau_don_die \"${{RBCC_mantle_director}}\"\n",
+            moorings = crate::rbtgec_consts::RBTGEC_MOORINGS_DIR, //
+        );
+        let trace = format!(
+            "rt-mantle-refusal-{}",
+            label, //
+        );
+        match rbtchf_run_bash(&root, &script, dir, &trace) {
+            Ok((code, stdout, stderr)) => {
+                let said = format!(
+                    "{}{}",
+                    stderr,
+                    stdout, //
+                );
+                if code != *expected {
+                    return rbtcee_Verdict::Fail(format!(
+                        "rt-mantle-refusal: status {} ({}) left exit {}, expected {}:\n{}",
+                        status,
+                        label,
+                        code,
+                        expected,
+                        said, //
+                    ));
+                }
+                for fragment in fragments.iter() {
+                    if !said.contains(fragment) {
+                        return rbtcee_Verdict::Fail(format!(
+                            "rt-mantle-refusal: status {} ({}) printed no '{}':\n{}",
+                            status,
+                            label,
+                            fragment,
+                            said, //
+                        ));
+                    }
+                }
+            }
+            Err(e) => {
+                return rbtcee_Verdict::Fail(format!(
+                    "rt-mantle-refusal: {}: {}",
+                    label,
+                    e, //
+                ));
+            }
+        }
+    }
+    rbtcee_Verdict::Pass
+}
+
+// Reliquary refusal at use. A vessel's reliquary stands vacant until the yoke
+// writes it, so the tool-image resolve every ordain and ensconce passes through
+// must refuse a vacant one, naming the acts that fill it in their order: the
+// conclave that captures a reliquary, then the yoke that writes its touchmark
+// into every vessel. The furnish ceremony mirrors rbfd0_cli's zrbfd0_furnish in
+// the order it keeps, kindling only what zrbfc0_kindle and the zipper need over
+// the committed regime files; BURD_* are supplied directly since no dispatch
+// runs here, and no door is launched.
+
+/// The tabtarget directory the zipper resolves a colophon's door in. Mirror:
+/// burc.env BURC_TABTARGET_DIR — same literal.
+const RBTDRF_RT_TABTARGET_DIR: &str = "tt";
+
+fn rbtdrf_rt_vacant_reliquary_refusal(dir: &Path) -> rbtcee_Verdict {
+    let root = match std::env::current_dir() {
+        Ok(r) => r,
+        Err(e) => {
+            return rbtcee_Verdict::Fail(format!(
+                "cannot get cwd: {}",
+                e, //
+            ));
+        }
+    };
+    let dir_p = rbtcep_native_to_posix(dir);
+    let buc_p = rbtcep_native_to_posix(&root.join(RBTCHF_BUC_COMMAND));
+    let buym_p = rbtcep_native_to_posix(&root.join(RBTCHF_BUYM_YELP));
+    let bubc_p = rbtcep_native_to_posix(&root.join(RBTCHF_BUBC_CONSTANTS));
+    let buv_p = rbtcep_native_to_posix(&root.join(RBTCHF_BUV_VALIDATION));
+    let burd_p = rbtcep_native_to_posix(&root.join(RBTCHF_BURD_REGIME));
+    let buz_p = rbtcep_native_to_posix(&root.join(RBTCHF_BUZ_ZIPPER));
+    let rbk_p = rbtcep_native_to_posix(&root.join(RBTCHF_RBK_ROOT));
+
+    let script = format!(
+        "set -euo pipefail\n\
+         BURD_TEMP_DIR='{dir_p}'\n\
+         BURD_OUTPUT_DIR='{dir_p}'\n\
+         BURD_MOORINGS_DIR='{moorings}'\n\
+         BURD_TABTARGET_DIR='{tt}'\n\
+         source '{buc_p}'\n\
+         source '{buym_p}'\n\
+         source '{bubc_p}'\n\
+         source '{buv_p}'\n\
+         source '{burd_p}'\n\
+         source '{rbk_p}/rbcc_constants.sh'\n\
+         source '{rbk_p}/rbgc_constants.sh'\n\
+         source '{rbk_p}/rbgd_depot.sh'\n\
+         source '{rbk_p}/rbrr_regime.sh'\n\
+         source '{rbk_p}/rbrd_regime.sh'\n\
+         source '{rbk_p}/rbdc_derived.sh'\n\
+         source '{rbk_p}/rbfc0_core.sh'\n\
+         source '{buz_p}'\n\
+         source '{rbk_p}/rbz_zipper.sh'\n\
+         zbuv_kindle\n\
+         zburd_kindle\n\
+         source \"${{PWD}}/{moorings}/rbrr.env\"\n\
+         source \"${{PWD}}/{moorings}/rbrd.env\"\n\
+         zrbcc_kindle\n\
+         zrbrr_kindle\n\
+         zrbrd_kindle\n\
+         zrbdc_kindle\n\
+         zrbgc_kindle\n\
+         zrbgd_kindle\n\
+         zrbfc0_kindle\n\
+         zbuz_kindle\n\
+         zrbz_kindle\n\
+         RBRV_RELIQUARY=''\n\
+         zrbfca_resolve_tool_images\n",
+        moorings = crate::rbtgec_consts::RBTGEC_MOORINGS_DIR,
+        tt = RBTDRF_RT_TABTARGET_DIR, //
+    );
+
+    match rbtchf_run_bash(&root, &script, dir, "rt-vacant-reliquary") {
+        Ok((code, stdout, stderr)) => {
+            let said = format!(
+                "{}{}",
+                stderr,
+                stdout, //
+            );
+            if code == 0 {
+                return rbtcee_Verdict::Fail(format!(
+                    "rt-vacant-reliquary: expected the resolve to refuse a vacant reliquary, got exit 0:\n{}",
+                    said, //
+                ));
+            }
+            let conclave = format!(
+                "{}.",
+                RBTGEC_CONCLAVE_RELIQUARY, //
+            );
+            let yoke = format!(
+                "{}.",
+                RBTGEC_YOKE_RELIQUARY, //
+            );
+            match (said.find(&conclave), said.find(&yoke)) {
+                (Some(c), Some(y)) if c < y => rbtcee_Verdict::Pass,
+                (c, y) => rbtcee_Verdict::Fail(format!(
+                    "rt-vacant-reliquary: exit {} without {} (at {:?}) ahead of {} (at {:?}):\n{}",
+                    code,
+                    conclave,
+                    c,
+                    yoke,
+                    y,
+                    said, //
+                )),
+            }
+        }
+        Err(e) => rbtcee_Verdict::Fail(format!(
+            "rt-vacant-reliquary: {}",
+            e, //
+        )),
+    }
+}
+
+// Builder named from the reliquary. A container builder created with no image
+// named makes its driver pull the default builder image by its upstream name,
+// which a pool with no public egress cannot always reach, so every step that
+// creates one must name the cohort's builder member through the driver's image
+// option. The case resolves the tools from a fixed touchmark, stitches a
+// conjure (its about steps ride inside it) and assembles the vouch steps, then
+// reads every builder-creating line of their scripts. A shell variable standing
+// as the image is read through its assignment in the same script, the channel a
+// spliced snippet takes. It kindles as the vacant-reliquary case does, adding
+// the director module the stitcher belongs to, over a vessel state written
+// directly in place of a vessel load; no door is launched and nothing is
+// submitted.
+
+/// The builder member's tool name. Mirror: rbgc_constants.sh
+/// RBGC_RELIQUARY_TOOL_BUILDKIT — same literal.
+const RBTDRF_BX_MEMBER_TOOL: &str = "buildkit";
+/// A fixed reliquary touchmark; the resolve composes refs from it and checks
+/// nothing in the registry.
+const RBTDRF_BX_TOUCHMARK: &str = "r260101000000";
+/// The text of a builder-creating command.
+const RBTDRF_BX_CREATE: &str = "buildx create";
+/// The driver option that names the builder image.
+const RBTDRF_BX_IMAGE_OPT: &str = "image=";
+/// Files the harness writes into the case dir.
+const RBTDRF_BX_STITCH_SCRIPTS: &str = "bx-scripts-b.txt";
+const RBTDRF_BX_STEPS_SCRIPTS: &str = "bx-scripts-v.txt";
+const RBTDRF_BX_MEMBER_STEM: &str = "bx-member-stem.txt";
+
+/// The image a builder-creating line names, read through one shell-variable
+/// assignment in the same script where the line names a variable. None where
+/// the line names no image.
+fn rbtdrf_bx_named_image(line: &str, script: &str) -> Option<String> {
+    let at = line.find(RBTDRF_BX_IMAGE_OPT)?;
+    let value: String = line[at + RBTDRF_BX_IMAGE_OPT.len()..]
+        .chars()
+        .take_while(|c| !c.is_whitespace() && *c != '"' && *c != '\'')
+        .collect();
+    if value.is_empty() {
+        return None;
+    }
+    let name = match value.strip_prefix("${").and_then(|v| v.strip_suffix('}')) {
+        Some(n) => n,
+        None => return Some(value),
+    };
+    let assign = format!(
+        "{}=",
+        name, //
+    );
+    script
+        .lines()
+        .map(str::trim)
+        .find_map(|l| l.strip_prefix(assign.as_str()))
+        .map(|v| v.trim_matches(|c| c == '"' || c == '\'').to_string())
+}
+
+/// Every builder-creating line of one stitch's scripts must name the member;
+/// a stitch creating no builder fails, the reading being vacuous.
+fn rbtdrf_bx_judge(label: &str, scripts: &str, member: &str) -> Result<usize, String> {
+    let mut creates = 0;
+    for line in scripts.lines().filter(|l| l.contains(RBTDRF_BX_CREATE)) {
+        creates += 1;
+        match rbtdrf_bx_named_image(line, scripts) {
+            None => {
+                return Err(format!(
+                    "{}: a builder is created naming no image: {}",
+                    label,
+                    line.trim(), //
+                ));
+            }
+            Some(named) if named != member => {
+                return Err(format!(
+                    "{}: a builder is created naming {} and not the member {}: {}",
+                    label,
+                    named,
+                    member,
+                    line.trim(), //
+                ));
+            }
+            Some(_) => {}
+        }
+    }
+    if creates == 0 {
+        return Err(format!(
+            "{}: the stitch creates no builder",
+            label, //
+        ));
+    }
+    Ok(creates)
+}
+
+fn rbtdrf_bx_builder_named(dir: &Path) -> rbtcee_Verdict {
+    let root = match std::env::current_dir() {
+        Ok(r) => r,
+        Err(e) => {
+            return rbtcee_Verdict::Fail(format!(
+                "cannot get cwd: {}",
+                e, //
+            ));
+        }
+    };
+    let dir_p = rbtcep_native_to_posix(dir);
+    let buc_p = rbtcep_native_to_posix(&root.join(RBTCHF_BUC_COMMAND));
+    let buym_p = rbtcep_native_to_posix(&root.join(RBTCHF_BUYM_YELP));
+    let bubc_p = rbtcep_native_to_posix(&root.join(RBTCHF_BUBC_CONSTANTS));
+    let buv_p = rbtcep_native_to_posix(&root.join(RBTCHF_BUV_VALIDATION));
+    let burd_p = rbtcep_native_to_posix(&root.join(RBTCHF_BURD_REGIME));
+    let rbk_p = rbtcep_native_to_posix(&root.join(RBTCHF_RBK_ROOT));
+
+    let script = format!(
+        "set -euo pipefail\n\
+         BURD_TEMP_DIR='{dir_p}'\n\
+         BURD_OUTPUT_DIR='{dir_p}'\n\
+         BURD_MOORINGS_DIR='{moorings}'\n\
+         BURD_TABTARGET_DIR='{tt}'\n\
+         source '{buc_p}'\n\
+         source '{buym_p}'\n\
+         source '{bubc_p}'\n\
+         source '{buv_p}'\n\
+         source '{burd_p}'\n\
+         source '{rbk_p}/rbcc_constants.sh'\n\
+         source '{rbk_p}/rbgc_constants.sh'\n\
+         source '{rbk_p}/rbgl_layout.sh'\n\
+         source '{rbk_p}/rbgd_depot.sh'\n\
+         source '{rbk_p}/rbrr_regime.sh'\n\
+         source '{rbk_p}/rbrd_regime.sh'\n\
+         source '{rbk_p}/rbdc_derived.sh'\n\
+         source '{rbk_p}/rbfd0_director.sh'\n\
+         zbuv_kindle\n\
+         zburd_kindle\n\
+         source \"${{PWD}}/{moorings}/rbrr.env\"\n\
+         source \"${{PWD}}/{moorings}/rbrd.env\"\n\
+         zrbcc_kindle\n\
+         zrbrr_kindle\n\
+         zrbrd_kindle\n\
+         zrbdc_kindle\n\
+         zrbgc_kindle\n\
+         zrbgl_kindle\n\
+         zrbgd_kindle\n\
+         zrbfd0_kindle\n\
+         RBRV_RELIQUARY='{touchmark}'\n\
+         RBRV_CONJURE_DOCKERFILE='Dockerfile'\n\
+         RBRV_CONJURE_PLATFORMS='linux/amd64 linux/arm64'\n\
+         RBRV_EGRESS_MODE='rbnve_airgap'\n\
+         zrbfca_resolve_tool_images_from \"${{RBRV_RELIQUARY}}\"\n\
+         printf '%s' 'bx-vessel' > \"${{ZRBFC0_VESSEL_SIGIL_FILE}}\"\n\
+         printf '%s' '{{\"commit\":\"0\",\"branch\":\"b\",\"repo\":\"r\"}}' > \"${{ZRBFC0_GIT_INFO_FILE}}\"\n\
+         zrbfdb_stitch_build_json \"${{BURD_TEMP_DIR}}/bx-stitch-b.json\" 'h260101000000-r0' 'bx-context:tag'\n\
+         zrbfca_assemble_vouch_steps \"${{BURD_TEMP_DIR}}/bx-steps-v.json\" \"${{BURD_TEMP_DIR}}/bx-v-\"\n\
+         jq -r '.steps[].script // empty' \"${{BURD_TEMP_DIR}}/bx-stitch-b.json\" > \"${{BURD_TEMP_DIR}}/{stitch}\"\n\
+         jq -r '.[].script // empty' \"${{BURD_TEMP_DIR}}/bx-steps-v.json\" > \"${{BURD_TEMP_DIR}}/{steps}\"\n\
+         printf '%s' \"${{ZRBFC0_REGISTRY_HOST}}/${{ZRBFC0_REGISTRY_PATH}}/${{RBGL_LODES_ROOT}}/${{RBRV_RELIQUARY}}:${{RBGC_LODE_TAG_SPRUE}}\" > \"${{BURD_TEMP_DIR}}/{stem}\"\n",
+        moorings = crate::rbtgec_consts::RBTGEC_MOORINGS_DIR,
+        tt = RBTDRF_RT_TABTARGET_DIR,
+        touchmark = RBTDRF_BX_TOUCHMARK,
+        stitch = RBTDRF_BX_STITCH_SCRIPTS,
+        steps = RBTDRF_BX_STEPS_SCRIPTS,
+        stem = RBTDRF_BX_MEMBER_STEM, //
+    );
+
+    match rbtchf_run_bash(&root, &script, dir, "bx-builder-named") {
+        Ok((0, _, _)) => {}
+        Ok((code, stdout, stderr)) => {
+            return rbtcee_Verdict::Fail(format!(
+                "bx-builder-named: the stitch exited {}:\n{}{}",
+                code,
+                stderr,
+                stdout, //
+            ));
+        }
+        Err(e) => {
+            return rbtcee_Verdict::Fail(format!(
+                "bx-builder-named: {}",
+                e, //
+            ));
+        }
+    }
+
+    let read = |name: &str| {
+        std::fs::read_to_string(dir.join(name)).map_err(|e| {
+            format!(
+                "bx-builder-named: cannot read {}: {}",
+                name,
+                e, //
+            )
+        })
+    };
+    let readings = read(RBTDRF_BX_MEMBER_STEM).and_then(|stem| {
+        let member = format!(
+            "{}{}",
+            stem,
+            RBTDRF_BX_MEMBER_TOOL, //
+        );
+        rbtdrf_bx_judge(
+            "rbgjb and rbgja stitch",
+            &read(RBTDRF_BX_STITCH_SCRIPTS)?,
+            &member,
+        )?;
+        rbtdrf_bx_judge("rbgjv steps", &read(RBTDRF_BX_STEPS_SCRIPTS)?, &member)?;
+        Ok(())
+    });
+    match readings {
+        Ok(()) => rbtcee_Verdict::Pass,
+        Err(e) => rbtcee_Verdict::Fail(e),
+    }
+}
+
+// Git metadata capture. Every caller that records where a build was struck from
+// enters by zrbfcb_ensure_git_metadata, which writes the commit, the branch and
+// a source label derived from the first remote's address. A clone holding no
+// remote must still reach the captures: the label then reads as a recorded
+// absence and the commit and branch are gathered as ever. Each case stages a
+// throwaway repository, kindles the foundry core the way the vacant-reliquary
+// case does without the zipper, and enters the repository for the call alone.
+
+/// Label recorded where the clone holds no remote. Mirror: rbfcb_host.sh
+/// `zrbfcb_ensure_git_metadata` — same literal.
+const RBTDRF_GM_NO_REMOTE_LABEL: &str = "(no remote configured)";
+
+/// An https address of an owner and a repository, and the label it derives to.
+const RBTDRF_GM_HTTPS_URL: &str = "https://example.invalid/owner/repo.git";
+const RBTDRF_GM_HTTPS_LABEL: &str = "owner/repo";
+
+/// Stage a throwaway repository holding one commit, with `remote_url` as its
+/// origin where one is given.
+fn rbtdrf_gm_stage(scratch: &Path, remote_url: Option<&str>) -> Result<(), String> {
+    std::fs::create_dir_all(scratch).map_err(|e| {
+        format!(
+            "mkdir {}: {}",
+            scratch.display(),
+            e, //
+        )
+    })?;
+    zrbtchf_kc_git(scratch, &["init", "--quiet"])?;
+    zrbtchf_kc_git(
+        scratch,
+        &["config", "--local", "user.name", "git-metadata-case"],
+    )?;
+    zrbtchf_kc_git(
+        scratch,
+        &[
+            "config",
+            "--local",
+            "user.email",
+            "git-metadata-case@example.invalid",
+        ],
+    )?;
+    zrbtchf_kc_git(scratch, &["config", "--local", "commit.gpgsign", "false"])?;
+    zrbtchf_kc_git(
+        scratch,
+        &[
+            "commit",
+            "--quiet",
+            "--allow-empty",
+            "--message",
+            "baseline",
+        ],
+    )?;
+    if let Some(url) = remote_url {
+        zrbtchf_kc_git(scratch, &["remote", "add", "origin", url])?;
+    }
+    Ok(())
+}
+
+/// One case: stage a repository, call the capture inside it, and assert the
+/// commit, the branch and the label the three files hold.
+fn rbtdrf_gm_run(
+    dir: &Path,
+    label: &str,
+    remote_url: Option<&str>,
+    expect_label: &str,
+) -> rbtcee_Verdict {
+    let root = match std::env::current_dir() {
+        Ok(r) => r,
+        Err(e) => {
+            return rbtcee_Verdict::Fail(format!(
+                "cannot get cwd: {}",
+                e, //
+            ));
+        }
+    };
+    let scratch = dir.join(format!("{}-repo", label));
+    let temp = dir.join(format!("{}-temp", label));
+    if let Err(e) = std::fs::create_dir_all(&temp) {
+        return rbtcee_Verdict::Fail(format!(
+            "{}: mkdir {}: {}",
+            label,
+            temp.display(),
+            e, //
+        ));
+    }
+    if let Err(e) = rbtdrf_gm_stage(&scratch, remote_url) {
+        return rbtcee_Verdict::Fail(format!(
+            "{}: staging: {}",
+            label,
+            e, //
+        ));
+    }
+    let want_commit = match zrbtchf_kc_git(&scratch, &["rev-parse", "HEAD"]) {
+        Ok(s) => s,
+        Err(e) => return rbtcee_Verdict::Fail(format!("{}: {}", label, e)),
+    };
+    let want_branch = match zrbtchf_kc_git(&scratch, &["rev-parse", "--abbrev-ref", "HEAD"]) {
+        Ok(s) => s,
+        Err(e) => return rbtcee_Verdict::Fail(format!("{}: {}", label, e)),
+    };
+
+    let temp_p = rbtcep_native_to_posix(&temp);
+    let scratch_p = rbtcep_native_to_posix(&scratch);
+    let buc_p = rbtcep_native_to_posix(&root.join(RBTCHF_BUC_COMMAND));
+    let buym_p = rbtcep_native_to_posix(&root.join(RBTCHF_BUYM_YELP));
+    let bubc_p = rbtcep_native_to_posix(&root.join(RBTCHF_BUBC_CONSTANTS));
+    let buv_p = rbtcep_native_to_posix(&root.join(RBTCHF_BUV_VALIDATION));
+    let burd_p = rbtcep_native_to_posix(&root.join(RBTCHF_BURD_REGIME));
+    let rbk_p = rbtcep_native_to_posix(&root.join(RBTCHF_RBK_ROOT));
+
+    let script = format!(
+        "set -euo pipefail\n\
+         BURD_TEMP_DIR='{temp_p}'\n\
+         BURD_OUTPUT_DIR='{temp_p}'\n\
+         BURD_MOORINGS_DIR='{moorings}'\n\
+         source '{buc_p}'\n\
+         source '{buym_p}'\n\
+         source '{bubc_p}'\n\
+         source '{buv_p}'\n\
+         source '{burd_p}'\n\
+         source '{rbk_p}/rbcc_constants.sh'\n\
+         source '{rbk_p}/rbgc_constants.sh'\n\
+         source '{rbk_p}/rbgd_depot.sh'\n\
+         source '{rbk_p}/rbrr_regime.sh'\n\
+         source '{rbk_p}/rbrd_regime.sh'\n\
+         source '{rbk_p}/rbdc_derived.sh'\n\
+         source '{rbk_p}/rbfc0_core.sh'\n\
+         zbuv_kindle\n\
+         zburd_kindle\n\
+         source \"${{PWD}}/{moorings}/rbrr.env\"\n\
+         source \"${{PWD}}/{moorings}/rbrd.env\"\n\
+         zrbcc_kindle\n\
+         zrbrr_kindle\n\
+         zrbrd_kindle\n\
+         zrbdc_kindle\n\
+         zrbgc_kindle\n\
+         zrbgd_kindle\n\
+         zrbfc0_kindle\n\
+         ( cd '{scratch_p}' && zrbfcb_ensure_git_metadata )\n\
+         echo \"commit=$(<\"${{ZRBFC0_GIT_COMMIT_FILE}}\")\"\n\
+         echo \"branch=$(<\"${{ZRBFC0_GIT_BRANCH_FILE}}\")\"\n\
+         echo \"label=$(<\"${{ZRBFC0_GIT_REPO_FILE}}\")\"\n",
+        moorings = crate::rbtgec_consts::RBTGEC_MOORINGS_DIR, //
+    );
+
+    match rbtchf_run_bash(&root, &script, dir, label) {
+        Ok((code, stdout, stderr)) => {
+            if code != 0 {
+                return rbtcee_Verdict::Fail(format!(
+                    "{}: the capture refused, exit {}:\nstderr:\n{}",
+                    label,
+                    code,
+                    stderr, //
+                ));
+            }
+            let want = [
+                format!("commit={}", want_commit),
+                format!("branch={}", want_branch),
+                format!("label={}", expect_label),
+            ];
+            for line in &want {
+                if !stdout.lines().any(|l| l == line) {
+                    return rbtcee_Verdict::Fail(format!(
+                        "{}: expected the line '{}':\nstdout:\n{}",
+                        label,
+                        line,
+                        stdout, //
+                    ));
+                }
+            }
+            rbtcee_Verdict::Pass
+        }
+        Err(e) => rbtcee_Verdict::Fail(format!(
+            "{}: {}",
+            label,
+            e, //
+        )),
+    }
+}
+
+fn rbtdrf_gm_no_remote(dir: &Path) -> rbtcee_Verdict {
+    rbtdrf_gm_run(dir, "gm-no-remote", None, RBTDRF_GM_NO_REMOTE_LABEL)
+}
+
+fn rbtdrf_gm_https_remote(dir: &Path) -> rbtcee_Verdict {
+    rbtdrf_gm_run(
+        dir,
+        "gm-https-remote",
+        Some(RBTDRF_GM_HTTPS_URL),
+        RBTDRF_GM_HTTPS_LABEL,
+    )
 }
 
 // ── Currency-gate cases ─────────────────────────────────────
@@ -3120,6 +3792,11 @@ pub static RBTCHF_CASES_FOUNDRY_PATH: &[rbtcee_Case] = &[
     rbtcee_case!(rbtchf_np_offcygwin_identity),
     rbtcee_case!(rbtchf_np_bare_absolute_unsurveyed),
     rbtcee_case!(rbtchf_rt_lapse_advisory),
+    rbtcee_case!(rbtdrf_rt_don_refusal_words),
+    rbtcee_case!(rbtdrf_rt_vacant_reliquary_refusal),
+    rbtcee_case!(rbtdrf_bx_builder_named),
+    rbtcee_case!(rbtdrf_gm_no_remote),
+    rbtcee_case!(rbtdrf_gm_https_remote),
     rbtcee_case!(rbtchf_kc_readme_leaves_current),
     rbtcee_case!(rbtchf_kc_other_vessel_leaves_current),
     rbtcee_case!(rbtchf_kc_shared_context_stales),

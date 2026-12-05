@@ -95,7 +95,7 @@ rbve_build() {
 }
 
 rbve_essai() {
-  buc_doc_brief "Essai — the reversible repair lap (gate, cut, prove, temenos; zero remote acts)"
+  buc_doc_brief "Essai — the reversible repair cohobation (gate, cut, prove, temenos; zero remote acts)"
   buc_doc_shown || return 0
 
   zrbve_heel
@@ -122,7 +122,7 @@ rbve_ostend() {
 }
 
 rbve_harbinger() {
-  buc_doc_brief "Harbinger — the stranger walk against promoted public main (zero remote acts)"
+  buc_doc_brief "Harbinger — the introit against promoted public main (zero remote acts)"
   buc_doc_shown || return 0
 
   zrbve_heel
@@ -130,8 +130,9 @@ rbve_harbinger() {
   "${z_rbve_binary}" harbinger "${BUZ_FOLIO:-}" "$@"
 }
 
+# Stands up a practice seat beneath an absolute practice home: a clone of the tree it runs in, the settings file and the empty secrets directory that clone needs, and its kennel built; it contacts no remote and refuses a home where a seat already stands.
 rbve_encamp() {
-  buc_doc_brief "Practice seat — encamp a practice seat beneath an absolute practice home (a chore beside the ceremony; contacts no remote)"
+  buc_doc_brief "Stands up a practice seat beneath an absolute practice home: a clone of the tree it runs in, the settings file and the empty secrets directory that clone needs, and its kennel built; it contacts no remote and refuses a home where a seat already stands."
   buc_doc_shown || return 0
 
   zrbve_heel

@@ -2,7 +2,7 @@
 
 The launch discipline every door that builds, launches or tests a managed subprogram satisfies: uniform conditions, an honest answer to whether the artifact is current, and bounded reporting that never lies, whatever language produced the artifact and whatever language the door is written in.
 
-The kit stands on the bash substrate: every door is a tabtarget, every declaration a bash-readable regime file, and the bootstrap is bash on the station's tackroom, whatever the kennel's interior is written in.
+The kit stands on the bash substrate: every door is a tabtarget, every declaration a bash-readable config regime file, and the bootstrap is bash on the station's tackroom, whatever the kennel's interior is written in.
 Language backends are tenants inside the discipline rather than the discipline itself; rust is the first, and python stands beside it.
 
 The road from an installed parcel to a whistle that answers is the kit's handbook, `Tools/bkk/HANDBOOK.md`; this file is what you do with the kennel once that road is walked.
@@ -11,7 +11,7 @@ The road from an installed parcel to a whistle that answers is the kit's handboo
 
 <a id="bksk_platform_blind"></a>**Platform-Blind Premise**
 
-The kennel carries no platform-specific aspect: no platform name enters its source, its collars, its regime files, or its hurdles, and no door branches on what the host is.
+The kennel carries no platform-specific aspect: no platform name enters its source, its collars, its config regime files, or its hurdles, and no door branches on what the host is.
 What differs between hosts is met by a tool's presence or by a declared fact: a step only one platform's tooling can perform is guarded on the tool standing or declared on the collar, and any key a residence ever carries is opaque text the kennel joins and never reads.
 
 **Every door refuses an uncommitted repository.** A kennel door reads the repository a collar stands in and refuses while anything is uncommitted, a source file, a test file and an untracked file alike, so every verdict maps to a position.
@@ -36,10 +36,10 @@ The verbosity dial is the substrate's own `BURE_VERBOSE`.
 | `bkw-h.Heel` | collar | Build a collar's launchable current through the leash and install it at its residence |
 | `bkw-z.Muzzle` | none | Lint every collar the weaned set holds at the muzzle directory it declares |
 | `bkw-g.Gangline` | collar | Re-derive one collar's lock, the one act in which the leash lifts the lock flag |
-| `bkw-s.Scoop` | none | Remove every collar's build output, on your word alone |
+| `bkw-s.Scoop` | none | Remove every collar's build output, and every build directory no collar owns, on your word alone |
 | `bkw-B.Bleach` | none | Empty what the kennel keeps on the station for every tree, and this worktree's python environments, on your word alone: nothing calls it, and rebed lays it all again |
-| `bkw-c.Scent` | collar | Derive an app collar's elected set from the record its build left: written beside the collar in a linked worktree for you to commit, refused without writing anywhere else |
-| `bkw-n.Delouse` | none | Take the day's sweep of every collar's build directory where none has landed today; derby and heel take it themselves, and a build door calls it ahead of its build |
+| `bkw-c.Scent` | collar | Derive an app collar's elected set from the dep-info its build left: written beside the collar in a linked worktree for you to commit, refused without writing anywhere else |
+| `bkw-n.Delouse` | none | Take the day's sweep of every collar's build directory, and every build directory no collar owns, where none has landed today; derby and heel take it themselves, and a build door calls it ahead of its build |
 | `bkw-w.Whistle` | none | Report the kennel's own making, building it first where the seat has outrun it |
 | `bkw-r.Rebed` | none | Lay each required channel whose compiler does not answer, leaving every answering one as it stands, then converge the kennel and perform the heels and strikes the derby's preflight names; safe to drive at any time |
 | `bkw-k.Kennelman` | filter | Run this kit's own hurdles outside the kennel, so a broken kennel can still be told it is broken |
@@ -86,7 +86,7 @@ It is read off the kennel's own collar reader, which is the authority: where thi
 
 <a id="bkscl_collar"></a>**Collar**
 
-The kennel's declaration regime at launchable grain: one instance per launchable, proclaiming to the system what may be launched and on what terms.
+The kennel's declaration config regime at launchable grain: one instance per launchable, proclaiming to the system what may be launched and on what terms.
 The genus across every language tenant — a rust crate's binary, a python venv's entry point, a typescript package's runner all wear one — so a door reads one shape whatever produced the thing it names.
 
 ### Where it stands
@@ -136,7 +136,7 @@ Each field the collar owes must be declared even where its value is empty, since
 | `BKRR_MANIFEST` | every collar | the crate's `Cargo.toml`, which must stand |
 | `BKRR_TARGET` | every collar | an app: the cargo binary target's name. A suite: `bknre_manifest` for every test of the manifest, or one test target's name |
 | `BKRR_FEATURES` | every collar | cargo feature names separated by whitespace; empty for none |
-| `BKRR_PROFILE` | every collar | a cargo profile name, `dev`, `test`, `release`, `bench` or a custom one. A suite may leave it empty for cargo's default; an app names one, since the built binary is found by it |
+| `BKRR_PROFILE` | every collar | a cargo profile name. `release` is the kennel's profile, which a suite and an app alike declare; cargo's others, `dev`, `test`, `bench` or a custom one, are admitted. A suite may leave it empty for cargo's default; an app names one, since the built binary is found by it |
 | `BKRR_SPEND` | every collar | `bknre_reader` or `bknre_writer`, closed (see below) |
 | `BKRR_TAMED_CRATES` | every collar | the manifest's direct dependencies by name (see below) |
 | `BKRR_FERAL_CRATES` | every collar | `bknre_tamed`, and nothing else |
@@ -149,8 +149,8 @@ Each field the collar owes must be declared even where its value is empty, since
 | `BKRR_STRIKE` | a collar whose `BKRR_EXERGUE` names a file | the tabtargets that write those files |
 
 **What a launchable is measured over** is never declared.
-An app whose collar names an exergue holds an elected set: its build door runs scent after the build, which derives the set from the record cargo writes beside the artifact — every file the build read — with the manifests, the lockfile, the toolchain pin and the collar's own file beside it, and writes it beside the collar as `bkrs.env`, which you commit as you commit a lockfile.
-A build that finds the record naming a file the set does not rewrites the set and refuses; commit the set and build again.
+An app whose collar names an exergue holds an elected set: its build door runs scent after the build, which derives the set from the dep-info cargo writes beside the artifact — every file the build read — with the manifests, the lockfile, the toolchain pin and the collar's own file beside it, and writes it beside the collar as `bkrs.env`, which you commit as you commit a lockfile.
+A build that finds the dep-info naming a file the set does not rewrites the set and refuses; commit the set and build again.
 Every other collar — every suite, and an app naming no exergue — holds no set, and the kennel measures it over its closure's package directories, read from cargo metadata.
 The kennel measures whether a binary is current by the newest commit touching what the collar is measured over.
 
@@ -186,7 +186,7 @@ BKRR_KIND="bknre_suite"
 BKRR_MANIFEST="Tools/mine/Cargo.toml"
 BKRR_TARGET="bknre_manifest"
 BKRR_FEATURES=""
-BKRR_PROFILE="test"
+BKRR_PROFILE="release"
 BKRR_SPEND="bknre_reader"
 BKRR_TAMED_CRATES="regex"
 BKRR_FERAL_CRATES="bknre_tamed"
@@ -246,14 +246,14 @@ Heel names every package the lock carries, save the project's own, as one uv may
 A project with an app declares uv's own backend, `uv_build`, in a range the kennel's uv satisfies, because the project's own build is the one build heel performs and its requirements stand in no lock.
 
 Keep `requires-python` to the pin's minor, such as `>=3.12,<3.13`.
-The lock records every wheel the range admits on every platform, so an open range locks wheels no station of yours will take.
+The lock holds every wheel the range admits on every platform, so an open range locks wheels no station of yours will take.
 
 The kennel runs every suite with warnings as errors.
 A warning a case raises fails that case, and one raised while the suite is collected fails the course; the repair is in the project, never a filter.
 
 **A project may declare the platforms its lock covers**, in uv's own `environments` key of its `[tool.uv]` table, such as `environments = ["sys_platform == 'linux'"]`.
-uv resolves for those platforms alone and records them in the lock.
-On a station outside them, every door reports the project's collars as `unhitched`: the derby and the `bkw-f` door name each such course in their verdict, launch nothing of it, write it no record and stay green; heel and mush refuse, naming the declaration; tattoo says so beside its clean verdict.
+uv resolves for those platforms alone and writes them into the lock.
+On a station outside them, every door reports the project's collars as `unhitched`: the derby and the `bkw-f` door name each such course in their verdict, launch nothing of it, write it no course record and stay green; heel and mush refuse, naming the declaration; tattoo says so beside its clean verdict.
 Nothing on that station is missing, so there is nothing to converge.
 A station that lacks a tool is never so reported: its course stays red, naming the tool.
 Name the platform in the project's manifest and nowhere else, never in a collar.
@@ -320,6 +320,8 @@ So a fresh worktree heels each python collar once before its first derby, and ag
 A missing, malformed or too recent day is refused, naming the latest day it takes.
 `bkw-u.Unbale` lists the archives in that folder, each ready to paste as an argument; given an archive and a folder that is empty or absent, it unpacks the archive there.
 
+That folder stands on the station's own disk, so a bale relieves the two working folders but frees space only when an archive leaves the station; where an archive goes is the station owner's, outside the kennel.
+
 The archive folder is a line of your station file, the one your `burc.env` names in `BURC_STATION_FILE`:
 
 ```bash
@@ -340,11 +342,17 @@ Wean it like any collar:
 cp -r Tools/bkk/bkd_brood/bkhln_app «moorings»/bkd_weaned/
 ```
 
-Commit the copy, then heel it before your first bale:
+Commit the copy, then heel it at your main worktree before your first bale:
 
 ```bash
 tt/bkw-h.Heel.sh bkhln_app
 ```
+
+Run that heel at the main worktree and never in a linked worktree.
+A writer is pinned to the binary at the main worktree, so every linked worktree of the repository runs that one, and a heel in a linked worktree builds a binary nothing runs.
+The binary stands inside the collar's build directory, so the day's sweep at the main worktree removes it; heel there again, or run `tt/bkw-r.Rebed.sh` there, which performs the heel.
+In a linked worktree, rebed refuses while the main worktree's binary is absent, naming this heel and the main worktree where it runs.
+Every writer you wean is the same: heel it, or run the strike its collar names, at the main worktree.
 
 Bale takes one argument, the last day included:
 
@@ -381,7 +389,7 @@ Every kennel refusal names what it found and the act that answers it.
 Four are worth knowing before you meet them:
 
 **The repository carries uncommitted changes.** Commit, then drive the door again.
-This is the house rule that no test runs without a commit, so every record maps to a position.
+This is the house rule that no test runs without a commit, so every test run maps to a position.
 
 **`BURS_TACKROOM` is not set.** A station file that omits the tackroom is admitted, so the kennel refuses a missing tackroom in its own voice, naming the variable and the line to add.
 Declare the tackroom in your station file, as the handbook's first act says.

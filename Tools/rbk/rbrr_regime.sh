@@ -79,7 +79,7 @@ zrbrr_sentinel() {
 zrbrr_enforce() {
   zrbrr_sentinel
 
-  # A blank prefix is the case a stranger meets; the kit's own refusal says only
+  # A blank prefix is the case a fresh clone meets; the kit's own refusal says only
   # that the field must not be empty, so this names the form. It catches the blank
   # alone, in the enrollment band — never a format case, which stays in the regime band.
   test -n "${RBRR_RUNTIME_PREFIX:-}" \
@@ -90,7 +90,7 @@ zrbrr_enforce() {
   test -d "${RBRR_VESSEL_DIR}" \
     || buc_reject "${BUBG_REGIME_DENTIL}" "RBRR_VESSEL_DIR directory not found: ${RBRR_VESSEL_DIR}"
   test -d "${RBRR_SECRETS_DIR}" \
-    || buc_reject "${BUBG_REGIME_DENTIL}" "RBRR_SECRETS_DIR directory not found: ${RBRR_SECRETS_DIR}"
+    || buc_reject "${BUBG_REGIME_DENTIL}" "RBRR_SECRETS_DIR directory not found: ${RBRR_SECRETS_DIR} (create it, never inside the clone: mkdir -p ${RBRR_SECRETS_DIR}/client_secrets)"
 
   [[ "${RBRR_GCB_TIMEOUT}" =~ ^[0-9]+s$ ]] \
     || buc_reject "${BUBG_REGIME_DENTIL}" "Invalid RBRR_GCB_TIMEOUT format: ${RBRR_GCB_TIMEOUT} (expected NNNs)"
