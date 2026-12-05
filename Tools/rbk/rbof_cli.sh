@@ -63,8 +63,9 @@ zrbof_furnish() {
       source "${RBCC_rbrd_file}" || buc_die_now "Failed to source RBRD: ${RBCC_rbrd_file}"
       source "${RBCC_rbrp_file}" || buc_die_now "Failed to source RBRP: ${RBCC_rbrp_file}"
 
-      # RBDC derives the RBRO/RBRA credential paths from BOTH the repo regime
-      # (secrets dir) and the depot regime (cloud prefix), so RBRD must be
+      # RBDC derives the payor's credential path and the sederunt directory from
+      # the repo regime's secrets directory alone, and the depot's identity
+      # (project, repository, pools) from the depot regime, so RBRD must be
       # kindled before RBDC even though descry reads no depot resource.
       zrbgc_kindle
       zrbrr_kindle

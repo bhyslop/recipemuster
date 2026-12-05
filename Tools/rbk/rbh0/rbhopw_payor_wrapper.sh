@@ -94,6 +94,11 @@ rbho_payor_handbook() {
   buh_e
   buh_tt  "  " "${RBZ_FEDERATION_ENTRA}"
   buh_e
+  buh_line "From this track, follow that guide through its step 7, which validates and"
+  buh_line "commits, and stop there. Its step 8 reads a citizen's Object ID, which this"
+  buh_line "track's Step 7 sends you back for as the ${RBYC_GOVERNOR}'s subject; its step 9"
+  buh_line "is this track's Step 6."
+  buh_e
   buh_line "The walk yields the foedus's core trust values, landing in the committed"
   buh_line "federation ${RBYC_REGIME}. This is Microsoft-side console work — you may run"
   buh_line "it while Step 1's DNS verification is still baking."
@@ -116,11 +121,11 @@ rbho_payor_handbook() {
 
   buh_step1 "Install OAuth credentials"
   buh_e
-  buh_line "Establishing the Manor (Step 3) saved a JSON client secret"
-  buh_line "file into its durable home - the client_secrets/ subdirectory of your"
-  buh_line "secrets directory (RBRR_SECRETS_DIR in ${RBCC_rbrr_file}), created"
-  buh_line "if it was absent. It must be the client created inside your own payor"
-  buh_line "project."
+  buh_line "Step 3's guide has you move the JSON client secret file you downloaded"
+  buh_line "into its durable home - the client_secrets/ subdirectory of your secrets"
+  buh_line "directory (RBRR_SECRETS_DIR in ${RBCC_rbrr_file}), making that"
+  buh_line "subdirectory if it is absent. It must be the client created inside your"
+  buh_line "own payor project."
   buh_e
   buh_line "Install enforces the repository and depot ${RBYC_REGIMES}, so fill"
   buh_line "${RBYC_RBRD} (${RBCC_rbrd_file}) first: RBRD_CLOUD_PREFIX (2 to 11"
@@ -128,6 +133,8 @@ rbho_payor_handbook() {
   buh_line "as acme-) and RBRD_DEPOT_MONIKER; RBRD_GCP_REGION and"
   buh_line "RBRD_GCB_MACHINE_TYPE ship set."
   buh_line "Together they name your ${RBYC_DEPOT}'s project, and they freeze at ${RBYC_LEVY}."
+  buh_line "Once the file is filled, commit it, ${RBCC_rbrd_file}, with your usual"
+  buh_line "workflow, before you install."
   buh_e
   buh_line "Install it, naming that one file in the client_secrets/ subdirectory of"
   buh_line "RBRR_SECRETS_DIR by its full name, its path written from the root of your"
@@ -138,9 +145,6 @@ rbho_payor_handbook() {
   buh_line "This walks you through the OAuth authorization flow, stores the"
   buh_line "credential securely, and checks that it reaches your payor project."
   buh_line "You enable no API by hand for it: Step 5 does that."
-  buh_e
-  buh_line "Once install has passed, commit the payor and depot settings files,"
-  buh_line "${RBCC_rbrp_file} and ${RBCC_rbrd_file}, with your usual workflow."
   buh_e
 
   buh_step1 "Instaurate the Manor"
@@ -154,11 +158,12 @@ rbho_payor_handbook() {
   buh_line "    filled before Step 4 (the depot regime is enforced; the terrier"
   buh_line "    bucket's region rides RBRD_GCP_REGION)."
   buh_line "  * the workforce ${RBYC_REGIME} (${RBCC_rbrw_file}) —"
-  buh_line "    RBRW_WORKFORCE_POOL_ID (4 to 32 characters of lowercase letters,"
-  buh_line "    digits and hyphens, starting with a letter, not ending in a hyphen"
-  buh_line "    and never starting with gcp-, as acme-manor) and"
-  buh_line "    RBRW_SESSION_DURATION, alongside the RBRW_ORG_ID from Step 1. This"
-  buh_line "    command founds the pool from all three (ensure-exists)."
+  buh_line "    you fill RBRW_WORKFORCE_POOL_ID (4 to 32 characters of lowercase"
+  buh_line "    letters, digits and hyphens, starting with a letter, not ending in a"
+  buh_line "    hyphen and never starting with gcp-, as acme-manor). RBRW_ORG_ID stands"
+  buh_line "    there from Step 1, and RBRW_SESSION_DURATION ships set; you may change"
+  buh_line "    it within the bounds that ${RBYC_REGIME} enforces. This command founds"
+  buh_line "    the pool from all three (ensure-exists)."
   buh_e
   buh_line "The pool is your organization's lasting identity for ${RBYC_RECIPE_BOTTLE}."
   buh_line "It is founded once and outlives any payor project: never point"
@@ -195,9 +200,17 @@ rbho_payor_handbook() {
   buh_e
   buh_tt  "  " "${RBZ_AFFIANCE_MANOR}" "" " <foedus>"
   buh_e
+  buh_line "The <foedus> is the name of a foedus's directory in the foedera library,"
+  buh_line "${RBCC_foedera_dir}: the one whose file Step 2's guide has you fill in its"
+  buh_line "step 6. The shipped one is rbef_entrada, and the command refuses a name that"
+  buh_line "does not start with rbef_."
+  buh_e
   buh_line "Once per foedus — every citizen sign-in afterward rides this trust."
-  buh_line "Its closing lines name how the trust is proven, by a sign-in through it;"
-  buh_line "on this track that sign-in is the one that ends Step 7, so go on to Step 7."
+  buh_line "Its closing lines name how the trust is proven, by a sign-in through it, once"
+  buh_line "RBRR_ACTIVE_FOEDUS names this foedus. That setting stands in"
+  buh_line "${RBCC_rbrr_file} and ships naming the standing foedus, rbef_entrada,"
+  buh_line "so for that one it already does."
+  buh_line "On this track that sign-in is the one that ends Step 7, so go on to Step 7."
   buh_e
 
   buh_step1 "Provision the Depot"
