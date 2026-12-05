@@ -1,4 +1,19 @@
 #!/bin/bash
+# Copyright 2026 Scale Invariant, Inc.
+# SPDX-License-Identifier: Apache-2.0
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+#
 # RBGJL Step 09: Blob-residency guard for the captured podvm leaves (anti-hollow-mirror)
 # Builder: the pinned docker member of the repo-elected substrate reliquary (resolved
 #          from RBRR_SUBSTRATE_RELIQUARY by the host — zero unpinned aspects, RBr_p7c;
@@ -7,16 +22,13 @@
 #          from the metadata server (rbgjs token-fetch).
 # Substitutions: _RBGL_GAR_HOST, _RBGL_GAR_PATH, _RBGL_LODES_ROOT, _RBGL_LODE_STAMP
 #
-# Note: this script runs inside a Cloud Build container, not under BCG module
-# discipline (CBG governs).
-#
 # Step 08 gcrane-cp'd each selected leaf into rbi_ld/<stamp> and confirmed the
 # MANIFEST digest is faithful. This step confirms the BLOB BYTES actually reside: a
 # GAR registry-v2 blob HEAD returns Content-Length; assert it equals the leaf
 # manifest's declared layer size (staged by rbgjl07 in the selection list). This is
 # the anti-hollow-mirror guard the recorded trust grade demands — a registry can
 # hold a manifest whose large layer never fully landed; the digest check alone would
-# not catch it (jjqs_studbook/memo-20260608-lode-podvm-cerebro-experiment.md §1, proven against 1.13 GB / 245 MB / 200 MB / 194 MB
+# not catch it (proven against 1.13 GB / 245 MB / 200 MB / 194 MB
 # blobs). curl HEAD, no image tool, no blob download.
 
 set -euo pipefail

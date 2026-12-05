@@ -1,6 +1,7 @@
 #!/bin/bash
 #
 # Copyright 2026 Scale Invariant, Inc.
+# SPDX-License-Identifier: Apache-2.0
 #
 # Licensed under the Apache License, Version 2.0 (the "License");
 # you may not use this file except in compliance with the License.
@@ -23,8 +24,8 @@ set -euo pipefail
 test -z "${ZRBHPF_SOURCED:-}" || return 0
 ZRBHPF_SOURCED=1
 
-rbhp_federation_entra() {
-  zrbhp_sentinel
+rbhpf_federation_entra() {
+  zrbhp0_sentinel
 
   buc_doc_brief "Display the Microsoft Entra federation setup procedure yielding the foedus core values"
   buc_doc_shown || return 0
@@ -45,7 +46,7 @@ rbhp_federation_entra() {
   buym_cmd_yawp "something you might copy from here."; local -r z_cmd_key_copy="${z_buym_yelp}"
   buh_line     "   Cyan text is ${z_cmd_key_copy}"
   buym_href_yawp "https://example.com/" "EXAMPLE DOT COM"; local -r z_href_key_example="${z_buym_yelp}"
-  buh_line     "   Clickable links look like ${z_href_key_example} (often, ${ZRBHP_CLICK_MOD} + mouse click)"
+  buh_line     "   Clickable links look like ${z_href_key_example} (often, ${ZRBHP0_CLICK_MOD} + mouse click)"
   buym_cmd_yawp "«guillemets»"; local -r z_cmd_key_guillemet="${z_buym_yelp}"
   buh_line     "   Values in ${z_cmd_key_guillemet} are yours to substitute — never copy them literally"
   buh_e
@@ -55,13 +56,13 @@ rbhp_federation_entra() {
   buh_line     "   M365 Developer Program requires a qualifying subscription."
   buh_line     "   The working solo path is a free Azure signup — card required, \$0 charge —"
   buh_line     "   which provisions a real default tenant (one-time, roughly 15 minutes):"
-  buym_href_yawp "https://azure.microsoft.com/free" "Azure Free Account Signup"; local -r z_href_azure_free="${z_buym_yelp}"
+  buym_href_yawp "https://azure.microsoft.com/free" "https://azure.microsoft.com/free"; local -r z_href_azure_free="${z_buym_yelp}"
   buh_line     "   1. Sign up at: ${z_href_azure_free}"
   buh_line     "   2. Complete identity and payment verification"
   buh_line     "   3. The account's default directory is your tenant"
   buh_e
   buh_section  "2. Register the Application:"
-  buym_href_yawp "https://entra.microsoft.com" "Microsoft Entra Admin Center"; local -r z_href_entra_center="${z_buym_yelp}"
+  buym_href_yawp "https://entra.microsoft.com" "https://entra.microsoft.com"; local -r z_href_entra_center="${z_buym_yelp}"
   buh_line     "   1. Open: ${z_href_entra_center} and sign in as the tenant administrator"
   buym_ui_yawp "Entra ID"; local -r z_ui_entra_id="${z_buym_yelp}"
   buym_ui_yawp "App registrations"; local -r z_ui_app_registrations="${z_buym_yelp}"
@@ -81,21 +82,26 @@ rbhp_federation_entra() {
   buh_line     "      - Leave ${z_ui_redirect_uri} EMPTY — the device flow needs none, and this"
   buh_line     "        path never uses Google's browser-console sign-in (whose docs prescribe a"
   buh_line     "        redirect URI and client secret — deliberately not this registration's shape)"
+  buh_line     "      - The page also carries a line on the Microsoft Platform Policies; read it"
+  buh_line     "        before you register"
   buym_ui_yawp "Register"; local -r z_ui_register="${z_buym_yelp}"
   buh_line     "   5. Click ${z_ui_register}"
   buh_e
   buh_section  "3. Allow the Device Flow (public client):"
-  buym_ui_yawp "Manage"; local -r z_ui_manage="${z_buym_yelp}"
-  buym_ui_yawp "Authentication"; local -r z_ui_authentication="${z_buym_yelp}"
-  buh_line     "   1. On the new registration's page, open ${z_ui_manage} then ${z_ui_authentication}"
-  buym_ui_yawp "Advanced settings"; local -r z_ui_advanced="${z_buym_yelp}"
+  buym_ui_yawp "Authentication (Preview)"; local -r z_ui_authentication="${z_buym_yelp}"
+  buh_line     "   1. On the new registration's page, open ${z_ui_authentication}"
+  buym_ui_yawp "Settings"; local -r z_ui_settings_tab="${z_buym_yelp}"
   buym_ui_yawp "Allow public client flows"; local -r z_ui_public_client="${z_buym_yelp}"
-  buym_ui_yawp "Yes"; local -r z_ui_yes="${z_buym_yelp}"
-  buh_line     "   2. Under ${z_ui_advanced}, set ${z_ui_public_client} to ${z_ui_yes} (default is No)"
+  buym_ui_yawp "Enabled"; local -r z_ui_enabled="${z_buym_yelp}"
+  buh_line     "   2. On its ${z_ui_settings_tab} tab, set ${z_ui_public_client} to ${z_ui_enabled} (default is Disabled)"
   buym_ui_yawp "Save"; local -r z_ui_save_auth="${z_buym_yelp}"
   buh_line     "   3. Click ${z_ui_save_auth}"
+  buym_ui_yawp "Manifest"; local -r z_ui_manifest="${z_buym_yelp}"
+  buym_cmd_yawp "\"isFallbackPublicClient\": true"; local -r z_cmd_fallback_public="${z_buym_yelp}"
+  buh_line     "   If the console reads otherwise, the same setting is ${z_cmd_fallback_public}"
+  buh_line     "   in the registration's ${z_ui_manifest}; set it there and save."
   buh_line     "   This is the whole credential story: no client secret, no certificate, nothing"
-  buh_line     "   to leak — each sitting is opened by a live human sign-in and nothing else."
+  buh_line     "   to leak — each sederunt is opened by a live human sign-in and nothing else."
   buh_e
   buh_section  "4. Record the Identity Values:"
   buym_ui_yawp "Overview"; local -r z_ui_overview="${z_buym_yelp}"
@@ -120,7 +126,7 @@ rbhp_federation_entra() {
   buh_e
   buh_section  "6. Author the Foedus Regime Values:"
   local z_entrada_rbrf
-  z_entrada_rbrf=$(rbcc_rbrf_file_capture rbef_entrada) || buc_die "Failed to resolve the rbef_entrada federation regime path"
+  z_entrada_rbrf=$(rbcc_rbrf_file_flint_capture rbef_entrada) || buc_die_now "Failed to resolve the rbef_entrada federation regime path"
   buym_cmd_yawp "${z_entrada_rbrf}"; local -r z_cmd_rbrf_file="${z_buym_yelp}"
   buh_line     "   File: ${z_cmd_rbrf_file}"
   buh_line     "   (the standing interactive foedus; a new foedus takes its own rbef_ subdirectory)"
@@ -139,7 +145,7 @@ rbhp_federation_entra() {
   buym_cmd_yawp "RBRF_IDP_SCOPE=\"openid profile email\""; local -r z_cmd_field_scope="${z_buym_yelp}"
   buh_line     "   ${z_cmd_field_scope}"
   buh_line     "      (must request openid; must NOT request offline_access — a refresh token"
-  buh_line     "      would let a run begin outside a live sitting, and the validator refuses it)"
+  buh_line     "      would let a run begin outside a live sederunt, and the validator refuses it)"
   buym_cmd_yawp "RBRF_ATTRIBUTE_MAPPING=\"google.subject=assertion.oid\""; local -r z_cmd_field_mapping="${z_buym_yelp}"
   buh_line     "   ${z_cmd_field_mapping}"
   buh_line     "      (oid is the Entra user's immutable object id — stable across rename and"
@@ -162,6 +168,11 @@ rbhp_federation_entra() {
   buh_line     "   1. Browse to ${z_ui_entra_id} then ${z_ui_users}; create the user if absent"
   buym_ui_yawp "Object ID"; local -r z_ui_object_id="${z_buym_yelp}"
   buh_line     "   2. Open the user's profile and copy ${z_ui_object_id} exactly"
+  buym_ui_yawp "#EXT#"; local -r z_ui_ext_mark="${z_buym_yelp}"
+  buym_ui_yawp "Member"; local -r z_ui_member="${z_buym_yelp}"
+  buh_line     "      (an administrator who signed up through a personal Microsoft account shows"
+  buh_line     "      in their own tenant under a name carrying ${z_ui_ext_mark}, with user type"
+  buh_line     "      ${z_ui_member}; that user's ${z_ui_object_id} is still the subject admission takes)"
   buh_line     "   At each user's first sign-in, Entra asks consent for the requested scopes —"
   buh_line     "   expected, accept it. If your tenant restricts user consent, grant admin"
   buym_ui_yawp "API permissions"; local -r z_ui_api_permissions="${z_buym_yelp}"
@@ -169,8 +180,9 @@ rbhp_federation_entra() {
   buh_e
   buh_section  "9. Found the Google Side:"
   buh_line     "   With the foedus values committed, affiance seats the provider under the"
-  buh_line     "   manor's workforce pool (payor work, autonomous from here):"
-  buh_tt       "      " "${RBZ_AFFIANCE_MANOR}" "" ""
+  buh_line     "   manor's workforce pool (payor work, autonomous from here), naming the"
+  buh_line     "   foedus directory from step 6:"
+  buh_tt       "      " "${RBZ_AFFIANCE_MANOR}" "" " rbef_entrada"
 
 }
 

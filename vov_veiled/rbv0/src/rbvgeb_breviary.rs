@@ -1,0 +1,3640 @@
+// Copyright 2026 Scale Invariant, Inc.
+// All rights reserved.
+// SPDX-License-Identifier: LicenseRef-Proprietary
+//
+// Co-maintained with its sibling in the other dialect, Tools/rbk/rbcg_breviary.sh - do not hand-edit.
+// The human-presentation surface forms of the governed words homed in RBK.
+// A string that spells one of these words in its own bytes has left the home.
+// Beside them, the colophons and exit codes attached at definitions, each named for the definition it is attached at.
+// Each constant carries a macro twin of its own spelling lower-cased, for the
+// literal-demanding positions a const item cannot reach.
+
+macro_rules! rbvgeb_envoi_base { () => { "envoi" }; }
+pub(crate) use rbvgeb_envoi_base;
+pub const RBVGEB_ENVOI_BASE: &str = rbvgeb_envoi_base!();
+macro_rules! rbvgeb_envoi_base_versal { () => { "ENVOI" }; }
+pub(crate) use rbvgeb_envoi_base_versal;
+pub const RBVGEB_ENVOI_BASE_VERSAL: &str = rbvgeb_envoi_base_versal!();
+macro_rules! rbvgeb_envoi_base_lettrine { () => { "Envoi" }; }
+pub(crate) use rbvgeb_envoi_base_lettrine;
+pub const RBVGEB_ENVOI_BASE_LETTRINE: &str = rbvgeb_envoi_base_lettrine!();
+macro_rules! rbvgeb_envoi_plural { () => { "envois" }; }
+pub(crate) use rbvgeb_envoi_plural;
+pub const RBVGEB_ENVOI_PLURAL: &str = rbvgeb_envoi_plural!();
+macro_rules! rbvgeb_envoi_plural_versal { () => { "ENVOIS" }; }
+pub(crate) use rbvgeb_envoi_plural_versal;
+pub const RBVGEB_ENVOI_PLURAL_VERSAL: &str = rbvgeb_envoi_plural_versal!();
+macro_rules! rbvgeb_envoi_plural_lettrine { () => { "Envois" }; }
+pub(crate) use rbvgeb_envoi_plural_lettrine;
+pub const RBVGEB_ENVOI_PLURAL_LETTRINE: &str = rbvgeb_envoi_plural_lettrine!();
+macro_rules! rbvgeb_envoi_possessive { () => { "envoi's" }; }
+pub(crate) use rbvgeb_envoi_possessive;
+pub const RBVGEB_ENVOI_POSSESSIVE: &str = rbvgeb_envoi_possessive!();
+macro_rules! rbvgeb_envoi_possessive_versal { () => { "ENVOI'S" }; }
+pub(crate) use rbvgeb_envoi_possessive_versal;
+pub const RBVGEB_ENVOI_POSSESSIVE_VERSAL: &str = rbvgeb_envoi_possessive_versal!();
+macro_rules! rbvgeb_envoi_possessive_lettrine { () => { "Envoi's" }; }
+pub(crate) use rbvgeb_envoi_possessive_lettrine;
+pub const RBVGEB_ENVOI_POSSESSIVE_LETTRINE: &str = rbvgeb_envoi_possessive_lettrine!();
+macro_rules! rbvgeb_vessel_mode_annex_base { () => { "annex" }; }
+pub(crate) use rbvgeb_vessel_mode_annex_base;
+pub const RBVGEB_VESSEL_MODE_ANNEX_BASE: &str = rbvgeb_vessel_mode_annex_base!();
+macro_rules! rbvgeb_vessel_mode_annex_base_versal { () => { "ANNEX" }; }
+pub(crate) use rbvgeb_vessel_mode_annex_base_versal;
+pub const RBVGEB_VESSEL_MODE_ANNEX_BASE_VERSAL: &str = rbvgeb_vessel_mode_annex_base_versal!();
+macro_rules! rbvgeb_vessel_mode_annex_base_lettrine { () => { "Annex" }; }
+pub(crate) use rbvgeb_vessel_mode_annex_base_lettrine;
+pub const RBVGEB_VESSEL_MODE_ANNEX_BASE_LETTRINE: &str = rbvgeb_vessel_mode_annex_base_lettrine!();
+macro_rules! rbvgeb_vessel_mode_annex_third_singular { () => { "annexes" }; }
+pub(crate) use rbvgeb_vessel_mode_annex_third_singular;
+pub const RBVGEB_VESSEL_MODE_ANNEX_THIRD_SINGULAR: &str = rbvgeb_vessel_mode_annex_third_singular!();
+macro_rules! rbvgeb_vessel_mode_annex_third_singular_versal { () => { "ANNEXES" }; }
+pub(crate) use rbvgeb_vessel_mode_annex_third_singular_versal;
+pub const RBVGEB_VESSEL_MODE_ANNEX_THIRD_SINGULAR_VERSAL: &str = rbvgeb_vessel_mode_annex_third_singular_versal!();
+macro_rules! rbvgeb_vessel_mode_annex_third_singular_lettrine { () => { "Annexes" }; }
+pub(crate) use rbvgeb_vessel_mode_annex_third_singular_lettrine;
+pub const RBVGEB_VESSEL_MODE_ANNEX_THIRD_SINGULAR_LETTRINE: &str = rbvgeb_vessel_mode_annex_third_singular_lettrine!();
+macro_rules! rbvgeb_vessel_mode_annex_past { () => { "annexed" }; }
+pub(crate) use rbvgeb_vessel_mode_annex_past;
+pub const RBVGEB_VESSEL_MODE_ANNEX_PAST: &str = rbvgeb_vessel_mode_annex_past!();
+macro_rules! rbvgeb_vessel_mode_annex_past_versal { () => { "ANNEXED" }; }
+pub(crate) use rbvgeb_vessel_mode_annex_past_versal;
+pub const RBVGEB_VESSEL_MODE_ANNEX_PAST_VERSAL: &str = rbvgeb_vessel_mode_annex_past_versal!();
+macro_rules! rbvgeb_vessel_mode_annex_past_lettrine { () => { "Annexed" }; }
+pub(crate) use rbvgeb_vessel_mode_annex_past_lettrine;
+pub const RBVGEB_VESSEL_MODE_ANNEX_PAST_LETTRINE: &str = rbvgeb_vessel_mode_annex_past_lettrine!();
+macro_rules! rbvgeb_vessel_mode_annex_progressive { () => { "annexing" }; }
+pub(crate) use rbvgeb_vessel_mode_annex_progressive;
+pub const RBVGEB_VESSEL_MODE_ANNEX_PROGRESSIVE: &str = rbvgeb_vessel_mode_annex_progressive!();
+macro_rules! rbvgeb_vessel_mode_annex_progressive_versal { () => { "ANNEXING" }; }
+pub(crate) use rbvgeb_vessel_mode_annex_progressive_versal;
+pub const RBVGEB_VESSEL_MODE_ANNEX_PROGRESSIVE_VERSAL: &str = rbvgeb_vessel_mode_annex_progressive_versal!();
+macro_rules! rbvgeb_vessel_mode_annex_progressive_lettrine { () => { "Annexing" }; }
+pub(crate) use rbvgeb_vessel_mode_annex_progressive_lettrine;
+pub const RBVGEB_VESSEL_MODE_ANNEX_PROGRESSIVE_LETTRINE: &str = rbvgeb_vessel_mode_annex_progressive_lettrine!();
+macro_rules! rbvgeb_vessel_mode_annex_nominalization { () => { "annexation" }; }
+pub(crate) use rbvgeb_vessel_mode_annex_nominalization;
+pub const RBVGEB_VESSEL_MODE_ANNEX_NOMINALIZATION: &str = rbvgeb_vessel_mode_annex_nominalization!();
+macro_rules! rbvgeb_vessel_mode_annex_nominalization_versal { () => { "ANNEXATION" }; }
+pub(crate) use rbvgeb_vessel_mode_annex_nominalization_versal;
+pub const RBVGEB_VESSEL_MODE_ANNEX_NOMINALIZATION_VERSAL: &str = rbvgeb_vessel_mode_annex_nominalization_versal!();
+macro_rules! rbvgeb_vessel_mode_annex_nominalization_lettrine { () => { "Annexation" }; }
+pub(crate) use rbvgeb_vessel_mode_annex_nominalization_lettrine;
+pub const RBVGEB_VESSEL_MODE_ANNEX_NOMINALIZATION_LETTRINE: &str = rbvgeb_vessel_mode_annex_nominalization_lettrine!();
+macro_rules! rbvgeb_bottle_base { () => { "bottle" }; }
+pub(crate) use rbvgeb_bottle_base;
+pub const RBVGEB_BOTTLE_BASE: &str = rbvgeb_bottle_base!();
+macro_rules! rbvgeb_bottle_base_versal { () => { "BOTTLE" }; }
+pub(crate) use rbvgeb_bottle_base_versal;
+pub const RBVGEB_BOTTLE_BASE_VERSAL: &str = rbvgeb_bottle_base_versal!();
+macro_rules! rbvgeb_bottle_base_lettrine { () => { "Bottle" }; }
+pub(crate) use rbvgeb_bottle_base_lettrine;
+pub const RBVGEB_BOTTLE_BASE_LETTRINE: &str = rbvgeb_bottle_base_lettrine!();
+macro_rules! rbvgeb_bottle_plural { () => { "bottles" }; }
+pub(crate) use rbvgeb_bottle_plural;
+pub const RBVGEB_BOTTLE_PLURAL: &str = rbvgeb_bottle_plural!();
+macro_rules! rbvgeb_bottle_plural_versal { () => { "BOTTLES" }; }
+pub(crate) use rbvgeb_bottle_plural_versal;
+pub const RBVGEB_BOTTLE_PLURAL_VERSAL: &str = rbvgeb_bottle_plural_versal!();
+macro_rules! rbvgeb_bottle_plural_lettrine { () => { "Bottles" }; }
+pub(crate) use rbvgeb_bottle_plural_lettrine;
+pub const RBVGEB_BOTTLE_PLURAL_LETTRINE: &str = rbvgeb_bottle_plural_lettrine!();
+macro_rules! rbvgeb_bottle_possessive { () => { "bottle's" }; }
+pub(crate) use rbvgeb_bottle_possessive;
+pub const RBVGEB_BOTTLE_POSSESSIVE: &str = rbvgeb_bottle_possessive!();
+macro_rules! rbvgeb_bottle_possessive_versal { () => { "BOTTLE'S" }; }
+pub(crate) use rbvgeb_bottle_possessive_versal;
+pub const RBVGEB_BOTTLE_POSSESSIVE_VERSAL: &str = rbvgeb_bottle_possessive_versal!();
+macro_rules! rbvgeb_bottle_possessive_lettrine { () => { "Bottle's" }; }
+pub(crate) use rbvgeb_bottle_possessive_lettrine;
+pub const RBVGEB_BOTTLE_POSSESSIVE_LETTRINE: &str = rbvgeb_bottle_possessive_lettrine!();
+macro_rules! rbvgeb_enclave_base { () => { "enclave" }; }
+pub(crate) use rbvgeb_enclave_base;
+pub const RBVGEB_ENCLAVE_BASE: &str = rbvgeb_enclave_base!();
+macro_rules! rbvgeb_enclave_base_versal { () => { "ENCLAVE" }; }
+pub(crate) use rbvgeb_enclave_base_versal;
+pub const RBVGEB_ENCLAVE_BASE_VERSAL: &str = rbvgeb_enclave_base_versal!();
+macro_rules! rbvgeb_enclave_base_lettrine { () => { "Enclave" }; }
+pub(crate) use rbvgeb_enclave_base_lettrine;
+pub const RBVGEB_ENCLAVE_BASE_LETTRINE: &str = rbvgeb_enclave_base_lettrine!();
+macro_rules! rbvgeb_enclave_plural { () => { "enclaves" }; }
+pub(crate) use rbvgeb_enclave_plural;
+pub const RBVGEB_ENCLAVE_PLURAL: &str = rbvgeb_enclave_plural!();
+macro_rules! rbvgeb_enclave_plural_versal { () => { "ENCLAVES" }; }
+pub(crate) use rbvgeb_enclave_plural_versal;
+pub const RBVGEB_ENCLAVE_PLURAL_VERSAL: &str = rbvgeb_enclave_plural_versal!();
+macro_rules! rbvgeb_enclave_plural_lettrine { () => { "Enclaves" }; }
+pub(crate) use rbvgeb_enclave_plural_lettrine;
+pub const RBVGEB_ENCLAVE_PLURAL_LETTRINE: &str = rbvgeb_enclave_plural_lettrine!();
+macro_rules! rbvgeb_enclave_possessive { () => { "enclave's" }; }
+pub(crate) use rbvgeb_enclave_possessive;
+pub const RBVGEB_ENCLAVE_POSSESSIVE: &str = rbvgeb_enclave_possessive!();
+macro_rules! rbvgeb_enclave_possessive_versal { () => { "ENCLAVE'S" }; }
+pub(crate) use rbvgeb_enclave_possessive_versal;
+pub const RBVGEB_ENCLAVE_POSSESSIVE_VERSAL: &str = rbvgeb_enclave_possessive_versal!();
+macro_rules! rbvgeb_enclave_possessive_lettrine { () => { "Enclave's" }; }
+pub(crate) use rbvgeb_enclave_possessive_lettrine;
+pub const RBVGEB_ENCLAVE_POSSESSIVE_LETTRINE: &str = rbvgeb_enclave_possessive_lettrine!();
+macro_rules! rbvgeb_sentry_base { () => { "sentry" }; }
+pub(crate) use rbvgeb_sentry_base;
+pub const RBVGEB_SENTRY_BASE: &str = rbvgeb_sentry_base!();
+macro_rules! rbvgeb_sentry_base_versal { () => { "SENTRY" }; }
+pub(crate) use rbvgeb_sentry_base_versal;
+pub const RBVGEB_SENTRY_BASE_VERSAL: &str = rbvgeb_sentry_base_versal!();
+macro_rules! rbvgeb_sentry_base_lettrine { () => { "Sentry" }; }
+pub(crate) use rbvgeb_sentry_base_lettrine;
+pub const RBVGEB_SENTRY_BASE_LETTRINE: &str = rbvgeb_sentry_base_lettrine!();
+macro_rules! rbvgeb_sentry_plural { () => { "sentries" }; }
+pub(crate) use rbvgeb_sentry_plural;
+pub const RBVGEB_SENTRY_PLURAL: &str = rbvgeb_sentry_plural!();
+macro_rules! rbvgeb_sentry_plural_versal { () => { "SENTRIES" }; }
+pub(crate) use rbvgeb_sentry_plural_versal;
+pub const RBVGEB_SENTRY_PLURAL_VERSAL: &str = rbvgeb_sentry_plural_versal!();
+macro_rules! rbvgeb_sentry_plural_lettrine { () => { "Sentries" }; }
+pub(crate) use rbvgeb_sentry_plural_lettrine;
+pub const RBVGEB_SENTRY_PLURAL_LETTRINE: &str = rbvgeb_sentry_plural_lettrine!();
+macro_rules! rbvgeb_sentry_possessive { () => { "sentry's" }; }
+pub(crate) use rbvgeb_sentry_possessive;
+pub const RBVGEB_SENTRY_POSSESSIVE: &str = rbvgeb_sentry_possessive!();
+macro_rules! rbvgeb_sentry_possessive_versal { () => { "SENTRY'S" }; }
+pub(crate) use rbvgeb_sentry_possessive_versal;
+pub const RBVGEB_SENTRY_POSSESSIVE_VERSAL: &str = rbvgeb_sentry_possessive_versal!();
+macro_rules! rbvgeb_sentry_possessive_lettrine { () => { "Sentry's" }; }
+pub(crate) use rbvgeb_sentry_possessive_lettrine;
+pub const RBVGEB_SENTRY_POSSESSIVE_LETTRINE: &str = rbvgeb_sentry_possessive_lettrine!();
+macro_rules! rbvgeb_uplink_base { () => { "uplink" }; }
+pub(crate) use rbvgeb_uplink_base;
+pub const RBVGEB_UPLINK_BASE: &str = rbvgeb_uplink_base!();
+macro_rules! rbvgeb_uplink_base_versal { () => { "UPLINK" }; }
+pub(crate) use rbvgeb_uplink_base_versal;
+pub const RBVGEB_UPLINK_BASE_VERSAL: &str = rbvgeb_uplink_base_versal!();
+macro_rules! rbvgeb_uplink_base_lettrine { () => { "Uplink" }; }
+pub(crate) use rbvgeb_uplink_base_lettrine;
+pub const RBVGEB_UPLINK_BASE_LETTRINE: &str = rbvgeb_uplink_base_lettrine!();
+macro_rules! rbvgeb_uplink_plural { () => { "uplinks" }; }
+pub(crate) use rbvgeb_uplink_plural;
+pub const RBVGEB_UPLINK_PLURAL: &str = rbvgeb_uplink_plural!();
+macro_rules! rbvgeb_uplink_plural_versal { () => { "UPLINKS" }; }
+pub(crate) use rbvgeb_uplink_plural_versal;
+pub const RBVGEB_UPLINK_PLURAL_VERSAL: &str = rbvgeb_uplink_plural_versal!();
+macro_rules! rbvgeb_uplink_plural_lettrine { () => { "Uplinks" }; }
+pub(crate) use rbvgeb_uplink_plural_lettrine;
+pub const RBVGEB_UPLINK_PLURAL_LETTRINE: &str = rbvgeb_uplink_plural_lettrine!();
+macro_rules! rbvgeb_uplink_possessive { () => { "uplink's" }; }
+pub(crate) use rbvgeb_uplink_possessive;
+pub const RBVGEB_UPLINK_POSSESSIVE: &str = rbvgeb_uplink_possessive!();
+macro_rules! rbvgeb_uplink_possessive_versal { () => { "UPLINK'S" }; }
+pub(crate) use rbvgeb_uplink_possessive_versal;
+pub const RBVGEB_UPLINK_POSSESSIVE_VERSAL: &str = rbvgeb_uplink_possessive_versal!();
+macro_rules! rbvgeb_uplink_possessive_lettrine { () => { "Uplink's" }; }
+pub(crate) use rbvgeb_uplink_possessive_lettrine;
+pub const RBVGEB_UPLINK_POSSESSIVE_LETTRINE: &str = rbvgeb_uplink_possessive_lettrine!();
+macro_rules! rbvgeb_charge_base { () => { "charge" }; }
+pub(crate) use rbvgeb_charge_base;
+pub const RBVGEB_CHARGE_BASE: &str = rbvgeb_charge_base!();
+macro_rules! rbvgeb_charge_base_versal { () => { "CHARGE" }; }
+pub(crate) use rbvgeb_charge_base_versal;
+pub const RBVGEB_CHARGE_BASE_VERSAL: &str = rbvgeb_charge_base_versal!();
+macro_rules! rbvgeb_charge_base_lettrine { () => { "Charge" }; }
+pub(crate) use rbvgeb_charge_base_lettrine;
+pub const RBVGEB_CHARGE_BASE_LETTRINE: &str = rbvgeb_charge_base_lettrine!();
+macro_rules! rbvgeb_charge_third_singular { () => { "charges" }; }
+pub(crate) use rbvgeb_charge_third_singular;
+pub const RBVGEB_CHARGE_THIRD_SINGULAR: &str = rbvgeb_charge_third_singular!();
+macro_rules! rbvgeb_charge_third_singular_versal { () => { "CHARGES" }; }
+pub(crate) use rbvgeb_charge_third_singular_versal;
+pub const RBVGEB_CHARGE_THIRD_SINGULAR_VERSAL: &str = rbvgeb_charge_third_singular_versal!();
+macro_rules! rbvgeb_charge_third_singular_lettrine { () => { "Charges" }; }
+pub(crate) use rbvgeb_charge_third_singular_lettrine;
+pub const RBVGEB_CHARGE_THIRD_SINGULAR_LETTRINE: &str = rbvgeb_charge_third_singular_lettrine!();
+macro_rules! rbvgeb_charge_past { () => { "charged" }; }
+pub(crate) use rbvgeb_charge_past;
+pub const RBVGEB_CHARGE_PAST: &str = rbvgeb_charge_past!();
+macro_rules! rbvgeb_charge_past_versal { () => { "CHARGED" }; }
+pub(crate) use rbvgeb_charge_past_versal;
+pub const RBVGEB_CHARGE_PAST_VERSAL: &str = rbvgeb_charge_past_versal!();
+macro_rules! rbvgeb_charge_past_lettrine { () => { "Charged" }; }
+pub(crate) use rbvgeb_charge_past_lettrine;
+pub const RBVGEB_CHARGE_PAST_LETTRINE: &str = rbvgeb_charge_past_lettrine!();
+macro_rules! rbvgeb_charge_progressive { () => { "charging" }; }
+pub(crate) use rbvgeb_charge_progressive;
+pub const RBVGEB_CHARGE_PROGRESSIVE: &str = rbvgeb_charge_progressive!();
+macro_rules! rbvgeb_charge_progressive_versal { () => { "CHARGING" }; }
+pub(crate) use rbvgeb_charge_progressive_versal;
+pub const RBVGEB_CHARGE_PROGRESSIVE_VERSAL: &str = rbvgeb_charge_progressive_versal!();
+macro_rules! rbvgeb_charge_progressive_lettrine { () => { "Charging" }; }
+pub(crate) use rbvgeb_charge_progressive_lettrine;
+pub const RBVGEB_CHARGE_PROGRESSIVE_LETTRINE: &str = rbvgeb_charge_progressive_lettrine!();
+macro_rules! rbvgeb_charge_plural { () => { "charges" }; }
+pub(crate) use rbvgeb_charge_plural;
+pub const RBVGEB_CHARGE_PLURAL: &str = rbvgeb_charge_plural!();
+macro_rules! rbvgeb_charge_plural_versal { () => { "CHARGES" }; }
+pub(crate) use rbvgeb_charge_plural_versal;
+pub const RBVGEB_CHARGE_PLURAL_VERSAL: &str = rbvgeb_charge_plural_versal!();
+macro_rules! rbvgeb_charge_plural_lettrine { () => { "Charges" }; }
+pub(crate) use rbvgeb_charge_plural_lettrine;
+pub const RBVGEB_CHARGE_PLURAL_LETTRINE: &str = rbvgeb_charge_plural_lettrine!();
+macro_rules! rbvgeb_charge_possessive { () => { "charge's" }; }
+pub(crate) use rbvgeb_charge_possessive;
+pub const RBVGEB_CHARGE_POSSESSIVE: &str = rbvgeb_charge_possessive!();
+macro_rules! rbvgeb_charge_possessive_versal { () => { "CHARGE'S" }; }
+pub(crate) use rbvgeb_charge_possessive_versal;
+pub const RBVGEB_CHARGE_POSSESSIVE_VERSAL: &str = rbvgeb_charge_possessive_versal!();
+macro_rules! rbvgeb_charge_possessive_lettrine { () => { "Charge's" }; }
+pub(crate) use rbvgeb_charge_possessive_lettrine;
+pub const RBVGEB_CHARGE_POSSESSIVE_LETTRINE: &str = rbvgeb_charge_possessive_lettrine!();
+macro_rules! rbvgeb_charge_nominalization { () => { "charge" }; }
+pub(crate) use rbvgeb_charge_nominalization;
+pub const RBVGEB_CHARGE_NOMINALIZATION: &str = rbvgeb_charge_nominalization!();
+macro_rules! rbvgeb_charge_nominalization_versal { () => { "CHARGE" }; }
+pub(crate) use rbvgeb_charge_nominalization_versal;
+pub const RBVGEB_CHARGE_NOMINALIZATION_VERSAL: &str = rbvgeb_charge_nominalization_versal!();
+macro_rules! rbvgeb_charge_nominalization_lettrine { () => { "Charge" }; }
+pub(crate) use rbvgeb_charge_nominalization_lettrine;
+pub const RBVGEB_CHARGE_NOMINALIZATION_LETTRINE: &str = rbvgeb_charge_nominalization_lettrine!();
+macro_rules! rbvgeb_codicil_base { () => { "codicil" }; }
+pub(crate) use rbvgeb_codicil_base;
+pub const RBVGEB_CODICIL_BASE: &str = rbvgeb_codicil_base!();
+macro_rules! rbvgeb_codicil_base_versal { () => { "CODICIL" }; }
+pub(crate) use rbvgeb_codicil_base_versal;
+pub const RBVGEB_CODICIL_BASE_VERSAL: &str = rbvgeb_codicil_base_versal!();
+macro_rules! rbvgeb_codicil_base_lettrine { () => { "Codicil" }; }
+pub(crate) use rbvgeb_codicil_base_lettrine;
+pub const RBVGEB_CODICIL_BASE_LETTRINE: &str = rbvgeb_codicil_base_lettrine!();
+macro_rules! rbvgeb_codicil_plural { () => { "codicils" }; }
+pub(crate) use rbvgeb_codicil_plural;
+pub const RBVGEB_CODICIL_PLURAL: &str = rbvgeb_codicil_plural!();
+macro_rules! rbvgeb_codicil_plural_versal { () => { "CODICILS" }; }
+pub(crate) use rbvgeb_codicil_plural_versal;
+pub const RBVGEB_CODICIL_PLURAL_VERSAL: &str = rbvgeb_codicil_plural_versal!();
+macro_rules! rbvgeb_codicil_plural_lettrine { () => { "Codicils" }; }
+pub(crate) use rbvgeb_codicil_plural_lettrine;
+pub const RBVGEB_CODICIL_PLURAL_LETTRINE: &str = rbvgeb_codicil_plural_lettrine!();
+macro_rules! rbvgeb_codicil_possessive { () => { "codicil's" }; }
+pub(crate) use rbvgeb_codicil_possessive;
+pub const RBVGEB_CODICIL_POSSESSIVE: &str = rbvgeb_codicil_possessive!();
+macro_rules! rbvgeb_codicil_possessive_versal { () => { "CODICIL'S" }; }
+pub(crate) use rbvgeb_codicil_possessive_versal;
+pub const RBVGEB_CODICIL_POSSESSIVE_VERSAL: &str = rbvgeb_codicil_possessive_versal!();
+macro_rules! rbvgeb_codicil_possessive_lettrine { () => { "Codicil's" }; }
+pub(crate) use rbvgeb_codicil_possessive_lettrine;
+pub const RBVGEB_CODICIL_POSSESSIVE_LETTRINE: &str = rbvgeb_codicil_possessive_lettrine!();
+macro_rules! rbvgeb_enjoin_base { () => { "enjoin" }; }
+pub(crate) use rbvgeb_enjoin_base;
+pub const RBVGEB_ENJOIN_BASE: &str = rbvgeb_enjoin_base!();
+macro_rules! rbvgeb_enjoin_base_versal { () => { "ENJOIN" }; }
+pub(crate) use rbvgeb_enjoin_base_versal;
+pub const RBVGEB_ENJOIN_BASE_VERSAL: &str = rbvgeb_enjoin_base_versal!();
+macro_rules! rbvgeb_enjoin_base_lettrine { () => { "Enjoin" }; }
+pub(crate) use rbvgeb_enjoin_base_lettrine;
+pub const RBVGEB_ENJOIN_BASE_LETTRINE: &str = rbvgeb_enjoin_base_lettrine!();
+macro_rules! rbvgeb_enjoin_third_singular { () => { "enjoins" }; }
+pub(crate) use rbvgeb_enjoin_third_singular;
+pub const RBVGEB_ENJOIN_THIRD_SINGULAR: &str = rbvgeb_enjoin_third_singular!();
+macro_rules! rbvgeb_enjoin_third_singular_versal { () => { "ENJOINS" }; }
+pub(crate) use rbvgeb_enjoin_third_singular_versal;
+pub const RBVGEB_ENJOIN_THIRD_SINGULAR_VERSAL: &str = rbvgeb_enjoin_third_singular_versal!();
+macro_rules! rbvgeb_enjoin_third_singular_lettrine { () => { "Enjoins" }; }
+pub(crate) use rbvgeb_enjoin_third_singular_lettrine;
+pub const RBVGEB_ENJOIN_THIRD_SINGULAR_LETTRINE: &str = rbvgeb_enjoin_third_singular_lettrine!();
+macro_rules! rbvgeb_enjoin_past { () => { "enjoined" }; }
+pub(crate) use rbvgeb_enjoin_past;
+pub const RBVGEB_ENJOIN_PAST: &str = rbvgeb_enjoin_past!();
+macro_rules! rbvgeb_enjoin_past_versal { () => { "ENJOINED" }; }
+pub(crate) use rbvgeb_enjoin_past_versal;
+pub const RBVGEB_ENJOIN_PAST_VERSAL: &str = rbvgeb_enjoin_past_versal!();
+macro_rules! rbvgeb_enjoin_past_lettrine { () => { "Enjoined" }; }
+pub(crate) use rbvgeb_enjoin_past_lettrine;
+pub const RBVGEB_ENJOIN_PAST_LETTRINE: &str = rbvgeb_enjoin_past_lettrine!();
+macro_rules! rbvgeb_enjoin_progressive { () => { "enjoining" }; }
+pub(crate) use rbvgeb_enjoin_progressive;
+pub const RBVGEB_ENJOIN_PROGRESSIVE: &str = rbvgeb_enjoin_progressive!();
+macro_rules! rbvgeb_enjoin_progressive_versal { () => { "ENJOINING" }; }
+pub(crate) use rbvgeb_enjoin_progressive_versal;
+pub const RBVGEB_ENJOIN_PROGRESSIVE_VERSAL: &str = rbvgeb_enjoin_progressive_versal!();
+macro_rules! rbvgeb_enjoin_progressive_lettrine { () => { "Enjoining" }; }
+pub(crate) use rbvgeb_enjoin_progressive_lettrine;
+pub const RBVGEB_ENJOIN_PROGRESSIVE_LETTRINE: &str = rbvgeb_enjoin_progressive_lettrine!();
+macro_rules! rbvgeb_enjoin_nominalization { () => { "injunction" }; }
+pub(crate) use rbvgeb_enjoin_nominalization;
+pub const RBVGEB_ENJOIN_NOMINALIZATION: &str = rbvgeb_enjoin_nominalization!();
+macro_rules! rbvgeb_enjoin_nominalization_versal { () => { "INJUNCTION" }; }
+pub(crate) use rbvgeb_enjoin_nominalization_versal;
+pub const RBVGEB_ENJOIN_NOMINALIZATION_VERSAL: &str = rbvgeb_enjoin_nominalization_versal!();
+macro_rules! rbvgeb_enjoin_nominalization_lettrine { () => { "Injunction" }; }
+pub(crate) use rbvgeb_enjoin_nominalization_lettrine;
+pub const RBVGEB_ENJOIN_NOMINALIZATION_LETTRINE: &str = rbvgeb_enjoin_nominalization_lettrine!();
+macro_rules! rbvgeb_hail_base { () => { "hail" }; }
+pub(crate) use rbvgeb_hail_base;
+pub const RBVGEB_HAIL_BASE: &str = rbvgeb_hail_base!();
+macro_rules! rbvgeb_hail_base_versal { () => { "HAIL" }; }
+pub(crate) use rbvgeb_hail_base_versal;
+pub const RBVGEB_HAIL_BASE_VERSAL: &str = rbvgeb_hail_base_versal!();
+macro_rules! rbvgeb_hail_base_lettrine { () => { "Hail" }; }
+pub(crate) use rbvgeb_hail_base_lettrine;
+pub const RBVGEB_HAIL_BASE_LETTRINE: &str = rbvgeb_hail_base_lettrine!();
+macro_rules! rbvgeb_hail_third_singular { () => { "hails" }; }
+pub(crate) use rbvgeb_hail_third_singular;
+pub const RBVGEB_HAIL_THIRD_SINGULAR: &str = rbvgeb_hail_third_singular!();
+macro_rules! rbvgeb_hail_third_singular_versal { () => { "HAILS" }; }
+pub(crate) use rbvgeb_hail_third_singular_versal;
+pub const RBVGEB_HAIL_THIRD_SINGULAR_VERSAL: &str = rbvgeb_hail_third_singular_versal!();
+macro_rules! rbvgeb_hail_third_singular_lettrine { () => { "Hails" }; }
+pub(crate) use rbvgeb_hail_third_singular_lettrine;
+pub const RBVGEB_HAIL_THIRD_SINGULAR_LETTRINE: &str = rbvgeb_hail_third_singular_lettrine!();
+macro_rules! rbvgeb_hail_past { () => { "hailed" }; }
+pub(crate) use rbvgeb_hail_past;
+pub const RBVGEB_HAIL_PAST: &str = rbvgeb_hail_past!();
+macro_rules! rbvgeb_hail_past_versal { () => { "HAILED" }; }
+pub(crate) use rbvgeb_hail_past_versal;
+pub const RBVGEB_HAIL_PAST_VERSAL: &str = rbvgeb_hail_past_versal!();
+macro_rules! rbvgeb_hail_past_lettrine { () => { "Hailed" }; }
+pub(crate) use rbvgeb_hail_past_lettrine;
+pub const RBVGEB_HAIL_PAST_LETTRINE: &str = rbvgeb_hail_past_lettrine!();
+macro_rules! rbvgeb_hail_progressive { () => { "hailing" }; }
+pub(crate) use rbvgeb_hail_progressive;
+pub const RBVGEB_HAIL_PROGRESSIVE: &str = rbvgeb_hail_progressive!();
+macro_rules! rbvgeb_hail_progressive_versal { () => { "HAILING" }; }
+pub(crate) use rbvgeb_hail_progressive_versal;
+pub const RBVGEB_HAIL_PROGRESSIVE_VERSAL: &str = rbvgeb_hail_progressive_versal!();
+macro_rules! rbvgeb_hail_progressive_lettrine { () => { "Hailing" }; }
+pub(crate) use rbvgeb_hail_progressive_lettrine;
+pub const RBVGEB_HAIL_PROGRESSIVE_LETTRINE: &str = rbvgeb_hail_progressive_lettrine!();
+macro_rules! rbvgeb_hail_plural { () => { "hails" }; }
+pub(crate) use rbvgeb_hail_plural;
+pub const RBVGEB_HAIL_PLURAL: &str = rbvgeb_hail_plural!();
+macro_rules! rbvgeb_hail_plural_versal { () => { "HAILS" }; }
+pub(crate) use rbvgeb_hail_plural_versal;
+pub const RBVGEB_HAIL_PLURAL_VERSAL: &str = rbvgeb_hail_plural_versal!();
+macro_rules! rbvgeb_hail_plural_lettrine { () => { "Hails" }; }
+pub(crate) use rbvgeb_hail_plural_lettrine;
+pub const RBVGEB_HAIL_PLURAL_LETTRINE: &str = rbvgeb_hail_plural_lettrine!();
+macro_rules! rbvgeb_hail_possessive { () => { "hail's" }; }
+pub(crate) use rbvgeb_hail_possessive;
+pub const RBVGEB_HAIL_POSSESSIVE: &str = rbvgeb_hail_possessive!();
+macro_rules! rbvgeb_hail_possessive_versal { () => { "HAIL'S" }; }
+pub(crate) use rbvgeb_hail_possessive_versal;
+pub const RBVGEB_HAIL_POSSESSIVE_VERSAL: &str = rbvgeb_hail_possessive_versal!();
+macro_rules! rbvgeb_hail_possessive_lettrine { () => { "Hail's" }; }
+pub(crate) use rbvgeb_hail_possessive_lettrine;
+pub const RBVGEB_HAIL_POSSESSIVE_LETTRINE: &str = rbvgeb_hail_possessive_lettrine!();
+macro_rules! rbvgeb_hail_nominalization { () => { "hailing" }; }
+pub(crate) use rbvgeb_hail_nominalization;
+pub const RBVGEB_HAIL_NOMINALIZATION: &str = rbvgeb_hail_nominalization!();
+macro_rules! rbvgeb_hail_nominalization_versal { () => { "HAILING" }; }
+pub(crate) use rbvgeb_hail_nominalization_versal;
+pub const RBVGEB_HAIL_NOMINALIZATION_VERSAL: &str = rbvgeb_hail_nominalization_versal!();
+macro_rules! rbvgeb_hail_nominalization_lettrine { () => { "Hailing" }; }
+pub(crate) use rbvgeb_hail_nominalization_lettrine;
+pub const RBVGEB_HAIL_NOMINALIZATION_LETTRINE: &str = rbvgeb_hail_nominalization_lettrine!();
+macro_rules! rbvgeb_quench_base { () => { "quench" }; }
+pub(crate) use rbvgeb_quench_base;
+pub const RBVGEB_QUENCH_BASE: &str = rbvgeb_quench_base!();
+macro_rules! rbvgeb_quench_base_versal { () => { "QUENCH" }; }
+pub(crate) use rbvgeb_quench_base_versal;
+pub const RBVGEB_QUENCH_BASE_VERSAL: &str = rbvgeb_quench_base_versal!();
+macro_rules! rbvgeb_quench_base_lettrine { () => { "Quench" }; }
+pub(crate) use rbvgeb_quench_base_lettrine;
+pub const RBVGEB_QUENCH_BASE_LETTRINE: &str = rbvgeb_quench_base_lettrine!();
+macro_rules! rbvgeb_quench_third_singular { () => { "quenches" }; }
+pub(crate) use rbvgeb_quench_third_singular;
+pub const RBVGEB_QUENCH_THIRD_SINGULAR: &str = rbvgeb_quench_third_singular!();
+macro_rules! rbvgeb_quench_third_singular_versal { () => { "QUENCHES" }; }
+pub(crate) use rbvgeb_quench_third_singular_versal;
+pub const RBVGEB_QUENCH_THIRD_SINGULAR_VERSAL: &str = rbvgeb_quench_third_singular_versal!();
+macro_rules! rbvgeb_quench_third_singular_lettrine { () => { "Quenches" }; }
+pub(crate) use rbvgeb_quench_third_singular_lettrine;
+pub const RBVGEB_QUENCH_THIRD_SINGULAR_LETTRINE: &str = rbvgeb_quench_third_singular_lettrine!();
+macro_rules! rbvgeb_quench_past { () => { "quenched" }; }
+pub(crate) use rbvgeb_quench_past;
+pub const RBVGEB_QUENCH_PAST: &str = rbvgeb_quench_past!();
+macro_rules! rbvgeb_quench_past_versal { () => { "QUENCHED" }; }
+pub(crate) use rbvgeb_quench_past_versal;
+pub const RBVGEB_QUENCH_PAST_VERSAL: &str = rbvgeb_quench_past_versal!();
+macro_rules! rbvgeb_quench_past_lettrine { () => { "Quenched" }; }
+pub(crate) use rbvgeb_quench_past_lettrine;
+pub const RBVGEB_QUENCH_PAST_LETTRINE: &str = rbvgeb_quench_past_lettrine!();
+macro_rules! rbvgeb_quench_progressive { () => { "quenching" }; }
+pub(crate) use rbvgeb_quench_progressive;
+pub const RBVGEB_QUENCH_PROGRESSIVE: &str = rbvgeb_quench_progressive!();
+macro_rules! rbvgeb_quench_progressive_versal { () => { "QUENCHING" }; }
+pub(crate) use rbvgeb_quench_progressive_versal;
+pub const RBVGEB_QUENCH_PROGRESSIVE_VERSAL: &str = rbvgeb_quench_progressive_versal!();
+macro_rules! rbvgeb_quench_progressive_lettrine { () => { "Quenching" }; }
+pub(crate) use rbvgeb_quench_progressive_lettrine;
+pub const RBVGEB_QUENCH_PROGRESSIVE_LETTRINE: &str = rbvgeb_quench_progressive_lettrine!();
+macro_rules! rbvgeb_quench_nominalization { () => { "quench" }; }
+pub(crate) use rbvgeb_quench_nominalization;
+pub const RBVGEB_QUENCH_NOMINALIZATION: &str = rbvgeb_quench_nominalization!();
+macro_rules! rbvgeb_quench_nominalization_versal { () => { "QUENCH" }; }
+pub(crate) use rbvgeb_quench_nominalization_versal;
+pub const RBVGEB_QUENCH_NOMINALIZATION_VERSAL: &str = rbvgeb_quench_nominalization_versal!();
+macro_rules! rbvgeb_quench_nominalization_lettrine { () => { "Quench" }; }
+pub(crate) use rbvgeb_quench_nominalization_lettrine;
+pub const RBVGEB_QUENCH_NOMINALIZATION_LETTRINE: &str = rbvgeb_quench_nominalization_lettrine!();
+macro_rules! rbvgeb_rack_base { () => { "rack" }; }
+pub(crate) use rbvgeb_rack_base;
+pub const RBVGEB_RACK_BASE: &str = rbvgeb_rack_base!();
+macro_rules! rbvgeb_rack_base_versal { () => { "RACK" }; }
+pub(crate) use rbvgeb_rack_base_versal;
+pub const RBVGEB_RACK_BASE_VERSAL: &str = rbvgeb_rack_base_versal!();
+macro_rules! rbvgeb_rack_base_lettrine { () => { "Rack" }; }
+pub(crate) use rbvgeb_rack_base_lettrine;
+pub const RBVGEB_RACK_BASE_LETTRINE: &str = rbvgeb_rack_base_lettrine!();
+macro_rules! rbvgeb_rack_third_singular { () => { "racks" }; }
+pub(crate) use rbvgeb_rack_third_singular;
+pub const RBVGEB_RACK_THIRD_SINGULAR: &str = rbvgeb_rack_third_singular!();
+macro_rules! rbvgeb_rack_third_singular_versal { () => { "RACKS" }; }
+pub(crate) use rbvgeb_rack_third_singular_versal;
+pub const RBVGEB_RACK_THIRD_SINGULAR_VERSAL: &str = rbvgeb_rack_third_singular_versal!();
+macro_rules! rbvgeb_rack_third_singular_lettrine { () => { "Racks" }; }
+pub(crate) use rbvgeb_rack_third_singular_lettrine;
+pub const RBVGEB_RACK_THIRD_SINGULAR_LETTRINE: &str = rbvgeb_rack_third_singular_lettrine!();
+macro_rules! rbvgeb_rack_past { () => { "racked" }; }
+pub(crate) use rbvgeb_rack_past;
+pub const RBVGEB_RACK_PAST: &str = rbvgeb_rack_past!();
+macro_rules! rbvgeb_rack_past_versal { () => { "RACKED" }; }
+pub(crate) use rbvgeb_rack_past_versal;
+pub const RBVGEB_RACK_PAST_VERSAL: &str = rbvgeb_rack_past_versal!();
+macro_rules! rbvgeb_rack_past_lettrine { () => { "Racked" }; }
+pub(crate) use rbvgeb_rack_past_lettrine;
+pub const RBVGEB_RACK_PAST_LETTRINE: &str = rbvgeb_rack_past_lettrine!();
+macro_rules! rbvgeb_rack_progressive { () => { "racking" }; }
+pub(crate) use rbvgeb_rack_progressive;
+pub const RBVGEB_RACK_PROGRESSIVE: &str = rbvgeb_rack_progressive!();
+macro_rules! rbvgeb_rack_progressive_versal { () => { "RACKING" }; }
+pub(crate) use rbvgeb_rack_progressive_versal;
+pub const RBVGEB_RACK_PROGRESSIVE_VERSAL: &str = rbvgeb_rack_progressive_versal!();
+macro_rules! rbvgeb_rack_progressive_lettrine { () => { "Racking" }; }
+pub(crate) use rbvgeb_rack_progressive_lettrine;
+pub const RBVGEB_RACK_PROGRESSIVE_LETTRINE: &str = rbvgeb_rack_progressive_lettrine!();
+macro_rules! rbvgeb_rack_plural { () => { "racks" }; }
+pub(crate) use rbvgeb_rack_plural;
+pub const RBVGEB_RACK_PLURAL: &str = rbvgeb_rack_plural!();
+macro_rules! rbvgeb_rack_plural_versal { () => { "RACKS" }; }
+pub(crate) use rbvgeb_rack_plural_versal;
+pub const RBVGEB_RACK_PLURAL_VERSAL: &str = rbvgeb_rack_plural_versal!();
+macro_rules! rbvgeb_rack_plural_lettrine { () => { "Racks" }; }
+pub(crate) use rbvgeb_rack_plural_lettrine;
+pub const RBVGEB_RACK_PLURAL_LETTRINE: &str = rbvgeb_rack_plural_lettrine!();
+macro_rules! rbvgeb_rack_possessive { () => { "rack's" }; }
+pub(crate) use rbvgeb_rack_possessive;
+pub const RBVGEB_RACK_POSSESSIVE: &str = rbvgeb_rack_possessive!();
+macro_rules! rbvgeb_rack_possessive_versal { () => { "RACK'S" }; }
+pub(crate) use rbvgeb_rack_possessive_versal;
+pub const RBVGEB_RACK_POSSESSIVE_VERSAL: &str = rbvgeb_rack_possessive_versal!();
+macro_rules! rbvgeb_rack_possessive_lettrine { () => { "Rack's" }; }
+pub(crate) use rbvgeb_rack_possessive_lettrine;
+pub const RBVGEB_RACK_POSSESSIVE_LETTRINE: &str = rbvgeb_rack_possessive_lettrine!();
+macro_rules! rbvgeb_rack_nominalization { () => { "racking" }; }
+pub(crate) use rbvgeb_rack_nominalization;
+pub const RBVGEB_RACK_NOMINALIZATION: &str = rbvgeb_rack_nominalization!();
+macro_rules! rbvgeb_rack_nominalization_versal { () => { "RACKING" }; }
+pub(crate) use rbvgeb_rack_nominalization_versal;
+pub const RBVGEB_RACK_NOMINALIZATION_VERSAL: &str = rbvgeb_rack_nominalization_versal!();
+macro_rules! rbvgeb_rack_nominalization_lettrine { () => { "Racking" }; }
+pub(crate) use rbvgeb_rack_nominalization_lettrine;
+pub const RBVGEB_RACK_NOMINALIZATION_LETTRINE: &str = rbvgeb_rack_nominalization_lettrine!();
+macro_rules! rbvgeb_scry_base { () => { "scry" }; }
+pub(crate) use rbvgeb_scry_base;
+pub const RBVGEB_SCRY_BASE: &str = rbvgeb_scry_base!();
+macro_rules! rbvgeb_scry_base_versal { () => { "SCRY" }; }
+pub(crate) use rbvgeb_scry_base_versal;
+pub const RBVGEB_SCRY_BASE_VERSAL: &str = rbvgeb_scry_base_versal!();
+macro_rules! rbvgeb_scry_base_lettrine { () => { "Scry" }; }
+pub(crate) use rbvgeb_scry_base_lettrine;
+pub const RBVGEB_SCRY_BASE_LETTRINE: &str = rbvgeb_scry_base_lettrine!();
+macro_rules! rbvgeb_scry_third_singular { () => { "scries" }; }
+pub(crate) use rbvgeb_scry_third_singular;
+pub const RBVGEB_SCRY_THIRD_SINGULAR: &str = rbvgeb_scry_third_singular!();
+macro_rules! rbvgeb_scry_third_singular_versal { () => { "SCRIES" }; }
+pub(crate) use rbvgeb_scry_third_singular_versal;
+pub const RBVGEB_SCRY_THIRD_SINGULAR_VERSAL: &str = rbvgeb_scry_third_singular_versal!();
+macro_rules! rbvgeb_scry_third_singular_lettrine { () => { "Scries" }; }
+pub(crate) use rbvgeb_scry_third_singular_lettrine;
+pub const RBVGEB_SCRY_THIRD_SINGULAR_LETTRINE: &str = rbvgeb_scry_third_singular_lettrine!();
+macro_rules! rbvgeb_scry_past { () => { "scried" }; }
+pub(crate) use rbvgeb_scry_past;
+pub const RBVGEB_SCRY_PAST: &str = rbvgeb_scry_past!();
+macro_rules! rbvgeb_scry_past_versal { () => { "SCRIED" }; }
+pub(crate) use rbvgeb_scry_past_versal;
+pub const RBVGEB_SCRY_PAST_VERSAL: &str = rbvgeb_scry_past_versal!();
+macro_rules! rbvgeb_scry_past_lettrine { () => { "Scried" }; }
+pub(crate) use rbvgeb_scry_past_lettrine;
+pub const RBVGEB_SCRY_PAST_LETTRINE: &str = rbvgeb_scry_past_lettrine!();
+macro_rules! rbvgeb_scry_progressive { () => { "scrying" }; }
+pub(crate) use rbvgeb_scry_progressive;
+pub const RBVGEB_SCRY_PROGRESSIVE: &str = rbvgeb_scry_progressive!();
+macro_rules! rbvgeb_scry_progressive_versal { () => { "SCRYING" }; }
+pub(crate) use rbvgeb_scry_progressive_versal;
+pub const RBVGEB_SCRY_PROGRESSIVE_VERSAL: &str = rbvgeb_scry_progressive_versal!();
+macro_rules! rbvgeb_scry_progressive_lettrine { () => { "Scrying" }; }
+pub(crate) use rbvgeb_scry_progressive_lettrine;
+pub const RBVGEB_SCRY_PROGRESSIVE_LETTRINE: &str = rbvgeb_scry_progressive_lettrine!();
+macro_rules! rbvgeb_scry_nominalization { () => { "scrying" }; }
+pub(crate) use rbvgeb_scry_nominalization;
+pub const RBVGEB_SCRY_NOMINALIZATION: &str = rbvgeb_scry_nominalization!();
+macro_rules! rbvgeb_scry_nominalization_versal { () => { "SCRYING" }; }
+pub(crate) use rbvgeb_scry_nominalization_versal;
+pub const RBVGEB_SCRY_NOMINALIZATION_VERSAL: &str = rbvgeb_scry_nominalization_versal!();
+macro_rules! rbvgeb_scry_nominalization_lettrine { () => { "Scrying" }; }
+pub(crate) use rbvgeb_scry_nominalization_lettrine;
+pub const RBVGEB_SCRY_NOMINALIZATION_LETTRINE: &str = rbvgeb_scry_nominalization_lettrine!();
+macro_rules! rbvgeb_chora_base { () => { "chora" }; }
+pub(crate) use rbvgeb_chora_base;
+pub const RBVGEB_CHORA_BASE: &str = rbvgeb_chora_base!();
+macro_rules! rbvgeb_chora_base_versal { () => { "CHORA" }; }
+pub(crate) use rbvgeb_chora_base_versal;
+pub const RBVGEB_CHORA_BASE_VERSAL: &str = rbvgeb_chora_base_versal!();
+macro_rules! rbvgeb_chora_base_lettrine { () => { "Chora" }; }
+pub(crate) use rbvgeb_chora_base_lettrine;
+pub const RBVGEB_CHORA_BASE_LETTRINE: &str = rbvgeb_chora_base_lettrine!();
+macro_rules! rbvgeb_chora_plural { () => { "chorai" }; }
+pub(crate) use rbvgeb_chora_plural;
+pub const RBVGEB_CHORA_PLURAL: &str = rbvgeb_chora_plural!();
+macro_rules! rbvgeb_chora_plural_versal { () => { "CHORAI" }; }
+pub(crate) use rbvgeb_chora_plural_versal;
+pub const RBVGEB_CHORA_PLURAL_VERSAL: &str = rbvgeb_chora_plural_versal!();
+macro_rules! rbvgeb_chora_plural_lettrine { () => { "Chorai" }; }
+pub(crate) use rbvgeb_chora_plural_lettrine;
+pub const RBVGEB_CHORA_PLURAL_LETTRINE: &str = rbvgeb_chora_plural_lettrine!();
+macro_rules! rbvgeb_chora_possessive { () => { "chora's" }; }
+pub(crate) use rbvgeb_chora_possessive;
+pub const RBVGEB_CHORA_POSSESSIVE: &str = rbvgeb_chora_possessive!();
+macro_rules! rbvgeb_chora_possessive_versal { () => { "CHORA'S" }; }
+pub(crate) use rbvgeb_chora_possessive_versal;
+pub const RBVGEB_CHORA_POSSESSIVE_VERSAL: &str = rbvgeb_chora_possessive_versal!();
+macro_rules! rbvgeb_chora_possessive_lettrine { () => { "Chora's" }; }
+pub(crate) use rbvgeb_chora_possessive_lettrine;
+pub const RBVGEB_CHORA_POSSESSIVE_LETTRINE: &str = rbvgeb_chora_possessive_lettrine!();
+macro_rules! rbvgeb_eutaxia_base { () => { "eutaxia" }; }
+pub(crate) use rbvgeb_eutaxia_base;
+pub const RBVGEB_EUTAXIA_BASE: &str = rbvgeb_eutaxia_base!();
+macro_rules! rbvgeb_eutaxia_base_versal { () => { "EUTAXIA" }; }
+pub(crate) use rbvgeb_eutaxia_base_versal;
+pub const RBVGEB_EUTAXIA_BASE_VERSAL: &str = rbvgeb_eutaxia_base_versal!();
+macro_rules! rbvgeb_eutaxia_base_lettrine { () => { "Eutaxia" }; }
+pub(crate) use rbvgeb_eutaxia_base_lettrine;
+pub const RBVGEB_EUTAXIA_BASE_LETTRINE: &str = rbvgeb_eutaxia_base_lettrine!();
+macro_rules! rbvgeb_eutaxia_possessive { () => { "eutaxia's" }; }
+pub(crate) use rbvgeb_eutaxia_possessive;
+pub const RBVGEB_EUTAXIA_POSSESSIVE: &str = rbvgeb_eutaxia_possessive!();
+macro_rules! rbvgeb_eutaxia_possessive_versal { () => { "EUTAXIA'S" }; }
+pub(crate) use rbvgeb_eutaxia_possessive_versal;
+pub const RBVGEB_EUTAXIA_POSSESSIVE_VERSAL: &str = rbvgeb_eutaxia_possessive_versal!();
+macro_rules! rbvgeb_eutaxia_possessive_lettrine { () => { "Eutaxia's" }; }
+pub(crate) use rbvgeb_eutaxia_possessive_lettrine;
+pub const RBVGEB_EUTAXIA_POSSESSIVE_LETTRINE: &str = rbvgeb_eutaxia_possessive_lettrine!();
+macro_rules! rbvgeb_avow_base { () => { "avow" }; }
+pub(crate) use rbvgeb_avow_base;
+pub const RBVGEB_AVOW_BASE: &str = rbvgeb_avow_base!();
+macro_rules! rbvgeb_avow_base_versal { () => { "AVOW" }; }
+pub(crate) use rbvgeb_avow_base_versal;
+pub const RBVGEB_AVOW_BASE_VERSAL: &str = rbvgeb_avow_base_versal!();
+macro_rules! rbvgeb_avow_base_lettrine { () => { "Avow" }; }
+pub(crate) use rbvgeb_avow_base_lettrine;
+pub const RBVGEB_AVOW_BASE_LETTRINE: &str = rbvgeb_avow_base_lettrine!();
+macro_rules! rbvgeb_avow_third_singular { () => { "avows" }; }
+pub(crate) use rbvgeb_avow_third_singular;
+pub const RBVGEB_AVOW_THIRD_SINGULAR: &str = rbvgeb_avow_third_singular!();
+macro_rules! rbvgeb_avow_third_singular_versal { () => { "AVOWS" }; }
+pub(crate) use rbvgeb_avow_third_singular_versal;
+pub const RBVGEB_AVOW_THIRD_SINGULAR_VERSAL: &str = rbvgeb_avow_third_singular_versal!();
+macro_rules! rbvgeb_avow_third_singular_lettrine { () => { "Avows" }; }
+pub(crate) use rbvgeb_avow_third_singular_lettrine;
+pub const RBVGEB_AVOW_THIRD_SINGULAR_LETTRINE: &str = rbvgeb_avow_third_singular_lettrine!();
+macro_rules! rbvgeb_avow_past { () => { "avowed" }; }
+pub(crate) use rbvgeb_avow_past;
+pub const RBVGEB_AVOW_PAST: &str = rbvgeb_avow_past!();
+macro_rules! rbvgeb_avow_past_versal { () => { "AVOWED" }; }
+pub(crate) use rbvgeb_avow_past_versal;
+pub const RBVGEB_AVOW_PAST_VERSAL: &str = rbvgeb_avow_past_versal!();
+macro_rules! rbvgeb_avow_past_lettrine { () => { "Avowed" }; }
+pub(crate) use rbvgeb_avow_past_lettrine;
+pub const RBVGEB_AVOW_PAST_LETTRINE: &str = rbvgeb_avow_past_lettrine!();
+macro_rules! rbvgeb_avow_progressive { () => { "avowing" }; }
+pub(crate) use rbvgeb_avow_progressive;
+pub const RBVGEB_AVOW_PROGRESSIVE: &str = rbvgeb_avow_progressive!();
+macro_rules! rbvgeb_avow_progressive_versal { () => { "AVOWING" }; }
+pub(crate) use rbvgeb_avow_progressive_versal;
+pub const RBVGEB_AVOW_PROGRESSIVE_VERSAL: &str = rbvgeb_avow_progressive_versal!();
+macro_rules! rbvgeb_avow_progressive_lettrine { () => { "Avowing" }; }
+pub(crate) use rbvgeb_avow_progressive_lettrine;
+pub const RBVGEB_AVOW_PROGRESSIVE_LETTRINE: &str = rbvgeb_avow_progressive_lettrine!();
+macro_rules! rbvgeb_avow_nominalization { () => { "avowal" }; }
+pub(crate) use rbvgeb_avow_nominalization;
+pub const RBVGEB_AVOW_NOMINALIZATION: &str = rbvgeb_avow_nominalization!();
+macro_rules! rbvgeb_avow_nominalization_versal { () => { "AVOWAL" }; }
+pub(crate) use rbvgeb_avow_nominalization_versal;
+pub const RBVGEB_AVOW_NOMINALIZATION_VERSAL: &str = rbvgeb_avow_nominalization_versal!();
+macro_rules! rbvgeb_avow_nominalization_lettrine { () => { "Avowal" }; }
+pub(crate) use rbvgeb_avow_nominalization_lettrine;
+pub const RBVGEB_AVOW_NOMINALIZATION_LETTRINE: &str = rbvgeb_avow_nominalization_lettrine!();
+macro_rules! rbvgeb_don_base { () => { "don" }; }
+pub(crate) use rbvgeb_don_base;
+pub const RBVGEB_DON_BASE: &str = rbvgeb_don_base!();
+macro_rules! rbvgeb_don_base_versal { () => { "DON" }; }
+pub(crate) use rbvgeb_don_base_versal;
+pub const RBVGEB_DON_BASE_VERSAL: &str = rbvgeb_don_base_versal!();
+macro_rules! rbvgeb_don_base_lettrine { () => { "Don" }; }
+pub(crate) use rbvgeb_don_base_lettrine;
+pub const RBVGEB_DON_BASE_LETTRINE: &str = rbvgeb_don_base_lettrine!();
+macro_rules! rbvgeb_don_third_singular { () => { "dons" }; }
+pub(crate) use rbvgeb_don_third_singular;
+pub const RBVGEB_DON_THIRD_SINGULAR: &str = rbvgeb_don_third_singular!();
+macro_rules! rbvgeb_don_third_singular_versal { () => { "DONS" }; }
+pub(crate) use rbvgeb_don_third_singular_versal;
+pub const RBVGEB_DON_THIRD_SINGULAR_VERSAL: &str = rbvgeb_don_third_singular_versal!();
+macro_rules! rbvgeb_don_third_singular_lettrine { () => { "Dons" }; }
+pub(crate) use rbvgeb_don_third_singular_lettrine;
+pub const RBVGEB_DON_THIRD_SINGULAR_LETTRINE: &str = rbvgeb_don_third_singular_lettrine!();
+macro_rules! rbvgeb_don_past { () => { "donned" }; }
+pub(crate) use rbvgeb_don_past;
+pub const RBVGEB_DON_PAST: &str = rbvgeb_don_past!();
+macro_rules! rbvgeb_don_past_versal { () => { "DONNED" }; }
+pub(crate) use rbvgeb_don_past_versal;
+pub const RBVGEB_DON_PAST_VERSAL: &str = rbvgeb_don_past_versal!();
+macro_rules! rbvgeb_don_past_lettrine { () => { "Donned" }; }
+pub(crate) use rbvgeb_don_past_lettrine;
+pub const RBVGEB_DON_PAST_LETTRINE: &str = rbvgeb_don_past_lettrine!();
+macro_rules! rbvgeb_don_progressive { () => { "donning" }; }
+pub(crate) use rbvgeb_don_progressive;
+pub const RBVGEB_DON_PROGRESSIVE: &str = rbvgeb_don_progressive!();
+macro_rules! rbvgeb_don_progressive_versal { () => { "DONNING" }; }
+pub(crate) use rbvgeb_don_progressive_versal;
+pub const RBVGEB_DON_PROGRESSIVE_VERSAL: &str = rbvgeb_don_progressive_versal!();
+macro_rules! rbvgeb_don_progressive_lettrine { () => { "Donning" }; }
+pub(crate) use rbvgeb_don_progressive_lettrine;
+pub const RBVGEB_DON_PROGRESSIVE_LETTRINE: &str = rbvgeb_don_progressive_lettrine!();
+macro_rules! rbvgeb_don_nominalization { () => { "donning" }; }
+pub(crate) use rbvgeb_don_nominalization;
+pub const RBVGEB_DON_NOMINALIZATION: &str = rbvgeb_don_nominalization!();
+macro_rules! rbvgeb_don_nominalization_versal { () => { "DONNING" }; }
+pub(crate) use rbvgeb_don_nominalization_versal;
+pub const RBVGEB_DON_NOMINALIZATION_VERSAL: &str = rbvgeb_don_nominalization_versal!();
+macro_rules! rbvgeb_don_nominalization_lettrine { () => { "Donning" }; }
+pub(crate) use rbvgeb_don_nominalization_lettrine;
+pub const RBVGEB_DON_NOMINALIZATION_LETTRINE: &str = rbvgeb_don_nominalization_lettrine!();
+macro_rules! rbvgeb_engross_base { () => { "engross" }; }
+pub(crate) use rbvgeb_engross_base;
+pub const RBVGEB_ENGROSS_BASE: &str = rbvgeb_engross_base!();
+macro_rules! rbvgeb_engross_base_versal { () => { "ENGROSS" }; }
+pub(crate) use rbvgeb_engross_base_versal;
+pub const RBVGEB_ENGROSS_BASE_VERSAL: &str = rbvgeb_engross_base_versal!();
+macro_rules! rbvgeb_engross_base_lettrine { () => { "Engross" }; }
+pub(crate) use rbvgeb_engross_base_lettrine;
+pub const RBVGEB_ENGROSS_BASE_LETTRINE: &str = rbvgeb_engross_base_lettrine!();
+macro_rules! rbvgeb_engross_third_singular { () => { "engrosses" }; }
+pub(crate) use rbvgeb_engross_third_singular;
+pub const RBVGEB_ENGROSS_THIRD_SINGULAR: &str = rbvgeb_engross_third_singular!();
+macro_rules! rbvgeb_engross_third_singular_versal { () => { "ENGROSSES" }; }
+pub(crate) use rbvgeb_engross_third_singular_versal;
+pub const RBVGEB_ENGROSS_THIRD_SINGULAR_VERSAL: &str = rbvgeb_engross_third_singular_versal!();
+macro_rules! rbvgeb_engross_third_singular_lettrine { () => { "Engrosses" }; }
+pub(crate) use rbvgeb_engross_third_singular_lettrine;
+pub const RBVGEB_ENGROSS_THIRD_SINGULAR_LETTRINE: &str = rbvgeb_engross_third_singular_lettrine!();
+macro_rules! rbvgeb_engross_past { () => { "engrossed" }; }
+pub(crate) use rbvgeb_engross_past;
+pub const RBVGEB_ENGROSS_PAST: &str = rbvgeb_engross_past!();
+macro_rules! rbvgeb_engross_past_versal { () => { "ENGROSSED" }; }
+pub(crate) use rbvgeb_engross_past_versal;
+pub const RBVGEB_ENGROSS_PAST_VERSAL: &str = rbvgeb_engross_past_versal!();
+macro_rules! rbvgeb_engross_past_lettrine { () => { "Engrossed" }; }
+pub(crate) use rbvgeb_engross_past_lettrine;
+pub const RBVGEB_ENGROSS_PAST_LETTRINE: &str = rbvgeb_engross_past_lettrine!();
+macro_rules! rbvgeb_engross_progressive { () => { "engrossing" }; }
+pub(crate) use rbvgeb_engross_progressive;
+pub const RBVGEB_ENGROSS_PROGRESSIVE: &str = rbvgeb_engross_progressive!();
+macro_rules! rbvgeb_engross_progressive_versal { () => { "ENGROSSING" }; }
+pub(crate) use rbvgeb_engross_progressive_versal;
+pub const RBVGEB_ENGROSS_PROGRESSIVE_VERSAL: &str = rbvgeb_engross_progressive_versal!();
+macro_rules! rbvgeb_engross_progressive_lettrine { () => { "Engrossing" }; }
+pub(crate) use rbvgeb_engross_progressive_lettrine;
+pub const RBVGEB_ENGROSS_PROGRESSIVE_LETTRINE: &str = rbvgeb_engross_progressive_lettrine!();
+macro_rules! rbvgeb_engross_nominalization { () => { "engrossment" }; }
+pub(crate) use rbvgeb_engross_nominalization;
+pub const RBVGEB_ENGROSS_NOMINALIZATION: &str = rbvgeb_engross_nominalization!();
+macro_rules! rbvgeb_engross_nominalization_versal { () => { "ENGROSSMENT" }; }
+pub(crate) use rbvgeb_engross_nominalization_versal;
+pub const RBVGEB_ENGROSS_NOMINALIZATION_VERSAL: &str = rbvgeb_engross_nominalization_versal!();
+macro_rules! rbvgeb_engross_nominalization_lettrine { () => { "Engrossment" }; }
+pub(crate) use rbvgeb_engross_nominalization_lettrine;
+pub const RBVGEB_ENGROSS_NOMINALIZATION_LETTRINE: &str = rbvgeb_engross_nominalization_lettrine!();
+macro_rules! rbvgeb_expunge_base { () => { "expunge" }; }
+pub(crate) use rbvgeb_expunge_base;
+pub const RBVGEB_EXPUNGE_BASE: &str = rbvgeb_expunge_base!();
+macro_rules! rbvgeb_expunge_base_versal { () => { "EXPUNGE" }; }
+pub(crate) use rbvgeb_expunge_base_versal;
+pub const RBVGEB_EXPUNGE_BASE_VERSAL: &str = rbvgeb_expunge_base_versal!();
+macro_rules! rbvgeb_expunge_base_lettrine { () => { "Expunge" }; }
+pub(crate) use rbvgeb_expunge_base_lettrine;
+pub const RBVGEB_EXPUNGE_BASE_LETTRINE: &str = rbvgeb_expunge_base_lettrine!();
+macro_rules! rbvgeb_expunge_third_singular { () => { "expunges" }; }
+pub(crate) use rbvgeb_expunge_third_singular;
+pub const RBVGEB_EXPUNGE_THIRD_SINGULAR: &str = rbvgeb_expunge_third_singular!();
+macro_rules! rbvgeb_expunge_third_singular_versal { () => { "EXPUNGES" }; }
+pub(crate) use rbvgeb_expunge_third_singular_versal;
+pub const RBVGEB_EXPUNGE_THIRD_SINGULAR_VERSAL: &str = rbvgeb_expunge_third_singular_versal!();
+macro_rules! rbvgeb_expunge_third_singular_lettrine { () => { "Expunges" }; }
+pub(crate) use rbvgeb_expunge_third_singular_lettrine;
+pub const RBVGEB_EXPUNGE_THIRD_SINGULAR_LETTRINE: &str = rbvgeb_expunge_third_singular_lettrine!();
+macro_rules! rbvgeb_expunge_past { () => { "expunged" }; }
+pub(crate) use rbvgeb_expunge_past;
+pub const RBVGEB_EXPUNGE_PAST: &str = rbvgeb_expunge_past!();
+macro_rules! rbvgeb_expunge_past_versal { () => { "EXPUNGED" }; }
+pub(crate) use rbvgeb_expunge_past_versal;
+pub const RBVGEB_EXPUNGE_PAST_VERSAL: &str = rbvgeb_expunge_past_versal!();
+macro_rules! rbvgeb_expunge_past_lettrine { () => { "Expunged" }; }
+pub(crate) use rbvgeb_expunge_past_lettrine;
+pub const RBVGEB_EXPUNGE_PAST_LETTRINE: &str = rbvgeb_expunge_past_lettrine!();
+macro_rules! rbvgeb_expunge_progressive { () => { "expunging" }; }
+pub(crate) use rbvgeb_expunge_progressive;
+pub const RBVGEB_EXPUNGE_PROGRESSIVE: &str = rbvgeb_expunge_progressive!();
+macro_rules! rbvgeb_expunge_progressive_versal { () => { "EXPUNGING" }; }
+pub(crate) use rbvgeb_expunge_progressive_versal;
+pub const RBVGEB_EXPUNGE_PROGRESSIVE_VERSAL: &str = rbvgeb_expunge_progressive_versal!();
+macro_rules! rbvgeb_expunge_progressive_lettrine { () => { "Expunging" }; }
+pub(crate) use rbvgeb_expunge_progressive_lettrine;
+pub const RBVGEB_EXPUNGE_PROGRESSIVE_LETTRINE: &str = rbvgeb_expunge_progressive_lettrine!();
+macro_rules! rbvgeb_expunge_nominalization { () => { "expungement" }; }
+pub(crate) use rbvgeb_expunge_nominalization;
+pub const RBVGEB_EXPUNGE_NOMINALIZATION: &str = rbvgeb_expunge_nominalization!();
+macro_rules! rbvgeb_expunge_nominalization_versal { () => { "EXPUNGEMENT" }; }
+pub(crate) use rbvgeb_expunge_nominalization_versal;
+pub const RBVGEB_EXPUNGE_NOMINALIZATION_VERSAL: &str = rbvgeb_expunge_nominalization_versal!();
+macro_rules! rbvgeb_expunge_nominalization_lettrine { () => { "Expungement" }; }
+pub(crate) use rbvgeb_expunge_nominalization_lettrine;
+pub const RBVGEB_EXPUNGE_NOMINALIZATION_LETTRINE: &str = rbvgeb_expunge_nominalization_lettrine!();
+macro_rules! rbvgeb_peruse_base { () => { "peruse" }; }
+pub(crate) use rbvgeb_peruse_base;
+pub const RBVGEB_PERUSE_BASE: &str = rbvgeb_peruse_base!();
+macro_rules! rbvgeb_peruse_base_versal { () => { "PERUSE" }; }
+pub(crate) use rbvgeb_peruse_base_versal;
+pub const RBVGEB_PERUSE_BASE_VERSAL: &str = rbvgeb_peruse_base_versal!();
+macro_rules! rbvgeb_peruse_base_lettrine { () => { "Peruse" }; }
+pub(crate) use rbvgeb_peruse_base_lettrine;
+pub const RBVGEB_PERUSE_BASE_LETTRINE: &str = rbvgeb_peruse_base_lettrine!();
+macro_rules! rbvgeb_peruse_third_singular { () => { "peruses" }; }
+pub(crate) use rbvgeb_peruse_third_singular;
+pub const RBVGEB_PERUSE_THIRD_SINGULAR: &str = rbvgeb_peruse_third_singular!();
+macro_rules! rbvgeb_peruse_third_singular_versal { () => { "PERUSES" }; }
+pub(crate) use rbvgeb_peruse_third_singular_versal;
+pub const RBVGEB_PERUSE_THIRD_SINGULAR_VERSAL: &str = rbvgeb_peruse_third_singular_versal!();
+macro_rules! rbvgeb_peruse_third_singular_lettrine { () => { "Peruses" }; }
+pub(crate) use rbvgeb_peruse_third_singular_lettrine;
+pub const RBVGEB_PERUSE_THIRD_SINGULAR_LETTRINE: &str = rbvgeb_peruse_third_singular_lettrine!();
+macro_rules! rbvgeb_peruse_past { () => { "perused" }; }
+pub(crate) use rbvgeb_peruse_past;
+pub const RBVGEB_PERUSE_PAST: &str = rbvgeb_peruse_past!();
+macro_rules! rbvgeb_peruse_past_versal { () => { "PERUSED" }; }
+pub(crate) use rbvgeb_peruse_past_versal;
+pub const RBVGEB_PERUSE_PAST_VERSAL: &str = rbvgeb_peruse_past_versal!();
+macro_rules! rbvgeb_peruse_past_lettrine { () => { "Perused" }; }
+pub(crate) use rbvgeb_peruse_past_lettrine;
+pub const RBVGEB_PERUSE_PAST_LETTRINE: &str = rbvgeb_peruse_past_lettrine!();
+macro_rules! rbvgeb_peruse_progressive { () => { "perusing" }; }
+pub(crate) use rbvgeb_peruse_progressive;
+pub const RBVGEB_PERUSE_PROGRESSIVE: &str = rbvgeb_peruse_progressive!();
+macro_rules! rbvgeb_peruse_progressive_versal { () => { "PERUSING" }; }
+pub(crate) use rbvgeb_peruse_progressive_versal;
+pub const RBVGEB_PERUSE_PROGRESSIVE_VERSAL: &str = rbvgeb_peruse_progressive_versal!();
+macro_rules! rbvgeb_peruse_progressive_lettrine { () => { "Perusing" }; }
+pub(crate) use rbvgeb_peruse_progressive_lettrine;
+pub const RBVGEB_PERUSE_PROGRESSIVE_LETTRINE: &str = rbvgeb_peruse_progressive_lettrine!();
+macro_rules! rbvgeb_peruse_nominalization { () => { "perusal" }; }
+pub(crate) use rbvgeb_peruse_nominalization;
+pub const RBVGEB_PERUSE_NOMINALIZATION: &str = rbvgeb_peruse_nominalization!();
+macro_rules! rbvgeb_peruse_nominalization_versal { () => { "PERUSAL" }; }
+pub(crate) use rbvgeb_peruse_nominalization_versal;
+pub const RBVGEB_PERUSE_NOMINALIZATION_VERSAL: &str = rbvgeb_peruse_nominalization_versal!();
+macro_rules! rbvgeb_peruse_nominalization_lettrine { () => { "Perusal" }; }
+pub(crate) use rbvgeb_peruse_nominalization_lettrine;
+pub const RBVGEB_PERUSE_NOMINALIZATION_LETTRINE: &str = rbvgeb_peruse_nominalization_lettrine!();
+macro_rules! rbvgeb_sederunt_base { () => { "sederunt" }; }
+pub(crate) use rbvgeb_sederunt_base;
+pub const RBVGEB_SEDERUNT_BASE: &str = rbvgeb_sederunt_base!();
+macro_rules! rbvgeb_sederunt_base_versal { () => { "SEDERUNT" }; }
+pub(crate) use rbvgeb_sederunt_base_versal;
+pub const RBVGEB_SEDERUNT_BASE_VERSAL: &str = rbvgeb_sederunt_base_versal!();
+macro_rules! rbvgeb_sederunt_base_lettrine { () => { "Sederunt" }; }
+pub(crate) use rbvgeb_sederunt_base_lettrine;
+pub const RBVGEB_SEDERUNT_BASE_LETTRINE: &str = rbvgeb_sederunt_base_lettrine!();
+macro_rules! rbvgeb_sederunt_plural { () => { "sederunts" }; }
+pub(crate) use rbvgeb_sederunt_plural;
+pub const RBVGEB_SEDERUNT_PLURAL: &str = rbvgeb_sederunt_plural!();
+macro_rules! rbvgeb_sederunt_plural_versal { () => { "SEDERUNTS" }; }
+pub(crate) use rbvgeb_sederunt_plural_versal;
+pub const RBVGEB_SEDERUNT_PLURAL_VERSAL: &str = rbvgeb_sederunt_plural_versal!();
+macro_rules! rbvgeb_sederunt_plural_lettrine { () => { "Sederunts" }; }
+pub(crate) use rbvgeb_sederunt_plural_lettrine;
+pub const RBVGEB_SEDERUNT_PLURAL_LETTRINE: &str = rbvgeb_sederunt_plural_lettrine!();
+macro_rules! rbvgeb_sederunt_possessive { () => { "sederunt's" }; }
+pub(crate) use rbvgeb_sederunt_possessive;
+pub const RBVGEB_SEDERUNT_POSSESSIVE: &str = rbvgeb_sederunt_possessive!();
+macro_rules! rbvgeb_sederunt_possessive_versal { () => { "SEDERUNT'S" }; }
+pub(crate) use rbvgeb_sederunt_possessive_versal;
+pub const RBVGEB_SEDERUNT_POSSESSIVE_VERSAL: &str = rbvgeb_sederunt_possessive_versal!();
+macro_rules! rbvgeb_sederunt_possessive_lettrine { () => { "Sederunt's" }; }
+pub(crate) use rbvgeb_sederunt_possessive_lettrine;
+pub const RBVGEB_SEDERUNT_POSSESSIVE_LETTRINE: &str = rbvgeb_sederunt_possessive_lettrine!();
+macro_rules! rbvgeb_barony_base { () => { "barony" }; }
+pub(crate) use rbvgeb_barony_base;
+pub const RBVGEB_BARONY_BASE: &str = rbvgeb_barony_base!();
+macro_rules! rbvgeb_barony_base_versal { () => { "BARONY" }; }
+pub(crate) use rbvgeb_barony_base_versal;
+pub const RBVGEB_BARONY_BASE_VERSAL: &str = rbvgeb_barony_base_versal!();
+macro_rules! rbvgeb_barony_base_lettrine { () => { "Barony" }; }
+pub(crate) use rbvgeb_barony_base_lettrine;
+pub const RBVGEB_BARONY_BASE_LETTRINE: &str = rbvgeb_barony_base_lettrine!();
+macro_rules! rbvgeb_barony_plural { () => { "baronies" }; }
+pub(crate) use rbvgeb_barony_plural;
+pub const RBVGEB_BARONY_PLURAL: &str = rbvgeb_barony_plural!();
+macro_rules! rbvgeb_barony_plural_versal { () => { "BARONIES" }; }
+pub(crate) use rbvgeb_barony_plural_versal;
+pub const RBVGEB_BARONY_PLURAL_VERSAL: &str = rbvgeb_barony_plural_versal!();
+macro_rules! rbvgeb_barony_plural_lettrine { () => { "Baronies" }; }
+pub(crate) use rbvgeb_barony_plural_lettrine;
+pub const RBVGEB_BARONY_PLURAL_LETTRINE: &str = rbvgeb_barony_plural_lettrine!();
+macro_rules! rbvgeb_barony_possessive { () => { "barony's" }; }
+pub(crate) use rbvgeb_barony_possessive;
+pub const RBVGEB_BARONY_POSSESSIVE: &str = rbvgeb_barony_possessive!();
+macro_rules! rbvgeb_barony_possessive_versal { () => { "BARONY'S" }; }
+pub(crate) use rbvgeb_barony_possessive_versal;
+pub const RBVGEB_BARONY_POSSESSIVE_VERSAL: &str = rbvgeb_barony_possessive_versal!();
+macro_rules! rbvgeb_barony_possessive_lettrine { () => { "Barony's" }; }
+pub(crate) use rbvgeb_barony_possessive_lettrine;
+pub const RBVGEB_BARONY_POSSESSIVE_LETTRINE: &str = rbvgeb_barony_possessive_lettrine!();
+macro_rules! rbvgeb_ark_abjure_base { () => { "abjure" }; }
+pub(crate) use rbvgeb_ark_abjure_base;
+pub const RBVGEB_ARK_ABJURE_BASE: &str = rbvgeb_ark_abjure_base!();
+macro_rules! rbvgeb_ark_abjure_base_versal { () => { "ABJURE" }; }
+pub(crate) use rbvgeb_ark_abjure_base_versal;
+pub const RBVGEB_ARK_ABJURE_BASE_VERSAL: &str = rbvgeb_ark_abjure_base_versal!();
+macro_rules! rbvgeb_ark_abjure_base_lettrine { () => { "Abjure" }; }
+pub(crate) use rbvgeb_ark_abjure_base_lettrine;
+pub const RBVGEB_ARK_ABJURE_BASE_LETTRINE: &str = rbvgeb_ark_abjure_base_lettrine!();
+macro_rules! rbvgeb_ark_abjure_third_singular { () => { "abjures" }; }
+pub(crate) use rbvgeb_ark_abjure_third_singular;
+pub const RBVGEB_ARK_ABJURE_THIRD_SINGULAR: &str = rbvgeb_ark_abjure_third_singular!();
+macro_rules! rbvgeb_ark_abjure_third_singular_versal { () => { "ABJURES" }; }
+pub(crate) use rbvgeb_ark_abjure_third_singular_versal;
+pub const RBVGEB_ARK_ABJURE_THIRD_SINGULAR_VERSAL: &str = rbvgeb_ark_abjure_third_singular_versal!();
+macro_rules! rbvgeb_ark_abjure_third_singular_lettrine { () => { "Abjures" }; }
+pub(crate) use rbvgeb_ark_abjure_third_singular_lettrine;
+pub const RBVGEB_ARK_ABJURE_THIRD_SINGULAR_LETTRINE: &str = rbvgeb_ark_abjure_third_singular_lettrine!();
+macro_rules! rbvgeb_ark_abjure_past { () => { "abjured" }; }
+pub(crate) use rbvgeb_ark_abjure_past;
+pub const RBVGEB_ARK_ABJURE_PAST: &str = rbvgeb_ark_abjure_past!();
+macro_rules! rbvgeb_ark_abjure_past_versal { () => { "ABJURED" }; }
+pub(crate) use rbvgeb_ark_abjure_past_versal;
+pub const RBVGEB_ARK_ABJURE_PAST_VERSAL: &str = rbvgeb_ark_abjure_past_versal!();
+macro_rules! rbvgeb_ark_abjure_past_lettrine { () => { "Abjured" }; }
+pub(crate) use rbvgeb_ark_abjure_past_lettrine;
+pub const RBVGEB_ARK_ABJURE_PAST_LETTRINE: &str = rbvgeb_ark_abjure_past_lettrine!();
+macro_rules! rbvgeb_ark_abjure_progressive { () => { "abjuring" }; }
+pub(crate) use rbvgeb_ark_abjure_progressive;
+pub const RBVGEB_ARK_ABJURE_PROGRESSIVE: &str = rbvgeb_ark_abjure_progressive!();
+macro_rules! rbvgeb_ark_abjure_progressive_versal { () => { "ABJURING" }; }
+pub(crate) use rbvgeb_ark_abjure_progressive_versal;
+pub const RBVGEB_ARK_ABJURE_PROGRESSIVE_VERSAL: &str = rbvgeb_ark_abjure_progressive_versal!();
+macro_rules! rbvgeb_ark_abjure_progressive_lettrine { () => { "Abjuring" }; }
+pub(crate) use rbvgeb_ark_abjure_progressive_lettrine;
+pub const RBVGEB_ARK_ABJURE_PROGRESSIVE_LETTRINE: &str = rbvgeb_ark_abjure_progressive_lettrine!();
+macro_rules! rbvgeb_ark_abjure_nominalization { () => { "abjuration" }; }
+pub(crate) use rbvgeb_ark_abjure_nominalization;
+pub const RBVGEB_ARK_ABJURE_NOMINALIZATION: &str = rbvgeb_ark_abjure_nominalization!();
+macro_rules! rbvgeb_ark_abjure_nominalization_versal { () => { "ABJURATION" }; }
+pub(crate) use rbvgeb_ark_abjure_nominalization_versal;
+pub const RBVGEB_ARK_ABJURE_NOMINALIZATION_VERSAL: &str = rbvgeb_ark_abjure_nominalization_versal!();
+macro_rules! rbvgeb_ark_abjure_nominalization_lettrine { () => { "Abjuration" }; }
+pub(crate) use rbvgeb_ark_abjure_nominalization_lettrine;
+pub const RBVGEB_ARK_ABJURE_NOMINALIZATION_LETTRINE: &str = rbvgeb_ark_abjure_nominalization_lettrine!();
+macro_rules! rbvgeb_ark_conjure_base { () => { "conjure" }; }
+pub(crate) use rbvgeb_ark_conjure_base;
+pub const RBVGEB_ARK_CONJURE_BASE: &str = rbvgeb_ark_conjure_base!();
+macro_rules! rbvgeb_ark_conjure_base_versal { () => { "CONJURE" }; }
+pub(crate) use rbvgeb_ark_conjure_base_versal;
+pub const RBVGEB_ARK_CONJURE_BASE_VERSAL: &str = rbvgeb_ark_conjure_base_versal!();
+macro_rules! rbvgeb_ark_conjure_base_lettrine { () => { "Conjure" }; }
+pub(crate) use rbvgeb_ark_conjure_base_lettrine;
+pub const RBVGEB_ARK_CONJURE_BASE_LETTRINE: &str = rbvgeb_ark_conjure_base_lettrine!();
+macro_rules! rbvgeb_ark_conjure_third_singular { () => { "conjures" }; }
+pub(crate) use rbvgeb_ark_conjure_third_singular;
+pub const RBVGEB_ARK_CONJURE_THIRD_SINGULAR: &str = rbvgeb_ark_conjure_third_singular!();
+macro_rules! rbvgeb_ark_conjure_third_singular_versal { () => { "CONJURES" }; }
+pub(crate) use rbvgeb_ark_conjure_third_singular_versal;
+pub const RBVGEB_ARK_CONJURE_THIRD_SINGULAR_VERSAL: &str = rbvgeb_ark_conjure_third_singular_versal!();
+macro_rules! rbvgeb_ark_conjure_third_singular_lettrine { () => { "Conjures" }; }
+pub(crate) use rbvgeb_ark_conjure_third_singular_lettrine;
+pub const RBVGEB_ARK_CONJURE_THIRD_SINGULAR_LETTRINE: &str = rbvgeb_ark_conjure_third_singular_lettrine!();
+macro_rules! rbvgeb_ark_conjure_past { () => { "conjured" }; }
+pub(crate) use rbvgeb_ark_conjure_past;
+pub const RBVGEB_ARK_CONJURE_PAST: &str = rbvgeb_ark_conjure_past!();
+macro_rules! rbvgeb_ark_conjure_past_versal { () => { "CONJURED" }; }
+pub(crate) use rbvgeb_ark_conjure_past_versal;
+pub const RBVGEB_ARK_CONJURE_PAST_VERSAL: &str = rbvgeb_ark_conjure_past_versal!();
+macro_rules! rbvgeb_ark_conjure_past_lettrine { () => { "Conjured" }; }
+pub(crate) use rbvgeb_ark_conjure_past_lettrine;
+pub const RBVGEB_ARK_CONJURE_PAST_LETTRINE: &str = rbvgeb_ark_conjure_past_lettrine!();
+macro_rules! rbvgeb_ark_conjure_progressive { () => { "conjuring" }; }
+pub(crate) use rbvgeb_ark_conjure_progressive;
+pub const RBVGEB_ARK_CONJURE_PROGRESSIVE: &str = rbvgeb_ark_conjure_progressive!();
+macro_rules! rbvgeb_ark_conjure_progressive_versal { () => { "CONJURING" }; }
+pub(crate) use rbvgeb_ark_conjure_progressive_versal;
+pub const RBVGEB_ARK_CONJURE_PROGRESSIVE_VERSAL: &str = rbvgeb_ark_conjure_progressive_versal!();
+macro_rules! rbvgeb_ark_conjure_progressive_lettrine { () => { "Conjuring" }; }
+pub(crate) use rbvgeb_ark_conjure_progressive_lettrine;
+pub const RBVGEB_ARK_CONJURE_PROGRESSIVE_LETTRINE: &str = rbvgeb_ark_conjure_progressive_lettrine!();
+macro_rules! rbvgeb_ark_conjure_nominalization { () => { "conjuring" }; }
+pub(crate) use rbvgeb_ark_conjure_nominalization;
+pub const RBVGEB_ARK_CONJURE_NOMINALIZATION: &str = rbvgeb_ark_conjure_nominalization!();
+macro_rules! rbvgeb_ark_conjure_nominalization_versal { () => { "CONJURING" }; }
+pub(crate) use rbvgeb_ark_conjure_nominalization_versal;
+pub const RBVGEB_ARK_CONJURE_NOMINALIZATION_VERSAL: &str = rbvgeb_ark_conjure_nominalization_versal!();
+macro_rules! rbvgeb_ark_conjure_nominalization_lettrine { () => { "Conjuring" }; }
+pub(crate) use rbvgeb_ark_conjure_nominalization_lettrine;
+pub const RBVGEB_ARK_CONJURE_NOMINALIZATION_LETTRINE: &str = rbvgeb_ark_conjure_nominalization_lettrine!();
+macro_rules! rbvgeb_ark_graft_base { () => { "graft" }; }
+pub(crate) use rbvgeb_ark_graft_base;
+pub const RBVGEB_ARK_GRAFT_BASE: &str = rbvgeb_ark_graft_base!();
+macro_rules! rbvgeb_ark_graft_base_versal { () => { "GRAFT" }; }
+pub(crate) use rbvgeb_ark_graft_base_versal;
+pub const RBVGEB_ARK_GRAFT_BASE_VERSAL: &str = rbvgeb_ark_graft_base_versal!();
+macro_rules! rbvgeb_ark_graft_base_lettrine { () => { "Graft" }; }
+pub(crate) use rbvgeb_ark_graft_base_lettrine;
+pub const RBVGEB_ARK_GRAFT_BASE_LETTRINE: &str = rbvgeb_ark_graft_base_lettrine!();
+macro_rules! rbvgeb_ark_graft_third_singular { () => { "grafts" }; }
+pub(crate) use rbvgeb_ark_graft_third_singular;
+pub const RBVGEB_ARK_GRAFT_THIRD_SINGULAR: &str = rbvgeb_ark_graft_third_singular!();
+macro_rules! rbvgeb_ark_graft_third_singular_versal { () => { "GRAFTS" }; }
+pub(crate) use rbvgeb_ark_graft_third_singular_versal;
+pub const RBVGEB_ARK_GRAFT_THIRD_SINGULAR_VERSAL: &str = rbvgeb_ark_graft_third_singular_versal!();
+macro_rules! rbvgeb_ark_graft_third_singular_lettrine { () => { "Grafts" }; }
+pub(crate) use rbvgeb_ark_graft_third_singular_lettrine;
+pub const RBVGEB_ARK_GRAFT_THIRD_SINGULAR_LETTRINE: &str = rbvgeb_ark_graft_third_singular_lettrine!();
+macro_rules! rbvgeb_ark_graft_past { () => { "grafted" }; }
+pub(crate) use rbvgeb_ark_graft_past;
+pub const RBVGEB_ARK_GRAFT_PAST: &str = rbvgeb_ark_graft_past!();
+macro_rules! rbvgeb_ark_graft_past_versal { () => { "GRAFTED" }; }
+pub(crate) use rbvgeb_ark_graft_past_versal;
+pub const RBVGEB_ARK_GRAFT_PAST_VERSAL: &str = rbvgeb_ark_graft_past_versal!();
+macro_rules! rbvgeb_ark_graft_past_lettrine { () => { "Grafted" }; }
+pub(crate) use rbvgeb_ark_graft_past_lettrine;
+pub const RBVGEB_ARK_GRAFT_PAST_LETTRINE: &str = rbvgeb_ark_graft_past_lettrine!();
+macro_rules! rbvgeb_ark_graft_progressive { () => { "grafting" }; }
+pub(crate) use rbvgeb_ark_graft_progressive;
+pub const RBVGEB_ARK_GRAFT_PROGRESSIVE: &str = rbvgeb_ark_graft_progressive!();
+macro_rules! rbvgeb_ark_graft_progressive_versal { () => { "GRAFTING" }; }
+pub(crate) use rbvgeb_ark_graft_progressive_versal;
+pub const RBVGEB_ARK_GRAFT_PROGRESSIVE_VERSAL: &str = rbvgeb_ark_graft_progressive_versal!();
+macro_rules! rbvgeb_ark_graft_progressive_lettrine { () => { "Grafting" }; }
+pub(crate) use rbvgeb_ark_graft_progressive_lettrine;
+pub const RBVGEB_ARK_GRAFT_PROGRESSIVE_LETTRINE: &str = rbvgeb_ark_graft_progressive_lettrine!();
+macro_rules! rbvgeb_ark_graft_nominalization { () => { "grafting" }; }
+pub(crate) use rbvgeb_ark_graft_nominalization;
+pub const RBVGEB_ARK_GRAFT_NOMINALIZATION: &str = rbvgeb_ark_graft_nominalization!();
+macro_rules! rbvgeb_ark_graft_nominalization_versal { () => { "GRAFTING" }; }
+pub(crate) use rbvgeb_ark_graft_nominalization_versal;
+pub const RBVGEB_ARK_GRAFT_NOMINALIZATION_VERSAL: &str = rbvgeb_ark_graft_nominalization_versal!();
+macro_rules! rbvgeb_ark_graft_nominalization_lettrine { () => { "Grafting" }; }
+pub(crate) use rbvgeb_ark_graft_nominalization_lettrine;
+pub const RBVGEB_ARK_GRAFT_NOMINALIZATION_LETTRINE: &str = rbvgeb_ark_graft_nominalization_lettrine!();
+macro_rules! rbvgeb_ark_kludge_base { () => { "kludge" }; }
+pub(crate) use rbvgeb_ark_kludge_base;
+pub const RBVGEB_ARK_KLUDGE_BASE: &str = rbvgeb_ark_kludge_base!();
+macro_rules! rbvgeb_ark_kludge_base_versal { () => { "KLUDGE" }; }
+pub(crate) use rbvgeb_ark_kludge_base_versal;
+pub const RBVGEB_ARK_KLUDGE_BASE_VERSAL: &str = rbvgeb_ark_kludge_base_versal!();
+macro_rules! rbvgeb_ark_kludge_base_lettrine { () => { "Kludge" }; }
+pub(crate) use rbvgeb_ark_kludge_base_lettrine;
+pub const RBVGEB_ARK_KLUDGE_BASE_LETTRINE: &str = rbvgeb_ark_kludge_base_lettrine!();
+macro_rules! rbvgeb_ark_kludge_third_singular { () => { "kludges" }; }
+pub(crate) use rbvgeb_ark_kludge_third_singular;
+pub const RBVGEB_ARK_KLUDGE_THIRD_SINGULAR: &str = rbvgeb_ark_kludge_third_singular!();
+macro_rules! rbvgeb_ark_kludge_third_singular_versal { () => { "KLUDGES" }; }
+pub(crate) use rbvgeb_ark_kludge_third_singular_versal;
+pub const RBVGEB_ARK_KLUDGE_THIRD_SINGULAR_VERSAL: &str = rbvgeb_ark_kludge_third_singular_versal!();
+macro_rules! rbvgeb_ark_kludge_third_singular_lettrine { () => { "Kludges" }; }
+pub(crate) use rbvgeb_ark_kludge_third_singular_lettrine;
+pub const RBVGEB_ARK_KLUDGE_THIRD_SINGULAR_LETTRINE: &str = rbvgeb_ark_kludge_third_singular_lettrine!();
+macro_rules! rbvgeb_ark_kludge_past { () => { "kludged" }; }
+pub(crate) use rbvgeb_ark_kludge_past;
+pub const RBVGEB_ARK_KLUDGE_PAST: &str = rbvgeb_ark_kludge_past!();
+macro_rules! rbvgeb_ark_kludge_past_versal { () => { "KLUDGED" }; }
+pub(crate) use rbvgeb_ark_kludge_past_versal;
+pub const RBVGEB_ARK_KLUDGE_PAST_VERSAL: &str = rbvgeb_ark_kludge_past_versal!();
+macro_rules! rbvgeb_ark_kludge_past_lettrine { () => { "Kludged" }; }
+pub(crate) use rbvgeb_ark_kludge_past_lettrine;
+pub const RBVGEB_ARK_KLUDGE_PAST_LETTRINE: &str = rbvgeb_ark_kludge_past_lettrine!();
+macro_rules! rbvgeb_ark_kludge_progressive { () => { "kludging" }; }
+pub(crate) use rbvgeb_ark_kludge_progressive;
+pub const RBVGEB_ARK_KLUDGE_PROGRESSIVE: &str = rbvgeb_ark_kludge_progressive!();
+macro_rules! rbvgeb_ark_kludge_progressive_versal { () => { "KLUDGING" }; }
+pub(crate) use rbvgeb_ark_kludge_progressive_versal;
+pub const RBVGEB_ARK_KLUDGE_PROGRESSIVE_VERSAL: &str = rbvgeb_ark_kludge_progressive_versal!();
+macro_rules! rbvgeb_ark_kludge_progressive_lettrine { () => { "Kludging" }; }
+pub(crate) use rbvgeb_ark_kludge_progressive_lettrine;
+pub const RBVGEB_ARK_KLUDGE_PROGRESSIVE_LETTRINE: &str = rbvgeb_ark_kludge_progressive_lettrine!();
+macro_rules! rbvgeb_ark_kludge_nominalization { () => { "kludging" }; }
+pub(crate) use rbvgeb_ark_kludge_nominalization;
+pub const RBVGEB_ARK_KLUDGE_NOMINALIZATION: &str = rbvgeb_ark_kludge_nominalization!();
+macro_rules! rbvgeb_ark_kludge_nominalization_versal { () => { "KLUDGING" }; }
+pub(crate) use rbvgeb_ark_kludge_nominalization_versal;
+pub const RBVGEB_ARK_KLUDGE_NOMINALIZATION_VERSAL: &str = rbvgeb_ark_kludge_nominalization_versal!();
+macro_rules! rbvgeb_ark_kludge_nominalization_lettrine { () => { "Kludging" }; }
+pub(crate) use rbvgeb_ark_kludge_nominalization_lettrine;
+pub const RBVGEB_ARK_KLUDGE_NOMINALIZATION_LETTRINE: &str = rbvgeb_ark_kludge_nominalization_lettrine!();
+macro_rules! rbvgeb_ark_ordain_base { () => { "ordain" }; }
+pub(crate) use rbvgeb_ark_ordain_base;
+pub const RBVGEB_ARK_ORDAIN_BASE: &str = rbvgeb_ark_ordain_base!();
+macro_rules! rbvgeb_ark_ordain_base_versal { () => { "ORDAIN" }; }
+pub(crate) use rbvgeb_ark_ordain_base_versal;
+pub const RBVGEB_ARK_ORDAIN_BASE_VERSAL: &str = rbvgeb_ark_ordain_base_versal!();
+macro_rules! rbvgeb_ark_ordain_base_lettrine { () => { "Ordain" }; }
+pub(crate) use rbvgeb_ark_ordain_base_lettrine;
+pub const RBVGEB_ARK_ORDAIN_BASE_LETTRINE: &str = rbvgeb_ark_ordain_base_lettrine!();
+macro_rules! rbvgeb_ark_ordain_third_singular { () => { "ordains" }; }
+pub(crate) use rbvgeb_ark_ordain_third_singular;
+pub const RBVGEB_ARK_ORDAIN_THIRD_SINGULAR: &str = rbvgeb_ark_ordain_third_singular!();
+macro_rules! rbvgeb_ark_ordain_third_singular_versal { () => { "ORDAINS" }; }
+pub(crate) use rbvgeb_ark_ordain_third_singular_versal;
+pub const RBVGEB_ARK_ORDAIN_THIRD_SINGULAR_VERSAL: &str = rbvgeb_ark_ordain_third_singular_versal!();
+macro_rules! rbvgeb_ark_ordain_third_singular_lettrine { () => { "Ordains" }; }
+pub(crate) use rbvgeb_ark_ordain_third_singular_lettrine;
+pub const RBVGEB_ARK_ORDAIN_THIRD_SINGULAR_LETTRINE: &str = rbvgeb_ark_ordain_third_singular_lettrine!();
+macro_rules! rbvgeb_ark_ordain_past { () => { "ordained" }; }
+pub(crate) use rbvgeb_ark_ordain_past;
+pub const RBVGEB_ARK_ORDAIN_PAST: &str = rbvgeb_ark_ordain_past!();
+macro_rules! rbvgeb_ark_ordain_past_versal { () => { "ORDAINED" }; }
+pub(crate) use rbvgeb_ark_ordain_past_versal;
+pub const RBVGEB_ARK_ORDAIN_PAST_VERSAL: &str = rbvgeb_ark_ordain_past_versal!();
+macro_rules! rbvgeb_ark_ordain_past_lettrine { () => { "Ordained" }; }
+pub(crate) use rbvgeb_ark_ordain_past_lettrine;
+pub const RBVGEB_ARK_ORDAIN_PAST_LETTRINE: &str = rbvgeb_ark_ordain_past_lettrine!();
+macro_rules! rbvgeb_ark_ordain_progressive { () => { "ordaining" }; }
+pub(crate) use rbvgeb_ark_ordain_progressive;
+pub const RBVGEB_ARK_ORDAIN_PROGRESSIVE: &str = rbvgeb_ark_ordain_progressive!();
+macro_rules! rbvgeb_ark_ordain_progressive_versal { () => { "ORDAINING" }; }
+pub(crate) use rbvgeb_ark_ordain_progressive_versal;
+pub const RBVGEB_ARK_ORDAIN_PROGRESSIVE_VERSAL: &str = rbvgeb_ark_ordain_progressive_versal!();
+macro_rules! rbvgeb_ark_ordain_progressive_lettrine { () => { "Ordaining" }; }
+pub(crate) use rbvgeb_ark_ordain_progressive_lettrine;
+pub const RBVGEB_ARK_ORDAIN_PROGRESSIVE_LETTRINE: &str = rbvgeb_ark_ordain_progressive_lettrine!();
+macro_rules! rbvgeb_ark_ordain_nominalization { () => { "ordination" }; }
+pub(crate) use rbvgeb_ark_ordain_nominalization;
+pub const RBVGEB_ARK_ORDAIN_NOMINALIZATION: &str = rbvgeb_ark_ordain_nominalization!();
+macro_rules! rbvgeb_ark_ordain_nominalization_versal { () => { "ORDINATION" }; }
+pub(crate) use rbvgeb_ark_ordain_nominalization_versal;
+pub const RBVGEB_ARK_ORDAIN_NOMINALIZATION_VERSAL: &str = rbvgeb_ark_ordain_nominalization_versal!();
+macro_rules! rbvgeb_ark_ordain_nominalization_lettrine { () => { "Ordination" }; }
+pub(crate) use rbvgeb_ark_ordain_nominalization_lettrine;
+pub const RBVGEB_ARK_ORDAIN_NOMINALIZATION_LETTRINE: &str = rbvgeb_ark_ordain_nominalization_lettrine!();
+macro_rules! rbvgeb_ark_plumb_base { () => { "plumb" }; }
+pub(crate) use rbvgeb_ark_plumb_base;
+pub const RBVGEB_ARK_PLUMB_BASE: &str = rbvgeb_ark_plumb_base!();
+macro_rules! rbvgeb_ark_plumb_base_versal { () => { "PLUMB" }; }
+pub(crate) use rbvgeb_ark_plumb_base_versal;
+pub const RBVGEB_ARK_PLUMB_BASE_VERSAL: &str = rbvgeb_ark_plumb_base_versal!();
+macro_rules! rbvgeb_ark_plumb_base_lettrine { () => { "Plumb" }; }
+pub(crate) use rbvgeb_ark_plumb_base_lettrine;
+pub const RBVGEB_ARK_PLUMB_BASE_LETTRINE: &str = rbvgeb_ark_plumb_base_lettrine!();
+macro_rules! rbvgeb_ark_plumb_third_singular { () => { "plumbs" }; }
+pub(crate) use rbvgeb_ark_plumb_third_singular;
+pub const RBVGEB_ARK_PLUMB_THIRD_SINGULAR: &str = rbvgeb_ark_plumb_third_singular!();
+macro_rules! rbvgeb_ark_plumb_third_singular_versal { () => { "PLUMBS" }; }
+pub(crate) use rbvgeb_ark_plumb_third_singular_versal;
+pub const RBVGEB_ARK_PLUMB_THIRD_SINGULAR_VERSAL: &str = rbvgeb_ark_plumb_third_singular_versal!();
+macro_rules! rbvgeb_ark_plumb_third_singular_lettrine { () => { "Plumbs" }; }
+pub(crate) use rbvgeb_ark_plumb_third_singular_lettrine;
+pub const RBVGEB_ARK_PLUMB_THIRD_SINGULAR_LETTRINE: &str = rbvgeb_ark_plumb_third_singular_lettrine!();
+macro_rules! rbvgeb_ark_plumb_past { () => { "plumbed" }; }
+pub(crate) use rbvgeb_ark_plumb_past;
+pub const RBVGEB_ARK_PLUMB_PAST: &str = rbvgeb_ark_plumb_past!();
+macro_rules! rbvgeb_ark_plumb_past_versal { () => { "PLUMBED" }; }
+pub(crate) use rbvgeb_ark_plumb_past_versal;
+pub const RBVGEB_ARK_PLUMB_PAST_VERSAL: &str = rbvgeb_ark_plumb_past_versal!();
+macro_rules! rbvgeb_ark_plumb_past_lettrine { () => { "Plumbed" }; }
+pub(crate) use rbvgeb_ark_plumb_past_lettrine;
+pub const RBVGEB_ARK_PLUMB_PAST_LETTRINE: &str = rbvgeb_ark_plumb_past_lettrine!();
+macro_rules! rbvgeb_ark_plumb_progressive { () => { "plumbing" }; }
+pub(crate) use rbvgeb_ark_plumb_progressive;
+pub const RBVGEB_ARK_PLUMB_PROGRESSIVE: &str = rbvgeb_ark_plumb_progressive!();
+macro_rules! rbvgeb_ark_plumb_progressive_versal { () => { "PLUMBING" }; }
+pub(crate) use rbvgeb_ark_plumb_progressive_versal;
+pub const RBVGEB_ARK_PLUMB_PROGRESSIVE_VERSAL: &str = rbvgeb_ark_plumb_progressive_versal!();
+macro_rules! rbvgeb_ark_plumb_progressive_lettrine { () => { "Plumbing" }; }
+pub(crate) use rbvgeb_ark_plumb_progressive_lettrine;
+pub const RBVGEB_ARK_PLUMB_PROGRESSIVE_LETTRINE: &str = rbvgeb_ark_plumb_progressive_lettrine!();
+macro_rules! rbvgeb_ark_plumb_nominalization { () => { "plumb" }; }
+pub(crate) use rbvgeb_ark_plumb_nominalization;
+pub const RBVGEB_ARK_PLUMB_NOMINALIZATION: &str = rbvgeb_ark_plumb_nominalization!();
+macro_rules! rbvgeb_ark_plumb_nominalization_versal { () => { "PLUMB" }; }
+pub(crate) use rbvgeb_ark_plumb_nominalization_versal;
+pub const RBVGEB_ARK_PLUMB_NOMINALIZATION_VERSAL: &str = rbvgeb_ark_plumb_nominalization_versal!();
+macro_rules! rbvgeb_ark_plumb_nominalization_lettrine { () => { "Plumb" }; }
+pub(crate) use rbvgeb_ark_plumb_nominalization_lettrine;
+pub const RBVGEB_ARK_PLUMB_NOMINALIZATION_LETTRINE: &str = rbvgeb_ark_plumb_nominalization_lettrine!();
+macro_rules! rbvgeb_ark_summon_base { () => { "summon" }; }
+pub(crate) use rbvgeb_ark_summon_base;
+pub const RBVGEB_ARK_SUMMON_BASE: &str = rbvgeb_ark_summon_base!();
+macro_rules! rbvgeb_ark_summon_base_versal { () => { "SUMMON" }; }
+pub(crate) use rbvgeb_ark_summon_base_versal;
+pub const RBVGEB_ARK_SUMMON_BASE_VERSAL: &str = rbvgeb_ark_summon_base_versal!();
+macro_rules! rbvgeb_ark_summon_base_lettrine { () => { "Summon" }; }
+pub(crate) use rbvgeb_ark_summon_base_lettrine;
+pub const RBVGEB_ARK_SUMMON_BASE_LETTRINE: &str = rbvgeb_ark_summon_base_lettrine!();
+macro_rules! rbvgeb_ark_summon_third_singular { () => { "summons" }; }
+pub(crate) use rbvgeb_ark_summon_third_singular;
+pub const RBVGEB_ARK_SUMMON_THIRD_SINGULAR: &str = rbvgeb_ark_summon_third_singular!();
+macro_rules! rbvgeb_ark_summon_third_singular_versal { () => { "SUMMONS" }; }
+pub(crate) use rbvgeb_ark_summon_third_singular_versal;
+pub const RBVGEB_ARK_SUMMON_THIRD_SINGULAR_VERSAL: &str = rbvgeb_ark_summon_third_singular_versal!();
+macro_rules! rbvgeb_ark_summon_third_singular_lettrine { () => { "Summons" }; }
+pub(crate) use rbvgeb_ark_summon_third_singular_lettrine;
+pub const RBVGEB_ARK_SUMMON_THIRD_SINGULAR_LETTRINE: &str = rbvgeb_ark_summon_third_singular_lettrine!();
+macro_rules! rbvgeb_ark_summon_past { () => { "summoned" }; }
+pub(crate) use rbvgeb_ark_summon_past;
+pub const RBVGEB_ARK_SUMMON_PAST: &str = rbvgeb_ark_summon_past!();
+macro_rules! rbvgeb_ark_summon_past_versal { () => { "SUMMONED" }; }
+pub(crate) use rbvgeb_ark_summon_past_versal;
+pub const RBVGEB_ARK_SUMMON_PAST_VERSAL: &str = rbvgeb_ark_summon_past_versal!();
+macro_rules! rbvgeb_ark_summon_past_lettrine { () => { "Summoned" }; }
+pub(crate) use rbvgeb_ark_summon_past_lettrine;
+pub const RBVGEB_ARK_SUMMON_PAST_LETTRINE: &str = rbvgeb_ark_summon_past_lettrine!();
+macro_rules! rbvgeb_ark_summon_progressive { () => { "summoning" }; }
+pub(crate) use rbvgeb_ark_summon_progressive;
+pub const RBVGEB_ARK_SUMMON_PROGRESSIVE: &str = rbvgeb_ark_summon_progressive!();
+macro_rules! rbvgeb_ark_summon_progressive_versal { () => { "SUMMONING" }; }
+pub(crate) use rbvgeb_ark_summon_progressive_versal;
+pub const RBVGEB_ARK_SUMMON_PROGRESSIVE_VERSAL: &str = rbvgeb_ark_summon_progressive_versal!();
+macro_rules! rbvgeb_ark_summon_progressive_lettrine { () => { "Summoning" }; }
+pub(crate) use rbvgeb_ark_summon_progressive_lettrine;
+pub const RBVGEB_ARK_SUMMON_PROGRESSIVE_LETTRINE: &str = rbvgeb_ark_summon_progressive_lettrine!();
+macro_rules! rbvgeb_ark_summon_nominalization { () => { "summons" }; }
+pub(crate) use rbvgeb_ark_summon_nominalization;
+pub const RBVGEB_ARK_SUMMON_NOMINALIZATION: &str = rbvgeb_ark_summon_nominalization!();
+macro_rules! rbvgeb_ark_summon_nominalization_versal { () => { "SUMMONS" }; }
+pub(crate) use rbvgeb_ark_summon_nominalization_versal;
+pub const RBVGEB_ARK_SUMMON_NOMINALIZATION_VERSAL: &str = rbvgeb_ark_summon_nominalization_versal!();
+macro_rules! rbvgeb_ark_summon_nominalization_lettrine { () => { "Summons" }; }
+pub(crate) use rbvgeb_ark_summon_nominalization_lettrine;
+pub const RBVGEB_ARK_SUMMON_NOMINALIZATION_LETTRINE: &str = rbvgeb_ark_summon_nominalization_lettrine!();
+macro_rules! rbvgeb_ark_vouch_base { () => { "vouch" }; }
+pub(crate) use rbvgeb_ark_vouch_base;
+pub const RBVGEB_ARK_VOUCH_BASE: &str = rbvgeb_ark_vouch_base!();
+macro_rules! rbvgeb_ark_vouch_base_versal { () => { "VOUCH" }; }
+pub(crate) use rbvgeb_ark_vouch_base_versal;
+pub const RBVGEB_ARK_VOUCH_BASE_VERSAL: &str = rbvgeb_ark_vouch_base_versal!();
+macro_rules! rbvgeb_ark_vouch_base_lettrine { () => { "Vouch" }; }
+pub(crate) use rbvgeb_ark_vouch_base_lettrine;
+pub const RBVGEB_ARK_VOUCH_BASE_LETTRINE: &str = rbvgeb_ark_vouch_base_lettrine!();
+macro_rules! rbvgeb_ark_vouch_third_singular { () => { "vouches" }; }
+pub(crate) use rbvgeb_ark_vouch_third_singular;
+pub const RBVGEB_ARK_VOUCH_THIRD_SINGULAR: &str = rbvgeb_ark_vouch_third_singular!();
+macro_rules! rbvgeb_ark_vouch_third_singular_versal { () => { "VOUCHES" }; }
+pub(crate) use rbvgeb_ark_vouch_third_singular_versal;
+pub const RBVGEB_ARK_VOUCH_THIRD_SINGULAR_VERSAL: &str = rbvgeb_ark_vouch_third_singular_versal!();
+macro_rules! rbvgeb_ark_vouch_third_singular_lettrine { () => { "Vouches" }; }
+pub(crate) use rbvgeb_ark_vouch_third_singular_lettrine;
+pub const RBVGEB_ARK_VOUCH_THIRD_SINGULAR_LETTRINE: &str = rbvgeb_ark_vouch_third_singular_lettrine!();
+macro_rules! rbvgeb_ark_vouch_past { () => { "vouched" }; }
+pub(crate) use rbvgeb_ark_vouch_past;
+pub const RBVGEB_ARK_VOUCH_PAST: &str = rbvgeb_ark_vouch_past!();
+macro_rules! rbvgeb_ark_vouch_past_versal { () => { "VOUCHED" }; }
+pub(crate) use rbvgeb_ark_vouch_past_versal;
+pub const RBVGEB_ARK_VOUCH_PAST_VERSAL: &str = rbvgeb_ark_vouch_past_versal!();
+macro_rules! rbvgeb_ark_vouch_past_lettrine { () => { "Vouched" }; }
+pub(crate) use rbvgeb_ark_vouch_past_lettrine;
+pub const RBVGEB_ARK_VOUCH_PAST_LETTRINE: &str = rbvgeb_ark_vouch_past_lettrine!();
+macro_rules! rbvgeb_ark_vouch_progressive { () => { "vouching" }; }
+pub(crate) use rbvgeb_ark_vouch_progressive;
+pub const RBVGEB_ARK_VOUCH_PROGRESSIVE: &str = rbvgeb_ark_vouch_progressive!();
+macro_rules! rbvgeb_ark_vouch_progressive_versal { () => { "VOUCHING" }; }
+pub(crate) use rbvgeb_ark_vouch_progressive_versal;
+pub const RBVGEB_ARK_VOUCH_PROGRESSIVE_VERSAL: &str = rbvgeb_ark_vouch_progressive_versal!();
+macro_rules! rbvgeb_ark_vouch_progressive_lettrine { () => { "Vouching" }; }
+pub(crate) use rbvgeb_ark_vouch_progressive_lettrine;
+pub const RBVGEB_ARK_VOUCH_PROGRESSIVE_LETTRINE: &str = rbvgeb_ark_vouch_progressive_lettrine!();
+macro_rules! rbvgeb_ark_vouch_nominalization { () => { "vouch" }; }
+pub(crate) use rbvgeb_ark_vouch_nominalization;
+pub const RBVGEB_ARK_VOUCH_NOMINALIZATION: &str = rbvgeb_ark_vouch_nominalization!();
+macro_rules! rbvgeb_ark_vouch_nominalization_versal { () => { "VOUCH" }; }
+pub(crate) use rbvgeb_ark_vouch_nominalization_versal;
+pub const RBVGEB_ARK_VOUCH_NOMINALIZATION_VERSAL: &str = rbvgeb_ark_vouch_nominalization_versal!();
+macro_rules! rbvgeb_ark_vouch_nominalization_lettrine { () => { "Vouch" }; }
+pub(crate) use rbvgeb_ark_vouch_nominalization_lettrine;
+pub const RBVGEB_ARK_VOUCH_NOMINALIZATION_LETTRINE: &str = rbvgeb_ark_vouch_nominalization_lettrine!();
+macro_rules! rbvgeb_citizen_attaint_base { () => { "attaint" }; }
+pub(crate) use rbvgeb_citizen_attaint_base;
+pub const RBVGEB_CITIZEN_ATTAINT_BASE: &str = rbvgeb_citizen_attaint_base!();
+macro_rules! rbvgeb_citizen_attaint_base_versal { () => { "ATTAINT" }; }
+pub(crate) use rbvgeb_citizen_attaint_base_versal;
+pub const RBVGEB_CITIZEN_ATTAINT_BASE_VERSAL: &str = rbvgeb_citizen_attaint_base_versal!();
+macro_rules! rbvgeb_citizen_attaint_base_lettrine { () => { "Attaint" }; }
+pub(crate) use rbvgeb_citizen_attaint_base_lettrine;
+pub const RBVGEB_CITIZEN_ATTAINT_BASE_LETTRINE: &str = rbvgeb_citizen_attaint_base_lettrine!();
+macro_rules! rbvgeb_citizen_attaint_third_singular { () => { "attaints" }; }
+pub(crate) use rbvgeb_citizen_attaint_third_singular;
+pub const RBVGEB_CITIZEN_ATTAINT_THIRD_SINGULAR: &str = rbvgeb_citizen_attaint_third_singular!();
+macro_rules! rbvgeb_citizen_attaint_third_singular_versal { () => { "ATTAINTS" }; }
+pub(crate) use rbvgeb_citizen_attaint_third_singular_versal;
+pub const RBVGEB_CITIZEN_ATTAINT_THIRD_SINGULAR_VERSAL: &str = rbvgeb_citizen_attaint_third_singular_versal!();
+macro_rules! rbvgeb_citizen_attaint_third_singular_lettrine { () => { "Attaints" }; }
+pub(crate) use rbvgeb_citizen_attaint_third_singular_lettrine;
+pub const RBVGEB_CITIZEN_ATTAINT_THIRD_SINGULAR_LETTRINE: &str = rbvgeb_citizen_attaint_third_singular_lettrine!();
+macro_rules! rbvgeb_citizen_attaint_past { () => { "attainted" }; }
+pub(crate) use rbvgeb_citizen_attaint_past;
+pub const RBVGEB_CITIZEN_ATTAINT_PAST: &str = rbvgeb_citizen_attaint_past!();
+macro_rules! rbvgeb_citizen_attaint_past_versal { () => { "ATTAINTED" }; }
+pub(crate) use rbvgeb_citizen_attaint_past_versal;
+pub const RBVGEB_CITIZEN_ATTAINT_PAST_VERSAL: &str = rbvgeb_citizen_attaint_past_versal!();
+macro_rules! rbvgeb_citizen_attaint_past_lettrine { () => { "Attainted" }; }
+pub(crate) use rbvgeb_citizen_attaint_past_lettrine;
+pub const RBVGEB_CITIZEN_ATTAINT_PAST_LETTRINE: &str = rbvgeb_citizen_attaint_past_lettrine!();
+macro_rules! rbvgeb_citizen_attaint_progressive { () => { "attainting" }; }
+pub(crate) use rbvgeb_citizen_attaint_progressive;
+pub const RBVGEB_CITIZEN_ATTAINT_PROGRESSIVE: &str = rbvgeb_citizen_attaint_progressive!();
+macro_rules! rbvgeb_citizen_attaint_progressive_versal { () => { "ATTAINTING" }; }
+pub(crate) use rbvgeb_citizen_attaint_progressive_versal;
+pub const RBVGEB_CITIZEN_ATTAINT_PROGRESSIVE_VERSAL: &str = rbvgeb_citizen_attaint_progressive_versal!();
+macro_rules! rbvgeb_citizen_attaint_progressive_lettrine { () => { "Attainting" }; }
+pub(crate) use rbvgeb_citizen_attaint_progressive_lettrine;
+pub const RBVGEB_CITIZEN_ATTAINT_PROGRESSIVE_LETTRINE: &str = rbvgeb_citizen_attaint_progressive_lettrine!();
+macro_rules! rbvgeb_citizen_attaint_nominalization { () => { "attainder" }; }
+pub(crate) use rbvgeb_citizen_attaint_nominalization;
+pub const RBVGEB_CITIZEN_ATTAINT_NOMINALIZATION: &str = rbvgeb_citizen_attaint_nominalization!();
+macro_rules! rbvgeb_citizen_attaint_nominalization_versal { () => { "ATTAINDER" }; }
+pub(crate) use rbvgeb_citizen_attaint_nominalization_versal;
+pub const RBVGEB_CITIZEN_ATTAINT_NOMINALIZATION_VERSAL: &str = rbvgeb_citizen_attaint_nominalization_versal!();
+macro_rules! rbvgeb_citizen_attaint_nominalization_lettrine { () => { "Attainder" }; }
+pub(crate) use rbvgeb_citizen_attaint_nominalization_lettrine;
+pub const RBVGEB_CITIZEN_ATTAINT_NOMINALIZATION_LETTRINE: &str = rbvgeb_citizen_attaint_nominalization_lettrine!();
+macro_rules! rbvgeb_citizen_brevet_base { () => { "brevet" }; }
+pub(crate) use rbvgeb_citizen_brevet_base;
+pub const RBVGEB_CITIZEN_BREVET_BASE: &str = rbvgeb_citizen_brevet_base!();
+macro_rules! rbvgeb_citizen_brevet_base_versal { () => { "BREVET" }; }
+pub(crate) use rbvgeb_citizen_brevet_base_versal;
+pub const RBVGEB_CITIZEN_BREVET_BASE_VERSAL: &str = rbvgeb_citizen_brevet_base_versal!();
+macro_rules! rbvgeb_citizen_brevet_base_lettrine { () => { "Brevet" }; }
+pub(crate) use rbvgeb_citizen_brevet_base_lettrine;
+pub const RBVGEB_CITIZEN_BREVET_BASE_LETTRINE: &str = rbvgeb_citizen_brevet_base_lettrine!();
+macro_rules! rbvgeb_citizen_brevet_third_singular { () => { "brevets" }; }
+pub(crate) use rbvgeb_citizen_brevet_third_singular;
+pub const RBVGEB_CITIZEN_BREVET_THIRD_SINGULAR: &str = rbvgeb_citizen_brevet_third_singular!();
+macro_rules! rbvgeb_citizen_brevet_third_singular_versal { () => { "BREVETS" }; }
+pub(crate) use rbvgeb_citizen_brevet_third_singular_versal;
+pub const RBVGEB_CITIZEN_BREVET_THIRD_SINGULAR_VERSAL: &str = rbvgeb_citizen_brevet_third_singular_versal!();
+macro_rules! rbvgeb_citizen_brevet_third_singular_lettrine { () => { "Brevets" }; }
+pub(crate) use rbvgeb_citizen_brevet_third_singular_lettrine;
+pub const RBVGEB_CITIZEN_BREVET_THIRD_SINGULAR_LETTRINE: &str = rbvgeb_citizen_brevet_third_singular_lettrine!();
+macro_rules! rbvgeb_citizen_brevet_past { () => { "brevetted" }; }
+pub(crate) use rbvgeb_citizen_brevet_past;
+pub const RBVGEB_CITIZEN_BREVET_PAST: &str = rbvgeb_citizen_brevet_past!();
+macro_rules! rbvgeb_citizen_brevet_past_versal { () => { "BREVETTED" }; }
+pub(crate) use rbvgeb_citizen_brevet_past_versal;
+pub const RBVGEB_CITIZEN_BREVET_PAST_VERSAL: &str = rbvgeb_citizen_brevet_past_versal!();
+macro_rules! rbvgeb_citizen_brevet_past_lettrine { () => { "Brevetted" }; }
+pub(crate) use rbvgeb_citizen_brevet_past_lettrine;
+pub const RBVGEB_CITIZEN_BREVET_PAST_LETTRINE: &str = rbvgeb_citizen_brevet_past_lettrine!();
+macro_rules! rbvgeb_citizen_brevet_progressive { () => { "brevetting" }; }
+pub(crate) use rbvgeb_citizen_brevet_progressive;
+pub const RBVGEB_CITIZEN_BREVET_PROGRESSIVE: &str = rbvgeb_citizen_brevet_progressive!();
+macro_rules! rbvgeb_citizen_brevet_progressive_versal { () => { "BREVETTING" }; }
+pub(crate) use rbvgeb_citizen_brevet_progressive_versal;
+pub const RBVGEB_CITIZEN_BREVET_PROGRESSIVE_VERSAL: &str = rbvgeb_citizen_brevet_progressive_versal!();
+macro_rules! rbvgeb_citizen_brevet_progressive_lettrine { () => { "Brevetting" }; }
+pub(crate) use rbvgeb_citizen_brevet_progressive_lettrine;
+pub const RBVGEB_CITIZEN_BREVET_PROGRESSIVE_LETTRINE: &str = rbvgeb_citizen_brevet_progressive_lettrine!();
+macro_rules! rbvgeb_citizen_brevet_plural { () => { "brevets" }; }
+pub(crate) use rbvgeb_citizen_brevet_plural;
+pub const RBVGEB_CITIZEN_BREVET_PLURAL: &str = rbvgeb_citizen_brevet_plural!();
+macro_rules! rbvgeb_citizen_brevet_plural_versal { () => { "BREVETS" }; }
+pub(crate) use rbvgeb_citizen_brevet_plural_versal;
+pub const RBVGEB_CITIZEN_BREVET_PLURAL_VERSAL: &str = rbvgeb_citizen_brevet_plural_versal!();
+macro_rules! rbvgeb_citizen_brevet_plural_lettrine { () => { "Brevets" }; }
+pub(crate) use rbvgeb_citizen_brevet_plural_lettrine;
+pub const RBVGEB_CITIZEN_BREVET_PLURAL_LETTRINE: &str = rbvgeb_citizen_brevet_plural_lettrine!();
+macro_rules! rbvgeb_citizen_brevet_possessive { () => { "brevet's" }; }
+pub(crate) use rbvgeb_citizen_brevet_possessive;
+pub const RBVGEB_CITIZEN_BREVET_POSSESSIVE: &str = rbvgeb_citizen_brevet_possessive!();
+macro_rules! rbvgeb_citizen_brevet_possessive_versal { () => { "BREVET'S" }; }
+pub(crate) use rbvgeb_citizen_brevet_possessive_versal;
+pub const RBVGEB_CITIZEN_BREVET_POSSESSIVE_VERSAL: &str = rbvgeb_citizen_brevet_possessive_versal!();
+macro_rules! rbvgeb_citizen_brevet_possessive_lettrine { () => { "Brevet's" }; }
+pub(crate) use rbvgeb_citizen_brevet_possessive_lettrine;
+pub const RBVGEB_CITIZEN_BREVET_POSSESSIVE_LETTRINE: &str = rbvgeb_citizen_brevet_possessive_lettrine!();
+macro_rules! rbvgeb_citizen_brevet_nominalization { () => { "brevet" }; }
+pub(crate) use rbvgeb_citizen_brevet_nominalization;
+pub const RBVGEB_CITIZEN_BREVET_NOMINALIZATION: &str = rbvgeb_citizen_brevet_nominalization!();
+macro_rules! rbvgeb_citizen_brevet_nominalization_versal { () => { "BREVET" }; }
+pub(crate) use rbvgeb_citizen_brevet_nominalization_versal;
+pub const RBVGEB_CITIZEN_BREVET_NOMINALIZATION_VERSAL: &str = rbvgeb_citizen_brevet_nominalization_versal!();
+macro_rules! rbvgeb_citizen_brevet_nominalization_lettrine { () => { "Brevet" }; }
+pub(crate) use rbvgeb_citizen_brevet_nominalization_lettrine;
+pub const RBVGEB_CITIZEN_BREVET_NOMINALIZATION_LETTRINE: &str = rbvgeb_citizen_brevet_nominalization_lettrine!();
+macro_rules! rbvgeb_citizen_unseat_base { () => { "unseat" }; }
+pub(crate) use rbvgeb_citizen_unseat_base;
+pub const RBVGEB_CITIZEN_UNSEAT_BASE: &str = rbvgeb_citizen_unseat_base!();
+macro_rules! rbvgeb_citizen_unseat_base_versal { () => { "UNSEAT" }; }
+pub(crate) use rbvgeb_citizen_unseat_base_versal;
+pub const RBVGEB_CITIZEN_UNSEAT_BASE_VERSAL: &str = rbvgeb_citizen_unseat_base_versal!();
+macro_rules! rbvgeb_citizen_unseat_base_lettrine { () => { "Unseat" }; }
+pub(crate) use rbvgeb_citizen_unseat_base_lettrine;
+pub const RBVGEB_CITIZEN_UNSEAT_BASE_LETTRINE: &str = rbvgeb_citizen_unseat_base_lettrine!();
+macro_rules! rbvgeb_citizen_unseat_third_singular { () => { "unseats" }; }
+pub(crate) use rbvgeb_citizen_unseat_third_singular;
+pub const RBVGEB_CITIZEN_UNSEAT_THIRD_SINGULAR: &str = rbvgeb_citizen_unseat_third_singular!();
+macro_rules! rbvgeb_citizen_unseat_third_singular_versal { () => { "UNSEATS" }; }
+pub(crate) use rbvgeb_citizen_unseat_third_singular_versal;
+pub const RBVGEB_CITIZEN_UNSEAT_THIRD_SINGULAR_VERSAL: &str = rbvgeb_citizen_unseat_third_singular_versal!();
+macro_rules! rbvgeb_citizen_unseat_third_singular_lettrine { () => { "Unseats" }; }
+pub(crate) use rbvgeb_citizen_unseat_third_singular_lettrine;
+pub const RBVGEB_CITIZEN_UNSEAT_THIRD_SINGULAR_LETTRINE: &str = rbvgeb_citizen_unseat_third_singular_lettrine!();
+macro_rules! rbvgeb_citizen_unseat_past { () => { "unseated" }; }
+pub(crate) use rbvgeb_citizen_unseat_past;
+pub const RBVGEB_CITIZEN_UNSEAT_PAST: &str = rbvgeb_citizen_unseat_past!();
+macro_rules! rbvgeb_citizen_unseat_past_versal { () => { "UNSEATED" }; }
+pub(crate) use rbvgeb_citizen_unseat_past_versal;
+pub const RBVGEB_CITIZEN_UNSEAT_PAST_VERSAL: &str = rbvgeb_citizen_unseat_past_versal!();
+macro_rules! rbvgeb_citizen_unseat_past_lettrine { () => { "Unseated" }; }
+pub(crate) use rbvgeb_citizen_unseat_past_lettrine;
+pub const RBVGEB_CITIZEN_UNSEAT_PAST_LETTRINE: &str = rbvgeb_citizen_unseat_past_lettrine!();
+macro_rules! rbvgeb_citizen_unseat_progressive { () => { "unseating" }; }
+pub(crate) use rbvgeb_citizen_unseat_progressive;
+pub const RBVGEB_CITIZEN_UNSEAT_PROGRESSIVE: &str = rbvgeb_citizen_unseat_progressive!();
+macro_rules! rbvgeb_citizen_unseat_progressive_versal { () => { "UNSEATING" }; }
+pub(crate) use rbvgeb_citizen_unseat_progressive_versal;
+pub const RBVGEB_CITIZEN_UNSEAT_PROGRESSIVE_VERSAL: &str = rbvgeb_citizen_unseat_progressive_versal!();
+macro_rules! rbvgeb_citizen_unseat_progressive_lettrine { () => { "Unseating" }; }
+pub(crate) use rbvgeb_citizen_unseat_progressive_lettrine;
+pub const RBVGEB_CITIZEN_UNSEAT_PROGRESSIVE_LETTRINE: &str = rbvgeb_citizen_unseat_progressive_lettrine!();
+macro_rules! rbvgeb_depot_levy_base { () => { "levy" }; }
+pub(crate) use rbvgeb_depot_levy_base;
+pub const RBVGEB_DEPOT_LEVY_BASE: &str = rbvgeb_depot_levy_base!();
+macro_rules! rbvgeb_depot_levy_base_versal { () => { "LEVY" }; }
+pub(crate) use rbvgeb_depot_levy_base_versal;
+pub const RBVGEB_DEPOT_LEVY_BASE_VERSAL: &str = rbvgeb_depot_levy_base_versal!();
+macro_rules! rbvgeb_depot_levy_base_lettrine { () => { "Levy" }; }
+pub(crate) use rbvgeb_depot_levy_base_lettrine;
+pub const RBVGEB_DEPOT_LEVY_BASE_LETTRINE: &str = rbvgeb_depot_levy_base_lettrine!();
+macro_rules! rbvgeb_depot_levy_third_singular { () => { "levies" }; }
+pub(crate) use rbvgeb_depot_levy_third_singular;
+pub const RBVGEB_DEPOT_LEVY_THIRD_SINGULAR: &str = rbvgeb_depot_levy_third_singular!();
+macro_rules! rbvgeb_depot_levy_third_singular_versal { () => { "LEVIES" }; }
+pub(crate) use rbvgeb_depot_levy_third_singular_versal;
+pub const RBVGEB_DEPOT_LEVY_THIRD_SINGULAR_VERSAL: &str = rbvgeb_depot_levy_third_singular_versal!();
+macro_rules! rbvgeb_depot_levy_third_singular_lettrine { () => { "Levies" }; }
+pub(crate) use rbvgeb_depot_levy_third_singular_lettrine;
+pub const RBVGEB_DEPOT_LEVY_THIRD_SINGULAR_LETTRINE: &str = rbvgeb_depot_levy_third_singular_lettrine!();
+macro_rules! rbvgeb_depot_levy_past { () => { "levied" }; }
+pub(crate) use rbvgeb_depot_levy_past;
+pub const RBVGEB_DEPOT_LEVY_PAST: &str = rbvgeb_depot_levy_past!();
+macro_rules! rbvgeb_depot_levy_past_versal { () => { "LEVIED" }; }
+pub(crate) use rbvgeb_depot_levy_past_versal;
+pub const RBVGEB_DEPOT_LEVY_PAST_VERSAL: &str = rbvgeb_depot_levy_past_versal!();
+macro_rules! rbvgeb_depot_levy_past_lettrine { () => { "Levied" }; }
+pub(crate) use rbvgeb_depot_levy_past_lettrine;
+pub const RBVGEB_DEPOT_LEVY_PAST_LETTRINE: &str = rbvgeb_depot_levy_past_lettrine!();
+macro_rules! rbvgeb_depot_levy_progressive { () => { "levying" }; }
+pub(crate) use rbvgeb_depot_levy_progressive;
+pub const RBVGEB_DEPOT_LEVY_PROGRESSIVE: &str = rbvgeb_depot_levy_progressive!();
+macro_rules! rbvgeb_depot_levy_progressive_versal { () => { "LEVYING" }; }
+pub(crate) use rbvgeb_depot_levy_progressive_versal;
+pub const RBVGEB_DEPOT_LEVY_PROGRESSIVE_VERSAL: &str = rbvgeb_depot_levy_progressive_versal!();
+macro_rules! rbvgeb_depot_levy_progressive_lettrine { () => { "Levying" }; }
+pub(crate) use rbvgeb_depot_levy_progressive_lettrine;
+pub const RBVGEB_DEPOT_LEVY_PROGRESSIVE_LETTRINE: &str = rbvgeb_depot_levy_progressive_lettrine!();
+macro_rules! rbvgeb_depot_levy_nominalization { () => { "levy" }; }
+pub(crate) use rbvgeb_depot_levy_nominalization;
+pub const RBVGEB_DEPOT_LEVY_NOMINALIZATION: &str = rbvgeb_depot_levy_nominalization!();
+macro_rules! rbvgeb_depot_levy_nominalization_versal { () => { "LEVY" }; }
+pub(crate) use rbvgeb_depot_levy_nominalization_versal;
+pub const RBVGEB_DEPOT_LEVY_NOMINALIZATION_VERSAL: &str = rbvgeb_depot_levy_nominalization_versal!();
+macro_rules! rbvgeb_depot_levy_nominalization_lettrine { () => { "Levy" }; }
+pub(crate) use rbvgeb_depot_levy_nominalization_lettrine;
+pub const RBVGEB_DEPOT_LEVY_NOMINALIZATION_LETTRINE: &str = rbvgeb_depot_levy_nominalization_lettrine!();
+macro_rules! rbvgeb_depot_recognosce_base { () => { "recognosce" }; }
+pub(crate) use rbvgeb_depot_recognosce_base;
+pub const RBVGEB_DEPOT_RECOGNOSCE_BASE: &str = rbvgeb_depot_recognosce_base!();
+macro_rules! rbvgeb_depot_recognosce_base_versal { () => { "RECOGNOSCE" }; }
+pub(crate) use rbvgeb_depot_recognosce_base_versal;
+pub const RBVGEB_DEPOT_RECOGNOSCE_BASE_VERSAL: &str = rbvgeb_depot_recognosce_base_versal!();
+macro_rules! rbvgeb_depot_recognosce_base_lettrine { () => { "Recognosce" }; }
+pub(crate) use rbvgeb_depot_recognosce_base_lettrine;
+pub const RBVGEB_DEPOT_RECOGNOSCE_BASE_LETTRINE: &str = rbvgeb_depot_recognosce_base_lettrine!();
+macro_rules! rbvgeb_depot_recognosce_third_singular { () => { "recognosces" }; }
+pub(crate) use rbvgeb_depot_recognosce_third_singular;
+pub const RBVGEB_DEPOT_RECOGNOSCE_THIRD_SINGULAR: &str = rbvgeb_depot_recognosce_third_singular!();
+macro_rules! rbvgeb_depot_recognosce_third_singular_versal { () => { "RECOGNOSCES" }; }
+pub(crate) use rbvgeb_depot_recognosce_third_singular_versal;
+pub const RBVGEB_DEPOT_RECOGNOSCE_THIRD_SINGULAR_VERSAL: &str = rbvgeb_depot_recognosce_third_singular_versal!();
+macro_rules! rbvgeb_depot_recognosce_third_singular_lettrine { () => { "Recognosces" }; }
+pub(crate) use rbvgeb_depot_recognosce_third_singular_lettrine;
+pub const RBVGEB_DEPOT_RECOGNOSCE_THIRD_SINGULAR_LETTRINE: &str = rbvgeb_depot_recognosce_third_singular_lettrine!();
+macro_rules! rbvgeb_depot_recognosce_past { () => { "recognosced" }; }
+pub(crate) use rbvgeb_depot_recognosce_past;
+pub const RBVGEB_DEPOT_RECOGNOSCE_PAST: &str = rbvgeb_depot_recognosce_past!();
+macro_rules! rbvgeb_depot_recognosce_past_versal { () => { "RECOGNOSCED" }; }
+pub(crate) use rbvgeb_depot_recognosce_past_versal;
+pub const RBVGEB_DEPOT_RECOGNOSCE_PAST_VERSAL: &str = rbvgeb_depot_recognosce_past_versal!();
+macro_rules! rbvgeb_depot_recognosce_past_lettrine { () => { "Recognosced" }; }
+pub(crate) use rbvgeb_depot_recognosce_past_lettrine;
+pub const RBVGEB_DEPOT_RECOGNOSCE_PAST_LETTRINE: &str = rbvgeb_depot_recognosce_past_lettrine!();
+macro_rules! rbvgeb_depot_recognosce_progressive { () => { "recognoscing" }; }
+pub(crate) use rbvgeb_depot_recognosce_progressive;
+pub const RBVGEB_DEPOT_RECOGNOSCE_PROGRESSIVE: &str = rbvgeb_depot_recognosce_progressive!();
+macro_rules! rbvgeb_depot_recognosce_progressive_versal { () => { "RECOGNOSCING" }; }
+pub(crate) use rbvgeb_depot_recognosce_progressive_versal;
+pub const RBVGEB_DEPOT_RECOGNOSCE_PROGRESSIVE_VERSAL: &str = rbvgeb_depot_recognosce_progressive_versal!();
+macro_rules! rbvgeb_depot_recognosce_progressive_lettrine { () => { "Recognoscing" }; }
+pub(crate) use rbvgeb_depot_recognosce_progressive_lettrine;
+pub const RBVGEB_DEPOT_RECOGNOSCE_PROGRESSIVE_LETTRINE: &str = rbvgeb_depot_recognosce_progressive_lettrine!();
+macro_rules! rbvgeb_depot_recognosce_nominalization { () => { "recognoscing" }; }
+pub(crate) use rbvgeb_depot_recognosce_nominalization;
+pub const RBVGEB_DEPOT_RECOGNOSCE_NOMINALIZATION: &str = rbvgeb_depot_recognosce_nominalization!();
+macro_rules! rbvgeb_depot_recognosce_nominalization_versal { () => { "RECOGNOSCING" }; }
+pub(crate) use rbvgeb_depot_recognosce_nominalization_versal;
+pub const RBVGEB_DEPOT_RECOGNOSCE_NOMINALIZATION_VERSAL: &str = rbvgeb_depot_recognosce_nominalization_versal!();
+macro_rules! rbvgeb_depot_recognosce_nominalization_lettrine { () => { "Recognoscing" }; }
+pub(crate) use rbvgeb_depot_recognosce_nominalization_lettrine;
+pub const RBVGEB_DEPOT_RECOGNOSCE_NOMINALIZATION_LETTRINE: &str = rbvgeb_depot_recognosce_nominalization_lettrine!();
+macro_rules! rbvgeb_depot_unmake_base { () => { "unmake" }; }
+pub(crate) use rbvgeb_depot_unmake_base;
+pub const RBVGEB_DEPOT_UNMAKE_BASE: &str = rbvgeb_depot_unmake_base!();
+macro_rules! rbvgeb_depot_unmake_base_versal { () => { "UNMAKE" }; }
+pub(crate) use rbvgeb_depot_unmake_base_versal;
+pub const RBVGEB_DEPOT_UNMAKE_BASE_VERSAL: &str = rbvgeb_depot_unmake_base_versal!();
+macro_rules! rbvgeb_depot_unmake_base_lettrine { () => { "Unmake" }; }
+pub(crate) use rbvgeb_depot_unmake_base_lettrine;
+pub const RBVGEB_DEPOT_UNMAKE_BASE_LETTRINE: &str = rbvgeb_depot_unmake_base_lettrine!();
+macro_rules! rbvgeb_depot_unmake_third_singular { () => { "unmakes" }; }
+pub(crate) use rbvgeb_depot_unmake_third_singular;
+pub const RBVGEB_DEPOT_UNMAKE_THIRD_SINGULAR: &str = rbvgeb_depot_unmake_third_singular!();
+macro_rules! rbvgeb_depot_unmake_third_singular_versal { () => { "UNMAKES" }; }
+pub(crate) use rbvgeb_depot_unmake_third_singular_versal;
+pub const RBVGEB_DEPOT_UNMAKE_THIRD_SINGULAR_VERSAL: &str = rbvgeb_depot_unmake_third_singular_versal!();
+macro_rules! rbvgeb_depot_unmake_third_singular_lettrine { () => { "Unmakes" }; }
+pub(crate) use rbvgeb_depot_unmake_third_singular_lettrine;
+pub const RBVGEB_DEPOT_UNMAKE_THIRD_SINGULAR_LETTRINE: &str = rbvgeb_depot_unmake_third_singular_lettrine!();
+macro_rules! rbvgeb_depot_unmake_past { () => { "unmade" }; }
+pub(crate) use rbvgeb_depot_unmake_past;
+pub const RBVGEB_DEPOT_UNMAKE_PAST: &str = rbvgeb_depot_unmake_past!();
+macro_rules! rbvgeb_depot_unmake_past_versal { () => { "UNMADE" }; }
+pub(crate) use rbvgeb_depot_unmake_past_versal;
+pub const RBVGEB_DEPOT_UNMAKE_PAST_VERSAL: &str = rbvgeb_depot_unmake_past_versal!();
+macro_rules! rbvgeb_depot_unmake_past_lettrine { () => { "Unmade" }; }
+pub(crate) use rbvgeb_depot_unmake_past_lettrine;
+pub const RBVGEB_DEPOT_UNMAKE_PAST_LETTRINE: &str = rbvgeb_depot_unmake_past_lettrine!();
+macro_rules! rbvgeb_depot_unmake_progressive { () => { "unmaking" }; }
+pub(crate) use rbvgeb_depot_unmake_progressive;
+pub const RBVGEB_DEPOT_UNMAKE_PROGRESSIVE: &str = rbvgeb_depot_unmake_progressive!();
+macro_rules! rbvgeb_depot_unmake_progressive_versal { () => { "UNMAKING" }; }
+pub(crate) use rbvgeb_depot_unmake_progressive_versal;
+pub const RBVGEB_DEPOT_UNMAKE_PROGRESSIVE_VERSAL: &str = rbvgeb_depot_unmake_progressive_versal!();
+macro_rules! rbvgeb_depot_unmake_progressive_lettrine { () => { "Unmaking" }; }
+pub(crate) use rbvgeb_depot_unmake_progressive_lettrine;
+pub const RBVGEB_DEPOT_UNMAKE_PROGRESSIVE_LETTRINE: &str = rbvgeb_depot_unmake_progressive_lettrine!();
+macro_rules! rbvgeb_depot_unmake_nominalization { () => { "unmaking" }; }
+pub(crate) use rbvgeb_depot_unmake_nominalization;
+pub const RBVGEB_DEPOT_UNMAKE_NOMINALIZATION: &str = rbvgeb_depot_unmake_nominalization!();
+macro_rules! rbvgeb_depot_unmake_nominalization_versal { () => { "UNMAKING" }; }
+pub(crate) use rbvgeb_depot_unmake_nominalization_versal;
+pub const RBVGEB_DEPOT_UNMAKE_NOMINALIZATION_VERSAL: &str = rbvgeb_depot_unmake_nominalization_versal!();
+macro_rules! rbvgeb_depot_unmake_nominalization_lettrine { () => { "Unmaking" }; }
+pub(crate) use rbvgeb_depot_unmake_nominalization_lettrine;
+pub const RBVGEB_DEPOT_UNMAKE_NOMINALIZATION_LETTRINE: &str = rbvgeb_depot_unmake_nominalization_lettrine!();
+macro_rules! rbvgeb_director_anoint_base { () => { "anoint" }; }
+pub(crate) use rbvgeb_director_anoint_base;
+pub const RBVGEB_DIRECTOR_ANOINT_BASE: &str = rbvgeb_director_anoint_base!();
+macro_rules! rbvgeb_director_anoint_base_versal { () => { "ANOINT" }; }
+pub(crate) use rbvgeb_director_anoint_base_versal;
+pub const RBVGEB_DIRECTOR_ANOINT_BASE_VERSAL: &str = rbvgeb_director_anoint_base_versal!();
+macro_rules! rbvgeb_director_anoint_base_lettrine { () => { "Anoint" }; }
+pub(crate) use rbvgeb_director_anoint_base_lettrine;
+pub const RBVGEB_DIRECTOR_ANOINT_BASE_LETTRINE: &str = rbvgeb_director_anoint_base_lettrine!();
+macro_rules! rbvgeb_director_anoint_third_singular { () => { "anoints" }; }
+pub(crate) use rbvgeb_director_anoint_third_singular;
+pub const RBVGEB_DIRECTOR_ANOINT_THIRD_SINGULAR: &str = rbvgeb_director_anoint_third_singular!();
+macro_rules! rbvgeb_director_anoint_third_singular_versal { () => { "ANOINTS" }; }
+pub(crate) use rbvgeb_director_anoint_third_singular_versal;
+pub const RBVGEB_DIRECTOR_ANOINT_THIRD_SINGULAR_VERSAL: &str = rbvgeb_director_anoint_third_singular_versal!();
+macro_rules! rbvgeb_director_anoint_third_singular_lettrine { () => { "Anoints" }; }
+pub(crate) use rbvgeb_director_anoint_third_singular_lettrine;
+pub const RBVGEB_DIRECTOR_ANOINT_THIRD_SINGULAR_LETTRINE: &str = rbvgeb_director_anoint_third_singular_lettrine!();
+macro_rules! rbvgeb_director_anoint_past { () => { "anointed" }; }
+pub(crate) use rbvgeb_director_anoint_past;
+pub const RBVGEB_DIRECTOR_ANOINT_PAST: &str = rbvgeb_director_anoint_past!();
+macro_rules! rbvgeb_director_anoint_past_versal { () => { "ANOINTED" }; }
+pub(crate) use rbvgeb_director_anoint_past_versal;
+pub const RBVGEB_DIRECTOR_ANOINT_PAST_VERSAL: &str = rbvgeb_director_anoint_past_versal!();
+macro_rules! rbvgeb_director_anoint_past_lettrine { () => { "Anointed" }; }
+pub(crate) use rbvgeb_director_anoint_past_lettrine;
+pub const RBVGEB_DIRECTOR_ANOINT_PAST_LETTRINE: &str = rbvgeb_director_anoint_past_lettrine!();
+macro_rules! rbvgeb_director_anoint_progressive { () => { "anointing" }; }
+pub(crate) use rbvgeb_director_anoint_progressive;
+pub const RBVGEB_DIRECTOR_ANOINT_PROGRESSIVE: &str = rbvgeb_director_anoint_progressive!();
+macro_rules! rbvgeb_director_anoint_progressive_versal { () => { "ANOINTING" }; }
+pub(crate) use rbvgeb_director_anoint_progressive_versal;
+pub const RBVGEB_DIRECTOR_ANOINT_PROGRESSIVE_VERSAL: &str = rbvgeb_director_anoint_progressive_versal!();
+macro_rules! rbvgeb_director_anoint_progressive_lettrine { () => { "Anointing" }; }
+pub(crate) use rbvgeb_director_anoint_progressive_lettrine;
+pub const RBVGEB_DIRECTOR_ANOINT_PROGRESSIVE_LETTRINE: &str = rbvgeb_director_anoint_progressive_lettrine!();
+macro_rules! rbvgeb_director_anoint_nominalization { () => { "anointing" }; }
+pub(crate) use rbvgeb_director_anoint_nominalization;
+pub const RBVGEB_DIRECTOR_ANOINT_NOMINALIZATION: &str = rbvgeb_director_anoint_nominalization!();
+macro_rules! rbvgeb_director_anoint_nominalization_versal { () => { "ANOINTING" }; }
+pub(crate) use rbvgeb_director_anoint_nominalization_versal;
+pub const RBVGEB_DIRECTOR_ANOINT_NOMINALIZATION_VERSAL: &str = rbvgeb_director_anoint_nominalization_versal!();
+macro_rules! rbvgeb_director_anoint_nominalization_lettrine { () => { "Anointing" }; }
+pub(crate) use rbvgeb_director_anoint_nominalization_lettrine;
+pub const RBVGEB_DIRECTOR_ANOINT_NOMINALIZATION_LETTRINE: &str = rbvgeb_director_anoint_nominalization_lettrine!();
+macro_rules! rbvgeb_director_feoff_base { () => { "feoff" }; }
+pub(crate) use rbvgeb_director_feoff_base;
+pub const RBVGEB_DIRECTOR_FEOFF_BASE: &str = rbvgeb_director_feoff_base!();
+macro_rules! rbvgeb_director_feoff_base_versal { () => { "FEOFF" }; }
+pub(crate) use rbvgeb_director_feoff_base_versal;
+pub const RBVGEB_DIRECTOR_FEOFF_BASE_VERSAL: &str = rbvgeb_director_feoff_base_versal!();
+macro_rules! rbvgeb_director_feoff_base_lettrine { () => { "Feoff" }; }
+pub(crate) use rbvgeb_director_feoff_base_lettrine;
+pub const RBVGEB_DIRECTOR_FEOFF_BASE_LETTRINE: &str = rbvgeb_director_feoff_base_lettrine!();
+macro_rules! rbvgeb_director_feoff_third_singular { () => { "feoffs" }; }
+pub(crate) use rbvgeb_director_feoff_third_singular;
+pub const RBVGEB_DIRECTOR_FEOFF_THIRD_SINGULAR: &str = rbvgeb_director_feoff_third_singular!();
+macro_rules! rbvgeb_director_feoff_third_singular_versal { () => { "FEOFFS" }; }
+pub(crate) use rbvgeb_director_feoff_third_singular_versal;
+pub const RBVGEB_DIRECTOR_FEOFF_THIRD_SINGULAR_VERSAL: &str = rbvgeb_director_feoff_third_singular_versal!();
+macro_rules! rbvgeb_director_feoff_third_singular_lettrine { () => { "Feoffs" }; }
+pub(crate) use rbvgeb_director_feoff_third_singular_lettrine;
+pub const RBVGEB_DIRECTOR_FEOFF_THIRD_SINGULAR_LETTRINE: &str = rbvgeb_director_feoff_third_singular_lettrine!();
+macro_rules! rbvgeb_director_feoff_past { () => { "feoffed" }; }
+pub(crate) use rbvgeb_director_feoff_past;
+pub const RBVGEB_DIRECTOR_FEOFF_PAST: &str = rbvgeb_director_feoff_past!();
+macro_rules! rbvgeb_director_feoff_past_versal { () => { "FEOFFED" }; }
+pub(crate) use rbvgeb_director_feoff_past_versal;
+pub const RBVGEB_DIRECTOR_FEOFF_PAST_VERSAL: &str = rbvgeb_director_feoff_past_versal!();
+macro_rules! rbvgeb_director_feoff_past_lettrine { () => { "Feoffed" }; }
+pub(crate) use rbvgeb_director_feoff_past_lettrine;
+pub const RBVGEB_DIRECTOR_FEOFF_PAST_LETTRINE: &str = rbvgeb_director_feoff_past_lettrine!();
+macro_rules! rbvgeb_director_feoff_progressive { () => { "feoffing" }; }
+pub(crate) use rbvgeb_director_feoff_progressive;
+pub const RBVGEB_DIRECTOR_FEOFF_PROGRESSIVE: &str = rbvgeb_director_feoff_progressive!();
+macro_rules! rbvgeb_director_feoff_progressive_versal { () => { "FEOFFING" }; }
+pub(crate) use rbvgeb_director_feoff_progressive_versal;
+pub const RBVGEB_DIRECTOR_FEOFF_PROGRESSIVE_VERSAL: &str = rbvgeb_director_feoff_progressive_versal!();
+macro_rules! rbvgeb_director_feoff_progressive_lettrine { () => { "Feoffing" }; }
+pub(crate) use rbvgeb_director_feoff_progressive_lettrine;
+pub const RBVGEB_DIRECTOR_FEOFF_PROGRESSIVE_LETTRINE: &str = rbvgeb_director_feoff_progressive_lettrine!();
+macro_rules! rbvgeb_director_feoff_nominalization { () => { "feoffment" }; }
+pub(crate) use rbvgeb_director_feoff_nominalization;
+pub const RBVGEB_DIRECTOR_FEOFF_NOMINALIZATION: &str = rbvgeb_director_feoff_nominalization!();
+macro_rules! rbvgeb_director_feoff_nominalization_versal { () => { "FEOFFMENT" }; }
+pub(crate) use rbvgeb_director_feoff_nominalization_versal;
+pub const RBVGEB_DIRECTOR_FEOFF_NOMINALIZATION_VERSAL: &str = rbvgeb_director_feoff_nominalization_versal!();
+macro_rules! rbvgeb_director_feoff_nominalization_lettrine { () => { "Feoffment" }; }
+pub(crate) use rbvgeb_director_feoff_nominalization_lettrine;
+pub const RBVGEB_DIRECTOR_FEOFF_NOMINALIZATION_LETTRINE: &str = rbvgeb_director_feoff_nominalization_lettrine!();
+macro_rules! rbvgeb_director_seise_base { () => { "seise" }; }
+pub(crate) use rbvgeb_director_seise_base;
+pub const RBVGEB_DIRECTOR_SEISE_BASE: &str = rbvgeb_director_seise_base!();
+macro_rules! rbvgeb_director_seise_base_versal { () => { "SEISE" }; }
+pub(crate) use rbvgeb_director_seise_base_versal;
+pub const RBVGEB_DIRECTOR_SEISE_BASE_VERSAL: &str = rbvgeb_director_seise_base_versal!();
+macro_rules! rbvgeb_director_seise_base_lettrine { () => { "Seise" }; }
+pub(crate) use rbvgeb_director_seise_base_lettrine;
+pub const RBVGEB_DIRECTOR_SEISE_BASE_LETTRINE: &str = rbvgeb_director_seise_base_lettrine!();
+macro_rules! rbvgeb_director_seise_third_singular { () => { "seises" }; }
+pub(crate) use rbvgeb_director_seise_third_singular;
+pub const RBVGEB_DIRECTOR_SEISE_THIRD_SINGULAR: &str = rbvgeb_director_seise_third_singular!();
+macro_rules! rbvgeb_director_seise_third_singular_versal { () => { "SEISES" }; }
+pub(crate) use rbvgeb_director_seise_third_singular_versal;
+pub const RBVGEB_DIRECTOR_SEISE_THIRD_SINGULAR_VERSAL: &str = rbvgeb_director_seise_third_singular_versal!();
+macro_rules! rbvgeb_director_seise_third_singular_lettrine { () => { "Seises" }; }
+pub(crate) use rbvgeb_director_seise_third_singular_lettrine;
+pub const RBVGEB_DIRECTOR_SEISE_THIRD_SINGULAR_LETTRINE: &str = rbvgeb_director_seise_third_singular_lettrine!();
+macro_rules! rbvgeb_director_seise_past { () => { "seised" }; }
+pub(crate) use rbvgeb_director_seise_past;
+pub const RBVGEB_DIRECTOR_SEISE_PAST: &str = rbvgeb_director_seise_past!();
+macro_rules! rbvgeb_director_seise_past_versal { () => { "SEISED" }; }
+pub(crate) use rbvgeb_director_seise_past_versal;
+pub const RBVGEB_DIRECTOR_SEISE_PAST_VERSAL: &str = rbvgeb_director_seise_past_versal!();
+macro_rules! rbvgeb_director_seise_past_lettrine { () => { "Seised" }; }
+pub(crate) use rbvgeb_director_seise_past_lettrine;
+pub const RBVGEB_DIRECTOR_SEISE_PAST_LETTRINE: &str = rbvgeb_director_seise_past_lettrine!();
+macro_rules! rbvgeb_director_seise_progressive { () => { "seising" }; }
+pub(crate) use rbvgeb_director_seise_progressive;
+pub const RBVGEB_DIRECTOR_SEISE_PROGRESSIVE: &str = rbvgeb_director_seise_progressive!();
+macro_rules! rbvgeb_director_seise_progressive_versal { () => { "SEISING" }; }
+pub(crate) use rbvgeb_director_seise_progressive_versal;
+pub const RBVGEB_DIRECTOR_SEISE_PROGRESSIVE_VERSAL: &str = rbvgeb_director_seise_progressive_versal!();
+macro_rules! rbvgeb_director_seise_progressive_lettrine { () => { "Seising" }; }
+pub(crate) use rbvgeb_director_seise_progressive_lettrine;
+pub const RBVGEB_DIRECTOR_SEISE_PROGRESSIVE_LETTRINE: &str = rbvgeb_director_seise_progressive_lettrine!();
+macro_rules! rbvgeb_director_seise_nominalization { () => { "seisin" }; }
+pub(crate) use rbvgeb_director_seise_nominalization;
+pub const RBVGEB_DIRECTOR_SEISE_NOMINALIZATION: &str = rbvgeb_director_seise_nominalization!();
+macro_rules! rbvgeb_director_seise_nominalization_versal { () => { "SEISIN" }; }
+pub(crate) use rbvgeb_director_seise_nominalization_versal;
+pub const RBVGEB_DIRECTOR_SEISE_NOMINALIZATION_VERSAL: &str = rbvgeb_director_seise_nominalization_versal!();
+macro_rules! rbvgeb_director_seise_nominalization_lettrine { () => { "Seisin" }; }
+pub(crate) use rbvgeb_director_seise_nominalization_lettrine;
+pub const RBVGEB_DIRECTOR_SEISE_NOMINALIZATION_LETTRINE: &str = rbvgeb_director_seise_nominalization_lettrine!();
+macro_rules! rbvgeb_director_yoke_base { () => { "yoke" }; }
+pub(crate) use rbvgeb_director_yoke_base;
+pub const RBVGEB_DIRECTOR_YOKE_BASE: &str = rbvgeb_director_yoke_base!();
+macro_rules! rbvgeb_director_yoke_base_versal { () => { "YOKE" }; }
+pub(crate) use rbvgeb_director_yoke_base_versal;
+pub const RBVGEB_DIRECTOR_YOKE_BASE_VERSAL: &str = rbvgeb_director_yoke_base_versal!();
+macro_rules! rbvgeb_director_yoke_base_lettrine { () => { "Yoke" }; }
+pub(crate) use rbvgeb_director_yoke_base_lettrine;
+pub const RBVGEB_DIRECTOR_YOKE_BASE_LETTRINE: &str = rbvgeb_director_yoke_base_lettrine!();
+macro_rules! rbvgeb_director_yoke_third_singular { () => { "yokes" }; }
+pub(crate) use rbvgeb_director_yoke_third_singular;
+pub const RBVGEB_DIRECTOR_YOKE_THIRD_SINGULAR: &str = rbvgeb_director_yoke_third_singular!();
+macro_rules! rbvgeb_director_yoke_third_singular_versal { () => { "YOKES" }; }
+pub(crate) use rbvgeb_director_yoke_third_singular_versal;
+pub const RBVGEB_DIRECTOR_YOKE_THIRD_SINGULAR_VERSAL: &str = rbvgeb_director_yoke_third_singular_versal!();
+macro_rules! rbvgeb_director_yoke_third_singular_lettrine { () => { "Yokes" }; }
+pub(crate) use rbvgeb_director_yoke_third_singular_lettrine;
+pub const RBVGEB_DIRECTOR_YOKE_THIRD_SINGULAR_LETTRINE: &str = rbvgeb_director_yoke_third_singular_lettrine!();
+macro_rules! rbvgeb_director_yoke_past { () => { "yoked" }; }
+pub(crate) use rbvgeb_director_yoke_past;
+pub const RBVGEB_DIRECTOR_YOKE_PAST: &str = rbvgeb_director_yoke_past!();
+macro_rules! rbvgeb_director_yoke_past_versal { () => { "YOKED" }; }
+pub(crate) use rbvgeb_director_yoke_past_versal;
+pub const RBVGEB_DIRECTOR_YOKE_PAST_VERSAL: &str = rbvgeb_director_yoke_past_versal!();
+macro_rules! rbvgeb_director_yoke_past_lettrine { () => { "Yoked" }; }
+pub(crate) use rbvgeb_director_yoke_past_lettrine;
+pub const RBVGEB_DIRECTOR_YOKE_PAST_LETTRINE: &str = rbvgeb_director_yoke_past_lettrine!();
+macro_rules! rbvgeb_director_yoke_progressive { () => { "yoking" }; }
+pub(crate) use rbvgeb_director_yoke_progressive;
+pub const RBVGEB_DIRECTOR_YOKE_PROGRESSIVE: &str = rbvgeb_director_yoke_progressive!();
+macro_rules! rbvgeb_director_yoke_progressive_versal { () => { "YOKING" }; }
+pub(crate) use rbvgeb_director_yoke_progressive_versal;
+pub const RBVGEB_DIRECTOR_YOKE_PROGRESSIVE_VERSAL: &str = rbvgeb_director_yoke_progressive_versal!();
+macro_rules! rbvgeb_director_yoke_progressive_lettrine { () => { "Yoking" }; }
+pub(crate) use rbvgeb_director_yoke_progressive_lettrine;
+pub const RBVGEB_DIRECTOR_YOKE_PROGRESSIVE_LETTRINE: &str = rbvgeb_director_yoke_progressive_lettrine!();
+macro_rules! rbvgeb_director_yoke_nominalization { () => { "yoking" }; }
+pub(crate) use rbvgeb_director_yoke_nominalization;
+pub const RBVGEB_DIRECTOR_YOKE_NOMINALIZATION: &str = rbvgeb_director_yoke_nominalization!();
+macro_rules! rbvgeb_director_yoke_nominalization_versal { () => { "YOKING" }; }
+pub(crate) use rbvgeb_director_yoke_nominalization_versal;
+pub const RBVGEB_DIRECTOR_YOKE_NOMINALIZATION_VERSAL: &str = rbvgeb_director_yoke_nominalization_versal!();
+macro_rules! rbvgeb_director_yoke_nominalization_lettrine { () => { "Yoking" }; }
+pub(crate) use rbvgeb_director_yoke_nominalization_lettrine;
+pub const RBVGEB_DIRECTOR_YOKE_NOMINALIZATION_LETTRINE: &str = rbvgeb_director_yoke_nominalization_lettrine!();
+macro_rules! rbvgeb_foedus_canvass_base { () => { "canvass" }; }
+pub(crate) use rbvgeb_foedus_canvass_base;
+pub const RBVGEB_FOEDUS_CANVASS_BASE: &str = rbvgeb_foedus_canvass_base!();
+macro_rules! rbvgeb_foedus_canvass_base_versal { () => { "CANVASS" }; }
+pub(crate) use rbvgeb_foedus_canvass_base_versal;
+pub const RBVGEB_FOEDUS_CANVASS_BASE_VERSAL: &str = rbvgeb_foedus_canvass_base_versal!();
+macro_rules! rbvgeb_foedus_canvass_base_lettrine { () => { "Canvass" }; }
+pub(crate) use rbvgeb_foedus_canvass_base_lettrine;
+pub const RBVGEB_FOEDUS_CANVASS_BASE_LETTRINE: &str = rbvgeb_foedus_canvass_base_lettrine!();
+macro_rules! rbvgeb_foedus_canvass_third_singular { () => { "canvasses" }; }
+pub(crate) use rbvgeb_foedus_canvass_third_singular;
+pub const RBVGEB_FOEDUS_CANVASS_THIRD_SINGULAR: &str = rbvgeb_foedus_canvass_third_singular!();
+macro_rules! rbvgeb_foedus_canvass_third_singular_versal { () => { "CANVASSES" }; }
+pub(crate) use rbvgeb_foedus_canvass_third_singular_versal;
+pub const RBVGEB_FOEDUS_CANVASS_THIRD_SINGULAR_VERSAL: &str = rbvgeb_foedus_canvass_third_singular_versal!();
+macro_rules! rbvgeb_foedus_canvass_third_singular_lettrine { () => { "Canvasses" }; }
+pub(crate) use rbvgeb_foedus_canvass_third_singular_lettrine;
+pub const RBVGEB_FOEDUS_CANVASS_THIRD_SINGULAR_LETTRINE: &str = rbvgeb_foedus_canvass_third_singular_lettrine!();
+macro_rules! rbvgeb_foedus_canvass_past { () => { "canvassed" }; }
+pub(crate) use rbvgeb_foedus_canvass_past;
+pub const RBVGEB_FOEDUS_CANVASS_PAST: &str = rbvgeb_foedus_canvass_past!();
+macro_rules! rbvgeb_foedus_canvass_past_versal { () => { "CANVASSED" }; }
+pub(crate) use rbvgeb_foedus_canvass_past_versal;
+pub const RBVGEB_FOEDUS_CANVASS_PAST_VERSAL: &str = rbvgeb_foedus_canvass_past_versal!();
+macro_rules! rbvgeb_foedus_canvass_past_lettrine { () => { "Canvassed" }; }
+pub(crate) use rbvgeb_foedus_canvass_past_lettrine;
+pub const RBVGEB_FOEDUS_CANVASS_PAST_LETTRINE: &str = rbvgeb_foedus_canvass_past_lettrine!();
+macro_rules! rbvgeb_foedus_canvass_progressive { () => { "canvassing" }; }
+pub(crate) use rbvgeb_foedus_canvass_progressive;
+pub const RBVGEB_FOEDUS_CANVASS_PROGRESSIVE: &str = rbvgeb_foedus_canvass_progressive!();
+macro_rules! rbvgeb_foedus_canvass_progressive_versal { () => { "CANVASSING" }; }
+pub(crate) use rbvgeb_foedus_canvass_progressive_versal;
+pub const RBVGEB_FOEDUS_CANVASS_PROGRESSIVE_VERSAL: &str = rbvgeb_foedus_canvass_progressive_versal!();
+macro_rules! rbvgeb_foedus_canvass_progressive_lettrine { () => { "Canvassing" }; }
+pub(crate) use rbvgeb_foedus_canvass_progressive_lettrine;
+pub const RBVGEB_FOEDUS_CANVASS_PROGRESSIVE_LETTRINE: &str = rbvgeb_foedus_canvass_progressive_lettrine!();
+macro_rules! rbvgeb_foedus_canvass_plural { () => { "canvasses" }; }
+pub(crate) use rbvgeb_foedus_canvass_plural;
+pub const RBVGEB_FOEDUS_CANVASS_PLURAL: &str = rbvgeb_foedus_canvass_plural!();
+macro_rules! rbvgeb_foedus_canvass_plural_versal { () => { "CANVASSES" }; }
+pub(crate) use rbvgeb_foedus_canvass_plural_versal;
+pub const RBVGEB_FOEDUS_CANVASS_PLURAL_VERSAL: &str = rbvgeb_foedus_canvass_plural_versal!();
+macro_rules! rbvgeb_foedus_canvass_plural_lettrine { () => { "Canvasses" }; }
+pub(crate) use rbvgeb_foedus_canvass_plural_lettrine;
+pub const RBVGEB_FOEDUS_CANVASS_PLURAL_LETTRINE: &str = rbvgeb_foedus_canvass_plural_lettrine!();
+macro_rules! rbvgeb_foedus_canvass_possessive { () => { "canvass's" }; }
+pub(crate) use rbvgeb_foedus_canvass_possessive;
+pub const RBVGEB_FOEDUS_CANVASS_POSSESSIVE: &str = rbvgeb_foedus_canvass_possessive!();
+macro_rules! rbvgeb_foedus_canvass_possessive_versal { () => { "CANVASS'S" }; }
+pub(crate) use rbvgeb_foedus_canvass_possessive_versal;
+pub const RBVGEB_FOEDUS_CANVASS_POSSESSIVE_VERSAL: &str = rbvgeb_foedus_canvass_possessive_versal!();
+macro_rules! rbvgeb_foedus_canvass_possessive_lettrine { () => { "Canvass's" }; }
+pub(crate) use rbvgeb_foedus_canvass_possessive_lettrine;
+pub const RBVGEB_FOEDUS_CANVASS_POSSESSIVE_LETTRINE: &str = rbvgeb_foedus_canvass_possessive_lettrine!();
+macro_rules! rbvgeb_foedus_canvass_nominalization { () => { "canvassing" }; }
+pub(crate) use rbvgeb_foedus_canvass_nominalization;
+pub const RBVGEB_FOEDUS_CANVASS_NOMINALIZATION: &str = rbvgeb_foedus_canvass_nominalization!();
+macro_rules! rbvgeb_foedus_canvass_nominalization_versal { () => { "CANVASSING" }; }
+pub(crate) use rbvgeb_foedus_canvass_nominalization_versal;
+pub const RBVGEB_FOEDUS_CANVASS_NOMINALIZATION_VERSAL: &str = rbvgeb_foedus_canvass_nominalization_versal!();
+macro_rules! rbvgeb_foedus_canvass_nominalization_lettrine { () => { "Canvassing" }; }
+pub(crate) use rbvgeb_foedus_canvass_nominalization_lettrine;
+pub const RBVGEB_FOEDUS_CANVASS_NOMINALIZATION_LETTRINE: &str = rbvgeb_foedus_canvass_nominalization_lettrine!();
+macro_rules! rbvgeb_foedus_descry_base { () => { "descry" }; }
+pub(crate) use rbvgeb_foedus_descry_base;
+pub const RBVGEB_FOEDUS_DESCRY_BASE: &str = rbvgeb_foedus_descry_base!();
+macro_rules! rbvgeb_foedus_descry_base_versal { () => { "DESCRY" }; }
+pub(crate) use rbvgeb_foedus_descry_base_versal;
+pub const RBVGEB_FOEDUS_DESCRY_BASE_VERSAL: &str = rbvgeb_foedus_descry_base_versal!();
+macro_rules! rbvgeb_foedus_descry_base_lettrine { () => { "Descry" }; }
+pub(crate) use rbvgeb_foedus_descry_base_lettrine;
+pub const RBVGEB_FOEDUS_DESCRY_BASE_LETTRINE: &str = rbvgeb_foedus_descry_base_lettrine!();
+macro_rules! rbvgeb_foedus_descry_third_singular { () => { "descries" }; }
+pub(crate) use rbvgeb_foedus_descry_third_singular;
+pub const RBVGEB_FOEDUS_DESCRY_THIRD_SINGULAR: &str = rbvgeb_foedus_descry_third_singular!();
+macro_rules! rbvgeb_foedus_descry_third_singular_versal { () => { "DESCRIES" }; }
+pub(crate) use rbvgeb_foedus_descry_third_singular_versal;
+pub const RBVGEB_FOEDUS_DESCRY_THIRD_SINGULAR_VERSAL: &str = rbvgeb_foedus_descry_third_singular_versal!();
+macro_rules! rbvgeb_foedus_descry_third_singular_lettrine { () => { "Descries" }; }
+pub(crate) use rbvgeb_foedus_descry_third_singular_lettrine;
+pub const RBVGEB_FOEDUS_DESCRY_THIRD_SINGULAR_LETTRINE: &str = rbvgeb_foedus_descry_third_singular_lettrine!();
+macro_rules! rbvgeb_foedus_descry_past { () => { "descried" }; }
+pub(crate) use rbvgeb_foedus_descry_past;
+pub const RBVGEB_FOEDUS_DESCRY_PAST: &str = rbvgeb_foedus_descry_past!();
+macro_rules! rbvgeb_foedus_descry_past_versal { () => { "DESCRIED" }; }
+pub(crate) use rbvgeb_foedus_descry_past_versal;
+pub const RBVGEB_FOEDUS_DESCRY_PAST_VERSAL: &str = rbvgeb_foedus_descry_past_versal!();
+macro_rules! rbvgeb_foedus_descry_past_lettrine { () => { "Descried" }; }
+pub(crate) use rbvgeb_foedus_descry_past_lettrine;
+pub const RBVGEB_FOEDUS_DESCRY_PAST_LETTRINE: &str = rbvgeb_foedus_descry_past_lettrine!();
+macro_rules! rbvgeb_foedus_descry_progressive { () => { "descrying" }; }
+pub(crate) use rbvgeb_foedus_descry_progressive;
+pub const RBVGEB_FOEDUS_DESCRY_PROGRESSIVE: &str = rbvgeb_foedus_descry_progressive!();
+macro_rules! rbvgeb_foedus_descry_progressive_versal { () => { "DESCRYING" }; }
+pub(crate) use rbvgeb_foedus_descry_progressive_versal;
+pub const RBVGEB_FOEDUS_DESCRY_PROGRESSIVE_VERSAL: &str = rbvgeb_foedus_descry_progressive_versal!();
+macro_rules! rbvgeb_foedus_descry_progressive_lettrine { () => { "Descrying" }; }
+pub(crate) use rbvgeb_foedus_descry_progressive_lettrine;
+pub const RBVGEB_FOEDUS_DESCRY_PROGRESSIVE_LETTRINE: &str = rbvgeb_foedus_descry_progressive_lettrine!();
+macro_rules! rbvgeb_foedus_descry_nominalization { () => { "descrying" }; }
+pub(crate) use rbvgeb_foedus_descry_nominalization;
+pub const RBVGEB_FOEDUS_DESCRY_NOMINALIZATION: &str = rbvgeb_foedus_descry_nominalization!();
+macro_rules! rbvgeb_foedus_descry_nominalization_versal { () => { "DESCRYING" }; }
+pub(crate) use rbvgeb_foedus_descry_nominalization_versal;
+pub const RBVGEB_FOEDUS_DESCRY_NOMINALIZATION_VERSAL: &str = rbvgeb_foedus_descry_nominalization_versal!();
+macro_rules! rbvgeb_foedus_descry_nominalization_lettrine { () => { "Descrying" }; }
+pub(crate) use rbvgeb_foedus_descry_nominalization_lettrine;
+pub const RBVGEB_FOEDUS_DESCRY_NOMINALIZATION_LETTRINE: &str = rbvgeb_foedus_descry_nominalization_lettrine!();
+macro_rules! rbvgeb_foedus_instate_base { () => { "instate" }; }
+pub(crate) use rbvgeb_foedus_instate_base;
+pub const RBVGEB_FOEDUS_INSTATE_BASE: &str = rbvgeb_foedus_instate_base!();
+macro_rules! rbvgeb_foedus_instate_base_versal { () => { "INSTATE" }; }
+pub(crate) use rbvgeb_foedus_instate_base_versal;
+pub const RBVGEB_FOEDUS_INSTATE_BASE_VERSAL: &str = rbvgeb_foedus_instate_base_versal!();
+macro_rules! rbvgeb_foedus_instate_base_lettrine { () => { "Instate" }; }
+pub(crate) use rbvgeb_foedus_instate_base_lettrine;
+pub const RBVGEB_FOEDUS_INSTATE_BASE_LETTRINE: &str = rbvgeb_foedus_instate_base_lettrine!();
+macro_rules! rbvgeb_foedus_instate_third_singular { () => { "instates" }; }
+pub(crate) use rbvgeb_foedus_instate_third_singular;
+pub const RBVGEB_FOEDUS_INSTATE_THIRD_SINGULAR: &str = rbvgeb_foedus_instate_third_singular!();
+macro_rules! rbvgeb_foedus_instate_third_singular_versal { () => { "INSTATES" }; }
+pub(crate) use rbvgeb_foedus_instate_third_singular_versal;
+pub const RBVGEB_FOEDUS_INSTATE_THIRD_SINGULAR_VERSAL: &str = rbvgeb_foedus_instate_third_singular_versal!();
+macro_rules! rbvgeb_foedus_instate_third_singular_lettrine { () => { "Instates" }; }
+pub(crate) use rbvgeb_foedus_instate_third_singular_lettrine;
+pub const RBVGEB_FOEDUS_INSTATE_THIRD_SINGULAR_LETTRINE: &str = rbvgeb_foedus_instate_third_singular_lettrine!();
+macro_rules! rbvgeb_foedus_instate_past { () => { "instated" }; }
+pub(crate) use rbvgeb_foedus_instate_past;
+pub const RBVGEB_FOEDUS_INSTATE_PAST: &str = rbvgeb_foedus_instate_past!();
+macro_rules! rbvgeb_foedus_instate_past_versal { () => { "INSTATED" }; }
+pub(crate) use rbvgeb_foedus_instate_past_versal;
+pub const RBVGEB_FOEDUS_INSTATE_PAST_VERSAL: &str = rbvgeb_foedus_instate_past_versal!();
+macro_rules! rbvgeb_foedus_instate_past_lettrine { () => { "Instated" }; }
+pub(crate) use rbvgeb_foedus_instate_past_lettrine;
+pub const RBVGEB_FOEDUS_INSTATE_PAST_LETTRINE: &str = rbvgeb_foedus_instate_past_lettrine!();
+macro_rules! rbvgeb_foedus_instate_progressive { () => { "instating" }; }
+pub(crate) use rbvgeb_foedus_instate_progressive;
+pub const RBVGEB_FOEDUS_INSTATE_PROGRESSIVE: &str = rbvgeb_foedus_instate_progressive!();
+macro_rules! rbvgeb_foedus_instate_progressive_versal { () => { "INSTATING" }; }
+pub(crate) use rbvgeb_foedus_instate_progressive_versal;
+pub const RBVGEB_FOEDUS_INSTATE_PROGRESSIVE_VERSAL: &str = rbvgeb_foedus_instate_progressive_versal!();
+macro_rules! rbvgeb_foedus_instate_progressive_lettrine { () => { "Instating" }; }
+pub(crate) use rbvgeb_foedus_instate_progressive_lettrine;
+pub const RBVGEB_FOEDUS_INSTATE_PROGRESSIVE_LETTRINE: &str = rbvgeb_foedus_instate_progressive_lettrine!();
+macro_rules! rbvgeb_foedus_instate_nominalization { () => { "instatement" }; }
+pub(crate) use rbvgeb_foedus_instate_nominalization;
+pub const RBVGEB_FOEDUS_INSTATE_NOMINALIZATION: &str = rbvgeb_foedus_instate_nominalization!();
+macro_rules! rbvgeb_foedus_instate_nominalization_versal { () => { "INSTATEMENT" }; }
+pub(crate) use rbvgeb_foedus_instate_nominalization_versal;
+pub const RBVGEB_FOEDUS_INSTATE_NOMINALIZATION_VERSAL: &str = rbvgeb_foedus_instate_nominalization_versal!();
+macro_rules! rbvgeb_foedus_instate_nominalization_lettrine { () => { "Instatement" }; }
+pub(crate) use rbvgeb_foedus_instate_nominalization_lettrine;
+pub const RBVGEB_FOEDUS_INSTATE_NOMINALIZATION_LETTRINE: &str = rbvgeb_foedus_instate_nominalization_lettrine!();
+macro_rules! rbvgeb_governor_gird_base { () => { "gird" }; }
+pub(crate) use rbvgeb_governor_gird_base;
+pub const RBVGEB_GOVERNOR_GIRD_BASE: &str = rbvgeb_governor_gird_base!();
+macro_rules! rbvgeb_governor_gird_base_versal { () => { "GIRD" }; }
+pub(crate) use rbvgeb_governor_gird_base_versal;
+pub const RBVGEB_GOVERNOR_GIRD_BASE_VERSAL: &str = rbvgeb_governor_gird_base_versal!();
+macro_rules! rbvgeb_governor_gird_base_lettrine { () => { "Gird" }; }
+pub(crate) use rbvgeb_governor_gird_base_lettrine;
+pub const RBVGEB_GOVERNOR_GIRD_BASE_LETTRINE: &str = rbvgeb_governor_gird_base_lettrine!();
+macro_rules! rbvgeb_governor_gird_third_singular { () => { "girds" }; }
+pub(crate) use rbvgeb_governor_gird_third_singular;
+pub const RBVGEB_GOVERNOR_GIRD_THIRD_SINGULAR: &str = rbvgeb_governor_gird_third_singular!();
+macro_rules! rbvgeb_governor_gird_third_singular_versal { () => { "GIRDS" }; }
+pub(crate) use rbvgeb_governor_gird_third_singular_versal;
+pub const RBVGEB_GOVERNOR_GIRD_THIRD_SINGULAR_VERSAL: &str = rbvgeb_governor_gird_third_singular_versal!();
+macro_rules! rbvgeb_governor_gird_third_singular_lettrine { () => { "Girds" }; }
+pub(crate) use rbvgeb_governor_gird_third_singular_lettrine;
+pub const RBVGEB_GOVERNOR_GIRD_THIRD_SINGULAR_LETTRINE: &str = rbvgeb_governor_gird_third_singular_lettrine!();
+macro_rules! rbvgeb_governor_gird_past { () => { "girded" }; }
+pub(crate) use rbvgeb_governor_gird_past;
+pub const RBVGEB_GOVERNOR_GIRD_PAST: &str = rbvgeb_governor_gird_past!();
+macro_rules! rbvgeb_governor_gird_past_versal { () => { "GIRDED" }; }
+pub(crate) use rbvgeb_governor_gird_past_versal;
+pub const RBVGEB_GOVERNOR_GIRD_PAST_VERSAL: &str = rbvgeb_governor_gird_past_versal!();
+macro_rules! rbvgeb_governor_gird_past_lettrine { () => { "Girded" }; }
+pub(crate) use rbvgeb_governor_gird_past_lettrine;
+pub const RBVGEB_GOVERNOR_GIRD_PAST_LETTRINE: &str = rbvgeb_governor_gird_past_lettrine!();
+macro_rules! rbvgeb_governor_gird_progressive { () => { "girding" }; }
+pub(crate) use rbvgeb_governor_gird_progressive;
+pub const RBVGEB_GOVERNOR_GIRD_PROGRESSIVE: &str = rbvgeb_governor_gird_progressive!();
+macro_rules! rbvgeb_governor_gird_progressive_versal { () => { "GIRDING" }; }
+pub(crate) use rbvgeb_governor_gird_progressive_versal;
+pub const RBVGEB_GOVERNOR_GIRD_PROGRESSIVE_VERSAL: &str = rbvgeb_governor_gird_progressive_versal!();
+macro_rules! rbvgeb_governor_gird_progressive_lettrine { () => { "Girding" }; }
+pub(crate) use rbvgeb_governor_gird_progressive_lettrine;
+pub const RBVGEB_GOVERNOR_GIRD_PROGRESSIVE_LETTRINE: &str = rbvgeb_governor_gird_progressive_lettrine!();
+macro_rules! rbvgeb_hallmark_tally_base { () => { "tally" }; }
+pub(crate) use rbvgeb_hallmark_tally_base;
+pub const RBVGEB_HALLMARK_TALLY_BASE: &str = rbvgeb_hallmark_tally_base!();
+macro_rules! rbvgeb_hallmark_tally_base_versal { () => { "TALLY" }; }
+pub(crate) use rbvgeb_hallmark_tally_base_versal;
+pub const RBVGEB_HALLMARK_TALLY_BASE_VERSAL: &str = rbvgeb_hallmark_tally_base_versal!();
+macro_rules! rbvgeb_hallmark_tally_base_lettrine { () => { "Tally" }; }
+pub(crate) use rbvgeb_hallmark_tally_base_lettrine;
+pub const RBVGEB_HALLMARK_TALLY_BASE_LETTRINE: &str = rbvgeb_hallmark_tally_base_lettrine!();
+macro_rules! rbvgeb_hallmark_tally_third_singular { () => { "tallies" }; }
+pub(crate) use rbvgeb_hallmark_tally_third_singular;
+pub const RBVGEB_HALLMARK_TALLY_THIRD_SINGULAR: &str = rbvgeb_hallmark_tally_third_singular!();
+macro_rules! rbvgeb_hallmark_tally_third_singular_versal { () => { "TALLIES" }; }
+pub(crate) use rbvgeb_hallmark_tally_third_singular_versal;
+pub const RBVGEB_HALLMARK_TALLY_THIRD_SINGULAR_VERSAL: &str = rbvgeb_hallmark_tally_third_singular_versal!();
+macro_rules! rbvgeb_hallmark_tally_third_singular_lettrine { () => { "Tallies" }; }
+pub(crate) use rbvgeb_hallmark_tally_third_singular_lettrine;
+pub const RBVGEB_HALLMARK_TALLY_THIRD_SINGULAR_LETTRINE: &str = rbvgeb_hallmark_tally_third_singular_lettrine!();
+macro_rules! rbvgeb_hallmark_tally_past { () => { "tallied" }; }
+pub(crate) use rbvgeb_hallmark_tally_past;
+pub const RBVGEB_HALLMARK_TALLY_PAST: &str = rbvgeb_hallmark_tally_past!();
+macro_rules! rbvgeb_hallmark_tally_past_versal { () => { "TALLIED" }; }
+pub(crate) use rbvgeb_hallmark_tally_past_versal;
+pub const RBVGEB_HALLMARK_TALLY_PAST_VERSAL: &str = rbvgeb_hallmark_tally_past_versal!();
+macro_rules! rbvgeb_hallmark_tally_past_lettrine { () => { "Tallied" }; }
+pub(crate) use rbvgeb_hallmark_tally_past_lettrine;
+pub const RBVGEB_HALLMARK_TALLY_PAST_LETTRINE: &str = rbvgeb_hallmark_tally_past_lettrine!();
+macro_rules! rbvgeb_hallmark_tally_progressive { () => { "tallying" }; }
+pub(crate) use rbvgeb_hallmark_tally_progressive;
+pub const RBVGEB_HALLMARK_TALLY_PROGRESSIVE: &str = rbvgeb_hallmark_tally_progressive!();
+macro_rules! rbvgeb_hallmark_tally_progressive_versal { () => { "TALLYING" }; }
+pub(crate) use rbvgeb_hallmark_tally_progressive_versal;
+pub const RBVGEB_HALLMARK_TALLY_PROGRESSIVE_VERSAL: &str = rbvgeb_hallmark_tally_progressive_versal!();
+macro_rules! rbvgeb_hallmark_tally_progressive_lettrine { () => { "Tallying" }; }
+pub(crate) use rbvgeb_hallmark_tally_progressive_lettrine;
+pub const RBVGEB_HALLMARK_TALLY_PROGRESSIVE_LETTRINE: &str = rbvgeb_hallmark_tally_progressive_lettrine!();
+macro_rules! rbvgeb_hallmark_tally_nominalization { () => { "tally" }; }
+pub(crate) use rbvgeb_hallmark_tally_nominalization;
+pub const RBVGEB_HALLMARK_TALLY_NOMINALIZATION: &str = rbvgeb_hallmark_tally_nominalization!();
+macro_rules! rbvgeb_hallmark_tally_nominalization_versal { () => { "TALLY" }; }
+pub(crate) use rbvgeb_hallmark_tally_nominalization_versal;
+pub const RBVGEB_HALLMARK_TALLY_NOMINALIZATION_VERSAL: &str = rbvgeb_hallmark_tally_nominalization_versal!();
+macro_rules! rbvgeb_hallmark_tally_nominalization_lettrine { () => { "Tally" }; }
+pub(crate) use rbvgeb_hallmark_tally_nominalization_lettrine;
+pub const RBVGEB_HALLMARK_TALLY_NOMINALIZATION_LETTRINE: &str = rbvgeb_hallmark_tally_nominalization_lettrine!();
+macro_rules! rbvgeb_image_rekon_base { () => { "rekon" }; }
+pub(crate) use rbvgeb_image_rekon_base;
+pub const RBVGEB_IMAGE_REKON_BASE: &str = rbvgeb_image_rekon_base!();
+macro_rules! rbvgeb_image_rekon_base_versal { () => { "REKON" }; }
+pub(crate) use rbvgeb_image_rekon_base_versal;
+pub const RBVGEB_IMAGE_REKON_BASE_VERSAL: &str = rbvgeb_image_rekon_base_versal!();
+macro_rules! rbvgeb_image_rekon_base_lettrine { () => { "Rekon" }; }
+pub(crate) use rbvgeb_image_rekon_base_lettrine;
+pub const RBVGEB_IMAGE_REKON_BASE_LETTRINE: &str = rbvgeb_image_rekon_base_lettrine!();
+macro_rules! rbvgeb_image_rekon_third_singular { () => { "rekons" }; }
+pub(crate) use rbvgeb_image_rekon_third_singular;
+pub const RBVGEB_IMAGE_REKON_THIRD_SINGULAR: &str = rbvgeb_image_rekon_third_singular!();
+macro_rules! rbvgeb_image_rekon_third_singular_versal { () => { "REKONS" }; }
+pub(crate) use rbvgeb_image_rekon_third_singular_versal;
+pub const RBVGEB_IMAGE_REKON_THIRD_SINGULAR_VERSAL: &str = rbvgeb_image_rekon_third_singular_versal!();
+macro_rules! rbvgeb_image_rekon_third_singular_lettrine { () => { "Rekons" }; }
+pub(crate) use rbvgeb_image_rekon_third_singular_lettrine;
+pub const RBVGEB_IMAGE_REKON_THIRD_SINGULAR_LETTRINE: &str = rbvgeb_image_rekon_third_singular_lettrine!();
+macro_rules! rbvgeb_image_rekon_past { () => { "rekoned" }; }
+pub(crate) use rbvgeb_image_rekon_past;
+pub const RBVGEB_IMAGE_REKON_PAST: &str = rbvgeb_image_rekon_past!();
+macro_rules! rbvgeb_image_rekon_past_versal { () => { "REKONED" }; }
+pub(crate) use rbvgeb_image_rekon_past_versal;
+pub const RBVGEB_IMAGE_REKON_PAST_VERSAL: &str = rbvgeb_image_rekon_past_versal!();
+macro_rules! rbvgeb_image_rekon_past_lettrine { () => { "Rekoned" }; }
+pub(crate) use rbvgeb_image_rekon_past_lettrine;
+pub const RBVGEB_IMAGE_REKON_PAST_LETTRINE: &str = rbvgeb_image_rekon_past_lettrine!();
+macro_rules! rbvgeb_image_rekon_progressive { () => { "rekoning" }; }
+pub(crate) use rbvgeb_image_rekon_progressive;
+pub const RBVGEB_IMAGE_REKON_PROGRESSIVE: &str = rbvgeb_image_rekon_progressive!();
+macro_rules! rbvgeb_image_rekon_progressive_versal { () => { "REKONING" }; }
+pub(crate) use rbvgeb_image_rekon_progressive_versal;
+pub const RBVGEB_IMAGE_REKON_PROGRESSIVE_VERSAL: &str = rbvgeb_image_rekon_progressive_versal!();
+macro_rules! rbvgeb_image_rekon_progressive_lettrine { () => { "Rekoning" }; }
+pub(crate) use rbvgeb_image_rekon_progressive_lettrine;
+pub const RBVGEB_IMAGE_REKON_PROGRESSIVE_LETTRINE: &str = rbvgeb_image_rekon_progressive_lettrine!();
+macro_rules! rbvgeb_image_rekon_nominalization { () => { "rekoning" }; }
+pub(crate) use rbvgeb_image_rekon_nominalization;
+pub const RBVGEB_IMAGE_REKON_NOMINALIZATION: &str = rbvgeb_image_rekon_nominalization!();
+macro_rules! rbvgeb_image_rekon_nominalization_versal { () => { "REKONING" }; }
+pub(crate) use rbvgeb_image_rekon_nominalization_versal;
+pub const RBVGEB_IMAGE_REKON_NOMINALIZATION_VERSAL: &str = rbvgeb_image_rekon_nominalization_versal!();
+macro_rules! rbvgeb_image_rekon_nominalization_lettrine { () => { "Rekoning" }; }
+pub(crate) use rbvgeb_image_rekon_nominalization_lettrine;
+pub const RBVGEB_IMAGE_REKON_NOMINALIZATION_LETTRINE: &str = rbvgeb_image_rekon_nominalization_lettrine!();
+macro_rules! rbvgeb_lode_augur_base { () => { "augur" }; }
+pub(crate) use rbvgeb_lode_augur_base;
+pub const RBVGEB_LODE_AUGUR_BASE: &str = rbvgeb_lode_augur_base!();
+macro_rules! rbvgeb_lode_augur_base_versal { () => { "AUGUR" }; }
+pub(crate) use rbvgeb_lode_augur_base_versal;
+pub const RBVGEB_LODE_AUGUR_BASE_VERSAL: &str = rbvgeb_lode_augur_base_versal!();
+macro_rules! rbvgeb_lode_augur_base_lettrine { () => { "Augur" }; }
+pub(crate) use rbvgeb_lode_augur_base_lettrine;
+pub const RBVGEB_LODE_AUGUR_BASE_LETTRINE: &str = rbvgeb_lode_augur_base_lettrine!();
+macro_rules! rbvgeb_lode_augur_third_singular { () => { "augurs" }; }
+pub(crate) use rbvgeb_lode_augur_third_singular;
+pub const RBVGEB_LODE_AUGUR_THIRD_SINGULAR: &str = rbvgeb_lode_augur_third_singular!();
+macro_rules! rbvgeb_lode_augur_third_singular_versal { () => { "AUGURS" }; }
+pub(crate) use rbvgeb_lode_augur_third_singular_versal;
+pub const RBVGEB_LODE_AUGUR_THIRD_SINGULAR_VERSAL: &str = rbvgeb_lode_augur_third_singular_versal!();
+macro_rules! rbvgeb_lode_augur_third_singular_lettrine { () => { "Augurs" }; }
+pub(crate) use rbvgeb_lode_augur_third_singular_lettrine;
+pub const RBVGEB_LODE_AUGUR_THIRD_SINGULAR_LETTRINE: &str = rbvgeb_lode_augur_third_singular_lettrine!();
+macro_rules! rbvgeb_lode_augur_past { () => { "augured" }; }
+pub(crate) use rbvgeb_lode_augur_past;
+pub const RBVGEB_LODE_AUGUR_PAST: &str = rbvgeb_lode_augur_past!();
+macro_rules! rbvgeb_lode_augur_past_versal { () => { "AUGURED" }; }
+pub(crate) use rbvgeb_lode_augur_past_versal;
+pub const RBVGEB_LODE_AUGUR_PAST_VERSAL: &str = rbvgeb_lode_augur_past_versal!();
+macro_rules! rbvgeb_lode_augur_past_lettrine { () => { "Augured" }; }
+pub(crate) use rbvgeb_lode_augur_past_lettrine;
+pub const RBVGEB_LODE_AUGUR_PAST_LETTRINE: &str = rbvgeb_lode_augur_past_lettrine!();
+macro_rules! rbvgeb_lode_augur_progressive { () => { "auguring" }; }
+pub(crate) use rbvgeb_lode_augur_progressive;
+pub const RBVGEB_LODE_AUGUR_PROGRESSIVE: &str = rbvgeb_lode_augur_progressive!();
+macro_rules! rbvgeb_lode_augur_progressive_versal { () => { "AUGURING" }; }
+pub(crate) use rbvgeb_lode_augur_progressive_versal;
+pub const RBVGEB_LODE_AUGUR_PROGRESSIVE_VERSAL: &str = rbvgeb_lode_augur_progressive_versal!();
+macro_rules! rbvgeb_lode_augur_progressive_lettrine { () => { "Auguring" }; }
+pub(crate) use rbvgeb_lode_augur_progressive_lettrine;
+pub const RBVGEB_LODE_AUGUR_PROGRESSIVE_LETTRINE: &str = rbvgeb_lode_augur_progressive_lettrine!();
+macro_rules! rbvgeb_lode_augur_nominalization { () => { "augury" }; }
+pub(crate) use rbvgeb_lode_augur_nominalization;
+pub const RBVGEB_LODE_AUGUR_NOMINALIZATION: &str = rbvgeb_lode_augur_nominalization!();
+macro_rules! rbvgeb_lode_augur_nominalization_versal { () => { "AUGURY" }; }
+pub(crate) use rbvgeb_lode_augur_nominalization_versal;
+pub const RBVGEB_LODE_AUGUR_NOMINALIZATION_VERSAL: &str = rbvgeb_lode_augur_nominalization_versal!();
+macro_rules! rbvgeb_lode_augur_nominalization_lettrine { () => { "Augury" }; }
+pub(crate) use rbvgeb_lode_augur_nominalization_lettrine;
+pub const RBVGEB_LODE_AUGUR_NOMINALIZATION_LETTRINE: &str = rbvgeb_lode_augur_nominalization_lettrine!();
+macro_rules! rbvgeb_lode_banish_base { () => { "banish" }; }
+pub(crate) use rbvgeb_lode_banish_base;
+pub const RBVGEB_LODE_BANISH_BASE: &str = rbvgeb_lode_banish_base!();
+macro_rules! rbvgeb_lode_banish_base_versal { () => { "BANISH" }; }
+pub(crate) use rbvgeb_lode_banish_base_versal;
+pub const RBVGEB_LODE_BANISH_BASE_VERSAL: &str = rbvgeb_lode_banish_base_versal!();
+macro_rules! rbvgeb_lode_banish_base_lettrine { () => { "Banish" }; }
+pub(crate) use rbvgeb_lode_banish_base_lettrine;
+pub const RBVGEB_LODE_BANISH_BASE_LETTRINE: &str = rbvgeb_lode_banish_base_lettrine!();
+macro_rules! rbvgeb_lode_banish_third_singular { () => { "banishes" }; }
+pub(crate) use rbvgeb_lode_banish_third_singular;
+pub const RBVGEB_LODE_BANISH_THIRD_SINGULAR: &str = rbvgeb_lode_banish_third_singular!();
+macro_rules! rbvgeb_lode_banish_third_singular_versal { () => { "BANISHES" }; }
+pub(crate) use rbvgeb_lode_banish_third_singular_versal;
+pub const RBVGEB_LODE_BANISH_THIRD_SINGULAR_VERSAL: &str = rbvgeb_lode_banish_third_singular_versal!();
+macro_rules! rbvgeb_lode_banish_third_singular_lettrine { () => { "Banishes" }; }
+pub(crate) use rbvgeb_lode_banish_third_singular_lettrine;
+pub const RBVGEB_LODE_BANISH_THIRD_SINGULAR_LETTRINE: &str = rbvgeb_lode_banish_third_singular_lettrine!();
+macro_rules! rbvgeb_lode_banish_past { () => { "banished" }; }
+pub(crate) use rbvgeb_lode_banish_past;
+pub const RBVGEB_LODE_BANISH_PAST: &str = rbvgeb_lode_banish_past!();
+macro_rules! rbvgeb_lode_banish_past_versal { () => { "BANISHED" }; }
+pub(crate) use rbvgeb_lode_banish_past_versal;
+pub const RBVGEB_LODE_BANISH_PAST_VERSAL: &str = rbvgeb_lode_banish_past_versal!();
+macro_rules! rbvgeb_lode_banish_past_lettrine { () => { "Banished" }; }
+pub(crate) use rbvgeb_lode_banish_past_lettrine;
+pub const RBVGEB_LODE_BANISH_PAST_LETTRINE: &str = rbvgeb_lode_banish_past_lettrine!();
+macro_rules! rbvgeb_lode_banish_progressive { () => { "banishing" }; }
+pub(crate) use rbvgeb_lode_banish_progressive;
+pub const RBVGEB_LODE_BANISH_PROGRESSIVE: &str = rbvgeb_lode_banish_progressive!();
+macro_rules! rbvgeb_lode_banish_progressive_versal { () => { "BANISHING" }; }
+pub(crate) use rbvgeb_lode_banish_progressive_versal;
+pub const RBVGEB_LODE_BANISH_PROGRESSIVE_VERSAL: &str = rbvgeb_lode_banish_progressive_versal!();
+macro_rules! rbvgeb_lode_banish_progressive_lettrine { () => { "Banishing" }; }
+pub(crate) use rbvgeb_lode_banish_progressive_lettrine;
+pub const RBVGEB_LODE_BANISH_PROGRESSIVE_LETTRINE: &str = rbvgeb_lode_banish_progressive_lettrine!();
+macro_rules! rbvgeb_lode_banish_nominalization { () => { "banishment" }; }
+pub(crate) use rbvgeb_lode_banish_nominalization;
+pub const RBVGEB_LODE_BANISH_NOMINALIZATION: &str = rbvgeb_lode_banish_nominalization!();
+macro_rules! rbvgeb_lode_banish_nominalization_versal { () => { "BANISHMENT" }; }
+pub(crate) use rbvgeb_lode_banish_nominalization_versal;
+pub const RBVGEB_LODE_BANISH_NOMINALIZATION_VERSAL: &str = rbvgeb_lode_banish_nominalization_versal!();
+macro_rules! rbvgeb_lode_banish_nominalization_lettrine { () => { "Banishment" }; }
+pub(crate) use rbvgeb_lode_banish_nominalization_lettrine;
+pub const RBVGEB_LODE_BANISH_NOMINALIZATION_LETTRINE: &str = rbvgeb_lode_banish_nominalization_lettrine!();
+macro_rules! rbvgeb_lode_conclave_base { () => { "conclave" }; }
+pub(crate) use rbvgeb_lode_conclave_base;
+pub const RBVGEB_LODE_CONCLAVE_BASE: &str = rbvgeb_lode_conclave_base!();
+macro_rules! rbvgeb_lode_conclave_base_versal { () => { "CONCLAVE" }; }
+pub(crate) use rbvgeb_lode_conclave_base_versal;
+pub const RBVGEB_LODE_CONCLAVE_BASE_VERSAL: &str = rbvgeb_lode_conclave_base_versal!();
+macro_rules! rbvgeb_lode_conclave_base_lettrine { () => { "Conclave" }; }
+pub(crate) use rbvgeb_lode_conclave_base_lettrine;
+pub const RBVGEB_LODE_CONCLAVE_BASE_LETTRINE: &str = rbvgeb_lode_conclave_base_lettrine!();
+macro_rules! rbvgeb_lode_conclave_third_singular { () => { "conclaves" }; }
+pub(crate) use rbvgeb_lode_conclave_third_singular;
+pub const RBVGEB_LODE_CONCLAVE_THIRD_SINGULAR: &str = rbvgeb_lode_conclave_third_singular!();
+macro_rules! rbvgeb_lode_conclave_third_singular_versal { () => { "CONCLAVES" }; }
+pub(crate) use rbvgeb_lode_conclave_third_singular_versal;
+pub const RBVGEB_LODE_CONCLAVE_THIRD_SINGULAR_VERSAL: &str = rbvgeb_lode_conclave_third_singular_versal!();
+macro_rules! rbvgeb_lode_conclave_third_singular_lettrine { () => { "Conclaves" }; }
+pub(crate) use rbvgeb_lode_conclave_third_singular_lettrine;
+pub const RBVGEB_LODE_CONCLAVE_THIRD_SINGULAR_LETTRINE: &str = rbvgeb_lode_conclave_third_singular_lettrine!();
+macro_rules! rbvgeb_lode_conclave_past { () => { "conclaved" }; }
+pub(crate) use rbvgeb_lode_conclave_past;
+pub const RBVGEB_LODE_CONCLAVE_PAST: &str = rbvgeb_lode_conclave_past!();
+macro_rules! rbvgeb_lode_conclave_past_versal { () => { "CONCLAVED" }; }
+pub(crate) use rbvgeb_lode_conclave_past_versal;
+pub const RBVGEB_LODE_CONCLAVE_PAST_VERSAL: &str = rbvgeb_lode_conclave_past_versal!();
+macro_rules! rbvgeb_lode_conclave_past_lettrine { () => { "Conclaved" }; }
+pub(crate) use rbvgeb_lode_conclave_past_lettrine;
+pub const RBVGEB_LODE_CONCLAVE_PAST_LETTRINE: &str = rbvgeb_lode_conclave_past_lettrine!();
+macro_rules! rbvgeb_lode_conclave_progressive { () => { "conclaving" }; }
+pub(crate) use rbvgeb_lode_conclave_progressive;
+pub const RBVGEB_LODE_CONCLAVE_PROGRESSIVE: &str = rbvgeb_lode_conclave_progressive!();
+macro_rules! rbvgeb_lode_conclave_progressive_versal { () => { "CONCLAVING" }; }
+pub(crate) use rbvgeb_lode_conclave_progressive_versal;
+pub const RBVGEB_LODE_CONCLAVE_PROGRESSIVE_VERSAL: &str = rbvgeb_lode_conclave_progressive_versal!();
+macro_rules! rbvgeb_lode_conclave_progressive_lettrine { () => { "Conclaving" }; }
+pub(crate) use rbvgeb_lode_conclave_progressive_lettrine;
+pub const RBVGEB_LODE_CONCLAVE_PROGRESSIVE_LETTRINE: &str = rbvgeb_lode_conclave_progressive_lettrine!();
+macro_rules! rbvgeb_lode_conclave_nominalization { () => { "conclave" }; }
+pub(crate) use rbvgeb_lode_conclave_nominalization;
+pub const RBVGEB_LODE_CONCLAVE_NOMINALIZATION: &str = rbvgeb_lode_conclave_nominalization!();
+macro_rules! rbvgeb_lode_conclave_nominalization_versal { () => { "CONCLAVE" }; }
+pub(crate) use rbvgeb_lode_conclave_nominalization_versal;
+pub const RBVGEB_LODE_CONCLAVE_NOMINALIZATION_VERSAL: &str = rbvgeb_lode_conclave_nominalization_versal!();
+macro_rules! rbvgeb_lode_conclave_nominalization_lettrine { () => { "Conclave" }; }
+pub(crate) use rbvgeb_lode_conclave_nominalization_lettrine;
+pub const RBVGEB_LODE_CONCLAVE_NOMINALIZATION_LETTRINE: &str = rbvgeb_lode_conclave_nominalization_lettrine!();
+macro_rules! rbvgeb_lode_divine_base { () => { "divine" }; }
+pub(crate) use rbvgeb_lode_divine_base;
+pub const RBVGEB_LODE_DIVINE_BASE: &str = rbvgeb_lode_divine_base!();
+macro_rules! rbvgeb_lode_divine_base_versal { () => { "DIVINE" }; }
+pub(crate) use rbvgeb_lode_divine_base_versal;
+pub const RBVGEB_LODE_DIVINE_BASE_VERSAL: &str = rbvgeb_lode_divine_base_versal!();
+macro_rules! rbvgeb_lode_divine_base_lettrine { () => { "Divine" }; }
+pub(crate) use rbvgeb_lode_divine_base_lettrine;
+pub const RBVGEB_LODE_DIVINE_BASE_LETTRINE: &str = rbvgeb_lode_divine_base_lettrine!();
+macro_rules! rbvgeb_lode_divine_third_singular { () => { "divines" }; }
+pub(crate) use rbvgeb_lode_divine_third_singular;
+pub const RBVGEB_LODE_DIVINE_THIRD_SINGULAR: &str = rbvgeb_lode_divine_third_singular!();
+macro_rules! rbvgeb_lode_divine_third_singular_versal { () => { "DIVINES" }; }
+pub(crate) use rbvgeb_lode_divine_third_singular_versal;
+pub const RBVGEB_LODE_DIVINE_THIRD_SINGULAR_VERSAL: &str = rbvgeb_lode_divine_third_singular_versal!();
+macro_rules! rbvgeb_lode_divine_third_singular_lettrine { () => { "Divines" }; }
+pub(crate) use rbvgeb_lode_divine_third_singular_lettrine;
+pub const RBVGEB_LODE_DIVINE_THIRD_SINGULAR_LETTRINE: &str = rbvgeb_lode_divine_third_singular_lettrine!();
+macro_rules! rbvgeb_lode_divine_past { () => { "divined" }; }
+pub(crate) use rbvgeb_lode_divine_past;
+pub const RBVGEB_LODE_DIVINE_PAST: &str = rbvgeb_lode_divine_past!();
+macro_rules! rbvgeb_lode_divine_past_versal { () => { "DIVINED" }; }
+pub(crate) use rbvgeb_lode_divine_past_versal;
+pub const RBVGEB_LODE_DIVINE_PAST_VERSAL: &str = rbvgeb_lode_divine_past_versal!();
+macro_rules! rbvgeb_lode_divine_past_lettrine { () => { "Divined" }; }
+pub(crate) use rbvgeb_lode_divine_past_lettrine;
+pub const RBVGEB_LODE_DIVINE_PAST_LETTRINE: &str = rbvgeb_lode_divine_past_lettrine!();
+macro_rules! rbvgeb_lode_divine_progressive { () => { "divining" }; }
+pub(crate) use rbvgeb_lode_divine_progressive;
+pub const RBVGEB_LODE_DIVINE_PROGRESSIVE: &str = rbvgeb_lode_divine_progressive!();
+macro_rules! rbvgeb_lode_divine_progressive_versal { () => { "DIVINING" }; }
+pub(crate) use rbvgeb_lode_divine_progressive_versal;
+pub const RBVGEB_LODE_DIVINE_PROGRESSIVE_VERSAL: &str = rbvgeb_lode_divine_progressive_versal!();
+macro_rules! rbvgeb_lode_divine_progressive_lettrine { () => { "Divining" }; }
+pub(crate) use rbvgeb_lode_divine_progressive_lettrine;
+pub const RBVGEB_LODE_DIVINE_PROGRESSIVE_LETTRINE: &str = rbvgeb_lode_divine_progressive_lettrine!();
+macro_rules! rbvgeb_lode_divine_nominalization { () => { "divination" }; }
+pub(crate) use rbvgeb_lode_divine_nominalization;
+pub const RBVGEB_LODE_DIVINE_NOMINALIZATION: &str = rbvgeb_lode_divine_nominalization!();
+macro_rules! rbvgeb_lode_divine_nominalization_versal { () => { "DIVINATION" }; }
+pub(crate) use rbvgeb_lode_divine_nominalization_versal;
+pub const RBVGEB_LODE_DIVINE_NOMINALIZATION_VERSAL: &str = rbvgeb_lode_divine_nominalization_versal!();
+macro_rules! rbvgeb_lode_divine_nominalization_lettrine { () => { "Divination" }; }
+pub(crate) use rbvgeb_lode_divine_nominalization_lettrine;
+pub const RBVGEB_LODE_DIVINE_NOMINALIZATION_LETTRINE: &str = rbvgeb_lode_divine_nominalization_lettrine!();
+macro_rules! rbvgeb_lode_ensconce_base { () => { "ensconce" }; }
+pub(crate) use rbvgeb_lode_ensconce_base;
+pub const RBVGEB_LODE_ENSCONCE_BASE: &str = rbvgeb_lode_ensconce_base!();
+macro_rules! rbvgeb_lode_ensconce_base_versal { () => { "ENSCONCE" }; }
+pub(crate) use rbvgeb_lode_ensconce_base_versal;
+pub const RBVGEB_LODE_ENSCONCE_BASE_VERSAL: &str = rbvgeb_lode_ensconce_base_versal!();
+macro_rules! rbvgeb_lode_ensconce_base_lettrine { () => { "Ensconce" }; }
+pub(crate) use rbvgeb_lode_ensconce_base_lettrine;
+pub const RBVGEB_LODE_ENSCONCE_BASE_LETTRINE: &str = rbvgeb_lode_ensconce_base_lettrine!();
+macro_rules! rbvgeb_lode_ensconce_third_singular { () => { "ensconces" }; }
+pub(crate) use rbvgeb_lode_ensconce_third_singular;
+pub const RBVGEB_LODE_ENSCONCE_THIRD_SINGULAR: &str = rbvgeb_lode_ensconce_third_singular!();
+macro_rules! rbvgeb_lode_ensconce_third_singular_versal { () => { "ENSCONCES" }; }
+pub(crate) use rbvgeb_lode_ensconce_third_singular_versal;
+pub const RBVGEB_LODE_ENSCONCE_THIRD_SINGULAR_VERSAL: &str = rbvgeb_lode_ensconce_third_singular_versal!();
+macro_rules! rbvgeb_lode_ensconce_third_singular_lettrine { () => { "Ensconces" }; }
+pub(crate) use rbvgeb_lode_ensconce_third_singular_lettrine;
+pub const RBVGEB_LODE_ENSCONCE_THIRD_SINGULAR_LETTRINE: &str = rbvgeb_lode_ensconce_third_singular_lettrine!();
+macro_rules! rbvgeb_lode_ensconce_past { () => { "ensconced" }; }
+pub(crate) use rbvgeb_lode_ensconce_past;
+pub const RBVGEB_LODE_ENSCONCE_PAST: &str = rbvgeb_lode_ensconce_past!();
+macro_rules! rbvgeb_lode_ensconce_past_versal { () => { "ENSCONCED" }; }
+pub(crate) use rbvgeb_lode_ensconce_past_versal;
+pub const RBVGEB_LODE_ENSCONCE_PAST_VERSAL: &str = rbvgeb_lode_ensconce_past_versal!();
+macro_rules! rbvgeb_lode_ensconce_past_lettrine { () => { "Ensconced" }; }
+pub(crate) use rbvgeb_lode_ensconce_past_lettrine;
+pub const RBVGEB_LODE_ENSCONCE_PAST_LETTRINE: &str = rbvgeb_lode_ensconce_past_lettrine!();
+macro_rules! rbvgeb_lode_ensconce_progressive { () => { "ensconcing" }; }
+pub(crate) use rbvgeb_lode_ensconce_progressive;
+pub const RBVGEB_LODE_ENSCONCE_PROGRESSIVE: &str = rbvgeb_lode_ensconce_progressive!();
+macro_rules! rbvgeb_lode_ensconce_progressive_versal { () => { "ENSCONCING" }; }
+pub(crate) use rbvgeb_lode_ensconce_progressive_versal;
+pub const RBVGEB_LODE_ENSCONCE_PROGRESSIVE_VERSAL: &str = rbvgeb_lode_ensconce_progressive_versal!();
+macro_rules! rbvgeb_lode_ensconce_progressive_lettrine { () => { "Ensconcing" }; }
+pub(crate) use rbvgeb_lode_ensconce_progressive_lettrine;
+pub const RBVGEB_LODE_ENSCONCE_PROGRESSIVE_LETTRINE: &str = rbvgeb_lode_ensconce_progressive_lettrine!();
+macro_rules! rbvgeb_lode_ensconce_nominalization { () => { "ensconcing" }; }
+pub(crate) use rbvgeb_lode_ensconce_nominalization;
+pub const RBVGEB_LODE_ENSCONCE_NOMINALIZATION: &str = rbvgeb_lode_ensconce_nominalization!();
+macro_rules! rbvgeb_lode_ensconce_nominalization_versal { () => { "ENSCONCING" }; }
+pub(crate) use rbvgeb_lode_ensconce_nominalization_versal;
+pub const RBVGEB_LODE_ENSCONCE_NOMINALIZATION_VERSAL: &str = rbvgeb_lode_ensconce_nominalization_versal!();
+macro_rules! rbvgeb_lode_ensconce_nominalization_lettrine { () => { "Ensconcing" }; }
+pub(crate) use rbvgeb_lode_ensconce_nominalization_lettrine;
+pub const RBVGEB_LODE_ENSCONCE_NOMINALIZATION_LETTRINE: &str = rbvgeb_lode_ensconce_nominalization_lettrine!();
+macro_rules! rbvgeb_lode_immure_base { () => { "immure" }; }
+pub(crate) use rbvgeb_lode_immure_base;
+pub const RBVGEB_LODE_IMMURE_BASE: &str = rbvgeb_lode_immure_base!();
+macro_rules! rbvgeb_lode_immure_base_versal { () => { "IMMURE" }; }
+pub(crate) use rbvgeb_lode_immure_base_versal;
+pub const RBVGEB_LODE_IMMURE_BASE_VERSAL: &str = rbvgeb_lode_immure_base_versal!();
+macro_rules! rbvgeb_lode_immure_base_lettrine { () => { "Immure" }; }
+pub(crate) use rbvgeb_lode_immure_base_lettrine;
+pub const RBVGEB_LODE_IMMURE_BASE_LETTRINE: &str = rbvgeb_lode_immure_base_lettrine!();
+macro_rules! rbvgeb_lode_immure_third_singular { () => { "immures" }; }
+pub(crate) use rbvgeb_lode_immure_third_singular;
+pub const RBVGEB_LODE_IMMURE_THIRD_SINGULAR: &str = rbvgeb_lode_immure_third_singular!();
+macro_rules! rbvgeb_lode_immure_third_singular_versal { () => { "IMMURES" }; }
+pub(crate) use rbvgeb_lode_immure_third_singular_versal;
+pub const RBVGEB_LODE_IMMURE_THIRD_SINGULAR_VERSAL: &str = rbvgeb_lode_immure_third_singular_versal!();
+macro_rules! rbvgeb_lode_immure_third_singular_lettrine { () => { "Immures" }; }
+pub(crate) use rbvgeb_lode_immure_third_singular_lettrine;
+pub const RBVGEB_LODE_IMMURE_THIRD_SINGULAR_LETTRINE: &str = rbvgeb_lode_immure_third_singular_lettrine!();
+macro_rules! rbvgeb_lode_immure_past { () => { "immured" }; }
+pub(crate) use rbvgeb_lode_immure_past;
+pub const RBVGEB_LODE_IMMURE_PAST: &str = rbvgeb_lode_immure_past!();
+macro_rules! rbvgeb_lode_immure_past_versal { () => { "IMMURED" }; }
+pub(crate) use rbvgeb_lode_immure_past_versal;
+pub const RBVGEB_LODE_IMMURE_PAST_VERSAL: &str = rbvgeb_lode_immure_past_versal!();
+macro_rules! rbvgeb_lode_immure_past_lettrine { () => { "Immured" }; }
+pub(crate) use rbvgeb_lode_immure_past_lettrine;
+pub const RBVGEB_LODE_IMMURE_PAST_LETTRINE: &str = rbvgeb_lode_immure_past_lettrine!();
+macro_rules! rbvgeb_lode_immure_progressive { () => { "immuring" }; }
+pub(crate) use rbvgeb_lode_immure_progressive;
+pub const RBVGEB_LODE_IMMURE_PROGRESSIVE: &str = rbvgeb_lode_immure_progressive!();
+macro_rules! rbvgeb_lode_immure_progressive_versal { () => { "IMMURING" }; }
+pub(crate) use rbvgeb_lode_immure_progressive_versal;
+pub const RBVGEB_LODE_IMMURE_PROGRESSIVE_VERSAL: &str = rbvgeb_lode_immure_progressive_versal!();
+macro_rules! rbvgeb_lode_immure_progressive_lettrine { () => { "Immuring" }; }
+pub(crate) use rbvgeb_lode_immure_progressive_lettrine;
+pub const RBVGEB_LODE_IMMURE_PROGRESSIVE_LETTRINE: &str = rbvgeb_lode_immure_progressive_lettrine!();
+macro_rules! rbvgeb_lode_immure_nominalization { () => { "immurement" }; }
+pub(crate) use rbvgeb_lode_immure_nominalization;
+pub const RBVGEB_LODE_IMMURE_NOMINALIZATION: &str = rbvgeb_lode_immure_nominalization!();
+macro_rules! rbvgeb_lode_immure_nominalization_versal { () => { "IMMUREMENT" }; }
+pub(crate) use rbvgeb_lode_immure_nominalization_versal;
+pub const RBVGEB_LODE_IMMURE_NOMINALIZATION_VERSAL: &str = rbvgeb_lode_immure_nominalization_versal!();
+macro_rules! rbvgeb_lode_immure_nominalization_lettrine { () => { "Immurement" }; }
+pub(crate) use rbvgeb_lode_immure_nominalization_lettrine;
+pub const RBVGEB_LODE_IMMURE_NOMINALIZATION_LETTRINE: &str = rbvgeb_lode_immure_nominalization_lettrine!();
+macro_rules! rbvgeb_lode_underpin_base { () => { "underpin" }; }
+pub(crate) use rbvgeb_lode_underpin_base;
+pub const RBVGEB_LODE_UNDERPIN_BASE: &str = rbvgeb_lode_underpin_base!();
+macro_rules! rbvgeb_lode_underpin_base_versal { () => { "UNDERPIN" }; }
+pub(crate) use rbvgeb_lode_underpin_base_versal;
+pub const RBVGEB_LODE_UNDERPIN_BASE_VERSAL: &str = rbvgeb_lode_underpin_base_versal!();
+macro_rules! rbvgeb_lode_underpin_base_lettrine { () => { "Underpin" }; }
+pub(crate) use rbvgeb_lode_underpin_base_lettrine;
+pub const RBVGEB_LODE_UNDERPIN_BASE_LETTRINE: &str = rbvgeb_lode_underpin_base_lettrine!();
+macro_rules! rbvgeb_lode_underpin_third_singular { () => { "underpins" }; }
+pub(crate) use rbvgeb_lode_underpin_third_singular;
+pub const RBVGEB_LODE_UNDERPIN_THIRD_SINGULAR: &str = rbvgeb_lode_underpin_third_singular!();
+macro_rules! rbvgeb_lode_underpin_third_singular_versal { () => { "UNDERPINS" }; }
+pub(crate) use rbvgeb_lode_underpin_third_singular_versal;
+pub const RBVGEB_LODE_UNDERPIN_THIRD_SINGULAR_VERSAL: &str = rbvgeb_lode_underpin_third_singular_versal!();
+macro_rules! rbvgeb_lode_underpin_third_singular_lettrine { () => { "Underpins" }; }
+pub(crate) use rbvgeb_lode_underpin_third_singular_lettrine;
+pub const RBVGEB_LODE_UNDERPIN_THIRD_SINGULAR_LETTRINE: &str = rbvgeb_lode_underpin_third_singular_lettrine!();
+macro_rules! rbvgeb_lode_underpin_past { () => { "underpinned" }; }
+pub(crate) use rbvgeb_lode_underpin_past;
+pub const RBVGEB_LODE_UNDERPIN_PAST: &str = rbvgeb_lode_underpin_past!();
+macro_rules! rbvgeb_lode_underpin_past_versal { () => { "UNDERPINNED" }; }
+pub(crate) use rbvgeb_lode_underpin_past_versal;
+pub const RBVGEB_LODE_UNDERPIN_PAST_VERSAL: &str = rbvgeb_lode_underpin_past_versal!();
+macro_rules! rbvgeb_lode_underpin_past_lettrine { () => { "Underpinned" }; }
+pub(crate) use rbvgeb_lode_underpin_past_lettrine;
+pub const RBVGEB_LODE_UNDERPIN_PAST_LETTRINE: &str = rbvgeb_lode_underpin_past_lettrine!();
+macro_rules! rbvgeb_lode_underpin_progressive { () => { "underpinning" }; }
+pub(crate) use rbvgeb_lode_underpin_progressive;
+pub const RBVGEB_LODE_UNDERPIN_PROGRESSIVE: &str = rbvgeb_lode_underpin_progressive!();
+macro_rules! rbvgeb_lode_underpin_progressive_versal { () => { "UNDERPINNING" }; }
+pub(crate) use rbvgeb_lode_underpin_progressive_versal;
+pub const RBVGEB_LODE_UNDERPIN_PROGRESSIVE_VERSAL: &str = rbvgeb_lode_underpin_progressive_versal!();
+macro_rules! rbvgeb_lode_underpin_progressive_lettrine { () => { "Underpinning" }; }
+pub(crate) use rbvgeb_lode_underpin_progressive_lettrine;
+pub const RBVGEB_LODE_UNDERPIN_PROGRESSIVE_LETTRINE: &str = rbvgeb_lode_underpin_progressive_lettrine!();
+macro_rules! rbvgeb_lode_underpin_nominalization { () => { "underpinning" }; }
+pub(crate) use rbvgeb_lode_underpin_nominalization;
+pub const RBVGEB_LODE_UNDERPIN_NOMINALIZATION: &str = rbvgeb_lode_underpin_nominalization!();
+macro_rules! rbvgeb_lode_underpin_nominalization_versal { () => { "UNDERPINNING" }; }
+pub(crate) use rbvgeb_lode_underpin_nominalization_versal;
+pub const RBVGEB_LODE_UNDERPIN_NOMINALIZATION_VERSAL: &str = rbvgeb_lode_underpin_nominalization_versal!();
+macro_rules! rbvgeb_lode_underpin_nominalization_lettrine { () => { "Underpinning" }; }
+pub(crate) use rbvgeb_lode_underpin_nominalization_lettrine;
+pub const RBVGEB_LODE_UNDERPIN_NOMINALIZATION_LETTRINE: &str = rbvgeb_lode_underpin_nominalization_lettrine!();
+macro_rules! rbvgeb_manor_affiance_base { () => { "affiance" }; }
+pub(crate) use rbvgeb_manor_affiance_base;
+pub const RBVGEB_MANOR_AFFIANCE_BASE: &str = rbvgeb_manor_affiance_base!();
+macro_rules! rbvgeb_manor_affiance_base_versal { () => { "AFFIANCE" }; }
+pub(crate) use rbvgeb_manor_affiance_base_versal;
+pub const RBVGEB_MANOR_AFFIANCE_BASE_VERSAL: &str = rbvgeb_manor_affiance_base_versal!();
+macro_rules! rbvgeb_manor_affiance_base_lettrine { () => { "Affiance" }; }
+pub(crate) use rbvgeb_manor_affiance_base_lettrine;
+pub const RBVGEB_MANOR_AFFIANCE_BASE_LETTRINE: &str = rbvgeb_manor_affiance_base_lettrine!();
+macro_rules! rbvgeb_manor_affiance_third_singular { () => { "affiances" }; }
+pub(crate) use rbvgeb_manor_affiance_third_singular;
+pub const RBVGEB_MANOR_AFFIANCE_THIRD_SINGULAR: &str = rbvgeb_manor_affiance_third_singular!();
+macro_rules! rbvgeb_manor_affiance_third_singular_versal { () => { "AFFIANCES" }; }
+pub(crate) use rbvgeb_manor_affiance_third_singular_versal;
+pub const RBVGEB_MANOR_AFFIANCE_THIRD_SINGULAR_VERSAL: &str = rbvgeb_manor_affiance_third_singular_versal!();
+macro_rules! rbvgeb_manor_affiance_third_singular_lettrine { () => { "Affiances" }; }
+pub(crate) use rbvgeb_manor_affiance_third_singular_lettrine;
+pub const RBVGEB_MANOR_AFFIANCE_THIRD_SINGULAR_LETTRINE: &str = rbvgeb_manor_affiance_third_singular_lettrine!();
+macro_rules! rbvgeb_manor_affiance_past { () => { "affianced" }; }
+pub(crate) use rbvgeb_manor_affiance_past;
+pub const RBVGEB_MANOR_AFFIANCE_PAST: &str = rbvgeb_manor_affiance_past!();
+macro_rules! rbvgeb_manor_affiance_past_versal { () => { "AFFIANCED" }; }
+pub(crate) use rbvgeb_manor_affiance_past_versal;
+pub const RBVGEB_MANOR_AFFIANCE_PAST_VERSAL: &str = rbvgeb_manor_affiance_past_versal!();
+macro_rules! rbvgeb_manor_affiance_past_lettrine { () => { "Affianced" }; }
+pub(crate) use rbvgeb_manor_affiance_past_lettrine;
+pub const RBVGEB_MANOR_AFFIANCE_PAST_LETTRINE: &str = rbvgeb_manor_affiance_past_lettrine!();
+macro_rules! rbvgeb_manor_affiance_progressive { () => { "affiancing" }; }
+pub(crate) use rbvgeb_manor_affiance_progressive;
+pub const RBVGEB_MANOR_AFFIANCE_PROGRESSIVE: &str = rbvgeb_manor_affiance_progressive!();
+macro_rules! rbvgeb_manor_affiance_progressive_versal { () => { "AFFIANCING" }; }
+pub(crate) use rbvgeb_manor_affiance_progressive_versal;
+pub const RBVGEB_MANOR_AFFIANCE_PROGRESSIVE_VERSAL: &str = rbvgeb_manor_affiance_progressive_versal!();
+macro_rules! rbvgeb_manor_affiance_progressive_lettrine { () => { "Affiancing" }; }
+pub(crate) use rbvgeb_manor_affiance_progressive_lettrine;
+pub const RBVGEB_MANOR_AFFIANCE_PROGRESSIVE_LETTRINE: &str = rbvgeb_manor_affiance_progressive_lettrine!();
+macro_rules! rbvgeb_manor_affiance_nominalization { () => { "affiancing" }; }
+pub(crate) use rbvgeb_manor_affiance_nominalization;
+pub const RBVGEB_MANOR_AFFIANCE_NOMINALIZATION: &str = rbvgeb_manor_affiance_nominalization!();
+macro_rules! rbvgeb_manor_affiance_nominalization_versal { () => { "AFFIANCING" }; }
+pub(crate) use rbvgeb_manor_affiance_nominalization_versal;
+pub const RBVGEB_MANOR_AFFIANCE_NOMINALIZATION_VERSAL: &str = rbvgeb_manor_affiance_nominalization_versal!();
+macro_rules! rbvgeb_manor_affiance_nominalization_lettrine { () => { "Affiancing" }; }
+pub(crate) use rbvgeb_manor_affiance_nominalization_lettrine;
+pub const RBVGEB_MANOR_AFFIANCE_NOMINALIZATION_LETTRINE: &str = rbvgeb_manor_affiance_nominalization_lettrine!();
+macro_rules! rbvgeb_manor_escheat_base { () => { "escheat" }; }
+pub(crate) use rbvgeb_manor_escheat_base;
+pub const RBVGEB_MANOR_ESCHEAT_BASE: &str = rbvgeb_manor_escheat_base!();
+macro_rules! rbvgeb_manor_escheat_base_versal { () => { "ESCHEAT" }; }
+pub(crate) use rbvgeb_manor_escheat_base_versal;
+pub const RBVGEB_MANOR_ESCHEAT_BASE_VERSAL: &str = rbvgeb_manor_escheat_base_versal!();
+macro_rules! rbvgeb_manor_escheat_base_lettrine { () => { "Escheat" }; }
+pub(crate) use rbvgeb_manor_escheat_base_lettrine;
+pub const RBVGEB_MANOR_ESCHEAT_BASE_LETTRINE: &str = rbvgeb_manor_escheat_base_lettrine!();
+macro_rules! rbvgeb_manor_escheat_third_singular { () => { "escheats" }; }
+pub(crate) use rbvgeb_manor_escheat_third_singular;
+pub const RBVGEB_MANOR_ESCHEAT_THIRD_SINGULAR: &str = rbvgeb_manor_escheat_third_singular!();
+macro_rules! rbvgeb_manor_escheat_third_singular_versal { () => { "ESCHEATS" }; }
+pub(crate) use rbvgeb_manor_escheat_third_singular_versal;
+pub const RBVGEB_MANOR_ESCHEAT_THIRD_SINGULAR_VERSAL: &str = rbvgeb_manor_escheat_third_singular_versal!();
+macro_rules! rbvgeb_manor_escheat_third_singular_lettrine { () => { "Escheats" }; }
+pub(crate) use rbvgeb_manor_escheat_third_singular_lettrine;
+pub const RBVGEB_MANOR_ESCHEAT_THIRD_SINGULAR_LETTRINE: &str = rbvgeb_manor_escheat_third_singular_lettrine!();
+macro_rules! rbvgeb_manor_escheat_past { () => { "escheated" }; }
+pub(crate) use rbvgeb_manor_escheat_past;
+pub const RBVGEB_MANOR_ESCHEAT_PAST: &str = rbvgeb_manor_escheat_past!();
+macro_rules! rbvgeb_manor_escheat_past_versal { () => { "ESCHEATED" }; }
+pub(crate) use rbvgeb_manor_escheat_past_versal;
+pub const RBVGEB_MANOR_ESCHEAT_PAST_VERSAL: &str = rbvgeb_manor_escheat_past_versal!();
+macro_rules! rbvgeb_manor_escheat_past_lettrine { () => { "Escheated" }; }
+pub(crate) use rbvgeb_manor_escheat_past_lettrine;
+pub const RBVGEB_MANOR_ESCHEAT_PAST_LETTRINE: &str = rbvgeb_manor_escheat_past_lettrine!();
+macro_rules! rbvgeb_manor_escheat_progressive { () => { "escheating" }; }
+pub(crate) use rbvgeb_manor_escheat_progressive;
+pub const RBVGEB_MANOR_ESCHEAT_PROGRESSIVE: &str = rbvgeb_manor_escheat_progressive!();
+macro_rules! rbvgeb_manor_escheat_progressive_versal { () => { "ESCHEATING" }; }
+pub(crate) use rbvgeb_manor_escheat_progressive_versal;
+pub const RBVGEB_MANOR_ESCHEAT_PROGRESSIVE_VERSAL: &str = rbvgeb_manor_escheat_progressive_versal!();
+macro_rules! rbvgeb_manor_escheat_progressive_lettrine { () => { "Escheating" }; }
+pub(crate) use rbvgeb_manor_escheat_progressive_lettrine;
+pub const RBVGEB_MANOR_ESCHEAT_PROGRESSIVE_LETTRINE: &str = rbvgeb_manor_escheat_progressive_lettrine!();
+macro_rules! rbvgeb_manor_escheat_nominalization { () => { "escheat" }; }
+pub(crate) use rbvgeb_manor_escheat_nominalization;
+pub const RBVGEB_MANOR_ESCHEAT_NOMINALIZATION: &str = rbvgeb_manor_escheat_nominalization!();
+macro_rules! rbvgeb_manor_escheat_nominalization_versal { () => { "ESCHEAT" }; }
+pub(crate) use rbvgeb_manor_escheat_nominalization_versal;
+pub const RBVGEB_MANOR_ESCHEAT_NOMINALIZATION_VERSAL: &str = rbvgeb_manor_escheat_nominalization_versal!();
+macro_rules! rbvgeb_manor_escheat_nominalization_lettrine { () => { "Escheat" }; }
+pub(crate) use rbvgeb_manor_escheat_nominalization_lettrine;
+pub const RBVGEB_MANOR_ESCHEAT_NOMINALIZATION_LETTRINE: &str = rbvgeb_manor_escheat_nominalization_lettrine!();
+macro_rules! rbvgeb_manor_instaurate_base { () => { "instaurate" }; }
+pub(crate) use rbvgeb_manor_instaurate_base;
+pub const RBVGEB_MANOR_INSTAURATE_BASE: &str = rbvgeb_manor_instaurate_base!();
+macro_rules! rbvgeb_manor_instaurate_base_versal { () => { "INSTAURATE" }; }
+pub(crate) use rbvgeb_manor_instaurate_base_versal;
+pub const RBVGEB_MANOR_INSTAURATE_BASE_VERSAL: &str = rbvgeb_manor_instaurate_base_versal!();
+macro_rules! rbvgeb_manor_instaurate_base_lettrine { () => { "Instaurate" }; }
+pub(crate) use rbvgeb_manor_instaurate_base_lettrine;
+pub const RBVGEB_MANOR_INSTAURATE_BASE_LETTRINE: &str = rbvgeb_manor_instaurate_base_lettrine!();
+macro_rules! rbvgeb_manor_instaurate_third_singular { () => { "instaurates" }; }
+pub(crate) use rbvgeb_manor_instaurate_third_singular;
+pub const RBVGEB_MANOR_INSTAURATE_THIRD_SINGULAR: &str = rbvgeb_manor_instaurate_third_singular!();
+macro_rules! rbvgeb_manor_instaurate_third_singular_versal { () => { "INSTAURATES" }; }
+pub(crate) use rbvgeb_manor_instaurate_third_singular_versal;
+pub const RBVGEB_MANOR_INSTAURATE_THIRD_SINGULAR_VERSAL: &str = rbvgeb_manor_instaurate_third_singular_versal!();
+macro_rules! rbvgeb_manor_instaurate_third_singular_lettrine { () => { "Instaurates" }; }
+pub(crate) use rbvgeb_manor_instaurate_third_singular_lettrine;
+pub const RBVGEB_MANOR_INSTAURATE_THIRD_SINGULAR_LETTRINE: &str = rbvgeb_manor_instaurate_third_singular_lettrine!();
+macro_rules! rbvgeb_manor_instaurate_past { () => { "instaurated" }; }
+pub(crate) use rbvgeb_manor_instaurate_past;
+pub const RBVGEB_MANOR_INSTAURATE_PAST: &str = rbvgeb_manor_instaurate_past!();
+macro_rules! rbvgeb_manor_instaurate_past_versal { () => { "INSTAURATED" }; }
+pub(crate) use rbvgeb_manor_instaurate_past_versal;
+pub const RBVGEB_MANOR_INSTAURATE_PAST_VERSAL: &str = rbvgeb_manor_instaurate_past_versal!();
+macro_rules! rbvgeb_manor_instaurate_past_lettrine { () => { "Instaurated" }; }
+pub(crate) use rbvgeb_manor_instaurate_past_lettrine;
+pub const RBVGEB_MANOR_INSTAURATE_PAST_LETTRINE: &str = rbvgeb_manor_instaurate_past_lettrine!();
+macro_rules! rbvgeb_manor_instaurate_progressive { () => { "instaurating" }; }
+pub(crate) use rbvgeb_manor_instaurate_progressive;
+pub const RBVGEB_MANOR_INSTAURATE_PROGRESSIVE: &str = rbvgeb_manor_instaurate_progressive!();
+macro_rules! rbvgeb_manor_instaurate_progressive_versal { () => { "INSTAURATING" }; }
+pub(crate) use rbvgeb_manor_instaurate_progressive_versal;
+pub const RBVGEB_MANOR_INSTAURATE_PROGRESSIVE_VERSAL: &str = rbvgeb_manor_instaurate_progressive_versal!();
+macro_rules! rbvgeb_manor_instaurate_progressive_lettrine { () => { "Instaurating" }; }
+pub(crate) use rbvgeb_manor_instaurate_progressive_lettrine;
+pub const RBVGEB_MANOR_INSTAURATE_PROGRESSIVE_LETTRINE: &str = rbvgeb_manor_instaurate_progressive_lettrine!();
+macro_rules! rbvgeb_manor_instaurate_nominalization { () => { "instauration" }; }
+pub(crate) use rbvgeb_manor_instaurate_nominalization;
+pub const RBVGEB_MANOR_INSTAURATE_NOMINALIZATION: &str = rbvgeb_manor_instaurate_nominalization!();
+macro_rules! rbvgeb_manor_instaurate_nominalization_versal { () => { "INSTAURATION" }; }
+pub(crate) use rbvgeb_manor_instaurate_nominalization_versal;
+pub const RBVGEB_MANOR_INSTAURATE_NOMINALIZATION_VERSAL: &str = rbvgeb_manor_instaurate_nominalization_versal!();
+macro_rules! rbvgeb_manor_instaurate_nominalization_lettrine { () => { "Instauration" }; }
+pub(crate) use rbvgeb_manor_instaurate_nominalization_lettrine;
+pub const RBVGEB_MANOR_INSTAURATE_NOMINALIZATION_LETTRINE: &str = rbvgeb_manor_instaurate_nominalization_lettrine!();
+macro_rules! rbvgeb_manor_jilt_base { () => { "jilt" }; }
+pub(crate) use rbvgeb_manor_jilt_base;
+pub const RBVGEB_MANOR_JILT_BASE: &str = rbvgeb_manor_jilt_base!();
+macro_rules! rbvgeb_manor_jilt_base_versal { () => { "JILT" }; }
+pub(crate) use rbvgeb_manor_jilt_base_versal;
+pub const RBVGEB_MANOR_JILT_BASE_VERSAL: &str = rbvgeb_manor_jilt_base_versal!();
+macro_rules! rbvgeb_manor_jilt_base_lettrine { () => { "Jilt" }; }
+pub(crate) use rbvgeb_manor_jilt_base_lettrine;
+pub const RBVGEB_MANOR_JILT_BASE_LETTRINE: &str = rbvgeb_manor_jilt_base_lettrine!();
+macro_rules! rbvgeb_manor_jilt_third_singular { () => { "jilts" }; }
+pub(crate) use rbvgeb_manor_jilt_third_singular;
+pub const RBVGEB_MANOR_JILT_THIRD_SINGULAR: &str = rbvgeb_manor_jilt_third_singular!();
+macro_rules! rbvgeb_manor_jilt_third_singular_versal { () => { "JILTS" }; }
+pub(crate) use rbvgeb_manor_jilt_third_singular_versal;
+pub const RBVGEB_MANOR_JILT_THIRD_SINGULAR_VERSAL: &str = rbvgeb_manor_jilt_third_singular_versal!();
+macro_rules! rbvgeb_manor_jilt_third_singular_lettrine { () => { "Jilts" }; }
+pub(crate) use rbvgeb_manor_jilt_third_singular_lettrine;
+pub const RBVGEB_MANOR_JILT_THIRD_SINGULAR_LETTRINE: &str = rbvgeb_manor_jilt_third_singular_lettrine!();
+macro_rules! rbvgeb_manor_jilt_past { () => { "jilted" }; }
+pub(crate) use rbvgeb_manor_jilt_past;
+pub const RBVGEB_MANOR_JILT_PAST: &str = rbvgeb_manor_jilt_past!();
+macro_rules! rbvgeb_manor_jilt_past_versal { () => { "JILTED" }; }
+pub(crate) use rbvgeb_manor_jilt_past_versal;
+pub const RBVGEB_MANOR_JILT_PAST_VERSAL: &str = rbvgeb_manor_jilt_past_versal!();
+macro_rules! rbvgeb_manor_jilt_past_lettrine { () => { "Jilted" }; }
+pub(crate) use rbvgeb_manor_jilt_past_lettrine;
+pub const RBVGEB_MANOR_JILT_PAST_LETTRINE: &str = rbvgeb_manor_jilt_past_lettrine!();
+macro_rules! rbvgeb_manor_jilt_progressive { () => { "jilting" }; }
+pub(crate) use rbvgeb_manor_jilt_progressive;
+pub const RBVGEB_MANOR_JILT_PROGRESSIVE: &str = rbvgeb_manor_jilt_progressive!();
+macro_rules! rbvgeb_manor_jilt_progressive_versal { () => { "JILTING" }; }
+pub(crate) use rbvgeb_manor_jilt_progressive_versal;
+pub const RBVGEB_MANOR_JILT_PROGRESSIVE_VERSAL: &str = rbvgeb_manor_jilt_progressive_versal!();
+macro_rules! rbvgeb_manor_jilt_progressive_lettrine { () => { "Jilting" }; }
+pub(crate) use rbvgeb_manor_jilt_progressive_lettrine;
+pub const RBVGEB_MANOR_JILT_PROGRESSIVE_LETTRINE: &str = rbvgeb_manor_jilt_progressive_lettrine!();
+macro_rules! rbvgeb_manor_jilt_nominalization { () => { "jilting" }; }
+pub(crate) use rbvgeb_manor_jilt_nominalization;
+pub const RBVGEB_MANOR_JILT_NOMINALIZATION: &str = rbvgeb_manor_jilt_nominalization!();
+macro_rules! rbvgeb_manor_jilt_nominalization_versal { () => { "JILTING" }; }
+pub(crate) use rbvgeb_manor_jilt_nominalization_versal;
+pub const RBVGEB_MANOR_JILT_NOMINALIZATION_VERSAL: &str = rbvgeb_manor_jilt_nominalization_versal!();
+macro_rules! rbvgeb_manor_jilt_nominalization_lettrine { () => { "Jilting" }; }
+pub(crate) use rbvgeb_manor_jilt_nominalization_lettrine;
+pub const RBVGEB_MANOR_JILT_NOMINALIZATION_LETTRINE: &str = rbvgeb_manor_jilt_nominalization_lettrine!();
+macro_rules! rbvgeb_manor_raze_base { () => { "raze" }; }
+pub(crate) use rbvgeb_manor_raze_base;
+pub const RBVGEB_MANOR_RAZE_BASE: &str = rbvgeb_manor_raze_base!();
+macro_rules! rbvgeb_manor_raze_base_versal { () => { "RAZE" }; }
+pub(crate) use rbvgeb_manor_raze_base_versal;
+pub const RBVGEB_MANOR_RAZE_BASE_VERSAL: &str = rbvgeb_manor_raze_base_versal!();
+macro_rules! rbvgeb_manor_raze_base_lettrine { () => { "Raze" }; }
+pub(crate) use rbvgeb_manor_raze_base_lettrine;
+pub const RBVGEB_MANOR_RAZE_BASE_LETTRINE: &str = rbvgeb_manor_raze_base_lettrine!();
+macro_rules! rbvgeb_manor_raze_third_singular { () => { "razes" }; }
+pub(crate) use rbvgeb_manor_raze_third_singular;
+pub const RBVGEB_MANOR_RAZE_THIRD_SINGULAR: &str = rbvgeb_manor_raze_third_singular!();
+macro_rules! rbvgeb_manor_raze_third_singular_versal { () => { "RAZES" }; }
+pub(crate) use rbvgeb_manor_raze_third_singular_versal;
+pub const RBVGEB_MANOR_RAZE_THIRD_SINGULAR_VERSAL: &str = rbvgeb_manor_raze_third_singular_versal!();
+macro_rules! rbvgeb_manor_raze_third_singular_lettrine { () => { "Razes" }; }
+pub(crate) use rbvgeb_manor_raze_third_singular_lettrine;
+pub const RBVGEB_MANOR_RAZE_THIRD_SINGULAR_LETTRINE: &str = rbvgeb_manor_raze_third_singular_lettrine!();
+macro_rules! rbvgeb_manor_raze_past { () => { "razed" }; }
+pub(crate) use rbvgeb_manor_raze_past;
+pub const RBVGEB_MANOR_RAZE_PAST: &str = rbvgeb_manor_raze_past!();
+macro_rules! rbvgeb_manor_raze_past_versal { () => { "RAZED" }; }
+pub(crate) use rbvgeb_manor_raze_past_versal;
+pub const RBVGEB_MANOR_RAZE_PAST_VERSAL: &str = rbvgeb_manor_raze_past_versal!();
+macro_rules! rbvgeb_manor_raze_past_lettrine { () => { "Razed" }; }
+pub(crate) use rbvgeb_manor_raze_past_lettrine;
+pub const RBVGEB_MANOR_RAZE_PAST_LETTRINE: &str = rbvgeb_manor_raze_past_lettrine!();
+macro_rules! rbvgeb_manor_raze_progressive { () => { "razing" }; }
+pub(crate) use rbvgeb_manor_raze_progressive;
+pub const RBVGEB_MANOR_RAZE_PROGRESSIVE: &str = rbvgeb_manor_raze_progressive!();
+macro_rules! rbvgeb_manor_raze_progressive_versal { () => { "RAZING" }; }
+pub(crate) use rbvgeb_manor_raze_progressive_versal;
+pub const RBVGEB_MANOR_RAZE_PROGRESSIVE_VERSAL: &str = rbvgeb_manor_raze_progressive_versal!();
+macro_rules! rbvgeb_manor_raze_progressive_lettrine { () => { "Razing" }; }
+pub(crate) use rbvgeb_manor_raze_progressive_lettrine;
+pub const RBVGEB_MANOR_RAZE_PROGRESSIVE_LETTRINE: &str = rbvgeb_manor_raze_progressive_lettrine!();
+macro_rules! rbvgeb_manor_raze_nominalization { () => { "razing" }; }
+pub(crate) use rbvgeb_manor_raze_nominalization;
+pub const RBVGEB_MANOR_RAZE_NOMINALIZATION: &str = rbvgeb_manor_raze_nominalization!();
+macro_rules! rbvgeb_manor_raze_nominalization_versal { () => { "RAZING" }; }
+pub(crate) use rbvgeb_manor_raze_nominalization_versal;
+pub const RBVGEB_MANOR_RAZE_NOMINALIZATION_VERSAL: &str = rbvgeb_manor_raze_nominalization_versal!();
+macro_rules! rbvgeb_manor_raze_nominalization_lettrine { () => { "Razing" }; }
+pub(crate) use rbvgeb_manor_raze_nominalization_lettrine;
+pub const RBVGEB_MANOR_RAZE_NOMINALIZATION_LETTRINE: &str = rbvgeb_manor_raze_nominalization_lettrine!();
+macro_rules! rbvgeb_nameplate_mitre_base { () => { "mitre" }; }
+pub(crate) use rbvgeb_nameplate_mitre_base;
+pub const RBVGEB_NAMEPLATE_MITRE_BASE: &str = rbvgeb_nameplate_mitre_base!();
+macro_rules! rbvgeb_nameplate_mitre_base_versal { () => { "MITRE" }; }
+pub(crate) use rbvgeb_nameplate_mitre_base_versal;
+pub const RBVGEB_NAMEPLATE_MITRE_BASE_VERSAL: &str = rbvgeb_nameplate_mitre_base_versal!();
+macro_rules! rbvgeb_nameplate_mitre_base_lettrine { () => { "Mitre" }; }
+pub(crate) use rbvgeb_nameplate_mitre_base_lettrine;
+pub const RBVGEB_NAMEPLATE_MITRE_BASE_LETTRINE: &str = rbvgeb_nameplate_mitre_base_lettrine!();
+macro_rules! rbvgeb_nameplate_mitre_third_singular { () => { "mitres" }; }
+pub(crate) use rbvgeb_nameplate_mitre_third_singular;
+pub const RBVGEB_NAMEPLATE_MITRE_THIRD_SINGULAR: &str = rbvgeb_nameplate_mitre_third_singular!();
+macro_rules! rbvgeb_nameplate_mitre_third_singular_versal { () => { "MITRES" }; }
+pub(crate) use rbvgeb_nameplate_mitre_third_singular_versal;
+pub const RBVGEB_NAMEPLATE_MITRE_THIRD_SINGULAR_VERSAL: &str = rbvgeb_nameplate_mitre_third_singular_versal!();
+macro_rules! rbvgeb_nameplate_mitre_third_singular_lettrine { () => { "Mitres" }; }
+pub(crate) use rbvgeb_nameplate_mitre_third_singular_lettrine;
+pub const RBVGEB_NAMEPLATE_MITRE_THIRD_SINGULAR_LETTRINE: &str = rbvgeb_nameplate_mitre_third_singular_lettrine!();
+macro_rules! rbvgeb_nameplate_mitre_past { () => { "mitred" }; }
+pub(crate) use rbvgeb_nameplate_mitre_past;
+pub const RBVGEB_NAMEPLATE_MITRE_PAST: &str = rbvgeb_nameplate_mitre_past!();
+macro_rules! rbvgeb_nameplate_mitre_past_versal { () => { "MITRED" }; }
+pub(crate) use rbvgeb_nameplate_mitre_past_versal;
+pub const RBVGEB_NAMEPLATE_MITRE_PAST_VERSAL: &str = rbvgeb_nameplate_mitre_past_versal!();
+macro_rules! rbvgeb_nameplate_mitre_past_lettrine { () => { "Mitred" }; }
+pub(crate) use rbvgeb_nameplate_mitre_past_lettrine;
+pub const RBVGEB_NAMEPLATE_MITRE_PAST_LETTRINE: &str = rbvgeb_nameplate_mitre_past_lettrine!();
+macro_rules! rbvgeb_nameplate_mitre_progressive { () => { "mitring" }; }
+pub(crate) use rbvgeb_nameplate_mitre_progressive;
+pub const RBVGEB_NAMEPLATE_MITRE_PROGRESSIVE: &str = rbvgeb_nameplate_mitre_progressive!();
+macro_rules! rbvgeb_nameplate_mitre_progressive_versal { () => { "MITRING" }; }
+pub(crate) use rbvgeb_nameplate_mitre_progressive_versal;
+pub const RBVGEB_NAMEPLATE_MITRE_PROGRESSIVE_VERSAL: &str = rbvgeb_nameplate_mitre_progressive_versal!();
+macro_rules! rbvgeb_nameplate_mitre_progressive_lettrine { () => { "Mitring" }; }
+pub(crate) use rbvgeb_nameplate_mitre_progressive_lettrine;
+pub const RBVGEB_NAMEPLATE_MITRE_PROGRESSIVE_LETTRINE: &str = rbvgeb_nameplate_mitre_progressive_lettrine!();
+macro_rules! rbvgeb_nameplate_mitre_nominalization { () => { "mitring" }; }
+pub(crate) use rbvgeb_nameplate_mitre_nominalization;
+pub const RBVGEB_NAMEPLATE_MITRE_NOMINALIZATION: &str = rbvgeb_nameplate_mitre_nominalization!();
+macro_rules! rbvgeb_nameplate_mitre_nominalization_versal { () => { "MITRING" }; }
+pub(crate) use rbvgeb_nameplate_mitre_nominalization_versal;
+pub const RBVGEB_NAMEPLATE_MITRE_NOMINALIZATION_VERSAL: &str = rbvgeb_nameplate_mitre_nominalization_versal!();
+macro_rules! rbvgeb_nameplate_mitre_nominalization_lettrine { () => { "Mitring" }; }
+pub(crate) use rbvgeb_nameplate_mitre_nominalization_lettrine;
+pub const RBVGEB_NAMEPLATE_MITRE_NOMINALIZATION_LETTRINE: &str = rbvgeb_nameplate_mitre_nominalization_lettrine!();
+macro_rules! rbvgeb_sederunt_espy_base { () => { "espy" }; }
+pub(crate) use rbvgeb_sederunt_espy_base;
+pub const RBVGEB_SEDERUNT_ESPY_BASE: &str = rbvgeb_sederunt_espy_base!();
+macro_rules! rbvgeb_sederunt_espy_base_versal { () => { "ESPY" }; }
+pub(crate) use rbvgeb_sederunt_espy_base_versal;
+pub const RBVGEB_SEDERUNT_ESPY_BASE_VERSAL: &str = rbvgeb_sederunt_espy_base_versal!();
+macro_rules! rbvgeb_sederunt_espy_base_lettrine { () => { "Espy" }; }
+pub(crate) use rbvgeb_sederunt_espy_base_lettrine;
+pub const RBVGEB_SEDERUNT_ESPY_BASE_LETTRINE: &str = rbvgeb_sederunt_espy_base_lettrine!();
+macro_rules! rbvgeb_sederunt_espy_third_singular { () => { "espies" }; }
+pub(crate) use rbvgeb_sederunt_espy_third_singular;
+pub const RBVGEB_SEDERUNT_ESPY_THIRD_SINGULAR: &str = rbvgeb_sederunt_espy_third_singular!();
+macro_rules! rbvgeb_sederunt_espy_third_singular_versal { () => { "ESPIES" }; }
+pub(crate) use rbvgeb_sederunt_espy_third_singular_versal;
+pub const RBVGEB_SEDERUNT_ESPY_THIRD_SINGULAR_VERSAL: &str = rbvgeb_sederunt_espy_third_singular_versal!();
+macro_rules! rbvgeb_sederunt_espy_third_singular_lettrine { () => { "Espies" }; }
+pub(crate) use rbvgeb_sederunt_espy_third_singular_lettrine;
+pub const RBVGEB_SEDERUNT_ESPY_THIRD_SINGULAR_LETTRINE: &str = rbvgeb_sederunt_espy_third_singular_lettrine!();
+macro_rules! rbvgeb_sederunt_espy_past { () => { "espied" }; }
+pub(crate) use rbvgeb_sederunt_espy_past;
+pub const RBVGEB_SEDERUNT_ESPY_PAST: &str = rbvgeb_sederunt_espy_past!();
+macro_rules! rbvgeb_sederunt_espy_past_versal { () => { "ESPIED" }; }
+pub(crate) use rbvgeb_sederunt_espy_past_versal;
+pub const RBVGEB_SEDERUNT_ESPY_PAST_VERSAL: &str = rbvgeb_sederunt_espy_past_versal!();
+macro_rules! rbvgeb_sederunt_espy_past_lettrine { () => { "Espied" }; }
+pub(crate) use rbvgeb_sederunt_espy_past_lettrine;
+pub const RBVGEB_SEDERUNT_ESPY_PAST_LETTRINE: &str = rbvgeb_sederunt_espy_past_lettrine!();
+macro_rules! rbvgeb_sederunt_espy_progressive { () => { "espying" }; }
+pub(crate) use rbvgeb_sederunt_espy_progressive;
+pub const RBVGEB_SEDERUNT_ESPY_PROGRESSIVE: &str = rbvgeb_sederunt_espy_progressive!();
+macro_rules! rbvgeb_sederunt_espy_progressive_versal { () => { "ESPYING" }; }
+pub(crate) use rbvgeb_sederunt_espy_progressive_versal;
+pub const RBVGEB_SEDERUNT_ESPY_PROGRESSIVE_VERSAL: &str = rbvgeb_sederunt_espy_progressive_versal!();
+macro_rules! rbvgeb_sederunt_espy_progressive_lettrine { () => { "Espying" }; }
+pub(crate) use rbvgeb_sederunt_espy_progressive_lettrine;
+pub const RBVGEB_SEDERUNT_ESPY_PROGRESSIVE_LETTRINE: &str = rbvgeb_sederunt_espy_progressive_lettrine!();
+macro_rules! rbvgeb_sederunt_novate_base { () => { "novate" }; }
+pub(crate) use rbvgeb_sederunt_novate_base;
+pub const RBVGEB_SEDERUNT_NOVATE_BASE: &str = rbvgeb_sederunt_novate_base!();
+macro_rules! rbvgeb_sederunt_novate_base_versal { () => { "NOVATE" }; }
+pub(crate) use rbvgeb_sederunt_novate_base_versal;
+pub const RBVGEB_SEDERUNT_NOVATE_BASE_VERSAL: &str = rbvgeb_sederunt_novate_base_versal!();
+macro_rules! rbvgeb_sederunt_novate_base_lettrine { () => { "Novate" }; }
+pub(crate) use rbvgeb_sederunt_novate_base_lettrine;
+pub const RBVGEB_SEDERUNT_NOVATE_BASE_LETTRINE: &str = rbvgeb_sederunt_novate_base_lettrine!();
+macro_rules! rbvgeb_sederunt_novate_third_singular { () => { "novates" }; }
+pub(crate) use rbvgeb_sederunt_novate_third_singular;
+pub const RBVGEB_SEDERUNT_NOVATE_THIRD_SINGULAR: &str = rbvgeb_sederunt_novate_third_singular!();
+macro_rules! rbvgeb_sederunt_novate_third_singular_versal { () => { "NOVATES" }; }
+pub(crate) use rbvgeb_sederunt_novate_third_singular_versal;
+pub const RBVGEB_SEDERUNT_NOVATE_THIRD_SINGULAR_VERSAL: &str = rbvgeb_sederunt_novate_third_singular_versal!();
+macro_rules! rbvgeb_sederunt_novate_third_singular_lettrine { () => { "Novates" }; }
+pub(crate) use rbvgeb_sederunt_novate_third_singular_lettrine;
+pub const RBVGEB_SEDERUNT_NOVATE_THIRD_SINGULAR_LETTRINE: &str = rbvgeb_sederunt_novate_third_singular_lettrine!();
+macro_rules! rbvgeb_sederunt_novate_past { () => { "novated" }; }
+pub(crate) use rbvgeb_sederunt_novate_past;
+pub const RBVGEB_SEDERUNT_NOVATE_PAST: &str = rbvgeb_sederunt_novate_past!();
+macro_rules! rbvgeb_sederunt_novate_past_versal { () => { "NOVATED" }; }
+pub(crate) use rbvgeb_sederunt_novate_past_versal;
+pub const RBVGEB_SEDERUNT_NOVATE_PAST_VERSAL: &str = rbvgeb_sederunt_novate_past_versal!();
+macro_rules! rbvgeb_sederunt_novate_past_lettrine { () => { "Novated" }; }
+pub(crate) use rbvgeb_sederunt_novate_past_lettrine;
+pub const RBVGEB_SEDERUNT_NOVATE_PAST_LETTRINE: &str = rbvgeb_sederunt_novate_past_lettrine!();
+macro_rules! rbvgeb_sederunt_novate_progressive { () => { "novating" }; }
+pub(crate) use rbvgeb_sederunt_novate_progressive;
+pub const RBVGEB_SEDERUNT_NOVATE_PROGRESSIVE: &str = rbvgeb_sederunt_novate_progressive!();
+macro_rules! rbvgeb_sederunt_novate_progressive_versal { () => { "NOVATING" }; }
+pub(crate) use rbvgeb_sederunt_novate_progressive_versal;
+pub const RBVGEB_SEDERUNT_NOVATE_PROGRESSIVE_VERSAL: &str = rbvgeb_sederunt_novate_progressive_versal!();
+macro_rules! rbvgeb_sederunt_novate_progressive_lettrine { () => { "Novating" }; }
+pub(crate) use rbvgeb_sederunt_novate_progressive_lettrine;
+pub const RBVGEB_SEDERUNT_NOVATE_PROGRESSIVE_LETTRINE: &str = rbvgeb_sederunt_novate_progressive_lettrine!();
+macro_rules! rbvgeb_sederunt_novate_nominalization { () => { "novation" }; }
+pub(crate) use rbvgeb_sederunt_novate_nominalization;
+pub const RBVGEB_SEDERUNT_NOVATE_NOMINALIZATION: &str = rbvgeb_sederunt_novate_nominalization!();
+macro_rules! rbvgeb_sederunt_novate_nominalization_versal { () => { "NOVATION" }; }
+pub(crate) use rbvgeb_sederunt_novate_nominalization_versal;
+pub const RBVGEB_SEDERUNT_NOVATE_NOMINALIZATION_VERSAL: &str = rbvgeb_sederunt_novate_nominalization_versal!();
+macro_rules! rbvgeb_sederunt_novate_nominalization_lettrine { () => { "Novation" }; }
+pub(crate) use rbvgeb_sederunt_novate_nominalization_lettrine;
+pub const RBVGEB_SEDERUNT_NOVATE_NOMINALIZATION_LETTRINE: &str = rbvgeb_sederunt_novate_nominalization_lettrine!();
+macro_rules! rbvgeb_terrier_rehearse_base { () => { "rehearse" }; }
+pub(crate) use rbvgeb_terrier_rehearse_base;
+pub const RBVGEB_TERRIER_REHEARSE_BASE: &str = rbvgeb_terrier_rehearse_base!();
+macro_rules! rbvgeb_terrier_rehearse_base_versal { () => { "REHEARSE" }; }
+pub(crate) use rbvgeb_terrier_rehearse_base_versal;
+pub const RBVGEB_TERRIER_REHEARSE_BASE_VERSAL: &str = rbvgeb_terrier_rehearse_base_versal!();
+macro_rules! rbvgeb_terrier_rehearse_base_lettrine { () => { "Rehearse" }; }
+pub(crate) use rbvgeb_terrier_rehearse_base_lettrine;
+pub const RBVGEB_TERRIER_REHEARSE_BASE_LETTRINE: &str = rbvgeb_terrier_rehearse_base_lettrine!();
+macro_rules! rbvgeb_terrier_rehearse_third_singular { () => { "rehearses" }; }
+pub(crate) use rbvgeb_terrier_rehearse_third_singular;
+pub const RBVGEB_TERRIER_REHEARSE_THIRD_SINGULAR: &str = rbvgeb_terrier_rehearse_third_singular!();
+macro_rules! rbvgeb_terrier_rehearse_third_singular_versal { () => { "REHEARSES" }; }
+pub(crate) use rbvgeb_terrier_rehearse_third_singular_versal;
+pub const RBVGEB_TERRIER_REHEARSE_THIRD_SINGULAR_VERSAL: &str = rbvgeb_terrier_rehearse_third_singular_versal!();
+macro_rules! rbvgeb_terrier_rehearse_third_singular_lettrine { () => { "Rehearses" }; }
+pub(crate) use rbvgeb_terrier_rehearse_third_singular_lettrine;
+pub const RBVGEB_TERRIER_REHEARSE_THIRD_SINGULAR_LETTRINE: &str = rbvgeb_terrier_rehearse_third_singular_lettrine!();
+macro_rules! rbvgeb_terrier_rehearse_past { () => { "rehearsed" }; }
+pub(crate) use rbvgeb_terrier_rehearse_past;
+pub const RBVGEB_TERRIER_REHEARSE_PAST: &str = rbvgeb_terrier_rehearse_past!();
+macro_rules! rbvgeb_terrier_rehearse_past_versal { () => { "REHEARSED" }; }
+pub(crate) use rbvgeb_terrier_rehearse_past_versal;
+pub const RBVGEB_TERRIER_REHEARSE_PAST_VERSAL: &str = rbvgeb_terrier_rehearse_past_versal!();
+macro_rules! rbvgeb_terrier_rehearse_past_lettrine { () => { "Rehearsed" }; }
+pub(crate) use rbvgeb_terrier_rehearse_past_lettrine;
+pub const RBVGEB_TERRIER_REHEARSE_PAST_LETTRINE: &str = rbvgeb_terrier_rehearse_past_lettrine!();
+macro_rules! rbvgeb_terrier_rehearse_progressive { () => { "rehearsing" }; }
+pub(crate) use rbvgeb_terrier_rehearse_progressive;
+pub const RBVGEB_TERRIER_REHEARSE_PROGRESSIVE: &str = rbvgeb_terrier_rehearse_progressive!();
+macro_rules! rbvgeb_terrier_rehearse_progressive_versal { () => { "REHEARSING" }; }
+pub(crate) use rbvgeb_terrier_rehearse_progressive_versal;
+pub const RBVGEB_TERRIER_REHEARSE_PROGRESSIVE_VERSAL: &str = rbvgeb_terrier_rehearse_progressive_versal!();
+macro_rules! rbvgeb_terrier_rehearse_progressive_lettrine { () => { "Rehearsing" }; }
+pub(crate) use rbvgeb_terrier_rehearse_progressive_lettrine;
+pub const RBVGEB_TERRIER_REHEARSE_PROGRESSIVE_LETTRINE: &str = rbvgeb_terrier_rehearse_progressive_lettrine!();
+macro_rules! rbvgeb_terrier_rehearse_nominalization { () => { "rehearsal" }; }
+pub(crate) use rbvgeb_terrier_rehearse_nominalization;
+pub const RBVGEB_TERRIER_REHEARSE_NOMINALIZATION: &str = rbvgeb_terrier_rehearse_nominalization!();
+macro_rules! rbvgeb_terrier_rehearse_nominalization_versal { () => { "REHEARSAL" }; }
+pub(crate) use rbvgeb_terrier_rehearse_nominalization_versal;
+pub const RBVGEB_TERRIER_REHEARSE_NOMINALIZATION_VERSAL: &str = rbvgeb_terrier_rehearse_nominalization_versal!();
+macro_rules! rbvgeb_terrier_rehearse_nominalization_lettrine { () => { "Rehearsal" }; }
+pub(crate) use rbvgeb_terrier_rehearse_nominalization_lettrine;
+pub const RBVGEB_TERRIER_REHEARSE_NOMINALIZATION_LETTRINE: &str = rbvgeb_terrier_rehearse_nominalization_lettrine!();
+macro_rules! rbvgeb_adyton_base { () => { "adyton" }; }
+pub(crate) use rbvgeb_adyton_base;
+pub const RBVGEB_ADYTON_BASE: &str = rbvgeb_adyton_base!();
+macro_rules! rbvgeb_adyton_base_versal { () => { "ADYTON" }; }
+pub(crate) use rbvgeb_adyton_base_versal;
+pub const RBVGEB_ADYTON_BASE_VERSAL: &str = rbvgeb_adyton_base_versal!();
+macro_rules! rbvgeb_adyton_base_lettrine { () => { "Adyton" }; }
+pub(crate) use rbvgeb_adyton_base_lettrine;
+pub const RBVGEB_ADYTON_BASE_LETTRINE: &str = rbvgeb_adyton_base_lettrine!();
+macro_rules! rbvgeb_adyton_plural { () => { "adyta" }; }
+pub(crate) use rbvgeb_adyton_plural;
+pub const RBVGEB_ADYTON_PLURAL: &str = rbvgeb_adyton_plural!();
+macro_rules! rbvgeb_adyton_plural_versal { () => { "ADYTA" }; }
+pub(crate) use rbvgeb_adyton_plural_versal;
+pub const RBVGEB_ADYTON_PLURAL_VERSAL: &str = rbvgeb_adyton_plural_versal!();
+macro_rules! rbvgeb_adyton_plural_lettrine { () => { "Adyta" }; }
+pub(crate) use rbvgeb_adyton_plural_lettrine;
+pub const RBVGEB_ADYTON_PLURAL_LETTRINE: &str = rbvgeb_adyton_plural_lettrine!();
+macro_rules! rbvgeb_adyton_possessive { () => { "adyton's" }; }
+pub(crate) use rbvgeb_adyton_possessive;
+pub const RBVGEB_ADYTON_POSSESSIVE: &str = rbvgeb_adyton_possessive!();
+macro_rules! rbvgeb_adyton_possessive_versal { () => { "ADYTON'S" }; }
+pub(crate) use rbvgeb_adyton_possessive_versal;
+pub const RBVGEB_ADYTON_POSSESSIVE_VERSAL: &str = rbvgeb_adyton_possessive_versal!();
+macro_rules! rbvgeb_adyton_possessive_lettrine { () => { "Adyton's" }; }
+pub(crate) use rbvgeb_adyton_possessive_lettrine;
+pub const RBVGEB_ADYTON_POSSESSIVE_LETTRINE: &str = rbvgeb_adyton_possessive_lettrine!();
+macro_rules! rbvgeb_agora_base { () => { "agora" }; }
+pub(crate) use rbvgeb_agora_base;
+pub const RBVGEB_AGORA_BASE: &str = rbvgeb_agora_base!();
+macro_rules! rbvgeb_agora_base_versal { () => { "AGORA" }; }
+pub(crate) use rbvgeb_agora_base_versal;
+pub const RBVGEB_AGORA_BASE_VERSAL: &str = rbvgeb_agora_base_versal!();
+macro_rules! rbvgeb_agora_base_lettrine { () => { "Agora" }; }
+pub(crate) use rbvgeb_agora_base_lettrine;
+pub const RBVGEB_AGORA_BASE_LETTRINE: &str = rbvgeb_agora_base_lettrine!();
+macro_rules! rbvgeb_agora_plural { () => { "agorae" }; }
+pub(crate) use rbvgeb_agora_plural;
+pub const RBVGEB_AGORA_PLURAL: &str = rbvgeb_agora_plural!();
+macro_rules! rbvgeb_agora_plural_versal { () => { "AGORAE" }; }
+pub(crate) use rbvgeb_agora_plural_versal;
+pub const RBVGEB_AGORA_PLURAL_VERSAL: &str = rbvgeb_agora_plural_versal!();
+macro_rules! rbvgeb_agora_plural_lettrine { () => { "Agorae" }; }
+pub(crate) use rbvgeb_agora_plural_lettrine;
+pub const RBVGEB_AGORA_PLURAL_LETTRINE: &str = rbvgeb_agora_plural_lettrine!();
+macro_rules! rbvgeb_agora_possessive { () => { "agora's" }; }
+pub(crate) use rbvgeb_agora_possessive;
+pub const RBVGEB_AGORA_POSSESSIVE: &str = rbvgeb_agora_possessive!();
+macro_rules! rbvgeb_agora_possessive_versal { () => { "AGORA'S" }; }
+pub(crate) use rbvgeb_agora_possessive_versal;
+pub const RBVGEB_AGORA_POSSESSIVE_VERSAL: &str = rbvgeb_agora_possessive_versal!();
+macro_rules! rbvgeb_agora_possessive_lettrine { () => { "Agora's" }; }
+pub(crate) use rbvgeb_agora_possessive_lettrine;
+pub const RBVGEB_AGORA_POSSESSIVE_LETTRINE: &str = rbvgeb_agora_possessive_lettrine!();
+macro_rules! rbvgeb_cachet_base { () => { "cachet" }; }
+pub(crate) use rbvgeb_cachet_base;
+pub const RBVGEB_CACHET_BASE: &str = rbvgeb_cachet_base!();
+macro_rules! rbvgeb_cachet_base_versal { () => { "CACHET" }; }
+pub(crate) use rbvgeb_cachet_base_versal;
+pub const RBVGEB_CACHET_BASE_VERSAL: &str = rbvgeb_cachet_base_versal!();
+macro_rules! rbvgeb_cachet_base_lettrine { () => { "Cachet" }; }
+pub(crate) use rbvgeb_cachet_base_lettrine;
+pub const RBVGEB_CACHET_BASE_LETTRINE: &str = rbvgeb_cachet_base_lettrine!();
+macro_rules! rbvgeb_cachet_plural { () => { "cachets" }; }
+pub(crate) use rbvgeb_cachet_plural;
+pub const RBVGEB_CACHET_PLURAL: &str = rbvgeb_cachet_plural!();
+macro_rules! rbvgeb_cachet_plural_versal { () => { "CACHETS" }; }
+pub(crate) use rbvgeb_cachet_plural_versal;
+pub const RBVGEB_CACHET_PLURAL_VERSAL: &str = rbvgeb_cachet_plural_versal!();
+macro_rules! rbvgeb_cachet_plural_lettrine { () => { "Cachets" }; }
+pub(crate) use rbvgeb_cachet_plural_lettrine;
+pub const RBVGEB_CACHET_PLURAL_LETTRINE: &str = rbvgeb_cachet_plural_lettrine!();
+macro_rules! rbvgeb_cachet_possessive { () => { "cachet's" }; }
+pub(crate) use rbvgeb_cachet_possessive;
+pub const RBVGEB_CACHET_POSSESSIVE: &str = rbvgeb_cachet_possessive!();
+macro_rules! rbvgeb_cachet_possessive_versal { () => { "CACHET'S" }; }
+pub(crate) use rbvgeb_cachet_possessive_versal;
+pub const RBVGEB_CACHET_POSSESSIVE_VERSAL: &str = rbvgeb_cachet_possessive_versal!();
+macro_rules! rbvgeb_cachet_possessive_lettrine { () => { "Cachet's" }; }
+pub(crate) use rbvgeb_cachet_possessive_lettrine;
+pub const RBVGEB_CACHET_POSSESSIVE_LETTRINE: &str = rbvgeb_cachet_possessive_lettrine!();
+macro_rules! rbvgeb_docimasy_base { () => { "docimasy" }; }
+pub(crate) use rbvgeb_docimasy_base;
+pub const RBVGEB_DOCIMASY_BASE: &str = rbvgeb_docimasy_base!();
+macro_rules! rbvgeb_docimasy_base_versal { () => { "DOCIMASY" }; }
+pub(crate) use rbvgeb_docimasy_base_versal;
+pub const RBVGEB_DOCIMASY_BASE_VERSAL: &str = rbvgeb_docimasy_base_versal!();
+macro_rules! rbvgeb_docimasy_base_lettrine { () => { "Docimasy" }; }
+pub(crate) use rbvgeb_docimasy_base_lettrine;
+pub const RBVGEB_DOCIMASY_BASE_LETTRINE: &str = rbvgeb_docimasy_base_lettrine!();
+macro_rules! rbvgeb_docimasy_plural { () => { "docimasies" }; }
+pub(crate) use rbvgeb_docimasy_plural;
+pub const RBVGEB_DOCIMASY_PLURAL: &str = rbvgeb_docimasy_plural!();
+macro_rules! rbvgeb_docimasy_plural_versal { () => { "DOCIMASIES" }; }
+pub(crate) use rbvgeb_docimasy_plural_versal;
+pub const RBVGEB_DOCIMASY_PLURAL_VERSAL: &str = rbvgeb_docimasy_plural_versal!();
+macro_rules! rbvgeb_docimasy_plural_lettrine { () => { "Docimasies" }; }
+pub(crate) use rbvgeb_docimasy_plural_lettrine;
+pub const RBVGEB_DOCIMASY_PLURAL_LETTRINE: &str = rbvgeb_docimasy_plural_lettrine!();
+macro_rules! rbvgeb_docimasy_possessive { () => { "docimasy's" }; }
+pub(crate) use rbvgeb_docimasy_possessive;
+pub const RBVGEB_DOCIMASY_POSSESSIVE: &str = rbvgeb_docimasy_possessive!();
+macro_rules! rbvgeb_docimasy_possessive_versal { () => { "DOCIMASY'S" }; }
+pub(crate) use rbvgeb_docimasy_possessive_versal;
+pub const RBVGEB_DOCIMASY_POSSESSIVE_VERSAL: &str = rbvgeb_docimasy_possessive_versal!();
+macro_rules! rbvgeb_docimasy_possessive_lettrine { () => { "Docimasy's" }; }
+pub(crate) use rbvgeb_docimasy_possessive_lettrine;
+pub const RBVGEB_DOCIMASY_POSSESSIVE_LETTRINE: &str = rbvgeb_docimasy_possessive_lettrine!();
+macro_rules! rbvgeb_ephebeia_base { () => { "ephebeia" }; }
+pub(crate) use rbvgeb_ephebeia_base;
+pub const RBVGEB_EPHEBEIA_BASE: &str = rbvgeb_ephebeia_base!();
+macro_rules! rbvgeb_ephebeia_base_versal { () => { "EPHEBEIA" }; }
+pub(crate) use rbvgeb_ephebeia_base_versal;
+pub const RBVGEB_EPHEBEIA_BASE_VERSAL: &str = rbvgeb_ephebeia_base_versal!();
+macro_rules! rbvgeb_ephebeia_base_lettrine { () => { "Ephebeia" }; }
+pub(crate) use rbvgeb_ephebeia_base_lettrine;
+pub const RBVGEB_EPHEBEIA_BASE_LETTRINE: &str = rbvgeb_ephebeia_base_lettrine!();
+macro_rules! rbvgeb_ephebeia_plural { () => { "ephebeiai" }; }
+pub(crate) use rbvgeb_ephebeia_plural;
+pub const RBVGEB_EPHEBEIA_PLURAL: &str = rbvgeb_ephebeia_plural!();
+macro_rules! rbvgeb_ephebeia_plural_versal { () => { "EPHEBEIAI" }; }
+pub(crate) use rbvgeb_ephebeia_plural_versal;
+pub const RBVGEB_EPHEBEIA_PLURAL_VERSAL: &str = rbvgeb_ephebeia_plural_versal!();
+macro_rules! rbvgeb_ephebeia_plural_lettrine { () => { "Ephebeiai" }; }
+pub(crate) use rbvgeb_ephebeia_plural_lettrine;
+pub const RBVGEB_EPHEBEIA_PLURAL_LETTRINE: &str = rbvgeb_ephebeia_plural_lettrine!();
+macro_rules! rbvgeb_ephebeia_possessive { () => { "ephebeia's" }; }
+pub(crate) use rbvgeb_ephebeia_possessive;
+pub const RBVGEB_EPHEBEIA_POSSESSIVE: &str = rbvgeb_ephebeia_possessive!();
+macro_rules! rbvgeb_ephebeia_possessive_versal { () => { "EPHEBEIA'S" }; }
+pub(crate) use rbvgeb_ephebeia_possessive_versal;
+pub const RBVGEB_EPHEBEIA_POSSESSIVE_VERSAL: &str = rbvgeb_ephebeia_possessive_versal!();
+macro_rules! rbvgeb_ephebeia_possessive_lettrine { () => { "Ephebeia's" }; }
+pub(crate) use rbvgeb_ephebeia_possessive_lettrine;
+pub const RBVGEB_EPHEBEIA_POSSESSIVE_LETTRINE: &str = rbvgeb_ephebeia_possessive_lettrine!();
+macro_rules! rbvgeb_essai_base { () => { "essai" }; }
+pub(crate) use rbvgeb_essai_base;
+pub const RBVGEB_ESSAI_BASE: &str = rbvgeb_essai_base!();
+macro_rules! rbvgeb_essai_base_versal { () => { "ESSAI" }; }
+pub(crate) use rbvgeb_essai_base_versal;
+pub const RBVGEB_ESSAI_BASE_VERSAL: &str = rbvgeb_essai_base_versal!();
+macro_rules! rbvgeb_essai_base_lettrine { () => { "Essai" }; }
+pub(crate) use rbvgeb_essai_base_lettrine;
+pub const RBVGEB_ESSAI_BASE_LETTRINE: &str = rbvgeb_essai_base_lettrine!();
+macro_rules! rbvgeb_essai_plural { () => { "essais" }; }
+pub(crate) use rbvgeb_essai_plural;
+pub const RBVGEB_ESSAI_PLURAL: &str = rbvgeb_essai_plural!();
+macro_rules! rbvgeb_essai_plural_versal { () => { "ESSAIS" }; }
+pub(crate) use rbvgeb_essai_plural_versal;
+pub const RBVGEB_ESSAI_PLURAL_VERSAL: &str = rbvgeb_essai_plural_versal!();
+macro_rules! rbvgeb_essai_plural_lettrine { () => { "Essais" }; }
+pub(crate) use rbvgeb_essai_plural_lettrine;
+pub const RBVGEB_ESSAI_PLURAL_LETTRINE: &str = rbvgeb_essai_plural_lettrine!();
+macro_rules! rbvgeb_essai_possessive { () => { "essai's" }; }
+pub(crate) use rbvgeb_essai_possessive;
+pub const RBVGEB_ESSAI_POSSESSIVE: &str = rbvgeb_essai_possessive!();
+macro_rules! rbvgeb_essai_possessive_versal { () => { "ESSAI'S" }; }
+pub(crate) use rbvgeb_essai_possessive_versal;
+pub const RBVGEB_ESSAI_POSSESSIVE_VERSAL: &str = rbvgeb_essai_possessive_versal!();
+macro_rules! rbvgeb_essai_possessive_lettrine { () => { "Essai's" }; }
+pub(crate) use rbvgeb_essai_possessive_lettrine;
+pub const RBVGEB_ESSAI_POSSESSIVE_LETTRINE: &str = rbvgeb_essai_possessive_lettrine!();
+macro_rules! rbvgeb_exedra_base { () => { "exedra" }; }
+pub(crate) use rbvgeb_exedra_base;
+pub const RBVGEB_EXEDRA_BASE: &str = rbvgeb_exedra_base!();
+macro_rules! rbvgeb_exedra_base_versal { () => { "EXEDRA" }; }
+pub(crate) use rbvgeb_exedra_base_versal;
+pub const RBVGEB_EXEDRA_BASE_VERSAL: &str = rbvgeb_exedra_base_versal!();
+macro_rules! rbvgeb_exedra_base_lettrine { () => { "Exedra" }; }
+pub(crate) use rbvgeb_exedra_base_lettrine;
+pub const RBVGEB_EXEDRA_BASE_LETTRINE: &str = rbvgeb_exedra_base_lettrine!();
+macro_rules! rbvgeb_exedra_plural { () => { "exedrae" }; }
+pub(crate) use rbvgeb_exedra_plural;
+pub const RBVGEB_EXEDRA_PLURAL: &str = rbvgeb_exedra_plural!();
+macro_rules! rbvgeb_exedra_plural_versal { () => { "EXEDRAE" }; }
+pub(crate) use rbvgeb_exedra_plural_versal;
+pub const RBVGEB_EXEDRA_PLURAL_VERSAL: &str = rbvgeb_exedra_plural_versal!();
+macro_rules! rbvgeb_exedra_plural_lettrine { () => { "Exedrae" }; }
+pub(crate) use rbvgeb_exedra_plural_lettrine;
+pub const RBVGEB_EXEDRA_PLURAL_LETTRINE: &str = rbvgeb_exedra_plural_lettrine!();
+macro_rules! rbvgeb_exedra_possessive { () => { "exedra's" }; }
+pub(crate) use rbvgeb_exedra_possessive;
+pub const RBVGEB_EXEDRA_POSSESSIVE: &str = rbvgeb_exedra_possessive!();
+macro_rules! rbvgeb_exedra_possessive_versal { () => { "EXEDRA'S" }; }
+pub(crate) use rbvgeb_exedra_possessive_versal;
+pub const RBVGEB_EXEDRA_POSSESSIVE_VERSAL: &str = rbvgeb_exedra_possessive_versal!();
+macro_rules! rbvgeb_exedra_possessive_lettrine { () => { "Exedra's" }; }
+pub(crate) use rbvgeb_exedra_possessive_lettrine;
+pub const RBVGEB_EXEDRA_POSSESSIVE_LETTRINE: &str = rbvgeb_exedra_possessive_lettrine!();
+macro_rules! rbvgeb_harbinger_base { () => { "harbinger" }; }
+pub(crate) use rbvgeb_harbinger_base;
+pub const RBVGEB_HARBINGER_BASE: &str = rbvgeb_harbinger_base!();
+macro_rules! rbvgeb_harbinger_base_versal { () => { "HARBINGER" }; }
+pub(crate) use rbvgeb_harbinger_base_versal;
+pub const RBVGEB_HARBINGER_BASE_VERSAL: &str = rbvgeb_harbinger_base_versal!();
+macro_rules! rbvgeb_harbinger_base_lettrine { () => { "Harbinger" }; }
+pub(crate) use rbvgeb_harbinger_base_lettrine;
+pub const RBVGEB_HARBINGER_BASE_LETTRINE: &str = rbvgeb_harbinger_base_lettrine!();
+macro_rules! rbvgeb_harbinger_plural { () => { "harbingers" }; }
+pub(crate) use rbvgeb_harbinger_plural;
+pub const RBVGEB_HARBINGER_PLURAL: &str = rbvgeb_harbinger_plural!();
+macro_rules! rbvgeb_harbinger_plural_versal { () => { "HARBINGERS" }; }
+pub(crate) use rbvgeb_harbinger_plural_versal;
+pub const RBVGEB_HARBINGER_PLURAL_VERSAL: &str = rbvgeb_harbinger_plural_versal!();
+macro_rules! rbvgeb_harbinger_plural_lettrine { () => { "Harbingers" }; }
+pub(crate) use rbvgeb_harbinger_plural_lettrine;
+pub const RBVGEB_HARBINGER_PLURAL_LETTRINE: &str = rbvgeb_harbinger_plural_lettrine!();
+macro_rules! rbvgeb_harbinger_possessive { () => { "harbinger's" }; }
+pub(crate) use rbvgeb_harbinger_possessive;
+pub const RBVGEB_HARBINGER_POSSESSIVE: &str = rbvgeb_harbinger_possessive!();
+macro_rules! rbvgeb_harbinger_possessive_versal { () => { "HARBINGER'S" }; }
+pub(crate) use rbvgeb_harbinger_possessive_versal;
+pub const RBVGEB_HARBINGER_POSSESSIVE_VERSAL: &str = rbvgeb_harbinger_possessive_versal!();
+macro_rules! rbvgeb_harbinger_possessive_lettrine { () => { "Harbinger's" }; }
+pub(crate) use rbvgeb_harbinger_possessive_lettrine;
+pub const RBVGEB_HARBINGER_POSSESSIVE_LETTRINE: &str = rbvgeb_harbinger_possessive_lettrine!();
+macro_rules! rbvgeb_hierophant_base { () => { "hierophant" }; }
+pub(crate) use rbvgeb_hierophant_base;
+pub const RBVGEB_HIEROPHANT_BASE: &str = rbvgeb_hierophant_base!();
+macro_rules! rbvgeb_hierophant_base_versal { () => { "HIEROPHANT" }; }
+pub(crate) use rbvgeb_hierophant_base_versal;
+pub const RBVGEB_HIEROPHANT_BASE_VERSAL: &str = rbvgeb_hierophant_base_versal!();
+macro_rules! rbvgeb_hierophant_base_lettrine { () => { "Hierophant" }; }
+pub(crate) use rbvgeb_hierophant_base_lettrine;
+pub const RBVGEB_HIEROPHANT_BASE_LETTRINE: &str = rbvgeb_hierophant_base_lettrine!();
+macro_rules! rbvgeb_hierophant_plural { () => { "hierophants" }; }
+pub(crate) use rbvgeb_hierophant_plural;
+pub const RBVGEB_HIEROPHANT_PLURAL: &str = rbvgeb_hierophant_plural!();
+macro_rules! rbvgeb_hierophant_plural_versal { () => { "HIEROPHANTS" }; }
+pub(crate) use rbvgeb_hierophant_plural_versal;
+pub const RBVGEB_HIEROPHANT_PLURAL_VERSAL: &str = rbvgeb_hierophant_plural_versal!();
+macro_rules! rbvgeb_hierophant_plural_lettrine { () => { "Hierophants" }; }
+pub(crate) use rbvgeb_hierophant_plural_lettrine;
+pub const RBVGEB_HIEROPHANT_PLURAL_LETTRINE: &str = rbvgeb_hierophant_plural_lettrine!();
+macro_rules! rbvgeb_hierophant_possessive { () => { "hierophant's" }; }
+pub(crate) use rbvgeb_hierophant_possessive;
+pub const RBVGEB_HIEROPHANT_POSSESSIVE: &str = rbvgeb_hierophant_possessive!();
+macro_rules! rbvgeb_hierophant_possessive_versal { () => { "HIEROPHANT'S" }; }
+pub(crate) use rbvgeb_hierophant_possessive_versal;
+pub const RBVGEB_HIEROPHANT_POSSESSIVE_VERSAL: &str = rbvgeb_hierophant_possessive_versal!();
+macro_rules! rbvgeb_hierophant_possessive_lettrine { () => { "Hierophant's" }; }
+pub(crate) use rbvgeb_hierophant_possessive_lettrine;
+pub const RBVGEB_HIEROPHANT_POSSESSIVE_LETTRINE: &str = rbvgeb_hierophant_possessive_lettrine!();
+macro_rules! rbvgeb_kerygma_base { () => { "kerygma" }; }
+pub(crate) use rbvgeb_kerygma_base;
+pub const RBVGEB_KERYGMA_BASE: &str = rbvgeb_kerygma_base!();
+macro_rules! rbvgeb_kerygma_base_versal { () => { "KERYGMA" }; }
+pub(crate) use rbvgeb_kerygma_base_versal;
+pub const RBVGEB_KERYGMA_BASE_VERSAL: &str = rbvgeb_kerygma_base_versal!();
+macro_rules! rbvgeb_kerygma_base_lettrine { () => { "Kerygma" }; }
+pub(crate) use rbvgeb_kerygma_base_lettrine;
+pub const RBVGEB_KERYGMA_BASE_LETTRINE: &str = rbvgeb_kerygma_base_lettrine!();
+macro_rules! rbvgeb_kerygma_plural { () => { "kerygmata" }; }
+pub(crate) use rbvgeb_kerygma_plural;
+pub const RBVGEB_KERYGMA_PLURAL: &str = rbvgeb_kerygma_plural!();
+macro_rules! rbvgeb_kerygma_plural_versal { () => { "KERYGMATA" }; }
+pub(crate) use rbvgeb_kerygma_plural_versal;
+pub const RBVGEB_KERYGMA_PLURAL_VERSAL: &str = rbvgeb_kerygma_plural_versal!();
+macro_rules! rbvgeb_kerygma_plural_lettrine { () => { "Kerygmata" }; }
+pub(crate) use rbvgeb_kerygma_plural_lettrine;
+pub const RBVGEB_KERYGMA_PLURAL_LETTRINE: &str = rbvgeb_kerygma_plural_lettrine!();
+macro_rules! rbvgeb_kerygma_possessive { () => { "kerygma's" }; }
+pub(crate) use rbvgeb_kerygma_possessive;
+pub const RBVGEB_KERYGMA_POSSESSIVE: &str = rbvgeb_kerygma_possessive!();
+macro_rules! rbvgeb_kerygma_possessive_versal { () => { "KERYGMA'S" }; }
+pub(crate) use rbvgeb_kerygma_possessive_versal;
+pub const RBVGEB_KERYGMA_POSSESSIVE_VERSAL: &str = rbvgeb_kerygma_possessive_versal!();
+macro_rules! rbvgeb_kerygma_possessive_lettrine { () => { "Kerygma's" }; }
+pub(crate) use rbvgeb_kerygma_possessive_lettrine;
+pub const RBVGEB_KERYGMA_POSSESSIVE_LETTRINE: &str = rbvgeb_kerygma_possessive_lettrine!();
+macro_rules! rbvgeb_narthex_base { () => { "narthex" }; }
+pub(crate) use rbvgeb_narthex_base;
+pub const RBVGEB_NARTHEX_BASE: &str = rbvgeb_narthex_base!();
+macro_rules! rbvgeb_narthex_base_versal { () => { "NARTHEX" }; }
+pub(crate) use rbvgeb_narthex_base_versal;
+pub const RBVGEB_NARTHEX_BASE_VERSAL: &str = rbvgeb_narthex_base_versal!();
+macro_rules! rbvgeb_narthex_base_lettrine { () => { "Narthex" }; }
+pub(crate) use rbvgeb_narthex_base_lettrine;
+pub const RBVGEB_NARTHEX_BASE_LETTRINE: &str = rbvgeb_narthex_base_lettrine!();
+macro_rules! rbvgeb_narthex_plural { () => { "narthexes" }; }
+pub(crate) use rbvgeb_narthex_plural;
+pub const RBVGEB_NARTHEX_PLURAL: &str = rbvgeb_narthex_plural!();
+macro_rules! rbvgeb_narthex_plural_versal { () => { "NARTHEXES" }; }
+pub(crate) use rbvgeb_narthex_plural_versal;
+pub const RBVGEB_NARTHEX_PLURAL_VERSAL: &str = rbvgeb_narthex_plural_versal!();
+macro_rules! rbvgeb_narthex_plural_lettrine { () => { "Narthexes" }; }
+pub(crate) use rbvgeb_narthex_plural_lettrine;
+pub const RBVGEB_NARTHEX_PLURAL_LETTRINE: &str = rbvgeb_narthex_plural_lettrine!();
+macro_rules! rbvgeb_narthex_possessive { () => { "narthex's" }; }
+pub(crate) use rbvgeb_narthex_possessive;
+pub const RBVGEB_NARTHEX_POSSESSIVE: &str = rbvgeb_narthex_possessive!();
+macro_rules! rbvgeb_narthex_possessive_versal { () => { "NARTHEX'S" }; }
+pub(crate) use rbvgeb_narthex_possessive_versal;
+pub const RBVGEB_NARTHEX_POSSESSIVE_VERSAL: &str = rbvgeb_narthex_possessive_versal!();
+macro_rules! rbvgeb_narthex_possessive_lettrine { () => { "Narthex's" }; }
+pub(crate) use rbvgeb_narthex_possessive_lettrine;
+pub const RBVGEB_NARTHEX_POSSESSIVE_LETTRINE: &str = rbvgeb_narthex_possessive_lettrine!();
+macro_rules! rbvgeb_ostend_base { () => { "ostend" }; }
+pub(crate) use rbvgeb_ostend_base;
+pub const RBVGEB_OSTEND_BASE: &str = rbvgeb_ostend_base!();
+macro_rules! rbvgeb_ostend_base_versal { () => { "OSTEND" }; }
+pub(crate) use rbvgeb_ostend_base_versal;
+pub const RBVGEB_OSTEND_BASE_VERSAL: &str = rbvgeb_ostend_base_versal!();
+macro_rules! rbvgeb_ostend_base_lettrine { () => { "Ostend" }; }
+pub(crate) use rbvgeb_ostend_base_lettrine;
+pub const RBVGEB_OSTEND_BASE_LETTRINE: &str = rbvgeb_ostend_base_lettrine!();
+macro_rules! rbvgeb_ostend_third_singular { () => { "ostends" }; }
+pub(crate) use rbvgeb_ostend_third_singular;
+pub const RBVGEB_OSTEND_THIRD_SINGULAR: &str = rbvgeb_ostend_third_singular!();
+macro_rules! rbvgeb_ostend_third_singular_versal { () => { "OSTENDS" }; }
+pub(crate) use rbvgeb_ostend_third_singular_versal;
+pub const RBVGEB_OSTEND_THIRD_SINGULAR_VERSAL: &str = rbvgeb_ostend_third_singular_versal!();
+macro_rules! rbvgeb_ostend_third_singular_lettrine { () => { "Ostends" }; }
+pub(crate) use rbvgeb_ostend_third_singular_lettrine;
+pub const RBVGEB_OSTEND_THIRD_SINGULAR_LETTRINE: &str = rbvgeb_ostend_third_singular_lettrine!();
+macro_rules! rbvgeb_ostend_past { () => { "ostended" }; }
+pub(crate) use rbvgeb_ostend_past;
+pub const RBVGEB_OSTEND_PAST: &str = rbvgeb_ostend_past!();
+macro_rules! rbvgeb_ostend_past_versal { () => { "OSTENDED" }; }
+pub(crate) use rbvgeb_ostend_past_versal;
+pub const RBVGEB_OSTEND_PAST_VERSAL: &str = rbvgeb_ostend_past_versal!();
+macro_rules! rbvgeb_ostend_past_lettrine { () => { "Ostended" }; }
+pub(crate) use rbvgeb_ostend_past_lettrine;
+pub const RBVGEB_OSTEND_PAST_LETTRINE: &str = rbvgeb_ostend_past_lettrine!();
+macro_rules! rbvgeb_ostend_progressive { () => { "ostending" }; }
+pub(crate) use rbvgeb_ostend_progressive;
+pub const RBVGEB_OSTEND_PROGRESSIVE: &str = rbvgeb_ostend_progressive!();
+macro_rules! rbvgeb_ostend_progressive_versal { () => { "OSTENDING" }; }
+pub(crate) use rbvgeb_ostend_progressive_versal;
+pub const RBVGEB_OSTEND_PROGRESSIVE_VERSAL: &str = rbvgeb_ostend_progressive_versal!();
+macro_rules! rbvgeb_ostend_progressive_lettrine { () => { "Ostending" }; }
+pub(crate) use rbvgeb_ostend_progressive_lettrine;
+pub const RBVGEB_OSTEND_PROGRESSIVE_LETTRINE: &str = rbvgeb_ostend_progressive_lettrine!();
+macro_rules! rbvgeb_ostend_nominalization { () => { "ostension" }; }
+pub(crate) use rbvgeb_ostend_nominalization;
+pub const RBVGEB_OSTEND_NOMINALIZATION: &str = rbvgeb_ostend_nominalization!();
+macro_rules! rbvgeb_ostend_nominalization_versal { () => { "OSTENSION" }; }
+pub(crate) use rbvgeb_ostend_nominalization_versal;
+pub const RBVGEB_OSTEND_NOMINALIZATION_VERSAL: &str = rbvgeb_ostend_nominalization_versal!();
+macro_rules! rbvgeb_ostend_nominalization_lettrine { () => { "Ostension" }; }
+pub(crate) use rbvgeb_ostend_nominalization_lettrine;
+pub const RBVGEB_OSTEND_NOMINALIZATION_LETTRINE: &str = rbvgeb_ostend_nominalization_lettrine!();
+macro_rules! rbvgeb_palaestra_base { () => { "palaestra" }; }
+pub(crate) use rbvgeb_palaestra_base;
+pub const RBVGEB_PALAESTRA_BASE: &str = rbvgeb_palaestra_base!();
+macro_rules! rbvgeb_palaestra_base_versal { () => { "PALAESTRA" }; }
+pub(crate) use rbvgeb_palaestra_base_versal;
+pub const RBVGEB_PALAESTRA_BASE_VERSAL: &str = rbvgeb_palaestra_base_versal!();
+macro_rules! rbvgeb_palaestra_base_lettrine { () => { "Palaestra" }; }
+pub(crate) use rbvgeb_palaestra_base_lettrine;
+pub const RBVGEB_PALAESTRA_BASE_LETTRINE: &str = rbvgeb_palaestra_base_lettrine!();
+macro_rules! rbvgeb_palaestra_plural { () => { "palaestrae" }; }
+pub(crate) use rbvgeb_palaestra_plural;
+pub const RBVGEB_PALAESTRA_PLURAL: &str = rbvgeb_palaestra_plural!();
+macro_rules! rbvgeb_palaestra_plural_versal { () => { "PALAESTRAE" }; }
+pub(crate) use rbvgeb_palaestra_plural_versal;
+pub const RBVGEB_PALAESTRA_PLURAL_VERSAL: &str = rbvgeb_palaestra_plural_versal!();
+macro_rules! rbvgeb_palaestra_plural_lettrine { () => { "Palaestrae" }; }
+pub(crate) use rbvgeb_palaestra_plural_lettrine;
+pub const RBVGEB_PALAESTRA_PLURAL_LETTRINE: &str = rbvgeb_palaestra_plural_lettrine!();
+macro_rules! rbvgeb_palaestra_possessive { () => { "palaestra's" }; }
+pub(crate) use rbvgeb_palaestra_possessive;
+pub const RBVGEB_PALAESTRA_POSSESSIVE: &str = rbvgeb_palaestra_possessive!();
+macro_rules! rbvgeb_palaestra_possessive_versal { () => { "PALAESTRA'S" }; }
+pub(crate) use rbvgeb_palaestra_possessive_versal;
+pub const RBVGEB_PALAESTRA_POSSESSIVE_VERSAL: &str = rbvgeb_palaestra_possessive_versal!();
+macro_rules! rbvgeb_palaestra_possessive_lettrine { () => { "Palaestra's" }; }
+pub(crate) use rbvgeb_palaestra_possessive_lettrine;
+pub const RBVGEB_PALAESTRA_POSSESSIVE_LETTRINE: &str = rbvgeb_palaestra_possessive_lettrine!();
+macro_rules! rbvgeb_regulus_base { () => { "regulus" }; }
+pub(crate) use rbvgeb_regulus_base;
+pub const RBVGEB_REGULUS_BASE: &str = rbvgeb_regulus_base!();
+macro_rules! rbvgeb_regulus_base_versal { () => { "REGULUS" }; }
+pub(crate) use rbvgeb_regulus_base_versal;
+pub const RBVGEB_REGULUS_BASE_VERSAL: &str = rbvgeb_regulus_base_versal!();
+macro_rules! rbvgeb_regulus_base_lettrine { () => { "Regulus" }; }
+pub(crate) use rbvgeb_regulus_base_lettrine;
+pub const RBVGEB_REGULUS_BASE_LETTRINE: &str = rbvgeb_regulus_base_lettrine!();
+macro_rules! rbvgeb_regulus_plural { () => { "reguli" }; }
+pub(crate) use rbvgeb_regulus_plural;
+pub const RBVGEB_REGULUS_PLURAL: &str = rbvgeb_regulus_plural!();
+macro_rules! rbvgeb_regulus_plural_versal { () => { "REGULI" }; }
+pub(crate) use rbvgeb_regulus_plural_versal;
+pub const RBVGEB_REGULUS_PLURAL_VERSAL: &str = rbvgeb_regulus_plural_versal!();
+macro_rules! rbvgeb_regulus_plural_lettrine { () => { "Reguli" }; }
+pub(crate) use rbvgeb_regulus_plural_lettrine;
+pub const RBVGEB_REGULUS_PLURAL_LETTRINE: &str = rbvgeb_regulus_plural_lettrine!();
+macro_rules! rbvgeb_regulus_possessive { () => { "regulus's" }; }
+pub(crate) use rbvgeb_regulus_possessive;
+pub const RBVGEB_REGULUS_POSSESSIVE: &str = rbvgeb_regulus_possessive!();
+macro_rules! rbvgeb_regulus_possessive_versal { () => { "REGULUS'S" }; }
+pub(crate) use rbvgeb_regulus_possessive_versal;
+pub const RBVGEB_REGULUS_POSSESSIVE_VERSAL: &str = rbvgeb_regulus_possessive_versal!();
+macro_rules! rbvgeb_regulus_possessive_lettrine { () => { "Regulus's" }; }
+pub(crate) use rbvgeb_regulus_possessive_lettrine;
+pub const RBVGEB_REGULUS_POSSESSIVE_LETTRINE: &str = rbvgeb_regulus_possessive_lettrine!();
+macro_rules! rbvgeb_sepose_base { () => { "sepose" }; }
+pub(crate) use rbvgeb_sepose_base;
+pub const RBVGEB_SEPOSE_BASE: &str = rbvgeb_sepose_base!();
+macro_rules! rbvgeb_sepose_base_versal { () => { "SEPOSE" }; }
+pub(crate) use rbvgeb_sepose_base_versal;
+pub const RBVGEB_SEPOSE_BASE_VERSAL: &str = rbvgeb_sepose_base_versal!();
+macro_rules! rbvgeb_sepose_base_lettrine { () => { "Sepose" }; }
+pub(crate) use rbvgeb_sepose_base_lettrine;
+pub const RBVGEB_SEPOSE_BASE_LETTRINE: &str = rbvgeb_sepose_base_lettrine!();
+macro_rules! rbvgeb_sepose_third_singular { () => { "seposes" }; }
+pub(crate) use rbvgeb_sepose_third_singular;
+pub const RBVGEB_SEPOSE_THIRD_SINGULAR: &str = rbvgeb_sepose_third_singular!();
+macro_rules! rbvgeb_sepose_third_singular_versal { () => { "SEPOSES" }; }
+pub(crate) use rbvgeb_sepose_third_singular_versal;
+pub const RBVGEB_SEPOSE_THIRD_SINGULAR_VERSAL: &str = rbvgeb_sepose_third_singular_versal!();
+macro_rules! rbvgeb_sepose_third_singular_lettrine { () => { "Seposes" }; }
+pub(crate) use rbvgeb_sepose_third_singular_lettrine;
+pub const RBVGEB_SEPOSE_THIRD_SINGULAR_LETTRINE: &str = rbvgeb_sepose_third_singular_lettrine!();
+macro_rules! rbvgeb_sepose_past { () => { "seposed" }; }
+pub(crate) use rbvgeb_sepose_past;
+pub const RBVGEB_SEPOSE_PAST: &str = rbvgeb_sepose_past!();
+macro_rules! rbvgeb_sepose_past_versal { () => { "SEPOSED" }; }
+pub(crate) use rbvgeb_sepose_past_versal;
+pub const RBVGEB_SEPOSE_PAST_VERSAL: &str = rbvgeb_sepose_past_versal!();
+macro_rules! rbvgeb_sepose_past_lettrine { () => { "Seposed" }; }
+pub(crate) use rbvgeb_sepose_past_lettrine;
+pub const RBVGEB_SEPOSE_PAST_LETTRINE: &str = rbvgeb_sepose_past_lettrine!();
+macro_rules! rbvgeb_sepose_progressive { () => { "seposing" }; }
+pub(crate) use rbvgeb_sepose_progressive;
+pub const RBVGEB_SEPOSE_PROGRESSIVE: &str = rbvgeb_sepose_progressive!();
+macro_rules! rbvgeb_sepose_progressive_versal { () => { "SEPOSING" }; }
+pub(crate) use rbvgeb_sepose_progressive_versal;
+pub const RBVGEB_SEPOSE_PROGRESSIVE_VERSAL: &str = rbvgeb_sepose_progressive_versal!();
+macro_rules! rbvgeb_sepose_progressive_lettrine { () => { "Seposing" }; }
+pub(crate) use rbvgeb_sepose_progressive_lettrine;
+pub const RBVGEB_SEPOSE_PROGRESSIVE_LETTRINE: &str = rbvgeb_sepose_progressive_lettrine!();
+macro_rules! rbvgeb_sepose_nominalization { () => { "seposition" }; }
+pub(crate) use rbvgeb_sepose_nominalization;
+pub const RBVGEB_SEPOSE_NOMINALIZATION: &str = rbvgeb_sepose_nominalization!();
+macro_rules! rbvgeb_sepose_nominalization_versal { () => { "SEPOSITION" }; }
+pub(crate) use rbvgeb_sepose_nominalization_versal;
+pub const RBVGEB_SEPOSE_NOMINALIZATION_VERSAL: &str = rbvgeb_sepose_nominalization_versal!();
+macro_rules! rbvgeb_sepose_nominalization_lettrine { () => { "Seposition" }; }
+pub(crate) use rbvgeb_sepose_nominalization_lettrine;
+pub const RBVGEB_SEPOSE_NOMINALIZATION_LETTRINE: &str = rbvgeb_sepose_nominalization_lettrine!();
+macro_rules! rbvgeb_temenos_base { () => { "temenos" }; }
+pub(crate) use rbvgeb_temenos_base;
+pub const RBVGEB_TEMENOS_BASE: &str = rbvgeb_temenos_base!();
+macro_rules! rbvgeb_temenos_base_versal { () => { "TEMENOS" }; }
+pub(crate) use rbvgeb_temenos_base_versal;
+pub const RBVGEB_TEMENOS_BASE_VERSAL: &str = rbvgeb_temenos_base_versal!();
+macro_rules! rbvgeb_temenos_base_lettrine { () => { "Temenos" }; }
+pub(crate) use rbvgeb_temenos_base_lettrine;
+pub const RBVGEB_TEMENOS_BASE_LETTRINE: &str = rbvgeb_temenos_base_lettrine!();
+macro_rules! rbvgeb_temenos_plural { () => { "temene" }; }
+pub(crate) use rbvgeb_temenos_plural;
+pub const RBVGEB_TEMENOS_PLURAL: &str = rbvgeb_temenos_plural!();
+macro_rules! rbvgeb_temenos_plural_versal { () => { "TEMENE" }; }
+pub(crate) use rbvgeb_temenos_plural_versal;
+pub const RBVGEB_TEMENOS_PLURAL_VERSAL: &str = rbvgeb_temenos_plural_versal!();
+macro_rules! rbvgeb_temenos_plural_lettrine { () => { "Temene" }; }
+pub(crate) use rbvgeb_temenos_plural_lettrine;
+pub const RBVGEB_TEMENOS_PLURAL_LETTRINE: &str = rbvgeb_temenos_plural_lettrine!();
+macro_rules! rbvgeb_temenos_possessive { () => { "temenos's" }; }
+pub(crate) use rbvgeb_temenos_possessive;
+pub const RBVGEB_TEMENOS_POSSESSIVE: &str = rbvgeb_temenos_possessive!();
+macro_rules! rbvgeb_temenos_possessive_versal { () => { "TEMENOS'S" }; }
+pub(crate) use rbvgeb_temenos_possessive_versal;
+pub const RBVGEB_TEMENOS_POSSESSIVE_VERSAL: &str = rbvgeb_temenos_possessive_versal!();
+macro_rules! rbvgeb_temenos_possessive_lettrine { () => { "Temenos's" }; }
+pub(crate) use rbvgeb_temenos_possessive_lettrine;
+pub const RBVGEB_TEMENOS_POSSESSIVE_LETTRINE: &str = rbvgeb_temenos_possessive_lettrine!();
+macro_rules! rbvgeb_sortie_base { () => { "sortie" }; }
+pub(crate) use rbvgeb_sortie_base;
+pub const RBVGEB_SORTIE_BASE: &str = rbvgeb_sortie_base!();
+macro_rules! rbvgeb_sortie_base_versal { () => { "SORTIE" }; }
+pub(crate) use rbvgeb_sortie_base_versal;
+pub const RBVGEB_SORTIE_BASE_VERSAL: &str = rbvgeb_sortie_base_versal!();
+macro_rules! rbvgeb_sortie_base_lettrine { () => { "Sortie" }; }
+pub(crate) use rbvgeb_sortie_base_lettrine;
+pub const RBVGEB_SORTIE_BASE_LETTRINE: &str = rbvgeb_sortie_base_lettrine!();
+macro_rules! rbvgeb_sortie_third_singular { () => { "sorties" }; }
+pub(crate) use rbvgeb_sortie_third_singular;
+pub const RBVGEB_SORTIE_THIRD_SINGULAR: &str = rbvgeb_sortie_third_singular!();
+macro_rules! rbvgeb_sortie_third_singular_versal { () => { "SORTIES" }; }
+pub(crate) use rbvgeb_sortie_third_singular_versal;
+pub const RBVGEB_SORTIE_THIRD_SINGULAR_VERSAL: &str = rbvgeb_sortie_third_singular_versal!();
+macro_rules! rbvgeb_sortie_third_singular_lettrine { () => { "Sorties" }; }
+pub(crate) use rbvgeb_sortie_third_singular_lettrine;
+pub const RBVGEB_SORTIE_THIRD_SINGULAR_LETTRINE: &str = rbvgeb_sortie_third_singular_lettrine!();
+macro_rules! rbvgeb_sortie_past { () => { "sortied" }; }
+pub(crate) use rbvgeb_sortie_past;
+pub const RBVGEB_SORTIE_PAST: &str = rbvgeb_sortie_past!();
+macro_rules! rbvgeb_sortie_past_versal { () => { "SORTIED" }; }
+pub(crate) use rbvgeb_sortie_past_versal;
+pub const RBVGEB_SORTIE_PAST_VERSAL: &str = rbvgeb_sortie_past_versal!();
+macro_rules! rbvgeb_sortie_past_lettrine { () => { "Sortied" }; }
+pub(crate) use rbvgeb_sortie_past_lettrine;
+pub const RBVGEB_SORTIE_PAST_LETTRINE: &str = rbvgeb_sortie_past_lettrine!();
+macro_rules! rbvgeb_sortie_progressive { () => { "sortieing" }; }
+pub(crate) use rbvgeb_sortie_progressive;
+pub const RBVGEB_SORTIE_PROGRESSIVE: &str = rbvgeb_sortie_progressive!();
+macro_rules! rbvgeb_sortie_progressive_versal { () => { "SORTIEING" }; }
+pub(crate) use rbvgeb_sortie_progressive_versal;
+pub const RBVGEB_SORTIE_PROGRESSIVE_VERSAL: &str = rbvgeb_sortie_progressive_versal!();
+macro_rules! rbvgeb_sortie_progressive_lettrine { () => { "Sortieing" }; }
+pub(crate) use rbvgeb_sortie_progressive_lettrine;
+pub const RBVGEB_SORTIE_PROGRESSIVE_LETTRINE: &str = rbvgeb_sortie_progressive_lettrine!();
+macro_rules! rbvgeb_sortie_plural { () => { "sorties" }; }
+pub(crate) use rbvgeb_sortie_plural;
+pub const RBVGEB_SORTIE_PLURAL: &str = rbvgeb_sortie_plural!();
+macro_rules! rbvgeb_sortie_plural_versal { () => { "SORTIES" }; }
+pub(crate) use rbvgeb_sortie_plural_versal;
+pub const RBVGEB_SORTIE_PLURAL_VERSAL: &str = rbvgeb_sortie_plural_versal!();
+macro_rules! rbvgeb_sortie_plural_lettrine { () => { "Sorties" }; }
+pub(crate) use rbvgeb_sortie_plural_lettrine;
+pub const RBVGEB_SORTIE_PLURAL_LETTRINE: &str = rbvgeb_sortie_plural_lettrine!();
+macro_rules! rbvgeb_sortie_possessive { () => { "sortie's" }; }
+pub(crate) use rbvgeb_sortie_possessive;
+pub const RBVGEB_SORTIE_POSSESSIVE: &str = rbvgeb_sortie_possessive!();
+macro_rules! rbvgeb_sortie_possessive_versal { () => { "SORTIE'S" }; }
+pub(crate) use rbvgeb_sortie_possessive_versal;
+pub const RBVGEB_SORTIE_POSSESSIVE_VERSAL: &str = rbvgeb_sortie_possessive_versal!();
+macro_rules! rbvgeb_sortie_possessive_lettrine { () => { "Sortie's" }; }
+pub(crate) use rbvgeb_sortie_possessive_lettrine;
+pub const RBVGEB_SORTIE_POSSESSIVE_LETTRINE: &str = rbvgeb_sortie_possessive_lettrine!();
+macro_rules! rbvgeb_sortie_nominalization { () => { "sortie" }; }
+pub(crate) use rbvgeb_sortie_nominalization;
+pub const RBVGEB_SORTIE_NOMINALIZATION: &str = rbvgeb_sortie_nominalization!();
+macro_rules! rbvgeb_sortie_nominalization_versal { () => { "SORTIE" }; }
+pub(crate) use rbvgeb_sortie_nominalization_versal;
+pub const RBVGEB_SORTIE_NOMINALIZATION_VERSAL: &str = rbvgeb_sortie_nominalization_versal!();
+macro_rules! rbvgeb_sortie_nominalization_lettrine { () => { "Sortie" }; }
+pub(crate) use rbvgeb_sortie_nominalization_lettrine;
+pub const RBVGEB_SORTIE_NOMINALIZATION_LETTRINE: &str = rbvgeb_sortie_nominalization_lettrine!();
+macro_rules! rbvgeb_rbfh_check_pediment { () => { "rbw-fhc" }; }
+pub(crate) use rbvgeb_rbfh_check_pediment;
+pub const RBVGEB_RBFH_CHECK_PEDIMENT: &str = rbvgeb_rbfh_check_pediment!();
+macro_rules! rbvgeb_rbfh_check_vessel_pediment { () => { "rbw-fhv" }; }
+pub(crate) use rbvgeb_rbfh_check_vessel_pediment;
+pub const RBVGEB_RBFH_CHECK_VESSEL_PEDIMENT: &str = rbvgeb_rbfh_check_vessel_pediment!();
+macro_rules! rbvgeb_rbfln_list_pediment { () => { "rbw-il" }; }
+pub(crate) use rbvgeb_rbfln_list_pediment;
+pub const RBVGEB_RBFLN_LIST_PEDIMENT: &str = rbvgeb_rbfln_list_pediment!();
+macro_rules! rbvgeb_rbgp_attribution_trail_pediment { () => { "rbw-da" }; }
+pub(crate) use rbvgeb_rbgp_attribution_trail_pediment;
+pub const RBVGEB_RBGP_ATTRIBUTION_TRAIL_PEDIMENT: &str = rbvgeb_rbgp_attribution_trail_pediment!();
+macro_rules! rbvgeb_rbgp_billing_links_pediment { () => { "rbw-db" }; }
+pub(crate) use rbvgeb_rbgp_billing_links_pediment;
+pub const RBVGEB_RBGP_BILLING_LINKS_PEDIMENT: &str = rbvgeb_rbgp_billing_links_pediment!();
+macro_rules! rbvgeb_rbgp_collate_pediment { () => { "rbw-rdc" }; }
+pub(crate) use rbvgeb_rbgp_collate_pediment;
+pub const RBVGEB_RBGP_COLLATE_PEDIMENT: &str = rbvgeb_rbgp_collate_pediment!();
+macro_rules! rbvgeb_rbgp_depot_info_pediment { () => { "rbw-di" }; }
+pub(crate) use rbvgeb_rbgp_depot_info_pediment;
+pub const RBVGEB_RBGP_DEPOT_INFO_PEDIMENT: &str = rbvgeb_rbgp_depot_info_pediment!();
+macro_rules! rbvgeb_rbgp_incuse_pediment { () => { "rbw-rdi" }; }
+pub(crate) use rbvgeb_rbgp_incuse_pediment;
+pub const RBVGEB_RBGP_INCUSE_PEDIMENT: &str = rbvgeb_rbgp_incuse_pediment!();
+macro_rules! rbvgeb_rbho_crash_course_pediment { () => { "rbw-Occ" }; }
+pub(crate) use rbvgeb_rbho_crash_course_pediment;
+pub const RBVGEB_RBHO_CRASH_COURSE_PEDIMENT: &str = rbvgeb_rbho_crash_course_pediment!();
+macro_rules! rbvgeb_rbho_director_airgap_pediment { () => { "rbw-Oda" }; }
+pub(crate) use rbvgeb_rbho_director_airgap_pediment;
+pub const RBVGEB_RBHO_DIRECTOR_AIRGAP_PEDIMENT: &str = rbvgeb_rbho_director_airgap_pediment!();
+macro_rules! rbvgeb_rbho_director_annex_pediment { () => { "rbw-Odb" }; }
+pub(crate) use rbvgeb_rbho_director_annex_pediment;
+pub const RBVGEB_RBHO_DIRECTOR_ANNEX_PEDIMENT: &str = rbvgeb_rbho_director_annex_pediment!();
+macro_rules! rbvgeb_rbho_director_first_build_pediment { () => { "rbw-Odf" }; }
+pub(crate) use rbvgeb_rbho_director_first_build_pediment;
+pub const RBVGEB_RBHO_DIRECTOR_FIRST_BUILD_PEDIMENT: &str = rbvgeb_rbho_director_first_build_pediment!();
+macro_rules! rbvgeb_rbho_director_graft_pediment { () => { "rbw-Odg" }; }
+pub(crate) use rbvgeb_rbho_director_graft_pediment;
+pub const RBVGEB_RBHO_DIRECTOR_GRAFT_PEDIMENT: &str = rbvgeb_rbho_director_graft_pediment!();
+macro_rules! rbvgeb_rbho_first_crucible_pediment { () => { "rbw-Ofc" }; }
+pub(crate) use rbvgeb_rbho_first_crucible_pediment;
+pub const RBVGEB_RBHO_FIRST_CRUCIBLE_PEDIMENT: &str = rbvgeb_rbho_first_crucible_pediment!();
+macro_rules! rbvgeb_rbho_payor_handbook_pediment { () => { "rbw-Op" }; }
+pub(crate) use rbvgeb_rbho_payor_handbook_pediment;
+pub const RBVGEB_RBHO_PAYOR_HANDBOOK_PEDIMENT: &str = rbvgeb_rbho_payor_handbook_pediment!();
+macro_rules! rbvgeb_rbho_start_here_pediment { () => { "rbw-o" }; }
+pub(crate) use rbvgeb_rbho_start_here_pediment;
+pub const RBVGEB_RBHO_START_HERE_PEDIMENT: &str = rbvgeb_rbho_start_here_pediment!();
+macro_rules! rbvgeb_rbho_tadmor_security_pediment { () => { "rbw-Ots" }; }
+pub(crate) use rbvgeb_rbho_tadmor_security_pediment;
+pub const RBVGEB_RBHO_TADMOR_SECURITY_PEDIMENT: &str = rbvgeb_rbho_tadmor_security_pediment!();
+macro_rules! rbvgeb_rbhpf_federation_entra_pediment { () => { "rbw-gPF" }; }
+pub(crate) use rbvgeb_rbhpf_federation_entra_pediment;
+pub const RBVGEB_RBHPF_FEDERATION_ENTRA_PEDIMENT: &str = rbvgeb_rbhpf_federation_entra_pediment!();
+macro_rules! rbvgeb_rbhpo_organization_pediment { () => { "rbw-gPO" }; }
+pub(crate) use rbvgeb_rbhpo_organization_pediment;
+pub const RBVGEB_RBHPO_ORGANIZATION_PEDIMENT: &str = rbvgeb_rbhpo_organization_pediment!();
+macro_rules! rbvgeb_rbldv_presage_pediment { () => { "rbw-lp" }; }
+pub(crate) use rbvgeb_rbldv_presage_pediment;
+pub const RBVGEB_RBLDV_PRESAGE_PEDIMENT: &str = rbvgeb_rbldv_presage_pediment!();
+macro_rules! rbvgeb_rblm_feign_pediment { () => { "rbw-MF" }; }
+pub(crate) use rbvgeb_rblm_feign_pediment;
+pub const RBVGEB_RBLM_FEIGN_PEDIMENT: &str = rbvgeb_rblm_feign_pediment!();
+macro_rules! rbvgeb_rblm_harbinger_pediment { () => { "rbw-MH" }; }
+pub(crate) use rbvgeb_rblm_harbinger_pediment;
+pub const RBVGEB_RBLM_HARBINGER_PEDIMENT: &str = rbvgeb_rblm_harbinger_pediment!();
+macro_rules! rbvgeb_rblm_voorloper_leftovers_pediment { () => { "rbw-vl" }; }
+pub(crate) use rbvgeb_rblm_voorloper_leftovers_pediment;
+pub const RBVGEB_RBLM_VOORLOPER_LEFTOVERS_PEDIMENT: &str = rbvgeb_rblm_voorloper_leftovers_pediment!();
+macro_rules! rbvgeb_rblm_voorloper_prepare_pediment { () => { "rbw-vP" }; }
+pub(crate) use rbvgeb_rblm_voorloper_prepare_pediment;
+pub const RBVGEB_RBLM_VOORLOPER_PREPARE_PEDIMENT: &str = rbvgeb_rblm_voorloper_prepare_pediment!();
+macro_rules! rbvgeb_rblm_zero_pediment { () => { "rbw-MZ" }; }
+pub(crate) use rbvgeb_rblm_zero_pediment;
+pub const RBVGEB_RBLM_ZERO_PEDIMENT: &str = rbvgeb_rblm_zero_pediment!();
+macro_rules! rbvgeb_rbob_bark_pediment { () => { "rbw-cb" }; }
+pub(crate) use rbvgeb_rbob_bark_pediment;
+pub const RBVGEB_RBOB_BARK_PEDIMENT: &str = rbvgeb_rbob_bark_pediment!();
+macro_rules! rbvgeb_rbob_charged_pediment { () => { "rbw-cic" }; }
+pub(crate) use rbvgeb_rbob_charged_pediment;
+pub const RBVGEB_RBOB_CHARGED_PEDIMENT: &str = rbvgeb_rbob_charged_pediment!();
+macro_rules! rbvgeb_rbob_fiat_pediment { () => { "rbw-cf" }; }
+pub(crate) use rbvgeb_rbob_fiat_pediment;
+pub const RBVGEB_RBOB_FIAT_PEDIMENT: &str = rbvgeb_rbob_fiat_pediment!();
+macro_rules! rbvgeb_rbob_ifrit_sortie_pediment { () => { "rbw-Is" }; }
+pub(crate) use rbvgeb_rbob_ifrit_sortie_pediment;
+pub const RBVGEB_RBOB_IFRIT_SORTIE_PEDIMENT: &str = rbvgeb_rbob_ifrit_sortie_pediment!();
+macro_rules! rbvgeb_rbob_kludge_bottle_pediment { () => { "rbw-cKB" }; }
+pub(crate) use rbvgeb_rbob_kludge_bottle_pediment;
+pub const RBVGEB_RBOB_KLUDGE_BOTTLE_PEDIMENT: &str = rbvgeb_rbob_kludge_bottle_pediment!();
+macro_rules! rbvgeb_rbob_kludge_sentry_pediment { () => { "rbw-cKS" }; }
+pub(crate) use rbvgeb_rbob_kludge_sentry_pediment;
+pub const RBVGEB_RBOB_KLUDGE_SENTRY_PEDIMENT: &str = rbvgeb_rbob_kludge_sentry_pediment!();
+macro_rules! rbvgeb_rbob_ssh_pediment { () => { "rbw-cS" }; }
+pub(crate) use rbvgeb_rbob_ssh_pediment;
+pub const RBVGEB_RBOB_SSH_PEDIMENT: &str = rbvgeb_rbob_ssh_pediment!();
+macro_rules! rbvgeb_rbob_writ_pediment { () => { "rbw-cw" }; }
+pub(crate) use rbvgeb_rbob_writ_pediment;
+pub const RBVGEB_RBOB_WRIT_PEDIMENT: &str = rbvgeb_rbob_writ_pediment!();
+macro_rules! rbvgeb_rbq_fast_pediment { () => { "rbw-tq" }; }
+pub(crate) use rbvgeb_rbq_fast_pediment;
+pub const RBVGEB_RBQ_FAST_PEDIMENT: &str = rbvgeb_rbq_fast_pediment!();
+macro_rules! rbvgeb_rbq_release_pediment { () => { "rbw-tr" }; }
+pub(crate) use rbvgeb_rbq_release_pediment;
+pub const RBVGEB_RBQ_RELEASE_PEDIMENT: &str = rbvgeb_rbq_release_pediment!();
+macro_rules! rbvgeb_rbq_shellcheck_pediment { () => { "rbw-tl" }; }
+pub(crate) use rbvgeb_rbq_shellcheck_pediment;
+pub const RBVGEB_RBQ_SHELLCHECK_PEDIMENT: &str = rbvgeb_rbq_shellcheck_pediment!();
+macro_rules! rbvgeb_rbrd_render_pediment { () => { "rbw-rdr" }; }
+pub(crate) use rbvgeb_rbrd_render_pediment;
+pub const RBVGEB_RBRD_RENDER_PEDIMENT: &str = rbvgeb_rbrd_render_pediment!();
+macro_rules! rbvgeb_rbrd_validate_pediment { () => { "rbw-rdv" }; }
+pub(crate) use rbvgeb_rbrd_validate_pediment;
+pub const RBVGEB_RBRD_VALIDATE_PEDIMENT: &str = rbvgeb_rbrd_validate_pediment!();
+macro_rules! rbvgeb_rbrf_render_pediment { () => { "rbw-rfr" }; }
+pub(crate) use rbvgeb_rbrf_render_pediment;
+pub const RBVGEB_RBRF_RENDER_PEDIMENT: &str = rbvgeb_rbrf_render_pediment!();
+macro_rules! rbvgeb_rbrf_validate_pediment { () => { "rbw-rfv" }; }
+pub(crate) use rbvgeb_rbrf_validate_pediment;
+pub const RBVGEB_RBRF_VALIDATE_PEDIMENT: &str = rbvgeb_rbrf_validate_pediment!();
+macro_rules! rbvgeb_rbrn_audit_pediment { () => { "rbw-nv" }; }
+pub(crate) use rbvgeb_rbrn_audit_pediment;
+pub const RBVGEB_RBRN_AUDIT_PEDIMENT: &str = rbvgeb_rbrn_audit_pediment!();
+macro_rules! rbvgeb_rbrn_list_pediment { () => { "rbw-rnl" }; }
+pub(crate) use rbvgeb_rbrn_list_pediment;
+pub const RBVGEB_RBRN_LIST_PEDIMENT: &str = rbvgeb_rbrn_list_pediment!();
+macro_rules! rbvgeb_rbrn_render_pediment { () => { "rbw-rnr" }; }
+pub(crate) use rbvgeb_rbrn_render_pediment;
+pub const RBVGEB_RBRN_RENDER_PEDIMENT: &str = rbvgeb_rbrn_render_pediment!();
+macro_rules! rbvgeb_rbrn_survey_pediment { () => { "rbw-ni" }; }
+pub(crate) use rbvgeb_rbrn_survey_pediment;
+pub const RBVGEB_RBRN_SURVEY_PEDIMENT: &str = rbvgeb_rbrn_survey_pediment!();
+macro_rules! rbvgeb_rbrn_validate_pediment { () => { "rbw-rnv" }; }
+pub(crate) use rbvgeb_rbrn_validate_pediment;
+pub const RBVGEB_RBRN_VALIDATE_PEDIMENT: &str = rbvgeb_rbrn_validate_pediment!();
+macro_rules! rbvgeb_rbro_render_pediment { () => { "rbw-ror" }; }
+pub(crate) use rbvgeb_rbro_render_pediment;
+pub const RBVGEB_RBRO_RENDER_PEDIMENT: &str = rbvgeb_rbro_render_pediment!();
+macro_rules! rbvgeb_rbro_validate_pediment { () => { "rbw-rov" }; }
+pub(crate) use rbvgeb_rbro_validate_pediment;
+pub const RBVGEB_RBRO_VALIDATE_PEDIMENT: &str = rbvgeb_rbro_validate_pediment!();
+macro_rules! rbvgeb_rbrp_render_pediment { () => { "rbw-rpr" }; }
+pub(crate) use rbvgeb_rbrp_render_pediment;
+pub const RBVGEB_RBRP_RENDER_PEDIMENT: &str = rbvgeb_rbrp_render_pediment!();
+macro_rules! rbvgeb_rbrp_validate_pediment { () => { "rbw-rpv" }; }
+pub(crate) use rbvgeb_rbrp_validate_pediment;
+pub const RBVGEB_RBRP_VALIDATE_PEDIMENT: &str = rbvgeb_rbrp_validate_pediment!();
+macro_rules! rbvgeb_rbrr_render_pediment { () => { "rbw-rrr" }; }
+pub(crate) use rbvgeb_rbrr_render_pediment;
+pub const RBVGEB_RBRR_RENDER_PEDIMENT: &str = rbvgeb_rbrr_render_pediment!();
+macro_rules! rbvgeb_rbrr_validate_pediment { () => { "rbw-rrv" }; }
+pub(crate) use rbvgeb_rbrr_validate_pediment;
+pub const RBVGEB_RBRR_VALIDATE_PEDIMENT: &str = rbvgeb_rbrr_validate_pediment!();
+macro_rules! rbvgeb_rbrv_list_pediment { () => { "rbw-rvl" }; }
+pub(crate) use rbvgeb_rbrv_list_pediment;
+pub const RBVGEB_RBRV_LIST_PEDIMENT: &str = rbvgeb_rbrv_list_pediment!();
+macro_rules! rbvgeb_rbrv_render_pediment { () => { "rbw-rvr" }; }
+pub(crate) use rbvgeb_rbrv_render_pediment;
+pub const RBVGEB_RBRV_RENDER_PEDIMENT: &str = rbvgeb_rbrv_render_pediment!();
+macro_rules! rbvgeb_rbrv_validate_pediment { () => { "rbw-rvv" }; }
+pub(crate) use rbvgeb_rbrv_validate_pediment;
+pub const RBVGEB_RBRV_VALIDATE_PEDIMENT: &str = rbvgeb_rbrv_validate_pediment!();
+macro_rules! rbvgeb_rbrw_render_pediment { () => { "rbw-rwr" }; }
+pub(crate) use rbvgeb_rbrw_render_pediment;
+pub const RBVGEB_RBRW_RENDER_PEDIMENT: &str = rbvgeb_rbrw_render_pediment!();
+macro_rules! rbvgeb_rbrw_validate_pediment { () => { "rbw-rwv" }; }
+pub(crate) use rbvgeb_rbrw_validate_pediment;
+pub const RBVGEB_RBRW_VALIDATE_PEDIMENT: &str = rbvgeb_rbrw_validate_pediment!();
+macro_rules! rbvgeb_charge_pediment { () => { "rbw-cC" }; }
+pub(crate) use rbvgeb_charge_pediment;
+pub const RBVGEB_CHARGE_PEDIMENT: &str = rbvgeb_charge_pediment!();
+macro_rules! rbvgeb_hail_pediment { () => { "rbw-ch" }; }
+pub(crate) use rbvgeb_hail_pediment;
+pub const RBVGEB_HAIL_PEDIMENT: &str = rbvgeb_hail_pediment!();
+macro_rules! rbvgeb_quench_pediment { () => { "rbw-cQ" }; }
+pub(crate) use rbvgeb_quench_pediment;
+pub const RBVGEB_QUENCH_PEDIMENT: &str = rbvgeb_quench_pediment!();
+macro_rules! rbvgeb_rack_pediment { () => { "rbw-cr" }; }
+pub(crate) use rbvgeb_rack_pediment;
+pub const RBVGEB_RACK_PEDIMENT: &str = rbvgeb_rack_pediment!();
+macro_rules! rbvgeb_scry_pediment { () => { "rbw-cs" }; }
+pub(crate) use rbvgeb_scry_pediment;
+pub const RBVGEB_SCRY_PEDIMENT: &str = rbvgeb_scry_pediment!();
+macro_rules! rbvgeb_engross_dentil { () => { 111 }; }
+pub(crate) use rbvgeb_engross_dentil;
+pub const RBVGEB_ENGROSS_DENTIL: i32 = rbvgeb_engross_dentil!();
+macro_rules! rbvgeb_expunge_dentil { () => { 112 }; }
+pub(crate) use rbvgeb_expunge_dentil;
+pub const RBVGEB_EXPUNGE_DENTIL: i32 = rbvgeb_expunge_dentil!();
+macro_rules! rbvgeb_peruse_dentil { () => { 113 }; }
+pub(crate) use rbvgeb_peruse_dentil;
+pub const RBVGEB_PERUSE_DENTIL: i32 = rbvgeb_peruse_dentil!();
+macro_rules! rbvgeb_dockerfile_hygiene_dentil { () => { 103 }; }
+pub(crate) use rbvgeb_dockerfile_hygiene_dentil;
+pub const RBVGEB_DOCKERFILE_HYGIENE_DENTIL: i32 = rbvgeb_dockerfile_hygiene_dentil!();
+macro_rules! rbvgeb_access_federated_probe_pediment { () => { "rbw-aa" }; }
+pub(crate) use rbvgeb_access_federated_probe_pediment;
+pub const RBVGEB_ACCESS_FEDERATED_PROBE_PEDIMENT: &str = rbvgeb_access_federated_probe_pediment!();
+macro_rules! rbvgeb_access_mantle_probe_pediment { () => { "rbw-am" }; }
+pub(crate) use rbvgeb_access_mantle_probe_pediment;
+pub const RBVGEB_ACCESS_MANTLE_PROBE_PEDIMENT: &str = rbvgeb_access_mantle_probe_pediment!();
+macro_rules! rbvgeb_access_oauth_probe_pediment { () => { "rbw-ap" }; }
+pub(crate) use rbvgeb_access_oauth_probe_pediment;
+pub const RBVGEB_ACCESS_OAUTH_PROBE_PEDIMENT: &str = rbvgeb_access_oauth_probe_pediment!();
+macro_rules! rbvgeb_ark_abjure_pediment { () => { "rbw-fA" }; }
+pub(crate) use rbvgeb_ark_abjure_pediment;
+pub const RBVGEB_ARK_ABJURE_PEDIMENT: &str = rbvgeb_ark_abjure_pediment!();
+macro_rules! rbvgeb_ark_kludge_pediment { () => { "rbw-fk" }; }
+pub(crate) use rbvgeb_ark_kludge_pediment;
+pub const RBVGEB_ARK_KLUDGE_PEDIMENT: &str = rbvgeb_ark_kludge_pediment!();
+macro_rules! rbvgeb_ark_ordain_pediment { () => { "rbw-fO" }; }
+pub(crate) use rbvgeb_ark_ordain_pediment;
+pub const RBVGEB_ARK_ORDAIN_PEDIMENT: &str = rbvgeb_ark_ordain_pediment!();
+macro_rules! rbvgeb_ark_plumb_compact_pediment { () => { "rbw-fpc" }; }
+pub(crate) use rbvgeb_ark_plumb_compact_pediment;
+pub const RBVGEB_ARK_PLUMB_COMPACT_PEDIMENT: &str = rbvgeb_ark_plumb_compact_pediment!();
+macro_rules! rbvgeb_ark_plumb_full_pediment { () => { "rbw-fpf" }; }
+pub(crate) use rbvgeb_ark_plumb_full_pediment;
+pub const RBVGEB_ARK_PLUMB_FULL_PEDIMENT: &str = rbvgeb_ark_plumb_full_pediment!();
+macro_rules! rbvgeb_ark_summon_pediment { () => { "rbw-fs" }; }
+pub(crate) use rbvgeb_ark_summon_pediment;
+pub const RBVGEB_ARK_SUMMON_PEDIMENT: &str = rbvgeb_ark_summon_pediment!();
+macro_rules! rbvgeb_citizen_attaint_pediment { () => { "rbw-pA" }; }
+pub(crate) use rbvgeb_citizen_attaint_pediment;
+pub const RBVGEB_CITIZEN_ATTAINT_PEDIMENT: &str = rbvgeb_citizen_attaint_pediment!();
+macro_rules! rbvgeb_citizen_brevet_pediment { () => { "rbw-pB" }; }
+pub(crate) use rbvgeb_citizen_brevet_pediment;
+pub const RBVGEB_CITIZEN_BREVET_PEDIMENT: &str = rbvgeb_citizen_brevet_pediment!();
+macro_rules! rbvgeb_citizen_unseat_pediment { () => { "rbw-pU" }; }
+pub(crate) use rbvgeb_citizen_unseat_pediment;
+pub const RBVGEB_CITIZEN_UNSEAT_PEDIMENT: &str = rbvgeb_citizen_unseat_pediment!();
+macro_rules! rbvgeb_depot_levy_pediment { () => { "rbw-dL" }; }
+pub(crate) use rbvgeb_depot_levy_pediment;
+pub const RBVGEB_DEPOT_LEVY_PEDIMENT: &str = rbvgeb_depot_levy_pediment!();
+macro_rules! rbvgeb_depot_list_pediment { () => { "rbw-dl" }; }
+pub(crate) use rbvgeb_depot_list_pediment;
+pub const RBVGEB_DEPOT_LIST_PEDIMENT: &str = rbvgeb_depot_list_pediment!();
+macro_rules! rbvgeb_depot_recognosce_pediment { () => { "rbw-dr" }; }
+pub(crate) use rbvgeb_depot_recognosce_pediment;
+pub const RBVGEB_DEPOT_RECOGNOSCE_PEDIMENT: &str = rbvgeb_depot_recognosce_pediment!();
+macro_rules! rbvgeb_depot_unmake_pediment { () => { "rbw-dU" }; }
+pub(crate) use rbvgeb_depot_unmake_pediment;
+pub const RBVGEB_DEPOT_UNMAKE_PEDIMENT: &str = rbvgeb_depot_unmake_pediment!();
+macro_rules! rbvgeb_director_anoint_pediment { () => { "rbw-rva" }; }
+pub(crate) use rbvgeb_director_anoint_pediment;
+pub const RBVGEB_DIRECTOR_ANOINT_PEDIMENT: &str = rbvgeb_director_anoint_pediment!();
+macro_rules! rbvgeb_director_feoff_pediment { () => { "rbw-rvf" }; }
+pub(crate) use rbvgeb_director_feoff_pediment;
+pub const RBVGEB_DIRECTOR_FEOFF_PEDIMENT: &str = rbvgeb_director_feoff_pediment!();
+macro_rules! rbvgeb_director_seise_pediment { () => { "rbw-rrs" }; }
+pub(crate) use rbvgeb_director_seise_pediment;
+pub const RBVGEB_DIRECTOR_SEISE_PEDIMENT: &str = rbvgeb_director_seise_pediment!();
+macro_rules! rbvgeb_director_vouch_pediment { () => { "rbw-fV" }; }
+pub(crate) use rbvgeb_director_vouch_pediment;
+pub const RBVGEB_DIRECTOR_VOUCH_PEDIMENT: &str = rbvgeb_director_vouch_pediment!();
+macro_rules! rbvgeb_director_yoke_pediment { () => { "rbw-rvy" }; }
+pub(crate) use rbvgeb_director_yoke_pediment;
+pub const RBVGEB_DIRECTOR_YOKE_PEDIMENT: &str = rbvgeb_director_yoke_pediment!();
+macro_rules! rbvgeb_foedus_canvass_pediment { () => { "rbw-jc" }; }
+pub(crate) use rbvgeb_foedus_canvass_pediment;
+pub const RBVGEB_FOEDUS_CANVASS_PEDIMENT: &str = rbvgeb_foedus_canvass_pediment!();
+macro_rules! rbvgeb_foedus_descry_pediment { () => { "rbw-jd" }; }
+pub(crate) use rbvgeb_foedus_descry_pediment;
+pub const RBVGEB_FOEDUS_DESCRY_PEDIMENT: &str = rbvgeb_foedus_descry_pediment!();
+macro_rules! rbvgeb_foedus_descry_dentil { () => { 106 }; }
+pub(crate) use rbvgeb_foedus_descry_dentil;
+pub const RBVGEB_FOEDUS_DESCRY_DENTIL: i32 = rbvgeb_foedus_descry_dentil!();
+macro_rules! rbvgeb_foedus_instate_pediment { () => { "rbw-jI" }; }
+pub(crate) use rbvgeb_foedus_instate_pediment;
+pub const RBVGEB_FOEDUS_INSTATE_PEDIMENT: &str = rbvgeb_foedus_instate_pediment!();
+macro_rules! rbvgeb_foedus_instate_dentil { () => { 107 }; }
+pub(crate) use rbvgeb_foedus_instate_dentil;
+pub const RBVGEB_FOEDUS_INSTATE_DENTIL: i32 = rbvgeb_foedus_instate_dentil!();
+macro_rules! rbvgeb_governor_gird_pediment { () => { "rbw-mG" }; }
+pub(crate) use rbvgeb_governor_gird_pediment;
+pub const RBVGEB_GOVERNOR_GIRD_PEDIMENT: &str = rbvgeb_governor_gird_pediment!();
+macro_rules! rbvgeb_hallmark_tally_pediment { () => { "rbw-ft" }; }
+pub(crate) use rbvgeb_hallmark_tally_pediment;
+pub const RBVGEB_HALLMARK_TALLY_PEDIMENT: &str = rbvgeb_hallmark_tally_pediment!();
+macro_rules! rbvgeb_image_audit_pediment { () => { "rbw-iah" }; }
+pub(crate) use rbvgeb_image_audit_pediment;
+pub const RBVGEB_IMAGE_AUDIT_PEDIMENT: &str = rbvgeb_image_audit_pediment!();
+macro_rules! rbvgeb_image_delete_hallmark_pediment { () => { "rbw-iJh" }; }
+pub(crate) use rbvgeb_image_delete_hallmark_pediment;
+pub const RBVGEB_IMAGE_DELETE_HALLMARK_PEDIMENT: &str = rbvgeb_image_delete_hallmark_pediment!();
+macro_rules! rbvgeb_image_delete_locator_pediment { () => { "rbw-iJ" }; }
+pub(crate) use rbvgeb_image_delete_locator_pediment;
+pub const RBVGEB_IMAGE_DELETE_LOCATOR_PEDIMENT: &str = rbvgeb_image_delete_locator_pediment!();
+macro_rules! rbvgeb_image_rekon_pediment { () => { "rbw-irh" }; }
+pub(crate) use rbvgeb_image_rekon_pediment;
+pub const RBVGEB_IMAGE_REKON_PEDIMENT: &str = rbvgeb_image_rekon_pediment!();
+macro_rules! rbvgeb_image_retrieve_hallmark_pediment { () => { "rbw-iwh" }; }
+pub(crate) use rbvgeb_image_retrieve_hallmark_pediment;
+pub const RBVGEB_IMAGE_RETRIEVE_HALLMARK_PEDIMENT: &str = rbvgeb_image_retrieve_hallmark_pediment!();
+macro_rules! rbvgeb_image_retrieve_locator_pediment { () => { "rbw-iw" }; }
+pub(crate) use rbvgeb_image_retrieve_locator_pediment;
+pub const RBVGEB_IMAGE_RETRIEVE_LOCATOR_PEDIMENT: &str = rbvgeb_image_retrieve_locator_pediment!();
+macro_rules! rbvgeb_lode_augur_pediment { () => { "rbw-la" }; }
+pub(crate) use rbvgeb_lode_augur_pediment;
+pub const RBVGEB_LODE_AUGUR_PEDIMENT: &str = rbvgeb_lode_augur_pediment!();
+macro_rules! rbvgeb_lode_banish_pediment { () => { "rbw-lB" }; }
+pub(crate) use rbvgeb_lode_banish_pediment;
+pub const RBVGEB_LODE_BANISH_PEDIMENT: &str = rbvgeb_lode_banish_pediment!();
+macro_rules! rbvgeb_lode_conclave_pediment { () => { "rbw-lC" }; }
+pub(crate) use rbvgeb_lode_conclave_pediment;
+pub const RBVGEB_LODE_CONCLAVE_PEDIMENT: &str = rbvgeb_lode_conclave_pediment!();
+macro_rules! rbvgeb_lode_divine_pediment { () => { "rbw-ld" }; }
+pub(crate) use rbvgeb_lode_divine_pediment;
+pub const RBVGEB_LODE_DIVINE_PEDIMENT: &str = rbvgeb_lode_divine_pediment!();
+macro_rules! rbvgeb_lode_ensconce_pediment { () => { "rbw-lE" }; }
+pub(crate) use rbvgeb_lode_ensconce_pediment;
+pub const RBVGEB_LODE_ENSCONCE_PEDIMENT: &str = rbvgeb_lode_ensconce_pediment!();
+macro_rules! rbvgeb_lode_immure_pediment { () => { "rbw-lI" }; }
+pub(crate) use rbvgeb_lode_immure_pediment;
+pub const RBVGEB_LODE_IMMURE_PEDIMENT: &str = rbvgeb_lode_immure_pediment!();
+macro_rules! rbvgeb_lode_underpin_pediment { () => { "rbw-lU" }; }
+pub(crate) use rbvgeb_lode_underpin_pediment;
+pub const RBVGEB_LODE_UNDERPIN_PEDIMENT: &str = rbvgeb_lode_underpin_pediment!();
+macro_rules! rbvgeb_manor_affiance_pediment { () => { "rbw-mA" }; }
+pub(crate) use rbvgeb_manor_affiance_pediment;
+pub const RBVGEB_MANOR_AFFIANCE_PEDIMENT: &str = rbvgeb_manor_affiance_pediment!();
+macro_rules! rbvgeb_manor_escheat_pediment { () => { "rbw-mE" }; }
+pub(crate) use rbvgeb_manor_escheat_pediment;
+pub const RBVGEB_MANOR_ESCHEAT_PEDIMENT: &str = rbvgeb_manor_escheat_pediment!();
+macro_rules! rbvgeb_manor_escheat_dentil { () => { 114 }; }
+pub(crate) use rbvgeb_manor_escheat_dentil;
+pub const RBVGEB_MANOR_ESCHEAT_DENTIL: i32 = rbvgeb_manor_escheat_dentil!();
+macro_rules! rbvgeb_manor_instaurate_pediment { () => { "rbw-mI" }; }
+pub(crate) use rbvgeb_manor_instaurate_pediment;
+pub const RBVGEB_MANOR_INSTAURATE_PEDIMENT: &str = rbvgeb_manor_instaurate_pediment!();
+macro_rules! rbvgeb_manor_jilt_pediment { () => { "rbw-mJ" }; }
+pub(crate) use rbvgeb_manor_jilt_pediment;
+pub const RBVGEB_MANOR_JILT_PEDIMENT: &str = rbvgeb_manor_jilt_pediment!();
+macro_rules! rbvgeb_manor_raze_pediment { () => { "rbw-mR" }; }
+pub(crate) use rbvgeb_manor_raze_pediment;
+pub const RBVGEB_MANOR_RAZE_PEDIMENT: &str = rbvgeb_manor_raze_pediment!();
+macro_rules! rbvgeb_nameplate_mitre_pediment { () => { "rbw-nm" }; }
+pub(crate) use rbvgeb_nameplate_mitre_pediment;
+pub const RBVGEB_NAMEPLATE_MITRE_PEDIMENT: &str = rbvgeb_nameplate_mitre_pediment!();
+macro_rules! rbvgeb_payor_establish_pediment { () => { "rbw-gPE" }; }
+pub(crate) use rbvgeb_payor_establish_pediment;
+pub const RBVGEB_PAYOR_ESTABLISH_PEDIMENT: &str = rbvgeb_payor_establish_pediment!();
+macro_rules! rbvgeb_payor_install_pediment { () => { "rbw-gPI" }; }
+pub(crate) use rbvgeb_payor_install_pediment;
+pub const RBVGEB_PAYOR_INSTALL_PEDIMENT: &str = rbvgeb_payor_install_pediment!();
+macro_rules! rbvgeb_quota_build_pediment { () => { "rbw-gPQ" }; }
+pub(crate) use rbvgeb_quota_build_pediment;
+pub const RBVGEB_QUOTA_BUILD_PEDIMENT: &str = rbvgeb_quota_build_pediment!();
+macro_rules! rbvgeb_sederunt_espy_pediment { () => { "rbw-as" }; }
+pub(crate) use rbvgeb_sederunt_espy_pediment;
+pub const RBVGEB_SEDERUNT_ESPY_PEDIMENT: &str = rbvgeb_sederunt_espy_pediment!();
+macro_rules! rbvgeb_sederunt_novate_pediment { () => { "rbw-aN" }; }
+pub(crate) use rbvgeb_sederunt_novate_pediment;
+pub const RBVGEB_SEDERUNT_NOVATE_PEDIMENT: &str = rbvgeb_sederunt_novate_pediment!();
+macro_rules! rbvgeb_terrier_rehearse_pediment { () => { "rbw-pr" }; }
+pub(crate) use rbvgeb_terrier_rehearse_pediment;
+pub const RBVGEB_TERRIER_REHEARSE_PEDIMENT: &str = rbvgeb_terrier_rehearse_pediment!();
+macro_rules! rbvgeb_admission_dentil { () => { 109 }; }
+pub(crate) use rbvgeb_admission_dentil;
+pub const RBVGEB_ADMISSION_DENTIL: i32 = rbvgeb_admission_dentil!();
+macro_rules! rbvgeb_chain_dentil { () => { 105 }; }
+pub(crate) use rbvgeb_chain_dentil;
+pub const RBVGEB_CHAIN_DENTIL: i32 = rbvgeb_chain_dentil!();
+macro_rules! rbvgeb_credless_dentil { () => { 104 }; }
+pub(crate) use rbvgeb_credless_dentil;
+pub const RBVGEB_CREDLESS_DENTIL: i32 = rbvgeb_credless_dentil!();
+macro_rules! rbvgeb_marshal_dentil { () => { 122 }; }
+pub(crate) use rbvgeb_marshal_dentil;
+pub const RBVGEB_MARSHAL_DENTIL: i32 = rbvgeb_marshal_dentil!();
+macro_rules! rbvgeb_recipe_dentil { () => { 102 }; }
+pub(crate) use rbvgeb_recipe_dentil;
+pub const RBVGEB_RECIPE_DENTIL: i32 = rbvgeb_recipe_dentil!();
+macro_rules! rbvgeb_runway_dentil { () => { 115 }; }
+pub(crate) use rbvgeb_runway_dentil;
+pub const RBVGEB_RUNWAY_DENTIL: i32 = rbvgeb_runway_dentil!();
+macro_rules! rbvgeb_unseised_dentil { () => { 116 }; }
+pub(crate) use rbvgeb_unseised_dentil;
+pub const RBVGEB_UNSEISED_DENTIL: i32 = rbvgeb_unseised_dentil!();
+macro_rules! rbvgeb_vacant_dentil { () => { 110 }; }
+pub(crate) use rbvgeb_vacant_dentil;
+pub const RBVGEB_VACANT_DENTIL: i32 = rbvgeb_vacant_dentil!();
+macro_rules! rbvgeb_connect_anta { () => { 7 }; }
+pub(crate) use rbvgeb_connect_anta;
+pub const RBVGEB_CONNECT_ANTA: i32 = rbvgeb_connect_anta!();
+macro_rules! rbvgeb_handshake_anta { () => { 35 }; }
+pub(crate) use rbvgeb_handshake_anta;
+pub const RBVGEB_HANDSHAKE_ANTA: i32 = rbvgeb_handshake_anta!();
+macro_rules! rbvgeb_receive_anta { () => { 56 }; }
+pub(crate) use rbvgeb_receive_anta;
+pub const RBVGEB_RECEIVE_ANTA: i32 = rbvgeb_receive_anta!();
+macro_rules! rbvgeb_timeout_anta { () => { 28 }; }
+pub(crate) use rbvgeb_timeout_anta;
+pub const RBVGEB_TIMEOUT_ANTA: i32 = rbvgeb_timeout_anta!();
+macro_rules! rbvgeb_rbte_build_pediment { () => { "rbw-tb" }; }
+pub(crate) use rbvgeb_rbte_build_pediment;
+pub const RBVGEB_RBTE_BUILD_PEDIMENT: &str = rbvgeb_rbte_build_pediment!();
+macro_rules! rbvgeb_rbte_clean_pediment { () => { "rbw-tx" }; }
+pub(crate) use rbvgeb_rbte_clean_pediment;
+pub const RBVGEB_RBTE_CLEAN_PEDIMENT: &str = rbvgeb_rbte_clean_pediment!();
+macro_rules! rbvgeb_rbte_dowse_pediment { () => { "rbw-td" }; }
+pub(crate) use rbvgeb_rbte_dowse_pediment;
+pub const RBVGEB_RBTE_DOWSE_PEDIMENT: &str = rbvgeb_rbte_dowse_pediment!();
+macro_rules! rbvgeb_rbte_format_pediment { () => { "rbw-tK" }; }
+pub(crate) use rbvgeb_rbte_format_pediment;
+pub const RBVGEB_RBTE_FORMAT_PEDIMENT: &str = rbvgeb_rbte_format_pediment!();
+macro_rules! rbvgeb_rbte_format_check_pediment { () => { "rbw-tk" }; }
+pub(crate) use rbvgeb_rbte_format_check_pediment;
+pub const RBVGEB_RBTE_FORMAT_CHECK_PEDIMENT: &str = rbvgeb_rbte_format_check_pediment!();
+macro_rules! rbvgeb_rbte_lint_pediment { () => { "rbw-tm" }; }
+pub(crate) use rbvgeb_rbte_lint_pediment;
+pub const RBVGEB_RBTE_LINT_PEDIMENT: &str = rbvgeb_rbte_lint_pediment!();
+macro_rules! rbvgeb_rbte_nihil_pediment { () => { "rbw-tn" }; }
+pub(crate) use rbvgeb_rbte_nihil_pediment;
+pub const RBVGEB_RBTE_NIHIL_PEDIMENT: &str = rbvgeb_rbte_nihil_pediment!();
+macro_rules! rbvgeb_rbte_run_pediment { () => { "rbw-tf" }; }
+pub(crate) use rbvgeb_rbte_run_pediment;
+pub const RBVGEB_RBTE_RUN_PEDIMENT: &str = rbvgeb_rbte_run_pediment!();
+macro_rules! rbvgeb_rbte_single_pediment { () => { "rbw-tc" }; }
+pub(crate) use rbvgeb_rbte_single_pediment;
+pub const RBVGEB_RBTE_SINGLE_PEDIMENT: &str = rbvgeb_rbte_single_pediment!();
+macro_rules! rbvgeb_rbte_suite_pediment { () => { "rbw-ts" }; }
+pub(crate) use rbvgeb_rbte_suite_pediment;
+pub const RBVGEB_RBTE_SUITE_PEDIMENT: &str = rbvgeb_rbte_suite_pediment!();
+macro_rules! rbvgeb_rbte_test_pediment { () => { "rbw-tt" }; }
+pub(crate) use rbvgeb_rbte_test_pediment;
+pub const RBVGEB_RBTE_TEST_PEDIMENT: &str = rbvgeb_rbte_test_pediment!();
+macro_rules! rbvgeb_rbxk_setup_pediment { () => { "rbw-qjK" }; }
+pub(crate) use rbvgeb_rbxk_setup_pediment;
+pub const RBVGEB_RBXK_SETUP_PEDIMENT: &str = rbvgeb_rbxk_setup_pediment!();
+macro_rules! rbvgeb_rbxk_teardown_pediment { () => { "rbw-qjQ" }; }
+pub(crate) use rbvgeb_rbxk_teardown_pediment;
+pub const RBVGEB_RBXK_TEARDOWN_PEDIMENT: &str = rbvgeb_rbxk_teardown_pediment!();
+
+// eof

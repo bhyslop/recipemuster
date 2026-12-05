@@ -1,6 +1,7 @@
 #!/bin/bash
 #
 # Copyright 2026 Scale Invariant, Inc.
+# SPDX-License-Identifier: Apache-2.0
 #
 # Licensed under the Apache License, Version 2.0 (the "License");
 # you may not use this file except in compliance with the License.
@@ -18,7 +19,7 @@
 #
 # Recipe Bottle Lode - kind-decode cluster (sourced by both rbld0_lode and
 # rbfl0_ledger): the single home for decoding a Lode touchmark's kind from its
-# kind-letter prefix. Sentinel is zrbfc_sentinel, not zrbld_sentinel — like the
+# kind-letter prefix. Sentinel is zrbfc0_sentinel, not zrbld0_sentinel — like the
 # spine and delete clusters, this hearting binds nothing rbld and must run in the
 # rbfl (Foundry Ledger) context where rbld is not kindled.
 
@@ -26,13 +27,13 @@ set -euo pipefail
 
 # Multiple inclusion detection — this cluster is multiply-sourced (rbld0_lode for
 # the Lode verbs, rbfl0_ledger for the yoke/feoff/seise kind gates), so it carries its
-# own guard (BCG "the single-guard rule, and its one exception"). rbld and rbfl are
+# own guard. rbld and rbfl are
 # never co-furnished, so the guard is the documented backstop, not a live fire.
-test -z "${ZRBLDK_SOURCED:-}" || buc_die "Module rbldk multiply sourced - check sourcing hierarchy"
+test -z "${ZRBLDK_SOURCED:-}" || buc_die_now "Module rbldk multiply sourced - check sourcing hierarchy"
 ZRBLDK_SOURCED=1
 
 ######################################################################
-# Touchmark kind decode (zrbld_*)
+# Touchmark kind decode (zrbldk_*)
 
 # Decode a Lode touchmark's kind from its kind-letter prefix. A touchmark is
 # <kind><YYMMDDHHMMSS> (e.g. r260327172456 -> reliquary, vw260602120000 ->
@@ -51,22 +52,25 @@ ZRBLDK_SOURCED=1
 # reliquary gates) — and augur (which accepts any known kind, inspecting every
 # Lode kind).
 #
-# _capture shape: stdout once or return 1; the caller guards with || buc_die.
+# _capture shape: stdout once or return 1; the caller guards with || buc_die_now.
 # Args: <touchmark>
-zrbld_decode_touchmark_kind_capture() {
-  zrbfc_sentinel
+zrbldk_decode_touchmark_kind_capture() {
+  zrbfc0_sentinel
 
   local -r z_touchmark="${1:-}"
-  local -r z_prefix="${z_touchmark%%[0-9]*}"
+  local -r z_prefix="${z_touchmark%%[0123456789]*}"
 
+  local z_kind=""
   case "${z_prefix}" in
-    "${RBGC_LODE_KIND_BOLE}")         printf '%s' "${RBGC_LODE_KIND_BOLE}";         return 0 ;;
-    "${RBGC_LODE_KIND_RELIQUARY}")    printf '%s' "${RBGC_LODE_KIND_RELIQUARY}";    return 0 ;;
-    "${RBGC_LODE_KIND_WSL}")          printf '%s' "${RBGC_LODE_KIND_WSL}";          return 0 ;;
-    "${RBGC_LODE_KIND_PODVM_WSL}")    printf '%s' "${RBGC_LODE_KIND_PODVM_WSL}";    return 0 ;;
-    "${RBGC_LODE_KIND_PODVM_NATIVE}") printf '%s' "${RBGC_LODE_KIND_PODVM_NATIVE}"; return 0 ;;
+    "${RBGC_LODE_KIND_BOLE}")         z_kind="${RBGC_LODE_KIND_BOLE}" ;;
+    "${RBGC_LODE_KIND_RELIQUARY}")    z_kind="${RBGC_LODE_KIND_RELIQUARY}" ;;
+    "${RBGC_LODE_KIND_WSL}")          z_kind="${RBGC_LODE_KIND_WSL}" ;;
+    "${RBGC_LODE_KIND_PODVM_WSL}")    z_kind="${RBGC_LODE_KIND_PODVM_WSL}" ;;
+    "${RBGC_LODE_KIND_PODVM_NATIVE}") z_kind="${RBGC_LODE_KIND_PODVM_NATIVE}" ;;
+    *) return 1 ;;
   esac
-  return 1
+
+  printf '%s' "${z_kind}" || return 1
 }
 
 # eof

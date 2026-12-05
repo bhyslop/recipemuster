@@ -16,13 +16,14 @@ STUDYW_SCRIPT_DIR="${BASH_SOURCE[0]%/*}"
 
 # Source dependencies (dispatch exports BURD_BUK_DIR before this body runs)
 source "${BURD_BUK_DIR}/buc_command.sh"
-source "${BURD_BUK_DIR}/burd_regime.sh"
 
 # Show filename on each displayed line
 buc_context "${0##*/}"
 
-# Verify dispatch completed
-zburd_kindle
+# The workbench's head: a name of the kit standing exported is refused save
+# the hand-offs every level declares; the command module kindled the dispatch
+# regime.
+buv_export_sentinel "${BURD_TARGET}"
 
 # Verbose output if BURE_VERBOSE is set
 studyw_show() {
@@ -35,7 +36,7 @@ studyw_build() {
   local z_study_dir="$1"
   local z_cargo_toml="${z_study_dir}/Cargo.toml"
 
-  test -f "${z_cargo_toml}" || buc_die "No Cargo.toml at ${z_cargo_toml}"
+  test -f "${z_cargo_toml}" || buc_die_now "No Cargo.toml at ${z_cargo_toml}"
 
   studyw_show "Building ${z_cargo_toml}"
   cargo build --manifest-path "${z_cargo_toml}" >&2
@@ -79,7 +80,7 @@ studyw_route() {
     #   ...
     #   ;;
 
-    *)  buc_die "Unknown study command: ${z_command}" ;;
+    *)  buc_die_now "Unknown study command: ${z_command}" ;;
   esac
 }
 
@@ -87,7 +88,7 @@ studyw_main() {
   local z_command="${1:-}"
   shift || true
 
-  test -n "${z_command}" || buc_die "No command specified"
+  test -n "${z_command}" || buc_die_now "No command specified"
 
   studyw_route "${z_command}" "$@"
 }

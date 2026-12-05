@@ -1,0 +1,46 @@
+#!/bin/bash
+#
+# Copyright 2026 Scale Invariant, Inc.
+# All rights reserved.
+# SPDX-License-Identifier: LicenseRef-Proprietary
+#
+# Author: Brad Hyslop <bhyslop@scaleinvariant.org>
+#
+# Recipe Bottle Windows Handbook - Command Line Interface
+#
+# Furnish: handbook display procedures need buh_* display, buym yelp,
+# and zipper constants (BUWZ_*, RBZ_*) for tabtarget references.
+# No regime, no OAuth, no IAM.
+
+set -euo pipefail
+
+source "${BURD_BUK_DIR}/buc_command.sh"
+source "${BURD_BUK_DIR}/buym_yelp.sh" || exit 1
+
+zrbhw_furnish() {
+  buc_doc_env_row "BURD_BUK_DIR          " "BUK module directory (dispatch-provided)"
+  buc_doc_env_row "BURD_TOOLS_DIR        " "Project tools root directory (dispatch-provided)"
+  buc_doc_env_done || return 0
+
+  local -r z_rbk_kit_dir="${BASH_SOURCE[0]%/*}/.."
+  local -r z_rbh0_dir="${z_rbk_kit_dir}/rbh0"
+
+  source "${BURD_BUK_DIR}/buh_handbook.sh"                             || buc_die_now "Failed to source buh_handbook.sh"
+  source "${BURD_BUK_DIR}/buz_zipper.sh"                               || buc_die_now "Failed to source buz_zipper.sh"
+  source "${BURD_BUK_DIR}/buwz_zipper.sh"                              || buc_die_now "Failed to source buwz_zipper.sh"
+  source "${z_rbk_kit_dir}/rbz_zipper.sh"                              || buc_die_now "Failed to source rbz_zipper.sh"
+  zbuz_kindle
+  zbuwz_kindle
+  zrbz_kindle
+  source "${z_rbh0_dir}/rbhw0_windows.sh"                    || buc_die_now "Failed to source rbhw0_windows.sh"
+  source "${z_rbh0_dir}/rbhwht_handbook_top.sh"              || buc_die_now "Failed to source rbhwht_handbook_top.sh"
+  source "${z_rbh0_dir}/rbhw0_top.sh"                        || buc_die_now "Failed to source rbhw0_top.sh"
+  source "${z_rbh0_dir}/rbhwdd_docker_desktop.sh"            || buc_die_now "Failed to source rbhwdd_docker_desktop.sh"
+  source "${z_rbh0_dir}/rbhwcd_docker_context_discipline.sh" || buc_die_now "Failed to source rbhwcd_docker_context_discipline.sh"
+
+  zrbhw_kindle
+}
+
+buc_execute rbhw_ "Windows Handbook" zrbhw_furnish "$@"
+
+# eof

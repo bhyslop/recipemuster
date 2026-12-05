@@ -1,4 +1,19 @@
 #!/bin/bash
+# Copyright 2026 Scale Invariant, Inc.
+# SPDX-License-Identifier: Apache-2.0
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+#
 # RBGJL Step 08: Copy the selected podvm disk leaves into a Lode via gcrane (capture)
 # Builder: the pinned gcrane member of the repo-elected substrate reliquary (resolved
 #          from RBRR_SUBSTRATE_RELIQUARY by the host — zero unpinned aspects, RBr_p7c).
@@ -15,12 +30,12 @@
 # ONE GAR package rbi_ld/<stamp> under its member tag, then confirms the copy is
 # digest-faithful (cheap manifest readback; the blob Content-Length residency guard
 # is rbgjl09). The split exists because parsing the structured upstream index belongs
-# in python (CBG CBp_ rules), which the gcrane:debug busybox shell cannot host —
+# in python, which the gcrane:debug busybox shell cannot host —
 # registry copy is gcrane's job, index parsing is python's.
 #
 # gcrane cp <family>@<leaf-digest> is get-or-error (the loud failure the recorded
-# trust grade wants) and preserves the manifest digest byte-for-byte (jjqs_studbook/memo-20260608-lode-podvm-cerebro-experiment.md
-# §4). Each selected leaf is a single-platform manifest, so the Lode package stays a
+# trust grade wants) and preserves the manifest digest byte-for-byte.
+# Each selected leaf is a single-platform manifest, so the Lode package stays a
 # FLAT package (no parent-index web) — banish stays single-call atomic by
 # construction. Do not capture the family index itself; that would web the
 # package.

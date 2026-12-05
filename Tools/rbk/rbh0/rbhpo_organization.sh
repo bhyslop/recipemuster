@@ -1,6 +1,7 @@
 #!/bin/bash
 #
 # Copyright 2026 Scale Invariant, Inc.
+# SPDX-License-Identifier: Apache-2.0
 #
 # Licensed under the Apache License, Version 2.0 (the "License");
 # you may not use this file except in compliance with the License.
@@ -23,8 +24,8 @@ set -euo pipefail
 test -z "${ZRBHPO_SOURCED:-}" || return 0
 ZRBHPO_SOURCED=1
 
-rbhp_organization() {
-  zrbhp_sentinel
+rbhpo_organization() {
+  zrbhp0_sentinel
 
   buc_doc_brief "Display the GCP organization founding procedure yielding RBRW_ORG_ID"
   buc_doc_shown || return 0
@@ -39,8 +40,8 @@ rbhp_organization() {
   buh_line     "Everything here is Google-side, human-only console work; the one value it yields"
   buh_line     "is the organization's numeric ID, which becomes RBRW_ORG_ID."
   buh_e
-  buh_line     "SKIP THIS WHOLE GUIDE if you already administer a GCP organization — read its"
-  buh_line     "numeric ID from step 4 and record it (step 5)."
+  buh_line     "If you already administer a GCP organization, do only steps 4 to 6, which read,"
+  buh_line     "save and validate the organization's numeric ID and commit the settings file."
   buh_e
   buh_section  "Key:"
   buym_ui_yawp "precise words you see on the web page."; local -r z_ui_key_words="${z_buym_yelp}"
@@ -48,7 +49,7 @@ rbhp_organization() {
   buym_cmd_yawp "something you might copy from here."; local -r z_cmd_key_copy="${z_buym_yelp}"
   buh_line     "   Cyan text is ${z_cmd_key_copy}"
   buym_href_yawp "https://example.com/" "EXAMPLE DOT COM"; local -r z_href_key_example="${z_buym_yelp}"
-  buh_line     "   Clickable links look like ${z_href_key_example} (often, ${ZRBHP_CLICK_MOD} + mouse click)"
+  buh_line     "   Clickable links look like ${z_href_key_example} (often, ${ZRBHP0_CLICK_MOD} + mouse click)"
   buym_cmd_yawp "«guillemets»"; local -r z_cmd_key_guillemet="${z_buym_yelp}"
   buh_line     "   Values in ${z_cmd_key_guillemet} are yours to substitute — never copy them literally"
   buh_e
@@ -60,7 +61,7 @@ rbhp_organization() {
   buh_line     "   organization without one."
   buh_e
   buh_section  "2. Sign Up for Cloud Identity (Free):"
-  buym_href_yawp "https://workspace.google.com/gcpidentity/signup" "Cloud Identity Free Signup"; local -r z_href_ci_signup="${z_buym_yelp}"
+  buym_href_yawp "https://workspace.google.com/gcpidentity/signup" "https://workspace.google.com/gcpidentity/signup"; local -r z_href_ci_signup="${z_buym_yelp}"
   buh_line     "   1. Open: ${z_href_ci_signup}"
   buh_line     "   2. Enter your business/contact details when asked"
   buym_cmd_yawp "«your-domain»"; local -r z_cmd_domain="${z_buym_yelp}"
@@ -70,7 +71,7 @@ rbhp_organization() {
   buh_line     "   charge; it exists solely to provision the organization resource node."
   buh_e
   buh_section  "3. Verify Domain Ownership (DNS):"
-  buym_href_yawp "https://admin.google.com" "Google Admin Console"; local -r z_href_admin="${z_buym_yelp}"
+  buym_href_yawp "https://admin.google.com" "https://admin.google.com"; local -r z_href_admin="${z_buym_yelp}"
   buh_line     "   1. In the ${z_href_admin} setup flow, choose to verify your domain"
   buym_ui_yawp "TXT"; local -r z_ui_txt="${z_buym_yelp}"
   buh_line     "   2. Google shows a ${z_ui_txt} record value to publish"
@@ -86,13 +87,14 @@ rbhp_organization() {
   buh_line     "   organization node appears once verification succeeds."
   buh_e
   buh_section  "4. Read the Organization Numeric ID:"
-  buym_href_yawp "https://console.cloud.google.com/cloud-resource-manager" "Cloud Resource Manager"; local -r z_href_crm="${z_buym_yelp}"
+  buym_href_yawp "https://console.cloud.google.com/cloud-resource-manager" "https://console.cloud.google.com/cloud-resource-manager"; local -r z_href_crm="${z_buym_yelp}"
   buh_line     "   1. Open: ${z_href_crm} signed in as the Cloud Identity administrator"
-  buym_ui_yawp "Organization"; local -r z_ui_organization="${z_buym_yelp}"
-  buh_line     "   2. At the top, the ${z_ui_organization} picker shows your domain as the org node"
+  buh_line     "   2. The page shows a table of resources; find the row of your organization,"
+  buh_line     "      named for your domain"
   buym_ui_yawp "ID"; local -r z_ui_id="${z_buym_yelp}"
-  buh_line     "   3. Read its numeric ${z_ui_id} (all digits) beside the organization name"
-  buh_line     "   The equivalent one-liner, if you prefer the CLI:"
+  buh_line     "   3. Read the organization's numeric ${z_ui_id} (all digits) in that row"
+  buh_line     "   Optional, only if you already use Google's gcloud CLI (no step of this"
+  buh_line     "   project needs it), the equivalent one-liner is:"
   buh_code     "   gcloud organizations list"
   buh_e
   buh_section  "5. Record the Organization ID:"
@@ -103,15 +105,19 @@ rbhp_organization() {
   buh_line     "   Set the organization field from the numeric ID above:"
   buym_cmd_yawp "RBRW_ORG_ID=«organization-numeric-id»"; local -r z_cmd_field_org="${z_buym_yelp}"
   buh_line     "   ${z_cmd_field_org}"
-  buh_line     "   The pool ID and session duration in the same file are set later, at Instaurate,"
-  buh_line     "   where the manor-setup finisher founds the pool from all three."
+  buh_line     "   The session duration in the same file ships set. The pool ID is left blank"
+  buh_line     "   here and filled later, at Instaurate, where the manor-setup finisher founds"
+  buh_line     "   the pool from all three. An organization holds one manor, so an organization"
+  buh_line     "   that already holds one names there the ID of the pool that manor stands on,"
+  buh_line     "   and never a new one."
   buh_e
   buh_section  "6. Validate:"
-  buh_line     "   Confirm the field is well-formed (numeric organization ID):"
+  buh_line     "   Run the validator:"
   buh_tt       "      " "${RBZ_VALIDATE_WORKFORCE}" "" ""
-  buh_line     "   The pool-id and session-duration checks also run; they pass once those are"
-  buh_line     "   set at Instaurate. Every value is a public identifier, so the file ships"
-  buh_line     "   committed — commit it with your usual workflow."
+  buh_line     "   Until Instaurate it fails naming RBRW_WORKFORCE_POOL_ID, the blank pool ID:"
+  buh_line     "   that failure is expected here. A failure naming RBRW_ORG_ID instead means the"
+  buh_line     "   organization field needs fixing. Every value is a public identifier, so the"
+  buh_line     "   file ships committed — commit it with your usual workflow."
   buh_e
 
 }

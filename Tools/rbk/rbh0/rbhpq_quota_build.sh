@@ -1,6 +1,7 @@
 #!/bin/bash
 #
 # Copyright 2026 Scale Invariant, Inc.
+# SPDX-License-Identifier: Apache-2.0
 #
 # Licensed under the Apache License, Version 2.0 (the "License");
 # you may not use this file except in compliance with the License.
@@ -23,8 +24,8 @@ set -euo pipefail
 test -z "${ZRBHPQ_SOURCED:-}" || return 0
 ZRBHPQ_SOURCED=1
 
-rbhp_quota_build() {
-  zrbhp_sentinel
+rbhpq_quota_build() {
+  zrbhp0_sentinel
 
   buc_doc_brief "Display the Cloud Build capacity review procedure to verify machine type and quota settings"
   buc_doc_shown || return 0
@@ -47,7 +48,7 @@ rbhp_quota_build() {
   buym_cmd_yawp "something you might copy from here."; local -r z_cmd_key_cyan="${z_buym_yelp}"
   buh_line     "   Cyan text is ${z_cmd_key_cyan}"
   buym_href_yawp "https://example.com/" "EXAMPLE DOT COM"; local -r z_href_key_example="${z_buym_yelp}"
-  buh_line     "   Clickable links look like ${z_href_key_example} (often, ${ZRBHP_CLICK_MOD} + mouse click)"
+  buh_line     "   Clickable links look like ${z_href_key_example} (often, ${ZRBHP0_CLICK_MOD} + mouse click)"
   buh_e
   buh_section  "1. Current Regime Configuration:"
   buym_cmd_yawp "${RBDC_DEPOT_PROJECT_ID}"; local -r z_cmd_regime_depot_project="${z_buym_yelp}"
@@ -67,7 +68,7 @@ rbhp_quota_build() {
   buh_section  "2. Check CPU Quota:"
   buh_line     "   Private pool quota is tracked under the depot project."
   buh_e
-  buym_href_yawp "https://console.cloud.google.com/iam-admin/quotas?project=${RBDC_DEPOT_PROJECT_ID}" "Quotas and System Limits (opens to depot project)"; local -r z_href_check_quotas="${z_buym_yelp}"
+  buym_href_yawp "https://console.cloud.google.com/iam-admin/quotas?project=${RBDC_DEPOT_PROJECT_ID}" "https://console.cloud.google.com/iam-admin/quotas?project=${RBDC_DEPOT_PROJECT_ID}"; local -r z_href_check_quotas="${z_buym_yelp}"
   buh_line     "   Go to: ${z_href_check_quotas}"
   buym_ui_yawp "${RBDC_DEPOT_PROJECT_ID}"; local -r z_ui_check_project="${z_buym_yelp}"
   buh_line     "   1. Verify project ${z_ui_check_project} is selected in the project picker"
@@ -106,7 +107,7 @@ rbhp_quota_build() {
   buh_e
   buh_section  "4. Confirm Quota Increase:"
   buh_line     "   After approval, quotas can take up to 15 minutes to propagate."
-  buym_href_yawp "https://console.cloud.google.com/iam-admin/quotas?project=${RBDC_DEPOT_PROJECT_ID}" "Quotas and System Limits (opens to depot project)"; local -r z_href_confirm_quotas="${z_buym_yelp}"
+  buym_href_yawp "https://console.cloud.google.com/iam-admin/quotas?project=${RBDC_DEPOT_PROJECT_ID}" "https://console.cloud.google.com/iam-admin/quotas?project=${RBDC_DEPOT_PROJECT_ID}"; local -r z_href_confirm_quotas="${z_buym_yelp}"
   buh_line     "   Return to: ${z_href_confirm_quotas}"
   buym_ui_yawp "concurrent_private"; local -r z_ui_confirm_filter_text="${z_buym_yelp}"
   buh_line     "   Filter for ${z_ui_confirm_filter_text} again and verify the new value"
