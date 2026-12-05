@@ -134,6 +134,10 @@ rbho_crash_course() {
   buh_e
   buh_code "   mkdir -p ${RBRR_SECRETS_DIR}/client_secrets"
   buh_e
+  buh_line "A second folder, ${RBCC_account_unhewn_payor}, for the ${RBYC_PAYOR}'s credential, also comes to"
+  buh_line "stand in the secrets directory, and you do not make it: once that"
+  buh_line "directory stands, ${RBYC_TABTARGETS} you run in Step 7 make it themselves."
+  buh_e
   buh_line "Run the validators:"
   buh_e
   buh_tt   "   " "${RBZ_VALIDATE_REPO}"
@@ -169,7 +173,13 @@ rbho_crash_course() {
     buh_line "   stable    always the same path — tooling reads this one"
   fi
   buh_line "   per-cmd   same-<cmd>.${BURC_LOG_EXT} — same filename across runs, diff between executions"
-  buh_line "   history   hist-<cmd>-<timestamp>.${BURC_LOG_EXT} — permanent record, never overwritten"
+  buh_line "   history   hist-<cmd>-<date>-<time>-<pid>-<n>.${BURC_LOG_EXT} — permanent record, never overwritten"
+  buh_e
+  buh_line "Here <cmd> is the first and third dot-separated parts of the ${RBYC_TABTARGET}'s"
+  buh_line "file name, joined by a hyphen. In a name with two dots the third part is sh,"
+  buh_line "so for the repo validator of Step 5, <cmd> is ${RBZ_VALIDATE_REPO}-sh."
+  buh_line "<date> and <time> say when it ran, <pid> is its process id, and <n> is a"
+  buh_line "number below 1000."
   buh_e
   buh_line "Some commands also write a ${RBYC_TRANSCRIPT} — a single file"
   buh_line "capturing key decision points and state transitions. When a"
