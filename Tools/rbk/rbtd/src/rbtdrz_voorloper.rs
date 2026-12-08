@@ -797,6 +797,7 @@ fn rbtdrz_prepare_blanked_state(dir: &Path) -> rbtcee_Verdict {
         let label = "prepare-blanked-state";
         let clone = zrbtdrz_clone(dir)?;
         zrbtdrz_zero_clone(&clone)?;
+        zrbtdrz_zero_clone(&clone)?;
         let station = zrbtdrz_station(&clone)?;
         let (code, said) = zrbtdrz_drive(dir, &clone, RBTGEC_VOORLOPER_PREPARE, label, &[])?;
         zrbtdrz_expect_shape_refusal(
