@@ -22,13 +22,16 @@
 // The prepare door. Each case clones the committed tree into the case, with no
 // station beside the clone unless the case lays one. What HEAD carries differs
 // by seat: a maintainer's tree and a billet carry live site values, a release
-// probe branch carries feigned ones. So the success case stands its clone in the
+// probe branch carries feigned ones, and a tree the release's zero verb has run
+// in carries that verb's blanks. So the success case stands its clone in the
 // delivered shape through the proscription's own lustration, run by the clone's
 // own modules with the clone as its working directory, and commits it there;
 // the door must then admit it. Two controls part a door that judges from one
 // that refuses everything: one site value planted in that same delivered shape,
 // and the blanked state the release's zero verb leaves a maintainer's tree in,
 // whose runtime prefix stands blank where the table gives a working default.
+// The blanked case blanks its clone twice, so its second pass meets a HEAD that
+// already stands blank, whatever the seat.
 // The station case drives the door beside a station that already stands, on the
 // clone as cloned.
 //
@@ -250,7 +253,8 @@ fn zrbtdrz_read(path: &Path) -> Result<String, String> {
     })
 }
 
-/// git -C <tree> <args>, its failure an error naming the act.
+/// git -C <tree> <args>, its failure an error naming the act and carrying what
+/// git said on both streams, since git says some refusals on its output.
 fn zrbtdrz_git(tree: &Path, args: &[&str], act: &str) -> Result<String, String> {
     let output = Command::new("git")
         .arg("-C")
@@ -266,10 +270,11 @@ fn zrbtdrz_git(tree: &Path, args: &[&str], act: &str) -> Result<String, String> 
         })?;
     if !output.status.success() {
         return Err(format!(
-            "git failed to {} (exit {:?}): {}",
+            "git failed to {} (exit {:?}): {}\n{}",
             act,
             output.status.code(),
-            String::from_utf8_lossy(&output.stderr).trim(), //
+            String::from_utf8_lossy(&output.stderr).trim(),
+            String::from_utf8_lossy(&output.stdout).trim(), //
         ));
     }
     Ok(String::from_utf8_lossy(&output.stdout).into_owned())
@@ -620,7 +625,9 @@ fn zrbtdrz_expect_shape_refusal(
 }
 
 /// Stand the clone in the blanked state: blank zero's blank set and commit it
-/// in the clone, as the release's zero verb leaves a maintainer's tree.
+/// in the clone, as the release's zero verb leaves a maintainer's tree, a
+/// blanking that changed nothing included, since the clone's HEAD may already
+/// stand blank.
 fn zrbtdrz_zero_clone(clone: &Path) -> Result<(), String> {
     zrbtdrz_blank(&clone.join(RBTGEC_RBRR_FILE), &|f| {
         ZRBTDRZ_BLANK_RBRR.contains(&f)
@@ -646,6 +653,7 @@ fn zrbtdrz_zero_clone(clone: &Path) -> Result<(), String> {
             "commit",
             "-q",
             "-a",
+            "--allow-empty",
             "-m",
             "zq marshal-zero state",
         ],
@@ -788,7 +796,8 @@ fn rbtdrz_prepare_field_filled(dir: &Path) -> rbtcee_Verdict {
 }
 
 /// PREPARE REFUSES THE BLANKED STATE: in a clone blanked as the release's zero
-/// verb leaves a maintainer's tree and committed, its runtime prefix blank where
+/// verb leaves a maintainer's tree and committed, then blanked and committed
+/// again as over a tree that verb already left, its runtime prefix blank where
 /// the table gives a working default and its payor's fields as the tree had
 /// them, the door refuses naming the runtime prefix and its file, and writes no
 /// station.
