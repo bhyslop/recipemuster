@@ -865,6 +865,7 @@ fn rbtdrz_leftovers_no_credential(dir: &Path) -> rbtcee_Verdict {
 fn rbtdrz_leftovers_could_not_ask(dir: &Path) -> rbtcee_Verdict {
     zrbtdrz_verdict((|| {
         let clone = zrbtdrz_clone(dir)?;
+        zrbtdrz_zero_clone(&clone)?;
         zrbtdrz_lay_station(dir, &clone)?;
         zrbtdrz_write(&zrbtdrz_credential(&clone)?, ZRBTDRZ_PLANTED_CREDENTIAL)?;
         let (code, said) = zrbtdrz_drive(
