@@ -39,7 +39,9 @@
 // a station holding no payor credential. The could-not-ask case plants one, and
 // the reveille guard every launch here carries makes the payor's token mint
 // refuse before any credential touch, so the door must not answer that nothing
-// stands. The something-stands answer is fed through the door's one reading,
+// stands. The ask is scoped by the tree's cloud prefix, which the zero verb
+// leaves blank, so that case blanks its clone and stands the prefix itself
+// rather than meet whatever HEAD carries. The something-stands answer is fed through the door's one reading,
 // zrbgp_depot_leftovers_read, in a direct-kindle child over planted depot facts
 // beside a foreign prefix's; a live payor's answer is beyond this fixture.
 
@@ -173,9 +175,11 @@ const ZRBTDRZ_VESSEL_VALID_FRAGMENT: &str = "RBRV vessel valid";
 const ZRBTDRZ_UNSET_FRAGMENT: &str = "is not set";
 
 /// The depot field the depot's validate is refused on in the delivered shape:
-/// the first field its regime enrolls, which the proscription gives blank.
-/// Mirror: rbrd_regime.sh `zrbrd_kindle` and rblm_proscription.sh
-/// `zrblm_kindle`, the cloud prefix's row.
+/// the first field its regime enrolls, which the proscription gives blank. It
+/// is also the field the payor's leftovers ask is scoped by, which the
+/// could-not-ask case stands after blanking. Mirror: rbrd_regime.sh
+/// `zrbrd_kindle`, rblm_proscription.sh `zrblm_kindle`, the cloud prefix's row,
+/// and rbgp_payor.sh `rbgp_depot_leftovers`.
 const ZRBTDRZ_DEPOT_BLANK_FIELD: &str = "RBRD_CLOUD_PREFIX";
 
 /// The leftovers door's three answers, spelled as literals: sound, barred and
@@ -858,14 +862,22 @@ fn rbtdrz_leftovers_no_credential(dir: &Path) -> rbtcee_Verdict {
     })())
 }
 
-/// A CREDENTIAL IT CANNOT USE, COULD NOT ASK: beside a planted payor credential,
-/// under the reveille guard the launch carries, the payor's ask refuses at the
-/// token mint, and the door answers on its could-not-ask exit, naming the
-/// guard's code as the ask's.
+/// A CREDENTIAL IT CANNOT USE, COULD NOT ASK: in a clone blanked as the
+/// release's zero verb leaves a maintainer's tree, its cloud prefix then stood
+/// so the ask can be scoped, beside a planted payor credential, under the
+/// reveille guard the launch carries, the payor's ask refuses at the token mint,
+/// and the door answers on its could-not-ask exit, naming the guard's code as
+/// the ask's.
 fn rbtdrz_leftovers_could_not_ask(dir: &Path) -> rbtcee_Verdict {
     zrbtdrz_verdict((|| {
         let clone = zrbtdrz_clone(dir)?;
         zrbtdrz_zero_clone(&clone)?;
+        zrbtdrz_plant(
+            &clone.join(RBTGEC_RBRD_FILE),
+            ZRBTDRZ_DEPOT_BLANK_FIELD,
+            ZRBTDRZ_OWN_PREFIX,
+        )?;
+        zrbtdrz_commit(&clone, "zq cloud prefix stood")?;
         zrbtdrz_lay_station(dir, &clone)?;
         zrbtdrz_write(&zrbtdrz_credential(&clone)?, ZRBTDRZ_PLANTED_CREDENTIAL)?;
         let (code, said) = zrbtdrz_drive(
