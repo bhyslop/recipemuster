@@ -22,13 +22,16 @@
 // The prepare door. Each case clones the committed tree into the case, with no
 // station beside the clone unless the case lays one. What HEAD carries differs
 // by seat: a maintainer's tree and a billet carry live site values, a release
-// probe branch carries feigned ones. So the success case stands its clone in the
+// probe branch carries feigned ones, and a tree the release's zero verb has run
+// in carries that verb's blanks. So the success case stands its clone in the
 // delivered shape through the proscription's own lustration, run by the clone's
 // own modules with the clone as its working directory, and commits it there;
 // the door must then admit it. Two controls part a door that judges from one
 // that refuses everything: one site value planted in that same delivered shape,
 // and the blanked state the release's zero verb leaves a maintainer's tree in,
 // whose runtime prefix stands blank where the table gives a working default.
+// The blanked case blanks its clone twice, so its second pass meets a HEAD that
+// already stands blank, whatever the seat.
 // The station case drives the door beside a station that already stands, on the
 // clone as cloned.
 //
@@ -36,7 +39,9 @@
 // a station holding no payor credential. The could-not-ask case plants one, and
 // the reveille guard every launch here carries makes the payor's token mint
 // refuse before any credential touch, so the door must not answer that nothing
-// stands. The something-stands answer is fed through the door's one reading,
+// stands. The ask is scoped by the tree's cloud prefix, which the zero verb
+// leaves blank, so that case blanks its clone and stands the prefix itself
+// rather than meet whatever HEAD carries. The something-stands answer is fed through the door's one reading,
 // zrbgp_depot_leftovers_read, in a direct-kindle child over planted depot facts
 // beside a foreign prefix's; a live payor's answer is beyond this fixture.
 
@@ -170,9 +175,11 @@ const ZRBTDRZ_VESSEL_VALID_FRAGMENT: &str = "RBRV vessel valid";
 const ZRBTDRZ_UNSET_FRAGMENT: &str = "is not set";
 
 /// The depot field the depot's validate is refused on in the delivered shape:
-/// the first field its regime enrolls, which the proscription gives blank.
-/// Mirror: rbrd_regime.sh `zrbrd_kindle` and rblm_proscription.sh
-/// `zrblm_kindle`, the cloud prefix's row.
+/// the first field its regime enrolls, which the proscription gives blank. It
+/// is also the field the payor's leftovers ask is scoped by, which the
+/// could-not-ask case stands after blanking. Mirror: rbrd_regime.sh
+/// `zrbrd_kindle`, rblm_proscription.sh `zrblm_kindle`, the cloud prefix's row,
+/// and rbgp_payor.sh `rbgp_depot_leftovers`.
 const ZRBTDRZ_DEPOT_BLANK_FIELD: &str = "RBRD_CLOUD_PREFIX";
 
 /// The leftovers door's three answers, spelled as literals: sound, barred and
@@ -250,7 +257,8 @@ fn zrbtdrz_read(path: &Path) -> Result<String, String> {
     })
 }
 
-/// git -C <tree> <args>, its failure an error naming the act.
+/// git -C <tree> <args>, its failure an error naming the act and carrying what
+/// git said on both streams, since git says some refusals on its output.
 fn zrbtdrz_git(tree: &Path, args: &[&str], act: &str) -> Result<String, String> {
     let output = Command::new("git")
         .arg("-C")
@@ -266,10 +274,11 @@ fn zrbtdrz_git(tree: &Path, args: &[&str], act: &str) -> Result<String, String> 
         })?;
     if !output.status.success() {
         return Err(format!(
-            "git failed to {} (exit {:?}): {}",
+            "git failed to {} (exit {:?}): {}\n{}",
             act,
             output.status.code(),
-            String::from_utf8_lossy(&output.stderr).trim(), //
+            String::from_utf8_lossy(&output.stderr).trim(),
+            String::from_utf8_lossy(&output.stdout).trim(), //
         ));
     }
     Ok(String::from_utf8_lossy(&output.stdout).into_owned())
@@ -620,7 +629,9 @@ fn zrbtdrz_expect_shape_refusal(
 }
 
 /// Stand the clone in the blanked state: blank zero's blank set and commit it
-/// in the clone, as the release's zero verb leaves a maintainer's tree.
+/// in the clone, as the release's zero verb leaves a maintainer's tree, a
+/// blanking that changed nothing included, since the clone's HEAD may already
+/// stand blank.
 fn zrbtdrz_zero_clone(clone: &Path) -> Result<(), String> {
     zrbtdrz_blank(&clone.join(RBTGEC_RBRR_FILE), &|f| {
         ZRBTDRZ_BLANK_RBRR.contains(&f)
@@ -646,6 +657,7 @@ fn zrbtdrz_zero_clone(clone: &Path) -> Result<(), String> {
             "commit",
             "-q",
             "-a",
+            "--allow-empty",
             "-m",
             "zq marshal-zero state",
         ],
@@ -788,7 +800,8 @@ fn rbtdrz_prepare_field_filled(dir: &Path) -> rbtcee_Verdict {
 }
 
 /// PREPARE REFUSES THE BLANKED STATE: in a clone blanked as the release's zero
-/// verb leaves a maintainer's tree and committed, its runtime prefix blank where
+/// verb leaves a maintainer's tree and committed, then blanked and committed
+/// again as over a tree that verb already left, its runtime prefix blank where
 /// the table gives a working default and its payor's fields as the tree had
 /// them, the door refuses naming the runtime prefix and its file, and writes no
 /// station.
@@ -796,6 +809,7 @@ fn rbtdrz_prepare_blanked_state(dir: &Path) -> rbtcee_Verdict {
     zrbtdrz_verdict((|| {
         let label = "prepare-blanked-state";
         let clone = zrbtdrz_clone(dir)?;
+        zrbtdrz_zero_clone(&clone)?;
         zrbtdrz_zero_clone(&clone)?;
         let station = zrbtdrz_station(&clone)?;
         let (code, said) = zrbtdrz_drive(dir, &clone, RBTGEC_VOORLOPER_PREPARE, label, &[])?;
@@ -848,13 +862,22 @@ fn rbtdrz_leftovers_no_credential(dir: &Path) -> rbtcee_Verdict {
     })())
 }
 
-/// A CREDENTIAL IT CANNOT USE, COULD NOT ASK: beside a planted payor credential,
-/// under the reveille guard the launch carries, the payor's ask refuses at the
-/// token mint, and the door answers on its could-not-ask exit, naming the
-/// guard's code as the ask's.
+/// A CREDENTIAL IT CANNOT USE, COULD NOT ASK: in a clone blanked as the
+/// release's zero verb leaves a maintainer's tree, its cloud prefix then stood
+/// so the ask can be scoped, beside a planted payor credential, under the
+/// reveille guard the launch carries, the payor's ask refuses at the token mint,
+/// and the door answers on its could-not-ask exit, naming the guard's code as
+/// the ask's.
 fn rbtdrz_leftovers_could_not_ask(dir: &Path) -> rbtcee_Verdict {
     zrbtdrz_verdict((|| {
         let clone = zrbtdrz_clone(dir)?;
+        zrbtdrz_zero_clone(&clone)?;
+        zrbtdrz_plant(
+            &clone.join(RBTGEC_RBRD_FILE),
+            ZRBTDRZ_DEPOT_BLANK_FIELD,
+            ZRBTDRZ_OWN_PREFIX,
+        )?;
+        zrbtdrz_commit(&clone, "zq cloud prefix stood")?;
         zrbtdrz_lay_station(dir, &clone)?;
         zrbtdrz_write(&zrbtdrz_credential(&clone)?, ZRBTDRZ_PLANTED_CREDENTIAL)?;
         let (code, said) = zrbtdrz_drive(
