@@ -118,6 +118,9 @@ mod rbttem_manifest;
 #[path = "rbtdto_onboarding.rs"]
 mod rbttgo_onboarding;
 #[cfg(test)]
+#[path = "rbtdtp_lifecycle.rs"]
+mod rbtdtp_lifecycle;
+#[cfg(test)]
 #[path = "rbtdtu_cupel.rs"]
 mod rbtthc_cupel;
 #[cfg(test)]

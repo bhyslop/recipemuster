@@ -99,8 +99,9 @@ const RBTCGL_DELETE_REQUESTED: &str = "DELETE_REQUESTED";
 /// Probe line appended to rbrd.env (uncommitted) between moniker install and
 /// levy — the deliberate dirty-tracked-tree state that makes levy's tripwire
 /// inscription refuse with the clean-tree band while the depot stands.
-/// Committed by the tripwire-recover case; marshal-zero rewrites rbrd.env
-/// before the next run.
+/// Committed by the tripwire-recover case, and stripped and committed away by
+/// the tear-down case. Marshal-zero passes comment lines through, so a run that
+/// stops before tear-down leaves the line committed.
 const RBTCGL_TRIPWIRE_PROBE_LINE: &str = "# rbtdrp tripwire-recovery probe";
 
 // ── Probe ────────────────────────────────────────────────────
@@ -146,7 +147,7 @@ fn rbtcgl_probe_depot_levied() -> Result<(), String> {
 
 /// Append the tripwire probe line to rbrd.env, uncommitted — the deliberate
 /// dirty-tracked-tree state that drives levy's inscription refusal.
-fn zrbtcgl_append_tripwire_probe(rbrd: &Path) -> Result<(), String> {
+pub(crate) fn zrbtcgl_append_tripwire_probe(rbrd: &Path) -> Result<(), String> {
     let mut content = std::fs::read_to_string(rbrd).map_err(|e| {
         format!(
             "read {}: {}",
@@ -486,7 +487,36 @@ fn zrbtcgl_depot_live_disqualify_impl(ctx: &mut rbtcei_Context, dir: &Path) -> r
 
 // ── Case 6: depot tear-down ──────────────────────────────────
 
-/// Case 6 — depot tear-down. Pre-condition: depot exists from stand-up. Reads
+/// Remove every line of rbrd.env equal to the tripwire probe line, leaving
+/// every other byte as it stands; where no such line stands the file is not
+/// written.
+pub(crate) fn zrbtdrp_strip_tripwire_probe(rbrd: &Path) -> Result<(), String> {
+    let content = std::fs::read_to_string(rbrd).map_err(|e| {
+        format!(
+            "read {}: {}",
+            rbrd.display(),
+            e, //
+        )
+    })?;
+    let kept: String = content
+        .split_inclusive('\n')
+        .filter(|line| line.strip_suffix('\n').unwrap_or(line) != RBTCGL_TRIPWIRE_PROBE_LINE)
+        .collect();
+    if kept == content {
+        return Ok(());
+    }
+    std::fs::write(rbrd, kept).map_err(|e| {
+        format!(
+            "write {}: {}",
+            rbrd.display(),
+            e, //
+        )
+    })
+}
+
+/// Case 6 — depot tear-down. Pre-condition: depot exists from stand-up. Strips
+/// the tripwire probe line from rbrd.env and commits the strip, so the fixture
+/// leaves none of its own residue committed; then reads the
 /// moniker from rbrd.env, composes the project_id from it, rotates
 /// RBRD_DEPOT_MONIKER to a placeholder so rbgp_depot_unmake's live-disqualify
 /// guard lets the unmake through, invokes rbw-dU with the captured project_id
@@ -497,6 +527,25 @@ fn rbtcgl_depot_tear_down(dir: &Path) -> rbtcee_Verdict {
 }
 
 fn zrbtcgl_depot_tear_down_impl(ctx: &mut rbtcei_Context, dir: &Path) -> rbtcee_Verdict {
+    let root = ctx.rbtcei_project_root().to_path_buf();
+
+    if let Err(e) = zrbtdrp_strip_tripwire_probe(&root.join(RBTGEC_RBRD_FILE)) {
+        return rbtcee_Verdict::Fail(format!(
+            "strip tripwire probe: {}",
+            e, //
+        ));
+    }
+    if let Err(e) = rbtcee_commit_regime(
+        &root,
+        &[rbtcee_RegimeFile::Rbrd],
+        "depot-lifecycle: strip tripwire probe line before tear-down",
+    ) {
+        return rbtcee_Verdict::Fail(format!(
+            "commit tripwire probe strip: {}",
+            e, //
+        ));
+    }
+
     let outcome = match rbtcgf_unmake_preamble(
         ctx,
         dir,
