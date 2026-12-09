@@ -846,8 +846,8 @@ rbau_don_capture() {
         z_errmsg=$(printf '%s' "${zSECRET_don_body}" | jq -r '.error.message // empty' 2>"${ZRBAU_FED_JQ_STDERR_FILE}") || z_errmsg_status=$?
         test "${z_errmsg_status}" -eq 0 || z_errmsg=""
         z_now="${SECONDS}"
-    case "${z_now}" in ''|*[!0123456789]*) buc_log_args "Invalid elapsed-time reading"; return 1 ;; esac
-    z_elapsed=$((10#${z_now} - 10#${z_started}))
+        case "${z_now}" in ''|*[!0123456789]*) buc_log_args "Invalid elapsed-time reading"; return 1 ;; esac
+        z_elapsed=$((10#${z_now} - 10#${z_started}))
         buc_log_args "Leg 3 (${RBCG_DON_BASE}) denied (HTTP 403) for mantle ${z_mantle_email}, attempt ${z_attempt} at ${z_elapsed}s: ${z_errmsg}"
         test "$((z_elapsed + z_delay))" -lt "${RBGC_PROPAGATION_DEADLINE_SEC}" || break
         buc_log_args "${RBCG_DON_NOMINALIZATION_LETTRINE} ${z_identity} was refused (HTTP 403); retrying the mint in ${z_delay}s (${z_elapsed}s elapsed, budget ${RBGC_PROPAGATION_DEADLINE_SEC}s)"

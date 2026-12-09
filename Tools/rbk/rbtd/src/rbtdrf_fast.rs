@@ -2279,9 +2279,8 @@ fn rbtdrf_rt_don_recovery(dir: &Path) -> rbtcee_Verdict {
     };
     let dir_p = rbtcep_native_to_posix(dir);
     let rbk_p = rbtcep_native_to_posix(&root.join(RBTCHF_RBK_ROOT));
-    let script = format!(
-        "set -euo pipefail\nmock_root='{dir_p}'\nmock_rbk='{rbk_p}'\n",
-    ) + r#"
+    let script = format!("set -euo pipefail\nmock_root='{dir_p}'\nmock_rbk='{rbk_p}'\n",)
+        + r#"
 source "${mock_rbk}/rbau_auth.sh"
 source "${mock_rbk}/rbgc_constants.sh"
 zrbgc_kindle
