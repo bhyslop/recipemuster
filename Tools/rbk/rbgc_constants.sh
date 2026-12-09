@@ -67,8 +67,8 @@ zrbgc_kindle() {
 
   # Propagation retry — exponential-backoff budget shared by every
   # get-modify-set IAM grant site in rbgi_iam.sh, the capabilities GAR IAM
-  # loops in rbgw_capabilities.sh, the theurge's post-admission
-  # invocations (projected to Rust via rbgc_emit_consts), and the first read
+  # loops in rbgw_capabilities.sh, the mantle mint in rbau_auth.sh,
+  # and the first read
   # after an API enable: rbge_api_first_read in rbge_rest.sh, and the levy's
   # two polls after its enables, which take the deadline alone. The spec locks
   # the profile and homes the rationale (the propagation classes; why the 403
@@ -383,8 +383,7 @@ zrbgc_sentinel() {
 # consts to stdout via buz_emit_const_i32 (BUK zipper must be kindled).
 # Same arrangement as rbcc_emit_consts/rbpc_emit_consts: rbz_emit_consts
 # calls this because every emit caller sources and kindles rbgc alongside
-# rbz. The spec locks the profile; the theurge's post-admission invocations
-# consume it (RBr_3f4).
+# rbz. The theurge uses the deadline to observe withdrawal of admission.
 rbgc_emit_consts() {
   zrbgc_sentinel
 

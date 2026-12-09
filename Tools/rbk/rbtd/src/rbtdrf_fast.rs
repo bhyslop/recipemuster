@@ -2271,6 +2271,157 @@ fn rbtchf_rt_lapse_advisory(dir: &Path) -> rbtcee_Verdict {
     }
 }
 
+// RBr_3f4.
+fn rbtdrf_rt_don_recovery(dir: &Path) -> rbtcee_Verdict {
+    let root = match std::env::current_dir() {
+        Ok(r) => r,
+        Err(e) => return rbtcee_Verdict::Fail(e.to_string()),
+    };
+    let dir_p = rbtcep_native_to_posix(dir);
+    let rbk_p = rbtcep_native_to_posix(&root.join(RBTCHF_RBK_ROOT));
+    let script = format!("set -euo pipefail\nmock_root='{dir_p}'\nmock_rbk='{rbk_p}'\n",)
+        + r#"
+source "${mock_rbk}/rbau_auth.sh"
+source "${mock_rbk}/rbgc_constants.sh"
+zrbgc_kindle
+zrbau_sentinel() { :; }
+zrbrf_sentinel() { :; }
+zrbcc_sentinel() { :; }
+zrbdc_sentinel() { :; }
+zrbuh_sentinel() { :; }
+buc_log_args() { printf '%s\n' "${*}" >> "${mock_dir}/diagnostics"; }
+buc_warn() { printf '%s\n' "${*}" >&2; }
+RBCC_mantle_governor=rbpa_governor
+RBCC_mantle_director=rbpa_director
+RBCC_mantle_retriever=rbpa_retriever
+RBCC_account_mantle_governor=rbma-governor
+RBCC_account_mantle_director=rbma-director
+RBCC_account_mantle_retriever=rbma-retriever
+RBCC_noun_sederunt_lettrine=Session
+RBDC_DEPOT_PROJECT_ID=mock-depot
+
+zrbau_sederunt_read_capture() {
+  local z_n
+  z_n=$(<"${mock_dir}/reads")
+  z_n=$((z_n + 1))
+  printf '%s\n' "${z_n}" > "${mock_dir}/reads"
+  test "${z_n}" -le "${mock_live_reads}" || return 1
+  printf '%s\n' 'mock-federated-secret'
+}
+rbuh_request_capture() {
+  local z_n
+  z_n=$(<"${mock_dir}/requests")
+  z_n=$((z_n + 1))
+  printf '%s\n' "${z_n}" > "${mock_dir}/requests"
+  test "${1}" = POST || return 99
+  test "${3}" = mock-federated-secret || return 99
+  test "${4}" = $'x-goog-user-project: mock-depot\nContent-Type: application/json' || return 99
+  jq -e --arg scope "${RBGC_SCOPE_CLOUD_PLATFORM}" '.scope == [$scope]' "${6}" > "${mock_dir}/scope-check" || return 99
+  if test "${mock_mode}" = request_time && test "${z_n}" -eq 1; then command sleep 3; fi
+  if test "${mock_mode}" = transport; then return 28; fi
+  local z_code="${mock_codes[z_n-1]:-403}"
+  case "${z_code}" in
+    200)
+      if test "${mock_mode}" = empty_token; then
+        printf '%s\n%s' '{}' 200
+      else
+        printf '%s\n%s' '{"accessToken":"mock-mantle-secret"}' 200
+      fi ;;
+    *) printf '{"error":{"message":"mock denial"}}\n%s' "${z_code}" ;;
+  esac
+}
+sleep() {
+  printf '%s\n' "${1}" >> "${mock_dir}/sleeps"
+  test "${mock_mode}" != sleep_failure || return 1
+  if test "${mock_mode}" = oversleep; then
+    SECONDS=$((SECONDS + RBGC_PROPAGATION_DEADLINE_SEC))
+  else
+    SECONDS=$((SECONDS + ${1}))
+  fi
+}
+
+for mock_case in success recover returning permanent unauthorized throttled server transport empty_token absent expired oversleep sleep_failure request_time unknown; do
+  (
+    mock_dir="${mock_root}/${mock_case}"
+    mkdir -p "${mock_dir}"
+    printf '0\n' > "${mock_dir}/requests"
+    printf '0\n' > "${mock_dir}/reads"
+    : > "${mock_dir}/sleeps"
+    ZRBAU_FED_DON_BODY_FILE="${mock_dir}/body.json"
+    ZRBAU_FED_CURL_STDERR_FILE="${mock_dir}/curl.stderr"
+    ZRBAU_FED_JQ_STDERR_FILE="${mock_dir}/jq.stderr"
+    mock_mode="${mock_case}"
+    mock_live_reads=100
+    mock_codes=(200)
+    mock_expected=0
+    mock_requests=1
+    mock_identity="${RBCC_mantle_director}"
+    case "${mock_case}" in
+      recover) mock_codes=(403 200); mock_requests=2 ;;
+      returning) mock_codes=(200 403 200); mock_requests=3 ;;
+      permanent) mock_codes=(403); mock_expected="${RBCG_ADMISSION_DENTIL}"; mock_requests=23 ;;
+      unauthorized) mock_codes=(401); mock_expected=1 ;;
+      throttled) mock_codes=(429); mock_expected=1 ;;
+      server) mock_codes=(500); mock_expected=1 ;;
+      transport|empty_token) mock_expected=1 ;;
+      absent) mock_live_reads=0; mock_expected=1; mock_requests=0 ;;
+      expired) mock_codes=(403 200); mock_live_reads=1; mock_expected=1 ;;
+      oversleep) mock_codes=(403 200); mock_expected="${RBCG_ADMISSION_DENTIL}" ;;
+      sleep_failure) mock_codes=(403 200); mock_expected=1 ;;
+      request_time) mock_codes=(403 200); mock_requests=2 ;;
+      unknown) mock_identity=unknown; mock_expected=1; mock_requests=0 ;;
+    esac
+    if test "${mock_case}" = returning; then
+      mock_first=$(rbau_don_capture "${mock_identity}")
+      test "${mock_first}" = mock-mantle-secret || exit 90
+    fi
+    mock_status=0
+    mock_result=$(rbau_don_capture "${mock_identity}") || mock_status=$?
+    test "${mock_status}" -eq "${mock_expected}" || {
+      printf 'case %s: status %s expected %s\n' "${mock_case}" "${mock_status}" "${mock_expected}" >&2
+      exit 90
+    }
+    test "$(<"${mock_dir}/requests")" -eq "${mock_requests}" || {
+      printf 'case %s: requests %s expected %s\n' "${mock_case}" "$(<"${mock_dir}/requests")" "${mock_requests}" >&2
+      exit 91
+    }
+    if test "${mock_status}" -eq 0; then
+      test "${mock_result}" = mock-mantle-secret || exit 92
+    else
+      test -z "${mock_result}" || exit 93
+    fi
+    case "${mock_case}" in
+      recover|returning|expired|oversleep|sleep_failure|request_time) test "$(<"${mock_dir}/sleeps")" = 3 || exit 94 ;;
+      permanent)
+        mock_expected_sleeps=$'3\n6\n12'
+        for ((mock_i=0; mock_i<19; mock_i++)); do mock_expected_sleeps="${mock_expected_sleeps}"$'\n20'; done
+        test "$(<"${mock_dir}/sleeps")" = "${mock_expected_sleeps}" || exit 94
+        test "$(<"${mock_dir}/reads")" -eq "${mock_requests}" || exit 95 ;;
+      *) test ! -s "${mock_dir}/sleeps" || exit 94 ;;
+    esac
+    if test "${mock_case}" = request_time; then
+      grep -E 'attempt 1 at [3-9]s' "${mock_dir}/diagnostics" || exit 97
+    fi
+    if test "${mock_case}" = expired; then
+      test "$(<"${mock_dir}/reads")" -eq 2 || exit 98
+    fi
+    if grep -r -E 'mock-(federated|mantle)-secret' "${mock_dir}"; then exit 96; fi
+    printf 'pass %s\n' "${mock_case}"
+  ) || exit "${?}"
+done
+"#;
+    match rbtchf_run_bash(&root, &script, dir, "rt-mint-recovery") {
+        Ok((0, _, _)) => rbtcee_Verdict::Pass,
+        Ok((code, stdout, stderr)) => rbtcee_Verdict::Fail(format!(
+            "mint recovery exited {}:\n{}\n{}",
+            code,
+            stdout,
+            stderr, //
+        )),
+        Err(e) => rbtcee_Verdict::Fail(e),
+    }
+}
+
 // Don refusal words. The guard every dying caller of the two mantle token
 // captures takes, rbau_don_die (rbau_auth.sh), is handed each status a capture
 // returns and must keep its exit while saying on the terminal what the don's
@@ -2283,7 +2434,7 @@ fn rbtchf_rt_lapse_advisory(dir: &Path) -> rbtcee_Verdict {
 const RBTDRF_RT_DON_TRANSCRIPT: &str = "rbtdrf-don-transcript.txt";
 /// Admission fragments. Mirror: rbau_auth.sh `rbau_don_die` admission
 /// buc_reject — same literals.
-const RBTDRF_RT_DON_SETTLING: &str = "wait a minute and run this again";
+const RBTDRF_RT_DON_SETTLING: &str = "after its bounded mint retries";
 const RBTDRF_RT_DON_BREVET: &str = concat!(
     "a governor must ",
     crate::rbtgeb_breviary::rbtgeb_citizen_brevet_base!(),
@@ -3792,6 +3943,7 @@ pub static RBTCHF_CASES_FOUNDRY_PATH: &[rbtcee_Case] = &[
     rbtcee_case!(rbtchf_np_offcygwin_identity),
     rbtcee_case!(rbtchf_np_bare_absolute_unsurveyed),
     rbtcee_case!(rbtchf_rt_lapse_advisory),
+    rbtcee_case!(rbtdrf_rt_don_recovery),
     rbtcee_case!(rbtdrf_rt_don_refusal_words),
     rbtcee_case!(rbtdrf_rt_vacant_reliquary_refusal),
     rbtcee_case!(rbtdrf_bx_builder_named),

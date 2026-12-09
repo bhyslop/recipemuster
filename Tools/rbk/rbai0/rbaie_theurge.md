@@ -43,7 +43,8 @@ The release and probe suites, told apart by project churn, crucible and network 
 | `parley` | `tt/rbw-ts.TestSuite.parley.sh` | A levied freehold depot whose subject holds the retriever mantle by `brevet`, and a live sederunt | A positive admission round trip: `unseat` the retriever mantle and `brevet` it back, asserting through rehearse's manor roll that the muniment stands, vanishes and stands again |
 | `calibrant` | `tt/rbw-ts.TestSuite.calibrant.sh` | Nothing | Fails by design: the touchstone fixture runs it to prove a suite stops at its first failing fixture. Never run it as a check |
 
-The credentialed suites lead with the credential-readiness fixture, which fails in seconds, naming the remedy, when the sederunt or a mantle is not ready.
+The credentialed suites lead with the credential-readiness fixture, which names the remedy when the sederunt or a mantle is not ready.
+Each mantle mint can wait through its bounded admission-recovery budget before refusing.
 
 After a code change, run the tier it touches:
 
