@@ -52,7 +52,10 @@ fn rbtdtp_probe_strip_restores_as_found() {
         stripped, RBTDTP_RBRD_AS_FOUND,
         "the probe line still stands after the strip"
     );
-    assert_eq!(again, RBTDTP_RBRD_AS_FOUND, "a second strip changed the file");
+    assert_eq!(
+        again, RBTDTP_RBRD_AS_FOUND,
+        "a second strip changed the file"
+    );
 }
 
 /// A file carrying the probe line twice, as a halted run's commit beneath a
