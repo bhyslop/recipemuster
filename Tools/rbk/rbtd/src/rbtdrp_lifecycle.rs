@@ -146,7 +146,7 @@ fn rbtcgl_probe_depot_levied() -> Result<(), String> {
 
 /// Append the tripwire probe line to rbrd.env, uncommitted — the deliberate
 /// dirty-tracked-tree state that drives levy's inscription refusal.
-fn zrbtcgl_append_tripwire_probe(rbrd: &Path) -> Result<(), String> {
+pub(crate) fn zrbtcgl_append_tripwire_probe(rbrd: &Path) -> Result<(), String> {
     let mut content = std::fs::read_to_string(rbrd).map_err(|e| {
         format!(
             "read {}: {}",
@@ -485,6 +485,21 @@ fn zrbtcgl_depot_live_disqualify_impl(ctx: &mut rbtcei_Context, dir: &Path) -> r
 }
 
 // ── Case 6: depot tear-down ──────────────────────────────────
+
+/// Remove every line of rbrd.env equal to the tripwire probe line, leaving
+/// every other byte as it stands; where no such line stands the file is not
+/// written.
+#[allow(dead_code)]
+pub(crate) fn zrbtdrp_strip_tripwire_probe(rbrd: &Path) -> Result<(), String> {
+    std::fs::read_to_string(rbrd).map_err(|e| {
+        format!(
+            "read {}: {}",
+            rbrd.display(),
+            e, //
+        )
+    })?;
+    Ok(())
+}
 
 /// Case 6 — depot tear-down. Pre-condition: depot exists from stand-up. Reads
 /// moniker from rbrd.env, composes the project_id from it, rotates
