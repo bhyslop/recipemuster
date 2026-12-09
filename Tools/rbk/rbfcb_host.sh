@@ -62,7 +62,7 @@ zrbfcb_redon_tick() {
   fi
 
   test "${z_don_rc}" -ne "${RBCG_ADMISSION_DENTIL}" \
-    || buc_reject "${RBCG_ADMISSION_DENTIL}" "${z_label}: re-don denied mid-build — the director admission was revoked while the build ran; brevet the citizen back onto the mantle, then re-run"
+    || buc_reject "${RBCG_ADMISSION_DENTIL}" "${z_label}: re-don still denied mid-build after bounded mint retries; check director admission and service access. The build was already submitted; inspect its status before running another build"
 
   if zrbau_sederunt_live_predicate; then
     buc_warn "${z_label}: mid-flight re-don failed transiently (${z_poll_tag}) — keeping the prior token; retrying next poll"

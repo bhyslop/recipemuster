@@ -785,17 +785,6 @@ rbau_don_capture() {
   local -r z_don_url="${RBGC_API_ROOT_IAMCREDENTIALS}${RBGC_IAMCREDENTIALS_V1}/projects/-/serviceAccounts/${z_mantle_email}${RBGC_IAMCREDENTIALS_GENERATE_ACCESS_TOKEN_SUFFIX}"
   buc_log_args "Donning the ${z_identity} mantle: ${z_mantle_email}"
 
-  # The bearer is the cached federated token. A miss (absent or within skew of
-  # expiry) is the re-mint ceiling — the sederunt has lapsed; the forensic line
-  # carries the avow instruction and the caller fails loud on the return 1.
-  local zSECRET_federated=""
-  local z_federated_status=0
-  zSECRET_federated=$(zrbau_sederunt_read_capture) || z_federated_status=$?
-  test "${z_federated_status}" -eq 0 || {
-    buc_log_args "${RBCC_noun_sederunt_lettrine} lapsed — no live federated token is cached; avow to open a fresh ${RBCC_noun_sederunt}, then re-run (the mantle re-mint is capped by the ${RBCC_noun_sederunt}, not by the mantle token's own lifetime)"
-    return 1
-  }
-
   # Non-secret request body: cloud-platform scope, default lifetime (1 h ceiling).
   jq -n --arg scope "${RBGC_SCOPE_CLOUD_PLATFORM}" '{scope: [$scope]}' \
      > "${ZRBAU_FED_DON_BODY_FILE}" 2>"${ZRBAU_FED_JQ_STDERR_FILE}" || {
@@ -803,40 +792,85 @@ rbau_don_capture() {
     return 1
   }
 
-  # Single generateAccessToken call through the bearer road's in-memory mode: the
-  # response, carrying the mantle token, comes back as the body, a newline and the
-  # HTTP code.
   local -r z_don_headers="x-goog-user-project: ${RBDC_DEPOT_PROJECT_ID}"$'\n'"Content-Type: application/json"
-  local zSECRET_don=""
-  local z_don_status=0
-  zSECRET_don=$(rbuh_request_capture "POST" "${z_don_url}" "${zSECRET_federated}" "${z_don_headers}" "${ZRBAU_FED_CURL_STDERR_FILE}" "${ZRBAU_FED_DON_BODY_FILE}") || z_don_status=$?
-  test "${z_don_status}" -eq 0 || {
-    buc_log_args "Leg 3 (don) curl failed (its exit status stands above); see ${ZRBAU_FED_CURL_STDERR_FILE}"
-    return 1
-  }
-
   local -r z_newline=$'\n'
-  local -r zSECRET_don_body="${zSECRET_don%"${z_newline}"*}"
-  local z_code
-  z_code=$(printf '%s' "${zSECRET_don}" | jq -Rrs 'split("\n") | last' 2>"${ZRBAU_FED_JQ_STDERR_FILE}") || return 1
-  case "${z_code}" in
-    200) ;;
-    403)
-      local z_errmsg_status=0
-      local z_errmsg=""
-      z_errmsg=$(printf '%s' "${zSECRET_don_body}" | jq -r '.error.message // empty' 2>"${ZRBAU_FED_JQ_STDERR_FILE}") || z_errmsg_status=$?
-      test "${z_errmsg_status}" -eq 0 || z_errmsg=""
-      # Deliberately not retried here (RBr_7a9, RBr_b93).
-      buc_log_args "Leg 3 (don) denied (HTTP 403) for mantle ${z_mantle_email}: ${z_errmsg} — either an admission deficit (brevet the avowed citizen onto the mantle: tokenCreator on the mantle SA + serviceUsageConsumer on the depot project) or, immediately after gird/brevet, a just-written grant still propagating (wait a minute and retry); not retried here"
-      return "${RBCG_ADMISSION_DENTIL}" ;;
-    *)
-      local z_failmsg_status=0
-      local z_failmsg=""
-      z_failmsg=$(printf '%s' "${zSECRET_don_body}" | jq -r '.error.message // empty' 2>"${ZRBAU_FED_JQ_STDERR_FILE}") || z_failmsg_status=$?
-      test "${z_failmsg_status}" -eq 0 || z_failmsg=""
-      buc_log_args "Leg 3 (don) failed (HTTP ${z_code}) for mantle ${z_mantle_email}: ${z_failmsg:-no error message in the response}"
-      return 1 ;;
-  esac
+  local -r z_started="${SECONDS}"
+  case "${z_started}" in ''|*[!0123456789]*) buc_log_args "Invalid elapsed-time origin"; return 1 ;; esac
+  local z_now=0
+  local z_delay="${RBGC_PROPAGATION_INITIAL_DELAY_SEC}"
+  local z_elapsed=0
+  local z_attempt=0
+  local zSECRET_federated=""
+  local zSECRET_don=""
+  local zSECRET_don_body=""
+  local z_code=""
+  local z_errmsg=""
+  local z_federated_status=0
+  local z_don_status=0
+  local z_errmsg_status=0
+
+  # RBr_3f4, RBr_7a9, RBr_b93.
+  while :; do
+    z_now="${SECONDS}"
+    case "${z_now}" in ''|*[!0123456789]*) buc_log_args "Invalid elapsed-time reading"; return 1 ;; esac
+    z_elapsed=$((10#${z_now} - 10#${z_started}))
+    if test "${z_attempt}" -gt 0 && test "${z_elapsed}" -ge "${RBGC_PROPAGATION_DEADLINE_SEC}"; then
+      break
+    fi
+    z_federated_status=0
+    zSECRET_federated=$(zrbau_sederunt_read_capture) || z_federated_status=$?
+    test "${z_federated_status}" -eq 0 || {
+      buc_log_args "${RBCC_noun_sederunt_lettrine} lapsed — no live federated token is cached; ${RBCG_SEDERUNT_NOVATE_BASE} with rbw-aN, then re-run"
+      return 1
+    }
+    z_now="${SECONDS}"
+    case "${z_now}" in ''|*[!0123456789]*) buc_log_args "Invalid elapsed-time reading"; return 1 ;; esac
+    z_elapsed=$((10#${z_now} - 10#${z_started}))
+    if test "${z_attempt}" -gt 0 && test "${z_elapsed}" -ge "${RBGC_PROPAGATION_DEADLINE_SEC}"; then
+      break
+    fi
+    z_attempt=$((z_attempt + 1))
+    z_don_status=0
+    zSECRET_don=$(rbuh_request_capture "POST" "${z_don_url}" "${zSECRET_federated}" "${z_don_headers}" "${ZRBAU_FED_CURL_STDERR_FILE}" "${ZRBAU_FED_DON_BODY_FILE}") || z_don_status=$?
+    test "${z_don_status}" -eq 0 || {
+      buc_log_args "Leg 3 (${RBCG_DON_BASE}) curl failed (its exit status stands above); see ${ZRBAU_FED_CURL_STDERR_FILE}"
+      return 1
+    }
+
+    zSECRET_don_body="${zSECRET_don%"${z_newline}"*}"
+    z_code=$(printf '%s' "${zSECRET_don}" | jq -Rrs 'split("\n") | last' 2>"${ZRBAU_FED_JQ_STDERR_FILE}") || return 1
+    case "${z_code}" in
+      200) break ;;
+      403)
+        z_errmsg_status=0
+        z_errmsg=$(printf '%s' "${zSECRET_don_body}" | jq -r '.error.message // empty' 2>"${ZRBAU_FED_JQ_STDERR_FILE}") || z_errmsg_status=$?
+        test "${z_errmsg_status}" -eq 0 || z_errmsg=""
+        z_now="${SECONDS}"
+    case "${z_now}" in ''|*[!0123456789]*) buc_log_args "Invalid elapsed-time reading"; return 1 ;; esac
+    z_elapsed=$((10#${z_now} - 10#${z_started}))
+        buc_log_args "Leg 3 (${RBCG_DON_BASE}) denied (HTTP 403) for mantle ${z_mantle_email}, attempt ${z_attempt} at ${z_elapsed}s: ${z_errmsg}"
+        test "$((z_elapsed + z_delay))" -lt "${RBGC_PROPAGATION_DEADLINE_SEC}" || break
+        buc_log_args "${RBCG_DON_NOMINALIZATION_LETTRINE} ${z_identity} was refused (HTTP 403); retrying the mint in ${z_delay}s (${z_elapsed}s elapsed, budget ${RBGC_PROPAGATION_DEADLINE_SEC}s)"
+        sleep "${z_delay}" || {
+          buc_log_args "Sleep failed during mantle mint recovery"
+          return 1
+        }
+        z_delay=$((z_delay * 2))
+        test "${z_delay}" -le "${RBGC_PROPAGATION_MAX_DELAY_SEC}" || z_delay="${RBGC_PROPAGATION_MAX_DELAY_SEC}"
+        ;;
+      *)
+        z_errmsg_status=0
+        z_errmsg=$(printf '%s' "${zSECRET_don_body}" | jq -r '.error.message // empty' 2>"${ZRBAU_FED_JQ_STDERR_FILE}") || z_errmsg_status=$?
+        test "${z_errmsg_status}" -eq 0 || z_errmsg=""
+        buc_log_args "Leg 3 (${RBCG_DON_BASE}) failed (HTTP ${z_code}) for mantle ${z_mantle_email}: ${z_errmsg:-no error message in the response}"
+        return 1 ;;
+    esac
+  done
+
+  if test "${z_code}" = 403; then
+    buc_log_args "Leg 3 (${RBCG_DON_BASE}) still denied (HTTP 403) for mantle ${z_mantle_email} after ${z_attempt} attempts in ${z_elapsed}s: ${z_errmsg} — mint retry budget exhausted; check admission and service access"
+    return "${RBCG_ADMISSION_DENTIL}"
+  fi
 
   # select(length > 0) yields a non-zero jq exit for an absent/empty token, and
   # the forensic line rides that exit status.
@@ -844,7 +878,7 @@ rbau_don_capture() {
   local zSECRET_mantle=""
   zSECRET_mantle=$(printf '%s' "${zSECRET_don_body}" | jq -er '.accessToken // empty | select(length > 0)' 2>"${ZRBAU_FED_JQ_STDERR_FILE}") || z_jq_status=$?
   test "${z_jq_status}" -eq 0 || {
-    buc_log_args "Leg 3 (don) returned no accessToken"
+    buc_log_args "Leg 3 (${RBCG_DON_BASE}) returned no accessToken"
     return 1
   }
 
@@ -876,7 +910,7 @@ rbau_don_die() {
   esac
 
   test "${z_status}" -ne "${RBCG_ADMISSION_DENTIL}" \
-    || buc_reject "${RBCG_ADMISSION_DENTIL}" "${RBCG_DON_NOMINALIZATION_LETTRINE} the ${z_mantle} mantle was refused (HTTP 403), for one of two causes: a governor admitted you onto it in the last few minutes and the grant is still settling, so wait a minute and run this again; or you hold no admission onto it, so a governor must ${RBCG_CITIZEN_BREVET_BASE} you (rbw-pB), and rbw-pr shows who holds what"
+    || buc_reject "${RBCG_ADMISSION_DENTIL}" "${RBCG_DON_NOMINALIZATION_LETTRINE} the ${z_mantle} mantle was still refused (HTTP 403) after its bounded mint retries; admission may be missing or enforcement may still be settling. Check who holds what with rbw-pr; if admission is absent, a governor must ${RBCG_CITIZEN_BREVET_BASE} you (rbw-pB)"
   test "${z_status}" -ne "${RBCG_RUNWAY_DENTIL}" \
     || buc_reject "${RBCG_RUNWAY_DENTIL}" "Cannot ${RBCG_DON_BASE} the ${z_mantle} mantle without a ${RBCC_noun_sederunt} that has the runway: ${RBCG_SEDERUNT_NOVATE_BASE} a fresh one with rbw-aN, as the refusal above says, then run this again"
   if test "${z_status}" -ge "${BUBG_BAND_FRIEZE_BASE}" \

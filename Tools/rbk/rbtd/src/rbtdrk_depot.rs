@@ -69,7 +69,6 @@ use crate::rbtcgf_freehold::{
     rbtcgf_family_stem,
     rbtcgf_install_depot_moniker,
     rbtcgf_install_freehold_prefixes,
-    rbtcgf_invoke_admission_settled,
     rbtcgf_invoke_logged,
     rbtcgf_pick_next_moniker,
     rbtcgf_probe_freehold_moniker,
@@ -459,17 +458,16 @@ fn rbtcgk_brevet_don_impl(
     mantle: &str,
     mantle_token: &str,
 ) -> rbtcee_Verdict {
-    // Both invocations sit immediately downstream of a fresh admission grant
-    // (brevet's governor don follows gird; the mantle don follows brevet), so
-    // both ride the admission-settled wrapper (RBr_3f4).
+    // RBr_3f4.
     let label_brevet = format!(
         "brevet-{}",
         mantle, //
     );
-    let brevet = match rbtcgf_invoke_admission_settled(
+    let brevet = match rbtcgf_invoke_logged(
         ctx,
         RBTGEC_BREVET_POLITY,
         &[RBTGEC_FREEHOLD_SUBJECT, mantle],
+        &[],
         dir,
         &label_brevet,
     ) {
@@ -495,10 +493,11 @@ fn rbtcgk_brevet_don_impl(
         "don-{}",
         mantle, //
     );
-    let don = match rbtcgf_invoke_admission_settled(
+    let don = match rbtcgf_invoke_logged(
         ctx,
         RBTGEC_CHECK_MANTLE,
         &[mantle_token],
+        &[],
         dir,
         &label_don,
     ) {

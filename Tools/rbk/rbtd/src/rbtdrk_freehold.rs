@@ -36,10 +36,6 @@ use std::path::{
     Path,
     PathBuf, //
 };
-use std::time::{
-    Duration,
-    Instant, //
-};
 
 use crate::rbtcee_engine::{
     rbtcee_RegimeFile,
@@ -55,12 +51,8 @@ use crate::rbtcei_invocation::{
     RBTCEI_BURV_OUTPUT_SUBDIR, //
 };
 use crate::rbtcep_platform::rbtdrx_path_from_dispatch;
-use crate::rbtgeb_breviary::RBTGEB_ADMISSION_DENTIL;
 use crate::rbtgec_consts::{
     RBTGEC_LIST_DEPOT,
-    RBTGEC_PROPAGATION_DEADLINE_SEC,
-    RBTGEC_PROPAGATION_INITIAL_DELAY_SEC,
-    RBTGEC_PROPAGATION_MAX_DELAY_SEC,
     RBTGEC_RBRD_FILE,
     RBTGEC_RBRR_FILE,
     RBTGEC_UNMAKE_DEPOT, //
@@ -489,49 +481,6 @@ pub(crate) fn rbtcgf_invoke_logged(
         &result.stderr,
     );
     Ok(result)
-}
-
-/// Post-admission-grant invocation: `rbtcgf_invoke_logged`, re-invoked while
-/// the exit is exactly `RBTGEB_ADMISSION_DENTIL` under the propagation
-/// budget (RBr_3f4). A fixture invocation issued immediately downstream of a
-/// fresh admission grant (gird, brevet) is a post-grant site: its first don
-/// can draw the Class-C 403 while the just-written binding propagates, and
-/// the production don is cinched fail-fast (RBr_7a9), so the fixture owns
-/// the wait. The band code is minted only at the don preamble — before the
-/// verb body mutates anything — so re-invoking on it is safe for mutating
-/// verbs. Any other exit returns immediately; an exhausted budget returns
-/// the final 109 result, so a real admission denial still fails the case.
-pub(crate) fn rbtcgf_invoke_admission_settled(
-    ctx: &mut rbtcei_Context,
-    colophon: &str,
-    args: &[&str],
-    dir: &Path,
-    label: &str,
-) -> Result<rbtcei_InvokeResult, String> {
-    let deadline = Duration::from_secs(RBTGEC_PROPAGATION_DEADLINE_SEC as u64);
-    let max_delay = Duration::from_secs(RBTGEC_PROPAGATION_MAX_DELAY_SEC as u64);
-    let mut delay = Duration::from_secs(RBTGEC_PROPAGATION_INITIAL_DELAY_SEC as u64);
-    let start = Instant::now();
-    let mut bend = 0u32;
-    loop {
-        let result = rbtcgf_invoke_logged(ctx, colophon, args, &[], dir, label)?;
-        if result.exit_code != RBTGEB_ADMISSION_DENTIL {
-            return Ok(result);
-        }
-        if start.elapsed() + delay > deadline {
-            return Ok(result);
-        }
-        bend += 1;
-        crate::rbtcel_info_now!(
-            "{}: admission-band exit {} with a fresh grant upstream — propagation bend {} (RBr_3f4); retrying in {}s",
-            label,
-            RBTGEB_ADMISSION_DENTIL,
-            bend,
-            delay.as_secs(), //
-        );
-        std::thread::sleep(delay);
-        delay = std::cmp::min(delay * 2, max_delay);
-    }
 }
 
 // ── Probes ───────────────────────────────────────────────────
