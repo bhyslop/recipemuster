@@ -2501,8 +2501,8 @@ fn zrbtcgp_mantle_don_status(
 /// propagation deadline the bash IAM-grant loops use (RBGC_PROPAGATION_DEADLINE_SEC
 /// in rbgc_constants.sh, generated here as RBTGEC_PROPAGATION_DEADLINE_SEC) — IAM admission
 /// changes are eventually consistent, never instant, whether revoking or
-/// re-granting. Returns Ok on reaching `want`, or a Fail naming the last-seen
-/// status once the deadline passes.
+/// re-granting. A restored mint has its own recovery budget; an unexpected
+/// failure returns immediately. Withdrawal polls only while mints still succeed.
 fn zrbtcgp_mantle_denial_poll_until(
     ctx: &mut rbtcei_Context,
     dir: &Path,
@@ -2524,9 +2524,9 @@ fn zrbtcgp_mantle_denial_poll_until(
         if last == want {
             return Ok(());
         }
-        if std::time::Instant::now() >= deadline {
+        if want == 0 || last != 0 || std::time::Instant::now() >= deadline {
             return Err(rbtcee_Verdict::Fail(format!(
-                "{}: don retriever did not reach exit {} within {}s — last exit {}",
+                "{}: don retriever expected exit {} under a {}s observation budget — last exit {}",
                 label_prefix,
                 want,
                 ZRBTCGP_DEADLINE_SECS,

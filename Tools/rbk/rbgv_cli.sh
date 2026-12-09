@@ -163,7 +163,7 @@ rbgv_check_mantle() {
   local z_don_status=0
   zSECRET_mantle_token=$(rbau_don_capture "${z_mantle}") || z_don_status=$?
   if test "${z_don_status}" -eq "${RBCG_ADMISSION_DENTIL}"; then
-    buc_reject "${RBCG_ADMISSION_DENTIL}" "Donning the ${z_polity_mantle} mantle hit an admission deficit: freehold subject '${RBPC_freehold_subject}' is not brevetted onto the ${z_polity_mantle} mantle — brevet it first (rbw-pB ${RBPC_freehold_subject} ${z_polity_mantle}), then re-run"
+    buc_reject "${RBCG_ADMISSION_DENTIL}" "Donning the ${z_polity_mantle} mantle remained refused after bounded mint retries; inspect admission for freehold subject '${RBPC_freehold_subject}' with rbw-pr. If absent, brevet it (rbw-pB ${RBPC_freehold_subject} ${z_polity_mantle}); otherwise enforcement or service access remains unresolved"
   elif test "${z_don_status}" -ne 0; then
     buc_die_now "Don of the ${z_polity_mantle} mantle failed — see the transcript (lapsed ${RBCC_noun_sederunt} or transport/HTTP failure)"
   fi
