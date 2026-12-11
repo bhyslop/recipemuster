@@ -8,8 +8,9 @@
 // bundles share no address and no basename, so no practice run can reach a
 // real target through a shared value; and the argument parser selects each
 // world by its word and refuses a bare invocation, an unknown word, the
-// struck mode token and a trailing extra argument. The world words are taken
-// from the breviary, never spelled.
+// struck mode token and a trailing extra argument; and each repository of
+// both worlds yields its console links, delete and create, from its own
+// address. The world words are taken from the breviary, never spelled.
 
 use crate::rbvcew_world::{
     rbvcew_Bundle,
@@ -210,4 +211,45 @@ fn rbvtew_extra_argument_refuses() {
 fn rbvtew_base_noun_names_the_world_truly() {
     assert!(!RBVCEW_PALAESTRA.base_noun.to_lowercase().contains("public"));
     assert!(RBVCEW_AGORA.base_noun.to_lowercase().contains("public"));
+}
+
+/// The console links of each repository a world resets by hand, spelled here
+/// as the independent oracle: the settings page whose foot carries the delete,
+/// and the new-repository form with owner, name and private visibility filled
+/// in, each beside the bundle address it is composed from, in both worlds.
+const ZRBVTEW_CONSOLE_LINKS: [(&str, &str, &str); 4] = [
+    (
+        RBVCEW_AGORA.base_url,
+        "https://github.com/scaleinv/recipebottle/settings",
+        "https://github.com/new?owner=scaleinv&name=recipebottle&visibility=private",
+    ),
+    (
+        RBVCEW_AGORA.narthex_url,
+        "https://github.com/scaleinv/recipebottle-staging/settings",
+        "https://github.com/new?owner=scaleinv&name=recipebottle-staging&visibility=private",
+    ),
+    (
+        RBVCEW_PALAESTRA.base_url,
+        "https://github.com/bhyslop/recipebottle-grandstand-practice/settings",
+        "https://github.com/new?owner=bhyslop&name=recipebottle-grandstand-practice&visibility=private",
+    ),
+    (
+        RBVCEW_PALAESTRA.narthex_url,
+        "https://github.com/bhyslop/recipebottle-picadero-practice/settings",
+        "https://github.com/new?owner=bhyslop&name=recipebottle-picadero-practice&visibility=private",
+    ),
+];
+
+/// Each repository of both worlds yields exactly its oracle's two links, and
+/// neither link carries a space a pane could break it at.
+#[test]
+fn rbvtew_console_links_name_each_repository() {
+    for (url, settings, new) in ZRBVTEW_CONSOLE_LINKS {
+        let got_settings = crate::rbvcep_repo::rbvcep_github_settings_link(url);
+        let got_new = crate::rbvcep_repo::rbvcep_github_new_link(url);
+        assert_eq!(got_settings, settings, "{}: settings link", url);
+        assert_eq!(got_new, new, "{}: new-repository link", url);
+        assert!(!got_settings.contains(char::is_whitespace));
+        assert!(!got_new.contains(char::is_whitespace));
+    }
 }

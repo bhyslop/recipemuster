@@ -264,6 +264,31 @@ pub fn rbvcep_github_slug(ssh_url: &str) -> &str {
     tail.strip_suffix(".git").unwrap_or(tail)
 }
 
+/// The console page that creates the repository a GitHub SSH address names,
+/// its owner, its name and private visibility filled in from the address.
+/// GitHub's new-repository form takes no parameter for a README, an ignore
+/// file or a license, and drops a parameter it does not know without a word,
+/// so the step that hands this link still says those in words. Pure.
+pub fn rbvcep_github_new_link(ssh_url: &str) -> String {
+    let slug = rbvcep_github_slug(ssh_url);
+    let (owner, name) = slug.split_once('/').unwrap_or(("", slug));
+    format!(
+        "https://github.com/new?owner={}&name={}&visibility=private",
+        owner,
+        name, //
+    )
+}
+
+/// The settings page of the repository a GitHub SSH address names, whose
+/// foot carries the delete: GitHub documents no shorter road to a deletion.
+/// Pure.
+pub fn rbvcep_github_settings_link(ssh_url: &str) -> String {
+    format!(
+        "https://github.com/{}/settings",
+        rbvcep_github_slug(ssh_url), //
+    )
+}
+
 /// The same read with an unreachable remote captured rather than fatal: the
 /// refs on success, git's trimmed stderr on a non-zero exit. For the caller
 /// whose refusal must carry its own text beside the git error (the practice
