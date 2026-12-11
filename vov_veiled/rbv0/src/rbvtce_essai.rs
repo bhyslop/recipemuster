@@ -4,14 +4,16 @@
 //
 // Author: Brad Hyslop <bhyslop@scaleinvariant.org>
 //
-// RBVTCE — practice essai's stand-in gate (RBSHE step 1, the palaestra arm):
+// RBVTCE — essai's step 1: the prepared text's shape and the election that
+// names it, and practice essai's stand-in gate (the palaestra arm):
 // two scratch bare repositories on the file protocol stand as real public main
 // and as the stand-in, the gate's read is taken over them, and its verdict
 // passes exactly main and the regulus branch at public main's commit and
 // refuses every other shape with the procedure's recreate and seed steps. The
 // steps name the practice bundle's repositories whatever the reads were taken
 // over, so the expected lines are the procedure's own, spelled here as the
-// independent oracle. The scratch stands under the crate's own ignored build
+// independent oracle, each printed command read back unsplit and every line
+// of it no wider than the width. The scratch stands under the crate's own ignored build
 // directory; every git call runs with a scratch global, no system config and
 // the file protocol alone, set per command and never on the process.
 
@@ -22,8 +24,15 @@ use std::path::{
 use std::process::Command;
 
 use crate::rbvcce_essai::{
+    rbvcce_elect,
     zrbvcce_standin_reads,
     zrbvcce_standin_verdict, //
+};
+use crate::rbvcew_world::rbvcew_World;
+use crate::rbvcex_expede::rbvcex_text_verdict;
+use crate::rbvtcd_docimasy::{
+    zrbvtcd_assert_narrow,
+    zrbvtcd_unsplit, //
 };
 use crate::rbvcew_world::{
     rbvcew_palaestra_seed_source,
@@ -58,7 +67,7 @@ struct zrbvtce_Scratch {
     second: String,
 }
 
-fn zrbvtce_git(dir: &Path, args: &[&str], global: &Path) -> String {
+pub(crate) fn zrbvtce_git(dir: &Path, args: &[&str], global: &Path) -> String {
     let out = Command::new("git")
         .arg("-C")
         .arg(dir)
@@ -203,7 +212,17 @@ fn zrbvtce_assert_steps(case: &str, refusal: &str) {
         case,
         refusal, //
     );
-    let lines: Vec<&str> = refusal.lines().map(|l| l.trim()).collect();
+    for line in refusal.lines() {
+        if line.starts_with(' ') || line.ends_with('\\') {
+            zrbvtcd_assert_narrow(line);
+        }
+    }
+    let read_back: Vec<String> = refusal
+        .replace("\\\n", "")
+        .lines()
+        .map(zrbvtcd_unsplit)
+        .collect();
+    let lines: Vec<&str> = read_back.iter().map(|l| l.as_str()).collect();
     let mut at = 0;
     for expected in ZRBVTCE_SEED_LINES.iter().chain([ZRBVTCE_REREAD].iter()) {
         let found = lines[at..].iter().position(|l| l == expected);
@@ -330,4 +349,96 @@ fn rbvtce_public_main_unreadable_or_absent_refuses() {
         absent_main, //
     );
     std::fs::remove_dir_all(&s.root).expect("scratch root must be removable");
+}
+
+fn zrbvtce_args(words: &[&str]) -> Vec<String> {
+    words.iter().map(|w| w.to_string()).collect()
+}
+
+/// A brief, a blank line and three to five bullets pass, a continuation line
+/// and one trailing newline among them, and the text comes back as the commit
+/// carries it.
+#[test]
+fn rbvtce_prepared_text_in_shape_passes() {
+    let brief = "b".repeat(72);
+    let three = format!(
+        "{}\n\n- one\n  continued\n- two\n- three\n",
+        brief, //
+    );
+    assert_eq!(
+        rbvcex_text_verdict(&three),
+        Ok(three.strip_suffix('\n').unwrap().to_string()),
+    );
+    let five = "Release two\n\n- a\n- b\n- c\n- d\n- e";
+    assert_eq!(rbvcex_text_verdict(five), Ok(five.to_string()));
+}
+
+/// Every shape apart from the ruled one refuses, naming its fault.
+#[test]
+fn rbvtce_prepared_text_out_of_shape_refuses() {
+    let wide_brief = format!(
+        "{}\n\n- a\n- b\n- c",
+        "b".repeat(73), //
+    );
+    let wide_bullet = format!(
+        "Brief\n\n- a\n- {}\n- c",
+        "w".repeat(71), //
+    );
+    let cases: Vec<(&str, String, &str)> = vec![
+        ("empty brief", "\n\n- a\n- b\n- c".to_string(), "line 1"),
+        ("wide brief", wide_brief, "line 1 is 73"),
+        ("no blank line", "Brief\n- a\n- b\n- c".to_string(), "line 2"),
+        ("two bullets", "Brief\n\n- a\n- b".to_string(), "2 bullet(s)"),
+        ("six bullets", "Brief\n\n- a\n- b\n- c\n- d\n- e\n- f".to_string(), "6 bullet(s)"),
+        ("continuation first", "Brief\n\n  lead\n- a\n- b\n- c".to_string(), "line 3"),
+        ("stray line", "Brief\n\n- a\nstray\n- b\n- c".to_string(), "line 4"),
+        ("blank between bullets", "Brief\n\n- a\n\n- b\n- c".to_string(), "line 4"),
+        ("tab", "Brief\n\n- a\t\n- b\n- c".to_string(), "control character"),
+        ("trailing space", "Brief \n\n- a\n- b\n- c".to_string(), "ends in a space"),
+        ("wide bullet", wide_bullet, "line 4 is 73"),
+        ("bare bullet", "Brief\n\n-\n- b\n- c\n- d".to_string(), "line 3"),
+    ];
+    for (case, text, needle) in &cases {
+        let faults = rbvcex_text_verdict(text).expect_err(case);
+        assert!(
+            faults.iter().any(|f| f.contains(needle)),
+            "{}: no fault names '{}': {:?}",
+            case,
+            needle,
+            faults, //
+        );
+    }
+}
+
+/// Essai elects the world and then the prepared text's absolute path, and
+/// refuses a missing or relative path and an argument after it.
+#[test]
+fn rbvtce_essai_elects_the_world_then_the_text() {
+    let command = crate::rbvgeb_breviary::RBVGEB_ESSAI_BASE;
+    let palaestra = crate::rbvgeb_breviary::RBVGEB_PALAESTRA_BASE;
+    let agora = crate::rbvgeb_breviary::RBVGEB_AGORA_BASE;
+    assert_eq!(
+        rbvcce_elect(command, &zrbvtce_args(&[palaestra, "/tmp/text.md"])),
+        Ok((rbvcew_World::Palaestra, PathBuf::from("/tmp/text.md"))),
+    );
+    assert_eq!(
+        rbvcce_elect(command, &zrbvtce_args(&[agora, "/tmp/text.md"])),
+        Ok((rbvcew_World::Agora, PathBuf::from("/tmp/text.md"))),
+    );
+    for (case, words, needle) in [
+        ("bare", vec![], "no world named"),
+        ("no text", vec![palaestra], "no prepared text named"),
+        ("relative text", vec![palaestra, "text.md"], "not absolute"),
+        ("extra", vec![palaestra, "/tmp/text.md", "more"], "unexpected extra argument 'more'"),
+        ("unknown world", vec!["forum", "/tmp/text.md"], "unknown world 'forum'"),
+    ] {
+        let refusal = rbvcce_elect(command, &zrbvtce_args(&words)).expect_err(case);
+        assert!(
+            refusal.contains(needle),
+            "{}: the refusal lacks '{}': {}",
+            case,
+            needle,
+            refusal, //
+        );
+    }
 }

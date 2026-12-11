@@ -5,16 +5,16 @@
 // Author: Brad Hyslop <bhyslop@scaleinvariant.org>
 //
 // RBVCCD — docimasy: the reveal ceremony's reversible proving act (RBSHD).
-// Narthex gates, freshness assert, the preview conduction, credential
-// preflight, and the once-per-cycle gauntlet stage — granting the cachet on
-// green. Named for the Athenian civic examination of a candidate's
+// Narthex gates, freshness assert, the preview conduction with the base
+// beside it, credential preflight, the private reading's hand-off, and the
+// once-per-cycle gauntlet stage — granting the cachet on green. Named for the Athenian civic examination of a candidate's
 // qualification before taking office.
 //
 // Workers are sequenced as subprocesses, never re-implemented (RBSHC), mirroring
-// rbvcce_essai's worker-sequencing and tabtarget-location shape. Every push is
-// shown, never held (RBSHC "Structural incapacity"): the operator types it, this
-// module re-verifies by remote read after — no `git push` to any real remote
-// lives in this file.
+// rbvcce_essai's worker-sequencing and tabtarget-location shape. Its two
+// pushes, both into the private narthex, are shown, never held: the operator
+// types them, this module re-verifies by remote read after — no `git push`
+// lives in this file. The two public pushes are ostend's (RBSHO).
 //
 // The docimasy conducts in the world its one argument elects (RBSHC "The
 // election"). In the real world every step runs. In the practice world the
@@ -92,16 +92,26 @@ pub fn rbvccd_docimasy_conduct(world: rbvcew_world::rbvcew_World) -> ExitCode {
         regulus_tip, //
     ));
 
-    zrbvccd_gate_narthex(&top, &regulus_tip, world);
+    let regulus_base = rbvcep_repo::rbvcep_parent_sha(&regulus_clone, &top);
+
+    zrbvccd_gate_narthex(&top, &regulus_tip, regulus_base.as_deref(), world);
     rbvcex_expede::rbvcex_assert_fresh(&top, &parent, &regulus_clone, world);
-    zrbvccd_preview(&top, &regulus_clone, &regulus_tip, bundle);
+    zrbvccd_preview(
+        &top,
+        &regulus_clone,
+        &regulus_tip,
+        regulus_base.as_deref(),
+        bundle,
+    );
 
     match world {
         rbvcew_world::rbvcew_World::Agora => {
             zrbvccd_credential_preflight(&top);
+            zrbvccd_reading(&top, &regulus_clone, &regulus_tip, world, bundle);
             zrbvccd_gauntlet_stage(&top);
         }
         rbvcew_world::rbvcew_World::Palaestra => {
+            zrbvccd_reading(&top, &regulus_clone, &regulus_tip, world, bundle);
             rbvcel_log::rbvcel_blank();
             rbvcel_log::rbvcel_warn(&format!(
                 "In the {} the credential preflight and the gauntlet stage are skipped; the {} written below admits a showing in the {} alone.",
@@ -138,30 +148,70 @@ pub fn rbvccd_docimasy_conduct(world: rbvcew_world::rbvcew_World) -> ExitCode {
 
 // ── Step 1: gate the narthex ─────────────────────────────
 
-fn zrbvccd_gate_narthex(top: &Path, regulus_tip: &str, world: rbvcew_world::rbvcew_World) {
+fn zrbvccd_gate_narthex(
+    top: &Path,
+    regulus_tip: &str,
+    regulus_base: Option<&str>,
+    world: rbvcew_world::rbvcew_World,
+) {
     rbvcel_log::rbvcel_section("Gate the narthex (RBSHD step 1)");
 
     rbvcex_expede::rbvcex_assert_narthex_private(top, world);
 
     let narthex_url = rbvcew_world::rbvcew_bundle(world).narthex_url;
     let refs = rbvcep_repo::rbvcep_ls_remote(narthex_url, top);
-    if !zrbvccd_narthex_fresh(&refs, regulus_tip) {
+    if !zrbvccd_narthex_fresh(&refs, regulus_tip, regulus_base) {
         crate::rbvcel_fatal!(
             "{}",
             zrbvccd_narthex_refusal(&refs, world), //
         );
     }
-    rbvcel_log::rbvcel_line("narthex fresh: no refs, or exactly this cut's own preview");
+    rbvcel_log::rbvcel_line(&format!(
+        "{} fresh: no refs, or only this cut's own preview, its base and its pull request",
+        rbvgeb_breviary::RBVGEB_NARTHEX_BASE, //
+    ));
 }
 
-/// The narthex freshness predicate, pure: no refs at all, or exactly this
-/// cut's own preview — the regulus branch at the regulus tip.
-pub(crate) fn zrbvccd_narthex_fresh(refs: &[(String, String)], regulus_tip: &str) -> bool {
+/// The ref a narthex's main stands at.
+pub(crate) const RBVCCD_MAIN_REF: &str = "refs/heads/main";
+
+/// Whether `name` is a pull request's ref of the given leaf, `head` or
+/// `merge`: refs/pull/<number>/<leaf>.
+fn zrbvccd_pull_ref(name: &str, leaf: &str) -> bool {
+    name.strip_prefix("refs/pull/")
+        .and_then(|rest| rest.strip_suffix(leaf))
+        .and_then(|rest| rest.strip_suffix('/'))
+        .is_some_and(|n| !n.is_empty() && n.chars().all(|c| c.is_ascii_digit()))
+}
+
+/// The narthex freshness predicate, pure, over every ref the narthex lists:
+/// no refs at all, or each ref one this cut's own reading accounts for — the
+/// regulus branch at the regulus tip; main at the tip's parent, the base; a
+/// pull request's head at the tip; a pull request's merge ref anywhere; main
+/// elsewhere only beside a pull request's head at the tip, a reading already
+/// merged. An earlier cut's branch or pull request head, and any other ref,
+/// refuse.
+pub(crate) fn zrbvccd_narthex_fresh(
+    refs: &[(String, String)],
+    regulus_tip: &str,
+    regulus_base: Option<&str>,
+) -> bool {
     let branch_ref = format!(
         "refs/heads/{}",
         rbvcex_expede::RBVCEX_REGULUS_BRANCH, //
     );
-    refs.is_empty() || (refs.len() == 1 && refs[0].1 == branch_ref && refs[0].0 == regulus_tip)
+    let pull_head_at_tip = refs
+        .iter()
+        .any(|(sha, name)| zrbvccd_pull_ref(name, "head") && sha == regulus_tip);
+    refs.iter().all(|(sha, name)| {
+        if name == &branch_ref || zrbvccd_pull_ref(name, "head") {
+            sha == regulus_tip
+        } else if name == RBVCCD_MAIN_REF {
+            regulus_base == Some(sha.as_str()) || pull_head_at_tip
+        } else {
+            zrbvccd_pull_ref(name, "merge")
+        }
+    })
 }
 
 /// The not-fresh refusal, pure: the ref listing in both worlds, and in the
@@ -174,7 +224,7 @@ pub(crate) fn zrbvccd_narthex_refusal(
     world: rbvcew_world::rbvcew_World,
 ) -> String {
     let listing = format!(
-        "the narthex is not fresh — it carries {} ref(s) other than this cut's own {}, an undispositioned prior cut the operator must dispose of:\n{}",
+        "the narthex is not fresh — of its {} ref(s), some are not this cut's own {}, its base or its pull request: an undispositioned prior cut the operator must dispose of:\n{}",
         refs.len(),
         rbvcex_expede::RBVCEX_REGULUS_BRANCH,
         refs.iter().map(|(sha, name)| format!("  {} {}", sha, name, //
@@ -185,12 +235,12 @@ pub(crate) fn zrbvccd_narthex_refusal(
         rbvcew_world::rbvcew_World::Palaestra => {
             let narthex_url = rbvcew_world::rbvcew_bundle(world).narthex_url;
             format!(
-                "{}\n\nRecreate the practice {} (RELEASE.md \"Opening a round\"). At the GitHub console, by hand, delete the practice {} {} and create it again, private and empty, with no README, ignore file or license.\nThen read it and confirm it is empty — this line prints nothing:\n        git ls-remote {}\nThen run {} again.",
+                "{}\n\nRecreate the practice {} (RELEASE.md \"Opening a round\"). At the GitHub console, by hand, delete the practice {} {} and create it again, private and empty, with no README, ignore file or license.\nThen read it and confirm it is empty — this line prints nothing:\n{}\nThen run {} again.",
                 listing,
                 rbvgeb_breviary::RBVGEB_NARTHEX_BASE,
                 rbvgeb_breviary::RBVGEB_NARTHEX_BASE,
                 rbvcep_repo::rbvcep_github_slug(narthex_url),
-                narthex_url,
+                rbvcel_log::rbvcel_command_block(&["git", "ls-remote", narthex_url]),
                 rbvgeb_breviary::RBVGEB_DOCIMASY_BASE, //
             )
         }
@@ -199,15 +249,16 @@ pub(crate) fn zrbvccd_narthex_refusal(
 
 // ── Step 2 is rbvcex_expede::rbvcex_assert_fresh, called directly by conduct ──
 
-// ── Step 3: preview into the narthex (reversible) ────────
+// ── Step 3: preview into the narthex, the base beside it (reversible) ──
 
 fn zrbvccd_preview(
     top: &Path,
     regulus_clone: &Path,
     regulus_tip: &str,
+    regulus_base: Option<&str>,
     bundle: &rbvcew_world::rbvcew_Bundle,
 ) {
-    rbvcel_log::rbvcel_section("Preview into the narthex (RBSHD step 3)");
+    rbvcel_log::rbvcel_section("Preview into the narthex, the base beside it (RBSHD step 3)");
     let branch = rbvcex_expede::RBVCEX_REGULUS_BRANCH;
     let branch_ref = format!(
         "refs/heads/{}",
@@ -216,29 +267,56 @@ fn zrbvccd_preview(
     let narthex_url = bundle.narthex_url;
 
     let refs = rbvcep_repo::rbvcep_ls_remote(narthex_url, top);
-    let already = refs
+    let preview_stands = refs
         .iter()
         .any(|(sha, name)| name == &branch_ref && sha == regulus_tip);
-    if already {
-        rbvcel_log::rbvcel_line(
-            "narthex already previews this regulus tip — the preview line is not re-typed",
-        );
+    let main_stands = refs.iter().any(|(_, name)| name == RBVCCD_MAIN_REF);
+    let base_owed = if main_stands { None } else { regulus_base };
+    if preview_stands && base_owed.is_none() {
+        rbvcel_log::rbvcel_line(&format!(
+            "{} already carries this {} preview and a main — no line is re-typed",
+            rbvgeb_breviary::RBVGEB_NARTHEX_BASE,
+            rbvgeb_breviary::RBVGEB_REGULUS_POSSESSIVE, //
+        ));
         return;
     }
 
     let clone = rbvcep_repo::rbvcep_as_str(regulus_clone);
     rbvcel_log::rbvcel_blank();
-    rbvcel_log::rbvcel_line("Preview push line — type this yourself:");
+    rbvcel_log::rbvcel_line("Type these yourself, in this order, into a terminal of your own:");
+    if let Some(base) = base_owed {
+        let base_refspec = format!(
+            "{}:{}",
+            base,
+            RBVCCD_MAIN_REF, //
+        );
+        rbvcel_log::rbvcel_blank();
+        rbvcel_log::rbvcel_line(&format!(
+            "Base push — the {} parent, public main's tip, as the {} main:",
+            rbvgeb_breviary::RBVGEB_REGULUS_POSSESSIVE,
+            rbvgeb_breviary::RBVGEB_NARTHEX_POSSESSIVE, //
+        ));
+        rbvcel_log::rbvcel_blank();
+        rbvcel_log::rbvcel_command(&["git", "-C", &clone, "push", narthex_url, &base_refspec]);
+    }
+    if !preview_stands {
+        let preview_refspec = format!(
+            "{}:{}",
+            branch,
+            branch, //
+        );
+        rbvcel_log::rbvcel_blank();
+        rbvcel_log::rbvcel_line(&format!(
+            "Preview push — the {} as the {} {}:",
+            rbvgeb_breviary::RBVGEB_REGULUS_BASE,
+            rbvgeb_breviary::RBVGEB_NARTHEX_POSSESSIVE,
+            branch, //
+        ));
+        rbvcel_log::rbvcel_blank();
+        rbvcel_log::rbvcel_command(&["git", "-C", &clone, "push", narthex_url, &preview_refspec]);
+    }
     rbvcel_log::rbvcel_blank();
-    rbvcel_log::rbvcel_raw(&format!(
-        "        git -C {} push {} {}:{}",
-        clone,
-        narthex_url,
-        branch,
-        branch, //
-    ));
-    rbvcel_log::rbvcel_blank();
-    rbvcel_log::rbvcel_confirm("pushed the preview line above?");
+    rbvcel_log::rbvcel_confirm("pushed the line(s) above?");
 
     let refs = rbvcep_repo::rbvcep_ls_remote(narthex_url, top);
     let landed = refs
@@ -250,7 +328,122 @@ fn zrbvccd_preview(
             branch, regulus_tip, //
         );
     }
+    if let Some(base) = base_owed {
+        let based = refs
+            .iter()
+            .any(|(sha, name)| name == RBVCCD_MAIN_REF && sha == base);
+        if !based {
+            crate::rbvcel_fatal!(
+                "the {} main does not stand at the {} parent {} after the reported push — resolve and re-run {}",
+                rbvgeb_breviary::RBVGEB_NARTHEX_POSSESSIVE,
+                rbvgeb_breviary::RBVGEB_REGULUS_POSSESSIVE,
+                base,
+                rbvgeb_breviary::RBVGEB_DOCIMASY_BASE, //
+            );
+        }
+        rbvcel_log::rbvcel_line(&format!(
+            "{} main stands at the {} parent: verified by remote read",
+            rbvgeb_breviary::RBVGEB_NARTHEX_BASE_LETTRINE,
+            rbvgeb_breviary::RBVGEB_REGULUS_POSSESSIVE, //
+        ));
+    }
     rbvcel_log::rbvcel_line("narthex previews the regulus: tip verified by remote read");
+}
+
+// ── Step 5: the private reading's hand-off (both worlds) ─
+
+/// The compare link of the narthex's pull request, its base main and its head
+/// the regulus branch. Pure.
+pub(crate) fn rbvccd_compare_link(bundle: &rbvcew_world::rbvcew_Bundle) -> String {
+    format!(
+        "{}/compare/main...{}",
+        bundle.narthex_https,
+        rbvcex_expede::RBVCEX_REGULUS_BRANCH, //
+    )
+}
+
+/// The regulus's prepared text, read off its one commit.
+pub(crate) fn rbvccd_regulus_text(regulus_clone: &Path, top: &Path) -> String {
+    let clone = rbvcep_repo::rbvcep_as_str(regulus_clone);
+    let got = rbvcer_run::rbvcer_capture(
+        "git",
+        &["-C", &clone, "show", "--no-patch", "--format=%B", "HEAD"],
+        top,
+    );
+    if got.code != 0 {
+        crate::rbvcel_fatal!(
+            "cannot read the {} commit message:\n{}",
+            rbvgeb_breviary::RBVGEB_REGULUS_POSSESSIVE,
+            got.stderr.trim(), //
+        );
+    }
+    got.stdout.trim_end().to_string()
+}
+
+/// Hand the operator the private reading: the compare and commit links, the
+/// console steps, and the prepared text the pull request fills from. In the
+/// agora it falls while the gauntlet runs; in the palaestra, before ostend.
+fn zrbvccd_reading(
+    top: &Path,
+    regulus_clone: &Path,
+    regulus_tip: &str,
+    world: rbvcew_world::rbvcew_World,
+    bundle: &rbvcew_world::rbvcew_Bundle,
+) {
+    rbvcel_log::rbvcel_section("The private reading — a pull request merged by hand (RBSHD step 5)");
+    let branch = rbvcex_expede::RBVCEX_REGULUS_BRANCH;
+    let when = match world {
+        rbvcew_world::rbvcew_World::Agora => "While the gauntlet below runs".to_string(),
+        rbvcew_world::rbvcew_World::Palaestra => format!(
+            "Now, before {}",
+            rbvgeb_breviary::RBVGEB_OSTEND_BASE, //
+        ),
+    };
+    rbvcel_log::rbvcel_line(&format!(
+        "{}, read the candidate in the private {} and merge its pull request there,",
+        when,
+        rbvgeb_breviary::RBVGEB_NARTHEX_BASE, //
+    ));
+    rbvcel_log::rbvcel_line(&format!(
+        "by hand at the GitHub web console, signed in to GitHub as an account that can read {}:",
+        rbvcep_repo::rbvcep_github_slug(bundle.narthex_url), //
+    ));
+    rbvcel_log::rbvcel_line(
+        "  1. Open the compare link below and press \"Create pull request\"; its title and description fill from the commit's message, shown below.",
+    );
+    rbvcel_log::rbvcel_line("  2. Read the pull request's \"Files changed\".");
+    rbvcel_log::rbvcel_line(
+        "  3. Press \"Merge pull request\" and confirm; any of the merge buttons serves.",
+    );
+    rbvcel_log::rbvcel_line(&format!(
+        "  4. Never press \"Delete branch\": {} needs {} standing in the {}.",
+        rbvgeb_breviary::RBVGEB_OSTEND_BASE,
+        branch,
+        rbvgeb_breviary::RBVGEB_NARTHEX_BASE, //
+    ));
+    rbvcel_log::rbvcel_blank();
+    rbvcel_log::rbvcel_line("Compare link:");
+    rbvcel_log::rbvcel_raw(&format!(
+        "        {}",
+        rbvccd_compare_link(bundle), //
+    ));
+    rbvcel_log::rbvcel_line("Commit link:");
+    rbvcel_log::rbvcel_raw(&format!(
+        "        {}/commit/{}",
+        bundle.narthex_https,
+        regulus_tip, //
+    ));
+    rbvcel_log::rbvcel_blank();
+    rbvcel_log::rbvcel_line("The commit's message, the prepared text:");
+    rbvcel_log::rbvcel_blank();
+    rbvcel_log::rbvcel_raw(&rbvccd_regulus_text(regulus_clone, top));
+    rbvcel_log::rbvcel_blank();
+    rbvcel_log::rbvcel_line(&format!(
+        "{} refuses to open until the {} main holds this {} tree.",
+        rbvgeb_breviary::RBVGEB_OSTEND_BASE_LETTRINE,
+        rbvgeb_breviary::RBVGEB_NARTHEX_POSSESSIVE,
+        rbvgeb_breviary::RBVGEB_REGULUS_POSSESSIVE, //
+    ));
 }
 
 // ── Step 4: credential preflight (the real world alone) ───
@@ -276,10 +469,10 @@ fn zrbvccd_credential_preflight(top: &Path) {
     );
 }
 
-// ── Step 5: run the gauntlet stage (the real world alone) ─
+// ── Step 6: run the gauntlet stage (the real world alone) ─
 
 fn zrbvccd_gauntlet_stage(top: &Path) {
-    rbvcel_log::rbvcel_section("Run the gauntlet stage (RBSHD step 5)");
+    rbvcel_log::rbvcel_section("Run the gauntlet stage (RBSHD step 6)");
     rbvcel_log::rbvcel_warn("Marshal zero blanks the maintainer tree's regime and auto-commits; the ladder costs about an hour and two GCP projects.");
     rbvcel_log::rbvcel_confirm("proceed with marshal zero and the gauntlet ladder?");
 

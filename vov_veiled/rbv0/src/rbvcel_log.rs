@@ -115,6 +115,76 @@ pub fn rbvcel_raw(block: &str) {
     );
 }
 
+/// The widest physical line a printed shell command may take, its indent
+/// counted: a line wider than a chat pane wraps, and a wrapped line copied out
+/// of the pane carries a line break into the shell (a staging push pasted so
+/// on 261210 pushed nothing).
+pub const RBVCEL_COMMAND_WIDTH: usize = 72;
+
+/// The indent every printed shell command's first line stands at.
+const ZRBVCEL_COMMAND_INDENT: &str = "        ";
+
+/// The indent a continuation line between two words stands at.
+const ZRBVCEL_COMMAND_CONTINUE: &str = "          ";
+
+/// One shell command as the operator types it, its words joined into physical
+/// lines of at most RBVCEL_COMMAND_WIDTH characters, indent counted. Pure.
+///
+/// Between two words a line breaks on ` \` and the next opens indented; a
+/// word too long for a line of its own breaks inside itself on a bare `\`, the
+/// rest opening at the first column, since the shell removes a backslash and
+/// its newline wherever they stand outside single quotes. Pasted whole, the
+/// block runs as the one command the words spell. A word is never split on
+/// its own spaces: a word carrying one, such as a placeholder, stays whole
+/// where it fits.
+pub fn rbvcel_command_block(words: &[&str]) -> String {
+    let width = RBVCEL_COMMAND_WIDTH;
+    let mut lines: Vec<String> = Vec::new();
+    let mut cur = ZRBVCEL_COMMAND_INDENT.to_string();
+    let mut fresh = true;
+    for (i, word) in words.iter().enumerate() {
+        let reserve = if i + 1 == words.len() { 0 } else { 2 };
+        let sep = if fresh { 0 } else { 1 };
+        let len = word.chars().count();
+        if cur.chars().count() + sep + len + reserve <= width {
+            if !fresh {
+                cur.push(' ');
+            }
+            cur.push_str(word);
+            fresh = false;
+            continue;
+        }
+        if !fresh {
+            lines.push(format!(
+                "{} \\",
+                cur, //
+            ));
+            cur = ZRBVCEL_COMMAND_CONTINUE.to_string();
+        }
+        let mut rest: Vec<char> = word.chars().collect();
+        while cur.chars().count() + rest.len() + reserve > width {
+            let room = width - cur.chars().count() - 1;
+            let chunk: String = rest.drain(..room).collect();
+            lines.push(format!(
+                "{}{}\\",
+                cur,
+                chunk, //
+            ));
+            cur = String::new();
+        }
+        cur.extend(rest);
+        fresh = false;
+    }
+    lines.push(cur);
+    lines.join("\n")
+}
+
+/// Emit one shell command for the operator to type, split as
+/// rbvcel_command_block splits it.
+pub fn rbvcel_command(words: &[&str]) {
+    rbvcel_raw(&rbvcel_command_block(words));
+}
+
 /// Interactive confirmation ({rbskb_prompt}, RBS0 "Human Bash Ceremony Control
 /// Voicings"): shows `msg`, blocks on the hierophant's own stdin for a y/N
 /// line, and fatals on anything but an affirmative — decline, empty input, or

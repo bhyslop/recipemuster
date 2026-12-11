@@ -7,9 +7,10 @@
 // RBVM Hierophant — binary entry point.
 //
 // Subcommands, one per ceremony (RBSHC "The command seam"), each taking the
-// world it conducts in as its one argument, with no default (RBSHC "The
-// election" — the agora or the palaestra):
-//   rbv essai     <world> — the reversible repair cohobation (RBSHE).
+// world it conducts in as its first argument, with no default (RBSHC "The
+// election" — the agora or the palaestra), and essai alone a second, the
+// absolute path of the prepared text its regulus commits (RBSHE step 1):
+//   rbv essai     <world> <text> — the reversible repair cohobation (RBSHE).
 //   rbv docimasy  <world> — the reveal's reversible proving act (RBSHD).
 //   rbv ostend    <world> — the reveal's irreversible showing (RBSHO).
 //   rbv harbinger <world> — the introit against promoted public main (RBSHH).
@@ -65,6 +66,19 @@ fn zrbvm_world(command: &str, args: &[String]) -> rbvcew_world::rbvcew_World {
     })
 }
 
+/// The world argv[2] elects and the prepared text argv[3] names, for essai.
+/// The essai's own parser refuses a missing world or text, a text path that is
+/// not absolute and a trailing extra argument; each refusal is fatal here.
+fn zrbvm_essai(args: &[String]) -> (rbvcew_world::rbvcew_World, std::path::PathBuf) {
+    let rest = args.get(2..).unwrap_or(&[]);
+    rbv::rbvcce_essai::rbvcce_elect(RBVM_CMD_ESSAI, rest).unwrap_or_else(|e| {
+        rbv::rbvcel_fatal!(
+            "{}",
+            e, //
+        )
+    })
+}
+
 /// The practice home argv[3] names under the world argv[2] elects, for the
 /// practice seat. The library's parser refuses anything but the palaestra, a
 /// missing or relative home and a trailing extra argument; each refusal is
@@ -111,24 +125,29 @@ fn main() -> ExitCode {
 
     match args.get(1).map(|s| s.as_str()) {
         Some(RBVM_FLAG_EXERGUE) => zrbvm_answer_exergue(),
-        Some(RBVM_CMD_ESSAI) => rbv::rbvcce_essai::rbvcce_essai_conduct(zrbvm_world(RBVM_CMD_ESSAI, &args)),
+        Some(RBVM_CMD_ESSAI) => {
+            let (world, text) = zrbvm_essai(&args);
+            rbv::rbvcce_essai::rbvcce_essai_conduct(world, &text)
+        }
         Some(RBVM_CMD_DOCIMASY) => rbv::rbvccd_docimasy::rbvccd_docimasy_conduct(zrbvm_world(RBVM_CMD_DOCIMASY, &args)),
         Some(RBVM_CMD_OSTEND) => rbv::rbvcco_ostend::rbvcco_ostend_conduct(zrbvm_world(RBVM_CMD_OSTEND, &args)),
         Some(RBVM_CMD_HARBINGER) => rbv::rbvcch_harbinger::rbvcch_harbinger_conduct(zrbvm_world(RBVM_CMD_HARBINGER, &args)),
         Some(RBVM_CMD_ENCAMP) => rbv::rbvces_seat::rbvces_seat_conduct(zrbvm_encamp_home(&args)),
         Some(other) => rbv::rbvcel_fatal!(
-            "{}: unknown verb '{}' — usage: rbv {}|{}|{}|{} {}|{}, or rbv {} {} <home>",
+            "{}: unknown verb '{}' — usage: rbv {}|{}|{}|{} {}|{} ({} then <text>), or rbv {} {} <home>",
             rbvgeb_breviary::RBVGEB_HIEROPHANT_BASE, other,
             RBVM_CMD_ESSAI, RBVM_CMD_DOCIMASY, RBVM_CMD_OSTEND, RBVM_CMD_HARBINGER,
             rbvgeb_breviary::RBVGEB_AGORA_BASE, rbvgeb_breviary::RBVGEB_PALAESTRA_BASE,
+            rbvgeb_breviary::RBVGEB_ESSAI_BASE,
             RBVM_CMD_ENCAMP, rbvgeb_breviary::RBVGEB_PALAESTRA_BASE, //
         ),
         None => rbv::rbvcel_fatal!(
-            "{}: no verb — usage: rbv {}|{}|{}|{} {}|{}, or rbv {} {} <home>\n\
+            "{}: no verb — usage: rbv {}|{}|{}|{} {}|{} ({} then <text>), or rbv {} {} <home>\n\
              launch via the withheld colophons rbvw-e, rbvw-d, rbvw-o and rbvw-h, each imprinted with its world, and rbvw-p imprinted with the palaestra",
             rbvgeb_breviary::RBVGEB_HIEROPHANT_BASE,
             RBVM_CMD_ESSAI, RBVM_CMD_DOCIMASY, RBVM_CMD_OSTEND, RBVM_CMD_HARBINGER,
             rbvgeb_breviary::RBVGEB_AGORA_BASE, rbvgeb_breviary::RBVGEB_PALAESTRA_BASE,
+            rbvgeb_breviary::RBVGEB_ESSAI_BASE,
             RBVM_CMD_ENCAMP, rbvgeb_breviary::RBVGEB_PALAESTRA_BASE, //
         ),
     }

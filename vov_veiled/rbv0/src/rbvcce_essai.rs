@@ -16,11 +16,17 @@
 // which essai automates. A finding at any red means RE-CUT, never patch
 // forward — the accumulated-state bug class the ceremony exists to catch.
 //
-// The cohobation conducts in the world its one argument elects (RBSHC "The
+// The cohobation conducts in the world its first argument elects (RBSHC "The
 // election"): the base it gates and cuts atop, the regulus directory, and the
 // temenos directory are the elected bundle's. In the palaestra alone, step 1
 // also reads the stand-in and real public main, and refuses to cut atop a
 // stand-in that no longer carries public main's two branches at its commit.
+//
+// Its second argument is the absolute path of the prepared text, the
+// regulus's commit message (RBSHE step 1): checked against its shape before
+// the gate and before any prior regulus is seposed, and committed by the cut
+// exactly as checked, so a pull request of the one commit fills its title and
+// description from it and the same words reach public main at promotion.
 
 use std::path::{
     Path,
@@ -82,16 +88,49 @@ const RBVCCE_STATION_TINCTURE: &str = "cnd";
 /// beside the regulus branch, both at public main's commit (RBSHE step 1).
 const RBVCCE_MAIN_BRANCH: &str = "main";
 
-/// Conduct one essai cohobation in the elected world. Fatal (exit 1) on any deficit or
-/// red; ExitCode::SUCCESS only when a walk-ready temenos stands beside a
-/// proven regulus.
-pub fn rbvcce_essai_conduct(world: rbvcew_world::rbvcew_World) -> ExitCode {
+/// Elect the world and the prepared text from the arguments that follow
+/// essai: the world, judged by the election's own parser, then the absolute
+/// path of the prepared text, and nothing after it. Pure — the self-proofs
+/// reach it.
+pub fn rbvcce_elect(command: &str, args: &[String]) -> Result<(rbvcew_world::rbvcew_World, PathBuf), String> {
+    let world = rbvcew_world::rbvcew_elect(command, &args[..args.len().min(1)])?;
+    let conductor = rbvgeb_breviary::RBVGEB_HIEROPHANT_BASE;
+    match &args[1..] {
+        [] => Err(format!(
+            "{} {}: no prepared text named — give the absolute path of the {} commit message after the world",
+            conductor,
+            command,
+            rbvgeb_breviary::RBVGEB_REGULUS_POSSESSIVE, //
+        )),
+        [text] if Path::new(text).is_absolute() => Ok((world, PathBuf::from(text))),
+        [text] => Err(format!(
+            "{} {}: the prepared text's path is not absolute: {}",
+            conductor,
+            command,
+            text, //
+        )),
+        [_, extra, ..] => Err(format!(
+            "{} {}: unexpected extra argument '{}' after the prepared text",
+            conductor,
+            command,
+            extra, //
+        )),
+    }
+}
+
+/// Conduct one essai cohobation in the elected world, the regulus carrying the
+/// prepared text at `text_path`. Fatal (exit 1) on any deficit or red;
+/// ExitCode::SUCCESS only when a walk-ready temenos stands beside a proven
+/// regulus.
+pub fn rbvcce_essai_conduct(world: rbvcew_world::rbvcew_World, text_path: &Path) -> ExitCode {
     rbvcel_log::rbvcel_elect(world);
     let bundle = rbvcew_world::rbvcew_bundle(world);
     rbvcel_log::rbvcel_section("Hierophant Essai — the reversible repair cohobation (RBSHE)");
     rbvcel_log::rbvcel_line(
         "Gate, cut, prove, temenos — zero remote acts. A finding means re-cut.",
     );
+
+    let text = zrbvcce_prepared_text(text_path);
 
     let top = rbvcep_repo::rbvcep_toplevel();
     let parent = rbvcep_repo::rbvcep_parent(&top);
@@ -102,7 +141,7 @@ pub fn rbvcce_essai_conduct(world: rbvcew_world::rbvcew_World) -> ExitCode {
 
     zrbvcce_gate(&top, world, bundle);
     zrbvcce_precut_assays(&top);
-    let regulus_clone = zrbvcce_cut(&top, &parent, world);
+    let regulus_clone = zrbvcce_cut(&top, &parent, world, &text);
     zrbvcce_prove(&parent, &regulus_clone, &top, bundle);
 
     // Steps 5 & 6 — stand up the temenos from the LOCAL regulus, show the fidelity
@@ -160,6 +199,45 @@ pub fn rbvcce_essai_conduct(world: rbvcew_world::rbvcew_World) -> ExitCode {
     rbvcel_log::rbvcel_line("Dispose and re-cut, or hand the standing regulus to docimasy — the reveal's proving act (RBSHE completion).");
 
     ExitCode::SUCCESS
+}
+
+// ── Step 1, first: the prepared text ───────────────────────
+
+/// Read and check the prepared text before anything else is touched. Fatal on
+/// an unreadable file or any line at fault, every fault named; the checked
+/// text is shown and returned as the cut will commit it.
+fn zrbvcce_prepared_text(text_path: &Path) -> String {
+    rbvcel_log::rbvcel_section("Check the prepared text (RBSHE step 1)");
+    let raw = std::fs::read_to_string(text_path).unwrap_or_else(|e| {
+        crate::rbvcel_fatal!(
+            "cannot read the prepared text {}: {}",
+            text_path.display(),
+            e, //
+        )
+    });
+    let text = rbvcex_expede::rbvcex_text_verdict(&raw).unwrap_or_else(|faults| {
+        for fault in &faults {
+            rbvcel_log::rbvcel_line(&format!(
+                "prepared text: {}",
+                fault, //
+            ));
+        }
+        crate::rbvcel_fatal!(
+            "the prepared text {} is out of shape ({} fault(s)) — a brief of at most {} characters, a blank line, then three to five bullets opening \"- \"; repair it, then run {} again",
+            text_path.display(),
+            faults.len(),
+            rbvcex_expede::RBVCEX_TEXT_WIDTH,
+            rbvgeb_breviary::RBVGEB_ESSAI_BASE, //
+        )
+    });
+    rbvcel_log::rbvcel_line(&format!(
+        "prepared text in shape: {}",
+        text_path.display(), //
+    ));
+    rbvcel_log::rbvcel_blank();
+    rbvcel_log::rbvcel_raw(&text);
+    rbvcel_log::rbvcel_blank();
+    text
 }
 
 // ── Step 1: gate the maintainer tree and the base ───────────
@@ -231,8 +309,17 @@ fn zrbvcce_gate(
     }
     if push.stdout.trim() != push_sentinel {
         crate::rbvcel_fatal!(
-            "{} has a push-capable url ({}) — the base must be READ-ONLY. Neuter it: git remote set-url --push {} {}",
-            base_remote, push.stdout.trim(), base_remote, push_sentinel, //
+            "{} has a push-capable url ({}) — the base must be READ-ONLY. Neuter it:\n{}",
+            base_remote,
+            push.stdout.trim(),
+            rbvcel_log::rbvcel_command_block(&[
+                "git",
+                "remote",
+                "set-url",
+                "--push",
+                base_remote,
+                push_sentinel,
+            ]), //
         );
     }
     rbvcel_log::rbvcel_line(&format!(
@@ -320,11 +407,10 @@ pub(crate) fn zrbvcce_standin_verdict(
     );
     let seed_refs = seed.as_ref().map_err(|e| {
         format!(
-            "cannot read real public main at {} — the stand-in cannot be judged without it. This read must answer from where {} runs:\n        git ls-remote --heads {} {}\n{}",
+            "cannot read real public main at {} — the stand-in cannot be judged without it. This read must answer from where {} runs:\n{}\n{}",
             seed_url,
             rbvgeb_breviary::RBVGEB_ESSAI_BASE,
-            seed_url,
-            RBVCCE_MAIN_BRANCH,
+            rbvcel_log::rbvcel_command_block(&["git", "ls-remote", "--heads", seed_url, RBVCCE_MAIN_BRANCH]),
             e, //
         )
     })?;
@@ -379,11 +465,32 @@ pub(crate) fn zrbvcce_standin_verdict(
 
 /// The stand-in's recreate and seed steps, exactly as the procedure's "Opening
 /// a round" renders them: the console sentence, the six seed lines in order,
-/// and the closing re-read. Pure.
+/// and the closing re-read, each line split as every printed command is
+/// (rbvcel_command_block). Pure.
 pub(crate) fn zrbvcce_standin_steps(standin_url: &str, seed_url: &str) -> String {
     let main = RBVCCE_MAIN_BRANCH;
     let branch = rbvcex_expede::RBVCEX_REGULUS_BRANCH;
     let fresh = rbvcex_expede::RBVCEX_FRESH_CLONE_VAR;
+    let assign = format!(
+        "{}={}",
+        fresh,
+        rbvcex_expede::RBVCEX_FRESH_CLONE_PLACE, //
+    );
+    let quoted = format!(
+        "\"${{{}}}\"",
+        fresh, //
+    );
+    let main_refspec = format!(
+        "{}:{}",
+        main,
+        main, //
+    );
+    let branch_refspec = format!(
+        "{}:{}",
+        main,
+        branch, //
+    );
+    let block = rbvcel_log::rbvcel_command_block;
     [
         format!(
             "Recreate the stand-in (RELEASE.md \"Opening a round\"). At the GitHub console, by hand, delete the stand-in {} and create it again, private and empty, with no README, ignore file or license.",
@@ -394,38 +501,14 @@ pub(crate) fn zrbvcce_standin_steps(standin_url: &str, seed_url: &str) -> String
             main,
             branch, //
         ),
-        format!(
-            "        export {}={}",
-            fresh,
-            rbvcex_expede::RBVCEX_FRESH_CLONE_PLACE, //
-        ),
-        format!(
-            "        git clone {} \"${{{}}}\"",
-            seed_url,
-            fresh, //
-        ),
-        format!(
-            "        cd \"${{{}}}\"",
-            fresh, //
-        ),
-        "        git remote remove origin".to_string(),
-        format!(
-            "        git push {} {}:{}",
-            standin_url,
-            main,
-            main, //
-        ),
-        format!(
-            "        git push {} {}:{}",
-            standin_url,
-            main,
-            branch, //
-        ),
+        block(&["export", &assign]),
+        block(&["git", "clone", seed_url, &quoted]),
+        block(&["cd", &quoted]),
+        block(&["git", "remote", "remove", "origin"]),
+        block(&["git", "push", standin_url, &main_refspec]),
+        block(&["git", "push", standin_url, &branch_refspec]),
         "Then read the stand-in again and confirm both branches stand at real public main's commit:".to_string(),
-        format!(
-            "        git ls-remote {}",
-            standin_url, //
-        ),
+        block(&["git", "ls-remote", standin_url]),
         format!(
             "Discard the fresh clone afterwards with `rm -rf \"${{{}}}\"`; it is never a working directory of the ceremony.",
             fresh, //
@@ -511,8 +594,9 @@ fn zrbvcce_precut_assays(top: &Path) {
 
 // ── Step 3: cut the regulus — the absorbed cut, in-process ─
 
-/// Returns the regulus clone path ({parent}/{the world's regulus dirname}/regulus).
-fn zrbvcce_cut(top: &Path, parent: &Path, world: rbvcew_world::rbvcew_World) -> PathBuf {
+/// Returns the regulus clone path ({parent}/{the world's regulus dirname}/regulus),
+/// its one commit carrying the prepared text.
+fn zrbvcce_cut(top: &Path, parent: &Path, world: rbvcew_world::rbvcew_World, text: &str) -> PathBuf {
     rbvcel_log::rbvcel_section("Cut the regulus (RBSHE step 3)");
 
     let regulus_dirname = rbvcew_world::rbvcew_bundle(world).regulus_dirname;
@@ -536,7 +620,7 @@ fn zrbvcce_cut(top: &Path, parent: &Path, world: rbvcew_world::rbvcew_World) -> 
         "Expediting the regulus into {}",
         regulus_parent.display(), //
     ));
-    let regulus_clone = rbvcex_expede::rbvcex_cut(top, &regulus_parent, world);
+    let regulus_clone = rbvcex_expede::rbvcex_cut(top, &regulus_parent, world, Some(text));
 
     rbvcel_log::rbvcel_line(&format!(
         "regulus cut: {}",

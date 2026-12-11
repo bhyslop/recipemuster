@@ -18,7 +18,8 @@
 # imprint names (BUZ_FOLIO, the imprint channel). The folio is handed to the
 # binary as it stands, empty included, with any trailing argument behind it:
 # the binary alone judges the world and refuses a missing, unknown or extra
-# one, so no world is defaulted here.
+# one, so no world is defaulted here. Essai alone takes one trailing argument,
+# the absolute path of the prepared text the candidate commits.
 #
 # Beside them the practice seat, a chore beside the ceremony that the practice
 # imprint alone carries, is handed the practice home behind the folio, and the maintainer
@@ -95,7 +96,7 @@ rbve_build() {
 }
 
 rbve_essai() {
-  buc_doc_brief "Essai — the reversible repair cohobation (gate, cut, prove, temenos; zero remote acts)"
+  buc_doc_brief "Essai — the reversible repair cohobation (gate, cut, prove, temenos; zero remote acts); takes the absolute path of the prepared text, the candidate's commit message"
   buc_doc_shown || return 0
 
   zrbve_heel

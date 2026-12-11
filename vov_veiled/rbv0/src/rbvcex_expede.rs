@@ -13,9 +13,10 @@
 //
 // EXPEDE IS A PURE LOCAL CONSTRUCTOR. It clones the real public base, builds
 // the regulus atop it, and PUSHES NOTHING. It severs the clone's origin, so
-// the finished regulus holds zero remotes: the reveal to the public is
-// human-hands-only not by discipline but by structural incapacity — the cut
-// wires no remote that could reach the public target, so no bug in it can.
+// the finished regulus holds zero remotes and no upstream: the cut wires no
+// remote that could reach the public target, so no bug in it can, and a bare
+// push from the regulus goes nowhere. The two public pushes are ostend's
+// alone, each naming its address and its one refspec behind its own prompt.
 //
 // THE REGULUS IS BUILT BY ADDITION, and everything else here follows from
 // it. The clone is of the PUBLIC repository, so the object graph the push
@@ -53,8 +54,8 @@ const RBVCEX_NARTHEX_PRIVATE_STATUS: &str = "404";
 /// the public staging branch name too. Deliberately NOT "main": a branch
 /// named main would let a default-shaped push land on public main. It is the
 /// only branch the finished clone carries; the preview and staging pushes
-/// both spell POSTULANT_LOCAL:POSTULANT_LOCAL, and only the far-side
-/// promotion spells POSTULANT_LOCAL:main — by hand, exactly once.
+/// both spell POSTULANT_LOCAL:POSTULANT_LOCAL, and only ostend's promotion
+/// spells POSTULANT_LOCAL:main, exactly once.
 pub const RBVCEX_REGULUS_BRANCH: &str = "POSTULANT_LOCAL";
 
 /// The shell variable every printed fresh-clone recipe names its clone by:
@@ -68,9 +69,19 @@ pub const RBVCEX_FRESH_CLONE_VAR: &str = "FRESH_CLONE";
 /// directory would aim that delete somewhere else.
 pub const RBVCEX_FRESH_CLONE_PLACE: &str = "«an absolute path for a new directory»";
 
-/// The subject of the single commit the regulus carries. One commit, so one
-/// subject: it names the act, not the contents.
+/// The subject of the freshness re-cut's single commit. The freshness matcher
+/// compares trees, never commits, so its re-cut carries this fixed subject and
+/// no prepared text; the regulus essai cuts carries the prepared text.
 const RBVCEX_REGULUS_SUBJECT: &str = "Recipe Bottle release candidate";
+
+/// The prepared text's shape (operator, 261210): a brief, a blank line, then
+/// three to five bullets, no line wider than a pull request shows unwrapped.
+/// The tool checks the shape and writes none of the words.
+pub const RBVCEX_TEXT_WIDTH: usize = 72;
+const RBVCEX_TEXT_BULLETS_MIN: usize = 3;
+const RBVCEX_TEXT_BULLETS_MAX: usize = 5;
+const RBVCEX_TEXT_BULLET: &str = "- ";
+const RBVCEX_TEXT_CONTINUE: &str = "  ";
 
 /// The sterilize script, repo-relative. The cut runs THE REGULUS'S copy of
 /// this path, never the maintainer's — the perambulation is what guarantees
@@ -102,12 +113,92 @@ const RBVCEX_BURC_PATH: &str = "rbmm_moorings/burc.env";
 
 // ── The cut ─────────────────────────────────────────────────
 
+/// The prepared text judged against its shape, pure: the text as the regulus
+/// commit carries it on success — one trailing newline dropped, nothing else
+/// changed — or every line at fault. Line 1 is the brief, 1 to 72 characters;
+/// line 2 is empty; then 3 to 5 bullets, each opening "- ", a line opening two
+/// spaces continuing the line before it; nothing else stands, no line is wider
+/// than 72 characters, and none carries a control character or trailing space.
+pub fn rbvcex_text_verdict(raw: &str) -> Result<String, Vec<String>> {
+    let body = raw.strip_suffix('\n').unwrap_or(raw);
+    let lines: Vec<&str> = body.split('\n').collect();
+    let mut faults: Vec<String> = Vec::new();
+    let mut bullets = 0;
+    for (i, line) in lines.iter().enumerate() {
+        let n = i + 1;
+        let len = line.chars().count();
+        if line.chars().any(|c| c.is_control()) {
+            faults.push(format!(
+                "line {} carries a control character (a tab or a carriage return)",
+                n, //
+            ));
+        }
+        if len > RBVCEX_TEXT_WIDTH {
+            faults.push(format!(
+                "line {} is {} characters, wider than {}",
+                n, len, RBVCEX_TEXT_WIDTH, //
+            ));
+        }
+        if line.ends_with(' ') {
+            faults.push(format!(
+                "line {} ends in a space",
+                n, //
+            ));
+        }
+        let opens_word = |prefix: &str| {
+            line.strip_prefix(prefix)
+                .and_then(|rest| rest.chars().next())
+                .is_some_and(|c| !c.is_whitespace())
+        };
+        match n {
+            1 => {
+                if line.is_empty() || line.starts_with(char::is_whitespace) {
+                    faults.push("line 1, the brief, is empty or opens on a space".to_string());
+                }
+            }
+            2 => {
+                if !line.is_empty() {
+                    faults.push("line 2 is not empty".to_string());
+                }
+            }
+            _ => {
+                if opens_word(RBVCEX_TEXT_BULLET) {
+                    bullets += 1;
+                } else if !(opens_word(RBVCEX_TEXT_CONTINUE) && bullets > 0) {
+                    faults.push(format!(
+                        "line {} neither opens a bullet with \"{}\" nor continues one with two spaces",
+                        n, RBVCEX_TEXT_BULLET, //
+                    ));
+                }
+            }
+        }
+    }
+    if !(RBVCEX_TEXT_BULLETS_MIN..=RBVCEX_TEXT_BULLETS_MAX).contains(&bullets) {
+        faults.push(format!(
+            "{} bullet(s), not {} to {}",
+            bullets, RBVCEX_TEXT_BULLETS_MIN, RBVCEX_TEXT_BULLETS_MAX, //
+        ));
+    }
+    if faults.is_empty() {
+        Ok(body.to_string())
+    } else {
+        Err(faults)
+    }
+}
+
 /// Cut the delivery regulus by addition into {target_dir}/regulus, atop the
-/// elected world's public base.
+/// elected world's public base, its one commit carrying `text` as its message —
+/// the prepared text essai checked — or, given none, the fixed subject the
+/// freshness re-cut carries.
 /// Fatal on any deficit; returns the regulus clone path only when every
 /// refusal is satisfied: one commit atop the public base on POSTULANT_LOCAL,
 /// no withheld path in the delta, zero remotes.
-pub fn rbvcex_cut(top: &Path, target_dir: &Path, world: rbvcew_world::rbvcew_World) -> PathBuf {
+pub fn rbvcex_cut(
+    top: &Path,
+    target_dir: &Path,
+    world: rbvcew_world::rbvcew_World,
+    text: Option<&str>,
+) -> PathBuf {
     let bundle = rbvcew_world::rbvcew_bundle(world);
     if !target_dir.is_absolute() {
         crate::rbvcel_fatal!(
@@ -185,12 +276,17 @@ pub fn rbvcex_cut(top: &Path, target_dir: &Path, world: rbvcew_world::rbvcew_Wor
     let fetch = rbvcer_run::rbvcer_capture("git", &["remote", "get-url", bundle.base_remote], top);
     if fetch.code != 0 {
         crate::rbvcel_fatal!(
-            "{} is not configured — the {} is built by addition atop the {}, so a remote pointing at it is required (git remote add {} {}):\n{}",
+            "{} is not configured — the {} is built by addition atop the {}, so a remote pointing at it is required:\n{}\n{}",
             bundle.base_remote,
             rbvgeb_breviary::RBVGEB_REGULUS_BASE,
             bundle.base_noun,
-            bundle.base_remote,
-            bundle.base_url,
+            rbvcel_log::rbvcel_command_block(&[
+                "git",
+                "remote",
+                "add",
+                bundle.base_remote,
+                bundle.base_url,
+            ]),
             fetch.stderr.trim(), //
         );
     }
@@ -227,8 +323,17 @@ pub fn rbvcex_cut(top: &Path, target_dir: &Path, world: rbvcew_world::rbvcew_Wor
     }
     if push.stdout.trim() != bundle.base_push_disabled {
         crate::rbvcel_fatal!(
-            "{} has a live push url ({}) — the base must be read-only. Neuter it: git remote set-url --push {} {}",
-            bundle.base_remote, push.stdout.trim(), bundle.base_remote, bundle.base_push_disabled, //
+            "{} has a live push url ({}) — the base must be read-only. Neuter it:\n{}",
+            bundle.base_remote,
+            push.stdout.trim(),
+            rbvcel_log::rbvcel_command_block(&[
+                "git",
+                "remote",
+                "set-url",
+                "--push",
+                bundle.base_remote,
+                bundle.base_push_disabled,
+            ]), //
         );
     }
 
@@ -288,7 +393,7 @@ pub fn rbvcex_cut(top: &Path, target_dir: &Path, world: rbvcew_world::rbvcew_Wor
     rbvcel_log::rbvcel_blank();
     rbvcel_log::rbvcel_line("The clone receives NO station and NO secrets directory, and it is");
     rbvcel_log::rbvcel_line("SEVERED from its origin: the finished regulus holds zero remotes,");
-    rbvcel_log::rbvcel_line("so the cut cannot push it anywhere. The reveal is a human step.");
+    rbvcel_log::rbvcel_line("so the cut cannot push it anywhere. The reveal is ostend's.");
     rbvcel_log::rbvcel_blank();
 
     rbvcel_log::rbvcel_step("Cloning the public base");
@@ -561,11 +666,14 @@ pub fn rbvcex_cut(top: &Path, target_dir: &Path, world: rbvcew_world::rbvcew_Wor
         );
     }
 
+    // Verbatim: git's default cleanup would drop a brief opening on '#', and
+    // the prepared text is committed exactly as essai checked it.
     rbvcel_log::rbvcel_step("Committing the regulus");
     zrbvcex_git_capture(&clone, &["add", "--all"], top, "stage the regulus");
+    let message = text.unwrap_or(RBVCEX_REGULUS_SUBJECT);
     zrbvcex_git_capture(
         &clone,
-        &["commit", "-m", RBVCEX_REGULUS_SUBJECT],
+        &["commit", "--cleanup=verbatim", "-m", message],
         top,
         "commit the regulus",
     );
@@ -617,9 +725,9 @@ pub fn rbvcex_cut(top: &Path, target_dir: &Path, world: rbvcew_world::rbvcew_Wor
 
     // Zero remotes, asserted as the finished regulus's standing property.
     // The clone was severed above; this proves the sever held and nothing
-    // re-wired a remote. With no remote, no command in the clone can reach
-    // the public target: the reveal is human-hands-only by structural
-    // incapacity, not by a rule anyone remembered.
+    // re-wired a remote. With no remote, no bare command in the clone can
+    // reach the public target: only a push naming the address outright does,
+    // and ostend's two are the only such pushes.
     rbvcel_log::rbvcel_step("Asserting the regulus holds zero remotes");
     let remotes = rbvcer_run::rbvcer_capture("git", &["-C", &clone, "remote"], top);
     if remotes.code != 0 {
@@ -803,7 +911,7 @@ pub fn rbvcex_assert_fresh(
     rbvcel_log::rbvcel_step(
         "Scratch re-cutting the maintainer tree's shipped bytes to assert freshness",
     );
-    let scratch_clone = rbvcex_cut(top, &freshness_parent, world);
+    let scratch_clone = rbvcex_cut(top, &freshness_parent, world, None);
 
     let standing_tree = rbvcep_repo::rbvcep_tree_hash(regulus_clone, top);
     let scratch_tree = rbvcep_repo::rbvcep_tree_hash(&scratch_clone, top);
