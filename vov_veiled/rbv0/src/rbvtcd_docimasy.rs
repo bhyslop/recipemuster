@@ -55,7 +55,13 @@ const ZRBVTCD_NARTHEX_NEW: &str =
 
 /// The console steps' lines in order: the delete sentence, its link alone on a
 /// line at the first column, the create sentence and its link the same way.
-pub(crate) fn zrbvtcd_assert_console_lines(case: &str, text: &str, delete: &str, settings: &str, new: &str) {
+pub(crate) fn zrbvtcd_assert_console_lines(
+    case: &str,
+    text: &str,
+    delete: &str,
+    settings: &str,
+    new: &str,
+) {
     let lines: Vec<&str> = text.lines().collect();
     let at = lines
         .iter()
