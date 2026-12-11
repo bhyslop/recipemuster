@@ -92,7 +92,10 @@ const RBVCCE_MAIN_BRANCH: &str = "main";
 /// essai: the world, judged by the election's own parser, then the absolute
 /// path of the prepared text, and nothing after it. Pure — the self-proofs
 /// reach it.
-pub fn rbvcce_elect(command: &str, args: &[String]) -> Result<(rbvcew_world::rbvcew_World, PathBuf), String> {
+pub fn rbvcce_elect(
+    command: &str,
+    args: &[String],
+) -> Result<(rbvcew_world::rbvcew_World, PathBuf), String> {
     let world = rbvcew_world::rbvcew_elect(command, &args[..args.len().min(1)])?;
     let conductor = rbvgeb_breviary::RBVGEB_HIEROPHANT_BASE;
     match &args[1..] {
@@ -596,7 +599,12 @@ fn zrbvcce_precut_assays(top: &Path) {
 
 /// Returns the regulus clone path ({parent}/{the world's regulus dirname}/regulus),
 /// its one commit carrying the prepared text.
-fn zrbvcce_cut(top: &Path, parent: &Path, world: rbvcew_world::rbvcew_World, text: &str) -> PathBuf {
+fn zrbvcce_cut(
+    top: &Path,
+    parent: &Path,
+    world: rbvcew_world::rbvcew_World,
+    text: &str,
+) -> PathBuf {
     rbvcel_log::rbvcel_section("Cut the regulus (RBSHE step 3)");
 
     let regulus_dirname = rbvcew_world::rbvcew_bundle(world).regulus_dirname;

@@ -390,7 +390,9 @@ fn zrbvccd_reading(
     world: rbvcew_world::rbvcew_World,
     bundle: &rbvcew_world::rbvcew_Bundle,
 ) {
-    rbvcel_log::rbvcel_section("The private reading — a pull request merged by hand (RBSHD step 5)");
+    rbvcel_log::rbvcel_section(
+        "The private reading — a pull request merged by hand (RBSHD step 5)",
+    );
     let branch = rbvcex_expede::RBVCEX_REGULUS_BRANCH;
     let when = match world {
         rbvcew_world::rbvcew_World::Agora => "While the gauntlet below runs".to_string(),

@@ -29,16 +29,16 @@ use crate::rbvcce_essai::{
     zrbvcce_standin_verdict, //
 };
 use crate::rbvcew_world::rbvcew_World;
-use crate::rbvcex_expede::rbvcex_text_verdict;
-use crate::rbvtcd_docimasy::{
-    zrbvtcd_assert_narrow,
-    zrbvtcd_unsplit, //
-};
 use crate::rbvcew_world::{
     rbvcew_palaestra_seed_source,
     RBVCEW_PALAESTRA, //
 };
+use crate::rbvcex_expede::rbvcex_text_verdict;
 use crate::rbvcex_expede::RBVCEX_REGULUS_BRANCH;
+use crate::rbvtcd_docimasy::{
+    zrbvtcd_assert_narrow,
+    zrbvtcd_unsplit, //
+};
 
 /// The procedure's console sentence names the stand-in by this owner/name.
 const ZRBVTCE_STANDIN_SLUG: &str = "bhyslop/recipebottle-grandstand-practice";
@@ -387,16 +387,52 @@ fn rbvtce_prepared_text_out_of_shape_refuses() {
     let cases: Vec<(&str, String, &str)> = vec![
         ("empty brief", "\n\n- a\n- b\n- c".to_string(), "line 1"),
         ("wide brief", wide_brief, "line 1 is 73"),
-        ("no blank line", "Brief\n- a\n- b\n- c".to_string(), "line 2"),
-        ("two bullets", "Brief\n\n- a\n- b".to_string(), "2 bullet(s)"),
-        ("six bullets", "Brief\n\n- a\n- b\n- c\n- d\n- e\n- f".to_string(), "6 bullet(s)"),
-        ("continuation first", "Brief\n\n  lead\n- a\n- b\n- c".to_string(), "line 3"),
-        ("stray line", "Brief\n\n- a\nstray\n- b\n- c".to_string(), "line 4"),
-        ("blank between bullets", "Brief\n\n- a\n\n- b\n- c".to_string(), "line 4"),
-        ("tab", "Brief\n\n- a\t\n- b\n- c".to_string(), "control character"),
-        ("trailing space", "Brief \n\n- a\n- b\n- c".to_string(), "ends in a space"),
+        (
+            "no blank line",
+            "Brief\n- a\n- b\n- c".to_string(),
+            "line 2",
+        ),
+        (
+            "two bullets",
+            "Brief\n\n- a\n- b".to_string(),
+            "2 bullet(s)",
+        ),
+        (
+            "six bullets",
+            "Brief\n\n- a\n- b\n- c\n- d\n- e\n- f".to_string(),
+            "6 bullet(s)",
+        ),
+        (
+            "continuation first",
+            "Brief\n\n  lead\n- a\n- b\n- c".to_string(),
+            "line 3",
+        ),
+        (
+            "stray line",
+            "Brief\n\n- a\nstray\n- b\n- c".to_string(),
+            "line 4",
+        ),
+        (
+            "blank between bullets",
+            "Brief\n\n- a\n\n- b\n- c".to_string(),
+            "line 4",
+        ),
+        (
+            "tab",
+            "Brief\n\n- a\t\n- b\n- c".to_string(),
+            "control character",
+        ),
+        (
+            "trailing space",
+            "Brief \n\n- a\n- b\n- c".to_string(),
+            "ends in a space",
+        ),
         ("wide bullet", wide_bullet, "line 4 is 73"),
-        ("bare bullet", "Brief\n\n-\n- b\n- c\n- d".to_string(), "line 3"),
+        (
+            "bare bullet",
+            "Brief\n\n-\n- b\n- c\n- d".to_string(),
+            "line 3",
+        ),
     ];
     for (case, text, needle) in &cases {
         let faults = rbvcex_text_verdict(text).expect_err(case);
@@ -429,8 +465,16 @@ fn rbvtce_essai_elects_the_world_then_the_text() {
         ("bare", vec![], "no world named"),
         ("no text", vec![palaestra], "no prepared text named"),
         ("relative text", vec![palaestra, "text.md"], "not absolute"),
-        ("extra", vec![palaestra, "/tmp/text.md", "more"], "unexpected extra argument 'more'"),
-        ("unknown world", vec!["forum", "/tmp/text.md"], "unknown world 'forum'"),
+        (
+            "extra",
+            vec![palaestra, "/tmp/text.md", "more"],
+            "unexpected extra argument 'more'",
+        ),
+        (
+            "unknown world",
+            vec!["forum", "/tmp/text.md"],
+            "unknown world 'forum'",
+        ),
     ] {
         let refusal = rbvcce_elect(command, &zrbvtce_args(&words)).expect_err(case);
         assert!(

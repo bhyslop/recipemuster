@@ -113,12 +113,7 @@ fn zrbvtco_scratch(tag: &str) -> zrbvtco_Scratch {
     let regulus = root.join("candidate");
     zrbvtco_git(
         &root,
-        &[
-            "clone",
-            "-q",
-            &zrbvtco_str(&public),
-            &zrbvtco_str(&regulus),
-        ],
+        &["clone", "-q", &zrbvtco_str(&public), &zrbvtco_str(&regulus)],
         &global,
     );
     zrbvtco_git(&regulus, &["remote", "remove", "origin"], &global);
@@ -128,7 +123,8 @@ fn zrbvtco_scratch(tag: &str) -> zrbvtco_Scratch {
         &global,
     );
     zrbvtco_git(&regulus, &["branch", "-q", "-D", "main"], &global);
-    std::fs::write(regulus.join("README.md"), "candidate\n").expect("regulus file must be writable");
+    std::fs::write(regulus.join("README.md"), "candidate\n")
+        .expect("regulus file must be writable");
     zrbvtco_git(&regulus, &["commit", "-q", "-am", "candidate"], &global);
     let tip = zrbvtco_git(&regulus, &["rev-parse", "HEAD"], &global);
     zrbvtco_Scratch {
@@ -206,11 +202,8 @@ fn zrbvtco_regulus_tree(s: &zrbvtco_Scratch) -> String {
 fn rbvtco_merged_reading_admits() {
     let s = zrbvtco_scratch("merged");
     let narthex = zrbvtco_narthex(&s, true);
-    let tree = zrbvcco_narthex_main_tree(
-        &zrbvtco_str(&narthex),
-        &s.root.join("reading.git"),
-        &s.root,
-    );
+    let tree =
+        zrbvcco_narthex_main_tree(&zrbvtco_str(&narthex), &s.root.join("reading.git"), &s.root);
     assert_eq!(tree, Ok(zrbvtco_regulus_tree(&s)));
     assert_eq!(
         zrbvcco_reading_verdict(&tree, &zrbvtco_regulus_tree(&s), ZRBVTCO_COMPARE),
@@ -225,11 +218,8 @@ fn rbvtco_merged_reading_admits() {
 fn rbvtco_unmerged_or_absent_reading_refuses_with_the_compare_link() {
     let s = zrbvtco_scratch("unmerged");
     let narthex = zrbvtco_narthex(&s, false);
-    let tree = zrbvcco_narthex_main_tree(
-        &zrbvtco_str(&narthex),
-        &s.root.join("reading.git"),
-        &s.root,
-    );
+    let tree =
+        zrbvcco_narthex_main_tree(&zrbvtco_str(&narthex), &s.root.join("reading.git"), &s.root);
     assert!(tree.is_ok(), "an unmerged main must still read: {:?}", tree);
     let refusal = zrbvcco_reading_verdict(&tree, &zrbvtco_regulus_tree(&s), ZRBVTCO_COMPARE)
         .expect_err("an unmerged main must refuse");
@@ -250,7 +240,11 @@ fn rbvtco_unmerged_or_absent_reading_refuses_with_the_compare_link() {
         &s.root.join("reading-absent.git"),
         &s.root,
     );
-    assert!(absent.is_err(), "an absent main must not read: {:?}", absent);
+    assert!(
+        absent.is_err(),
+        "an absent main must not read: {:?}",
+        absent
+    );
     let refusal = zrbvcco_reading_verdict(&absent, &zrbvtco_regulus_tree(&s), ZRBVTCO_COMPARE)
         .expect_err("an absent main must refuse");
     assert!(

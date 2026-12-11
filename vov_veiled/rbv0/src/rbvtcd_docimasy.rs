@@ -183,7 +183,12 @@ fn rbvtcd_narthex_freshness_refuses_an_earlier_cut() {
         None
     ));
     // Any other ref.
-    for stray in ["refs/heads/other", "refs/tags/v1", "refs/pull/x/head", "refs/pull//merge"] {
+    for stray in [
+        "refs/heads/other",
+        "refs/tags/v1",
+        "refs/pull/x/head",
+        "refs/pull//merge",
+    ] {
         assert!(
             !zrbvccd_narthex_fresh(
                 &[
@@ -243,11 +248,7 @@ fn rbvtcd_printed_command_splits_within_the_width_and_reads_back_whole() {
             Path::new(env!("CARGO_MANIFEST_DIR")),
         );
         assert_eq!(out.code, 0, "bash refused the block:\n{}", block);
-        let read: Vec<String> = out
-            .stdout
-            .lines()
-            .map(|l| l.to_string())
-            .collect();
+        let read: Vec<String> = out.stdout.lines().map(|l| l.to_string()).collect();
         assert_eq!(
             read,
             words.iter().map(|w| w.to_string()).collect::<Vec<_>>(),

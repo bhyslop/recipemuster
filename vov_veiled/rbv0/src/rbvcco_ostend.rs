@@ -73,7 +73,14 @@ pub fn rbvcco_ostend_conduct(world: rbvcew_world::rbvcew_World) -> ExitCode {
     ));
 
     zrbvcco_require_cachet(&regulus_parent, &regulus_clone, &top, world);
-    zrbvcco_reassert_ground(&top, &parent, &regulus_parent, &regulus_clone, &regulus_tip, world);
+    zrbvcco_reassert_ground(
+        &top,
+        &parent,
+        &regulus_parent,
+        &regulus_clone,
+        &regulus_tip,
+        world,
+    );
     zrbvcco_file_list_review(&top, &regulus_clone);
 
     zrbvcco_kerygma(&top, &regulus_clone, &regulus_tip, world, bundle);

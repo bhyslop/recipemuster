@@ -136,7 +136,9 @@ pub fn rbvcex_text_verdict(raw: &str) -> Result<String, Vec<String>> {
         if len > RBVCEX_TEXT_WIDTH {
             faults.push(format!(
                 "line {} is {} characters, wider than {}",
-                n, len, RBVCEX_TEXT_WIDTH, //
+                n,
+                len,
+                RBVCEX_TEXT_WIDTH, //
             ));
         }
         if line.ends_with(' ') {
@@ -176,7 +178,9 @@ pub fn rbvcex_text_verdict(raw: &str) -> Result<String, Vec<String>> {
     if !(RBVCEX_TEXT_BULLETS_MIN..=RBVCEX_TEXT_BULLETS_MAX).contains(&bullets) {
         faults.push(format!(
             "{} bullet(s), not {} to {}",
-            bullets, RBVCEX_TEXT_BULLETS_MIN, RBVCEX_TEXT_BULLETS_MAX, //
+            bullets,
+            RBVCEX_TEXT_BULLETS_MIN,
+            RBVCEX_TEXT_BULLETS_MAX, //
         ));
     }
     if faults.is_empty() {

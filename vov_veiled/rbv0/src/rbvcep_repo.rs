@@ -207,7 +207,14 @@ pub fn rbvcep_parent_sha(dir: &Path, cwd: &Path) -> Option<String> {
     let dir_str = rbvcep_as_str(dir);
     let got = rbvcer_run::rbvcer_capture(
         "git",
-        &["-C", &dir_str, "rev-list", "--parents", "--max-count=1", "HEAD"],
+        &[
+            "-C",
+            &dir_str,
+            "rev-list",
+            "--parents",
+            "--max-count=1",
+            "HEAD",
+        ],
         cwd,
     );
     if got.code != 0 {
@@ -218,7 +225,10 @@ pub fn rbvcep_parent_sha(dir: &Path, cwd: &Path) -> Option<String> {
         );
     }
     // The one line names HEAD, then each parent in order.
-    got.stdout.split_whitespace().nth(1).map(|sha| sha.to_string())
+    got.stdout
+        .split_whitespace()
+        .nth(1)
+        .map(|sha| sha.to_string())
 }
 
 /// List `url`'s refs as (sha, refname) pairs — the authenticated read the
