@@ -200,6 +200,37 @@ pub fn rbvcep_commit_sha(dir: &Path, cwd: &Path) -> String {
     sha
 }
 
+/// The commit SHA of `dir`'s HEAD's first parent, or None where HEAD is a root
+/// commit — a regulus cut atop an empty base has no base to stand beside it.
+/// Fatal on any other git failure.
+pub fn rbvcep_parent_sha(dir: &Path, cwd: &Path) -> Option<String> {
+    let dir_str = rbvcep_as_str(dir);
+    let got = rbvcer_run::rbvcer_capture(
+        "git",
+        &[
+            "-C",
+            &dir_str,
+            "rev-list",
+            "--parents",
+            "--max-count=1",
+            "HEAD",
+        ],
+        cwd,
+    );
+    if got.code != 0 {
+        crate::rbvcel_fatal!(
+            "failed to read the parent of {}'s HEAD:\n{}",
+            dir.display(),
+            got.stderr.trim(), //
+        );
+    }
+    // The one line names HEAD, then each parent in order.
+    got.stdout
+        .split_whitespace()
+        .nth(1)
+        .map(|sha| sha.to_string())
+}
+
 /// List `url`'s refs as (sha, refname) pairs — the authenticated read the
 /// narthex and kerygma gates use (RBSHD "Gate the narthex" /
 /// "Preview"; RBSHO "Re-assert the ground" / "The kerygma" / "Promotion").

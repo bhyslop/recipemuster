@@ -1,0 +1,370 @@
+// Copyright 2026 Scale Invariant, Inc.
+// All rights reserved.
+// SPDX-License-Identifier: LicenseRef-Proprietary
+//
+// Author: Brad Hyslop <bhyslop@scaleinvariant.org>
+//
+// RBVTCO — ostend's private-reading gate (RBSHO step 2) and its two public
+// pushes (RBSHO steps 4 and 5). Scratch bare repositories on the file protocol
+// stand as the narthex and the public base: a narthex whose main holds the
+// regulus tree admits the showing, and one whose main is unmerged or absent
+// refuses with the compare link. In both worlds each push goes from the
+// regulus to the bundle's base URL alone, naming one refspec and no flag; run
+// over the scratch base, the staging push leaves main untouched, the promotion
+// fast-forwards it to the regulus tip, a moved main refuses the promotion, and
+// the regulus keeps no remote and no upstream through both. The scratch stands
+// under the crate's own ignored build directory; every git call the hurdle
+// makes runs with a scratch global, no system config and the file protocol
+// alone, set per command and never on the process.
+
+use std::path::{
+    Path,
+    PathBuf, //
+};
+
+use crate::rbvcco_ostend::{
+    zrbvcco_narthex_main_tree,
+    zrbvcco_promotion_refspec,
+    zrbvcco_push,
+    zrbvcco_push_args,
+    zrbvcco_reading_verdict,
+    zrbvcco_staging_refspec, //
+};
+use crate::rbvcew_world::{
+    RBVCEW_AGORA,
+    RBVCEW_PALAESTRA, //
+};
+use crate::rbvcex_expede::RBVCEX_REGULUS_BRANCH;
+
+/// A compare link standing in for the bundle's, spelled here as the oracle.
+const ZRBVTCO_COMPARE: &str =
+    "https://github.com/bhyslop/recipebottle-picadero-practice/compare/main...POSTULANT_LOCAL";
+
+/// The flags a public push of the ceremony never carries.
+const ZRBVTCO_FORBIDDEN: [&str; 8] = [
+    "-f",
+    "--force",
+    "--force-with-lease",
+    "-u",
+    "--set-upstream",
+    "--all",
+    "--mirror",
+    "--tags",
+];
+
+struct zrbvtco_Scratch {
+    root: PathBuf,
+    global: PathBuf,
+    public: PathBuf,
+    regulus: PathBuf,
+    base: String,
+    tip: String,
+}
+
+fn zrbvtco_git(dir: &Path, args: &[&str], global: &Path) -> String {
+    crate::rbvtce_essai::zrbvtce_git(dir, args, global)
+}
+
+fn zrbvtco_str(p: &Path) -> String {
+    p.to_str().expect("scratch path is UTF-8").to_string()
+}
+
+/// A scratch root: a bare public base whose main holds one commit, and a
+/// regulus cloned from it carrying one commit more on its sole branch, its
+/// origin severed, as the cut leaves it.
+fn zrbvtco_scratch(tag: &str) -> zrbvtco_Scratch {
+    let nanos = std::time::SystemTime::now()
+        .duration_since(std::time::UNIX_EPOCH)
+        .expect("clock after the epoch")
+        .as_nanos();
+    let root = Path::new(env!("CARGO_MANIFEST_DIR"))
+        .join("target")
+        .join(format!(
+            "rbvtco_ostend_{}_{}_{}",
+            tag,
+            std::process::id(),
+            nanos, //
+        ));
+    let seed = root.join("seed");
+    std::fs::create_dir_all(&seed).expect("scratch seed must be creatable");
+    let global = root.join("global.gitconfig");
+    std::fs::write(
+        &global,
+        "[user]\n\tname = rbvtco\n\temail = rbvtco@example.invalid\n[init]\n\tdefaultBranch = main\n",
+    )
+    .expect("scratch global must be writable");
+    let public = root.join("public.git");
+    zrbvtco_git(
+        &root,
+        &["init", "-q", "--bare", &zrbvtco_str(&public)],
+        &global,
+    );
+    zrbvtco_git(&seed, &["init", "-q", "-b", "main"], &global);
+    std::fs::write(seed.join("README.md"), "base\n").expect("seed file must be writable");
+    zrbvtco_git(&seed, &["add", "README.md"], &global);
+    zrbvtco_git(&seed, &["commit", "-q", "-m", "base"], &global);
+    let base = zrbvtco_git(&seed, &["rev-parse", "HEAD"], &global);
+    zrbvtco_git(
+        &seed,
+        &["push", "-q", &zrbvtco_str(&public), "main:refs/heads/main"],
+        &global,
+    );
+
+    let regulus = root.join("candidate");
+    zrbvtco_git(
+        &root,
+        &["clone", "-q", &zrbvtco_str(&public), &zrbvtco_str(&regulus)],
+        &global,
+    );
+    zrbvtco_git(&regulus, &["remote", "remove", "origin"], &global);
+    zrbvtco_git(
+        &regulus,
+        &["checkout", "-q", "-b", RBVCEX_REGULUS_BRANCH],
+        &global,
+    );
+    zrbvtco_git(&regulus, &["branch", "-q", "-D", "main"], &global);
+    std::fs::write(regulus.join("README.md"), "candidate\n")
+        .expect("regulus file must be writable");
+    zrbvtco_git(&regulus, &["commit", "-q", "-am", "candidate"], &global);
+    let tip = zrbvtco_git(&regulus, &["rev-parse", "HEAD"], &global);
+    zrbvtco_Scratch {
+        root,
+        global,
+        public,
+        regulus,
+        base,
+        tip,
+    }
+}
+
+/// A scratch narthex holding the base as main and the regulus as its branch,
+/// merged by a merge commit onto main where `merged`.
+fn zrbvtco_narthex(s: &zrbvtco_Scratch, merged: bool) -> PathBuf {
+    let narthex = s.root.join("antechamber.git");
+    zrbvtco_git(
+        &s.root,
+        &["init", "-q", "--bare", &zrbvtco_str(&narthex)],
+        &s.global,
+    );
+    let target = zrbvtco_str(&narthex);
+    zrbvtco_git(
+        &s.regulus,
+        &[
+            "push",
+            "-q",
+            &target,
+            &format!(
+                "{}:refs/heads/main",
+                s.base, //
+            ),
+        ],
+        &s.global,
+    );
+    zrbvtco_git(
+        &s.regulus,
+        &["push", "-q", &target, &zrbvcco_staging_refspec()],
+        &s.global,
+    );
+    if merged {
+        let work = s.root.join("merger");
+        zrbvtco_git(
+            &s.root,
+            &["clone", "-q", &target, &zrbvtco_str(&work)],
+            &s.global,
+        );
+        zrbvtco_git(
+            &work,
+            &[
+                "merge",
+                "-q",
+                "--no-ff",
+                "-m",
+                "Merge pull request #1",
+                &format!(
+                    "origin/{}",
+                    RBVCEX_REGULUS_BRANCH, //
+                ),
+            ],
+            &s.global,
+        );
+        zrbvtco_git(&work, &["push", "-q", "origin", "main:main"], &s.global);
+    }
+    narthex
+}
+
+fn zrbvtco_regulus_tree(s: &zrbvtco_Scratch) -> String {
+    zrbvtco_git(&s.regulus, &["rev-parse", "HEAD^{tree}"], &s.global)
+}
+
+/// A narthex whose main merged the regulus holds the regulus tree, and the
+/// verdict admits the showing.
+#[test]
+fn rbvtco_merged_reading_admits() {
+    let s = zrbvtco_scratch("merged");
+    let narthex = zrbvtco_narthex(&s, true);
+    let tree =
+        zrbvcco_narthex_main_tree(&zrbvtco_str(&narthex), &s.root.join("reading.git"), &s.root);
+    assert_eq!(tree, Ok(zrbvtco_regulus_tree(&s)));
+    assert_eq!(
+        zrbvcco_reading_verdict(&tree, &zrbvtco_regulus_tree(&s), ZRBVTCO_COMPARE),
+        Ok(()),
+    );
+    std::fs::remove_dir_all(&s.root).expect("scratch root must be removable");
+}
+
+/// A narthex whose main is still the base, and one with no main, refuse with
+/// the compare link.
+#[test]
+fn rbvtco_unmerged_or_absent_reading_refuses_with_the_compare_link() {
+    let s = zrbvtco_scratch("unmerged");
+    let narthex = zrbvtco_narthex(&s, false);
+    let tree =
+        zrbvcco_narthex_main_tree(&zrbvtco_str(&narthex), &s.root.join("reading.git"), &s.root);
+    assert!(tree.is_ok(), "an unmerged main must still read: {:?}", tree);
+    let refusal = zrbvcco_reading_verdict(&tree, &zrbvtco_regulus_tree(&s), ZRBVTCO_COMPARE)
+        .expect_err("an unmerged main must refuse");
+    assert!(
+        refusal.contains(ZRBVTCO_COMPARE) && refusal.contains("not merged"),
+        "the unmerged refusal lacks its link: {}",
+        refusal, //
+    );
+
+    let empty = s.root.join("empty.git");
+    zrbvtco_git(
+        &s.root,
+        &["init", "-q", "--bare", &zrbvtco_str(&empty)],
+        &s.global,
+    );
+    let absent = zrbvcco_narthex_main_tree(
+        &zrbvtco_str(&empty),
+        &s.root.join("reading-absent.git"),
+        &s.root,
+    );
+    assert!(
+        absent.is_err(),
+        "an absent main must not read: {:?}",
+        absent
+    );
+    let refusal = zrbvcco_reading_verdict(&absent, &zrbvtco_regulus_tree(&s), ZRBVTCO_COMPARE)
+        .expect_err("an absent main must refuse");
+    assert!(
+        refusal.contains(ZRBVTCO_COMPARE) && refusal.contains("could not be read"),
+        "the absent refusal lacks its link: {}",
+        refusal, //
+    );
+    std::fs::remove_dir_all(&s.root).expect("scratch root must be removable");
+}
+
+/// In both worlds each push names the regulus, the bundle's base URL alone
+/// and one refspec, and no flag a fan-out or a force would need.
+#[test]
+fn rbvtco_both_pushes_name_the_base_url_and_one_refspec_in_both_worlds() {
+    let staging = format!(
+        "{}:{}",
+        RBVCEX_REGULUS_BRANCH,
+        RBVCEX_REGULUS_BRANCH, //
+    );
+    let promotion = format!(
+        "{}:main",
+        RBVCEX_REGULUS_BRANCH, //
+    );
+    assert_eq!(zrbvcco_staging_refspec(), staging);
+    assert_eq!(zrbvcco_promotion_refspec(), promotion);
+    for bundle in [&RBVCEW_AGORA, &RBVCEW_PALAESTRA] {
+        for refspec in [&staging, &promotion] {
+            let args = zrbvcco_push_args("/r", bundle.base_url, refspec);
+            assert_eq!(
+                args,
+                vec!["-C", "/r", "push", bundle.base_url, refspec.as_str()],
+            );
+            for flag in ZRBVTCO_FORBIDDEN {
+                assert!(!args.iter().any(|a| a == flag), "a push carries {}", flag);
+            }
+        }
+    }
+    assert_ne!(RBVCEW_AGORA.base_url, RBVCEW_PALAESTRA.base_url);
+}
+
+/// Run over a scratch base, the staging push leaves main where it stood and
+/// stands the branch at the tip, the promotion fast-forwards main to the tip,
+/// and the regulus keeps no remote and no upstream.
+#[test]
+fn rbvtco_staging_then_promotion_over_a_scratch_base() {
+    let s = zrbvtco_scratch("pushes");
+    let base_url = zrbvtco_str(&s.public);
+    let branch_ref = format!(
+        "refs/heads/{}",
+        RBVCEX_REGULUS_BRANCH, //
+    );
+
+    assert_eq!(
+        zrbvcco_push(&s.regulus, &base_url, &zrbvcco_staging_refspec(), &s.root),
+        0
+    );
+    assert_eq!(
+        zrbvtco_git(&s.public, &["rev-parse", "refs/heads/main"], &s.global),
+        s.base,
+    );
+    assert_eq!(
+        zrbvtco_git(&s.public, &["rev-parse", &branch_ref], &s.global),
+        s.tip,
+    );
+
+    assert_eq!(
+        zrbvcco_push(&s.regulus, &base_url, &zrbvcco_promotion_refspec(), &s.root),
+        0
+    );
+    assert_eq!(
+        zrbvtco_git(&s.public, &["rev-parse", "refs/heads/main"], &s.global),
+        s.tip,
+    );
+
+    assert_eq!(zrbvtco_git(&s.regulus, &["remote"], &s.global), "");
+    let upstream = crate::rbvcer_run::rbvcer_capture(
+        "git",
+        &[
+            "-C",
+            &zrbvtco_str(&s.regulus),
+            "config",
+            "--local",
+            "--get-regexp",
+            "^branch\\.",
+        ],
+        &s.root,
+    );
+    assert!(
+        upstream.code == 1 && upstream.stdout.trim().is_empty(),
+        "the candidate carries branch config: {}",
+        upstream.stdout, //
+    );
+    std::fs::remove_dir_all(&s.root).expect("scratch root must be removable");
+}
+
+/// A main that moved since the cut refuses the promotion, and main stays
+/// where it moved to.
+#[test]
+fn rbvtco_moved_main_refuses_the_promotion() {
+    let s = zrbvtco_scratch("moved");
+    let base_url = zrbvtco_str(&s.public);
+    let mover = s.root.join("mover");
+    zrbvtco_git(
+        &s.root,
+        &["clone", "-q", &base_url, &zrbvtco_str(&mover)],
+        &s.global,
+    );
+    std::fs::write(mover.join("README.md"), "moved\n").expect("mover file must be writable");
+    zrbvtco_git(&mover, &["commit", "-q", "-am", "moved"], &s.global);
+    zrbvtco_git(&mover, &["push", "-q", "origin", "main:main"], &s.global);
+    let moved = zrbvtco_git(&mover, &["rev-parse", "HEAD"], &s.global);
+
+    assert_ne!(
+        zrbvcco_push(&s.regulus, &base_url, &zrbvcco_promotion_refspec(), &s.root),
+        0,
+        "a promotion over a moved main must be refused",
+    );
+    assert_eq!(
+        zrbvtco_git(&s.public, &["rev-parse", "refs/heads/main"], &s.global),
+        moved,
+    );
+    std::fs::remove_dir_all(&s.root).expect("scratch root must be removable");
+}

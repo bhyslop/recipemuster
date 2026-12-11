@@ -4,17 +4,26 @@
 //
 // Author: Brad Hyslop <bhyslop@scaleinvariant.org>
 //
-// RBVTCD — docimasy's narthex gate (RBSHD step 1): the freshness predicate
-// admits an empty narthex and this cut's own preview and nothing else, and the
-// not-fresh refusal carries the procedure's narthex steps in the palaestra
-// alone — the console recreate sentence naming the practice narthex and the
-// read proving it empty — while the agora's refusal carries none of them. The
-// expected lines are the procedure's own, spelled here as the independent
-// oracle.
+// RBVTCD — docimasy's narthex gate (RBSHD step 1) and the split of every
+// printed command. The freshness predicate admits an empty narthex and the
+// refs this cut's own reading leaves — its preview, its base and its pull
+// request — and refuses an earlier cut's branch or pull request head and any
+// other ref. The not-fresh refusal carries the procedure's narthex steps in
+// the palaestra alone — the console recreate sentence naming the practice
+// narthex and the read proving it empty — while the agora's refusal carries
+// none of them. Every printed command splits into lines of at most 72
+// characters that the shell reads back as the command unsplit. The expected
+// lines are the procedure's own, spelled here as the independent oracle.
+
+use std::path::Path;
 
 use crate::rbvccd_docimasy::{
     zrbvccd_narthex_fresh,
     zrbvccd_narthex_refusal, //
+};
+use crate::rbvcel_log::{
+    rbvcel_command_block,
+    RBVCEL_COMMAND_WIDTH, //
 };
 use crate::rbvcew_world::rbvcew_World;
 use crate::rbvcex_expede::RBVCEX_REGULUS_BRANCH;
@@ -50,31 +59,203 @@ fn zrbvtcd_regulus_ref() -> String {
     )
 }
 
-/// An empty narthex and this cut's own preview are fresh; a prior cut, a
-/// second ref and another branch are not.
+/// A printed block read back as the shell reads it: each backslash-newline
+/// removed, and the whitespace left between words closed to one space. Shared
+/// with the essai's hurdles, whose seed steps print split.
+pub(crate) fn zrbvtcd_unsplit(block: &str) -> String {
+    block
+        .replace("\\\n", "")
+        .split_whitespace()
+        .collect::<Vec<_>>()
+        .join(" ")
+}
+
+/// Every line of a printed block stands within the width, indent counted.
+pub(crate) fn zrbvtcd_assert_narrow(block: &str) {
+    for line in block.lines() {
+        assert!(
+            line.chars().count() <= RBVCEL_COMMAND_WIDTH,
+            "a printed line is wider than {}: '{}'",
+            RBVCEL_COMMAND_WIDTH,
+            line, //
+        );
+    }
+}
+
+const ZRBVTCD_BASE: &str = "3333333333333333333333333333333333333333";
+
+fn zrbvtcd_pull(number: u32, leaf: &str) -> String {
+    format!(
+        "refs/pull/{}/{}",
+        number,
+        leaf, //
+    )
+}
+
+/// An empty narthex, this cut's own preview, its base and its pull request,
+/// merged or not, are fresh.
 #[test]
-fn rbvtcd_narthex_freshness_admits_empty_and_own_preview_only() {
+fn rbvtcd_narthex_freshness_admits_this_cuts_reading() {
     let own = zrbvtcd_regulus_ref();
-    assert!(zrbvccd_narthex_fresh(&[], ZRBVTCD_TIP));
+    let base = Some(ZRBVTCD_BASE);
+    let main = "refs/heads/main";
+    assert!(zrbvccd_narthex_fresh(&[], ZRBVTCD_TIP, base));
     assert!(zrbvccd_narthex_fresh(
         &[zrbvtcd_ref(ZRBVTCD_TIP, &own)],
-        ZRBVTCD_TIP
+        ZRBVTCD_TIP,
+        base
     ));
+    assert!(zrbvccd_narthex_fresh(
+        &[
+            zrbvtcd_ref(ZRBVTCD_BASE, main),
+            zrbvtcd_ref(ZRBVTCD_TIP, &own)
+        ],
+        ZRBVTCD_TIP,
+        base
+    ));
+    assert!(zrbvccd_narthex_fresh(
+        &[
+            zrbvtcd_ref(ZRBVTCD_BASE, main),
+            zrbvtcd_ref(ZRBVTCD_TIP, &own),
+            zrbvtcd_ref(ZRBVTCD_TIP, &zrbvtcd_pull(1, "head")),
+            zrbvtcd_ref(ZRBVTCD_OTHER, &zrbvtcd_pull(1, "merge")),
+        ],
+        ZRBVTCD_TIP,
+        base
+    ));
+    // Merged: main stands at the merge commit, beside the pull head at the tip.
+    assert!(zrbvccd_narthex_fresh(
+        &[
+            zrbvtcd_ref(ZRBVTCD_OTHER, main),
+            zrbvtcd_ref(ZRBVTCD_TIP, &own),
+            zrbvtcd_ref(ZRBVTCD_TIP, &zrbvtcd_pull(7, "head")),
+        ],
+        ZRBVTCD_TIP,
+        base
+    ));
+}
+
+/// An earlier cut's branch, an earlier cut's pull request head, a main away
+/// from the base with no pull head at the tip, and any other ref refuse.
+#[test]
+fn rbvtcd_narthex_freshness_refuses_an_earlier_cut() {
+    let own = zrbvtcd_regulus_ref();
+    let base = Some(ZRBVTCD_BASE);
+    let main = "refs/heads/main";
+    // An earlier cut's branch.
     assert!(!zrbvccd_narthex_fresh(
         &[zrbvtcd_ref(ZRBVTCD_OTHER, &own)],
-        ZRBVTCD_TIP
+        ZRBVTCD_TIP,
+        base
     ));
-    assert!(!zrbvccd_narthex_fresh(
-        &[zrbvtcd_ref(ZRBVTCD_TIP, "refs/heads/main")],
-        ZRBVTCD_TIP
-    ));
+    // An earlier cut's pull request head, beside this cut's own preview.
     assert!(!zrbvccd_narthex_fresh(
         &[
+            zrbvtcd_ref(ZRBVTCD_BASE, main),
             zrbvtcd_ref(ZRBVTCD_TIP, &own),
-            zrbvtcd_ref(ZRBVTCD_TIP, "refs/heads/main")
+            zrbvtcd_ref(ZRBVTCD_OTHER, &zrbvtcd_pull(1, "head")),
         ],
-        ZRBVTCD_TIP
+        ZRBVTCD_TIP,
+        base
     ));
+    // An earlier cut's merged reading: main moved, its pull head elsewhere.
+    assert!(!zrbvccd_narthex_fresh(
+        &[
+            zrbvtcd_ref(ZRBVTCD_TIP, main),
+            zrbvtcd_ref(ZRBVTCD_OTHER, &zrbvtcd_pull(1, "head")),
+        ],
+        ZRBVTCD_TIP,
+        base
+    ));
+    // Main away from the base with no pull head at the tip.
+    assert!(!zrbvccd_narthex_fresh(
+        &[
+            zrbvtcd_ref(ZRBVTCD_TIP, main),
+            zrbvtcd_ref(ZRBVTCD_TIP, &own)
+        ],
+        ZRBVTCD_TIP,
+        base
+    ));
+    // A root regulus has no base for main to stand at.
+    assert!(!zrbvccd_narthex_fresh(
+        &[zrbvtcd_ref(ZRBVTCD_BASE, main)],
+        ZRBVTCD_TIP,
+        None
+    ));
+    // Any other ref.
+    for stray in [
+        "refs/heads/other",
+        "refs/tags/v1",
+        "refs/pull/x/head",
+        "refs/pull//merge",
+    ] {
+        assert!(
+            !zrbvccd_narthex_fresh(
+                &[
+                    zrbvtcd_ref(ZRBVTCD_TIP, &own),
+                    zrbvtcd_ref(ZRBVTCD_TIP, stray)
+                ],
+                ZRBVTCD_TIP,
+                base
+            ),
+            "a stray '{}' must refuse",
+            stray, //
+        );
+    }
+}
+
+/// A printed command splits into lines no wider than the width, between words
+/// and inside a word too long for a line, and the shell reads the block back
+/// as the words unsplit, each its own argument.
+#[test]
+fn rbvtcd_printed_command_splits_within_the_width_and_reads_back_whole() {
+    let long_path = format!(
+        "/home/somebody/{}/practice-cut/candidate",
+        "a-practice-home-of-some-length-".repeat(4), //
+    );
+    let refspec = format!(
+        "{}:refs/heads/main",
+        ZRBVTCD_BASE, //
+    );
+    let cases: Vec<Vec<&str>> = vec![
+        vec!["git", "ls-remote"],
+        vec![
+            "git",
+            "-C",
+            &long_path,
+            "push",
+            "git@github.com:bhyslop/recipebottle-picadero-practice.git",
+            &refspec,
+        ],
+        vec![
+            "git",
+            "push",
+            "git@github.com:bhyslop/recipebottle-grandstand-practice.git",
+            "main:POSTULANT_LOCAL",
+        ],
+    ];
+    for words in &cases {
+        let block = rbvcel_command_block(words);
+        zrbvtcd_assert_narrow(&block);
+        assert_eq!(zrbvtcd_unsplit(&block), words.join(" "));
+        let script = format!(
+            "printf '%s\\n' {}",
+            block.trim_start(), //
+        );
+        let out = crate::rbvcer_run::rbvcer_capture(
+            "bash",
+            &["-c", &script],
+            Path::new(env!("CARGO_MANIFEST_DIR")),
+        );
+        assert_eq!(out.code, 0, "bash refused the block:\n{}", block);
+        let read: Vec<String> = out.stdout.lines().map(|l| l.to_string()).collect();
+        assert_eq!(
+            read,
+            words.iter().map(|w| w.to_string()).collect::<Vec<_>>(),
+            "the shell read the block apart from its words:\n{}",
+            block, //
+        );
+    }
 }
 
 /// The practice refusal names the narthex, its console sentence and the empty
@@ -90,12 +271,14 @@ fn rbvtcd_practice_refusal_prints_the_narthex_steps_and_agora_does_not() {
 
     let console = zrbvtcd_console();
     let practice = zrbvccd_narthex_refusal(&refs, rbvcew_World::Palaestra);
-    for needle in [
-        ZRBVTCD_NARTHEX_SLUG,
-        console.as_str(),
+    let read_back = zrbvtcd_unsplit(&practice);
+    assert!(
+        read_back.contains(ZRBVTCD_EMPTY_READ),
+        "the practice refusal lacks '{}':\n{}",
         ZRBVTCD_EMPTY_READ,
-        listing.as_str(),
-    ] {
+        practice, //
+    );
+    for needle in [ZRBVTCD_NARTHEX_SLUG, console.as_str(), listing.as_str()] {
         assert!(
             practice.contains(needle),
             "the practice refusal lacks '{}':\n{}",

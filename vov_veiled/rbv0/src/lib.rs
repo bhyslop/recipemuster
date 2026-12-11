@@ -56,3 +56,5 @@ mod rbvtes_seat;
 mod rbvtce_essai;
 #[cfg(test)]
 mod rbvtcd_docimasy;
+#[cfg(test)]
+mod rbvtco_ostend;
