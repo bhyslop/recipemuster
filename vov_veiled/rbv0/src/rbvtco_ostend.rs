@@ -162,7 +162,7 @@ fn zrbvtco_narthex(s: &zrbvtco_Scratch, merged: bool) -> PathBuf {
     );
     zrbvtco_git(
         &s.regulus,
-        &["push", "-q", &target, &zrbvtco_staging_refspec()],
+        &["push", "-q", &target, &zrbvcco_staging_refspec()],
         &s.global,
     );
     if merged {
