@@ -88,7 +88,15 @@ Run the practice doors from the seat and never from the maintainer repository: i
 
 ### <a id="PracticeOpening"></a>Opening a round
 
-At the GitHub console, by hand, delete the practice [narthex](#Narthex) `bhyslop/recipebottle-picadero-practice` and create it again, private and empty, with no README, ignore file or license, whenever a push has touched it since its last recreate: a round leaves its base, its preview and its merged pull request standing there, and [docimasy](#Docimasy) refuses a [narthex](#Narthex) holding an earlier cut.
+At the GitHub console, by hand, delete the practice [narthex](#Narthex) `bhyslop/recipebottle-picadero-practice` and create it again whenever a push has touched it since its last recreate: a round leaves its base, its preview and its merged pull request standing there, and [docimasy](#Docimasy) refuses a [narthex](#Narthex) holding an earlier cut.
+Delete it at the foot of its settings page:
+
+- `https://github.com/bhyslop/recipebottle-picadero-practice/settings`
+
+Then create it again, private and empty, with no README, ignore file or license, from this page, which fills in the owner, the name and Private; look that Private is selected before you create it:
+
+- `https://github.com/new?owner=bhyslop&name=recipebottle-picadero-practice&visibility=private`
+
 A [narthex](#Narthex) no push has touched since its last recreate needs no recreate.
 Either way, read it and confirm it is empty; the line prints nothing:
 
@@ -103,7 +111,14 @@ Read both repositories to decide:
 - `git ls-remote git@github.com:bhyslop/recipebottle-grandstand-practice.git`
 - `git ls-remote --heads git@github.com:scaleinv/recipebottle.git main POSTULANT_LOCAL`
 
-To recreate the stand-in, delete it at the console and create it again, private and empty, with no README, ignore file or license.
+To recreate the stand-in, delete it at the console, at the foot of its settings page:
+
+- `https://github.com/bhyslop/recipebottle-grandstand-practice/settings`
+
+Then create it again, private and empty, with no README, ignore file or license, from this page, which fills in the owner, the name and Private; look that Private is selected before you create it:
+
+- `https://github.com/new?owner=bhyslop&name=recipebottle-grandstand-practice&visibility=private`
+
 Then seed it from a fresh clone of real public main by two single-refspec pushes, main first and then `POSTULANT_LOCAL` at the same commit, so it carries the real repository's branches and the round practices the real-sized delta and the stale-branch delete.
 Type each line in order, editing only the first to give an absolute path for a new directory, and copy every other line as shown:
 
@@ -198,8 +213,7 @@ The commits [docimasy](#Docimasy) itself makes, marshal zero's and those of the 
 
 At the GitHub console, by hand:
 
-1. Delete the [narthex](#Narthex) repository `scaleinv/recipebottle-staging` and create it again, empty and private.
-   [Docimasy](#Docimasy) refuses a [narthex](#Narthex) holding an earlier cut.
+1. Delete the [narthex](#Narthex) repository `scaleinv/recipebottle-staging` at the foot of its settings page: `https://github.com/scaleinv/recipebottle-staging/settings` Then create it again, private and empty, with no README, ignore file or license, from this page, which fills in the owner, the name and Private; look that Private is selected before you create it: `https://github.com/new?owner=scaleinv&name=recipebottle-staging&visibility=private` [docimasy](#Docimasy) refuses a [narthex](#Narthex) holding an earlier cut.
 2. Delete the public repository's `POSTULANT_LOCAL` branch left by the previous release, so the staging push creates it fresh.
    The repository's branch ruleset refuses the delete: relax it at its editable page, `https://github.com/scaleinv/recipebottle/settings/rules/1880505`, delete the branch, and restore the ruleset at once.
 3. List the billing links again with `tt/rbw-db.PayorListsBillingLinks.sh`, and remove any depot no longer needed.
@@ -282,8 +296,7 @@ Launch the confirmation introit by hand, with you at the keyboard, and commit it
    A reading that finds each id present has not proven a link lands: among the links you open by hand, open one to an anchor written with a capital, such as `#Provenance`, and see that the page moves to it.
 2. Spot-check the repository front page and the github.io render.
 3. Delete the public `POSTULANT_LOCAL` branch: the branch ruleset refuses the delete, so relax it at `https://github.com/scaleinv/recipebottle/settings/rules/1880505`, delete the branch, and restore the ruleset at once.
-   Then delete the [narthex](#Narthex) repository.
-   An agent beside you may read both repositories to confirm the deletes.
+   Then delete the [narthex](#Narthex) repository at the foot of its settings page: `https://github.com/scaleinv/recipebottle-staging/settings` An agent beside you may read both repositories to confirm the deletes.
 4. Check that every introit findings memo is committed, including any inside a dated `rbthdr_temenos_«date»` or `palaestra_temenos_«date»` directory or a moved-aside sibling of one in `../../infield-introit`; then delete those directories, and every `rbthdr_*` directory beside the maintainer repository.
    The listings of `../../infield-introit` are yours to take, since that directory stands outside an agent's ground.
 5. Record the release in `RBSPH-ProjectHistory.adoc`, the project's history; this procedure carries no dated record.
