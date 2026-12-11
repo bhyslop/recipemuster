@@ -467,9 +467,10 @@ pub(crate) fn zrbvcce_standin_verdict(
 }
 
 /// The stand-in's recreate and seed steps, exactly as the procedure's "Opening
-/// a round" renders them: the console sentence, the six seed lines in order,
-/// and the closing re-read, each line split as every printed command is
-/// (rbvcel_command_block). Pure.
+/// a round" renders them: the console sentences, each followed by its link
+/// whole on a line of its own (the settings page that deletes, then the form
+/// that creates), the six seed lines in order, and the closing re-read, each
+/// command line split as every printed command is (rbvcel_command_block). Pure.
 pub(crate) fn zrbvcce_standin_steps(standin_url: &str, seed_url: &str) -> String {
     let main = RBVCCE_MAIN_BRANCH;
     let branch = rbvcex_expede::RBVCEX_REGULUS_BRANCH;
@@ -496,9 +497,12 @@ pub(crate) fn zrbvcce_standin_steps(standin_url: &str, seed_url: &str) -> String
     let block = rbvcel_log::rbvcel_command_block;
     [
         format!(
-            "Recreate the stand-in (RELEASE.md \"Opening a round\"). At the GitHub console, by hand, delete the stand-in {} and create it again, private and empty, with no README, ignore file or license.",
+            "Recreate the stand-in (RELEASE.md \"Opening a round\"). At the GitHub console, by hand, delete the stand-in {} at the foot of its settings page:",
             rbvcep_repo::rbvcep_github_slug(standin_url), //
         ),
+        rbvcep_repo::rbvcep_github_settings_link(standin_url),
+        "Then create it again, private and empty, with no README, ignore file or license, from this page, which fills in the owner, the name and Private; look that Private is selected before you create it:".to_string(),
+        rbvcep_repo::rbvcep_github_new_link(standin_url),
         format!(
             "Then seed it from a fresh clone of real public main by two single-refspec pushes, {} first and then {} at the same commit. Type each line in order, editing only the first to give an absolute path for a new directory, and copy every other line as shown:",
             main,
