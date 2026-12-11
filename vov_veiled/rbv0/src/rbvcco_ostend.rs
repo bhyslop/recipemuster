@@ -484,8 +484,12 @@ fn zrbvcco_close(world: rbvcew_world::rbvcew_World, bundle: &rbvcew_world::rbvce
     match world {
         rbvcew_world::rbvcew_World::Agora => {
             rbvcel_log::rbvcel_line(&format!(
-                "  - delete the private {} repository",
-                rbvgeb_breviary::RBVGEB_NARTHEX_BASE, //
+                "  - delete the private {} repository {} at the foot of its settings page:",
+                rbvgeb_breviary::RBVGEB_NARTHEX_BASE,
+                rbvcep_repo::rbvcep_github_slug(bundle.narthex_url), //
+            ));
+            rbvcel_log::rbvcel_raw(&rbvcep_repo::rbvcep_github_settings_link(
+                bundle.narthex_url,
             ));
         }
         rbvcew_world::rbvcew_World::Palaestra => {

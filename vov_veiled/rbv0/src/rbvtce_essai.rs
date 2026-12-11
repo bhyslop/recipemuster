@@ -36,12 +36,21 @@ use crate::rbvcew_world::{
 use crate::rbvcex_expede::rbvcex_text_verdict;
 use crate::rbvcex_expede::RBVCEX_REGULUS_BRANCH;
 use crate::rbvtcd_docimasy::{
+    zrbvtcd_assert_console_lines,
     zrbvtcd_assert_narrow,
     zrbvtcd_unsplit, //
 };
 
 /// The procedure's console sentence names the stand-in by this owner/name.
 const ZRBVTCE_STANDIN_SLUG: &str = "bhyslop/recipebottle-grandstand-practice";
+
+/// The stand-in's settings page, whose foot carries the delete.
+const ZRBVTCE_STANDIN_SETTINGS: &str =
+    "https://github.com/bhyslop/recipebottle-grandstand-practice/settings";
+
+/// The stand-in's new-repository form, owner, name and private filled.
+const ZRBVTCE_STANDIN_NEW: &str =
+    "https://github.com/new?owner=bhyslop&name=recipebottle-grandstand-practice&visibility=private";
 
 /// The six seed lines, in order, exactly as the procedure renders them.
 const ZRBVTCE_SEED_LINES: [&str; 6] = [
@@ -203,14 +212,22 @@ fn zrbvtce_verdict(
 /// A refusal carries the console sentence naming the stand-in, the six seed
 /// lines in order, and the closing re-read after them.
 fn zrbvtce_assert_steps(case: &str, refusal: &str) {
+    let console = format!(
+        "At the GitHub console, by hand, delete the stand-in {} at the foot of its settings page:",
+        ZRBVTCE_STANDIN_SLUG, //
+    );
     assert!(
-        refusal.contains(&format!(
-            "At the GitHub console, by hand, delete the stand-in {} and create it again, private and empty, with no README, ignore file or license.",
-            ZRBVTCE_STANDIN_SLUG, //
-        )),
+        refusal.contains(&console),
         "{}: the refusal lacks the console sentence:\n{}",
         case,
         refusal, //
+    );
+    zrbvtcd_assert_console_lines(
+        case,
+        refusal,
+        &console,
+        ZRBVTCE_STANDIN_SETTINGS,
+        ZRBVTCE_STANDIN_NEW, //
     );
     for line in refusal.lines() {
         if line.starts_with(' ') || line.ends_with('\\') {

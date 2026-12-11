@@ -216,7 +216,8 @@ pub(crate) fn zrbvccd_narthex_fresh(
 
 /// The not-fresh refusal, pure: the ref listing in both worlds, and in the
 /// palaestra alone the procedure's narthex steps beside it — the console
-/// recreate and the read proving the recreated narthex empty (RELEASE.md
+/// recreate, its delete and create links each whole on a line of its own, and
+/// the read proving the recreated narthex empty (RELEASE.md
 /// "Opening a round"). The practice narthex is recreated before every round,
 /// so this is where the reset is owed.
 pub(crate) fn zrbvccd_narthex_refusal(
@@ -235,11 +236,13 @@ pub(crate) fn zrbvccd_narthex_refusal(
         rbvcew_world::rbvcew_World::Palaestra => {
             let narthex_url = rbvcew_world::rbvcew_bundle(world).narthex_url;
             format!(
-                "{}\n\nRecreate the practice {} (RELEASE.md \"Opening a round\"). At the GitHub console, by hand, delete the practice {} {} and create it again, private and empty, with no README, ignore file or license.\nThen read it and confirm it is empty — this line prints nothing:\n{}\nThen run {} again.",
+                "{}\n\nRecreate the practice {} (RELEASE.md \"Opening a round\"). At the GitHub console, by hand, delete the practice {} {} at the foot of its settings page:\n{}\nThen create it again, private and empty, with no README, ignore file or license, from this page, which fills in the owner, the name and Private; look that Private is selected before you create it:\n{}\nThen read it and confirm it is empty — this line prints nothing:\n{}\nThen run {} again.",
                 listing,
                 rbvgeb_breviary::RBVGEB_NARTHEX_BASE,
                 rbvgeb_breviary::RBVGEB_NARTHEX_BASE,
                 rbvcep_repo::rbvcep_github_slug(narthex_url),
+                rbvcep_repo::rbvcep_github_settings_link(narthex_url),
+                rbvcep_repo::rbvcep_github_new_link(narthex_url),
                 rbvcel_log::rbvcel_command_block(&["git", "ls-remote", narthex_url]),
                 rbvgeb_breviary::RBVGEB_DOCIMASY_BASE, //
             )

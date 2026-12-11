@@ -31,14 +31,54 @@ use crate::rbvcex_expede::RBVCEX_REGULUS_BRANCH;
 /// The practice narthex, as the console shows it.
 const ZRBVTCD_NARTHEX_SLUG: &str = "bhyslop/recipebottle-picadero-practice";
 
-/// The console recreate sentence the procedure gives the practice narthex,
+/// The console delete sentence the procedure gives the practice narthex,
 /// the governed word cited rather than spelled.
 fn zrbvtcd_console() -> String {
     format!(
-        "At the GitHub console, by hand, delete the practice {} {} and create it again, private and empty, with no README, ignore file or license.",
+        "At the GitHub console, by hand, delete the practice {} {} at the foot of its settings page:",
         crate::rbvgeb_breviary::RBVGEB_NARTHEX_BASE,
         ZRBVTCD_NARTHEX_SLUG, //
     )
+}
+
+/// The console create sentence that follows the delete link, the same words
+/// in the essai's stand-in steps.
+const ZRBVTCD_CREATE_SENTENCE: &str = "Then create it again, private and empty, with no README, ignore file or license, from this page, which fills in the owner, the name and Private; look that Private is selected before you create it:";
+
+/// The practice narthex's settings page, whose foot carries the delete.
+const ZRBVTCD_NARTHEX_SETTINGS: &str =
+    "https://github.com/bhyslop/recipebottle-picadero-practice/settings";
+
+/// The practice narthex's new-repository form, owner, name and private filled.
+const ZRBVTCD_NARTHEX_NEW: &str =
+    "https://github.com/new?owner=bhyslop&name=recipebottle-picadero-practice&visibility=private";
+
+/// The console steps' lines in order: the delete sentence, its link alone on a
+/// line at the first column, the create sentence and its link the same way.
+pub(crate) fn zrbvtcd_assert_console_lines(
+    case: &str,
+    text: &str,
+    delete: &str,
+    settings: &str,
+    new: &str,
+) {
+    let lines: Vec<&str> = text.lines().collect();
+    let at = lines
+        .iter()
+        .position(|l| l.ends_with(delete))
+        .unwrap_or_else(|| panic!("{}: no line ends on '{}':\n{}", case, delete, text));
+    let expected = [settings, ZRBVTCD_CREATE_SENTENCE, new];
+    for (i, want) in expected.iter().enumerate() {
+        assert_eq!(
+            lines.get(at + 1 + i).copied(),
+            Some(*want),
+            "{}: line {} after the delete sentence is not '{}':\n{}",
+            case,
+            i + 1,
+            want,
+            text, //
+        );
+    }
 }
 
 /// The read proving the recreated narthex empty.
@@ -286,6 +326,13 @@ fn rbvtcd_practice_refusal_prints_the_narthex_steps_and_agora_does_not() {
             practice, //
         );
     }
+    zrbvtcd_assert_console_lines(
+        "practice refusal",
+        &practice,
+        &console,
+        ZRBVTCD_NARTHEX_SETTINGS,
+        ZRBVTCD_NARTHEX_NEW, //
+    );
 
     let agora = zrbvccd_narthex_refusal(&refs, rbvcew_World::Agora);
     assert!(
@@ -293,7 +340,12 @@ fn rbvtcd_practice_refusal_prints_the_narthex_steps_and_agora_does_not() {
         "the real-world refusal lost its ref listing:\n{}",
         agora, //
     );
-    for needle in [ZRBVTCD_NARTHEX_SLUG, console.as_str(), ZRBVTCD_EMPTY_READ] {
+    for needle in [
+        ZRBVTCD_NARTHEX_SLUG,
+        console.as_str(),
+        ZRBVTCD_EMPTY_READ,
+        "https://github.com/", //
+    ] {
         assert!(
             !agora.contains(needle),
             "the real-world refusal carries '{}':\n{}",
