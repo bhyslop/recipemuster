@@ -533,8 +533,8 @@ fn zrbtdrz_deliver_clone(dir: &Path, clone: &Path, label: &str) -> Result<(), St
          source '{buh}'\n\
          source '{bubc}'\n\
          source '{buv}'\n\
-         source '{rbk}/rbcc_constants.sh'\n\
-         source '{rbk}/rblm_proscription.sh'\n\
+         source '{rbk}/rbc0/rbcc_constants.sh'\n\
+         source '{rbk}/rbl0/rblm_proscription.sh'\n\
          zbuh_kindle\n\
          zbuv_kindle\n\
          zrblm_kindle\n\
@@ -940,13 +940,13 @@ fn zrbtdrz_read_planted(
          source '{bubc}'\n\
          source '{buv}'\n\
          source '{burd}'\n\
-         source '{rbk}/rbcc_constants.sh'\n\
-         source '{rbk}/rbgc_constants.sh'\n\
-         source '{rbk}/rbgo_oauth.sh'\n\
-         source '{rbk}/rbuh_http.sh'\n\
-         source '{rbk}/rbge_rest.sh'\n\
-         source '{rbk}/rbgi_iam.sh'\n\
-         source '{rbk}/rbgp_payor.sh'\n\
+         source '{rbk}/rbc0/rbcc_constants.sh'\n\
+         source '{rbk}/rbg0/rbgc_constants.sh'\n\
+         source '{rbk}/rbg0/rbgo_oauth.sh'\n\
+         source '{rbk}/rbu0/rbuh_http.sh'\n\
+         source '{rbk}/rbg0/rbge_rest.sh'\n\
+         source '{rbk}/rbg0/rbgi_iam.sh'\n\
+         source '{rbk}/rbg0/rbgp_payor.sh'\n\
          zbuv_kindle\n\
          zburd_kindle\n\
          RBRD_GCP_REGION='zqregion'\n\

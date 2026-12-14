@@ -421,7 +421,7 @@ pub(crate) const ZRBTCHX_SHAPES: &[zrbtchx_Shape] = &[
 // ── README anchor check ─────────────────────────────────────
 
 /// Repo-relative source of the linked-term anchors the handbook yelps point at.
-pub(crate) const ZRBTCHX_ANCHOR_SOURCE: &str = "Tools/rbk/rbyc_common.sh";
+pub(crate) const ZRBTCHX_ANCHOR_SOURCE: &str = "Tools/rbk/rby0/rbyc_common.sh";
 
 /// Repo-relative document that must define every anchor pointed at. It is also
 /// the second consumer: its own internal cross-references must land on its own

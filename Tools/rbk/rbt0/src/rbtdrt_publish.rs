@@ -182,8 +182,8 @@ fn zrbtdrt_judged_paths(root: &Path, dir: &Path) -> Result<zrbtdrt_Judged, Strin
     let script = format!(
         "set -euo pipefail\n\
          source '{buv}'\n\
-         source '{rbk}/rbcc_constants.sh'\n\
-         source '{rbk}/rblm_proscription.sh'\n\
+         source '{rbk}/rbc0/rbcc_constants.sh'\n\
+         source '{rbk}/rbl0/rblm_proscription.sh'\n\
          zbuv_kindle\n\
          zrblm_kindle\n\
          echo '{mark_proscription}'\n\
@@ -295,8 +295,8 @@ fn zrbtdrt_lustrated_root(root: &Path, dir: &Path) -> Result<(PathBuf, zrbtdrt_J
          source '{buh}'\n\
          source '{bubc}'\n\
          source '{buv}'\n\
-         source '{rbk}/rbcc_constants.sh'\n\
-         source '{rbk}/rblm_proscription.sh'\n\
+         source '{rbk}/rbc0/rbcc_constants.sh'\n\
+         source '{rbk}/rbl0/rblm_proscription.sh'\n\
          zbuh_kindle\n\
          zbuv_kindle\n\
          zrblm_kindle\n\
@@ -471,13 +471,13 @@ fn zrbtdrt_payor_kindled(root: &Path, temp: &Path) -> String {
          source '{bubc}'\n\
          source '{buv}'\n\
          source '{burd}'\n\
-         source '{rbk}/rbcc_constants.sh'\n\
-         source '{rbk}/rbgc_constants.sh'\n\
-         source '{rbk}/rbgo_oauth.sh'\n\
-         source '{rbk}/rbuh_http.sh'\n\
-         source '{rbk}/rbge_rest.sh'\n\
-         source '{rbk}/rbgi_iam.sh'\n\
-         source '{rbk}/rbgp_payor.sh'\n\
+         source '{rbk}/rbc0/rbcc_constants.sh'\n\
+         source '{rbk}/rbg0/rbgc_constants.sh'\n\
+         source '{rbk}/rbg0/rbgo_oauth.sh'\n\
+         source '{rbk}/rbu0/rbuh_http.sh'\n\
+         source '{rbk}/rbg0/rbge_rest.sh'\n\
+         source '{rbk}/rbg0/rbgi_iam.sh'\n\
+         source '{rbk}/rbg0/rbgp_payor.sh'\n\
          zbuv_kindle\n\
          zburd_kindle\n\
          RBRD_GCP_REGION='zqregion'\n\
@@ -1649,7 +1649,7 @@ const ZRBTDRT_FRONT_FEIGN: &str = "MarshalFeigns";
 
 /// The clone's own constants module, the one declaration of the probe branch,
 /// and the bash child that prints it.
-const ZRBTDRT_CONSTANTS_MODULE: &str = "Tools/rbk/rbcc_constants.sh";
+const ZRBTDRT_CONSTANTS_MODULE: &str = "Tools/rbk/rbc0/rbcc_constants.sh";
 const ZRBTDRT_PROBE_READ: &str = r#"source "$1" && printf '%s\n' "${RBCC_probe_branch}""#;
 
 /// Each rule's message, asserted beside the gate's code. Mirror: rblm_cli.sh,

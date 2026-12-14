@@ -90,7 +90,7 @@ const RBTCHF_BUYM_YELP: &str = "Tools/buk/buym_yelp.sh";
 const RBTCHF_BUBC_CONSTANTS: &str = "Tools/buk/bubc_constants.sh";
 const RBTCHF_BURD_REGIME: &str = "Tools/buk/burd_regime.sh";
 const RBTDRF_BURD_FILE_KEY: &str = "BURD_BURD_FILE";
-const RBTCHF_RBLDS_SPINE: &str = "Tools/rbk/rblds_spine.sh";
+const RBTCHF_RBLDS_SPINE: &str = "Tools/rbk/rbl0/rblds_spine.sh";
 
 // ── Helpers ──────────────────────────────────────────────────
 
@@ -1199,11 +1199,11 @@ fn rbtchf_rv_rbrv_all_vessels(dir: &Path) -> rbtcee_Verdict {
     let script = format!(
         "set -euo pipefail\n\
          {}\
-         source '{}/rbcc_constants.sh'\n\
-         source '{}/rbgc_constants.sh'\n\
-         source '{}/rbrr_regime.sh'\n\
-         source '{}/rbrd_regime.sh'\n\
-         source '{}/rbdc_derived.sh'\n\
+         source '{}/rbc0/rbcc_constants.sh'\n\
+         source '{}/rbg0/rbgc_constants.sh'\n\
+         source '{}/rbr0/rbrr_regime.sh'\n\
+         source '{}/rbr0/rbrd_regime.sh'\n\
+         source '{}/rbd0/rbdc_derived.sh'\n\
          zbuv_kindle\nzrbcc_kindle\n\
          source \"${{PWD}}/{moorings}/rbrr.env\"\n\
          source \"${{PWD}}/{moorings}/rbrd.env\"\n\
@@ -1471,11 +1471,11 @@ fn rbtchf_rs_rbrr_nonempty_prefix(dir: &Path) -> rbtcee_Verdict {
     let script = format!(
         "set -euo pipefail\n\
          {}\
-         source '{}/rbcc_constants.sh'\n\
-         source '{}/rbgc_constants.sh'\n\
-         source '{}/rbrr_regime.sh'\n\
-         source '{}/rbrd_regime.sh'\n\
-         source '{}/rbgl_layout.sh'\n\
+         source '{}/rbc0/rbcc_constants.sh'\n\
+         source '{}/rbg0/rbgc_constants.sh'\n\
+         source '{}/rbr0/rbrr_regime.sh'\n\
+         source '{}/rbr0/rbrd_regime.sh'\n\
+         source '{}/rbg0/rbgl_layout.sh'\n\
          zbuv_kindle\nzrbcc_kindle\nzrbgc_kindle\n\
          source \"${{PWD}}/{moorings}/rbrr.env\"\n\
          source \"${{PWD}}/{moorings}/rbrd.env\"\n\
@@ -1547,11 +1547,11 @@ fn rbtchf_rs_rbrv(dir: &Path) -> rbtcee_Verdict {
     let script = format!(
         "set -euo pipefail\n\
          {}\
-         source '{}/rbcc_constants.sh'\n\
-         source '{}/rbgc_constants.sh'\n\
-         source '{}/rbrr_regime.sh'\n\
-         source '{}/rbrd_regime.sh'\n\
-         source '{}/rbdc_derived.sh'\n\
+         source '{}/rbc0/rbcc_constants.sh'\n\
+         source '{}/rbg0/rbgc_constants.sh'\n\
+         source '{}/rbr0/rbrr_regime.sh'\n\
+         source '{}/rbr0/rbrd_regime.sh'\n\
+         source '{}/rbd0/rbdc_derived.sh'\n\
          zbuv_kindle\nzrbcc_kindle\n\
          source \"${{PWD}}/{moorings}/rbrr.env\"\n\
          source \"${{PWD}}/{moorings}/rbrd.env\"\n\
@@ -1942,11 +1942,11 @@ fn rbtchf_dh_all_vessels_pass(dir: &Path) -> rbtcee_Verdict {
     let resolve_script = format!(
         "set -euo pipefail\n\
          {}\
-         source '{}/rbcc_constants.sh'\n\
-         source '{}/rbgc_constants.sh'\n\
-         source '{}/rbrr_regime.sh'\n\
-         source '{}/rbrd_regime.sh'\n\
-         source '{}/rbdc_derived.sh'\n\
+         source '{}/rbc0/rbcc_constants.sh'\n\
+         source '{}/rbg0/rbgc_constants.sh'\n\
+         source '{}/rbr0/rbrr_regime.sh'\n\
+         source '{}/rbr0/rbrd_regime.sh'\n\
+         source '{}/rbd0/rbdc_derived.sh'\n\
          zbuv_kindle\nzrbcc_kindle\n\
          source \"${{PWD}}/{moorings}/rbrr.env\"\n\
          source \"${{PWD}}/{moorings}/rbrd.env\"\n\
@@ -2207,17 +2207,17 @@ fn rbtchf_rt_lapse_advisory(dir: &Path) -> rbtcee_Verdict {
          source '{bubc_p}'\n\
          source '{buv_p}'\n\
          source '{burd_p}'\n\
-         source '{rbk_p}/rbrr_regime.sh'\n\
-         source '{rbk_p}/rbrd_regime.sh'\n\
-         source '{rbk_p}/rbrf_regime.sh'\n\
-         source '{rbk_p}/rbrw_regime.sh'\n\
-         source '{rbk_p}/rbcc_constants.sh'\n\
-         source '{rbk_p}/rbgc_constants.sh'\n\
-         source '{rbk_p}/rbdc_derived.sh'\n\
-         source '{rbk_p}/rbgo_oauth.sh'\n\
-         source '{rbk_p}/rbuh_http.sh'\n\
-         source '{rbk_p}/rbau_auth.sh'\n\
-         source '{rbk_p}/rbfcb_host.sh'\n\
+         source '{rbk_p}/rbr0/rbrr_regime.sh'\n\
+         source '{rbk_p}/rbr0/rbrd_regime.sh'\n\
+         source '{rbk_p}/rbr0/rbrf_regime.sh'\n\
+         source '{rbk_p}/rbr0/rbrw_regime.sh'\n\
+         source '{rbk_p}/rbc0/rbcc_constants.sh'\n\
+         source '{rbk_p}/rbg0/rbgc_constants.sh'\n\
+         source '{rbk_p}/rbd0/rbdc_derived.sh'\n\
+         source '{rbk_p}/rbg0/rbgo_oauth.sh'\n\
+         source '{rbk_p}/rbu0/rbuh_http.sh'\n\
+         source '{rbk_p}/rba0/rbau_auth.sh'\n\
+         source '{rbk_p}/rbf0/rbfcb_host.sh'\n\
          zbuv_kindle\n\
          zburd_kindle\n\
          source \"${{PWD}}/{moorings}/rbrr.env\"\n\
@@ -2281,8 +2281,8 @@ fn rbtdrf_rt_don_recovery(dir: &Path) -> rbtcee_Verdict {
     let rbk_p = rbtcep_native_to_posix(&root.join(RBTCHF_RBK_ROOT));
     let script = format!("set -euo pipefail\nmock_root='{dir_p}'\nmock_rbk='{rbk_p}'\n",)
         + r#"
-source "${mock_rbk}/rbau_auth.sh"
-source "${mock_rbk}/rbgc_constants.sh"
+source "${mock_rbk}/rba0/rbau_auth.sh"
+source "${mock_rbk}/rbg0/rbgc_constants.sh"
 zrbgc_kindle
 zrbau_sentinel() { :; }
 zrbrf_sentinel() { :; }
@@ -2504,16 +2504,16 @@ fn rbtdrf_rt_don_refusal_words(dir: &Path) -> rbtcee_Verdict {
              source '{bubc_p}'\n\
              source '{buv_p}'\n\
              source '{burd_p}'\n\
-             source '{rbk_p}/rbrr_regime.sh'\n\
-             source '{rbk_p}/rbrd_regime.sh'\n\
-             source '{rbk_p}/rbrf_regime.sh'\n\
-             source '{rbk_p}/rbrw_regime.sh'\n\
-             source '{rbk_p}/rbcc_constants.sh'\n\
-             source '{rbk_p}/rbgc_constants.sh'\n\
-             source '{rbk_p}/rbdc_derived.sh'\n\
-             source '{rbk_p}/rbgo_oauth.sh'\n\
-             source '{rbk_p}/rbuh_http.sh'\n\
-             source '{rbk_p}/rbau_auth.sh'\n\
+             source '{rbk_p}/rbr0/rbrr_regime.sh'\n\
+             source '{rbk_p}/rbr0/rbrd_regime.sh'\n\
+             source '{rbk_p}/rbr0/rbrf_regime.sh'\n\
+             source '{rbk_p}/rbr0/rbrw_regime.sh'\n\
+             source '{rbk_p}/rbc0/rbcc_constants.sh'\n\
+             source '{rbk_p}/rbg0/rbgc_constants.sh'\n\
+             source '{rbk_p}/rbd0/rbdc_derived.sh'\n\
+             source '{rbk_p}/rbg0/rbgo_oauth.sh'\n\
+             source '{rbk_p}/rbu0/rbuh_http.sh'\n\
+             source '{rbk_p}/rba0/rbau_auth.sh'\n\
              zbuv_kindle\n\
              zburd_kindle\n\
              source \"${{PWD}}/{moorings}/rbrr.env\"\n\
@@ -2623,15 +2623,15 @@ fn rbtdrf_rt_vacant_reliquary_refusal(dir: &Path) -> rbtcee_Verdict {
          source '{bubc_p}'\n\
          source '{buv_p}'\n\
          source '{burd_p}'\n\
-         source '{rbk_p}/rbcc_constants.sh'\n\
-         source '{rbk_p}/rbgc_constants.sh'\n\
-         source '{rbk_p}/rbgd_depot.sh'\n\
-         source '{rbk_p}/rbrr_regime.sh'\n\
-         source '{rbk_p}/rbrd_regime.sh'\n\
-         source '{rbk_p}/rbdc_derived.sh'\n\
-         source '{rbk_p}/rbfc0_core.sh'\n\
+         source '{rbk_p}/rbc0/rbcc_constants.sh'\n\
+         source '{rbk_p}/rbg0/rbgc_constants.sh'\n\
+         source '{rbk_p}/rbg0/rbgd_depot.sh'\n\
+         source '{rbk_p}/rbr0/rbrr_regime.sh'\n\
+         source '{rbk_p}/rbr0/rbrd_regime.sh'\n\
+         source '{rbk_p}/rbd0/rbdc_derived.sh'\n\
+         source '{rbk_p}/rbf0/rbfc0_core.sh'\n\
          source '{buz_p}'\n\
-         source '{rbk_p}/rbz_zipper.sh'\n\
+         source '{rbk_p}/rbz0/rbz_zipper.sh'\n\
          zbuv_kindle\n\
          zburd_kindle\n\
          source \"${{PWD}}/{moorings}/rbrr.env\"\n\
@@ -2811,14 +2811,14 @@ fn rbtdrf_bx_builder_named(dir: &Path) -> rbtcee_Verdict {
          source '{bubc_p}'\n\
          source '{buv_p}'\n\
          source '{burd_p}'\n\
-         source '{rbk_p}/rbcc_constants.sh'\n\
-         source '{rbk_p}/rbgc_constants.sh'\n\
-         source '{rbk_p}/rbgl_layout.sh'\n\
-         source '{rbk_p}/rbgd_depot.sh'\n\
-         source '{rbk_p}/rbrr_regime.sh'\n\
-         source '{rbk_p}/rbrd_regime.sh'\n\
-         source '{rbk_p}/rbdc_derived.sh'\n\
-         source '{rbk_p}/rbfd0_director.sh'\n\
+         source '{rbk_p}/rbc0/rbcc_constants.sh'\n\
+         source '{rbk_p}/rbg0/rbgc_constants.sh'\n\
+         source '{rbk_p}/rbg0/rbgl_layout.sh'\n\
+         source '{rbk_p}/rbg0/rbgd_depot.sh'\n\
+         source '{rbk_p}/rbr0/rbrr_regime.sh'\n\
+         source '{rbk_p}/rbr0/rbrd_regime.sh'\n\
+         source '{rbk_p}/rbd0/rbdc_derived.sh'\n\
+         source '{rbk_p}/rbf0/rbfd0_director.sh'\n\
          zbuv_kindle\n\
          zburd_kindle\n\
          source \"${{PWD}}/{moorings}/rbrr.env\"\n\
@@ -3017,13 +3017,13 @@ fn rbtdrf_gm_run(
          source '{bubc_p}'\n\
          source '{buv_p}'\n\
          source '{burd_p}'\n\
-         source '{rbk_p}/rbcc_constants.sh'\n\
-         source '{rbk_p}/rbgc_constants.sh'\n\
-         source '{rbk_p}/rbgd_depot.sh'\n\
-         source '{rbk_p}/rbrr_regime.sh'\n\
-         source '{rbk_p}/rbrd_regime.sh'\n\
-         source '{rbk_p}/rbdc_derived.sh'\n\
-         source '{rbk_p}/rbfc0_core.sh'\n\
+         source '{rbk_p}/rbc0/rbcc_constants.sh'\n\
+         source '{rbk_p}/rbg0/rbgc_constants.sh'\n\
+         source '{rbk_p}/rbg0/rbgd_depot.sh'\n\
+         source '{rbk_p}/rbr0/rbrr_regime.sh'\n\
+         source '{rbk_p}/rbr0/rbrd_regime.sh'\n\
+         source '{rbk_p}/rbd0/rbdc_derived.sh'\n\
+         source '{rbk_p}/rbf0/rbfc0_core.sh'\n\
          zbuv_kindle\n\
          zburd_kindle\n\
          source \"${{PWD}}/{moorings}/rbrr.env\"\n\
@@ -3345,21 +3345,21 @@ fn zrbtchf_kc_run(dir: &Path, label: &str, edit_rel: &str, expect_stale: bool) -
          source '{buv_p}'\n\
          source '{burd_p}'\n\
          source '{buz_p}'\n\
-         source '{rbk_p}/rbrn_regime.sh'\n\
-         source '{rbk_p}/rbcc_constants.sh'\n\
-         source '{rbk_p}/rbrr_regime.sh'\n\
-         source '{rbk_p}/rbrd_regime.sh'\n\
-         source '{rbk_p}/rbrf_regime.sh'\n\
-         source '{rbk_p}/rbrw_regime.sh'\n\
-         source '{rbk_p}/rbdc_derived.sh'\n\
-         source '{rbk_p}/rbgc_constants.sh'\n\
-         source '{rbk_p}/rbgl_layout.sh'\n\
-         source '{rbk_p}/rbgd_depot.sh'\n\
-         source '{rbk_p}/rbgo_oauth.sh'\n\
-         source '{rbk_p}/rbuh_http.sh'\n\
-         source '{rbk_p}/rbau_auth.sh'\n\
-         source '{rbk_p}/rbob_bottle.sh'\n\
-         source '{rbk_p}/rbz_zipper.sh'\n\
+         source '{rbk_p}/rbr0/rbrn_regime.sh'\n\
+         source '{rbk_p}/rbc0/rbcc_constants.sh'\n\
+         source '{rbk_p}/rbr0/rbrr_regime.sh'\n\
+         source '{rbk_p}/rbr0/rbrd_regime.sh'\n\
+         source '{rbk_p}/rbr0/rbrf_regime.sh'\n\
+         source '{rbk_p}/rbr0/rbrw_regime.sh'\n\
+         source '{rbk_p}/rbd0/rbdc_derived.sh'\n\
+         source '{rbk_p}/rbg0/rbgc_constants.sh'\n\
+         source '{rbk_p}/rbg0/rbgl_layout.sh'\n\
+         source '{rbk_p}/rbg0/rbgd_depot.sh'\n\
+         source '{rbk_p}/rbg0/rbgo_oauth.sh'\n\
+         source '{rbk_p}/rbu0/rbuh_http.sh'\n\
+         source '{rbk_p}/rba0/rbau_auth.sh'\n\
+         source '{rbk_p}/rbo0/rbob_bottle.sh'\n\
+         source '{rbk_p}/rbz0/rbz_zipper.sh'\n\
          zbuv_kindle\n\
          zburd_kindle\n\
          zrbcc_kindle\n\

@@ -86,7 +86,7 @@ const RBVCEX_TEXT_CONTINUE: &str = "  ";
 /// The sterilize script, repo-relative. The cut runs THE REGULUS'S copy of
 /// this path, never the maintainer's — the perambulation is what guarantees
 /// the regulus has it (RBSHC: the one boundary deliberately not absorbed).
-const RBVCEX_STERILIZE_PATH: &str = "Tools/rbk/rblm_sterilize.sh";
+const RBVCEX_STERILIZE_PATH: &str = "Tools/rbk/rbl0/rblm_sterilize.sh";
 
 /// The scratch directory beneath the target dir — the archive tar and the
 /// sterilize subprocess's temp root land here, beside the clone and never

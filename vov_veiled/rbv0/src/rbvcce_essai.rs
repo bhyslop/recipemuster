@@ -68,7 +68,7 @@ const RBVCCE_FIX_DAMNATIO: &str = "damnatio";
 /// The regulus clone's own bash constants module, relative to its root: the one
 /// declaration of the throwaway probe branch's name, and the copy the feign door
 /// reads. The essai declares no second name.
-const RBVCCE_CONSTANTS_MODULE: &str = "Tools/rbk/rbcc_constants.sh";
+const RBVCCE_CONSTANTS_MODULE: &str = "Tools/rbk/rbc0/rbcc_constants.sh";
 
 /// The bash child that sources that module and prints the probe branch's name.
 const RBVCCE_PROBE_READ: &str = r#"source "$1" && printf '%s\n' "${RBCC_probe_branch}""#;

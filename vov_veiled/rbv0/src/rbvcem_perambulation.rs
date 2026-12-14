@@ -100,7 +100,7 @@ pub const RBVCEM_ROWS: &[(&str, rbvcem_Disposition)] = &[
     // service; it is withheld from every regulus meanwhile. (Its former
     // siblings — the bash perambulation and expede — died with the cut
     // absorption: the crate you are reading is their one home now.)
-    ("Tools/rbk/rblm_harbinger.sh", Withhold),
+    ("Tools/rbk/rbl0/rblm_harbinger.sh", Withhold),
     // THE WITHHELD KITS. Whole trees: the operator's own tooling, or projects
     // that share the repo but not the delivery. None is uniform by accident —
     // each is a tree the consumer has no seat for.

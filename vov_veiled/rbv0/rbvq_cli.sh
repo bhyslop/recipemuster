@@ -27,9 +27,9 @@ source "${BURD_BUK_DIR}/buym_yelp.sh"
 # locks, so the values are laid before it.
 
 zrbvq_rbrp_furnish() {
-  source "${ZRBVQ_RBK_DIR}/rbcc_constants.sh"
-  source "${ZRBVQ_RBK_DIR}/rbgc_constants.sh"
-  source "${ZRBVQ_RBK_DIR}/rbrp_regime.sh"
+  source "${ZRBVQ_RBK_DIR}/rbc0/rbcc_constants.sh"
+  source "${ZRBVQ_RBK_DIR}/rbg0/rbgc_constants.sh"
+  source "${ZRBVQ_RBK_DIR}/rbr0/rbrp_regime.sh"
   zrbcc_kindle
   zrbgc_kindle
   source "${RBCC_rbrp_file}"
@@ -40,8 +40,8 @@ zrbvq_rbrp_furnish() {
 }
 
 zrbvq_rbrw_furnish() {
-  source "${ZRBVQ_RBK_DIR}/rbcc_constants.sh"
-  source "${ZRBVQ_RBK_DIR}/rbrw_regime.sh"
+  source "${ZRBVQ_RBK_DIR}/rbc0/rbcc_constants.sh"
+  source "${ZRBVQ_RBK_DIR}/rbr0/rbrw_regime.sh"
   source "${RBCC_rbrw_file}"
   RBRW_WORKFORCE_POOL_ID="${RBRQ_WORKFORCE_POOL_ID}"
   RBRW_SESSION_DURATION="${RBRQ_SESSION_DURATION}"
@@ -51,8 +51,8 @@ zrbvq_rbrw_furnish() {
 }
 
 zrbvq_rbrd_furnish() {
-  source "${ZRBVQ_RBK_DIR}/rbcc_constants.sh"
-  source "${ZRBVQ_RBK_DIR}/rbrd_regime.sh"
+  source "${ZRBVQ_RBK_DIR}/rbc0/rbcc_constants.sh"
+  source "${ZRBVQ_RBK_DIR}/rbr0/rbrd_regime.sh"
   source "${RBCC_rbrd_file}"
   RBRD_CLOUD_PREFIX="${RBRQ_CLOUD_PREFIX}"
   RBRD_DEPOT_MONIKER="${ZRBVQ_DEPOT_MONIKER}"
@@ -64,8 +64,8 @@ zrbvq_rbrd_furnish() {
 # The federation regime's file is the active foedus's, found as its furnish finds it
 zrbvq_rbrf_furnish() {
   source "${BURD_BUK_DIR}/bug_git.sh"
-  source "${ZRBVQ_RBK_DIR}/rbcc_constants.sh"
-  source "${ZRBVQ_RBK_DIR}/rbrf_regime.sh"
+  source "${ZRBVQ_RBK_DIR}/rbc0/rbcc_constants.sh"
+  source "${ZRBVQ_RBK_DIR}/rbr0/rbrf_regime.sh"
   source "${RBCC_rbrr_file}"
   rbcc_source_active_rbrf_flint "${RBRR_ACTIVE_FOEDUS:-}"
   RBRF_PROVIDER_ID="${ZRBVQ_PROVIDER_ID}"
