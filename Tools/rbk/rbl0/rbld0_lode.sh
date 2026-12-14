@@ -55,7 +55,7 @@ zrbld0_kindle() {
 
   buc_log_args 'RBGJL ensconce step scripts (same Tools directory)'
   local z_self_dir="${BASH_SOURCE[0]%/*}"
-  readonly ZRBLD0_RBGJL_STEPS_DIR="${z_self_dir}/../rbgjl"
+  readonly ZRBLD0_RBGJL_STEPS_DIR="${z_self_dir}/../rbgjl0"
   test -d "${ZRBLD0_RBGJL_STEPS_DIR}" || buc_die_now "RBGJL steps directory not found: ${ZRBLD0_RBGJL_STEPS_DIR}"
 
   buc_log_args 'Define ensconce operation file prefix'

@@ -138,7 +138,7 @@ pub(crate) const ZRBTCHC_EXPORT_KIT_ROOT: &str = "rbk";
 /// compose by env file, never by the bottle door's environment, so the only
 /// entry is a foreign tool's home a cloud step script hands to gpg.
 pub(crate) const ZRBTCHC_EXPORT_ROSTER: &[(&str, &str)] = &[(
-    "Tools/rbk/rbgjs/rbgjs-gpg-verify-sums.sh",
+    "Tools/rbk/rbgjs0/rbgjs-gpg-verify-sums.sh",
     "GNUPGHOME", //
 )];
 
