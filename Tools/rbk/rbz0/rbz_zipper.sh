@@ -53,8 +53,8 @@ zrbz_kindle() {
   buz_enroll RBZ_CHECK_PAYOR             "rbw-ap"  "${z_mod}" "rbgv_check_payor"           ""        "Check the payor credential reaches Google Cloud (OAuth access probe)"
   buz_enroll RBZ_CHECK_AVOWAL       "rbw-aa"  "${z_mod}" "rbgv_check_avowal"     "param1"  "Check federated access — reuse a live sederunt against the RBRF trust, or refuse naming rbw-aN when none is live (optional arg: required runway seconds)"
   buz_enroll RBZ_CHECK_MANTLE            "rbw-am"  "${z_mod}" "rbgv_check_mantle"          "param1"  "Check mantle access as the freehold subject — avow, don the named mantle token (rbpa_governor|rbpa_director|rbpa_retriever), reach Artifact Registry, and write the attributed audit entry; or surface the access deficit"
-  buz_enroll RBZ_NOVATE_SEDERUNT          "rbw-aN"  "rbau_cli.sh" "rbau_novate_sederunt"       ""        "Novate the sederunt — open a fresh full-window sederunt, extinguishing any standing one (the one way to sign in, and the runway gate's named remedy)"
-  buz_enroll RBZ_ESPY_SEDERUNT            "rbw-as"  "rbau_cli.sh" "rbau_espy_sederunt"         ""        "Espy the sederunt — report whether one is live and how much runway remains, from the cache alone (read-only: never opens, never prompts, no network)"
+  buz_enroll RBZ_NOVATE_SEDERUNT          "rbw-aN"  "rba0/rbau_cli.sh" "rbau_novate_sederunt"       ""        "Novate the sederunt — open a fresh full-window sederunt, extinguishing any standing one (the one way to sign in, and the runway gate's named remedy)"
+  buz_enroll RBZ_ESPY_SEDERUNT            "rbw-as"  "rba0/rbau_cli.sh" "rbau_espy_sederunt"         ""        "Espy the sederunt — report whether one is live and how much runway remains, from the cache alone (read-only: never opens, never prompts, no network)"
 
   # Crucible — container runtime (rbw-c)
   buz_group RBZ__GROUP_CRUCIBLE   "rbw-c"   "Crucible — Container runtime"
@@ -182,7 +182,7 @@ zrbz_kindle() {
   buz_group RBZ__GROUP_FOUNDRY    "rbw-f"   "Foundry — Registry artifact lifecycle"
   z_mod="rbf0/rbfd0_cli.sh"
   buz_enroll RBZ_ORDAIN_HALLMARK        "rbw-fO"  "${z_mod}" "rbfdo_ordain"          "param1"  "Ordain hallmark: conjure, ${RBCG_VESSEL_MODE_ANNEX_BASE}, or graft based on vessel mode"
-  buz_enroll RBZ_KLUDGE_VESSEL          "rbw-fk"  "rbfk_cli.sh" "rbfk_kludge"       "param1"  "Kludge a vessel image locally for development"
+  buz_enroll RBZ_KLUDGE_VESSEL          "rbw-fk"  "rbf0/rbfk_cli.sh" "rbfk_kludge"       "param1"  "Kludge a vessel image locally for development"
   z_mod="rbf0/rbfl0_cli.sh"
   buz_enroll RBZ_ABJURE_HALLMARK        "rbw-fA"  "${z_mod}" "rbfld_abjure"          "param1"  "Abjure a hallmark (delete artifacts from GAR)"
   buz_enroll RBZ_TALLY_HALLMARKS        "rbw-ft"  "${z_mod}" "rbfln_tally"           ""  "Tally hallmarks by health state"
@@ -227,9 +227,9 @@ zrbz_kindle() {
 
   # Marshal — lifecycle (rbw-M)
   buz_group RBZ__GROUP_MARSHAL    "rbw-M"   "Marshal — Lifecycle"
-  buz_enroll RBZ_MARSHAL_ZERO           "rbw-MZ"  "rblm_cli.sh" "rblm_zero"      "param1"  "Zero regime to blank template (args: the intended tree's basename)"
-  buz_enroll RBZ_MARSHAL_FEIGN          "rbw-MF"  "rblm_cli.sh" "rblm_feign"     ""  "Feign a station on the probe branch — write shape-valid stand-ins over the lustrated site fields"
-  buz_enroll RBZ_MARSHAL_HARBINGER      "rbw-MH"  "rblm_cli.sh" "rblm_harbinger" ""  "Harbinger the cold-agent onboarding shakedown — stand up a guarded disposable clone of promoted public main and print the launch line and prompt"
+  buz_enroll RBZ_MARSHAL_ZERO           "rbw-MZ"  "rbl0/rblm_cli.sh" "rblm_zero"      "param1"  "Zero regime to blank template (args: the intended tree's basename)"
+  buz_enroll RBZ_MARSHAL_FEIGN          "rbw-MF"  "rbl0/rblm_cli.sh" "rblm_feign"     ""  "Feign a station on the probe branch — write shape-valid stand-ins over the lustrated site fields"
+  buz_enroll RBZ_MARSHAL_HARBINGER      "rbw-MH"  "rbl0/rblm_cli.sh" "rblm_harbinger" ""  "Harbinger the cold-agent onboarding shakedown — stand up a guarded disposable clone of promoted public main and print the launch line and prompt"
 
   # Nameplate — cross-nameplate operations (rbw-n)
   buz_group RBZ__GROUP_NAMEPLATE  "rbw-n"   "Nameplate — Cross-nameplate operations"
