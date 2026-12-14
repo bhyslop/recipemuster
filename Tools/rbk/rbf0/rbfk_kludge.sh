@@ -25,7 +25,7 @@ set -euo pipefail
 test -z "${ZRBFK_SOURCED:-}" || buc_die_now "Module rbfk multiply sourced - check sourcing hierarchy"
 ZRBFK_SOURCED=1
 
-source "${BASH_SOURCE[0]%/*}/rbcg_breviary.sh" || buc_die_now "Failed to source rbcg_breviary.sh"
+source "${BASH_SOURCE[0]%/*}/../rbcg_breviary.sh" || buc_die_now "Failed to source rbcg_breviary.sh"
 
 ######################################################################
 # Internal Functions (zrbfk_*)

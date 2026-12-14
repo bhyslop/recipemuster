@@ -41,7 +41,7 @@
 //
 //   SHAPELESS identity — a workforce pool id, a GCP project id, an org number —
 //   is an opaque token no form distinguishes from any other. No sweep can find
-//   it. The proscription (Tools/rbk/rblm_proscription.sh) declares every enrolled
+//   it. The proscription (Tools/rbk/rbl0/rblm_proscription.sh) declares every enrolled
 //   field site-scoped or common, and the value case asserts each site-scoped one
 //   sterile. That is the net for the declared leak, and the completeness case is
 //   what keeps the declaration honest: it reads the LIVE enrollment rolls, so a
@@ -777,16 +777,16 @@ fn zrbtchd_reach(
         "set -euo pipefail\n\
          export BURD_TEMP_DIR='{dir_p}'\n\
          source '{buv}'\n\
-         source '{rbk}/rbcc_constants.sh'\n\
-         source '{rbk}/rblm_proscription.sh'\n\
-         source '{rbk}/rbrr_regime.sh'\n\
-         source '{rbk}/rbrd_regime.sh'\n\
-         source '{rbk}/rbrp_regime.sh'\n\
-         source '{rbk}/rbrw_regime.sh'\n\
-         source '{rbk}/rbrf_regime.sh'\n\
-         source '{rbk}/rbro_regime.sh'\n\
-         source '{rbk}/rbrv_regime.sh'\n\
-         source '{rbk}/rbrn_regime.sh'\n\
+         source '{rbk}/rbc0/rbcc_constants.sh'\n\
+         source '{rbk}/rbl0/rblm_proscription.sh'\n\
+         source '{rbk}/rbr0/rbrr_regime.sh'\n\
+         source '{rbk}/rbr0/rbrd_regime.sh'\n\
+         source '{rbk}/rbr0/rbrp_regime.sh'\n\
+         source '{rbk}/rbr0/rbrw_regime.sh'\n\
+         source '{rbk}/rbr0/rbrf_regime.sh'\n\
+         source '{rbk}/rbr0/rbro_regime.sh'\n\
+         source '{rbk}/rbr0/rbrv_regime.sh'\n\
+         source '{rbk}/rbr0/rbrn_regime.sh'\n\
          zbuv_kindle\n\
          zrblm_kindle\n\
          echo '{mark_proscription}'\n\
@@ -1194,7 +1194,7 @@ fn rbtchd_proscription_complete(dir: &Path) -> rbtcee_Verdict {
 }
 
 /// The proscription's one home — the file a completeness finding points at.
-pub(crate) const ZRBTCHD_PROSCRIPTION_HOME: &str = "Tools/rbk/rblm_proscription.sh";
+pub(crate) const ZRBTCHD_PROSCRIPTION_HOME: &str = "Tools/rbk/rbl0/rblm_proscription.sh";
 
 // ── Cases and fixture ───────────────────────────────────────
 

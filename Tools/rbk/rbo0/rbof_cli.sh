@@ -32,13 +32,13 @@ zrbof_furnish() {
 
   local -r z_command="${1:-}"
 
-  local z_rbk_kit_dir="${BASH_SOURCE[0]%/*}"
+  local z_rbk_kit_dir="${BASH_SOURCE[0]%/*/*}"
 
   # Light core — sufficient for instate (a pure rbrr.env single-field rewrite)
   # and the foedus-resolution shared by both verbs.
   source "${BURD_BUK_DIR}/buf_fact.sh" || buc_die_now "Failed to source buf_fact.sh"
-  source "${z_rbk_kit_dir}/rbcc_constants.sh" || buc_die_now "Failed to source rbcc_constants.sh"
-  source "${z_rbk_kit_dir}/rbof_foedus.sh" || buc_die_now "Failed to source rbof_foedus.sh"
+  source "${z_rbk_kit_dir}/rbc0/rbcc_constants.sh" || buc_die_now "Failed to source rbcc_constants.sh"
+  source "${z_rbk_kit_dir}/rbo0/rbof_foedus.sh" || buc_die_now "Failed to source rbof_foedus.sh"
 
   zrbcc_kindle
   zrbof_kindle
@@ -48,17 +48,17 @@ zrbof_furnish() {
       # descry and canvass read the org-level workforce-pool surface from the
       # Manor — the same payor-OAuth credential and IAM-REST stack affiance/jilt
       # use. instate needs none of this, so it is sourced/kindled only here.
-      source "${z_rbk_kit_dir}/rbgc_constants.sh" || buc_die_now "Failed to source rbgc_constants.sh"
-      source "${z_rbk_kit_dir}/rbrr_regime.sh" || buc_die_now "Failed to source rbrr_regime.sh"
-      source "${z_rbk_kit_dir}/rbrd_regime.sh" || buc_die_now "Failed to source rbrd_regime.sh"
-      source "${z_rbk_kit_dir}/rbdc_derived.sh" || buc_die_now "Failed to source rbdc_derived.sh"
-      source "${z_rbk_kit_dir}/rbrp_regime.sh" || buc_die_now "Failed to source rbrp_regime.sh"
-      source "${z_rbk_kit_dir}/rbgo_oauth.sh" || buc_die_now "Failed to source rbgo_oauth.sh"
-      source "${z_rbk_kit_dir}/rbuh_http.sh" || buc_die_now "Failed to source rbuh_http.sh"
-      source "${z_rbk_kit_dir}/rbge_rest.sh" || buc_die_now "Failed to source rbge_rest.sh"
-      source "${z_rbk_kit_dir}/rbgi_iam.sh" || buc_die_now "Failed to source rbgi_iam.sh"
-      source "${z_rbk_kit_dir}/rbau_auth.sh" || buc_die_now "Failed to source rbau_auth.sh"
-      source "${z_rbk_kit_dir}/rbgp_payor.sh" || buc_die_now "Failed to source rbgp_payor.sh"
+      source "${z_rbk_kit_dir}/rbg0/rbgc_constants.sh" || buc_die_now "Failed to source rbgc_constants.sh"
+      source "${z_rbk_kit_dir}/rbr0/rbrr_regime.sh" || buc_die_now "Failed to source rbrr_regime.sh"
+      source "${z_rbk_kit_dir}/rbr0/rbrd_regime.sh" || buc_die_now "Failed to source rbrd_regime.sh"
+      source "${z_rbk_kit_dir}/rbd0/rbdc_derived.sh" || buc_die_now "Failed to source rbdc_derived.sh"
+      source "${z_rbk_kit_dir}/rbr0/rbrp_regime.sh" || buc_die_now "Failed to source rbrp_regime.sh"
+      source "${z_rbk_kit_dir}/rbg0/rbgo_oauth.sh" || buc_die_now "Failed to source rbgo_oauth.sh"
+      source "${z_rbk_kit_dir}/rbu0/rbuh_http.sh" || buc_die_now "Failed to source rbuh_http.sh"
+      source "${z_rbk_kit_dir}/rbg0/rbge_rest.sh" || buc_die_now "Failed to source rbge_rest.sh"
+      source "${z_rbk_kit_dir}/rbg0/rbgi_iam.sh" || buc_die_now "Failed to source rbgi_iam.sh"
+      source "${z_rbk_kit_dir}/rba0/rbau_auth.sh" || buc_die_now "Failed to source rbau_auth.sh"
+      source "${z_rbk_kit_dir}/rbg0/rbgp_payor.sh" || buc_die_now "Failed to source rbgp_payor.sh"
       source "${RBCC_rbrr_file}" || buc_die_now "Failed to source RBRR: ${RBCC_rbrr_file}"
       source "${RBCC_rbrd_file}" || buc_die_now "Failed to source RBRD: ${RBCC_rbrd_file}"
       source "${RBCC_rbrp_file}" || buc_die_now "Failed to source RBRP: ${RBCC_rbrp_file}"

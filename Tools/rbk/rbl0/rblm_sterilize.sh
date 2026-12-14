@@ -49,7 +49,7 @@
 set -euo pipefail
 
 # The tree this script belongs to; every path below is resolved from it.
-ZRBLM_STERILIZE_KIT_DIR="${BASH_SOURCE[0]%/*}"
+ZRBLM_STERILIZE_KIT_DIR="${BASH_SOURCE[0]%/*/*}"
 # RBr_ufc
 cd "${ZRBLM_STERILIZE_KIT_DIR}/../.." || exit 1
 ZRBLM_STERILIZE_ROOT="${PWD}"
@@ -92,10 +92,10 @@ esac
 test -d "${BURD_TABTARGET_DIR}" \
   || buc_die_now "BURD_TABTARGET_DIR names no directory beneath ${ZRBLM_STERILIZE_ROOT}: ${BURD_TABTARGET_DIR}"
 
-source "${ZRBLM_STERILIZE_ROOT}/Tools/rbk/rbcc_constants.sh" || buc_die_now "Failed to source rbcc_constants.sh"
-source "${ZRBLM_STERILIZE_ROOT}/Tools/rbk/rbgc_constants.sh" || buc_die_now "Failed to source rbgc_constants.sh"
-source "${ZRBLM_STERILIZE_ROOT}/Tools/rbk/rbz_zipper.sh" || buc_die_now "Failed to source rbz_zipper.sh"
-source "${ZRBLM_STERILIZE_ROOT}/Tools/rbk/rblm_proscription.sh" || buc_die_now "Failed to source rblm_proscription.sh"
+source "${ZRBLM_STERILIZE_ROOT}/Tools/rbk/rbc0/rbcc_constants.sh" || buc_die_now "Failed to source rbcc_constants.sh"
+source "${ZRBLM_STERILIZE_ROOT}/Tools/rbk/rbg0/rbgc_constants.sh" || buc_die_now "Failed to source rbgc_constants.sh"
+source "${ZRBLM_STERILIZE_ROOT}/Tools/rbk/rbz0/rbz_zipper.sh" || buc_die_now "Failed to source rbz_zipper.sh"
+source "${ZRBLM_STERILIZE_ROOT}/Tools/rbk/rbl0/rblm_proscription.sh" || buc_die_now "Failed to source rblm_proscription.sh"
 
 zbuz_kindle
 zrbz_kindle
@@ -113,7 +113,7 @@ rblm_lustrate_apply
 # not the one that was in the file when the process started. Sourcing late is the
 # whole mechanism: there is no re-read, no second copy, and no way to regenerate
 # from a live subject even by mistake.
-source "${ZRBLM_STERILIZE_ROOT}/Tools/rbk/rbpc_constants.sh" || buc_die_now "Failed to source rbpc_constants.sh"
+source "${ZRBLM_STERILIZE_ROOT}/Tools/rbk/rbp0/rbpc_constants.sh" || buc_die_now "Failed to source rbpc_constants.sh"
 
 # Repo-relative targets: this process already stands at the tree's root, and the
 # generators resolve from where they stand. The context generator reads the

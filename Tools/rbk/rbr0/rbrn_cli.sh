@@ -198,26 +198,26 @@ zrbrn_furnish() {
   local -r z_command="${1:-}"
 
   # Light sources (always)
-  local -r z_rbk_kit_dir="${BASH_SOURCE[0]%/*}"
+  local -r z_rbk_kit_dir="${BASH_SOURCE[0]%/*/*}"
   source "${BURD_BUK_DIR}/bupr_regime.sh" || buc_die_now "Failed to source bupr_regime.sh"
-  source "${z_rbk_kit_dir}/rbcc_constants.sh" || buc_die_now "Failed to source rbcc_constants.sh"
-  source "${z_rbk_kit_dir}/rbrn_regime.sh" || buc_die_now "Failed to source rbrn_regime.sh"
+  source "${z_rbk_kit_dir}/rbc0/rbcc_constants.sh" || buc_die_now "Failed to source rbcc_constants.sh"
+  source "${z_rbk_kit_dir}/rbr0/rbrn_regime.sh" || buc_die_now "Failed to source rbrn_regime.sh"
 
   # Heavy sources (survey/audit only)
   case "${z_command}" in
     rbrn_survey|rbrn_audit)
-      source "${z_rbk_kit_dir}/rbrr_regime.sh" || buc_die_now "Failed to source rbrr_regime.sh"
-      source "${z_rbk_kit_dir}/rbrd_regime.sh" || buc_die_now "Failed to source rbrd_regime.sh"
-      source "${z_rbk_kit_dir}/rbdc_derived.sh" || buc_die_now "Failed to source rbdc_derived.sh"
-      source "${z_rbk_kit_dir}/rbgc_constants.sh" || buc_die_now "Failed to source rbgc_constants.sh"
-      source "${z_rbk_kit_dir}/rbgl_layout.sh" || buc_die_now "Failed to source rbgl_layout.sh"
-      source "${z_rbk_kit_dir}/rbgd_depot.sh" || buc_die_now "Failed to source rbgd_depot.sh"
-      source "${z_rbk_kit_dir}/rbgo_oauth.sh" || buc_die_now "Failed to source rbgo_oauth.sh"
+      source "${z_rbk_kit_dir}/rbr0/rbrr_regime.sh" || buc_die_now "Failed to source rbrr_regime.sh"
+      source "${z_rbk_kit_dir}/rbr0/rbrd_regime.sh" || buc_die_now "Failed to source rbrd_regime.sh"
+      source "${z_rbk_kit_dir}/rbd0/rbdc_derived.sh" || buc_die_now "Failed to source rbdc_derived.sh"
+      source "${z_rbk_kit_dir}/rbg0/rbgc_constants.sh" || buc_die_now "Failed to source rbgc_constants.sh"
+      source "${z_rbk_kit_dir}/rbg0/rbgl_layout.sh" || buc_die_now "Failed to source rbgl_layout.sh"
+      source "${z_rbk_kit_dir}/rbg0/rbgd_depot.sh" || buc_die_now "Failed to source rbgd_depot.sh"
+      source "${z_rbk_kit_dir}/rbg0/rbgo_oauth.sh" || buc_die_now "Failed to source rbgo_oauth.sh"
       ;;
     rbrn_mitre)
       # rbrn_mitre needs only the fact-name constants (rbgc) and the express-or-chain
       # footing (buf_fact) — not the google/GAR stack survey/audit pulls.
-      source "${z_rbk_kit_dir}/rbgc_constants.sh" || buc_die_now "Failed to source rbgc_constants.sh"
+      source "${z_rbk_kit_dir}/rbg0/rbgc_constants.sh" || buc_die_now "Failed to source rbgc_constants.sh"
       source "${BURD_BUK_DIR}/buf_fact.sh" || buc_die_now "Failed to source buf_fact.sh"
       ;;
   esac

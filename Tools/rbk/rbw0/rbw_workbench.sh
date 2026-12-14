@@ -24,14 +24,14 @@
 
 set -euo pipefail
 
-# Get script directory
-RBW_SCRIPT_DIR="${BASH_SOURCE[0]%/*}"
+# Get the kit directory, the parent of this script's folder
+RBW_SCRIPT_DIR="${BASH_SOURCE[0]%/*/*}"
 
 # Source dependencies
 source "${BURD_BUK_DIR}/buc_command.sh" || exit 1
 source "${BURD_BUK_DIR}/buym_yelp.sh" || buc_die_now "Failed to source buym_yelp.sh"
 source "${BURD_BUK_DIR}/buz_zipper.sh" || buc_die_now "Failed to source buz_zipper.sh"
-source "${RBW_SCRIPT_DIR}/rbz_zipper.sh" || buc_die_now "Failed to source rbz_zipper.sh"
+source "${RBW_SCRIPT_DIR}/rbz0/rbz_zipper.sh" || buc_die_now "Failed to source rbz_zipper.sh"
 
 # Show filename on each displayed line
 buc_context "${0##*/}"
@@ -65,7 +65,7 @@ rbw_route() {
   # Qualification gate for commands that need it
   case "${z_command}" in
     "${RBZ_CRUCIBLE_CHARGE}"|"${RBZ_ORDAIN_HALLMARK}")
-      "${RBW_SCRIPT_DIR}/rbq_cli.sh" rbq_fast || buc_die_now "Qualification gate failed"
+      "${RBW_SCRIPT_DIR}/rbq0/rbq_cli.sh" rbq_fast || buc_die_now "Qualification gate failed"
       ;;
   esac
 

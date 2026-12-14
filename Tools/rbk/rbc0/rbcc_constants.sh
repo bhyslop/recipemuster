@@ -25,10 +25,10 @@ set -euo pipefail
 test -z "${ZRBCC_SOURCED:-}" || buc_die_now "Module rbcc multiply sourced - check sourcing hierarchy"
 ZRBCC_SOURCED=1
 
-# Kit directory — source-time self-location. rbcc lives at the RBK kit root,
-# so its own directory IS the kit dir. No launcher environment dependency;
+# Kit directory — source-time self-location. rbcc stands in the kit's rbc0
+# folder, so the kit dir is its directory's parent. No launcher environment dependency;
 # available the instant this file is sourced (canon: rbt0/rbte_cli.sh).
-readonly RBCC_kit_dir="${BASH_SOURCE[0]%/*}"
+readonly RBCC_kit_dir="${BASH_SOURCE[0]%/*/*}"
 
 # Generated zipper-derived artifacts — the theurge build materializes both
 # (write-on-change), rbq's gates verify them. Absolute, composed from the

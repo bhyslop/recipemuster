@@ -34,11 +34,11 @@ zrbxk_furnish() {
   buc_doc_env_row "BURD_TEMP_DIR         " "Dispatch-provided temp directory (JWKS bridge scratch)"
   buc_doc_env_done || return 0
 
-  local z_rbk_kit_dir="${BASH_SOURCE[0]%/*}"
+  local z_rbk_kit_dir="${BASH_SOURCE[0]%/*/*}"
 
   source "${BURD_BUK_DIR}/bug_git.sh" || buc_die_now "Failed to source bug_git.sh"
-  source "${z_rbk_kit_dir}/rbcc_constants.sh" || buc_die_now "Failed to source rbcc_constants.sh"
-  source "${z_rbk_kit_dir}/rbxk_keycloak.sh" || buc_die_now "Failed to source rbxk_keycloak.sh"
+  source "${z_rbk_kit_dir}/rbc0/rbcc_constants.sh" || buc_die_now "Failed to source rbcc_constants.sh"
+  source "${z_rbk_kit_dir}/rbx0/rbxk_keycloak.sh" || buc_die_now "Failed to source rbxk_keycloak.sh"
 
   zrbcc_kindle
   zrbxk_kindle

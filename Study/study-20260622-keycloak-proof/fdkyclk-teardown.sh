@@ -46,8 +46,8 @@ RBRD=rbmm_moorings/rbrd.env
 val() { grep -E "^$1=" "$2" | head -1 | cut -d= -f2- | sed "s/^[\"']//; s/[\"']\$//"; }
 
 # Depot project read from the depot regime (rbrd.env); derivation copied from
-# RBGC_depot_project_infix (Tools/rbk/rbgc_constants.sh) and RBDC_DEPOT_PROJECT_ID
-# (Tools/rbk/rbdc_derived.sh): prefix, then "d-", then moniker.
+# RBGC_depot_project_infix (Tools/rbk/rbg0/rbgc_constants.sh) and RBDC_DEPOT_PROJECT_ID
+# (Tools/rbk/rbd0/rbdc_derived.sh): prefix, then "d-", then moniker.
 z_depot_prefix=$(val RBRD_CLOUD_PREFIX "$RBRD")
 z_depot_moniker=$(val RBRD_DEPOT_MONIKER "$RBRD")
 [ -n "${z_depot_prefix}" ] && [ -n "${z_depot_moniker}" ] \

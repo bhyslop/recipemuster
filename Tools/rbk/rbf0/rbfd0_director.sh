@@ -60,14 +60,14 @@ zrbfd0_kindle() {
   buc_log_args 'RBGJ files in same Tools directory as this implementation'
   # Acronym: rbgjb = Recipe Bottle Google Json Build (step scripts in rbgjb/ dir)
   local z_self_dir="${BASH_SOURCE[0]%/*}"
-  readonly ZRBFD0_RBGJB_STEPS_DIR="${z_self_dir}/rbgjb"
+  readonly ZRBFD0_RBGJB_STEPS_DIR="${z_self_dir}/../rbgjb"
   test -d "${ZRBFD0_RBGJB_STEPS_DIR}"   || buc_die_now "RBGJB steps directory not found: ${ZRBFD0_RBGJB_STEPS_DIR}"
 
   # RBGJV and RBGJA step dirs now owned by rbfc0_core.sh (shared assembly helpers)
 
   buc_log_args 'RBGJM mirror step scripts (same Tools directory)'
   # Acronym: rbgjm = Recipe Bottle Google Json Mirror (step scripts in rbgjm/ dir)
-  readonly ZRBFD0_RBGJM_STEPS_DIR="${z_self_dir}/rbgjm"
+  readonly ZRBFD0_RBGJM_STEPS_DIR="${z_self_dir}/../rbgjm"
   test -d "${ZRBFD0_RBGJM_STEPS_DIR}"   || buc_die_now "RBGJM steps directory not found: ${ZRBFD0_RBGJM_STEPS_DIR}"
 
   buc_log_args 'Define stitch operation file prefix (postfixed per step id)'

@@ -29,7 +29,7 @@ test -z "${ZRBLD0_SOURCED:-}" || buc_die_now "Module rbld multiply sourced - che
 ZRBLD0_SOURCED=1
 
 # Source shared Foundry Core module
-source "${BASH_SOURCE[0]%/*}/rbfc0_core.sh" || buc_die_now "Failed to source rbfc0_core.sh"
+source "${BASH_SOURCE[0]%/*}/../rbf0/rbfc0_core.sh" || buc_die_now "Failed to source rbfc0_core.sh"
 
 # Lode body clusters, sourced once here at the single rbld entry. Most are
 # guard-free; rblds_ (build-assembly spine) and rbldd_ (cloud delete) are
@@ -55,7 +55,7 @@ zrbld0_kindle() {
 
   buc_log_args 'RBGJL ensconce step scripts (same Tools directory)'
   local z_self_dir="${BASH_SOURCE[0]%/*}"
-  readonly ZRBLD0_RBGJL_STEPS_DIR="${z_self_dir}/rbgjl"
+  readonly ZRBLD0_RBGJL_STEPS_DIR="${z_self_dir}/../rbgjl"
   test -d "${ZRBLD0_RBGJL_STEPS_DIR}" || buc_die_now "RBGJL steps directory not found: ${ZRBLD0_RBGJL_STEPS_DIR}"
 
   buc_log_args 'Define ensconce operation file prefix'

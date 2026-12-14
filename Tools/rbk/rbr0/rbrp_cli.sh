@@ -50,11 +50,11 @@ zrbrp_furnish() {
   buc_doc_env_row "BURD_BUK_DIR          " "BUK module directory (dispatch-provided)"
   buc_doc_env_done || return 0
 
-  local -r z_rbk_kit_dir="${BASH_SOURCE[0]%/*}"
+  local -r z_rbk_kit_dir="${BASH_SOURCE[0]%/*/*}"
   source "${BURD_BUK_DIR}/bupr_regime.sh" || buc_die_now "Failed to source bupr_regime.sh"
-  source "${z_rbk_kit_dir}/rbcc_constants.sh" || buc_die_now "Failed to source rbcc_constants.sh"
-  source "${z_rbk_kit_dir}/rbgc_constants.sh" || buc_die_now "Failed to source rbgc_constants.sh"
-  source "${z_rbk_kit_dir}/rbrp_regime.sh" || buc_die_now "Failed to source rbrp_regime.sh"
+  source "${z_rbk_kit_dir}/rbc0/rbcc_constants.sh" || buc_die_now "Failed to source rbcc_constants.sh"
+  source "${z_rbk_kit_dir}/rbg0/rbgc_constants.sh" || buc_die_now "Failed to source rbgc_constants.sh"
+  source "${z_rbk_kit_dir}/rbr0/rbrp_regime.sh" || buc_die_now "Failed to source rbrp_regime.sh"
 
   zburd_enforce
   zrbcc_kindle

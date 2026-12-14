@@ -40,7 +40,7 @@ set -euo pipefail
 # The gate codes this module rejects with, from rb's generated constants. The
 # sourced file carries its own inclusion guard, so a sibling sourcing it costs
 # nothing.
-source "${BASH_SOURCE[0]%/*}/rbcg_breviary.sh" || buc_die_now "Failed to source rbcg_breviary.sh"
+source "${BASH_SOURCE[0]%/*}/../rbcg_breviary.sh" || buc_die_now "Failed to source rbcg_breviary.sh"
 
 test -z "${ZRBOF_SOURCED:-}" || buc_die_now "Module rbof multiply sourced - check sourcing hierarchy"
 ZRBOF_SOURCED=1

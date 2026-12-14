@@ -56,12 +56,12 @@ zrbrf_furnish() {
   buc_doc_env_row "BURD_BUK_DIR          " "BUK module directory (dispatch-provided)"
   buc_doc_env_done || return 0
 
-  local -r z_rbk_kit_dir="${BASH_SOURCE[0]%/*}"
+  local -r z_rbk_kit_dir="${BASH_SOURCE[0]%/*/*}"
 
   source "${BURD_BUK_DIR}/bug_git.sh" || buc_die_now "Failed to source bug_git.sh"
   source "${BURD_BUK_DIR}/bupr_regime.sh" || buc_die_now "Failed to source bupr_regime.sh"
-  source "${z_rbk_kit_dir}/rbcc_constants.sh" || buc_die_now "Failed to source rbcc_constants.sh"
-  source "${z_rbk_kit_dir}/rbrf_regime.sh" || buc_die_now "Failed to source rbrf_regime.sh"
+  source "${z_rbk_kit_dir}/rbc0/rbcc_constants.sh" || buc_die_now "Failed to source rbcc_constants.sh"
+  source "${z_rbk_kit_dir}/rbr0/rbrf_regime.sh" || buc_die_now "Failed to source rbrf_regime.sh"
   # The federation regime file is the ACTIVE foedus's rbrf.env, resolved from
   # RBRR_ACTIVE_FOEDUS — so this validator sources the repo regime first for the
   # selector, then the active rbrf. It reads the selector only; it does not

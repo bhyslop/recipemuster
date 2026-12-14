@@ -137,7 +137,7 @@ readonly RBLM_runtime_prefix_default="rb-"
 # whole point of the column is that no agent, blocked by a format check, ever
 # goes looking through the clone's git history for a value that validates.
 #
-# Every field enrolled by Tools/rbk/rbr*_regime.sh must appear here exactly once.
+# Every field enrolled by Tools/rbk/rbr0/rbr*_regime.sh must appear here exactly once.
 # The damnatio fixture derives the enrolled set from the LIVE enrollment rolls
 # and reddens on any field this table has not judged — so a newly enrolled field
 # cannot ship undeclared, and this list cannot silently fall behind. Damnatio
@@ -286,7 +286,7 @@ zrblm_kindle() {
   z_rblm_hardpoint_var_roll=()
   z_rblm_hardpoint_sterile_roll=()
 
-  zrblm_hardpoint_enroll "Tools/rbk/rbpc_constants.sh" RBPC_freehold_subject "${RBLM_unset_subject}"
+  zrblm_hardpoint_enroll "Tools/rbk/rbp0/rbpc_constants.sh" RBPC_freehold_subject "${RBLM_unset_subject}"
 
   z_rblm_home_scope_roll=()
   z_rblm_home_file_roll=()

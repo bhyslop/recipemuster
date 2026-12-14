@@ -99,11 +99,11 @@ rblm_zero() {
   # sourced, kindled and enforced in an isolation subshell so its locked fields
   # never reach this shell. A vessel or secrets directory that does not stand
   # dies there, at the regime's own enforce and under its own code.
-  local -r z_rbk_dir="${BASH_SOURCE[0]%/*}"
+  local -r z_rbk_dir="${BASH_SOURCE[0]%/*/*}"
   local -r z_vessel_temp="${BURD_TEMP_DIR}/rblm_zero_vessel_dir.txt"
   local -r z_secrets_temp="${BURD_TEMP_DIR}/rblm_zero_secrets_dir.txt"
   (
-    source "${z_rbk_dir}/rbrr_regime.sh" || buc_die_now "Failed to source rbrr_regime.sh"
+    source "${z_rbk_dir}/rbr0/rbrr_regime.sh" || buc_die_now "Failed to source rbrr_regime.sh"
     source "${z_rbrr}"                   || buc_die_now "Failed to source RBRR: ${z_rbrr}"
     zrbrr_kindle
     zrbrr_enforce
@@ -136,13 +136,13 @@ rblm_zero() {
   # the pristine baseline commit, so gauntlet entry-state cannot be shellcheck-
   # dirty by construction. Runs the release-tier shellcheck via the sibling
   # rbq_cli; any finding aborts here, before any mutation.
-  "${z_rbk_dir}/rbq_cli.sh" rbq_shellcheck || buc_die_now "Shellcheck findings present — fix before marshal-zero; the pristine baseline must be lint-clean"
+  "${z_rbk_dir}/rbq0/rbq_cli.sh" rbq_shellcheck || buc_die_now "Shellcheck findings present — fix before marshal-zero; the pristine baseline must be lint-clean"
 
   # Colophon-completeness gate: every enrolled colophon (RBW + BUW) must have a
   # tabtarget on disk before marshal-zero mints the pristine baseline. rbw-MZ is
   # withheld from delivery, so this is the source-only completeness proof — a
   # stripped consumer never has this tabtarget and never runs it.
-  "${z_rbk_dir}/rbq_cli.sh" rbq_completeness || buc_die_now "Enrolled colophon without a tabtarget — the source tabtarget set must be complete before marshal-zero"
+  "${z_rbk_dir}/rbq0/rbq_cli.sh" rbq_completeness || buc_die_now "Enrolled colophon without a tabtarget — the source tabtarget set must be complete before marshal-zero"
 
   buh_section "Marshal Zero"
   buh_line "  Tree:    ${z_actual_tree} (${z_toplevel})"
@@ -401,7 +401,7 @@ rblm_feign() {
   buh_line "  Branch: ${z_branch}"
   buh_e
   buh_line "  Writes a shape-valid stand-in over every site-scoped field the"
-  buh_line "  proscription (Tools/rbk/rblm_proscription.sh) carries a feigned value"
+  buh_line "  proscription (Tools/rbk/rbl0/rblm_proscription.sh) carries a feigned value"
   buh_line "  for. A lustrated tree is correctly sterile and therefore cannot"
   buh_line "  validate; this invents a false station so the candidate can run the"
   buh_line "  consumer's own reveille from the consumer's own seat."
@@ -521,9 +521,9 @@ rblm_voorloper_leftovers() {
   fi
 
   buc_step "Asking the payor which depots under this tree's cloud prefix stand"
-  local -r z_rbk_dir="${BASH_SOURCE[0]%/*}"
+  local -r z_rbk_dir="${BASH_SOURCE[0]%/*/*}"
   local z_ask_status=0
-  "${z_rbk_dir}/rbgp_cli.sh" rbgp_depot_leftovers || z_ask_status=$?
+  "${z_rbk_dir}/rbg0/rbgp_cli.sh" rbgp_depot_leftovers || z_ask_status=$?
 
   if test "${z_ask_status}" -eq 0; then
     buc_success "Nothing stands: the payor answered that no depot under this tree's cloud prefix stands"
@@ -554,10 +554,10 @@ zrblm_furnish() {
   # precedent).
   buc_doc_env_done || return 0
 
-  local z_rbk_kit_dir="${BASH_SOURCE[0]%/*}"
-  source "${z_rbk_kit_dir}/rbcc_constants.sh"      || buc_die_now "Failed to source rbcc_constants.sh"
+  local z_rbk_kit_dir="${BASH_SOURCE[0]%/*/*}"
+  source "${z_rbk_kit_dir}/rbc0/rbcc_constants.sh"      || buc_die_now "Failed to source rbcc_constants.sh"
   source "${z_rbk_kit_dir}/rbcg_breviary.sh"       || buc_die_now "Failed to source rbcg_breviary.sh"
-  source "${z_rbk_kit_dir}/rblm_proscription.sh"       || buc_die_now "Failed to source rblm_proscription.sh"
+  source "${z_rbk_kit_dir}/rbl0/rblm_proscription.sh"       || buc_die_now "Failed to source rblm_proscription.sh"
 
   # Differential furnish: a withheld verb's module is sourced only for that verb.
   # Harbinger is a release-rig verb whose module is withheld from delivery, so a
@@ -570,13 +570,13 @@ zrblm_furnish() {
   # tt/rbw-M stem).
   case "${z_command}" in
     rblm_harbinger)
-      source "${z_rbk_kit_dir}/rblm_harbinger.sh" || buc_die_now "Failed to source rblm_harbinger.sh"
+      source "${z_rbk_kit_dir}/rbl0/rblm_harbinger.sh" || buc_die_now "Failed to source rblm_harbinger.sh"
       ;;
   esac
 
   source "${BURD_BUK_DIR}/buh_handbook.sh"      || buc_die_now "Failed to source buh_handbook.sh"
   source "${BURD_BUK_DIR}/buz_zipper.sh"     || buc_die_now "Failed to source buz_zipper.sh"
-  source "${z_rbk_kit_dir}/rbz_zipper.sh"    || buc_die_now "Failed to source rbz_zipper.sh"
+  source "${z_rbk_kit_dir}/rbz0/rbz_zipper.sh"    || buc_die_now "Failed to source rbz_zipper.sh"
   zbuz_kindle
   zrbz_kindle
   zrblm_kindle

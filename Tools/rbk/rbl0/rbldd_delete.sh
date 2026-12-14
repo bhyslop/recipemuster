@@ -69,7 +69,7 @@ zrbldd_cloud_delete_dispatch() {
   buc_log_args "Deriving Director mantle service-account email for the delete build run-as identity"
   local -r z_director_sa="${RBCC_account_mantle_director}@${RBDC_DEPOT_PROJECT_ID}.${RBGC_SA_EMAIL_DOMAIN}"
 
-  local -r z_step_path="${BASH_SOURCE[0]%/*}/rbgjl/rbgjl06-package-delete.py"
+  local -r z_step_path="${BASH_SOURCE[0]%/*}/../rbgjl/rbgjl06-package-delete.py"
   test -f "${z_step_path}" || buc_die_now "Delete step script not found: ${z_step_path}"
 
   buc_log_args "Composing ${z_label} delete substitutions blob"

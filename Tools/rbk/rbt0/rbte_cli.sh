@@ -44,10 +44,10 @@ zrbte_furnish() {
   source "${BURD_BUK_DIR}/buz_zipper.sh" || buc_die_now "Failed to source buz_zipper.sh"
   source "${BURD_BUK_DIR}/buwz_zipper.sh" || buc_die_now "Failed to source buwz_zipper.sh"
   source "${BURD_BUK_DIR}/bug_git.sh" || buc_die_now "Failed to source bug_git.sh"
-  source "${z_cli_dir}/../rbcc_constants.sh" || buc_die_now "Failed to source rbcc_constants.sh"
-  source "${z_cli_dir}/../rbpc_constants.sh" || buc_die_now "Failed to source rbpc_constants.sh"
-  source "${z_cli_dir}/../rbgc_constants.sh" || buc_die_now "Failed to source rbgc_constants.sh"
-  source "${z_cli_dir}/../rbz_zipper.sh" || buc_die_now "Failed to source rbz_zipper.sh"
+  source "${z_cli_dir}/../rbc0/rbcc_constants.sh" || buc_die_now "Failed to source rbcc_constants.sh"
+  source "${z_cli_dir}/../rbp0/rbpc_constants.sh" || buc_die_now "Failed to source rbpc_constants.sh"
+  source "${z_cli_dir}/../rbg0/rbgc_constants.sh" || buc_die_now "Failed to source rbgc_constants.sh"
+  source "${z_cli_dir}/../rbz0/rbz_zipper.sh" || buc_die_now "Failed to source rbz_zipper.sh"
   source "${z_cli_dir}/rbte_engine.sh" || buc_die_now "Failed to source rbte_engine.sh"
 
   zbuz_kindle

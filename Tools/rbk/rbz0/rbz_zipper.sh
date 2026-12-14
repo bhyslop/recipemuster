@@ -28,7 +28,7 @@ ZRBZ_SOURCED=1
 # The vessel-mode words this module prints, from rb's generated constants. The
 # sourced file carries its own inclusion guard, so a sibling sourcing it costs
 # nothing.
-source "${BASH_SOURCE[0]%/*}/rbcg_breviary.sh" || buc_die_now "Failed to source rbcg_breviary.sh"
+source "${BASH_SOURCE[0]%/*}/../rbcg_breviary.sh" || buc_die_now "Failed to source rbcg_breviary.sh"
 
 ######################################################################
 # Colophon registry initialization
@@ -49,7 +49,7 @@ zrbz_kindle() {
   # verbs (novate — UPPER: mutates the sederunt; espy — lower: reads the cache
   # alone, the group's read-only member).
   buz_group RBZ__GROUP_ACCESS     "rbw-a"   "Access — Credential access probes + sederunt lifecycle"
-  local z_mod="rbgv_cli.sh"
+  local z_mod="rbg0/rbgv_cli.sh"
   buz_enroll RBZ_CHECK_PAYOR             "rbw-ap"  "${z_mod}" "rbgv_check_payor"           ""        "Check the payor credential reaches Google Cloud (OAuth access probe)"
   buz_enroll RBZ_CHECK_AVOWAL       "rbw-aa"  "${z_mod}" "rbgv_check_avowal"     "param1"  "Check federated access — reuse a live sederunt against the RBRF trust, or refuse naming rbw-aN when none is live (optional arg: required runway seconds)"
   buz_enroll RBZ_CHECK_MANTLE            "rbw-am"  "${z_mod}" "rbgv_check_mantle"          "param1"  "Check mantle access as the freehold subject — avow, don the named mantle token (rbpa_governor|rbpa_director|rbpa_retriever), reach Artifact Registry, and write the attributed audit entry; or surface the access deficit"
@@ -58,7 +58,7 @@ zrbz_kindle() {
 
   # Crucible — container runtime (rbw-c)
   buz_group RBZ__GROUP_CRUCIBLE   "rbw-c"   "Crucible — Container runtime"
-  z_mod="rbob_cli.sh"
+  z_mod="rbo0/rbob_cli.sh"
   buz_enroll RBZ_CRUCIBLE_CHARGE  "rbw-cC"  "${z_mod}" "rbob_charge"       "imprint"  "Charge Crucible (Sentry + Pentacle + Bottle containers)"
   buz_enroll RBZ_CRUCIBLE_QUENCH  "rbw-cQ"  "${z_mod}" "rbob_quench"       "imprint"  "Quench Crucible"
   buz_enroll RBZ_CRUCIBLE_SSH     "rbw-cS"  "${z_mod}" "rbob_ssh"          "imprint"  "SSH into the Bottle container"
@@ -74,7 +74,7 @@ zrbz_kindle() {
 
   # Depot — GCP project infrastructure (rbw-d, UPPER=mutates, lower=read)
   buz_group RBZ__GROUP_DEPOT      "rbw-d"   "Depot — GCP project infrastructure"
-  z_mod="rbgp_cli.sh"
+  z_mod="rbg0/rbgp_cli.sh"
   buz_enroll RBZ_LEVY_DEPOT             "rbw-dL"  "${z_mod}" "rbgp_depot_levy"   ""  "Provision GCP depot project"
   buz_enroll RBZ_UNMAKE_DEPOT           "rbw-dU"  "${z_mod}" "rbgp_depot_unmake"  "param1"  "Permanently remove a depot (operator supplies depot project ID)"
   buz_enroll RBZ_LIST_DEPOT             "rbw-dl"  "${z_mod}" "rbgp_depot_list"    ""  "List all active depots"
@@ -92,7 +92,7 @@ zrbz_kindle() {
   # and escheat, the terrier-hygiene sweep.
   # The M5 colophon regroup later gathers levy/establish into it.
   buz_group RBZ__GROUP_MANOR      "rbw-m"   "Manor — IdP federation founding"
-  z_mod="rbgp_cli.sh"
+  z_mod="rbg0/rbgp_cli.sh"
   buz_enroll RBZ_AFFIANCE_MANOR         "rbw-mA"  "${z_mod}" "rbgp_manor_affiance" "param1"  "Affiance a foedus to its IdP — seat the named foedus's provider and attribute mapping under the standing workforce pool (args: foedus)"
   buz_enroll RBZ_JILT_MANOR             "rbw-mJ"  "${z_mod}" "rbgp_manor_jilt"     "param1"  "Jilt one foedus — delete the named foedus's provider from the manor's standing workforce pool (the pool stands; args: foedus)"
   # instaurate is the ensure-exists manor-setup finisher: idempotently founds the one
@@ -120,7 +120,7 @@ zrbz_kindle() {
   # a manor-wide read. (Gird, the payor-wielded first-governor founding, homes
   # in the rbw-m manor trio.)
   buz_group RBZ__GROUP_POLITY     "rbw-p"   "Polity — federation admission"
-  z_mod="rbgp_cli.sh"
+  z_mod="rbg0/rbgp_cli.sh"
   buz_enroll RBZ_BREVET_POLITY          "rbw-pB"  "${z_mod}" "rbgp_brevet"   "param1"  "Brevet a citizen onto a mantle in this depot (governor-wielded admission; args: subject mantle)"
   buz_enroll RBZ_UNSEAT_POLITY          "rbw-pU"  "${z_mod}" "rbgp_unseat"   "param1"  "Unseat a citizen from one mantle (suspension, not erasure; args: subject mantle)"
   buz_enroll RBZ_ATTAINT_POLITY         "rbw-pA"  "${z_mod}" "rbgp_attaint"  "param1"  "Attaint a citizen — whole-person expulsion from this depot (args: subject)"
@@ -130,7 +130,7 @@ zrbz_kindle() {
   # lower=read-only). The switch-and-check toothings over the moorings foedera
   # library on a STANDING foedus; founding/dissolving stay the Manor verbs.
   buz_group RBZ__GROUP_FOEDUS     "rbw-j"   "Foedus — test-bed selection and health"
-  z_mod="rbof_cli.sh"
+  z_mod="rbo0/rbof_cli.sh"
   buz_enroll RBZ_INSTATE_FOEDUS         "rbw-jI"  "${z_mod}" "rbof_instate"  "param1"  "Instate a standing foedus as active — re-point the RBRR_ACTIVE_FOEDUS selector in rbrr.env (atomic, uncommitted; operator commits)"
   buz_enroll RBZ_DESCRY_FOEDUS          "rbw-jd"  "${z_mod}" "rbof_descry"   "param1"  "Descry a standing foedus — read its provider's presence under the manor pool (healthy, or a named deficit; read-only)"
   buz_enroll RBZ_CANVASS_FOEDUS         "rbw-jc"  "${z_mod}" "rbof_canvass"  ""        "Canvass the manor's foedera — enumerate every provider under the one workforce pool, emitting per-foedus fact files and marking the regime-selected one (read-only)"
@@ -140,13 +140,13 @@ zrbz_kindle() {
   # one coherent module composing charge/affiance and jilt/quench through their
   # tabtargets — it never reimplements the composed verbs.
   buz_group RBZ__GROUP_FACILITY   "rbw-q"   "Facility — synthetic-federation test-bed lifecycle"
-  z_mod="rbxk_cli.sh"
+  z_mod="rbx0/rbxk_cli.sh"
   buz_enroll RBZ_SETUP_KEYCLOAK         "rbw-qjK" "${z_mod}" "rbxk_setup"    ""        "Stand up the Keycloak programmatic test facility — charge fdkyclk, render its ephemeral JWKS into the ignored live regime, affiance rbef_keycloak (mutates cloud via affiance)"
   buz_enroll RBZ_TEARDOWN_KEYCLOAK      "rbw-qjQ" "${z_mod}" "rbxk_teardown" ""        "Tear down the Keycloak test facility — jilt rbef_keycloak, then quench fdkyclk (idempotent)"
 
   # Lode — fetched-side universal capture (rbw-l, UPPER=mutates GAR/cost, lower=read-only)
   buz_group RBZ__GROUP_LODE       "rbw-l"   "Lode — Fetched-side universal capture"
-  z_mod="rbld0_cli.sh"
+  z_mod="rbl0/rbld0_cli.sh"
   buz_enroll RBZ_ENSCONCE_BOLE          "rbw-lE"  "${z_mod}" "rbldb_ensconce"      "param1"  "Ensconce an upstream base image into a Lode (capture)"
   buz_enroll RBZ_CONCLAVE_RELIQUARY     "rbw-lC"  "${z_mod}" "rbldr_conclave"      ""        "Conclave the build-tool cohort into one Lode (capture)"
   buz_enroll RBZ_UNDERPIN_WSL           "rbw-lU"  "${z_mod}" "rbldw_underpin"      "param1"  "Underpin a vendor WSL rootfs into a Lode (capture; args: release point)"
@@ -158,7 +158,7 @@ zrbz_kindle() {
 
   # Guide — human-directed procedures (rbw-g)
   buz_group RBZ__GROUP_GUIDE      "rbw-g"   "Guide — Human-directed procedures"
-  z_mod="rbgp_cli.sh"
+  z_mod="rbg0/rbgp_cli.sh"
   buz_enroll RBZ_PAYOR_INSTALL          "rbw-gPI" "${z_mod}" "rbgp_install"   "param1"  "Ingest payor OAuth credentials from the downloaded client secret JSON"
   z_mod="rbh0/rbhp0_cli.sh"
   buz_enroll RBZ_PAYOR_ORGANIZATION     "rbw-gPO" "${z_mod}" "rbhpo_organization"    ""  "Guided GCP organization founding — Cloud Identity signup + DNS domain verification yielding RBRW_ORG_ID"
@@ -180,26 +180,26 @@ zrbz_kindle() {
 
   # Foundry — registry artifact lifecycle (rbw-f, UPPER=mutates GAR, lower=read/local)
   buz_group RBZ__GROUP_FOUNDRY    "rbw-f"   "Foundry — Registry artifact lifecycle"
-  z_mod="rbfd0_cli.sh"
+  z_mod="rbf0/rbfd0_cli.sh"
   buz_enroll RBZ_ORDAIN_HALLMARK        "rbw-fO"  "${z_mod}" "rbfdo_ordain"          "param1"  "Ordain hallmark: conjure, ${RBCG_VESSEL_MODE_ANNEX_BASE}, or graft based on vessel mode"
   buz_enroll RBZ_KLUDGE_VESSEL          "rbw-fk"  "rbfk_cli.sh" "rbfk_kludge"       "param1"  "Kludge a vessel image locally for development"
-  z_mod="rbfl0_cli.sh"
+  z_mod="rbf0/rbfl0_cli.sh"
   buz_enroll RBZ_ABJURE_HALLMARK        "rbw-fA"  "${z_mod}" "rbfld_abjure"          "param1"  "Abjure a hallmark (delete artifacts from GAR)"
   buz_enroll RBZ_TALLY_HALLMARKS        "rbw-ft"  "${z_mod}" "rbfln_tally"           ""  "Tally hallmarks by health state"
-  z_mod="rbfv0_cli.sh"
+  z_mod="rbf0/rbfv0_cli.sh"
   buz_enroll RBZ_VOUCH_HALLMARKS        "rbw-fV"  "${z_mod}" "rbfvb_batch_vouch"     ""  "Mode-aware vouch: SLSA (conjure), digest-pin (${RBCG_VESSEL_MODE_ANNEX_BASE}), GRAFTED (graft)"
-  z_mod="rbfr_cli.sh"
+  z_mod="rbf0/rbfr_cli.sh"
   buz_enroll RBZ_SUMMON_HALLMARK        "rbw-fs"  "${z_mod}" "rbfr_summon"          "param1"  "Summon vouched hallmark image locally"
-  z_mod="rbfc0_cli.sh"
+  z_mod="rbf0/rbfc0_cli.sh"
   buz_enroll RBZ_PLUMB_FULL             "rbw-fpf" "${z_mod}" "rbfcp_plumb_full"      "param1"  "Full provenance display (SBOM, build info, Dockerfile)"
   buz_enroll RBZ_PLUMB_COMPACT          "rbw-fpc" "${z_mod}" "rbfcp_plumb_compact"   "param1"  "Compact provenance summary"
-  z_mod="rbfh_cli.sh"
+  z_mod="rbf0/rbfh_cli.sh"
   buz_enroll RBZ_HYGIENE_CHECK_DOCKERFILE "rbw-fhc" "${z_mod}" "rbfh_check"         "param1"  "Check a Dockerfile against the FROM-line hygiene contract"
   buz_enroll RBZ_HYGIENE_CHECK_VESSEL   "rbw-fhv" "${z_mod}" "rbfh_check_vessel"    "param1"  "Check a vessel's conjure Dockerfile against the FROM-line hygiene contract"
 
   # Ifrit — attack binary (rbw-I)
   buz_group RBZ__GROUP_IFRIT      "rbw-I"   "Ifrit — Attack binary"
-  z_mod="rbob_cli.sh"
+  z_mod="rbo0/rbob_cli.sh"
   buz_enroll RBZ_BOTTLE_SORTIE  "rbw-Is"  "${z_mod}" "rbob_ifrit_sortie"  "imprint"  "Run automated security test scripts inside the Bottle"
 
   # Image — container image operations (rbw-i, UPPER=mutates, lower=read)
@@ -216,7 +216,7 @@ zrbz_kindle() {
   # hallmarks (h) only. Their verbs: rekon (member-list), audit
   # (catalog-list), wrest (pull), Jettison (delete).
   buz_group RBZ__GROUP_IMAGE      "rbw-i"   "Image — Container image operations"
-  z_mod="rbfl0_cli.sh"
+  z_mod="rbf0/rbfl0_cli.sh"
   buz_enroll RBZ_LIST_IMAGES            "rbw-il"  "${z_mod}" "rbfln_list"                  "param1"  "List GAR contents by raw path (type-blind; omit arg for top namespaces)"
   buz_enroll RBZ_WREST_IMAGE            "rbw-iw"  "${z_mod}" "rbflw_wrest"                 "param1"  "Wrest any image from registry by raw ref (path-polymorphic)"
   buz_enroll RBZ_JETTISON_IMAGE         "rbw-iJ"  "${z_mod}" "rbfld_jettison"             "param1"  "Jettison any image tag/version from registry by raw ref (path-polymorphic)"
@@ -233,7 +233,7 @@ zrbz_kindle() {
 
   # Nameplate — cross-nameplate operations (rbw-n)
   buz_group RBZ__GROUP_NAMEPLATE  "rbw-n"   "Nameplate — Cross-nameplate operations"
-  z_mod="rbrn_cli.sh"
+  z_mod="rbr0/rbrn_cli.sh"
   buz_enroll RBZ_LIST_NAMEPLATES        "rbw-rnl" "${z_mod}" "rbrn_list"    ""  "List all nameplates"
   buz_enroll RBZ_SURVEY_NAMEPLATES      "rbw-ni"  "${z_mod}" "rbrn_survey"  ""  "Survey nameplate status"
   buz_enroll RBZ_AUDIT_NAMEPLATES       "rbw-nv"  "${z_mod}" "rbrn_audit"   ""  "Validate all nameplates"
@@ -241,41 +241,41 @@ zrbz_kindle() {
 
   # Regime — config files (rbw-r)
   buz_group RBZ__GROUP_REGIME     "rbw-r"   "Regime — Config files"
-  z_mod="rbrn_cli.sh"
+  z_mod="rbr0/rbrn_cli.sh"
   buz_enroll RBZ_RENDER_NAMEPLATE       "rbw-rnr" "${z_mod}" "rbrn_render"    "param1"  "Render nameplate regime"
   buz_enroll RBZ_VALIDATE_NAMEPLATE     "rbw-rnv" "${z_mod}" "rbrn_validate"  "param1"  "Validate nameplate regime"
-  z_mod="rbrv_cli.sh"
+  z_mod="rbr0/rbrv_cli.sh"
   buz_enroll RBZ_LIST_VESSELS           "rbw-rvl" "${z_mod}" "rbrv_list"      ""        "List available vessel sigils"
   buz_enroll RBZ_RENDER_VESSEL          "rbw-rvr" "${z_mod}" "rbrv_render"    "param1"  "Render vessel regime"
   buz_enroll RBZ_VALIDATE_VESSEL        "rbw-rvv" "${z_mod}" "rbrv_validate"  "param1"  "Validate vessel regime"
-  z_mod="rbfl0_cli.sh"
+  z_mod="rbf0/rbfl0_cli.sh"
   buz_enroll RBZ_YOKE_RELIQUARY         "rbw-rvy" "${z_mod}" "rbfly_yoke"      "param1"  "Yoke a reliquary touchmark into every vessel's rbrv.env (wildcard fan-out)"
   buz_enroll RBZ_ANOINT_GRAFT           "rbw-rva" "${z_mod}" "rbfla_anoint"    "param1"  "Anoint a graft vessel with the previous build's hallmark (rewrites RBRV_GRAFT_IMAGE from chained facts)"
   buz_enroll RBZ_FEOFF_BOLE             "rbw-rvf" "${z_mod}" "rbflf_feoff"     "param1"  "Feoff a conjure vessel - elect its base anchor from a bole Lode touchmark (express-or-chain)"
-  z_mod="rbrr_cli.sh"
+  z_mod="rbr0/rbrr_cli.sh"
   buz_enroll RBZ_RENDER_REPO            "rbw-rrr" "${z_mod}" "rbrr_render"    ""  "Render repo regime"
   buz_enroll RBZ_VALIDATE_REPO          "rbw-rrv" "${z_mod}" "rbrr_validate"  ""  "Validate repo regime"
-  z_mod="rbfl0_cli.sh"
+  z_mod="rbf0/rbfl0_cli.sh"
   buz_enroll RBZ_SEISE_SUBSTRATE        "rbw-rrs" "${z_mod}" "rbfls_seise"     "param1"  "Seise the repo substrate reliquary - elect the reliquary the vessel-less substrate captures (underpin, immure) resolve tools from (express-or-chain)"
-  z_mod="rbrd_cli.sh"
+  z_mod="rbr0/rbrd_cli.sh"
   buz_enroll RBZ_RENDER_DEPOT           "rbw-rdr" "${z_mod}" "rbrd_render"    ""        "Render depot regime"
   buz_enroll RBZ_VALIDATE_DEPOT         "rbw-rdv" "${z_mod}" "rbrd_validate"  ""        "Validate depot regime"
   # The tripwire pair dispatches into the payor module — the standalone
   # absent-tripwire recovery self-authenticates as Payor (see rbgp_payor.sh),
   # so rbrd_cli.sh stays a pure local regime CLI.
-  z_mod="rbgp_cli.sh"
+  z_mod="rbg0/rbgp_cli.sh"
   buz_enroll RBZ_INCUSE_DEPOT           "rbw-rdi" "${z_mod}" "rbgp_incuse"             ""  "Incuse the RBRD tripwire image into GAR standalone — the absent-tripwire recovery (self-authenticates as Payor)"
   buz_enroll RBZ_COLLATE_DEPOT          "rbw-rdc" "${z_mod}" "rbgp_collate"            ""  "Collate local rbrd.env against the incused tripwire standalone (self-authenticates as Payor)"
-  z_mod="rbrp_cli.sh"
+  z_mod="rbr0/rbrp_cli.sh"
   buz_enroll RBZ_RENDER_PAYOR           "rbw-rpr" "${z_mod}" "rbrp_render"    ""  "Render payor regime"
   buz_enroll RBZ_VALIDATE_PAYOR         "rbw-rpv" "${z_mod}" "rbrp_validate"  ""  "Validate payor regime"
-  z_mod="rbrf_cli.sh"
+  z_mod="rbr0/rbrf_cli.sh"
   buz_enroll RBZ_RENDER_FEDERATION      "rbw-rfr" "${z_mod}" "rbrf_render"    ""  "Render federation regime"
   buz_enroll RBZ_VALIDATE_FEDERATION    "rbw-rfv" "${z_mod}" "rbrf_validate"  ""  "Validate federation regime"
-  z_mod="rbrw_cli.sh"
+  z_mod="rbr0/rbrw_cli.sh"
   buz_enroll RBZ_RENDER_WORKFORCE       "rbw-rwr" "${z_mod}" "rbrw_render"    ""  "Render workforce regime"
   buz_enroll RBZ_VALIDATE_WORKFORCE     "rbw-rwv" "${z_mod}" "rbrw_validate"  ""  "Validate workforce regime"
-  z_mod="rbro_cli.sh"
+  z_mod="rbr0/rbro_cli.sh"
   buz_enroll RBZ_RENDER_OAUTH           "rbw-ror" "${z_mod}" "rbro_render"    ""  "Render OAuth regime"
   buz_enroll RBZ_VALIDATE_OAUTH         "rbw-rov" "${z_mod}" "rbro_validate"  ""  "Validate OAuth regime"
 
@@ -302,7 +302,7 @@ zrbz_kindle() {
   # effects. Sole consumer: the calibrant-coverage-* fixtures, which need a real
   # colophon to declare and invoke so the census enforcement has a subject.
   buz_enroll RBZ_THEURGE_NIHIL    "rbw-tn"  "${z_mod}" "rbte_nihil"   ""         "Nihil — synthetic colophon that does nothing, for the calibrant census coverage cases (no side effects)"
-  z_mod="rbq_cli.sh"
+  z_mod="rbq0/rbq_cli.sh"
   buz_enroll RBZ_QUALIFY_FAST       "rbw-tq"   "${z_mod}" "rbq_fast"        ""        "Fast qualify: tabtargets, colophons, nameplate health"
   buz_enroll RBZ_QUALIFY_RELEASE    "rbw-tr"   "${z_mod}" "rbq_release"     ""        "Release qualify: + shellcheck, full test suite"
   buz_enroll RBZ_QUALIFY_SHELLCHECK "rbw-tl"   "${z_mod}" "rbq_shellcheck"  ""        "Shellcheck only: static analysis, no test suite"
@@ -312,7 +312,7 @@ zrbz_kindle() {
   # its tabtarget carries the no-log word) and leftovers (lower: reads, asking
   # the payor alone and changing nothing).
   buz_group RBZ__GROUP_VOORLOPER  "rbw-v"   "Voorloper — Doors that prepare a fresh clone for a newcomer and ask whether a depot under its cloud prefix still stands"
-  z_mod="rblm_cli.sh"
+  z_mod="rbl0/rblm_cli.sh"
   buz_enroll RBZ_VOORLOPER_PREPARE    "rbw-vP"  "${z_mod}" "rblm_voorloper_prepare"    ""  "Prepares a fresh clone for a newcomer: writes its ${BUBG_STATION_BASE} file, sets the fixed tincture, and validates the ${BUBG_STATION_BASE}."
   buz_enroll RBZ_VOORLOPER_LEFTOVERS  "rbw-vl"  "${z_mod}" "rblm_voorloper_leftovers"  ""  "Asks, through this ${BUBG_STATION_POSSESSIVE} payor credential, whether any depot under this tree's cloud prefix still stands, answering by its exit: 0 where none stands, ${BUBG_BARRED_PSEPHOS} where one does, 1 where it could not ask."
 

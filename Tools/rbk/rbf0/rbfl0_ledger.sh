@@ -46,9 +46,9 @@ source "${BASH_SOURCE[0]%/*}/rbflw_wrest.sh" || buc_die_now "Failed to source rb
 # All three carry their own inclusion guards, so this single-source-per-process
 # reach raises no double-source; they read only rbfc-level state (zrbfc0_sentinel),
 # which this process kindles.
-source "${BASH_SOURCE[0]%/*}/rbldk_kind.sh" || buc_die_now "Failed to source rbldk_kind.sh"
-source "${BASH_SOURCE[0]%/*}/rblds_spine.sh" || buc_die_now "Failed to source rblds_spine.sh"
-source "${BASH_SOURCE[0]%/*}/rbldd_delete.sh" || buc_die_now "Failed to source rbldd_delete.sh"
+source "${BASH_SOURCE[0]%/*}/../rbl0/rbldk_kind.sh" || buc_die_now "Failed to source rbldk_kind.sh"
+source "${BASH_SOURCE[0]%/*}/../rbl0/rblds_spine.sh" || buc_die_now "Failed to source rblds_spine.sh"
+source "${BASH_SOURCE[0]%/*}/../rbl0/rbldd_delete.sh" || buc_die_now "Failed to source rbldd_delete.sh"
 
 ######################################################################
 # Internal Functions (zrbfl0_*)
