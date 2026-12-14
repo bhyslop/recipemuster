@@ -2944,7 +2944,7 @@ fn zrbtccc_darken_svg(light: &str) -> String {
     out
 }
 
-/// Re-renders every `diagrams/*.puml` source under the project root through the
+/// Re-renders every `diagrams/rbd0/*.puml` source under the project root through the
 /// pluml-crucible PlantUML server, asserting each response is a well-formed SVG,
 /// and writes two committed siblings per source: the light `{stem}-light.svg`
 /// straight from the server, and a `{stem}-dark.svg` recolored by
@@ -2952,7 +2952,7 @@ fn zrbtccc_darken_svg(light: &str) -> String {
 /// shares its source's stem.
 /// README embeds the pair via `<picture>` so each diagram tracks the reader's
 /// color scheme. This is the one pluml case that writes tracked repo files; the
-/// diagram set lives in the glob alone (drop a new `rbdgX_*.puml` in `diagrams/`
+/// diagram set lives in the glob alone (drop a new `rbdgX_*.puml` in `diagrams/rbd0/`
 /// and it is rendered in both modes — no second list to maintain). Idempotent —
 /// identical source yields byte-stable output, so a clean tree stays clean. Fails
 /// loud when the diagrams dir is missing or empty, or when a render returns a
@@ -2973,7 +2973,7 @@ fn rbtccc_pluml_render_diagrams(dir: &Path) -> rbtcee_Verdict {
             "http://localhost:{}/svg/uml",
             port, //
         );
-        let diagrams_dir = ctx.rbtcei_project_root().join("diagrams");
+        let diagrams_dir = ctx.rbtcei_project_root().join("diagrams/rbd0");
 
         let entries = match std::fs::read_dir(&diagrams_dir) {
             Ok(e) => e,
