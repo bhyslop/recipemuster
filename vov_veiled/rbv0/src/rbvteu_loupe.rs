@@ -304,8 +304,8 @@ fn rbvteu_class_self_proof_fails_a_leaking_matcher() {
 #[test]
 fn rbvteu_standing_exemptions_keep_only_the_veil_class() {
     for rel in [
-        "Tools/rbk/rbtd/src/rbtdrq_damnatio.rs",
-        "Tools/rbk/rbtd/src/rbtdrn_conformance.rs",
+        "Tools/rbk/rbt0/src/rbtchd_damnatio.rs",
+        "Tools/rbk/rbt0/src/rbtchn_conformance.rs",
         "rbmm_moorings/buml_launchers/launcher.rbvw_workbench.sh",
     ] {
         assert!(
