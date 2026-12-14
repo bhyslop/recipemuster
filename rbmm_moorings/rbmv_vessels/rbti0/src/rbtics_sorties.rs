@@ -17,7 +17,7 @@
 //
 // RBIDA_SORTIES — ported python sorties (rbtis_*.py) as ifrit attack variants
 //
-// Each sortie was originally a python module in Tools/rbk/rbtid/. This module
+// Each sortie was originally a python module in Tools/rbk/rbti0/. This module
 // reproduces the same security checks in Rust, producing a single rbtica_Verdict
 // (PASS if all sub-checks pass, FAIL on first failure).
 //

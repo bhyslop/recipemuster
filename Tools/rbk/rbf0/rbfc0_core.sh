@@ -107,15 +107,15 @@ zrbfc0_kindle() {
 
   buc_log_args 'Step script directories (used by shared about/vouch/preflight assembly)'
   local z_self_dir="${BASH_SOURCE[0]%/*}"
-  readonly ZRBFC0_RBGJA_STEPS_DIR="${z_self_dir}/../rbgja"
+  readonly ZRBFC0_RBGJA_STEPS_DIR="${z_self_dir}/../rbgja0"
   test -d "${ZRBFC0_RBGJA_STEPS_DIR}" || buc_die_now "RBGJA steps directory not found: ${ZRBFC0_RBGJA_STEPS_DIR}"
-  readonly ZRBFC0_RBGJV_STEPS_DIR="${z_self_dir}/../rbgjv"
+  readonly ZRBFC0_RBGJV_STEPS_DIR="${z_self_dir}/../rbgjv0"
   test -d "${ZRBFC0_RBGJV_STEPS_DIR}" || buc_die_now "RBGJV steps directory not found: ${ZRBFC0_RBGJV_STEPS_DIR}"
-  readonly ZRBFC0_RBGJR_STEPS_DIR="${z_self_dir}/../rbgjr"
+  readonly ZRBFC0_RBGJR_STEPS_DIR="${z_self_dir}/../rbgjr0"
   test -d "${ZRBFC0_RBGJR_STEPS_DIR}" || buc_die_now "RBGJR steps directory not found: ${ZRBFC0_RBGJR_STEPS_DIR}"
 
   buc_log_args 'Shared cloud-step snippet library (zrbfcb_expand_includes #@rbgjs_include)'
-  readonly ZRBFC0_RBGJS_SNIPPETS_DIR="${z_self_dir}/../rbgjs"
+  readonly ZRBFC0_RBGJS_SNIPPETS_DIR="${z_self_dir}/../rbgjs0"
   test -d "${ZRBFC0_RBGJS_SNIPPETS_DIR}" || buc_die_now "RBGJS snippets directory not found: ${ZRBFC0_RBGJS_SNIPPETS_DIR}"
 
   buc_log_args 'Tool image refs — mutable kindle state, populated by zrbfca_resolve_tool_images'

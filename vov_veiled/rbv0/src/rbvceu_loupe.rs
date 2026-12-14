@@ -216,47 +216,47 @@ const ZRBVCEU_VEIL_EXEMPT: &[(&str, &[zrbvceu_Class], &str)] = &[
         "the parcel door spells the stand directory's name (accepted residue, operator ruling)",
     ),
     (
-        "diagrams/rbdgl_federation-login.puml",
+        "diagrams/rbd0/rbdgl_federation-login.puml",
         &[zrbvceu_Class::Token, zrbvceu_Class::Memo],
         ZRBVCEU_DIAGRAM_REASON,
     ),
     (
-        "diagrams/rbdgl_federation-login-light.svg",
+        "diagrams/rbd0/rbdgl_federation-login-light.svg",
         &[zrbvceu_Class::Token, zrbvceu_Class::Memo],
         ZRBVCEU_DIAGRAM_REASON,
     ),
     (
-        "diagrams/rbdgl_federation-login-dark.svg",
+        "diagrams/rbd0/rbdgl_federation-login-dark.svg",
         &[zrbvceu_Class::Token, zrbvceu_Class::Memo],
         ZRBVCEU_DIAGRAM_REASON,
     ),
     (
-        "diagrams/rbdgm_federation-seam.puml",
+        "diagrams/rbd0/rbdgm_federation-seam.puml",
         &[zrbvceu_Class::Token, zrbvceu_Class::Memo],
         ZRBVCEU_DIAGRAM_REASON,
     ),
     (
-        "diagrams/rbdgm_federation-seam-light.svg",
+        "diagrams/rbd0/rbdgm_federation-seam-light.svg",
         &[zrbvceu_Class::Token, zrbvceu_Class::Memo],
         ZRBVCEU_DIAGRAM_REASON,
     ),
     (
-        "diagrams/rbdgm_federation-seam-dark.svg",
+        "diagrams/rbd0/rbdgm_federation-seam-dark.svg",
         &[zrbvceu_Class::Token, zrbvceu_Class::Memo],
         ZRBVCEU_DIAGRAM_REASON,
     ),
     (
-        "diagrams/rbdgs_federation-setup.puml",
+        "diagrams/rbd0/rbdgs_federation-setup.puml",
         &[zrbvceu_Class::Token, zrbvceu_Class::Memo],
         ZRBVCEU_DIAGRAM_REASON,
     ),
     (
-        "diagrams/rbdgs_federation-setup-light.svg",
+        "diagrams/rbd0/rbdgs_federation-setup-light.svg",
         &[zrbvceu_Class::Token, zrbvceu_Class::Memo],
         ZRBVCEU_DIAGRAM_REASON,
     ),
     (
-        "diagrams/rbdgs_federation-setup-dark.svg",
+        "diagrams/rbd0/rbdgs_federation-setup-dark.svg",
         &[zrbvceu_Class::Token, zrbvceu_Class::Memo],
         ZRBVCEU_DIAGRAM_REASON,
     ), //

@@ -4,7 +4,7 @@
 
 - **RBAU** → `Tools/rbk/rba0/rbau_auth.sh`
 - **RBDC** → `Tools/rbk/rbd0/rbdc_derived.sh`
-- **RBDG** → `diagrams/rbdg*`
+- **RBDG** → `diagrams/rbd0/rbdg*`
 - **RBF** → 
 - **RBFB** → `Tools/rbk/rbf0/rbfb_beckon.sh`
 - **RBFC** → `Tools/rbk/rbf0/rbfc*`
@@ -51,7 +51,7 @@
 - **RBGP** → `Tools/rbk/rbg0/rbgp_payor.sh`
 - **RBGV** → `Tools/rbk/rbg0/rbgv_probe.sh`
 - **RBGW** → `Tools/rbk/rbg0/rbgw_capabilities.sh`
-- **RBGJS** → `Tools/rbk/rbgjs/`
+- **RBGJS** → `Tools/rbk/rbgjs0/`
 - **RBH0** → `Tools/rbk/rbh0/`
 - **RBHO0** → `Tools/rbk/rbh0/rbho0_*.sh`
 - **RBHP0** → `Tools/rbk/rbh0/rbhp0_*.sh`
