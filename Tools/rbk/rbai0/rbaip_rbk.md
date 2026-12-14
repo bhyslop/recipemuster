@@ -55,7 +55,7 @@
 - **RBH0** → `Tools/rbk/rbh0/`
 - **RBHO0** → `Tools/rbk/rbh0/rbho0_*.sh`
 - **RBHP0** → `Tools/rbk/rbh0/rbhp0_*.sh`
-- **RBID** → `rbmm_moorings/rbmv_vessels/common-ifrit-context/`
+- **RBID** → `rbmm_moorings/rbmv_vessels/rbti0/`
 - **RBJ** → 
 - **RBJS** → `rbmm_moorings/rbmv_vessels/common-sentry-context/rbjs_sentry.sh`
 - **RBLD** → `Tools/rbk/rbld*`
@@ -73,6 +73,6 @@
 - **RBPC** → `Tools/rbk/rbpc_constants.sh`
 - **RBYC** → `Tools/rbk/rbyc_common.sh`
 - **RBQ** → `Tools/rbk/rbq_qualify.sh`
-- **RBTD** → `Tools/rbk/rbtd/`
-- **RBTE** → `Tools/rbk/rbtd/rbte_cli.sh`
+- **RBTD** → `Tools/rbk/rbt0/`
+- **RBTE** → `Tools/rbk/rbt0/rbte_cli.sh`
 - **RBUH** → `Tools/rbk/rbuh_http.sh`

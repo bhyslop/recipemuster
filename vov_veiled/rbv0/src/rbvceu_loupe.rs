@@ -191,17 +191,17 @@ const ZRBVCEU_DIAGRAM_REASON: &str =
 /// in — never to name a withheld document.
 const ZRBVCEU_VEIL_EXEMPT: &[(&str, &[zrbvceu_Class], &str)] = &[
     (
-        "Tools/rbk/rbtd/src/rbtdrq_pyx.rs",
+        "Tools/rbk/rbt0/src/rbtchx_pyx.rs",
         &[zrbvceu_Class::Veil, zrbvceu_Class::Doc],
         "its no-.adoc case's skip-dir list spells the veiled-dir literal it must not descend into, and its secret-scan roots spell it again as a tree the scan must descend INTO; its sample document names are made-up data (accepted)",
     ),
     (
-        "Tools/rbk/rbtd/src/rbtdrq_damnatio.rs",
+        "Tools/rbk/rbt0/src/rbtchd_damnatio.rs",
         &[zrbvceu_Class::Veil],
         "its identity sweep's skip-dir list spells the veiled-dir literal it must not descend into",
     ),
     (
-        "Tools/rbk/rbtd/src/rbtdrn_conformance.rs",
+        "Tools/rbk/rbt0/src/rbtchn_conformance.rs",
         &[zrbvceu_Class::Veil],
         "its curl-scan exemption table addresses a withheld tree by path; dead in the stripped tree, where that tree is gone",
     ),

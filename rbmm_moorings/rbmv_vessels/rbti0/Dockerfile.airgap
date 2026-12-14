@@ -5,7 +5,7 @@
 # fetch while Cargo.lock matches the forge's — only the project's own rbti crate
 # compiles.
 #
-# Build context: rbmv_vessels/common-ifrit-context/ (shared with tether variant)
+# Build context: rbmv_vessels/rbti0/ (shared with tether variant)
 
 ARG RBF_IMAGE_1
 FROM ${RBF_IMAGE_1}

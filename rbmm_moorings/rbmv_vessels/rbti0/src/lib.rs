@@ -20,7 +20,5 @@
 #![deny(warnings)]
 #![allow(non_camel_case_types)]
 
-#[path = "rbida_attacks.rs"]
 pub mod rbtica_attacks;
-#[path = "rbida_sorties.rs"]
 pub mod rbtics_sorties;

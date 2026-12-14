@@ -61,7 +61,7 @@ Annotations for the acronym homes indexed in `Tools/rbk/rbai0/rbaip_rbk.md` — 
   - `rbh*` is the Handbook family (human-facing procedures), beside `rbg*` (Google machinery). Two groups: `RBHO` onboarding, `RBHP` payor. Onboarding's colophons are `rbw-o` (its entry) and `rbw-O*` (its tracks); the payor's guided procedures run as `rbw-gP*`.
   - **RBHO0** → `Tools/rbk/rbh0/rbho0_*.sh` (Onboarding — CLI `rbho0_cli.sh` and the group's entry module `rbho0_onboarding.sh`, holding its probes and shared helpers)
   - **RBHP0** → `Tools/rbk/rbh0/rbhp0_*.sh` (Payor — CLI `rbhp0_cli.sh`, with full regime, OAuth and IAM dependencies, and the group's entry module `rbhp0_payor.sh`)
-- **RBID** → `rbmm_moorings/rbmv_vessels/common-ifrit-context/` (Ifrit — in-bottle attack binary for crucible testing; shared source across tether/airgap variants)
+- **RBID** → `rbmm_moorings/rbmv_vessels/rbti0/` (Ifrit — in-bottle attack binary for crucible testing; shared source across tether/airgap variants)
 - **RBJ**  → Jailer prefix (names no file; children rbjs, rbjp, rbje, rbjh)
 - **RBJS** → `rbmm_moorings/rbmv_vessels/common-sentry-context/rbjs_sentry.sh` (Jailer Sentry - container security setup: iptables, dnsmasq, enclave network; ships in the sentry vessel build context, not Tools/rbk/)
 - **RBLD** → `Tools/rbk/rbld*` (Lode capture family — capture on the fetching side, with the in-pool cloud steps in `rbgjl/`; registry namespace `rbi_ld`; colophons `rbw-l*`. `rbld` names no file. Its children: CLI `rbld0_cli`, entry `rbld0_lode`, lifecycle `rbldl_`, capture-assembly spine `rblds_`, delete `rbldd_`, kind decoder `rbldk_`, and the per-kind bodies `rbldb_`/`rbldr_`/`rbldw_`/`rbldv_`.)
@@ -80,8 +80,8 @@ Annotations for the acronym homes indexed in `Tools/rbk/rbai0/rbaip_rbk.md` — 
 - **RBPC** → `Tools/rbk/rbpc_constants.sh` (Proving Constants — the freehold test rig's constants, chiefly the one federated subject its tests admit, which stands for the rig's whole life while the foedus and depot it is admitted to are re-made. The zipper's constant emit projects them to the theurge as `RBTGEC_FREEHOLD_*`.)
 - **RBYC** → `Tools/rbk/rbyc_common.sh` (Common vocabulary — linked term constants for handbook yelp fragments)
 - **RBQ**  → `Tools/rbk/rbq_qualify.sh` (Qualification orchestrator - tabtarget/colophon/nameplate health)
-- **RBTD** → `Tools/rbk/rbtd/` (Theurge — crucible test orchestrator)
-- **RBTE** → `Tools/rbk/rbtd/rbte_cli.sh` (Theurge test engine CLI entry point)
+- **RBTD** → `Tools/rbk/rbt0/` (Theurge — crucible test orchestrator)
+- **RBTE** → `Tools/rbk/rbt0/rbte_cli.sh` (Theurge test engine CLI entry point)
 - **RBUH** → `Tools/rbk/rbuh_http.sh` (Utility HTTP — JSON REST, polling, shared temp-file machinery)
 
 #### Moorings Filesystem Family (`rbm*_`)
