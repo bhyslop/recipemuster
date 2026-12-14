@@ -4,7 +4,7 @@
 
 - **RBAU** → `Tools/rbk/rba0/rbau_auth.sh`
 - **RBDC** → `Tools/rbk/rbd0/rbdc_derived.sh`
-- **RBDG** → `diagrams/rbdg*`
+- **RBDG** → `diagrams/rbd0/rbdg*`
 - **RBF** → 
 - **RBFB** → `Tools/rbk/rbf0/rbfb_beckon.sh`
 - **RBFC** → `Tools/rbk/rbf0/rbfc*`

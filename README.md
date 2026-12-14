@@ -25,7 +25,7 @@ Windows host support works and is exercised in testing, but is not yet part of t
 
 **Project page**: [scaleinv.github.io/recipebottle](https://scaleinv.github.io/recipebottle)
 
-<p align="center"><img src="diagrams/rbm-abstract-drawio.svg" alt="Recipe Bottle architecture diagram" width="720"></p>
+<p align="center"><img src="diagrams/rbm0/rbm-abstract-drawio.svg" alt="Recipe Bottle architecture diagram" width="720"></p>
 
 ## Environment
 
