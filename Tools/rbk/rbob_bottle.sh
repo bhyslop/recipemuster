@@ -307,7 +307,7 @@ zrbob_hallmark_is_kludge_predicate() {
 # declares. The vessel's own directory is in the set only where it is itself the
 # declared context. A vessel directory typically holds only rbrv.env while its
 # context is a shared sibling under the root (common-sentry-context,
-# common-ifrit-context), so the declared context is in the set whole: an edit to
+# rbti0), so the declared context is in the set whole: an edit to
 # a shared input stales every pin that declares it, and an edit to another
 # vessel's directory or to a file at the root stales none. The rbrv.env is read
 # by sourcing it in an isolation subshell; one that is absent or declares

@@ -54,7 +54,9 @@ zrbte_kindle() {
   # first-parent commit touching them: the seat's own line, not a landed walk,
   # so a billet carrying unlanded commits states where it actually stands.
   ZRBTE_ROOTS=(
-    "Tools/rbk/rbtd"
+    "Tools/rbk/rbt0"
+    # The breviary its crate root holds by path, until the census renders it here.
+    "Tools/rbk/rbtd/src/rbtdgb_breviary.rs"
     "Tools/brk/brp0"
   )
   readonly ZRBTE_ROOTS
@@ -82,7 +84,7 @@ zrbte_kindle() {
   readonly ZRBTE_BINARY="${z_dir}/target/debug/rbt"
 
   # Suite→fixture composition is owned by theurge (RBTDRC_SUITES in
-  # rbtdrc_crucible.rs), not bash. Suite names survive here only as tabtarget
+  # rbtccc_crucible.rs), not bash. Suite names survive here only as tabtarget
   # imprints passed straight through to the binary's `suite` mode.
 
   readonly ZRBTE_KINDLED=1

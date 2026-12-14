@@ -27,13 +27,13 @@ ZRBCC_SOURCED=1
 
 # Kit directory — source-time self-location. rbcc lives at the RBK kit root,
 # so its own directory IS the kit dir. No launcher environment dependency;
-# available the instant this file is sourced (canon: rbtd/rbte_cli.sh).
+# available the instant this file is sourced (canon: rbt0/rbte_cli.sh).
 readonly RBCC_kit_dir="${BASH_SOURCE[0]%/*}"
 
 # Generated zipper-derived artifacts — the theurge build materializes both
 # (write-on-change), rbq's gates verify them. Absolute, composed from the
 # readonly kit dir (source-time, no kindle dependency).
-readonly RBCC_rbtdgc_consts_file="${RBCC_kit_dir}/rbtd/src/rbtdgc_consts.rs"
+readonly RBCC_rbtdgc_consts_file="${RBCC_kit_dir}/rbt0/src/rbtgec_consts.rs"
 readonly RBCC_tabtarget_context_file="${RBCC_kit_dir}/rbai0/rbaie_tabtarget.md"
 
 # ── Moorings inventory constants ──────────────────────────────────────────

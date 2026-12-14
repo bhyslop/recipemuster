@@ -76,7 +76,7 @@ use crate::rbtcem_manifest::RBTCEM_FIXTURE_PYX;
 /// Repo-relative lockfile naming the exact resolved dependency graph of the one
 /// Rust crate that ships in the consumer release. The other crates under Tools/
 /// are stripped from the candidate, so their graphs are not release surface.
-pub(crate) const ZRBTCHX_LOCKFILE: &str = "Tools/rbk/rbtd/Cargo.lock";
+pub(crate) const ZRBTCHX_LOCKFILE: &str = "Tools/rbk/rbt0/Cargo.lock";
 
 /// SPDX expressions vetted as acceptable for a dependency of an Apache-2.0
 /// release. Every expression admits at least one permissive license under which
@@ -268,7 +268,7 @@ pub(crate) const ZRBTCHX_SECRET_FILES: &[&str] = &[
 
 /// This module's own source. Named as a constant because it is both an exempt
 /// path below and the file a table-consistency finding points at.
-pub(crate) const ZRBTCHX_SELF_EXEMPT: &str = "Tools/rbk/rbtd/src/rbtdrq_pyx.rs";
+pub(crate) const ZRBTCHX_SELF_EXEMPT: &str = "Tools/rbk/rbt0/src/rbtchx_pyx.rs";
 
 /// Repo-relative paths exempt from the secret-shape scan, each with the reason
 /// it is exempt. An exemption is an OPERATOR ACT, not a maintenance chore: every

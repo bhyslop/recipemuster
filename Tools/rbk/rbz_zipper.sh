@@ -284,7 +284,7 @@ zrbz_kindle() {
   # other rbw command — no second workbench. Suites fold the former
   # tP/tS/tT into rbw-ts imprints (gauntlet/skirmish/siege).
   buz_group RBZ__GROUP_THEURGE    "rbw-t"   "Theurge — Test infrastructure"
-  z_mod="rbtd/rbte_cli.sh"
+  z_mod="rbt0/rbte_cli.sh"
   # Build/Test carry the imprint channel solely to forward the caller's
   # args ("$@"); the 2-segment filename leaves BURD_TOKEN_3 empty, so no folio
   # is consumed. (Empty channel would drop the args; param1 would eat the first.)
@@ -322,7 +322,7 @@ zrbz_kindle() {
 ######################################################################
 # Rust const projection (colophons → RBTGEC_)
 
-# The tomes rbtdgc_consts.rs is DEFINED OVER. Not a description of what some
+# The tomes rbtgec_consts.rs is DEFINED OVER. Not a description of what some
 # caller happened to kindle — the artifact's own roster, and the reason it is a
 # constant here rather than an accident of each caller's furnish.
 #
@@ -338,7 +338,7 @@ zrbz_kindle() {
 ZRBZ_CONSTS_TOME_ROLL=("rbz" "buwz")
 
 # rbz_emit_consts() - Emit the complete generated colophon consts file to stdout.
-# The single producer of rbtdgc_consts.rs content, shared by the theurge build
+# The single producer of rbtgec_consts.rs content, shared by the theurge build
 # (rbz_generate_consts), rbq's freshness gate, and the release sterilizer, so no
 # two of them can ever diverge. Four sections under one banner: the colophon block
 # (buz_emit_colophon_consts walks each rostered tome under its own add/strip

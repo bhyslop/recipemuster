@@ -18,7 +18,7 @@
 // RBTDRM — colophon manifest verification for theurge
 
 // Colophon names are projected from the zipper registry into the generated
-// RBTGEC_* consts (rbtdgc_consts.rs). This module consumes them for the
+// RBTGEC_* consts (rbtgec_consts.rs). This module consumes them for the
 // per-fixture required-colophon manifest and the role→probe mapping. Colophon
 // existence is enforced by compilation (this map references the generated
 // consts directly) plus the build-time diff gate (rbq regenerates and diffs
@@ -26,7 +26,7 @@
 use crate::rbtgec_consts::*;
 
 // Credential roles are projected from rbcc_constants.sh into the generated
-// RBTGEC_ACCOUNT_* consts (rbtdgc_consts.rs) — consumed here and across the access
+// RBTGEC_ACCOUNT_* consts (rbtgec_consts.rs) — consumed here and across the access
 // probe surface.
 
 /// Map a credential role to its access-probe colophon. Returns None for
@@ -216,7 +216,7 @@ pub const RBTCEM_FIXTURE_CALIBRANT_SENTINEL: &str = "calibrant-sentinel";
 pub const RBTCEM_FIXTURE_CALIBRANT_COVERAGE_ALIGNED: &str = "calibrant-coverage-aligned";
 pub const RBTCEM_FIXTURE_CALIBRANT_COVERAGE_UNDECLARED: &str = "calibrant-coverage-undeclared";
 pub const RBTCEM_FIXTURE_CALIBRANT_COVERAGE_UNUSED: &str = "calibrant-coverage-unused";
-// Calibrant tariff needle — proves the tariff shortfall gate (rbtdre_engine.rs)
+// Calibrant tariff needle — proves the tariff shortfall gate (rbtcee_engine.rs)
 // reddens a fixture that ran short of its declared invocation count. Its single
 // case SKIPS and invokes nothing against a declared count of one, so the fixture
 // exits zero without the gate and FAILs with it. Roster-only, driven by the
@@ -231,7 +231,7 @@ pub const RBTCEM_FIXTURE_CALIBRANT_TARIFF_DRIFT: &str = "calibrant-tariff-drift"
 pub const RBTCEM_FIXTURE_TOUCHSTONE: &str = "touchstone";
 
 // Operation verbs and container roles are generated as RBTGEC_VERB_* and
-// RBTGEC_CONTAINER_* (rbtdgc_consts.rs) from their canonical bash home in
+// RBTGEC_CONTAINER_* (rbtgec_consts.rs) from their canonical bash home in
 // rbcc_constants.sh; consumers source those directly. Compound operations like
 // "kludge sentry" are composed at the call site from RBTGEC_VERB_KLUDGE and the
 // relevant RBTGEC_CONTAINER_* constant.
