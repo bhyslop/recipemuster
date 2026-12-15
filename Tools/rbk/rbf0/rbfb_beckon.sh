@@ -30,7 +30,7 @@ set -euo pipefail
 test -z "${ZRBFB_SOURCED:-}" || buc_die_now "Module rbfb multiply sourced - check sourcing hierarchy"
 ZRBFB_SOURCED=1
 
-source "${BASH_SOURCE[0]%/*}/../rbcg_breviary.sh" || buc_die_now "Failed to source rbcg_breviary.sh"
+source "${BASH_SOURCE[0]%/*}/../rbc0/rbcg_breviary.sh" || buc_die_now "Failed to source rbcg_breviary.sh"
 
 ######################################################################
 # Beckon (rbfb_*)

@@ -55,8 +55,6 @@ zrbte_kindle() {
   # so a billet carrying unlanded commits states where it actually stands.
   ZRBTE_ROOTS=(
     "Tools/rbk/rbt0"
-    # The breviary its crate root holds by path, until the census renders it here.
-    "Tools/rbk/rbtd/src/rbtdgb_breviary.rs"
     "Tools/brk/brp0"
   )
   readonly ZRBTE_ROOTS

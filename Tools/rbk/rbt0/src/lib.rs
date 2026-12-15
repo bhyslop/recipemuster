@@ -22,7 +22,6 @@
 #![allow(private_interfaces)]
 
 #[cfg_attr(rustfmt, rustfmt::skip)]
-#[path = "../../rbtd/src/rbtdgb_breviary.rs"]
 pub mod rbtgeb_breviary;
 #[cfg_attr(rustfmt, rustfmt::skip)]
 pub mod rbtgec_consts;
