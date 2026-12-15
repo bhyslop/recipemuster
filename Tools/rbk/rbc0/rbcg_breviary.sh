@@ -15,7 +15,7 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 #
-# Co-maintained with its sibling in the other dialect, Tools/rbk/rbtd/src/rbtdgb_breviary.rs - do not hand-edit.
+# Co-maintained with its sibling in the other dialect, Tools/rbk/rbt0/src/rbtgeb_breviary.rs - do not hand-edit.
 # The human-presentation surface forms of the governed words homed in RBK.
 # A string that spells one of these words in its own bytes has left the home.
 # Beside them, the colophons and exit codes attached at definitions, each named for the definition it is attached at.
