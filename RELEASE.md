@@ -242,7 +242,7 @@ It gates the [narthex](#Narthex), confirms the [regulus](#Regulus) still matches
 <a id="RegulusReading"></a>While the `gauntlet` runs, take the private reading.
 The [regulus](#Regulus) is one commit atop public main, so that commit is everything the public will newly see, and its pull request in the private [narthex](#Narthex) is where you read it; the file list [ostend](#Ostend) shows later carries names only.
 Signed in to GitHub, open the compare link [docimasy](#Docimasy) printed, `main...POSTULANT_LOCAL`, its base `main` and its head `POSTULANT_LOCAL`, never the reverse, and press "Create pull request"; its title and description fill from the prepared text.
-Read its "Files changed" through, then merge it with any of the merge buttons, and never press "Delete branch": [ostend](#Ostend) needs `POSTULANT_LOCAL` standing in the [narthex](#Narthex).
+Read its "Files changed" through, then merge it by "Squash and merge", which the merge button's menu offers, looking before you confirm that the commit's text shows the brief and its bullets and no branch name, and never press "Delete branch": [ostend](#Ostend) needs `POSTULANT_LOCAL` standing in the [narthex](#Narthex).
 Anything that should not be public means no merge, a repair and another cohobation, the `gauntlet` then running or run being spent.
 A pull request's page can show a large diff only in part (GitHub documents a limit of 20,000 lines or 1 MB of diff for its Enterprise Server editions, and github.com's own figure is unread), so what the page does not show stands on the cut's assays alone.
 [Ostend](#Ostend) refuses to open until the main of the [narthex](#Narthex) holds the [regulus](#Regulus) tree.
