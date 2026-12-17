@@ -59,6 +59,7 @@ use crate::rbtgeb_breviary::{
     RBTGEB_EXPUNGE_DENTIL,
     RBTGEB_PERUSE_DENTIL,
     RBTGEB_RUNWAY_DENTIL,
+    RBTGEB_SEDERUNT_BASE,
     RBTGEB_UNSEISED_DENTIL,
     RBTGEB_VACANT_DENTIL, //
 };
@@ -94,7 +95,6 @@ use crate::rbtgec_consts::{
     RBTGEC_MANTLE_DIRECTOR,
     RBTGEC_MANTLE_GOVERNOR,
     RBTGEC_MANTLE_RETRIEVER,
-    RBTGEC_NOUN_SEDERUNT,
     RBTGEC_NOVATE_SEDERUNT,
     RBTGEC_PLUMB_FULL,
     RBTGEC_RBRD_FILE,
@@ -2378,7 +2378,7 @@ fn rbtcgp_foedus_reuse(dir: &Path) -> rbtcee_Verdict {
                     "avow exit {} — open a fresh {} with {} (one device-flow click), \
                  then re-run\n{}",
                     r.exit_code,
-                    RBTGEC_NOUN_SEDERUNT,
+                    RBTGEB_SEDERUNT_BASE,
                     RBTGEC_NOVATE_SEDERUNT,
                     r.stderr, //
                 ));
@@ -3870,9 +3870,9 @@ fn zrbtcgp_sederunt_ready_arc(ctx: &mut rbtcei_Context, dir: &Path) -> Result<()
         Ok(r) if r.exit_code == 0 => r,
         Ok(r) => return Err(rbtcee_Verdict::Fail(format!(
             "{} espy exited {} — the probe reports verdicts and should never reject\nstdout:\n{}\nstderr:\n{}",
-            RBTGEC_NOUN_SEDERUNT, r.exit_code, r.stdout, r.stderr, //
+            RBTGEB_SEDERUNT_BASE, r.exit_code, r.stdout, r.stderr, //
         ))),
-        Err(e) => return Err(rbtcee_Verdict::Fail(format!("{} espy invocation: {}", RBTGEC_NOUN_SEDERUNT, e, //
+        Err(e) => return Err(rbtcee_Verdict::Fail(format!("{} espy invocation: {}", RBTGEB_SEDERUNT_BASE, e, //
         ))),
     };
     let _ = std::fs::write(dir.join("00-espy-stdout.txt"), &espy.stdout);
@@ -3883,7 +3883,7 @@ fn zrbtcgp_sederunt_ready_arc(ctx: &mut rbtcei_Context, dir: &Path) -> Result<()
         Err(e) => {
             return Err(rbtcee_Verdict::Fail(format!(
                 "espy wrote no {} fact: {}",
-                RBTGEC_NOUN_SEDERUNT,
+                RBTGEB_SEDERUNT_BASE,
                 e, //
             )));
         }
@@ -3910,7 +3910,7 @@ fn zrbtcgp_sederunt_ready_arc(ctx: &mut rbtcei_Context, dir: &Path) -> Result<()
         Err(e) => {
             return Err(rbtcee_Verdict::Fail(format!(
                 "{} fact unreadable: {}",
-                RBTGEC_NOUN_SEDERUNT,
+                RBTGEB_SEDERUNT_BASE,
                 e, //
             )));
         }
@@ -3920,7 +3920,7 @@ fn zrbtcgp_sederunt_ready_arc(ctx: &mut rbtcei_Context, dir: &Path) -> Result<()
         return Err(rbtcee_Verdict::Fail(format!(
             "no live {} ({}) — open a fresh full-window one with {} (one \
              device-flow sign-in), then re-run",
-            RBTGEC_NOUN_SEDERUNT,
+            RBTGEB_SEDERUNT_BASE,
             fact.replace('\n', ", "),
             RBTGEC_NOVATE_SEDERUNT, //
         )));
@@ -3937,7 +3937,7 @@ fn zrbtcgp_sederunt_ready_arc(ctx: &mut rbtcei_Context, dir: &Path) -> Result<()
              away\nstdout:\n{}\nstderr:\n{}",
                 r.exit_code,
                 RBTGEC_NOVATE_SEDERUNT,
-                RBTGEC_NOUN_SEDERUNT,
+                RBTGEB_SEDERUNT_BASE,
                 r.stdout,
                 r.stderr, //
             )));

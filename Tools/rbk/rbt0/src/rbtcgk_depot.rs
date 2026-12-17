@@ -79,6 +79,7 @@ use crate::rbtcgf_freehold::{
     RBTCGF_FACT_EXT_DEPOT,
     RBTCGF_FIELD_RBRD_DEPOT_MONIKER, //
 };
+use crate::rbtgeb_breviary::RBTGEB_SEDERUNT_BASE;
 use crate::rbtgec_consts::{
     RBTGEC_ACCOUNT_DIRECTOR,
     RBTGEC_ACCOUNT_RETRIEVER,
@@ -91,7 +92,6 @@ use crate::rbtgec_consts::{
     RBTGEC_LIST_DEPOT,
     RBTGEC_MANTLE_DIRECTOR,
     RBTGEC_MANTLE_RETRIEVER,
-    RBTGEC_NOUN_SEDERUNT,
     RBTGEC_NOVATE_SEDERUNT,
     RBTGEC_RBRD_FILE,
     RBTGEC_RECOGNOSCE_DEPOT, //
@@ -392,7 +392,7 @@ fn rbtcgk_avow(dir: &Path) -> rbtcee_Verdict {
                 "avowal failed (exit {}) — open a fresh {} before the run with {} \
                  (one device-flow click), then re-run\n{}",
                 r.exit_code,
-                RBTGEC_NOUN_SEDERUNT,
+                RBTGEB_SEDERUNT_BASE,
                 RBTGEC_NOVATE_SEDERUNT,
                 r.stderr, //
             ));
