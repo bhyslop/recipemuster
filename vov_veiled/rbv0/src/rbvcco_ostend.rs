@@ -276,9 +276,10 @@ fn zrbvcco_file_list_review(top: &Path, regulus_clone: &Path) {
 
 // ── The two public pushes ───────────────────────────────────
 
-/// The git arguments of one of ostend's two public pushes, pure: from the
-/// regulus, to the elected world's base URL alone, naming one explicit
-/// refspec — no force, no upstream, no fan-out, no remote.
+/// The git arguments of one push from the regulus, pure: to the one URL given,
+/// naming one explicit refspec — no force, no upstream, no fan-out, no remote.
+/// Ostend's two public pushes give it the elected world's base URL alone;
+/// docimasy's two into the narthex give it the narthex URL alone.
 pub(crate) fn zrbvcco_push_args(regulus: &str, base_url: &str, refspec: &str) -> Vec<String> {
     ["-C", regulus, "push", base_url, refspec]
         .iter()

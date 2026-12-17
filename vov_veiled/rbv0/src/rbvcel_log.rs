@@ -23,7 +23,10 @@
 // world is held here once, set at a command's entry before its first banner,
 // so the banner call sites carry no world of their own and none can forget it.
 
-use std::io::Write;
+use std::io::{
+    BufRead,
+    Write, //
+};
 use std::sync::OnceLock;
 
 use crate::rbvcew_world;
@@ -179,27 +182,28 @@ pub fn rbvcel_command_block(words: &[&str]) -> String {
     lines.join("\n")
 }
 
-/// Emit one shell command for the operator to type, split as
-/// rbvcel_command_block splits it.
-pub fn rbvcel_command(words: &[&str]) {
-    rbvcel_raw(&rbvcel_command_block(words));
-}
-
-/// Interactive confirmation ({rbskb_prompt}, RBS0 "Human Bash Ceremony Control
-/// Voicings"): shows `msg`, blocks on the hierophant's own stdin for a y/N
-/// line, and fatals on anything but an affirmative — decline, empty input, or
-/// closed stdin are all a decline. Only the ostend and the docimasy's gauntlet
-/// stage prompt; every other worker's own confirmation gate is left to fire on
-/// its own inherited stdio (rbvcer_run::rbvcer_stream leaves it unmolested here).
-pub fn rbvcel_confirm(msg: &str) {
+/// One yes-or-no question ({rbskb_prompt}, RBS0 "Human Bash Ceremony Control
+/// Voicings"): shows `msg` and reads one line from `answer`, true only on `y`
+/// or `yes`, case and surrounding space ignored. A decline, an empty line,
+/// closed input and a failed read are all no. The answer comes from the reader
+/// handed in, so a hurdle can give it.
+pub fn rbvcel_ask(msg: &str, answer: &mut dyn BufRead) -> bool {
     zrbvcel_emit(&format!(
         "?? {} [y/N] ",
         msg, //
     ));
     let mut line = String::new();
-    let read = std::io::stdin().read_line(&mut line);
-    let affirmative = matches!(read, Ok(n) if n > 0)
-        && matches!(line.trim().to_lowercase().as_str(), "y" | "yes");
+    let read = answer.read_line(&mut line);
+    matches!(read, Ok(n) if n > 0) && matches!(line.trim().to_lowercase().as_str(), "y" | "yes")
+}
+
+/// Interactive confirmation: rbvcel_ask on the hierophant's own stdin, fatal
+/// on anything but an affirmative. Only the ostend, the docimasy's two pushes
+/// into the narthex and its gauntlet stage prompt; every other worker's own
+/// confirmation gate is left to fire on its own inherited stdio
+/// (rbvcer_run::rbvcer_stream leaves it unmolested here).
+pub fn rbvcel_confirm(msg: &str) {
+    let affirmative = rbvcel_ask(msg, &mut std::io::stdin().lock());
     if !affirmative {
         crate::rbvcel_fatal!(
             "declined: {}",
