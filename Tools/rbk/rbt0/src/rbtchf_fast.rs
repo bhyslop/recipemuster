@@ -89,7 +89,7 @@ const RBTCHF_BUC_COMMAND: &str = "Tools/buk/buc_command.sh";
 const RBTCHF_BUYM_YELP: &str = "Tools/buk/buym_yelp.sh";
 const RBTCHF_BUBC_CONSTANTS: &str = "Tools/buk/bubc_constants.sh";
 const RBTCHF_BURD_REGIME: &str = "Tools/buk/burd_regime.sh";
-const RBTDRF_BURD_FILE_KEY: &str = "BURD_BURD_FILE";
+const RBTCHF_BURD_FILE_KEY: &str = "BURD_BURD_FILE";
 const RBTCHF_RBLDS_SPINE: &str = "Tools/rbk/rbl0/rblds_spine.sh";
 
 // ── Helpers ──────────────────────────────────────────────────
@@ -136,7 +136,7 @@ struct zrbtchf_Sub {
 }
 
 impl zrbtchf_Sub {
-    const fn zrbtdrf_ok(label: &'static str, setup: &'static str) -> Self {
+    const fn zrbtchf_ok(label: &'static str, setup: &'static str) -> Self {
         Self {
             label,
             setup,
@@ -144,7 +144,7 @@ impl zrbtchf_Sub {
             expect_code: 0,
         }
     }
-    const fn zrbtdrf_fatal(label: &'static str, setup: &'static str) -> Self {
+    const fn zrbtchf_fatal(label: &'static str, setup: &'static str) -> Self {
         Self {
             label,
             setup,
@@ -152,7 +152,7 @@ impl zrbtchf_Sub {
             expect_code: RBTGEB_BUSX_ENROLL_DENTIL,
         }
     }
-    const fn zrbtdrf_ok_cmd(
+    const fn zrbtchf_ok_cmd(
         label: &'static str,
         setup: &'static str,
         command: &'static str,
@@ -164,7 +164,7 @@ impl zrbtchf_Sub {
             expect_code: 0,
         }
     }
-    const fn zrbtdrf_fatal_cmd(
+    const fn zrbtchf_fatal_cmd(
         label: &'static str,
         setup: &'static str,
         command: &'static str,
@@ -194,7 +194,7 @@ pub(crate) fn rbtchf_run_bash(
         .arg("-c")
         .arg(script)
         .current_dir(project_root)
-        .env_remove(RBTDRF_BURD_FILE_KEY)
+        .env_remove(RBTCHF_BURD_FILE_KEY)
         .output()
         .map_err(|e| {
             format!(
@@ -401,7 +401,7 @@ fn rbtchf_ev_string_valid(dir: &Path) -> rbtcee_Verdict {
         "buv_regime_enroll \"TEST\"\nbuv_group_enroll \"Strings\"\n\
          buv_string_enroll TEST_NAME 1 20 \"Test name\"\n\
          buv_string_enroll TEST_DESC 3 50 \"Test description\"",
-        &[zrbtchf_Sub::zrbtdrf_ok(
+        &[zrbtchf_Sub::zrbtchf_ok(
             "valid strings",
             "export TEST_NAME=\"hello\"\nexport TEST_DESC=\"a valid description\"",
         )],
@@ -413,7 +413,7 @@ fn rbtchf_ev_string_empty_optional(dir: &Path) -> rbtcee_Verdict {
         dir,
         "buv_regime_enroll \"TEST\"\nbuv_group_enroll \"Strings\"\n\
          buv_string_enroll TEST_OPT 0 20 \"Optional field\"",
-        &[zrbtchf_Sub::zrbtdrf_ok(
+        &[zrbtchf_Sub::zrbtchf_ok(
             "empty optional",
             "export TEST_OPT=\"\"",
         )],
@@ -425,7 +425,7 @@ fn rbtchf_ev_string_too_short(dir: &Path) -> rbtcee_Verdict {
         dir,
         "buv_regime_enroll \"TEST\"\nbuv_group_enroll \"Strings\"\n\
          buv_string_enroll TEST_NAME 5 20 \"Test name\"",
-        &[zrbtchf_Sub::zrbtdrf_fatal(
+        &[zrbtchf_Sub::zrbtchf_fatal(
             "too short",
             "export TEST_NAME=\"ab\"",
         )],
@@ -437,7 +437,7 @@ fn rbtchf_ev_string_too_long(dir: &Path) -> rbtcee_Verdict {
         dir,
         "buv_regime_enroll \"TEST\"\nbuv_group_enroll \"Strings\"\n\
          buv_string_enroll TEST_NAME 1 5 \"Test name\"",
-        &[zrbtchf_Sub::zrbtdrf_fatal(
+        &[zrbtchf_Sub::zrbtchf_fatal(
             "too long",
             "export TEST_NAME=\"toolongvalue\"",
         )],
@@ -449,7 +449,7 @@ fn rbtchf_ev_string_empty_required(dir: &Path) -> rbtcee_Verdict {
         dir,
         "buv_regime_enroll \"TEST\"\nbuv_group_enroll \"Strings\"\n\
          buv_string_enroll TEST_NAME 1 20 \"Test name\"",
-        &[zrbtchf_Sub::zrbtdrf_fatal(
+        &[zrbtchf_Sub::zrbtchf_fatal(
             "empty required",
             "export TEST_NAME=\"\"",
         )],
@@ -462,8 +462,8 @@ fn rbtchf_ev_xname_valid(dir: &Path) -> rbtcee_Verdict {
         "buv_regime_enroll \"TEST\"\nbuv_group_enroll \"Xnames\"\n\
          buv_xname_enroll TEST_IDENT 2 12 \"Identifier\"",
         &[
-            zrbtchf_Sub::zrbtdrf_ok("standard xname", "export TEST_IDENT=\"myName\""),
-            zrbtchf_Sub::zrbtdrf_ok("underscore and hyphen", "export TEST_IDENT=\"my_var-1\""),
+            zrbtchf_Sub::zrbtchf_ok("standard xname", "export TEST_IDENT=\"myName\""),
+            zrbtchf_Sub::zrbtchf_ok("underscore and hyphen", "export TEST_IDENT=\"my_var-1\""),
         ],
     )
 }
@@ -474,10 +474,10 @@ fn rbtchf_ev_xname_invalid(dir: &Path) -> rbtcee_Verdict {
         "buv_regime_enroll \"TEST\"\nbuv_group_enroll \"Xnames\"\n\
          buv_xname_enroll TEST_IDENT 2 12 \"Identifier\"",
         &[
-            zrbtchf_Sub::zrbtdrf_fatal("starts with digit", "export TEST_IDENT=\"1bad\""),
-            zrbtchf_Sub::zrbtdrf_fatal("contains dot", "export TEST_IDENT=\"my.name\""),
-            zrbtchf_Sub::zrbtdrf_fatal("too short", "export TEST_IDENT=\"x\""),
-            zrbtchf_Sub::zrbtdrf_fatal("too long", "export TEST_IDENT=\"abcdefghijklm\""),
+            zrbtchf_Sub::zrbtchf_fatal("starts with digit", "export TEST_IDENT=\"1bad\""),
+            zrbtchf_Sub::zrbtchf_fatal("contains dot", "export TEST_IDENT=\"my.name\""),
+            zrbtchf_Sub::zrbtchf_fatal("too short", "export TEST_IDENT=\"x\""),
+            zrbtchf_Sub::zrbtchf_fatal("too long", "export TEST_IDENT=\"abcdefghijklm\""),
         ],
     )
 }
@@ -487,7 +487,7 @@ fn rbtchf_ev_gname_valid(dir: &Path) -> rbtcee_Verdict {
         dir,
         "buv_regime_enroll \"TEST\"\nbuv_group_enroll \"Gnames\"\n\
          buv_gname_enroll TEST_PROJECT 3 20 \"Project ID\"",
-        &[zrbtchf_Sub::zrbtdrf_ok(
+        &[zrbtchf_Sub::zrbtchf_ok(
             "valid gname",
             "export TEST_PROJECT=\"my-project-01\"",
         )],
@@ -500,9 +500,9 @@ fn rbtchf_ev_gname_invalid(dir: &Path) -> rbtcee_Verdict {
         "buv_regime_enroll \"TEST\"\nbuv_group_enroll \"Gnames\"\n\
          buv_gname_enroll TEST_PROJECT 3 20 \"Project ID\"",
         &[
-            zrbtchf_Sub::zrbtdrf_fatal("uppercase", "export TEST_PROJECT=\"MyProject\""),
-            zrbtchf_Sub::zrbtdrf_fatal("ends with hyphen", "export TEST_PROJECT=\"my-project-\""),
-            zrbtchf_Sub::zrbtdrf_fatal("starts with digit", "export TEST_PROJECT=\"1project\""),
+            zrbtchf_Sub::zrbtchf_fatal("uppercase", "export TEST_PROJECT=\"MyProject\""),
+            zrbtchf_Sub::zrbtchf_fatal("ends with hyphen", "export TEST_PROJECT=\"my-project-\""),
+            zrbtchf_Sub::zrbtchf_fatal("starts with digit", "export TEST_PROJECT=\"1project\""),
         ],
     )
 }
@@ -512,7 +512,7 @@ fn rbtchf_ev_fqin_valid(dir: &Path) -> rbtcee_Verdict {
         dir,
         "buv_regime_enroll \"TEST\"\nbuv_group_enroll \"FQINs\"\n\
          buv_fqin_enroll TEST_IMAGE 5 100 \"Image reference\"",
-        &[zrbtchf_Sub::zrbtdrf_ok(
+        &[zrbtchf_Sub::zrbtchf_ok(
             "valid fqin",
             "export TEST_IMAGE=\"us-central1-docker.pkg.dev/my-proj/repo/image:latest\"",
         )],
@@ -525,8 +525,8 @@ fn rbtchf_ev_fqin_invalid(dir: &Path) -> rbtcee_Verdict {
         "buv_regime_enroll \"TEST\"\nbuv_group_enroll \"FQINs\"\n\
          buv_fqin_enroll TEST_IMAGE 5 100 \"Image reference\"",
         &[
-            zrbtchf_Sub::zrbtdrf_fatal("special char", "export TEST_IMAGE=\".invalid/path\""),
-            zrbtchf_Sub::zrbtdrf_fatal("empty", "export TEST_IMAGE=\"\""),
+            zrbtchf_Sub::zrbtchf_fatal("special char", "export TEST_IMAGE=\".invalid/path\""),
+            zrbtchf_Sub::zrbtchf_fatal("empty", "export TEST_IMAGE=\"\""),
         ],
     )
 }
@@ -539,8 +539,8 @@ fn rbtchf_ev_bool_valid(dir: &Path) -> rbtcee_Verdict {
         "buv_regime_enroll \"TEST\"\nbuv_group_enroll \"Booleans\"\n\
          buv_bool_enroll TEST_ENABLED \"Feature enabled\"",
         &[
-            zrbtchf_Sub::zrbtdrf_ok("value 1", "export TEST_ENABLED=\"1\""),
-            zrbtchf_Sub::zrbtdrf_ok("value 0", "export TEST_ENABLED=\"0\""),
+            zrbtchf_Sub::zrbtchf_ok("value 1", "export TEST_ENABLED=\"1\""),
+            zrbtchf_Sub::zrbtchf_ok("value 0", "export TEST_ENABLED=\"0\""),
         ],
     )
 }
@@ -551,9 +551,9 @@ fn rbtchf_ev_bool_invalid(dir: &Path) -> rbtcee_Verdict {
         "buv_regime_enroll \"TEST\"\nbuv_group_enroll \"Booleans\"\n\
          buv_bool_enroll TEST_ENABLED \"Feature enabled\"",
         &[
-            zrbtchf_Sub::zrbtdrf_fatal("string true", "export TEST_ENABLED=\"true\""),
-            zrbtchf_Sub::zrbtdrf_fatal("string yes", "export TEST_ENABLED=\"yes\""),
-            zrbtchf_Sub::zrbtdrf_fatal("number 2", "export TEST_ENABLED=\"2\""),
+            zrbtchf_Sub::zrbtchf_fatal("string true", "export TEST_ENABLED=\"true\""),
+            zrbtchf_Sub::zrbtchf_fatal("string yes", "export TEST_ENABLED=\"yes\""),
+            zrbtchf_Sub::zrbtchf_fatal("number 2", "export TEST_ENABLED=\"2\""),
         ],
     )
 }
@@ -563,7 +563,7 @@ fn rbtchf_ev_bool_empty(dir: &Path) -> rbtcee_Verdict {
         dir,
         "buv_regime_enroll \"TEST\"\nbuv_group_enroll \"Booleans\"\n\
          buv_bool_enroll TEST_ENABLED \"Feature enabled\"",
-        &[zrbtchf_Sub::zrbtdrf_fatal(
+        &[zrbtchf_Sub::zrbtchf_fatal(
             "empty",
             "export TEST_ENABLED=\"\"",
         )],
@@ -576,8 +576,8 @@ fn rbtchf_ev_enum_valid(dir: &Path) -> rbtcee_Verdict {
         "buv_regime_enroll \"TEST\"\nbuv_group_enroll \"Enums\"\n\
          buv_enum_enroll TEST_MODE \"Operating mode\" debug release test",
         &[
-            zrbtchf_Sub::zrbtdrf_ok("first choice", "export TEST_MODE=\"debug\""),
-            zrbtchf_Sub::zrbtdrf_ok("last choice", "export TEST_MODE=\"test\""),
+            zrbtchf_Sub::zrbtchf_ok("first choice", "export TEST_MODE=\"debug\""),
+            zrbtchf_Sub::zrbtchf_ok("last choice", "export TEST_MODE=\"test\""),
         ],
     )
 }
@@ -588,8 +588,8 @@ fn rbtchf_ev_enum_invalid(dir: &Path) -> rbtcee_Verdict {
         "buv_regime_enroll \"TEST\"\nbuv_group_enroll \"Enums\"\n\
          buv_enum_enroll TEST_MODE \"Operating mode\" debug release test",
         &[
-            zrbtchf_Sub::zrbtdrf_fatal("not a choice", "export TEST_MODE=\"production\""),
-            zrbtchf_Sub::zrbtdrf_fatal("case mismatch", "export TEST_MODE=\"Debug\""),
+            zrbtchf_Sub::zrbtchf_fatal("not a choice", "export TEST_MODE=\"production\""),
+            zrbtchf_Sub::zrbtchf_fatal("case mismatch", "export TEST_MODE=\"Debug\""),
         ],
     )
 }
@@ -599,7 +599,7 @@ fn rbtchf_ev_enum_empty(dir: &Path) -> rbtcee_Verdict {
         dir,
         "buv_regime_enroll \"TEST\"\nbuv_group_enroll \"Enums\"\n\
          buv_enum_enroll TEST_MODE \"Operating mode\" debug release test",
-        &[zrbtchf_Sub::zrbtdrf_fatal("empty", "export TEST_MODE=\"\"")],
+        &[zrbtchf_Sub::zrbtchf_fatal("empty", "export TEST_MODE=\"\"")],
     )
 }
 
@@ -611,9 +611,9 @@ fn rbtchf_ev_decimal_valid(dir: &Path) -> rbtcee_Verdict {
         "buv_regime_enroll \"TEST\"\nbuv_group_enroll \"Numerics\"\n\
          buv_decimal_enroll TEST_COUNT 1 100 \"Item count\"",
         &[
-            zrbtchf_Sub::zrbtdrf_ok("at minimum", "export TEST_COUNT=\"1\""),
-            zrbtchf_Sub::zrbtdrf_ok("at maximum", "export TEST_COUNT=\"100\""),
-            zrbtchf_Sub::zrbtdrf_ok("mid-range", "export TEST_COUNT=\"50\""),
+            zrbtchf_Sub::zrbtchf_ok("at minimum", "export TEST_COUNT=\"1\""),
+            zrbtchf_Sub::zrbtchf_ok("at maximum", "export TEST_COUNT=\"100\""),
+            zrbtchf_Sub::zrbtchf_ok("mid-range", "export TEST_COUNT=\"50\""),
         ],
     )
 }
@@ -623,7 +623,7 @@ fn rbtchf_ev_decimal_below(dir: &Path) -> rbtcee_Verdict {
         dir,
         "buv_regime_enroll \"TEST\"\nbuv_group_enroll \"Numerics\"\n\
          buv_decimal_enroll TEST_COUNT 1 100 \"Item count\"",
-        &[zrbtchf_Sub::zrbtdrf_fatal(
+        &[zrbtchf_Sub::zrbtchf_fatal(
             "below minimum",
             "export TEST_COUNT=\"0\"",
         )],
@@ -635,7 +635,7 @@ fn rbtchf_ev_decimal_above(dir: &Path) -> rbtcee_Verdict {
         dir,
         "buv_regime_enroll \"TEST\"\nbuv_group_enroll \"Numerics\"\n\
          buv_decimal_enroll TEST_COUNT 1 100 \"Item count\"",
-        &[zrbtchf_Sub::zrbtdrf_fatal(
+        &[zrbtchf_Sub::zrbtchf_fatal(
             "above maximum",
             "export TEST_COUNT=\"101\"",
         )],
@@ -647,7 +647,7 @@ fn rbtchf_ev_decimal_empty(dir: &Path) -> rbtcee_Verdict {
         dir,
         "buv_regime_enroll \"TEST\"\nbuv_group_enroll \"Numerics\"\n\
          buv_decimal_enroll TEST_COUNT 1 100 \"Item count\"",
-        &[zrbtchf_Sub::zrbtdrf_fatal(
+        &[zrbtchf_Sub::zrbtchf_fatal(
             "empty",
             "export TEST_COUNT=\"\"",
         )],
@@ -659,7 +659,7 @@ fn rbtchf_ev_ipv4_valid(dir: &Path) -> rbtcee_Verdict {
         dir,
         "buv_regime_enroll \"TEST\"\nbuv_group_enroll \"Network\"\n\
          buv_ipv4_enroll TEST_ADDR \"Server address\"",
-        &[zrbtchf_Sub::zrbtdrf_ok(
+        &[zrbtchf_Sub::zrbtchf_ok(
             "valid address",
             "export TEST_ADDR=\"192.168.1.1\"",
         )],
@@ -672,8 +672,8 @@ fn rbtchf_ev_ipv4_invalid(dir: &Path) -> rbtcee_Verdict {
         "buv_regime_enroll \"TEST\"\nbuv_group_enroll \"Network\"\n\
          buv_ipv4_enroll TEST_ADDR \"Server address\"",
         &[
-            zrbtchf_Sub::zrbtdrf_fatal("not dotted-quad", "export TEST_ADDR=\"not-an-ip\""),
-            zrbtchf_Sub::zrbtdrf_fatal("empty", "export TEST_ADDR=\"\""),
+            zrbtchf_Sub::zrbtchf_fatal("not dotted-quad", "export TEST_ADDR=\"not-an-ip\""),
+            zrbtchf_Sub::zrbtchf_fatal("empty", "export TEST_ADDR=\"\""),
         ],
     )
 }
@@ -684,9 +684,9 @@ fn rbtchf_ev_port_valid(dir: &Path) -> rbtcee_Verdict {
         "buv_regime_enroll \"TEST\"\nbuv_group_enroll \"Network\"\n\
          buv_port_enroll TEST_PORT \"Service port\"",
         &[
-            zrbtchf_Sub::zrbtdrf_ok("common port", "export TEST_PORT=\"8080\""),
-            zrbtchf_Sub::zrbtdrf_ok("minimum port", "export TEST_PORT=\"1\""),
-            zrbtchf_Sub::zrbtdrf_ok("maximum port", "export TEST_PORT=\"65535\""),
+            zrbtchf_Sub::zrbtchf_ok("common port", "export TEST_PORT=\"8080\""),
+            zrbtchf_Sub::zrbtchf_ok("minimum port", "export TEST_PORT=\"1\""),
+            zrbtchf_Sub::zrbtchf_ok("maximum port", "export TEST_PORT=\"65535\""),
         ],
     )
 }
@@ -697,9 +697,9 @@ fn rbtchf_ev_port_invalid(dir: &Path) -> rbtcee_Verdict {
         "buv_regime_enroll \"TEST\"\nbuv_group_enroll \"Network\"\n\
          buv_port_enroll TEST_PORT \"Service port\"",
         &[
-            zrbtchf_Sub::zrbtdrf_fatal("zero", "export TEST_PORT=\"0\""),
-            zrbtchf_Sub::zrbtdrf_fatal("above max", "export TEST_PORT=\"65536\""),
-            zrbtchf_Sub::zrbtdrf_fatal("empty", "export TEST_PORT=\"\""),
+            zrbtchf_Sub::zrbtchf_fatal("zero", "export TEST_PORT=\"0\""),
+            zrbtchf_Sub::zrbtchf_fatal("above max", "export TEST_PORT=\"65536\""),
+            zrbtchf_Sub::zrbtchf_fatal("empty", "export TEST_PORT=\"\""),
         ],
     )
 }
@@ -791,7 +791,7 @@ fn rbtchf_ev_odref_no_digest(dir: &Path) -> rbtcee_Verdict {
         dir,
         "buv_regime_enroll \"TEST\"\nbuv_group_enroll \"References\"\n\
          buv_odref_enroll TEST_IMAGE \"Container image\"",
-        &[zrbtchf_Sub::zrbtdrf_fatal(
+        &[zrbtchf_Sub::zrbtchf_fatal(
             "tag only",
             "export TEST_IMAGE=\"docker.io/library/alpine:latest\"",
         )],
@@ -803,11 +803,11 @@ fn rbtchf_ev_odref_malformed(dir: &Path) -> rbtcee_Verdict {
         "buv_regime_enroll \"TEST\"\nbuv_group_enroll \"References\"\n\
          buv_odref_enroll TEST_IMAGE \"Container image\"",
         &[
-            zrbtchf_Sub::zrbtdrf_fatal("wrong algorithm",
+            zrbtchf_Sub::zrbtchf_fatal("wrong algorithm",
                 "export TEST_IMAGE=\"docker.io/library/alpine@md5:abcdef0123456789\""),
-            zrbtchf_Sub::zrbtdrf_fatal("short hex",
+            zrbtchf_Sub::zrbtchf_fatal("short hex",
                 "export TEST_IMAGE=\"docker.io/library/alpine@sha256:abcdef\""),
-            zrbtchf_Sub::zrbtdrf_fatal("uppercase hex",
+            zrbtchf_Sub::zrbtchf_fatal("uppercase hex",
                 "export TEST_IMAGE=\"docker.io/library/alpine@sha256:ABCDEF0123456789abcdef0123456789abcdef0123456789abcdef0123456789\""),
         ],
     )
@@ -818,7 +818,7 @@ fn rbtchf_ev_odref_empty(dir: &Path) -> rbtcee_Verdict {
         dir,
         "buv_regime_enroll \"TEST\"\nbuv_group_enroll \"References\"\n\
          buv_odref_enroll TEST_IMAGE \"Container image\"",
-        &[zrbtchf_Sub::zrbtdrf_fatal(
+        &[zrbtchf_Sub::zrbtchf_fatal(
             "empty",
             "export TEST_IMAGE=\"\"",
         )],
@@ -832,7 +832,7 @@ fn rbtchf_ev_list_string_valid(dir: &Path) -> rbtcee_Verdict {
         dir,
         "buv_regime_enroll \"TEST\"\nbuv_group_enroll \"Lists\"\n\
          buv_list_string_enroll TEST_TAGS 2 10 \"Tags\"",
-        &[zrbtchf_Sub::zrbtdrf_ok(
+        &[zrbtchf_Sub::zrbtchf_ok(
             "valid items",
             "export TEST_TAGS=\"foo bar baz\"",
         )],
@@ -844,7 +844,7 @@ fn rbtchf_ev_list_string_empty(dir: &Path) -> rbtcee_Verdict {
         dir,
         "buv_regime_enroll \"TEST\"\nbuv_group_enroll \"Lists\"\n\
          buv_list_string_enroll TEST_TAGS 2 10 \"Tags\"",
-        &[zrbtchf_Sub::zrbtdrf_ok(
+        &[zrbtchf_Sub::zrbtchf_ok(
             "empty list",
             "export TEST_TAGS=\"\"",
         )],
@@ -857,8 +857,8 @@ fn rbtchf_ev_list_string_bad_item(dir: &Path) -> rbtcee_Verdict {
         "buv_regime_enroll \"TEST\"\nbuv_group_enroll \"Lists\"\n\
          buv_list_string_enroll TEST_TAGS 3 10 \"Tags\"",
         &[
-            zrbtchf_Sub::zrbtdrf_fatal("item too short", "export TEST_TAGS=\"good ab okay\""),
-            zrbtchf_Sub::zrbtdrf_fatal(
+            zrbtchf_Sub::zrbtchf_fatal("item too short", "export TEST_TAGS=\"good ab okay\""),
+            zrbtchf_Sub::zrbtchf_fatal(
                 "item too long",
                 "export TEST_TAGS=\"good toolongvalue okay\"",
             ),
@@ -871,7 +871,7 @@ fn rbtchf_ev_list_ipv4_valid(dir: &Path) -> rbtcee_Verdict {
         dir,
         "buv_regime_enroll \"TEST\"\nbuv_group_enroll \"Lists\"\n\
          buv_list_ipv4_enroll TEST_SERVERS \"Server addresses\"",
-        &[zrbtchf_Sub::zrbtdrf_ok(
+        &[zrbtchf_Sub::zrbtchf_ok(
             "valid addresses",
             "export TEST_SERVERS=\"192.168.1.1 10.0.0.1 172.16.0.1\"",
         )],
@@ -883,7 +883,7 @@ fn rbtchf_ev_list_ipv4_invalid(dir: &Path) -> rbtcee_Verdict {
         dir,
         "buv_regime_enroll \"TEST\"\nbuv_group_enroll \"Lists\"\n\
          buv_list_ipv4_enroll TEST_SERVERS \"Server addresses\"",
-        &[zrbtchf_Sub::zrbtdrf_fatal(
+        &[zrbtchf_Sub::zrbtchf_fatal(
             "bad address",
             "export TEST_SERVERS=\"192.168.1.1 not-an-ip 10.0.0.1\"",
         )],
@@ -895,7 +895,7 @@ fn rbtchf_ev_list_ipv4_empty(dir: &Path) -> rbtcee_Verdict {
         dir,
         "buv_regime_enroll \"TEST\"\nbuv_group_enroll \"Lists\"\n\
          buv_list_ipv4_enroll TEST_SERVERS \"Server addresses\"",
-        &[zrbtchf_Sub::zrbtdrf_ok(
+        &[zrbtchf_Sub::zrbtchf_ok(
             "empty list",
             "export TEST_SERVERS=\"\"",
         )],
@@ -907,7 +907,7 @@ fn rbtchf_ev_list_gname_valid(dir: &Path) -> rbtcee_Verdict {
         dir,
         "buv_regime_enroll \"TEST\"\nbuv_group_enroll \"Lists\"\n\
          buv_list_gname_enroll TEST_PROJECTS 3 20 \"Project IDs\"",
-        &[zrbtchf_Sub::zrbtdrf_ok(
+        &[zrbtchf_Sub::zrbtchf_ok(
             "valid names",
             "export TEST_PROJECTS=\"my-project other-proj test-01\"",
         )],
@@ -919,7 +919,7 @@ fn rbtchf_ev_list_gname_invalid(dir: &Path) -> rbtcee_Verdict {
         dir,
         "buv_regime_enroll \"TEST\"\nbuv_group_enroll \"Lists\"\n\
          buv_list_gname_enroll TEST_PROJECTS 3 20 \"Project IDs\"",
-        &[zrbtchf_Sub::zrbtdrf_fatal(
+        &[zrbtchf_Sub::zrbtchf_fatal(
             "uppercase in item",
             "export TEST_PROJECTS=\"my-project BadName test-01\"",
         )],
@@ -935,7 +935,7 @@ fn rbtchf_ev_gate_active_valid(dir: &Path) -> rbtcee_Verdict {
          buv_enum_enroll TEST_MODE \"Feature mode\" enabled disabled\n\
          buv_gate_enroll TEST_MODE enabled\n\
          buv_port_enroll TEST_PORT \"Feature port\"",
-        &[zrbtchf_Sub::zrbtdrf_ok(
+        &[zrbtchf_Sub::zrbtchf_ok(
             "gate active valid",
             "export TEST_MODE=\"enabled\"\nexport TEST_PORT=\"8080\"",
         )],
@@ -949,7 +949,7 @@ fn rbtchf_ev_gate_active_invalid(dir: &Path) -> rbtcee_Verdict {
          buv_enum_enroll TEST_MODE \"Feature mode\" enabled disabled\n\
          buv_gate_enroll TEST_MODE enabled\n\
          buv_port_enroll TEST_PORT \"Feature port\"",
-        &[zrbtchf_Sub::zrbtdrf_fatal(
+        &[zrbtchf_Sub::zrbtchf_fatal(
             "gate active invalid",
             "export TEST_MODE=\"enabled\"\nexport TEST_PORT=\"0\"",
         )],
@@ -963,7 +963,7 @@ fn rbtchf_ev_gate_inactive(dir: &Path) -> rbtcee_Verdict {
          buv_enum_enroll TEST_MODE \"Feature mode\" enabled disabled\n\
          buv_gate_enroll TEST_MODE enabled\n\
          buv_port_enroll TEST_PORT \"Feature port\"",
-        &[zrbtchf_Sub::zrbtdrf_ok(
+        &[zrbtchf_Sub::zrbtchf_ok(
             "gate inactive skips",
             "export TEST_MODE=\"disabled\"\nexport TEST_PORT=\"invalid-not-checked\"",
         )],
@@ -985,13 +985,13 @@ fn rbtchf_ev_gate_multi(dir: &Path) -> rbtcee_Verdict {
          buv_gate_enroll TEST_FEAT_B on\n\
          buv_string_enroll TEST_FEAT_B_LABEL 1 20 \"Feature B label\"",
         &[
-            zrbtchf_Sub::zrbtdrf_ok(
+            zrbtchf_Sub::zrbtchf_ok(
                 "A on, B off",
                 "export TEST_NAME=\"myservice\"\n\
                  export TEST_FEAT_A=\"on\"\nexport TEST_FEAT_A_PORT=\"9090\"\n\
                  export TEST_FEAT_B=\"off\"\nexport TEST_FEAT_B_LABEL=\"\"",
             ),
-            zrbtchf_Sub::zrbtdrf_ok(
+            zrbtchf_Sub::zrbtchf_ok(
                 "both on",
                 "export TEST_NAME=\"myservice\"\n\
                  export TEST_FEAT_A=\"on\"\nexport TEST_FEAT_A_PORT=\"9090\"\n\
@@ -1010,7 +1010,7 @@ fn rbtchf_ev_enforce_all_pass(dir: &Path) -> rbtcee_Verdict {
          buv_xname_enroll TEST_NAME 2 12 \"Name\"\n\
          buv_bool_enroll TEST_FLAG \"Flag\"\n\
          buv_decimal_enroll TEST_COUNT 1 10 \"Count\"",
-        &[zrbtchf_Sub::zrbtdrf_ok(
+        &[zrbtchf_Sub::zrbtchf_ok(
             "all pass",
             "export TEST_NAME=\"myname\"\nexport TEST_FLAG=\"1\"\nexport TEST_COUNT=\"5\"",
         )],
@@ -1025,15 +1025,15 @@ fn rbtchf_ev_enforce_first_bad(dir: &Path) -> rbtcee_Verdict {
          buv_bool_enroll TEST_FLAG \"Flag\"\n\
          buv_decimal_enroll TEST_COUNT 1 10 \"Count\"",
         &[
-            zrbtchf_Sub::zrbtdrf_fatal(
+            zrbtchf_Sub::zrbtchf_fatal(
                 "first var invalid",
                 "export TEST_NAME=\"1\"\nexport TEST_FLAG=\"1\"\nexport TEST_COUNT=\"5\"",
             ),
-            zrbtchf_Sub::zrbtdrf_fatal(
+            zrbtchf_Sub::zrbtchf_fatal(
                 "middle var invalid",
                 "export TEST_NAME=\"myname\"\nexport TEST_FLAG=\"maybe\"\nexport TEST_COUNT=\"5\"",
             ),
-            zrbtchf_Sub::zrbtdrf_fatal(
+            zrbtchf_Sub::zrbtchf_fatal(
                 "last var invalid",
                 "export TEST_NAME=\"myname\"\nexport TEST_FLAG=\"1\"\nexport TEST_COUNT=\"99\"",
             ),
@@ -1047,7 +1047,7 @@ fn rbtchf_ev_report_all_pass(dir: &Path) -> rbtcee_Verdict {
         "buv_regime_enroll \"TEST\"\nbuv_group_enroll \"Core\"\n\
          buv_xname_enroll TEST_NAME 2 12 \"Name\"\n\
          buv_bool_enroll TEST_FLAG \"Flag\"",
-        &[zrbtchf_Sub::zrbtdrf_ok_cmd(
+        &[zrbtchf_Sub::zrbtchf_ok_cmd(
             "all pass report",
             "export TEST_NAME=\"myname\"\nexport TEST_FLAG=\"0\"",
             "buv_report \"TEST\" \"All-pass report\"",
@@ -1061,7 +1061,7 @@ fn rbtchf_ev_report_mixed(dir: &Path) -> rbtcee_Verdict {
         "buv_regime_enroll \"TEST\"\nbuv_group_enroll \"Core\"\n\
          buv_xname_enroll TEST_NAME 2 12 \"Name\"\n\
          buv_bool_enroll TEST_FLAG \"Flag\"",
-        &[zrbtchf_Sub::zrbtdrf_fatal_cmd(
+        &[zrbtchf_Sub::zrbtchf_fatal_cmd(
             "mixed report",
             "export TEST_NAME=\"myname\"\nexport TEST_FLAG=\"bad\"",
             "buv_report \"TEST\" \"Mixed report\"",
@@ -1077,7 +1077,7 @@ fn rbtchf_ev_report_gated(dir: &Path) -> rbtcee_Verdict {
          buv_enum_enroll TEST_MODE \"Mode\" on off\n\
          buv_gate_enroll TEST_MODE on\n\
          buv_port_enroll TEST_PORT \"Port\"",
-        &[zrbtchf_Sub::zrbtdrf_ok_cmd(
+        &[zrbtchf_Sub::zrbtchf_ok_cmd(
             "gated report passes",
             "export TEST_MODE=\"off\"\nexport TEST_PORT=\"\"",
             "buv_report \"TEST\" \"Gated report\"",
@@ -2272,7 +2272,7 @@ fn rbtchf_rt_lapse_advisory(dir: &Path) -> rbtcee_Verdict {
 }
 
 // RBr_3f4.
-fn rbtdrf_rt_don_recovery(dir: &Path) -> rbtcee_Verdict {
+fn rbtchf_rt_don_recovery(dir: &Path) -> rbtcee_Verdict {
     let root = match std::env::current_dir() {
         Ok(r) => r,
         Err(e) => return rbtcee_Verdict::Fail(e.to_string()),
@@ -2431,24 +2431,24 @@ done
 // dependencies over the committed regime files; no door is launched.
 
 /// Transcript path the plain failure must name. Fabricated: nothing writes it.
-const RBTDRF_RT_DON_TRANSCRIPT: &str = "rbtdrf-don-transcript.txt";
+const RBTCHF_RT_DON_TRANSCRIPT: &str = "rbtdrf-don-transcript.txt";
 /// Admission fragments. Mirror: rbau_auth.sh `rbau_don_die` admission
 /// buc_reject — same literals.
-const RBTDRF_RT_DON_SETTLING: &str = "after its bounded mint retries";
-const RBTDRF_RT_DON_BREVET: &str = concat!(
+const RBTCHF_RT_DON_SETTLING: &str = "after its bounded mint retries";
+const RBTCHF_RT_DON_BREVET: &str = concat!(
     "a governor must ",
     crate::rbtgeb_breviary::rbtgeb_citizen_brevet_base!(),
     " you (rbw-pB)", //
 );
 /// Runway fragment. Mirror: rbau_auth.sh `rbau_don_die` runway buc_reject.
-const RBTDRF_RT_DON_NOVATE: &str = concat!(
+const RBTCHF_RT_DON_NOVATE: &str = concat!(
     crate::rbtgeb_breviary::rbtgeb_sederunt_novate_base!(),
     " a fresh one with rbw-aN", //
 );
 /// Plain-failure fragment. Mirror: rbau_auth.sh `rbau_don_die` buc_die_now.
-const RBTDRF_RT_DON_CAUSE: &str = "its cause stands in the transcript: ";
+const RBTCHF_RT_DON_CAUSE: &str = "its cause stands in the transcript: ";
 
-fn rbtdrf_rt_don_refusal_words(dir: &Path) -> rbtcee_Verdict {
+fn rbtchf_rt_don_refusal_words(dir: &Path) -> rbtcee_Verdict {
     let root = match std::env::current_dir() {
         Ok(r) => r,
         Err(e) => {
@@ -2468,13 +2468,13 @@ fn rbtdrf_rt_don_refusal_words(dir: &Path) -> rbtcee_Verdict {
     let transcript = format!(
         "{}/{}",
         dir_p,
-        RBTDRF_RT_DON_TRANSCRIPT, //
+        RBTCHF_RT_DON_TRANSCRIPT, //
     );
 
     // (label, status handed, exit expected, fragments the words must carry)
     let transcript_fragment = format!(
         "{}{}",
-        RBTDRF_RT_DON_CAUSE,
+        RBTCHF_RT_DON_CAUSE,
         transcript, //
     );
     let statuses: [(&str, i32, i32, Vec<&str>); 3] = [
@@ -2482,13 +2482,13 @@ fn rbtdrf_rt_don_refusal_words(dir: &Path) -> rbtcee_Verdict {
             "admission",
             RBTGEB_ADMISSION_DENTIL,
             RBTGEB_ADMISSION_DENTIL,
-            vec![RBTDRF_RT_DON_SETTLING, RBTDRF_RT_DON_BREVET],
+            vec![RBTCHF_RT_DON_SETTLING, RBTCHF_RT_DON_BREVET],
         ),
         (
             "runway",
             RBTGEB_RUNWAY_DENTIL,
             RBTGEB_RUNWAY_DENTIL,
-            vec![RBTDRF_RT_DON_NOVATE],
+            vec![RBTCHF_RT_DON_NOVATE],
         ),
         ("plain", 1, 1, vec![transcript_fragment.as_str()]),
     ];
@@ -2591,9 +2591,9 @@ fn rbtdrf_rt_don_refusal_words(dir: &Path) -> rbtcee_Verdict {
 
 /// The tabtarget directory the zipper resolves a colophon's door in. Mirror:
 /// burc.env BURC_TABTARGET_DIR — same literal.
-const RBTDRF_RT_TABTARGET_DIR: &str = "tt";
+const RBTCHF_RT_TABTARGET_DIR: &str = "tt";
 
-fn rbtdrf_rt_vacant_reliquary_refusal(dir: &Path) -> rbtcee_Verdict {
+fn rbtchf_rt_vacant_reliquary_refusal(dir: &Path) -> rbtcee_Verdict {
     let root = match std::env::current_dir() {
         Ok(r) => r,
         Err(e) => {
@@ -2648,7 +2648,7 @@ fn rbtdrf_rt_vacant_reliquary_refusal(dir: &Path) -> rbtcee_Verdict {
          RBRV_RELIQUARY=''\n\
          zrbfca_resolve_tool_images\n",
         moorings = crate::rbtgec_consts::RBTGEC_MOORINGS_DIR,
-        tt = RBTDRF_RT_TABTARGET_DIR, //
+        tt = RBTCHF_RT_TABTARGET_DIR, //
     );
 
     match rbtchf_run_bash(&root, &script, dir, "rt-vacant-reliquary") {
@@ -2707,25 +2707,25 @@ fn rbtdrf_rt_vacant_reliquary_refusal(dir: &Path) -> rbtcee_Verdict {
 
 /// The builder member's tool name. Mirror: rbgc_constants.sh
 /// RBGC_RELIQUARY_TOOL_BUILDKIT — same literal.
-const RBTDRF_BX_MEMBER_TOOL: &str = "buildkit";
+const RBTCHF_BX_MEMBER_TOOL: &str = "buildkit";
 /// A fixed reliquary touchmark; the resolve composes refs from it and checks
 /// nothing in the registry.
-const RBTDRF_BX_TOUCHMARK: &str = "r260101000000";
+const RBTCHF_BX_TOUCHMARK: &str = "r260101000000";
 /// The text of a builder-creating command.
-const RBTDRF_BX_CREATE: &str = "buildx create";
+const RBTCHF_BX_CREATE: &str = "buildx create";
 /// The driver option that names the builder image.
-const RBTDRF_BX_IMAGE_OPT: &str = "image=";
+const RBTCHF_BX_IMAGE_OPT: &str = "image=";
 /// Files the harness writes into the case dir.
-const RBTDRF_BX_STITCH_SCRIPTS: &str = "bx-scripts-b.txt";
-const RBTDRF_BX_STEPS_SCRIPTS: &str = "bx-scripts-v.txt";
-const RBTDRF_BX_MEMBER_STEM: &str = "bx-member-stem.txt";
+const RBTCHF_BX_STITCH_SCRIPTS: &str = "bx-scripts-b.txt";
+const RBTCHF_BX_STEPS_SCRIPTS: &str = "bx-scripts-v.txt";
+const RBTCHF_BX_MEMBER_STEM: &str = "bx-member-stem.txt";
 
 /// The image a builder-creating line names, read through one shell-variable
 /// assignment in the same script where the line names a variable. None where
 /// the line names no image.
-fn rbtdrf_bx_named_image(line: &str, script: &str) -> Option<String> {
-    let at = line.find(RBTDRF_BX_IMAGE_OPT)?;
-    let value: String = line[at + RBTDRF_BX_IMAGE_OPT.len()..]
+fn rbtchf_bx_named_image(line: &str, script: &str) -> Option<String> {
+    let at = line.find(RBTCHF_BX_IMAGE_OPT)?;
+    let value: String = line[at + RBTCHF_BX_IMAGE_OPT.len()..]
         .chars()
         .take_while(|c| !c.is_whitespace() && *c != '"' && *c != '\'')
         .collect();
@@ -2749,11 +2749,11 @@ fn rbtdrf_bx_named_image(line: &str, script: &str) -> Option<String> {
 
 /// Every builder-creating line of one stitch's scripts must name the member;
 /// a stitch creating no builder fails, the reading being vacuous.
-fn rbtdrf_bx_judge(label: &str, scripts: &str, member: &str) -> Result<usize, String> {
+fn rbtchf_bx_judge(label: &str, scripts: &str, member: &str) -> Result<usize, String> {
     let mut creates = 0;
-    for line in scripts.lines().filter(|l| l.contains(RBTDRF_BX_CREATE)) {
+    for line in scripts.lines().filter(|l| l.contains(RBTCHF_BX_CREATE)) {
         creates += 1;
-        match rbtdrf_bx_named_image(line, scripts) {
+        match rbtchf_bx_named_image(line, scripts) {
             None => {
                 return Err(format!(
                     "{}: a builder is created naming no image: {}",
@@ -2782,7 +2782,7 @@ fn rbtdrf_bx_judge(label: &str, scripts: &str, member: &str) -> Result<usize, St
     Ok(creates)
 }
 
-fn rbtdrf_bx_builder_named(dir: &Path) -> rbtcee_Verdict {
+fn rbtchf_bx_builder_named(dir: &Path) -> rbtcee_Verdict {
     let root = match std::env::current_dir() {
         Ok(r) => r,
         Err(e) => {
@@ -2844,11 +2844,11 @@ fn rbtdrf_bx_builder_named(dir: &Path) -> rbtcee_Verdict {
          jq -r '.[].script // empty' \"${{BURD_TEMP_DIR}}/bx-steps-v.json\" > \"${{BURD_TEMP_DIR}}/{steps}\"\n\
          printf '%s' \"${{ZRBFC0_REGISTRY_HOST}}/${{ZRBFC0_REGISTRY_PATH}}/${{RBGL_LODES_ROOT}}/${{RBRV_RELIQUARY}}:${{RBGC_LODE_TAG_SPRUE}}\" > \"${{BURD_TEMP_DIR}}/{stem}\"\n",
         moorings = crate::rbtgec_consts::RBTGEC_MOORINGS_DIR,
-        tt = RBTDRF_RT_TABTARGET_DIR,
-        touchmark = RBTDRF_BX_TOUCHMARK,
-        stitch = RBTDRF_BX_STITCH_SCRIPTS,
-        steps = RBTDRF_BX_STEPS_SCRIPTS,
-        stem = RBTDRF_BX_MEMBER_STEM, //
+        tt = RBTCHF_RT_TABTARGET_DIR,
+        touchmark = RBTCHF_BX_TOUCHMARK,
+        stitch = RBTCHF_BX_STITCH_SCRIPTS,
+        steps = RBTCHF_BX_STEPS_SCRIPTS,
+        stem = RBTCHF_BX_MEMBER_STEM, //
     );
 
     match rbtchf_run_bash(&root, &script, dir, "bx-builder-named") {
@@ -2878,18 +2878,18 @@ fn rbtdrf_bx_builder_named(dir: &Path) -> rbtcee_Verdict {
             )
         })
     };
-    let readings = read(RBTDRF_BX_MEMBER_STEM).and_then(|stem| {
+    let readings = read(RBTCHF_BX_MEMBER_STEM).and_then(|stem| {
         let member = format!(
             "{}{}",
             stem,
-            RBTDRF_BX_MEMBER_TOOL, //
+            RBTCHF_BX_MEMBER_TOOL, //
         );
-        rbtdrf_bx_judge(
+        rbtchf_bx_judge(
             "rbgjb and rbgja stitch",
-            &read(RBTDRF_BX_STITCH_SCRIPTS)?,
+            &read(RBTCHF_BX_STITCH_SCRIPTS)?,
             &member,
         )?;
-        rbtdrf_bx_judge("rbgjv steps", &read(RBTDRF_BX_STEPS_SCRIPTS)?, &member)?;
+        rbtchf_bx_judge("rbgjv steps", &read(RBTCHF_BX_STEPS_SCRIPTS)?, &member)?;
         Ok(())
     });
     match readings {
@@ -2908,15 +2908,15 @@ fn rbtdrf_bx_builder_named(dir: &Path) -> rbtcee_Verdict {
 
 /// Label recorded where the clone holds no remote. Mirror: rbfcb_host.sh
 /// `zrbfcb_ensure_git_metadata` — same literal.
-const RBTDRF_GM_NO_REMOTE_LABEL: &str = "(no remote configured)";
+const RBTCHF_GM_NO_REMOTE_LABEL: &str = "(no remote configured)";
 
 /// An https address of an owner and a repository, and the label it derives to.
-const RBTDRF_GM_HTTPS_URL: &str = "https://example.invalid/owner/repo.git";
-const RBTDRF_GM_HTTPS_LABEL: &str = "owner/repo";
+const RBTCHF_GM_HTTPS_URL: &str = "https://example.invalid/owner/repo.git";
+const RBTCHF_GM_HTTPS_LABEL: &str = "owner/repo";
 
 /// Stage a throwaway repository holding one commit, with `remote_url` as its
 /// origin where one is given.
-fn rbtdrf_gm_stage(scratch: &Path, remote_url: Option<&str>) -> Result<(), String> {
+fn rbtchf_gm_stage(scratch: &Path, remote_url: Option<&str>) -> Result<(), String> {
     std::fs::create_dir_all(scratch).map_err(|e| {
         format!(
             "mkdir {}: {}",
@@ -2957,7 +2957,7 @@ fn rbtdrf_gm_stage(scratch: &Path, remote_url: Option<&str>) -> Result<(), Strin
 
 /// One case: stage a repository, call the capture inside it, and assert the
 /// commit, the branch and the label the three files hold.
-fn rbtdrf_gm_run(
+fn rbtchf_gm_run(
     dir: &Path,
     label: &str,
     remote_url: Option<&str>,
@@ -2982,7 +2982,7 @@ fn rbtdrf_gm_run(
             e, //
         ));
     }
-    if let Err(e) = rbtdrf_gm_stage(&scratch, remote_url) {
+    if let Err(e) = rbtchf_gm_stage(&scratch, remote_url) {
         return rbtcee_Verdict::Fail(format!(
             "{}: staging: {}",
             label,
@@ -3077,16 +3077,16 @@ fn rbtdrf_gm_run(
     }
 }
 
-fn rbtdrf_gm_no_remote(dir: &Path) -> rbtcee_Verdict {
-    rbtdrf_gm_run(dir, "gm-no-remote", None, RBTDRF_GM_NO_REMOTE_LABEL)
+fn rbtchf_gm_no_remote(dir: &Path) -> rbtcee_Verdict {
+    rbtchf_gm_run(dir, "gm-no-remote", None, RBTCHF_GM_NO_REMOTE_LABEL)
 }
 
-fn rbtdrf_gm_https_remote(dir: &Path) -> rbtcee_Verdict {
-    rbtdrf_gm_run(
+fn rbtchf_gm_https_remote(dir: &Path) -> rbtcee_Verdict {
+    rbtchf_gm_run(
         dir,
         "gm-https-remote",
-        Some(RBTDRF_GM_HTTPS_URL),
-        RBTDRF_GM_HTTPS_LABEL,
+        Some(RBTCHF_GM_HTTPS_URL),
+        RBTCHF_GM_HTTPS_LABEL,
     )
 }
 
@@ -3943,12 +3943,12 @@ pub static RBTCHF_CASES_FOUNDRY_PATH: &[rbtcee_Case] = &[
     rbtcee_case!(rbtchf_np_offcygwin_identity),
     rbtcee_case!(rbtchf_np_bare_absolute_unsurveyed),
     rbtcee_case!(rbtchf_rt_lapse_advisory),
-    rbtcee_case!(rbtdrf_rt_don_recovery),
-    rbtcee_case!(rbtdrf_rt_don_refusal_words),
-    rbtcee_case!(rbtdrf_rt_vacant_reliquary_refusal),
-    rbtcee_case!(rbtdrf_bx_builder_named),
-    rbtcee_case!(rbtdrf_gm_no_remote),
-    rbtcee_case!(rbtdrf_gm_https_remote),
+    rbtcee_case!(rbtchf_rt_don_recovery),
+    rbtcee_case!(rbtchf_rt_don_refusal_words),
+    rbtcee_case!(rbtchf_rt_vacant_reliquary_refusal),
+    rbtcee_case!(rbtchf_bx_builder_named),
+    rbtcee_case!(rbtchf_gm_no_remote),
+    rbtcee_case!(rbtchf_gm_https_remote),
     rbtcee_case!(rbtchf_kc_readme_leaves_current),
     rbtcee_case!(rbtchf_kc_other_vessel_leaves_current),
     rbtcee_case!(rbtchf_kc_shared_context_stales),
