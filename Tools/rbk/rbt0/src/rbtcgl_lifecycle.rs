@@ -490,7 +490,7 @@ fn zrbtcgl_depot_live_disqualify_impl(ctx: &mut rbtcei_Context, dir: &Path) -> r
 /// Remove every line of rbrd.env equal to the tripwire probe line, leaving
 /// every other byte as it stands; where no such line stands the file is not
 /// written.
-pub(crate) fn zrbtdrp_strip_tripwire_probe(rbrd: &Path) -> Result<(), String> {
+pub(crate) fn zrbtcgl_strip_tripwire_probe(rbrd: &Path) -> Result<(), String> {
     let content = std::fs::read_to_string(rbrd).map_err(|e| {
         format!(
             "read {}: {}",
@@ -529,7 +529,7 @@ fn rbtcgl_depot_tear_down(dir: &Path) -> rbtcee_Verdict {
 fn zrbtcgl_depot_tear_down_impl(ctx: &mut rbtcei_Context, dir: &Path) -> rbtcee_Verdict {
     let root = ctx.rbtcei_project_root().to_path_buf();
 
-    if let Err(e) = zrbtdrp_strip_tripwire_probe(&root.join(RBTGEC_RBRD_FILE)) {
+    if let Err(e) = zrbtcgl_strip_tripwire_probe(&root.join(RBTGEC_RBRD_FILE)) {
         return rbtcee_Verdict::Fail(format!(
             "strip tripwire probe: {}",
             e, //

@@ -489,15 +489,15 @@ const ZRBTCHD_MARK_ROLLS: &str = "##ROLLS";
 const ZRBTCHD_MARK_PROSCRIPTION: &str = "##PROSCRIPTION";
 const ZRBTCHD_MARK_HOMES: &str = "##HOMES";
 const ZRBTCHD_MARK_HARDPOINTS: &str = "##HARDPOINTS";
-const ZRBTDRQ_MARK_HELD: &str = "##HELD";
+const ZRBTCHD_MARK_HELD: &str = "##HELD";
 
 /// The state words of a held row: what bash found the field to be once the file
 /// was sourced. The reach hands them to the value read as shell variables, so the
 /// words have this one home.
-const ZRBTDRQ_STATE_HOLDS: &str = "holds";
-const ZRBTDRQ_STATE_UNSET: &str = "unset";
-const ZRBTDRQ_STATE_UNWIREABLE: &str = "unwireable";
-const ZRBTDRQ_STATE_UNSOURCED: &str = "unsourced";
+const ZRBTCHD_STATE_HOLDS: &str = "holds";
+const ZRBTCHD_STATE_UNSET: &str = "unset";
+const ZRBTCHD_STATE_UNWIREABLE: &str = "unwireable";
+const ZRBTCHD_STATE_UNSOURCED: &str = "unsourced";
 
 /// The value read's one function, spliced into the reach after the proscription
 /// kindles and before any regime kindles, and into the reader's self-proof alone.
@@ -508,7 +508,7 @@ const ZRBTDRQ_STATE_UNSOURCED: &str = "unsourced";
 /// file does not assign reads unset rather than inheriting a value. Bash, never a
 /// text match, decides what the file holds. A value carrying a tab or a newline
 /// cannot cross the tab-separated wire and is reported as such rather than split.
-const ZRBTDRQ_HELD_ROWS: &str = r#"zrbtdrq_held_rows() {
+const ZRBTCHD_HELD_ROWS: &str = r#"zrbtdrq_held_rows() {
   local -r z_file="$1"
   shift
   (
@@ -538,7 +538,7 @@ const ZRBTDRQ_HELD_ROWS: &str = r#"zrbtdrq_held_rows() {
 
 /// The value read's loops: every home with the site fields its scope judges, then
 /// every hardpoint, each handed to the held-rows function above.
-const ZRBTDRQ_HOME_LOOPS: &str = r#"for z_h in "${!z_rblm_home_file_roll[@]}"; do
+const ZRBTCHD_HOME_LOOPS: &str = r#"for z_h in "${!z_rblm_home_file_roll[@]}"; do
   z_vars=()
   for z_j in "${!z_rblm_var_roll[@]}"; do
     test "${z_rblm_scope_roll[${z_j}]}" = "${z_rblm_home_scope_roll[${z_h}]}" || continue
@@ -554,35 +554,35 @@ done
 
 /// The state words handed to the value read as shell variables, one assignment
 /// per line. Ends with a newline.
-fn zrbtdrq_state_words() -> String {
+fn zrbtchd_state_words() -> String {
     format!(
         "z_state_holds='{}'\n\
          z_state_unset='{}'\n\
          z_state_unwireable='{}'\n\
          z_state_unsourced='{}'\n",
-        ZRBTDRQ_STATE_HOLDS,
-        ZRBTDRQ_STATE_UNSET,
-        ZRBTDRQ_STATE_UNWIREABLE,
-        ZRBTDRQ_STATE_UNSOURCED, //
+        ZRBTCHD_STATE_HOLDS,
+        ZRBTCHD_STATE_UNSET,
+        ZRBTCHD_STATE_UNWIREABLE,
+        ZRBTCHD_STATE_UNSOURCED, //
     )
 }
 
 /// The value reader's self-proof planted files: one in a regime home's shape, a
 /// bare assignment, and one in a hardpoint's, a readonly quoted assignment. The
 /// names and values are synthetic and carry no identity of any shape.
-const ZRBTDRQ_PLANT_REGIME_FILE: &str = "zqplant-regime.env";
-const ZRBTDRQ_PLANT_HARDPOINT_FILE: &str = "zqplant-hardpoint.sh";
-const ZRBTDRQ_PLANT_REPO_FILE: &str = "zqplant-repo.env";
-const ZRBTDRQ_PLANT_REGIME_VAR: &str = "ZQPLANT_SITE_FIELD";
-const ZRBTDRQ_PLANT_REGIME_VALUE: &str = "zqregimeplant";
-const ZRBTDRQ_PLANT_HARDPOINT_VAR: &str = "ZQPLANT_HARDPOINT";
-const ZRBTDRQ_PLANT_HARDPOINT_VALUE: &str = "zqhardpointplant";
+const ZRBTCHD_PLANT_REGIME_FILE: &str = "zqplant-regime.env";
+const ZRBTCHD_PLANT_HARDPOINT_FILE: &str = "zqplant-hardpoint.sh";
+const ZRBTCHD_PLANT_REPO_FILE: &str = "zqplant-repo.env";
+const ZRBTCHD_PLANT_REGIME_VAR: &str = "ZQPLANT_SITE_FIELD";
+const ZRBTCHD_PLANT_REGIME_VALUE: &str = "zqregimeplant";
+const ZRBTCHD_PLANT_HARDPOINT_VAR: &str = "ZQPLANT_HARDPOINT";
+const ZRBTCHD_PLANT_HARDPOINT_VALUE: &str = "zqhardpointplant";
 
 /// The trace prefix of the self-proof's bash run.
-pub(crate) const ZRBTDRQ_VALUE_SELF_TRACE: &str = "zqreader-assay";
+pub(crate) const ZRBTCHD_VALUE_SELF_TRACE: &str = "zqreader-assay";
 
 /// A self-proof finding: it points at this module's own source.
-fn zrbtdrq_self_finding(detail: String) -> zrbtchx_Finding {
+fn zrbtchd_self_finding(detail: String) -> zrbtchx_Finding {
     zrbtchx_Finding {
         file: RBTCHD_DAMNATIO_SELF.to_string(),
         line: 0,
@@ -596,34 +596,34 @@ fn zrbtdrq_self_finding(detail: String) -> zrbtchx_Finding {
 /// function the reach splices is called over each. Each must come back holding
 /// its planted value; anything else is a finding against this module, so a
 /// reader gone blind can never report a sterile tree.
-fn zrbtdrq_value_self_proof(dir: &Path) -> Vec<zrbtchx_Finding> {
+fn zrbtchd_value_self_proof(dir: &Path) -> Vec<zrbtchx_Finding> {
     let mut findings = Vec::new();
 
-    let regime = dir.join(ZRBTDRQ_PLANT_REGIME_FILE);
-    let hardpoint = dir.join(ZRBTDRQ_PLANT_HARDPOINT_FILE);
-    let repo = dir.join(ZRBTDRQ_PLANT_REPO_FILE);
+    let regime = dir.join(ZRBTCHD_PLANT_REGIME_FILE);
+    let hardpoint = dir.join(ZRBTCHD_PLANT_HARDPOINT_FILE);
+    let repo = dir.join(ZRBTCHD_PLANT_REPO_FILE);
     let plants = [
         (
             &regime,
             format!(
                 "{}={}\n",
-                ZRBTDRQ_PLANT_REGIME_VAR,
-                ZRBTDRQ_PLANT_REGIME_VALUE, //
+                ZRBTCHD_PLANT_REGIME_VAR,
+                ZRBTCHD_PLANT_REGIME_VALUE, //
             ),
         ),
         (
             &hardpoint,
             format!(
                 "readonly {}=\"{}\"\n",
-                ZRBTDRQ_PLANT_HARDPOINT_VAR,
-                ZRBTDRQ_PLANT_HARDPOINT_VALUE, //
+                ZRBTCHD_PLANT_HARDPOINT_VAR,
+                ZRBTCHD_PLANT_HARDPOINT_VALUE, //
             ),
         ),
         (&repo, String::new()),
     ];
     for (path, body) in &plants {
         if let Err(e) = std::fs::write(path, body) {
-            findings.push(zrbtdrq_self_finding(format!(
+            findings.push(zrbtchd_self_finding(format!(
                 "value reader self-proof cannot plant {}: {}",
                 path.display(),
                 e, //
@@ -641,18 +641,18 @@ fn zrbtdrq_value_self_proof(dir: &Path) -> Vec<zrbtchx_Finding> {
          {held_rows}\
          zrbtdrq_held_rows '{regime}' '{regime_var}'\n\
          zrbtdrq_held_rows '{hardpoint}' '{hardpoint_var}'\n",
-        states = zrbtdrq_state_words(),
+        states = zrbtchd_state_words(),
         repo = crate::rbtcep_platform::rbtcep_native_to_posix(&repo),
-        held_rows = ZRBTDRQ_HELD_ROWS,
+        held_rows = ZRBTCHD_HELD_ROWS,
         regime = regime_p,
-        regime_var = ZRBTDRQ_PLANT_REGIME_VAR,
+        regime_var = ZRBTCHD_PLANT_REGIME_VAR,
         hardpoint = hardpoint_p,
-        hardpoint_var = ZRBTDRQ_PLANT_HARDPOINT_VAR, //
+        hardpoint_var = ZRBTCHD_PLANT_HARDPOINT_VAR, //
     );
-    let stdout = match rbtchf_run_bash(dir, &script, dir, ZRBTDRQ_VALUE_SELF_TRACE) {
+    let stdout = match rbtchf_run_bash(dir, &script, dir, ZRBTCHD_VALUE_SELF_TRACE) {
         Ok((0, stdout, _)) => stdout,
         Ok((code, _, stderr)) => {
-            findings.push(zrbtdrq_self_finding(format!(
+            findings.push(zrbtchd_self_finding(format!(
                 "value reader self-proof exited {}: {}",
                 code,
                 stderr.trim(), //
@@ -660,7 +660,7 @@ fn zrbtdrq_value_self_proof(dir: &Path) -> Vec<zrbtchx_Finding> {
             return findings;
         }
         Err(e) => {
-            findings.push(zrbtdrq_self_finding(format!(
+            findings.push(zrbtchd_self_finding(format!(
                 "value reader self-proof could not run: {}",
                 e, //
             )));
@@ -671,13 +671,13 @@ fn zrbtdrq_value_self_proof(dir: &Path) -> Vec<zrbtchx_Finding> {
     let expected = [
         (
             &regime_p,
-            ZRBTDRQ_PLANT_REGIME_VAR,
-            ZRBTDRQ_PLANT_REGIME_VALUE, //
+            ZRBTCHD_PLANT_REGIME_VAR,
+            ZRBTCHD_PLANT_REGIME_VALUE, //
         ),
         (
             &hardpoint_p,
-            ZRBTDRQ_PLANT_HARDPOINT_VAR,
-            ZRBTDRQ_PLANT_HARDPOINT_VALUE, //
+            ZRBTCHD_PLANT_HARDPOINT_VAR,
+            ZRBTCHD_PLANT_HARDPOINT_VALUE, //
         ),
     ];
     for (file, var, value) in expected {
@@ -686,11 +686,11 @@ fn zrbtdrq_value_self_proof(dir: &Path) -> Vec<zrbtchx_Finding> {
             fields.len() == 4
                 && fields[0] == file.as_str()
                 && fields[1] == var
-                && fields[2] == ZRBTDRQ_STATE_HOLDS
+                && fields[2] == ZRBTCHD_STATE_HOLDS
                 && fields[3] == value
         });
         if !held {
-            findings.push(zrbtdrq_self_finding(format!(
+            findings.push(zrbtchd_self_finding(format!(
                 "value reader missed a planted value: {} in {} should hold {:?}",
                 var,
                 file,
@@ -702,7 +702,7 @@ fn zrbtdrq_value_self_proof(dir: &Path) -> Vec<zrbtchx_Finding> {
 }
 
 /// What bash found one field to hold.
-enum zrbtdrq_Held {
+enum zrbtchd_Held {
     Set(String),
     Unset,
     Unwireable,
@@ -717,7 +717,7 @@ struct zrbtchd_Reach {
     proscription: Vec<zrbtchd_Judgment>,
     homes: Vec<(String, String)>,
     hardpoints: Vec<(String, String, String)>,
-    held: BTreeMap<(String, String), zrbtdrq_Held>,
+    held: BTreeMap<(String, String), zrbtchd_Held>,
     unsourced: BTreeSet<String>,
 }
 
@@ -807,10 +807,10 @@ fn zrbtchd_reach(
          echo '{mark_held}'\n\
          {held_rows}\
          {home_loops}",
-        states = zrbtdrq_state_words(),
-        mark_held = ZRBTDRQ_MARK_HELD,
-        held_rows = ZRBTDRQ_HELD_ROWS,
-        home_loops = ZRBTDRQ_HOME_LOOPS, //
+        states = zrbtchd_state_words(),
+        mark_held = ZRBTCHD_MARK_HELD,
+        held_rows = ZRBTCHD_HELD_ROWS,
+        home_loops = ZRBTCHD_HOME_LOOPS, //
     );
     let rolls = format!(
         "source '{moorings}/rbrr.env'\n\
@@ -868,7 +868,7 @@ fn zrbtchd_reach(
             | ZRBTCHD_MARK_PROSCRIPTION
             | ZRBTCHD_MARK_HOMES
             | ZRBTCHD_MARK_HARDPOINTS
-            | ZRBTDRQ_MARK_HELD => {
+            | ZRBTCHD_MARK_HELD => {
                 section = line;
                 continue;
             }
@@ -904,14 +904,14 @@ fn zrbtchd_reach(
                     fields[2].to_string(),
                 ));
             }
-            ZRBTDRQ_MARK_HELD if fields.len() >= 3 => {
+            ZRBTCHD_MARK_HELD if fields.len() >= 3 => {
                 let held = match fields[2] {
-                    ZRBTDRQ_STATE_HOLDS => {
-                        zrbtdrq_Held::Set(fields.get(3).unwrap_or(&"").to_string())
+                    ZRBTCHD_STATE_HOLDS => {
+                        zrbtchd_Held::Set(fields.get(3).unwrap_or(&"").to_string())
                     }
-                    ZRBTDRQ_STATE_UNSET => zrbtdrq_Held::Unset,
-                    ZRBTDRQ_STATE_UNWIREABLE => zrbtdrq_Held::Unwireable,
-                    ZRBTDRQ_STATE_UNSOURCED => {
+                    ZRBTCHD_STATE_UNSET => zrbtchd_Held::Unset,
+                    ZRBTCHD_STATE_UNWIREABLE => zrbtchd_Held::Unwireable,
+                    ZRBTCHD_STATE_UNSOURCED => {
                         reach.unsourced.insert(fields[0].to_string());
                         continue;
                     }
@@ -946,7 +946,7 @@ fn zrbtchd_reach(
 /// A finding for a field the value read could not judge: a file bash could not
 /// source, a value the wire could not carry, or a row the read never printed.
 /// None of these is passed over — an unjudged field is not a sterile one.
-fn zrbtdrq_unjudged(reach: &zrbtchd_Reach, file: &str, var: &str) -> Option<zrbtchx_Finding> {
+fn zrbtchd_unjudged(reach: &zrbtchd_Reach, file: &str, var: &str) -> Option<zrbtchx_Finding> {
     let detail = if reach.unsourced.contains(file) {
         format!(
             "{} cannot be judged — bash could not source the file",
@@ -954,7 +954,7 @@ fn zrbtdrq_unjudged(reach: &zrbtchd_Reach, file: &str, var: &str) -> Option<zrbt
         )
     } else {
         match reach.held.get(&(file.to_string(), var.to_string())) {
-            Some(zrbtdrq_Held::Unwireable) => {
+            Some(zrbtchd_Held::Unwireable) => {
                 format!(
                     "{} holds a value carrying a tab or a newline, which cannot be judged",
                     var, //
@@ -992,22 +992,22 @@ fn rbtchd_proscribed_values(dir: &Path) -> rbtcee_Verdict {
         Ok(r) => r,
         Err(e) => return rbtcee_Verdict::Fail(e),
     };
-    zrbtdrq_proscribed_verdict(&root, &root, dir)
+    zrbtchd_proscribed_verdict(&root, &root, dir)
 }
 
 /// The detail a site field holding an unsanctioned value is named with, after the
 /// field's own name.
-pub(crate) const ZRBTDRQ_DETAIL_UNSANCTIONED: &str =
+pub(crate) const ZRBTCHD_DETAIL_UNSANCTIONED: &str =
     "is site-scoped and holds a value the proscription did not sanction";
 
 /// The value case's verdict over a tree whose homes stand under `homes_root`,
 /// the kit sourced from `kit_root`: the findings reported to the case's traces.
-pub(crate) fn zrbtdrq_proscribed_verdict(
+pub(crate) fn zrbtchd_proscribed_verdict(
     kit_root: &Path,
     homes_root: &Path,
     dir: &Path,
 ) -> rbtcee_Verdict {
-    match zrbtdrq_proscribed_findings(kit_root, homes_root, dir) {
+    match zrbtchd_proscribed_findings(kit_root, homes_root, dir) {
         Ok((findings, inventory)) => zrbtchx_report(
             dir,
             "proscribed",
@@ -1021,12 +1021,12 @@ pub(crate) fn zrbtdrq_proscribed_verdict(
 
 /// The value case's findings and inventory over a tree whose homes stand under
 /// `homes_root`, the kit sourced from `kit_root`, the reader's self-proof leading.
-pub(crate) fn zrbtdrq_proscribed_findings(
+pub(crate) fn zrbtchd_proscribed_findings(
     kit_root: &Path,
     homes_root: &Path,
     dir: &Path,
 ) -> Result<(Vec<zrbtchx_Finding>, BTreeSet<String>), String> {
-    let mut findings = zrbtdrq_value_self_proof(dir);
+    let mut findings = zrbtchd_value_self_proof(dir);
     let reach = zrbtchd_reach(kit_root, homes_root, dir, false)?;
     let mut inventory = BTreeSet::new();
 
@@ -1038,12 +1038,12 @@ pub(crate) fn zrbtdrq_proscribed_findings(
             if *scope != judgment.scope {
                 continue;
             }
-            if let Some(finding) = zrbtdrq_unjudged(&reach, home, &judgment.var) {
+            if let Some(finding) = zrbtchd_unjudged(&reach, home, &judgment.var) {
                 findings.push(finding);
                 continue;
             }
             let held = match reach.held.get(&(home.clone(), judgment.var.clone())) {
-                Some(zrbtdrq_Held::Set(v)) => v,
+                Some(zrbtchd_Held::Set(v)) => v,
                 _ => continue,
             };
             inventory.insert(format!(
@@ -1059,7 +1059,7 @@ pub(crate) fn zrbtdrq_proscribed_findings(
                     detail: format!(
                         "{} {}",
                         judgment.var,
-                        ZRBTDRQ_DETAIL_UNSANCTIONED, //
+                        ZRBTCHD_DETAIL_UNSANCTIONED, //
                     ),
                 });
             }
@@ -1067,12 +1067,12 @@ pub(crate) fn zrbtdrq_proscribed_findings(
     }
 
     for (path, var, sterile) in &reach.hardpoints {
-        if let Some(finding) = zrbtdrq_unjudged(&reach, path, var) {
+        if let Some(finding) = zrbtchd_unjudged(&reach, path, var) {
             findings.push(finding);
             continue;
         }
         let held = match reach.held.get(&(path.clone(), var.clone())) {
-            Some(zrbtdrq_Held::Set(v)) => v,
+            Some(zrbtchd_Held::Set(v)) => v,
             _ => {
                 findings.push(zrbtchx_Finding {
                     file: path.clone(),

@@ -59,7 +59,7 @@ use crate::rbtcee_engine::{
     rbtcee_Tariff,
     rbtcee_Verdict, //
 };
-use crate::rbtcei_invocation::rbtdri_rooted_tabtarget_command;
+use crate::rbtcei_invocation::rbtcei_rooted_tabtarget_command;
 use crate::rbtcep_platform::rbtcep_native_to_posix;
 use crate::rbtchf_fast::{
     rbtchf_run_bash,
@@ -387,7 +387,7 @@ fn zrbtdrz_drive(
     args: &[&str],
 ) -> Result<(i32, String), String> {
     let door = zrbtdrz_door(clone, colophon)?;
-    let mut cmd = rbtdri_rooted_tabtarget_command(&door, dir)?;
+    let mut cmd = rbtcei_rooted_tabtarget_command(&door, dir)?;
     for arg in args {
         cmd.arg(arg);
     }
