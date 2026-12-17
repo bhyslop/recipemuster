@@ -1,6 +1,6 @@
 # <a id="ReleaseRunbook"></a>Release Procedure
 
-How the maintainer takes a candidate from repair to a promoted public [olympiad](#rbshc_olympiad).
+How the maintainer takes a candidate from repair to a promoted public [olympiad](#Olympiad).
 The [hierophant](#Hierophant) conducts four commands and stops wherever your hands are needed; this procedure says what to do at each stop and between the commands.
 The law behind it is the Marshal Operations branch of the spec: where the two disagree the law wins, and the disagreement is a finding to raise.
 The words in capitals are defined in the glossary at the end.
@@ -31,7 +31,7 @@ There is no default world, and the two never mix: each world has its own reposit
 <a id="RuledOrder"></a>[Ostend](#Ostend) stages and promotes in one run, so whatever proves the candidate to a stranger comes before the reveal, and a walk gates promotion as the standing doctrine has it.
 
 <a id="TheYomp"></a>No greenfield walk of the manor is made by hand against promoted public main.
-The stranger proof is a run of walks made by walking sessions in the cohobations below, where an [olympiad](#rbshc_olympiad) calls for one; after promotion only the confirmation introit and the closeout's spot-check meet the promoted face.
+The stranger proof is a run of walks made by walking sessions in the cohobations below, where an [olympiad](#Olympiad) calls for one; after promotion only the confirmation introit and the closeout's spot-check meet the promoted face.
 
 ## <a id="StandingGround"></a>Standing ground
 
@@ -179,7 +179,7 @@ The reading's pull request is a console act, yours in practice as in the reveal.
 
 1. Write the prepared text, the commit message the candidate carries onto public main, in a file of its own.
    Its shape: a brief of at most 72 characters, a blank line, then three to five bullets, each opening `- `, a bullet's further lines opening with two spaces, no line wider than 72 characters and none ending in a space.
-   The bullets say what the [olympiad](#rbshc_olympiad) changes and why, grouped by area.
+   The bullets say what the [olympiad](#Olympiad) changes and why, grouped by area.
    A session may draft its words; you give your word on them before the cut.
    The text guides the private reading and replaces none of it.
 2. Run `tt/rbvw-e.Essai.agora.sh «prepared text»`, naming the text by its absolute path.
@@ -220,7 +220,7 @@ At the GitHub console, by hand:
    - `https://github.com/new?owner=scaleinv&name=recipebottle-staging&visibility=private`
 
    [Docimasy](#Docimasy) refuses a [narthex](#Narthex) holding an earlier cut.
-2. Delete the public repository's `POSTULANT_LOCAL` branch left by the previous [olympiad](#rbshc_olympiad), so the staging push creates it fresh.
+2. Delete the public repository's `POSTULANT_LOCAL` branch left by the previous [olympiad](#Olympiad), so the staging push creates it fresh.
    The repository's branch ruleset refuses the delete: relax it at its editable page, `https://github.com/scaleinv/recipebottle/settings/rules/1880505`, delete the branch, and restore the ruleset at once.
 3. List the billing links again with `tt/rbw-db.PayorListsBillingLinks.sh`, and remove any depot no longer needed.
    Then check the payor credential with `tt/rbw-ap.CheckPayorCredential.sh`, since the payor's sign-in can lapse within hours under the organization's sign-in policy, and cure a lapse as the [docimasy](#Docimasy) red path below says.
@@ -308,14 +308,14 @@ Launch the confirmation introit by hand, with you at the keyboard, and commit it
    An agent beside you may read both repositories to confirm the deletes.
 4. Check that every introit findings memo is committed, including any inside a dated `rbthdr_temenos_«date»` or `palaestra_temenos_«date»` directory or a moved-aside sibling of one in `../../infield-introit`; then delete those directories, and every `rbthdr_*` directory beside the maintainer repository.
    The listings of `../../infield-introit` are yours to take, since that directory stands outside an agent's ground.
-5. Record the [olympiad](#rbshc_olympiad) in `RBSPH-ProjectHistory.adoc`, the project's history; this procedure carries no dated record.
+5. Record the [olympiad](#Olympiad) in `RBSPH-ProjectHistory.adoc`, the project's history; this procedure carries no dated record.
 
 ## Glossary
 
-<a id="rbshc_olympiad"></a>**Olympiad**
+<a id="Olympiad"></a>**Olympiad**
 
 One dated public state of Recipe Bottle, one in a series: the tree public `main` carries once a reveal has promoted it, known ever after by its date and its commit.
-Each [olympiad](#rbshc_olympiad) stands as the public face until the next promotion makes its successor.
+Each [olympiad](#Olympiad) stands as the public face until the next promotion makes its successor.
 Named for the numbered span of four years by which the Greeks dated events, each one counted in its series.
 
 <a id="Regulus"></a>**Regulus**
