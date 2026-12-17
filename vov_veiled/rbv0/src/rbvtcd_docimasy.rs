@@ -522,7 +522,9 @@ fn rbvtcd_narthex_pushes_made_on_yes() {
         zrbvtcd_refs(&narthex, &s.global),
         format!(
             "{} {}\n{} refs/heads/main",
-            s.tip, branch_ref, s.base, //
+            s.tip,
+            branch_ref,
+            s.base, //
         ),
     );
     assert_eq!(
