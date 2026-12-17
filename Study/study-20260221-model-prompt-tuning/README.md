@@ -338,7 +338,7 @@ is visible before any subprocess hang.
 ```
 Study/
   study_workbench.sh              # BUK workbench (routes study-* colophons)
-  study-model-prompt-tuning/
+  study-20260221-model-prompt-tuning/
     Cargo.toml                    # Depends on tokio, serde_json, reqwest
     src/main.rs                   # All experiment logic
     README.md                     # This file

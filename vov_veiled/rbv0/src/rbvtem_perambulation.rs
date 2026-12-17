@@ -179,7 +179,7 @@ fn rbvtem_totality() {
 /// and not the filename.
 const ZRBVTEM_SWEEP_PLANTED: &[&str] = &[
     "vov_veiled/planted-spec.adoc",
-    "Study/study-model-prompt-tuning/README.md",
+    "Study/study-20260221-model-prompt-tuning/README.md",
     "Tools/vslk/vslw_workbench.sh",
     "tt/rbw-MZ.MarshalZeroes.sh",
     "Tools/buk/buai0/buais_oikoumene.md", //
