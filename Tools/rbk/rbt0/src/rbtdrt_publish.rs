@@ -90,8 +90,8 @@ use crate::rbtcep_platform::rbtcep_native_to_posix;
 use crate::rbtchd_damnatio::{
     zrbtchd_proscribed_findings,
     RBTCHD_DAMNATIO_SELF,
-    ZRBTCHD_DISPOSITION_SITE,
     ZRBTCHD_DETAIL_UNSANCTIONED, //
+    ZRBTCHD_DISPOSITION_SITE,
 };
 use crate::rbtchf_fast::{
     rbtchf_run_bash,
