@@ -810,7 +810,7 @@ fn rbtcct_cli_case_listing(dir: &Path) -> rbtcee_Verdict {
 /// Listing a crucible fixture's cases asks for no charge: the listing stands
 /// ahead of the charge probe, so the tadmor fixture lists its cases whether or
 /// not its crucible runs.
-fn rbtdrj_cli_case_listing_uncharged(dir: &Path) -> rbtcee_Verdict {
+fn rbtcct_cli_case_listing_uncharged(dir: &Path) -> rbtcee_Verdict {
     zrbtcct_run(|| {
         let label = "cli-case-list-uncharged";
         let child = zrbtcct_child(
@@ -1163,7 +1163,7 @@ pub static RBTCCT_CASES_TOUCHSTONE: &[rbtcee_Case] = &[
     rbtcee_case!(rbtcct_cli_unknown_fixture_errors),
     rbtcee_case!(rbtcct_cli_missing_fixture_usage),
     rbtcee_case!(rbtcct_cli_case_listing),
-    rbtcee_case!(rbtdrj_cli_case_listing_uncharged),
+    rbtcee_case!(rbtcct_cli_case_listing_uncharged),
     rbtcee_case!(rbtcct_cli_single_usage_lists_fixtures),
     // coverage
     rbtcee_case!(rbtcct_coverage_aligned_exits_zero),
