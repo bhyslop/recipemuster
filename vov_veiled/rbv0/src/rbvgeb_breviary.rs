@@ -3294,9 +3294,6 @@ pub const RBVGEB_RBLDV_PRESAGE_PEDIMENT: &str = rbvgeb_rbldv_presage_pediment!()
 macro_rules! rbvgeb_rblm_feign_pediment { () => { "rbw-MF" }; }
 pub(crate) use rbvgeb_rblm_feign_pediment;
 pub const RBVGEB_RBLM_FEIGN_PEDIMENT: &str = rbvgeb_rblm_feign_pediment!();
-macro_rules! rbvgeb_rblm_harbinger_pediment { () => { "rbw-MH" }; }
-pub(crate) use rbvgeb_rblm_harbinger_pediment;
-pub const RBVGEB_RBLM_HARBINGER_PEDIMENT: &str = rbvgeb_rblm_harbinger_pediment!();
 macro_rules! rbvgeb_rblm_voorloper_leftovers_pediment { () => { "rbw-vl" }; }
 pub(crate) use rbvgeb_rblm_voorloper_leftovers_pediment;
 pub const RBVGEB_RBLM_VOORLOPER_LEFTOVERS_PEDIMENT: &str = rbvgeb_rblm_voorloper_leftovers_pediment!();

@@ -1,15 +1,15 @@
 # <a id="ReleaseRunbook"></a>Release Procedure
 
 How the maintainer takes a candidate from repair to a promoted public [olympiad](#Olympiad).
-The [hierophant](#Hierophant) conducts four commands and stops wherever your hands are needed; this procedure says what to do at each stop and between the commands.
+The [hierophant](#Hierophant) conducts three commands and stops wherever your hands are needed; this procedure says what to do at each stop and between the commands.
 The law behind it is the Marshal Operations branch of the spec: where the two disagree the law wins, and the disagreement is a finding to raise.
 The words in capitals are defined in the glossary at the end.
 
 Run every command from the maintainer repository, or in practice from the practice seat where one stands, with its tree committed and pushed: each [hierophant](#Hierophant) command refuses an uncommitted tree, [essai](#Essai) also refuses an unpushed one, and each builds itself before it runs.
 Run the long commands inside a terminal multiplexer session, and keep a second pane open beside it for the lines you type.
 
-Some acts need your own hands: every console act, the two pushes into the [narthex](#Narthex) that [docimasy](#Docimasy) prints, every answer to a prompt, the two public pushes among them, launching the real confirmation introit, the private reading of the candidate at its pull request in the [narthex](#Narthex), and ruling each finding.
-An agent working beside you may conduct the rest: the commands that prompt nothing, reading what they print against this procedure, drafting the prepared text for your word, committing findings memos, and in practice the confirmation introit.
+Some acts need your own hands: every console act, the two pushes into the [narthex](#Narthex) that [docimasy](#Docimasy) prints, every answer to a prompt, the two public pushes among them, the private reading of the candidate at its pull request in the [narthex](#Narthex), and ruling each finding.
+An agent working beside you may conduct the rest: the commands that prompt nothing, reading what they print against this procedure, drafting the prepared text for your word, and committing findings memos.
 
 Every command conducts in the world its tabtarget names last: a door ending `.agora.sh` conducts the real ceremony in the [agora](#Agora), and one ending `.palaestra.sh` the practice ceremony in the [palaestra](#Palaestra), against a private stand-in for the public repository.
 There is no default world, and the two never mix: each world has its own repositories, its own working directories and its own [cachet](#Cachet), and every banner the tool prints names the world it is in.
@@ -17,21 +17,21 @@ There is no default world, and the two never mix: each world has its own reposit
 1. [Standing ground](#StandingGround): once per station.
 2. [Practice](#ThePractice): rounds in the [palaestra](#Palaestra) until one surfaces nothing.
 3. [The cohobations](#TheCohobations): [essai](#Essai), repeated until a [cohobation](#Cohobation) runs dry.
-4. [The reveal](#TheReveal): [docimasy](#Docimasy) with the private reading, then [ostend](#Ostend), then [harbinger](#Harbinger).
+4. [The reveal](#TheReveal): [docimasy](#Docimasy) with the private reading, then [ostend](#Ostend).
 5. [Closeout](#Closeout): liveness, the spot-check, the deletes and the record.
 
 ## <a id="Rules"></a>Rules
 
-- Only the staging push inside [ostend](#Ostend) cannot be undone. [Essai](#Essai), [docimasy](#Docimasy) and [harbinger](#Harbinger) never touch the public face, but once a [cachet](#Cachet) stands, run [essai](#Essai) again only when a finding forces a re-cut: a new [cohobation](#Cohobation) discards the [cachet](#Cachet) and the preview.
+- Only the staging push inside [ostend](#Ostend) cannot be undone. [Essai](#Essai) and [docimasy](#Docimasy) never touch the public face, but once a [cachet](#Cachet) stands, run [essai](#Essai) again only when a finding forces a re-cut: a new [cohobation](#Cohobation) discards the [cachet](#Cachet) and the preview.
 - The tool makes the two public pushes itself, each from the [regulus](#Regulus) behind a yes-or-no prompt of its own, and answering `y` is your act. The two pushes into the private [narthex](#Narthex) it prints for you: leave its prompt waiting, type each line exactly in the second pane, and answer `y` only after the pushes have returned.
 - A finding means re-cut, never patch forward: repair on the maintainer tree, commit and push, and run a new [cohobation](#Cohobation).
 - The [regulus](#Regulus) the reveal shows is the one the dry [cohobation](#Cohobation) proved, never a fresh cut.
 - A [cachet](#Cachet) granted in the [palaestra](#Palaestra) never admits a showing in the [agora](#Agora), nor one granted in the [agora](#Agora) a showing in the [palaestra](#Palaestra); [ostend](#Ostend) refuses it and names both worlds.
 
-<a id="RuledOrder"></a>[Ostend](#Ostend) stages and promotes in one run, so whatever proves the candidate to a stranger comes before the reveal, and a walk gates promotion as the standing doctrine has it.
+<a id="RuledOrder"></a>[Ostend](#Ostend) stages and promotes in one run, so whatever proves the candidate to a stranger comes before the reveal.
 
-<a id="TheYomp"></a>No greenfield walk of the manor is made by hand against promoted public main.
-The stranger proof is a run of walks made by walking sessions in the cohobations below, where an [olympiad](#Olympiad) calls for one; after promotion only the confirmation introit and the closeout's spot-check meet the promoted face.
+<a id="TheYomp"></a>No greenfield walk of the manor is made against promoted public main, by hand or by a walking session.
+The stranger proof is a run of walks made by walking sessions in the cohobations below, where an [olympiad](#Olympiad) calls for one, before the reveal; after promotion the tree identity [ostend](#Ostend) checks and the closeout's spot-check are what meet the promoted face.
 
 ## <a id="StandingGround"></a>Standing ground
 
@@ -60,17 +60,17 @@ Once per station, before the first cohobation.
 
 ## <a id="ThePractice"></a>Practice
 
-The whole ceremony is practiced end to end in the [palaestra](#Palaestra) before the real cycle, from the first [cohobation](#Cohobation) through the promotion, the confirmation introit and the hygiene deletes, round after round until a round surfaces nothing.
+The whole ceremony is practiced end to end in the [palaestra](#Palaestra) before the real cycle, from the first [cohobation](#Cohobation) through the promotion and the hygiene deletes, round after round until a round surfaces nothing.
 Practice protects against a fumble (a wrong push, a misread prompt, a hygiene step that bites) and nothing against a secret riding the candidate's own bytes, which a practice round and a real round publish alike; the cut's assays and the private reading at the [narthex](#Narthex) guard that.
 
 Practice differs from the real ceremony in these ways alone: [essai](#Essai) reads the stand-in before it cuts and refuses one that has drifted, printing the steps to recreate it; [docimasy](#Docimasy) skips the sign-in and the `gauntlet`, hands off the private reading at its end, and prints the steps to recreate the practice [narthex](#Narthex) when it refuses one that is not fresh; the [cachet](#Cachet) it grants admits a showing in the [palaestra](#Palaestra) alone; the practice [regulus](#Regulus) stands in its own directory, `../palaestra_regulus/regulus`; and a practice round makes no run of the walk scripts, though the run a real cohobation owes is laid from a cut taken in the [palaestra](#Palaestra), as the cohobations below say.
-Two gaps are accepted: the private stand-in cannot be cloned anonymously, so the practice [harbinger](#Harbinger) clones it over SSH; and the stand-in carries no copy of the real repository's branch ruleset, so the refused staging-branch delete is never met in practice.
+One gap is accepted: the stand-in carries no copy of the real repository's branch ruleset, so the refused staging-branch delete is never met in practice.
 
 ### <a id="PracticeGround"></a>Practice standing ground
 
 Once per station.
 Practice needs only part of the standing ground above: its commands read the practice base remote and never the real one, so step 1 waits for the cohobations.
-List step 4's billing links before each round and after each introit, since an introit can set up projects linked to the billing account; practice runs no `gauntlet`.
+List step 4's billing links before each round; practice runs no `gauntlet`.
 Then give practice a repository to run from, in one of two ways.
 
 In the maintainer repository, after steps 2, 3 and 5, add the practice base remote and neuter its push side exactly as the real one's; [essai](#Essai) in the [palaestra](#Palaestra) refuses to cut unless the push side reads this sentinel.
@@ -84,7 +84,7 @@ From the maintainer repository, run `tt/rbvw-p.PracticeSeat.palaestra.sh «pract
 It clones the maintainer repository at its checked-out branch into `«practice home»/seat/rb`, adds the practice base remote there with its push side neutered, writes the seat's station file and an empty secrets directory under `«practice home»/seat/station-files`, the station file naming this station's own tool store, and builds the seat's kennel.
 It contacts no remote, and refuses a home where a seat already stands.
 A seat needs none of steps 2, 3 and 5: it builds its own kennel, the opening of each round reads the public repository, and no retired instrument ever stood beside it.
-Run the practice doors from the seat and never from the maintainer repository: its [regulus](#Regulus) and [temenos](#Temenos) land inside the practice home.
+Run the practice doors from the seat and never from the maintainer repository: its [regulus](#Regulus) lands inside the practice home.
 
 ### <a id="PracticeOpening"></a>Opening a round
 
@@ -145,10 +145,10 @@ Type each line in the seat, as shown:
 - `git branch practice-marker-twin`
 - `git branch --set-upstream-to=practice-marker-twin`
 
-Then run the four commands under their practice doors, reading each stop as the real section of the same name describes it:
+Then run the three commands under their practice doors, reading each stop as the real section of the same name describes it:
 
 1. Run `tt/rbvw-e.Essai.palaestra.sh «prepared text»`, naming a prepared text by its absolute path, as the cohobations below describe it.
-   It cuts the [regulus](#Regulus) into `../palaestra_regulus/regulus` atop the stand-in and stands its [temenos](#Temenos) in `../../infield-introit/palaestra_temenos_«date»`.
+   It cuts the [regulus](#Regulus) into `../palaestra_regulus/regulus` atop the stand-in.
    Run from a practice seat, it also warns that the one-home corpus check stands down for want of a kraal register; a seat never stands beside one, and the warning costs the cohobation nothing.
 2. At the console, delete the stand-in's `POSTULANT_LOCAL` branch, as the reveal's preparation deletes the real one.
 3. Run `tt/rbvw-d.Docimasy.palaestra.sh`.
@@ -157,11 +157,7 @@ Then run the four commands under their practice doors, reading each stop as the 
    Take the reading as the reveal describes it: open the pull request in the practice [narthex](#Narthex), read its files and merge it, never deleting its branch.
 4. Run `tt/rbvw-o.Ostend.palaestra.sh`.
    It refuses until the main of the practice [narthex](#Narthex) holds the [regulus](#Regulus) tree, then stops three times, exactly as the real [ostend](#Ostend) does (the file list with the prepared text, the staging push, the promotion), but both pushes it makes land on the stand-in, never the public repository.
-5. Run `tt/rbvw-h.Harbinger.palaestra.sh`, and walk the confirmation introit it stands up.
 
-The practice confirmation introit proves the rig and not the product.
-Walk it until the walking session hands you the cloud setup, and stop it there.
-Commit its findings memo where the hand-off directs and carry its findings about the shipped product to the cohobations; they never stop the round.
 A practice cohobation whose battery is green has run dry for the round.
 The reading's pull request is a console act, yours in practice as in the reveal.
 
@@ -170,7 +166,7 @@ The reading's pull request is a console act, yours in practice as in the reveal.
 ### <a id="PracticeClosing"></a>Closing a round
 
 1. Delete the stand-in's `POSTULANT_LOCAL` branch, as the real closeout deletes the public one.
-2. Check that every introit findings memo is committed, including any inside a dated `palaestra_temenos_«date»` directory or a moved-aside sibling of one in `../../infield-introit`; then delete those directories, and every `palaestra_*` directory beside the maintainer repository.
+2. Delete every `palaestra_*` directory beside the maintainer repository.
 3. Record what the round surfaced.
    A finding in the procedure is an edit to this ordinatio and a re-render; a finding in the instrument is a repair and another round.
    The next round opens by recreating the practice [narthex](#Narthex), and the stand-in too where it no longer carries the real repository's two branches, so neither is deleted here.
@@ -183,14 +179,13 @@ The reading's pull request is a console act, yours in practice as in the reveal.
    A session may draft its words; you give your word on them before the cut.
    The text guides the private reading and replaces none of it.
 2. Run `tt/rbvw-e.Essai.agora.sh «prepared text»`, naming the text by its absolute path.
-   It asks nothing of you while it runs and makes no remote act: it checks the text's shape before anything else and refuses one out of shape, then gates the tree and the base, cuts the [regulus](#Regulus) into `../rbthdr_regulus/regulus` with the text as its commit message, proves it, and stands up a [temenos](#Temenos).
+   It asks nothing of you while it runs and makes no remote act: it checks the text's shape before anything else and refuses one out of shape, then gates the tree and the base, cuts the [regulus](#Regulus) into `../rbthdr_regulus/regulus` with the text as its commit message, and proves it.
    A [regulus](#Regulus) already standing there is first moved aside by [sepose](#Sepose).
 3. Read its verdict and the base inventory it prints.
    On any red, repair on the maintainer tree, commit and push, and run it again.
 4. On a green battery, have a run of the walk scripts made on the delivered tree the cohobation cut, from the guide `RBSEO-ephebeia_order.adoc` and its handbook `RBSEG-ephebeia_ground.adoc`, which lays the run from a cut taken in the [palaestra](#Palaestra); the test is the delivered tree, never the world that cut it.
    No further run is owed where one has already run dry on the delivered tree this [regulus](#Regulus) carries.
    Every step of the run stands in those two and the texts they cite, and none stands here.
-   The [temenos](#Temenos) the cohobation stood up is not walked, and the launch line and prompt it printed go unused.
 5. Where the run did not run dry, run another cohobation once its repairs have landed, and have a fresh run made on the delivered tree that one cuts.
 
 A cohobation has run dry when its battery is green and a run made from the guide has run dry, as the guide defines that, on a cut carrying the same delivered tree as the cohobation's [regulus](#Regulus); only then do the two steps below follow.
@@ -284,16 +279,9 @@ Then it stops three times:
 
 If a push fails, [ostend](#Ostend) stops and names git's exit: fix the cause, relaxing the ruleset at its editable page and restoring it at once if it refused, and run [ostend](#Ostend) again; a staging push that already landed lands again as no change and is confirmed.
 If promotion is refused as a non-fast-forward, public main moved since the cut: stop, never force, and re-cut atop it.
-Ostend closes by pointing you to [harbinger](#Harbinger).
 
 <a id="FreshCloneRecipe"></a>[Ostend](#Ostend) makes both public pushes itself, from the [regulus](#Regulus) to the public repository's URL, each naming one explicit refspec and never forced, and the [regulus](#Regulus) keeps no remote and no upstream through both.
 No fresh clone is made for the promotion, and the only push lines you type in the reveal are the two into the [narthex](#Narthex).
-
-### <a id="HarbingerAct"></a>Harbinger
-
-Run `tt/rbvw-h.Harbinger.agora.sh`.
-It clones promoted public main anonymously over HTTPS, guards the clone so it can never push, and prints the clone's `HEAD` to match against the promoted commit, a launch line, a prompt and a dated findings-memo path.
-Launch the confirmation introit by hand, with you at the keyboard, and commit its findings memo where the hand-off directs.
 
 ## <a id="Closeout"></a>Closeout
 
@@ -306,8 +294,7 @@ Launch the confirmation introit by hand, with you at the keyboard, and commit it
    - `https://github.com/scaleinv/recipebottle-staging/settings`
 
    An agent beside you may read both repositories to confirm the deletes.
-4. Check that every introit findings memo is committed, including any inside a dated `rbthdr_temenos_«date»` or `palaestra_temenos_«date»` directory or a moved-aside sibling of one in `../../infield-introit`; then delete those directories, and every `rbthdr_*` directory beside the maintainer repository.
-   The listings of `../../infield-introit` are yours to take, since that directory stands outside an agent's ground.
+4. Delete every `rbthdr_*` directory beside the maintainer repository.
 5. Record the [olympiad](#Olympiad) in `RBSPH-ProjectHistory.adoc`, the project's history; this procedure carries no dated record.
 
 ## Glossary
@@ -333,11 +320,11 @@ Named for a herald's public proclamation.
 
 <a id="Hierophant"></a>**Hierophant**
 
-The veiled application that conducts the release ceremony through four commands; it checks everything, and of the pushes it makes only the two public ones, each on your answer.
+The veiled application that conducts the release ceremony through three commands; it checks everything, and of the pushes it makes only the two public ones, each on your answer.
 
 <a id="Essai"></a>**Essai**
 
-The repair command: checks the prepared text, gates, cuts the [regulus](#Regulus), proves it and stands up a [temenos](#Temenos), with no remote act.
+The repair command: checks the prepared text, gates, cuts the [regulus](#Regulus) and proves it, with no remote act.
 
 <a id="Cohobation"></a>**Cohobation**
 
@@ -358,14 +345,6 @@ The recorded verdict that the `gauntlet` ran green against exactly this [regulus
 <a id="Ostend"></a>**Ostend**
 
 The showing command: the file-list review, the [kerygma](#Kerygma) and promotion.
-
-<a id="Harbinger"></a>**Harbinger**
-
-The command that stands up a [temenos](#Temenos) against promoted public main.
-
-<a id="Temenos"></a>**Temenos**
-
-A guarded, disposable clone an introit is walked in; it cannot push.
 
 <a id="Sepose"></a>**Sepose**
 
