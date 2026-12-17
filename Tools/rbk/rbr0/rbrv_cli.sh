@@ -21,6 +21,10 @@
 
 set -euo pipefail
 
+# The governed words this file prints, from rb's generated constants. The sourced
+# file carries its own inclusion guard, so a sibling sourcing it costs nothing.
+source "${BASH_SOURCE[0]%/*}/../rbc0/rbcg_breviary.sh" || buc_die_now "Failed to source rbcg_breviary.sh"
+
 # Source dependencies
 source "${BURD_BUK_DIR}/buc_command.sh" || exit 1
 source "${BURD_BUK_DIR}/buym_yelp.sh" || buc_die_now "Failed to source buym_yelp.sh"
@@ -52,7 +56,7 @@ rbrv_render() {
     buc_die_now "Vessel sigil required"
   fi
   local -r z_vessel_file="${RBRR_VESSEL_DIR}/${BUZ_FOLIO}/${RBCC_rbrv_file}"
-  buv_render RBRV "RBRV - Recipe Bottle Regime Vessel" "${z_vessel_file}"
+  buv_render RBRV "RBRV - Recipe ${RBCG_BOTTLE_BASE_LETTRINE} Regime Vessel" "${z_vessel_file}"
 }
 
 # Command: list - show available vessel sigils
@@ -115,6 +119,6 @@ zrbrv_furnish() {
   fi
 }
 
-buc_execute rbrv_ "Recipe Bottle Vessel Regime" zrbrv_furnish "$@"
+buc_execute rbrv_ "Recipe ${RBCG_BOTTLE_BASE_LETTRINE} Vessel Regime" zrbrv_furnish "$@"
 
 # eof

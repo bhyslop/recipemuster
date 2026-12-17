@@ -26,6 +26,10 @@
 
 set -euo pipefail
 
+# The governed words this file prints, from rb's generated constants. The sourced
+# file carries its own inclusion guard, so a sibling sourcing it costs nothing.
+source "${BASH_SOURCE[0]%/*}/../rbc0/rbcg_breviary.sh" || buc_die_now "Failed to source rbcg_breviary.sh"
+
 # Multiple inclusion guard (silent skip - rbfc is sourced by multiple child modules)
 test -z "${ZRBFC0_SOURCED:-}" || return 0
 ZRBFC0_SOURCED=1
@@ -100,7 +104,7 @@ zrbfc0_kindle() {
 
   buc_log_args 'Scratch file for sequential temp-file patterns'
   readonly ZRBFC0_SCRATCH_FILE="${BURD_TEMP_DIR}/rbfc_scratch.txt"
-  readonly ZRBFC0_PLUMB_PREFIX="${BURD_TEMP_DIR}/plumb"
+  readonly ZRBFC0_PLUMB_PREFIX="${BURD_TEMP_DIR}/${RBCG_ARK_PLUMB_BASE}"
 
   buc_log_args 'GAR package enumeration output (zrbfcg_list_packages_capture)'
   readonly ZRBFC0_PACKAGE_LIST_FILE="${BURD_TEMP_DIR}/rbfc_package_list.txt"

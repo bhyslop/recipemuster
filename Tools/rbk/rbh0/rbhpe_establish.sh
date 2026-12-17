@@ -21,6 +21,10 @@
 
 set -euo pipefail
 
+# The governed words this file prints, from rb's generated constants. The sourced
+# file carries its own inclusion guard, so a sibling sourcing it costs nothing.
+source "${BASH_SOURCE[0]%/*}/../rbc0/rbcg_breviary.sh" || buc_die_now "Failed to source rbcg_breviary.sh"
+
 test -z "${ZRBHPE_SOURCED:-}" || return 0
 ZRBHPE_SOURCED=1
 
@@ -146,7 +150,7 @@ rbhpe_establish() {
   buym_ui_yawp "Account ID"; local -r z_ui_account_id_single="${z_buym_yelp}"
   buh_line     "          a. Copy the ${z_ui_account_id_single} value"
   buh_line     "      else if multiple ${z_ui_active} accounts exist:"
-  buh_line     "          a. Choose the one to fund Recipe Bottle: the payor project and"
+  buh_line     "          a. Choose the one to fund Recipe ${RBCG_BOTTLE_BASE_LETTRINE}: the payor project and"
   buh_line     "             every depot bill to it"
   buym_ui_yawp "Account ID"; local -r z_ui_account_id_chosen="${z_buym_yelp}"
   buh_line     "          b. Copy chosen ${z_ui_account_id_chosen} value"

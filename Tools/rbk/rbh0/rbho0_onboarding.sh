@@ -53,7 +53,7 @@ zrbho_kindle() {
   readonly RBHO_TRACK_FIRST_BUILD="Your First Cloud Build"
   readonly RBHO_TRACK_AIRGAP="Airgap Cloud Build"
   readonly RBHO_TRACK_ANNEX="${RBCG_VESSEL_MODE_ANNEX_BASE_LETTRINE} Cloud Build"
-  readonly RBHO_TRACK_GRAFT="Graft Cloud Build"
+  readonly RBHO_TRACK_GRAFT="${RBCG_ARK_GRAFT_BASE_LETTRINE} Cloud Build"
 
   readonly ZRBHO_KINDLED=1
 }

@@ -21,6 +21,10 @@
 
 set -euo pipefail
 
+# The governed words this file prints, from rb's generated constants. The sourced
+# file carries its own inclusion guard, so a sibling sourcing it costs nothing.
+source "${BASH_SOURCE[0]%/*}/../rbc0/rbcg_breviary.sh" || buc_die_now "Failed to source rbcg_breviary.sh"
+
 test -z "${ZRBHPQ_SOURCED:-}" || return 0
 ZRBHPQ_SOURCED=1
 
@@ -32,7 +36,7 @@ rbhpq_quota_build() {
 
   buh_section  "Cloud Build Concurrent Build Capacity"
   buh_line     "Review your build capacity settings to ensure sufficient concurrent build execution."
-  buh_line     "Recipe Bottle uses a private worker pool — quota is tracked per private pool host project."
+  buh_line     "Recipe ${RBCG_BOTTLE_BASE_LETTRINE} uses a private worker pool — quota is tracked per private pool host project."
   buh_e
   buh_line     "   Private pool machine types vs concurrency at 10-CPU quota:"
   buym_cmd_yawp "(2 vCPU)   → 5 concurrent builds"; local -r z_cmd_concur_2vcpu="${z_buym_yelp}"

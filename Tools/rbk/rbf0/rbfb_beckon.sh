@@ -63,7 +63,7 @@ rbfb_hallmark() {
   # rbsbc_enchase writers of RBF_FACT_HALLMARK — folio is a different target,
   # so show a placeholder (anoint reads the hallmark with an empty express;
   # `mitre`'s folio is the nameplate to receive it)
-  buc_tabtarget "${RBZ_ANOINT_GRAFT}"    "<graft-vessel>"
+  buc_tabtarget "${RBZ_ANOINT_GRAFT}"    "<${RBCG_ARK_GRAFT_BASE}-vessel>"
   buc_tabtarget "${RBZ_MITRE_HALLMARK}"  "<nameplate> ${RBCG_BOTTLE_BASE}|${RBCG_SENTRY_BASE}"
 }
 

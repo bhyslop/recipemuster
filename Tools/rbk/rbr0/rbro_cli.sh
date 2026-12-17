@@ -21,6 +21,10 @@
 
 set -euo pipefail
 
+# The governed words this file prints, from rb's generated constants. The sourced
+# file carries its own inclusion guard, so a sibling sourcing it costs nothing.
+source "${BASH_SOURCE[0]%/*}/../rbc0/rbcg_breviary.sh" || buc_die_now "Failed to source rbcg_breviary.sh"
+
 source "${BURD_BUK_DIR}/buc_command.sh" || exit 1
 source "${BURD_BUK_DIR}/buym_yelp.sh" || buc_die_now "Failed to source buym_yelp.sh"
 
@@ -45,7 +49,7 @@ rbro_render() {
   buc_doc_brief "Display diagnostic view of RBRO OAuth regime configuration"
   buc_doc_shown || return 0
 
-  buym_format_yawp "${BUYC_BRIGHT_WHITE}" "RBRO - Recipe Bottle OAuth Regime"; local -r z_title="${z_buym_format}"
+  buym_format_yawp "${BUYC_BRIGHT_WHITE}" "RBRO - Recipe ${RBCG_BOTTLE_BASE_LETTRINE} OAuth Regime"; local -r z_title="${z_buym_format}"
   echo "" || buc_die_now "Failed to echo render lead line"
   echo "${z_title}" || buc_die_now "Failed to echo render title"
   echo "" || buc_die_now "Failed to echo render title break"
@@ -86,6 +90,6 @@ zrbro_furnish() {
   zbupr_kindle
 }
 
-buc_execute rbro_ "Recipe Bottle OAuth Regime" zrbro_furnish "$@"
+buc_execute rbro_ "Recipe ${RBCG_BOTTLE_BASE_LETTRINE} OAuth Regime" zrbro_furnish "$@"
 
 # eof

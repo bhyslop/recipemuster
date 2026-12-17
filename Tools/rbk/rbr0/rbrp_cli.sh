@@ -21,6 +21,10 @@
 
 set -euo pipefail
 
+# The governed words this file prints, from rb's generated constants. The sourced
+# file carries its own inclusion guard, so a sibling sourcing it costs nothing.
+source "${BASH_SOURCE[0]%/*}/../rbc0/rbcg_breviary.sh" || buc_die_now "Failed to source rbcg_breviary.sh"
+
 source "${BURD_BUK_DIR}/buc_command.sh" || exit 1
 source "${BURD_BUK_DIR}/buym_yelp.sh" || buc_die_now "Failed to source buym_yelp.sh"
 
@@ -40,7 +44,7 @@ rbrp_render() {
   buc_doc_brief "Display diagnostic view of RBRP payor regime configuration"
   buc_doc_shown || return 0
 
-  buv_render RBRP "RBRP - Recipe Bottle Regime Payor" "${RBCC_rbrp_file}"
+  buv_render RBRP "RBRP - Recipe ${RBCG_BOTTLE_BASE_LETTRINE} Regime Payor" "${RBCC_rbrp_file}"
 }
 
 ######################################################################
@@ -68,6 +72,6 @@ zrbrp_furnish() {
   zbupr_kindle
 }
 
-buc_execute rbrp_ "Recipe Bottle Payor Regime" zrbrp_furnish "$@"
+buc_execute rbrp_ "Recipe ${RBCG_BOTTLE_BASE_LETTRINE} Payor Regime" zrbrp_furnish "$@"
 
 # eof
