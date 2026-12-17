@@ -20,7 +20,7 @@
 
 use crate::rbtcgl_lifecycle::{
     zrbtcgl_append_tripwire_probe,
-    zrbtdrp_strip_tripwire_probe, //
+    zrbtcgl_strip_tripwire_probe, //
 };
 use crate::rbtteh_helpers::rbtteh_make_scratch;
 
@@ -41,10 +41,10 @@ fn rbtdtp_probe_strip_restores_as_found() {
     let appended = std::fs::read_to_string(&rbrd).expect("read after append");
     assert_ne!(appended, RBTDTP_RBRD_AS_FOUND, "append changed nothing");
 
-    zrbtdrp_strip_tripwire_probe(&rbrd).expect("strip probe");
+    zrbtcgl_strip_tripwire_probe(&rbrd).expect("strip probe");
     let stripped = std::fs::read_to_string(&rbrd).expect("read after strip");
 
-    zrbtdrp_strip_tripwire_probe(&rbrd).expect("strip probe again");
+    zrbtcgl_strip_tripwire_probe(&rbrd).expect("strip probe again");
     let again = std::fs::read_to_string(&rbrd).expect("read after second strip");
     let _ = std::fs::remove_dir_all(&dir);
 
@@ -68,7 +68,7 @@ fn rbtdtp_probe_strip_takes_every_probe_line() {
 
     zrbtcgl_append_tripwire_probe(&rbrd).expect("append probe");
     zrbtcgl_append_tripwire_probe(&rbrd).expect("append probe again");
-    zrbtdrp_strip_tripwire_probe(&rbrd).expect("strip probe");
+    zrbtcgl_strip_tripwire_probe(&rbrd).expect("strip probe");
     let stripped = std::fs::read_to_string(&rbrd).expect("read after strip");
     let _ = std::fs::remove_dir_all(&dir);
 
