@@ -32,17 +32,17 @@ use crate::rbtcee_engine::{
     rbtcee_Tariff,
     rbtcee_Verdict, //
 };
-use crate::rbtchf_fast::{
-    rbtchf_run_bash,
-    rbtchf_tinder_sources,
-    RBTCHF_RBK_ROOT, //
-};
 use crate::rbtcei_invocation::{
     rbtcei_find_tabtarget_global,
     rbtcei_rooted_tabtarget_command, //
 };
 use crate::rbtcem_manifest::RBTCEM_FIXTURE_HANDBOOK_RENDER;
 use crate::rbtcep_platform::rbtcep_native_to_posix;
+use crate::rbtchf_fast::{
+    rbtchf_run_bash,
+    rbtchf_tinder_sources,
+    RBTCHF_RBK_ROOT, //
+};
 use crate::rbtgec_consts::{
     RBTGEC_ONBOARD_CRASH_COURSE,
     RBTGEC_ONBOARD_DIR_FIRST_BUILD,
@@ -190,9 +190,7 @@ fn zrbtchh_address(
     let (code, stdout, stderr) = rbtchf_run_bash(root, &script, dir, label)?;
     let lines: Vec<&str> = stdout.lines().collect();
     match (code, lines.as_slice()) {
-        (0, [name, readme, depot]) => {
-            Ok([name.to_string(), readme.to_string(), depot.to_string()])
-        }
+        (0, [name, readme, depot]) => Ok([name.to_string(), readme.to_string(), depot.to_string()]),
         _ => Err(format!(
             "{}: the address read exited {} with {} line(s), not 0 with 3: {}",
             label,
