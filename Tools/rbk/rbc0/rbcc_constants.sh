@@ -146,15 +146,6 @@ readonly RBCC_verb_mitre="mitre"
 readonly RBCC_verb_ordain="ordain"
 readonly RBCC_verb_yoke="yoke"
 
-# Governed-noun tinder — the canonical bash home for RBK governed nouns that
-# printed strings must spell. Members are bare noun tokens carrying one author
-# here, the noun counterpart of the operation-verb group above: a message cites
-# this declaration rather than spelling the word a second time, so a rename
-# moves one line instead of every string that prints it. Sentence-initial
-# positions cite the capitalized twin, RBCC_noun_sederunt_lettrine.
-readonly RBCC_noun_sederunt="sederunt"
-readonly RBCC_noun_sederunt_lettrine="Sederunt"
-
 # Creed tinder — RB convictions supplied as the rationale (creed) parameter to
 # the kit-agnostic BUG clean-tree gate bug_require_clean_tree_creed, keeping the
 # opinion RB-side and out of BUK. Each creed continues the gate's canonical
@@ -351,7 +342,6 @@ rbcc_emit_consts() {
     RBCC_verb_kludge     \
     RBCC_verb_ordain     \
     RBCC_verb_yoke       \
-    RBCC_noun_sederunt   \
     RBCC_container_bottle    \
     RBCC_container_pentacle  \
     RBCC_container_sentry    \

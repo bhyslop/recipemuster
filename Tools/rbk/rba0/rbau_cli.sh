@@ -41,10 +41,10 @@ source "${BURD_BUK_DIR}/buym_yelp.sh" || exit 1
 # Depot-agnostic like the avowal probe: needs only the RBRF trust + manor pool.
 rbau_novate_sederunt() {
   zrbau_sentinel
-  buc_doc_brief "Novate the ${RBCC_noun_sederunt} — open a fresh full-window ${RBCC_noun_sederunt}, extinguishing any standing one (the runway gate's named remedy)"
+  buc_doc_brief "Novate the ${RBCG_SEDERUNT_BASE} — open a fresh full-window ${RBCG_SEDERUNT_BASE}, extinguishing any standing one (the runway gate's named remedy)"
   buc_doc_shown || return 0
 
-  buc_step "Novation — force-fresh ${RBCC_noun_sederunt} against the RBRF trust"
+  buc_step "Novation — force-fresh ${RBCG_SEDERUNT_BASE} against the RBRF trust"
   zrbrf_kindle
   zrbrw_kindle
   zrbrf_enforce
@@ -53,9 +53,9 @@ rbau_novate_sederunt() {
   rbau_novate
 
   local zSECRET_token
-  zSECRET_token=$(zrbau_sederunt_read_capture) || buc_die_now "${RBCC_noun_sederunt_lettrine} not readable after novation"
-  test -n "${zSECRET_token}" || buc_die_now "${RBCC_noun_sederunt_lettrine} holds an empty federated token"
-  buc_success "${RBCC_noun_sederunt_lettrine} novated — fresh full-window federated token obtained (${#zSECRET_token} chars)"
+  zSECRET_token=$(zrbau_sederunt_read_capture) || buc_die_now "${RBCG_SEDERUNT_BASE_LETTRINE} not readable after novation"
+  test -n "${zSECRET_token}" || buc_die_now "${RBCG_SEDERUNT_BASE_LETTRINE} holds an empty federated token"
+  buc_success "${RBCG_SEDERUNT_BASE_LETTRINE} novated — fresh full-window federated token obtained (${#zSECRET_token} chars)"
 }
 
 # Espy the sederunt — the read-only probe: report whether a
@@ -67,17 +67,17 @@ rbau_novate_sederunt() {
 # theurge gate arc's fail-fast before its may-prompt baseline avow.
 rbau_espy_sederunt() {
   zrbau_sentinel
-  buc_doc_brief "Espy the ${RBCC_noun_sederunt} — report liveness and remaining runway from the cache alone (read-only: never opens, never prompts, no network)"
+  buc_doc_brief "Espy the ${RBCG_SEDERUNT_BASE} — report liveness and remaining runway from the cache alone (read-only: never opens, never prompts, no network)"
   buc_doc_shown || return 0
 
-  buc_step "Espy — ${RBCC_noun_sederunt} state against the RBRF trust"
+  buc_step "Espy — ${RBCG_SEDERUNT_BASE} state against the RBRF trust"
   zrbrf_kindle
   zrbrw_kindle
   zrbrf_enforce
   zrbrw_enforce
 
   local z_path
-  z_path=$(zrbau_sederunt_path_capture) || buc_die_now "Failed to resolve the ${RBCC_noun_sederunt} cache path"
+  z_path=$(zrbau_sederunt_path_capture) || buc_die_now "Failed to resolve the ${RBCG_SEDERUNT_BASE} cache path"
 
   # Verdict: absent (no cache), else live/lapsed by the skew-gated predicate.
   # Runway is reported raw (a lapsed sederunt inside the skew window may still
@@ -87,7 +87,7 @@ rbau_espy_sederunt() {
   if test ! -f "${z_path}"; then
     z_verdict="absent"
   else
-    z_runway=$(zrbau_sederunt_runway_capture) || buc_die_now "${RBCC_noun_sederunt_lettrine} cache present but unreadable: ${z_path}"
+    z_runway=$(zrbau_sederunt_runway_capture) || buc_die_now "${RBCG_SEDERUNT_BASE_LETTRINE} cache present but unreadable: ${z_path}"
     case "${z_runway}" in ''|*[!0123456789]*) buc_die_now "Not a decimal number: ${z_runway}" ;; esac
     if zrbau_sederunt_live_predicate; then
       z_verdict="live"
@@ -100,15 +100,15 @@ rbau_espy_sederunt() {
   test -z "${z_runway}" || z_value="${z_value}
 runway=${z_runway}"
   buf_write_fact_multi "${RBRR_ACTIVE_FOEDUS}" "${RBCC_fact_ext_sederunt}" "${z_value}" \
-    || buc_die_now "Failed to write the ${RBCC_noun_sederunt} fact"
+    || buc_die_now "Failed to write the ${RBCG_SEDERUNT_BASE} fact"
 
   if test "${z_verdict}" = "live"; then
-    buc_success "${RBCC_noun_sederunt_lettrine} LIVE — runway ${z_runway}s (~$(( 10#${z_runway} / 3600 ))h$(( (10#${z_runway} % 3600) / 60 ))m remaining)"
+    buc_success "${RBCG_SEDERUNT_BASE_LETTRINE} LIVE — runway ${z_runway}s (~$(( 10#${z_runway} / 3600 ))h$(( (10#${z_runway} % 3600) / 60 ))m remaining)"
   else
     if test "${RBRF_MECHANISM}" = "rbnfe_interactive"; then
-      buc_warn "No live ${RBCC_noun_sederunt} — verdict '${z_verdict}'; ${RBCG_SEDERUNT_NOVATE_BASE} is the one road to a ${RBCC_noun_sederunt} (fresh full window), and no command signs in on its own:"
+      buc_warn "No live ${RBCG_SEDERUNT_BASE} — verdict '${z_verdict}'; ${RBCG_SEDERUNT_NOVATE_BASE} is the one road to a ${RBCG_SEDERUNT_BASE} (fresh full window), and no command signs in on its own:"
     else
-      buc_warn "No live ${RBCC_noun_sederunt} — verdict '${z_verdict}'; a programmatic foedus opens one on demand at the next federated command, or ${RBCG_SEDERUNT_NOVATE_BASE} opens a fresh full window now:"
+      buc_warn "No live ${RBCG_SEDERUNT_BASE} — verdict '${z_verdict}'; a programmatic foedus opens one on demand at the next federated command, or ${RBCG_SEDERUNT_NOVATE_BASE} opens a fresh full window now:"
     fi
     buc_tabtarget "${RBCG_SEDERUNT_NOVATE_PEDIMENT}"
   fi
