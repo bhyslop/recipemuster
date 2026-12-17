@@ -88,10 +88,10 @@ use crate::rbtcei_invocation::{
 };
 use crate::rbtcep_platform::rbtcep_native_to_posix;
 use crate::rbtchd_damnatio::{
-    zrbtdrq_proscribed_findings,
+    zrbtchd_proscribed_findings,
     RBTCHD_DAMNATIO_SELF,
     ZRBTCHD_DISPOSITION_SITE,
-    ZRBTDRQ_DETAIL_UNSANCTIONED, //
+    ZRBTCHD_DETAIL_UNSANCTIONED, //
 };
 use crate::rbtchf_fast::{
     rbtchf_run_bash,
@@ -326,7 +326,7 @@ fn rbtdrt_lustration_sterile(dir: &Path) -> rbtcee_Verdict {
     zrbtdrt_verdict((|| {
         let root = zrbtchx_root()?;
         let (scratch, _) = zrbtdrt_lustrated_root(&root, dir)?;
-        match crate::rbtchd_damnatio::zrbtdrq_proscribed_verdict(&root, &scratch, dir) {
+        match crate::rbtchd_damnatio::zrbtchd_proscribed_verdict(&root, &scratch, dir) {
             rbtcee_Verdict::Pass => Ok(()),
             rbtcee_Verdict::Fail(e) => Err(e),
             rbtcee_Verdict::Skip(e) => Err(e),
@@ -359,7 +359,7 @@ fn rbtdrt_lustration_export_plant(dir: &Path) -> rbtcee_Verdict {
         ));
         zrbtdrt_write(&path, &body)?;
 
-        let (findings, inventory) = zrbtdrq_proscribed_findings(&root, &scratch, dir)?;
+        let (findings, inventory) = zrbtchd_proscribed_findings(&root, &scratch, dir)?;
         let _ = zrbtchx_report(
             dir,
             "proscribed",
@@ -376,7 +376,7 @@ fn rbtdrt_lustration_export_plant(dir: &Path) -> rbtcee_Verdict {
         let named = format!(
             "{} {}",
             field,
-            ZRBTDRQ_DETAIL_UNSANCTIONED, //
+            ZRBTCHD_DETAIL_UNSANCTIONED, //
         );
         if findings.iter().any(|f| f.file == home && f.detail == named) {
             Ok(())
