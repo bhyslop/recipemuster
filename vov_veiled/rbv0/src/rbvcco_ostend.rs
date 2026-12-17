@@ -431,7 +431,7 @@ fn zrbvcco_promotion(
         refspec, //
     ));
     // Worded to hold in either order: the walk may precede promotion (the
-    // standing doctrine) or follow it (this release's ruled exception).
+    // standing doctrine) or follow it (this olympiad's ruled exception).
     rbvcel_log::rbvcel_confirm(&format!(
         "promote now, fast-forwarding the {}'s main to the {} tip?",
         bundle.base_noun,

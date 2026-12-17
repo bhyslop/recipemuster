@@ -29,8 +29,8 @@
 # where the shipped docs assume knowledge a first-time reader does not have.
 #
 # THIS FILE STAYS BEHIND, and its tabtarget (tt/rbw-MH) with it. Harbinger is a
-# release-rig verb — it exists to shake down a delivery before real users arrive, and
-# a consumer holding a regulus has no delivery to shake down. It is withheld by the
+# release-rig verb — it exists to shake down an olympiad before real users arrive, and
+# a consumer holding a regulus has no olympiad to shake down. It is withheld by the
 # perambulation: the module by an explicit row, the tabtarget by the tt/rbw-M stem.
 # The delivered rblm_cli.sh's furnish sources this module only when the command is
 # rblm_harbinger, so a stripped tree that never carries it dies naming what is

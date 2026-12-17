@@ -2982,6 +2982,33 @@ pub const RBTGEB_NARTHEX_POSSESSIVE_VERSAL: &str = rbtgeb_narthex_possessive_ver
 macro_rules! rbtgeb_narthex_possessive_lettrine { () => { "Narthex's" }; }
 pub(crate) use rbtgeb_narthex_possessive_lettrine;
 pub const RBTGEB_NARTHEX_POSSESSIVE_LETTRINE: &str = rbtgeb_narthex_possessive_lettrine!();
+macro_rules! rbtgeb_olympiad_base { () => { "olympiad" }; }
+pub(crate) use rbtgeb_olympiad_base;
+pub const RBTGEB_OLYMPIAD_BASE: &str = rbtgeb_olympiad_base!();
+macro_rules! rbtgeb_olympiad_base_versal { () => { "OLYMPIAD" }; }
+pub(crate) use rbtgeb_olympiad_base_versal;
+pub const RBTGEB_OLYMPIAD_BASE_VERSAL: &str = rbtgeb_olympiad_base_versal!();
+macro_rules! rbtgeb_olympiad_base_lettrine { () => { "Olympiad" }; }
+pub(crate) use rbtgeb_olympiad_base_lettrine;
+pub const RBTGEB_OLYMPIAD_BASE_LETTRINE: &str = rbtgeb_olympiad_base_lettrine!();
+macro_rules! rbtgeb_olympiad_plural { () => { "olympiads" }; }
+pub(crate) use rbtgeb_olympiad_plural;
+pub const RBTGEB_OLYMPIAD_PLURAL: &str = rbtgeb_olympiad_plural!();
+macro_rules! rbtgeb_olympiad_plural_versal { () => { "OLYMPIADS" }; }
+pub(crate) use rbtgeb_olympiad_plural_versal;
+pub const RBTGEB_OLYMPIAD_PLURAL_VERSAL: &str = rbtgeb_olympiad_plural_versal!();
+macro_rules! rbtgeb_olympiad_plural_lettrine { () => { "Olympiads" }; }
+pub(crate) use rbtgeb_olympiad_plural_lettrine;
+pub const RBTGEB_OLYMPIAD_PLURAL_LETTRINE: &str = rbtgeb_olympiad_plural_lettrine!();
+macro_rules! rbtgeb_olympiad_possessive { () => { "olympiad's" }; }
+pub(crate) use rbtgeb_olympiad_possessive;
+pub const RBTGEB_OLYMPIAD_POSSESSIVE: &str = rbtgeb_olympiad_possessive!();
+macro_rules! rbtgeb_olympiad_possessive_versal { () => { "OLYMPIAD'S" }; }
+pub(crate) use rbtgeb_olympiad_possessive_versal;
+pub const RBTGEB_OLYMPIAD_POSSESSIVE_VERSAL: &str = rbtgeb_olympiad_possessive_versal!();
+macro_rules! rbtgeb_olympiad_possessive_lettrine { () => { "Olympiad's" }; }
+pub(crate) use rbtgeb_olympiad_possessive_lettrine;
+pub const RBTGEB_OLYMPIAD_POSSESSIVE_LETTRINE: &str = rbtgeb_olympiad_possessive_lettrine!();
 macro_rules! rbtgeb_ostend_base { () => { "ostend" }; }
 pub(crate) use rbtgeb_ostend_base;
 pub const RBTGEB_OSTEND_BASE: &str = rbtgeb_ostend_base!();
