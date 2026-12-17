@@ -127,9 +127,7 @@ pub fn rbvcce_essai_conduct(world: rbvcew_world::rbvcew_World, text_path: &Path)
     rbvcel_log::rbvcel_elect(world);
     let bundle = rbvcew_world::rbvcew_bundle(world);
     rbvcel_log::rbvcel_section("Hierophant Essai — the reversible repair cohobation (RBSHE)");
-    rbvcel_log::rbvcel_line(
-        "Gate, cut, prove — zero remote acts. A finding means re-cut.",
-    );
+    rbvcel_log::rbvcel_line("Gate, cut, prove — zero remote acts. A finding means re-cut.");
 
     let text = zrbvcce_prepared_text(text_path);
 
