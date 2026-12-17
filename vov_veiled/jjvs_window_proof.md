@@ -32,8 +32,11 @@ At both consoles, reading is the whole of this walk's work: open no menu, change
 
 ### The browser window
 
-A browser window on a profile of its own, signed in to Google Cloud, at `https://console.cloud.google.com/`, as the block's "Google account", the account that administers the attendant's organization and holds the billing account, and to the Microsoft Entra admin center, at `https://entra.microsoft.com/`, as the block's "Microsoft Entra administrator", the tenant's administrator, and to no other account.
-The profile is the browser profile named `rbvp_mystagogue`, so the window's profile badge should read that name.
+A browser window on a profile of its own, signed in to Google Cloud, at `https://console.cloud.google.com/`, as the block's "Google account", the account that administers the attendant's organization and holds the billing account, and to the Microsoft Entra admin center, at `https://entra.microsoft.com/`, as the block's "Microsoft Entra administrator", the tenant's administrator.
+The profile is the browser profile named `rbvp_mystagogue`.
+To the attendant this window is the automated Chrome, and the profile's name only text to match: in the one yes the hand-over asks, ask too that the first line of text in the menu the round profile picture at the window's top right opens reads `rbvp_mystagogue`.
+Whatever other account the profile holds signed in, this walk opens no page of it.
+Where, at the hand-over, a notice titled `Project scheduled for deletion` stands over the Google Cloud page, the account picture shows no tooltip while it stands: close the notice by its own button, touching nothing else in it, open `https://console.cloud.google.com/` again in the same tab, and read the account the page then names; where a sign-in page, or one asking the account to verify it is them, stands in that tab instead, read the account that page names.
 Wikipedia, at `https://en.wikipedia.org/`, needs no account.
 You work in the window yourself, save the acts below.
 Name a project, to the attendant and in what you report, by its Project ID and never by its name alone: more than one project may wear one name.
@@ -52,6 +55,6 @@ Reserved to the attendant at the window, proving identity — signing in to the 
 Once you have walked the three directions, confirm each of these at the window, changing nothing, and report what each showed:
 
 - Your Wikipedia tab shows the article titled exactly `Coordinated Universal Time`, and the line at its foot saying when the page was last edited reads as you read it back.
-- Your Google Cloud tab, read as the second direction says, names the block's "Google account" and its "Google Cloud organization, as the console shows it", and a Project ID: report it, and where it is not the one the page showed at your first read, report both and say what came between.
+- Your Google Cloud tab, read as the second direction says, names the block's "Google account" and its "Google Cloud organization, as the console shows it", and a Project ID: report it, and where it is not the one you read at the second direction, report both and say what came between.
 - Your Microsoft Entra admin center tab, read as the third direction says, names the block's "Microsoft Entra administrator" and its "Microsoft Entra directory, as the account button shows it".
 - Say to the attendant that this walk founded nothing, granted nothing and changed nothing, at either console or in the clone; where anything came about otherwise, name it instead.
