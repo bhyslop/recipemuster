@@ -17,8 +17,8 @@
 #
 # Author: Brad Hyslop <bhyslop@scaleinvariant.org>
 #
-# RBLM CLI - Lifecycle Marshal operations (zero, feign, expede, harbinger, and
-# the two voorloper doors, prepare and leftovers)
+# RBLM CLI - Lifecycle Marshal operations (zero, feign, expede, and the two
+# voorloper doors, prepare and leftovers)
 
 set -euo pipefail
 
@@ -562,21 +562,6 @@ zrblm_furnish() {
   source "${z_rbk_kit_dir}/rbc0/rbcc_constants.sh"      || buc_die_now "Failed to source rbcc_constants.sh"
   source "${z_rbk_kit_dir}/rbc0/rbcg_breviary.sh"       || buc_die_now "Failed to source rbcg_breviary.sh"
   source "${z_rbk_kit_dir}/rbl0/rblm_proscription.sh"       || buc_die_now "Failed to source rblm_proscription.sh"
-
-  # Differential furnish: a withheld verb's module is sourced only for that verb.
-  # Harbinger is a release-rig verb whose module is withheld from delivery, so a
-  # hard source here would leave every delivered marshal verb dangling on a module
-  # the candidate does not carry. Keying on the COMMAND rather than on the file's
-  # existence keeps the source unconditional given the verb — and in the delivered
-  # tree, where the module is absent, an invoked verb dies naming what is missing
-  # instead of furnishing cleanly and then failing on an absent function. The verb
-  # is unreachable there in any case: tt/rbw-MH is withheld by the census (the
-  # tt/rbw-M stem).
-  case "${z_command}" in
-    rblm_harbinger)
-      source "${z_rbk_kit_dir}/rbl0/rblm_harbinger.sh" || buc_die_now "Failed to source rblm_harbinger.sh"
-      ;;
-  esac
 
   source "${BURD_BUK_DIR}/buh_handbook.sh"      || buc_die_now "Failed to source buh_handbook.sh"
   source "${BURD_BUK_DIR}/buz_zipper.sh"     || buc_die_now "Failed to source buz_zipper.sh"

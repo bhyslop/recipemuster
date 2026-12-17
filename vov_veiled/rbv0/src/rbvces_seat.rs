@@ -4,7 +4,7 @@
 //
 // Author: Brad Hyslop <bhyslop@scaleinvariant.org>
 //
-// RBVCES — the practice seat: a chore beside the four ceremony commands, never a ceremony act (RBSHC "The election"). It stands up the seat
+// RBVCES — the practice seat: a chore beside the three ceremony commands, never a ceremony act (RBSHC "The election"). It stands up the seat
 // a practice round runs from, beneath a practice home the operator names: a
 // clone of the maintainer tree at its checked-out branch, two levels below the
 // home, so the regulus and the walk clone land inside that home without any

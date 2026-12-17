@@ -471,10 +471,6 @@ fn zrbvcco_promotion(
 
 fn zrbvcco_close(world: rbvcew_world::rbvcew_World, bundle: &rbvcew_world::rbvcew_Bundle) {
     rbvcel_log::rbvcel_section("Close the reveal (RBSHO close)");
-    rbvcel_log::rbvcel_line(
-        "Hand-off: run the harbinger command for the confirmation introit against promoted main.",
-    );
-    rbvcel_log::rbvcel_blank();
     rbvcel_log::rbvcel_line("Ceremony-hygiene reminders — your own hands, once dispositioned:");
     rbvcel_log::rbvcel_line(&format!(
         "  - delete the staging branch ({}) on the {}",

@@ -30,7 +30,7 @@ const ZRBVTEW_STRUCK_TOKEN: &str = concat!(
     "hearse", //
 );
 
-/// The verb the parser is told it serves; any of the four would do.
+/// The verb the parser is told it serves; any of the three would do.
 const ZRBVTEW_VERB: &str = crate::rbvgeb_breviary::RBVGEB_ESSAI_BASE;
 
 /// Every value a bundle carries, address and basename alike.
@@ -41,10 +41,8 @@ fn zrbvtew_values(bundle: &rbvcew_Bundle) -> Vec<&'static str> {
         bundle.base_url,
         bundle.narthex_url,
         bundle.narthex_https,
-        bundle.harbinger_url,
         bundle.regulus_dirname,
         bundle.freshness_dirname,
-        bundle.temenos_dirname,
     ]
 }
 
@@ -82,7 +80,6 @@ fn rbvtew_bundles_share_no_address_and_no_basename() {
             RBVCEW_AGORA.base_url,
             RBVCEW_AGORA.narthex_url,
             RBVCEW_AGORA.narthex_https,
-            RBVCEW_AGORA.harbinger_url,
         ] {
             assert!(
                 !p.contains(r),

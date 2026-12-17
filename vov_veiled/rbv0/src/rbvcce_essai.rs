@@ -5,20 +5,20 @@
 // Author: Brad Hyslop <bhyslop@scaleinvariant.org>
 //
 // RBVCCE — essai: the reversible repair cohobation (RBSHE). The whole cycle end to end
-// — gate, assay, cut, prove, temenos — run as many times as it takes, with ZERO
-// remote acts. Its product is a walk-ready temenos standing beside a pristine
-// regulus that is bit-for-bit what a subsequent ostend would push.
+// — gate, assay, cut, prove — run as many times as it takes, with ZERO remote
+// acts. Its product is a proven, pristine regulus that is bit-for-bit what a
+// subsequent ostend would push.
 //
 // Workers are sequenced as subprocesses, never re-implemented (RBSHC) — with
 // the cut as the one ruled exception: rbvcex_expede runs in-process (RBSHC
-// "The cut, and the single matcher"). The six steps below are RBSHE's six
+// "The cut, and the single matcher"). The four steps below are RBSHE's four
 // `//axhos_step` blocks in order; the regulus battery is RELEASE.md step 5,
 // which essai automates. A finding at any red means RE-CUT, never patch
 // forward — the accumulated-state bug class the ceremony exists to catch.
 //
 // The cohobation conducts in the world its first argument elects (RBSHC "The
-// election"): the base it gates and cuts atop, the regulus directory, and the
-// temenos directory are the elected bundle's. In the palaestra alone, step 1
+// election"): the base it gates and cuts atop and the regulus directory are
+// the elected bundle's. In the palaestra alone, step 1
 // also reads the stand-in and real public main, and refuses to cut atop a
 // stand-in that no longer carries public main's two branches at its commit.
 //
@@ -42,7 +42,6 @@ use crate::rbvccd_docimasy::{
     RBVCCD_TT_SUBDIR, //
 };
 use crate::rbvcec_collation;
-use crate::rbvceg_temenos;
 use crate::rbvcel_log;
 use crate::rbvcep_repo;
 use crate::rbvcer_run;
@@ -123,14 +122,13 @@ pub fn rbvcce_elect(
 
 /// Conduct one essai cohobation in the elected world, the regulus carrying the
 /// prepared text at `text_path`. Fatal (exit 1) on any deficit or red;
-/// ExitCode::SUCCESS only when a walk-ready temenos stands beside a proven
-/// regulus.
+/// ExitCode::SUCCESS only when a proven regulus stands.
 pub fn rbvcce_essai_conduct(world: rbvcew_world::rbvcew_World, text_path: &Path) -> ExitCode {
     rbvcel_log::rbvcel_elect(world);
     let bundle = rbvcew_world::rbvcew_bundle(world);
     rbvcel_log::rbvcel_section("Hierophant Essai — the reversible repair cohobation (RBSHE)");
     rbvcel_log::rbvcel_line(
-        "Gate, cut, prove, temenos — zero remote acts. A finding means re-cut.",
+        "Gate, cut, prove — zero remote acts. A finding means re-cut.",
     );
 
     let text = zrbvcce_prepared_text(text_path);
@@ -147,58 +145,12 @@ pub fn rbvcce_essai_conduct(world: rbvcew_world::rbvcew_World, text_path: &Path)
     let regulus_clone = zrbvcce_cut(&top, &parent, world, &text);
     zrbvcce_prove(&parent, &regulus_clone, &top, bundle);
 
-    // Steps 5 & 6 — stand up the temenos from the LOCAL regulus, show the fidelity
-    // gap loud, hand off the walk, and state the two standing artifacts.
-    rbvcel_log::rbvcel_section("Stand up the temenos (RBSHE step 5)");
-    let clone_source = rbvcep_repo::rbvcep_as_str(&regulus_clone);
-    let temenos = rbvceg_temenos::rbvceg_stand_up(
-        &rbvceg_temenos::rbvceg_introit_parent(&top),
-        &top,
-        &clone_source,
-        &top,
-        bundle,
-    );
-
     rbvcel_log::rbvcel_blank();
-    rbvcel_log::rbvcel_warn("KNOWN FIDELITY GAP — this temenos is a LOCAL proxy:");
-    rbvcel_log::rbvcel_line("the HTTPS-clone-from-GitHub step and the public landing face are");
-    match world {
-        rbvcew_world::rbvcew_World::Agora => {
-            rbvcel_log::rbvcel_line(
-                "UNPROVEN in this mode. They are covered only by the final instruments",
-            );
-            rbvcel_log::rbvcel_line(
-                "against promoted public main (the harbinger command, a later ceremony).",
-            );
-        }
-        rbvcew_world::rbvcew_World::Palaestra => {
-            rbvcel_log::rbvcel_line(&format!(
-                "UNPROVEN in this mode, and in the {} no instrument proves them: its {}",
-                rbvcew_world::rbvcew_word(world),
-                rbvgeb_breviary::RBVGEB_HARBINGER_BASE, //
-            ));
-            rbvcel_log::rbvcel_line(&format!(
-                "clones the {} over SSH, the gap the practice accepts.",
-                bundle.base_noun, //
-            ));
-        }
-    }
-
-    rbvceg_temenos::rbvceg_emit_handoff(&temenos);
-
-    rbvcel_log::rbvcel_section("Two standing artifacts (RBSHE step 6)");
     rbvcel_log::rbvcel_line(&format!(
-        "Pristine regulus (untouched by the walk): {}",
+        "Proven regulus: {}",
         regulus_clone.display(), //
     ));
-    rbvcel_log::rbvcel_line(&format!(
-        "Disposable temenos:                             {}",
-        temenos.temenos_dir.display(), //
-    ));
-    rbvcel_log::rbvcel_blank();
-    rbvcel_log::rbvcel_success(
-        "Essai cohobation complete — a walk-ready temenos stands beside a proven regulus.",
-    );
+    rbvcel_log::rbvcel_success("Essai cohobation complete — a proven regulus stands.");
     rbvcel_log::rbvcel_line("Dispose and re-cut, or hand the standing regulus to docimasy — the reveal's proving act (RBSHE completion).");
 
     ExitCode::SUCCESS
@@ -538,8 +490,8 @@ fn zrbvcce_precut_assays(top: &Path) {
     );
 
     // The veiled-tree assay, in-process (RBSHC "Worker, never authority": the
-    // veil assay is one of the hierophant's own absorbed modules, beside the cut
-    // and the temenos). It reads the veiled trees to harvest its census, meaningful
+    // veil assay is one of the hierophant's own absorbed modules, beside the
+    // cut). It reads the veiled trees to harvest its census, meaningful
     // only here; in the regulus it is red by construction. The perambulation's
     // totality gate is likewise not a fixture: it is the cut's own first refusal,
     // in-process (step 3).

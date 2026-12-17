@@ -83,13 +83,6 @@ pub struct rbvcew_Bundle {
     /// public or misnamed one does not.
     pub narthex_https: &'static str,
 
-    /// The URL the harbinger clones (RBSHH). In the real world the anonymous
-    /// HTTPS face a first-time reader lands on — distinct from base_url, which is the
-    /// cut's read-only base remote, not a clone target. The practice world's
-    /// stand-in is private and cannot be cloned anonymously, so its harbinger
-    /// reads it over SSH: the fidelity gap the cosmology accepts.
-    pub harbinger_url: &'static str,
-
     /// The fixed regulus parent directory, a sibling of the maintainer repo.
     /// Not dated: essai runs the cohobation repeatedly at one conventional location
     /// and seposes any prior, so the location is memorable and the disposal
@@ -105,21 +98,12 @@ pub struct rbvcew_Bundle {
     /// check can never collide with, or dispose of, the standing regulus it
     /// is comparing against. A conserved spelling, declared in the cadaster.
     pub freshness_dirname: &'static str,
-
-    /// The temenos's dirname stem, dated by the walk at stand-up and placed
-    /// in the introit infield beside the maintainer's infield (rbvceg_temenos).
-    /// Shared by essai and harbinger — they never stand simultaneously, so one
-    /// location per world per day, any same-day prior seposed. A conserved
-    /// spelling, declared in the cadaster; the real world's is the same stem
-    /// the bash harbinger dates its rig by.
-    pub temenos_dirname: &'static str,
 }
 
-/// The real world's three conserved working-directory names (RBSHC cadaster),
+/// The real world's two conserved working-directory names (RBSHC cadaster),
 /// each its own declaration so the spelling the cosmology cites stands seated.
 const RBVCEW_AGORA_REGULUS_DIRNAME: &str = "rbthdr_regulus";
 const RBVCEW_AGORA_FRESHNESS_DIRNAME: &str = "rbthdr_regulus_freshness";
-const RBVCEW_AGORA_TEMENOS_DIRNAME: &str = "rbthdr_temenos";
 
 /// The real world: the live public repository, the standing narthex, and the
 /// conserved rbthdr_ working directories.
@@ -130,10 +114,8 @@ pub const RBVCEW_AGORA: rbvcew_Bundle = rbvcew_Bundle {
     base_noun: "real PUBLIC repository",
     narthex_url: "git@github.com:scaleinv/recipebottle-staging.git",
     narthex_https: "https://github.com/scaleinv/recipebottle-staging",
-    harbinger_url: "https://github.com/scaleinv/recipebottle.git",
     regulus_dirname: RBVCEW_AGORA_REGULUS_DIRNAME,
     freshness_dirname: RBVCEW_AGORA_FRESHNESS_DIRNAME,
-    temenos_dirname: RBVCEW_AGORA_TEMENOS_DIRNAME,
 };
 
 /// The practice world: a private stand-in for the public repository, seeded
@@ -148,10 +130,8 @@ pub const RBVCEW_PALAESTRA: rbvcew_Bundle = rbvcew_Bundle {
     base_noun: "private practice stand-in",
     narthex_url: "git@github.com:bhyslop/recipebottle-picadero-practice.git",
     narthex_https: "https://github.com/bhyslop/recipebottle-picadero-practice",
-    harbinger_url: "git@github.com:bhyslop/recipebottle-grandstand-practice.git",
     regulus_dirname: "palaestra_regulus",
     freshness_dirname: "palaestra_regulus_freshness",
-    temenos_dirname: "palaestra_temenos",
 };
 
 /// The stand-in's seed source: real public main's repository, which the

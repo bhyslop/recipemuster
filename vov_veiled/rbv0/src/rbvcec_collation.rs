@@ -16,8 +16,8 @@
 //
 // This module absorbs, in-process, the corpus-bound half of what used to ride
 // as the theurge `conformance` fixture in shipped code (RBSHC "Worker, never
-// authority": the one-home check joins the veil assay, the cut and the temenos
-// as one of the hierophant's own absorbed modules). Moving it here is what
+// authority": the one-home check joins the veil assay and the cut as one of
+// the hierophant's own absorbed modules). Moving it here is what
 // makes the shipped tree carry no kraal-register reader and no internal spec
 // name: the register parse, the corpus-road locator, the citation-integrity and
 // rivet-hoist checkers with their codex and index constants all live behind the
