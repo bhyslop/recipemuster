@@ -63,7 +63,7 @@ studyw_route() {
   case "${z_command}" in
 
     study-mpt)
-      local z_study_dir="${STUDYW_SCRIPT_DIR}/study-model-prompt-tuning"
+      local z_study_dir="${STUDYW_SCRIPT_DIR}/study-20260221-model-prompt-tuning"
       local z_binary
       z_binary=$(studyw_build "${z_study_dir}")
 

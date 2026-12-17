@@ -123,5 +123,5 @@ The systematic failure across all tested approaches, modes, and privilege levels
 ## References
 
 - Recipe Bottle implementation: rbp.podman.mk, rbnb.bottle.sh, rbns.sentry.sh
-- Network namespace study: Study/study-net-namespace-permutes/Snnp-*.sh
-- Test methodology: Study/study-net-namespace-permutes/README.md
+- Network namespace study: Study/study-20250315-net-namespace-permutes/Snnp-*.sh
+- Test methodology: Study/study-20250315-net-namespace-permutes/README.md
