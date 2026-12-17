@@ -190,6 +190,7 @@ const ZRBVTEM_SWEEP_CLEAN: &[&str] = &[
     "Tools/rbk/rba0/rbau_auth.sh",
     "Tools/buk/buc_command.sh",
     "tt/rbw-cC.Zarnell.tadmor.sh",
+    "tt/rbw-mR.PayorRazesManor.sh",
     "rbmm_moorings/rben_fdkyclk/fdkyclk-asserter-key.pem", //
 ];
 
@@ -275,6 +276,12 @@ fn rbvtem_matcher_longest_wins() {
     assert!(
         matches!(shipped_tt, Some((rbvcem_Disposition::Ship, _))),
         "the shipped tabtarget family ships", //
+    );
+
+    let raze_tt = rbvcem_judge("tt/rbw-mR.PayorRazesManor.sh");
+    assert!(
+        matches!(raze_tt, Some((rbvcem_Disposition::Ship, _))),
+        "the door that deletes the manor's workforce pool ships", //
     );
 
     let floor_crate = rbvcem_judge("Tools/brk/brp0/src/lib.rs");
