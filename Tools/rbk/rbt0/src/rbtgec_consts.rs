@@ -177,7 +177,6 @@ pub const RBTGEC_VERB_INSCRIBE: &str = "inscribe";
 pub const RBTGEC_VERB_KLUDGE: &str = "kludge";
 pub const RBTGEC_VERB_ORDAIN: &str = "ordain";
 pub const RBTGEC_VERB_YOKE: &str = "yoke";
-pub const RBTGEC_NOUN_SEDERUNT: &str = "sederunt";
 pub const RBTGEC_CONTAINER_BOTTLE: &str = "bottle";
 pub const RBTGEC_CONTAINER_PENTACLE: &str = "pentacle";
 pub const RBTGEC_CONTAINER_SENTRY: &str = "sentry";

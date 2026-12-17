@@ -21,6 +21,10 @@
 
 set -euo pipefail
 
+# The governed words this file prints, from rb's generated constants. The sourced
+# file carries its own inclusion guard, so a sibling sourcing it costs nothing.
+source "${BASH_SOURCE[0]%/*}/../rbc0/rbcg_breviary.sh" || buc_die_now "Failed to source rbcg_breviary.sh"
+
 test -z "${ZRBHOTS_SOURCED:-}" || return 0
 ZRBHOTS_SOURCED=1
 
@@ -34,7 +38,7 @@ ZRBHOTS_SOURCED=1
 rbho_tadmor_security() {
   zrbho_sentinel
 
-  buc_doc_brief "Verify Crucible containment under attack — charge tadmor and run the adversarial suite"
+  buc_doc_brief "Verify Crucible containment under attack — ${RBCG_CHARGE_BASE} tadmor and run the adversarial suite"
   buc_doc_shown || return 0
 
   local -r z_moniker="tadmor"
@@ -70,7 +74,7 @@ rbho_tadmor_security() {
   buh_e
   buh_code "   export ${RBYC_HANDBOOK_NAMEPLATE_NAME}=${z_moniker}"
   buh_e
-  buh_line "The kludge and commit commands below reference this ${RBYC_NAMEPLATE}"
+  buh_line "The ${RBCG_ARK_KLUDGE_BASE} and commit commands below reference this ${RBYC_NAMEPLATE}"
   buh_line "by name. Export once and paste freely."
   buh_e
 
@@ -142,7 +146,7 @@ rbho_tadmor_security() {
 
   buh_step1 "Meet ${RBYC_IFRIT} and ${RBYC_THEURGE}"
   buh_e
-  buh_line "${RBYC_IFRIT} is the attack binary. It lives inside the bottle-ifrit image"
+  buh_line "${RBYC_IFRIT} is the attack binary. It lives inside the ${RBCG_BOTTLE_BASE}-ifrit image"
   buh_line "and carries a catalog of containment-violation attempts — DNS"
   buh_line "tunneling, IP-literal exfiltration, raw socket use, namespace"
   buh_line "escape, filesystem breakout, and similar primitives."
@@ -206,7 +210,7 @@ rbho_tadmor_security() {
   buh_line "no ${RBYC_CHARGE}. Each single case keeps its own trace directory,"
   buh_line "named on its last line, like the fixture's."
   buh_e
-  buh_line "The fixture leaves no ${RBYC_CRUCIBLE} running. If you charged one"
+  buh_line "The fixture leaves no ${RBYC_CRUCIBLE} running. If you ${RBCG_CHARGE_PAST} one"
   buh_line "for a single case, ${RBYC_QUENCH} it as the next step shows."
   buh_e
 
@@ -227,7 +231,7 @@ rbho_tadmor_security() {
   buh_line "as the codebase evolves. Changes that affect containment are"
   buh_line "gated on it passing."
   buh_e
-  buh_line "What you ran locally against kludged ${RBYC_HALLMARKS} is the same"
+  buh_line "What you ran locally against ${RBCG_ARK_KLUDGE_PAST} ${RBYC_HALLMARKS} is the same"
   buh_line "suite that would run against cloud-built ${RBYC_HALLMARKS} on the"
   buh_line "airgap chain. The attack surface is the ${RBYC_CRUCIBLE}; the"
   buh_line "build provenance is evaluated separately."

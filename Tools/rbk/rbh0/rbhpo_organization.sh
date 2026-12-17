@@ -21,6 +21,10 @@
 
 set -euo pipefail
 
+# The governed words this file prints, from rb's generated constants. The sourced
+# file carries its own inclusion guard, so a sibling sourcing it costs nothing.
+source "${BASH_SOURCE[0]%/*}/../rbc0/rbcg_breviary.sh" || buc_die_now "Failed to source rbcg_breviary.sh"
+
 test -z "${ZRBHPO_SOURCED:-}" || return 0
 ZRBHPO_SOURCED=1
 
@@ -68,7 +72,7 @@ rbhpo_organization() {
   buh_line     "   3. Provide the domain you control as ${z_cmd_domain} (e.g. example.com)"
   buh_line     "   4. Create the initial administrator sign-in for the new Cloud Identity account"
   buh_line     "   This is the free Cloud Identity edition — no Workspace subscription and no"
-  buh_line     "   charge; it exists solely to provision the organization resource node."
+  buh_line     "   ${RBCG_CHARGE_BASE}; it exists solely to provision the organization resource node."
   buh_e
   buh_section  "3. Verify Domain Ownership (DNS):"
   buym_href_yawp "https://admin.google.com" "https://admin.google.com"; local -r z_href_admin="${z_buym_yelp}"
@@ -106,7 +110,7 @@ rbhpo_organization() {
   buym_cmd_yawp "RBRW_ORG_ID=«organization-numeric-id»"; local -r z_cmd_field_org="${z_buym_yelp}"
   buh_line     "   ${z_cmd_field_org}"
   buh_line     "   The session duration in the same file ships set. The pool ID is left blank"
-  buh_line     "   here and filled later, at Instaurate, where the manor-setup finisher founds"
+  buh_line     "   here and filled later, at ${RBCG_MANOR_INSTAURATE_BASE_LETTRINE}, where the manor-setup finisher founds"
   buh_line     "   the pool from all three. An organization holds one manor, so an organization"
   buh_line     "   that already holds one names there the ID of the pool that manor stands on,"
   buh_line     "   and never a new one."
@@ -114,7 +118,7 @@ rbhpo_organization() {
   buh_section  "6. Validate:"
   buh_line     "   Run the validator:"
   buh_tt       "      " "${RBZ_VALIDATE_WORKFORCE}" "" ""
-  buh_line     "   Until Instaurate it fails naming RBRW_WORKFORCE_POOL_ID, the blank pool ID:"
+  buh_line     "   Until ${RBCG_MANOR_INSTAURATE_BASE_LETTRINE} it fails naming RBRW_WORKFORCE_POOL_ID, the blank pool ID:"
   buh_line     "   that failure is expected here. A failure naming RBRW_ORG_ID instead means the"
   buh_line     "   organization field needs fixing. Every value is a public identifier, so the"
   buh_line     "   file ships committed — commit it with your usual workflow."

@@ -21,6 +21,10 @@
 
 set -euo pipefail
 
+# The sederunt word the cache directory is named for, from rb's generated constants.
+# The sourced file carries its own inclusion guard, so a sibling sourcing it costs nothing.
+source "${BASH_SOURCE[0]%/*}/../rbc0/rbcg_breviary.sh" || buc_die_now "Failed to source rbcg_breviary.sh"
+
 # Multiple inclusion detection
 test -z "${ZRBDC_SOURCED:-}" || buc_die_now "Module rbdc multiply sourced - check sourcing hierarchy"
 ZRBDC_SOURCED=1
@@ -42,7 +46,7 @@ zrbdc_kindle() {
 
   # Derive the sederunt cache directory — a credential store beside the payor's,
   # session-lived where the payor's is durable; the path capture in rbau makes it.
-  readonly RBDC_SEDERUNT_DIR="${RBRR_SECRETS_DIR}/${RBCC_noun_sederunt}"
+  readonly RBDC_SEDERUNT_DIR="${RBRR_SECRETS_DIR}/${RBCG_SEDERUNT_BASE}"
 
   # Derive depot identity from (RBRD_CLOUD_PREFIX, RBRD_DEPOT_MONIKER).
   # Project ID, GAR repository, and pool stem fall out at kindle.

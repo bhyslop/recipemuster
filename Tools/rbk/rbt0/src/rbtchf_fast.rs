@@ -2306,7 +2306,6 @@ RBCC_mantle_retriever=rbpa_retriever
 RBCC_account_mantle_governor=rbma-governor
 RBCC_account_mantle_director=rbma-director
 RBCC_account_mantle_retriever=rbma-retriever
-RBCC_noun_sederunt_lettrine=Session
 RBDC_DEPOT_PROJECT_ID=mock-depot
 
 zrbau_sederunt_read_capture() {

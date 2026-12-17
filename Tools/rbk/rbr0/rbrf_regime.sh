@@ -21,6 +21,10 @@
 
 set -euo pipefail
 
+# The governed words this file prints, from rb's generated constants. The sourced
+# file carries its own inclusion guard, so a sibling sourcing it costs nothing.
+source "${BASH_SOURCE[0]%/*}/../rbc0/rbcg_breviary.sh" || buc_die_now "Failed to source rbcg_breviary.sh"
+
 # Multiple inclusion detection
 test -z "${ZRBRF_SOURCED:-}" || buc_die_now "Module rbrf multiply sourced - check sourcing hierarchy"
 ZRBRF_SOURCED=1
@@ -77,11 +81,11 @@ zrbrf_kindle() {
 
   buv_group_enroll "Programmatic Mechanism"
   buv_gate_enroll    RBRF_MECHANISM  rbnfe_programmatic
-  buv_string_enroll  RBRF_IDP_JWKS_JSON        1 8192  "Uploaded public JWKS GCP validates self-supplied JWTs against (REST oidc.jwksJson); ephemeral key re-synced per charge by the orchestrator, committed nowhere"
+  buv_string_enroll  RBRF_IDP_JWKS_JSON        1 8192  "Uploaded public JWKS GCP validates self-supplied JWTs against (REST oidc.jwksJson); ephemeral key re-synced per ${RBCG_CHARGE_BASE} by the orchestrator, committed nowhere"
   # The caller's self-supply set: the reachable grant POST target, the two
   # secret-path references (never the material — sourced regime vars land in process
   # env, so secret VALUES may not ride them), and the three committed assertion facts.
-  buv_string_enroll  RBRF_GRANT_ENDPOINT       8  512  "Reachable RFC 7523 grant token-endpoint URL the signed assertion is POSTed to — orchestrator-rendered per charge; https:// or a loopback http:// (cleartext tolerated on loopback only)"
+  buv_string_enroll  RBRF_GRANT_ENDPOINT       8  512  "Reachable RFC 7523 grant token-endpoint URL the signed assertion is POSTed to — orchestrator-rendered per ${RBCG_CHARGE_BASE}; https:// or a loopback http:// (cleartext tolerated on loopback only)"
   buv_string_enroll  RBRF_ASSERTER_KEY_FILE    1  512  "Repo-root-relative path to the asserter's private signing key — the RFC 7523 caller signs its assertion with it (path reference, never the material)"
   buv_string_enroll  RBRF_CLIENT_SECRET_FILE   1  512  "Repo-root-relative path to the confidential client's secret the grant authenticates with at the token endpoint (path reference, never the material)"
   buv_string_enroll  RBRF_ASSERTER_KID         1  128  "Asserter key id the assertion JWT header kid carries, matched by the IdP against its registered asserting key (committed assertion fact)"
@@ -139,7 +143,7 @@ zrbrf_enforce() {
         *) buc_reject "${BUBG_REGIME_DENTIL}" "RBRF_IDP_SCOPE must request the openid scope: ${RBRF_IDP_SCOPE}" ;;
       esac
       case " ${RBRF_IDP_SCOPE} " in
-        *offline_access*) buc_reject "${BUBG_REGIME_DENTIL}" "RBRF_IDP_SCOPE must not request offline_access — the no-refresh-token premise (a live human avows at each run)" ;;
+        *offline_access*) buc_reject "${BUBG_REGIME_DENTIL}" "RBRF_IDP_SCOPE must not request offline_access — the no-refresh-token premise (a live human ${RBCG_AVOW_THIRD_SINGULAR} at each run)" ;;
       esac
       ;;
     rbnfe_programmatic)

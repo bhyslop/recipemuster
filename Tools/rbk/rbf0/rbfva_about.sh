@@ -26,6 +26,10 @@
 
 set -euo pipefail
 
+# The governed words this file prints, from rb's generated constants. The sourced
+# file carries its own inclusion guard, so a sibling sourcing it costs nothing.
+source "${BASH_SOURCE[0]%/*}/../rbc0/rbcg_breviary.sh" || buc_die_now "Failed to source rbcg_breviary.sh"
+
 ######################################################################
 # External Functions (rbfva_*)
 
@@ -43,7 +47,7 @@ rbfva_about() {
   buc_doc_brief "Assemble about metadata artifact for an existing hallmark image"
   buc_doc_param "vessel" "Vessel sigil or path to vessel directory"
   buc_doc_param "hallmark" "Full hallmark (e.g., c260305133650-r260305160530)"
-  buc_doc_param "conjure_build_id" "(Optional) Cloud Build job ID from conjure"
+  buc_doc_param "conjure_build_id" "(Optional) Cloud Build job ID from ${RBCG_ARK_CONJURE_BASE}"
   buc_doc_shown || return 0
 
   # Resolve vessel argument (sigil or path) and load

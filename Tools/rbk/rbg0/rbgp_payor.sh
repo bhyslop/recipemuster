@@ -1434,7 +1434,7 @@ rbgp_manor_affiance() {
   buym_tt_yawp "${RBZ_NOVATE_SEDERUNT}"; local -r z_novate_tt="${z_buym_yelp}"
   buym_tt_yawp "${RBZ_CHECK_AVOWAL}"; local -r z_acf_tt="${z_buym_yelp}"
   buc_info "The trust is proven by the first sign-in through it: once RBRR_ACTIVE_FOEDUS names this foedus,"
-  buc_info "${z_novate_tt} opens a ${RBCC_noun_sederunt} through it, and ${z_acf_tt} then reports that ${RBCC_noun_sederunt} live"
+  buc_info "${z_novate_tt} opens a ${RBCG_SEDERUNT_BASE} through it, and ${z_acf_tt} then reports that ${RBCG_SEDERUNT_BASE} live"
 }
 
 rbgp_manor_jilt() {

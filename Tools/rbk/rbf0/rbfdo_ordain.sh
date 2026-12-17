@@ -37,7 +37,7 @@ source "${BASH_SOURCE[0]%/*}/../rbc0/rbcg_breviary.sh" || buc_die_now "Failed to
 rbfdo_ordain() {
   zrbfd0_sentinel
 
-  buc_doc_brief "Ordain a hallmark from a vessel (conjure, ${RBCG_VESSEL_MODE_ANNEX_BASE}, or graft based on vessel mode)"
+  buc_doc_brief "${RBCG_ARK_ORDAIN_BASE_LETTRINE} a hallmark from a vessel (${RBCG_ARK_CONJURE_BASE}, ${RBCG_VESSEL_MODE_ANNEX_BASE}, or ${RBCG_ARK_GRAFT_BASE} based on vessel mode)"
   buc_doc_param "vessel" "Vessel sigil or path to vessel directory"
   buc_doc_shown || return 0
 
@@ -79,14 +79,14 @@ rbfdo_ordain() {
   # Metadata pipeline: graft uses combined about+vouch; conjure/annex already have about, need standalone vouch
   case "${z_mode}" in
     rbnve_conjure)
-      buc_info "About produced by combined conjure job — proceeding to vouch"
+      buc_info "About produced by combined ${RBCG_ARK_CONJURE_BASE} job — proceeding to ${RBCG_ARK_VOUCH_BASE}"
       rbfvv_vouch "${z_vessel_dir}" "${z_hallmark}"
       ;;
     rbnve_graft)
       zrbfvm_graft_metadata_submit "${z_vessel_dir}" "${z_hallmark}"
       ;;
     rbnve_annex)
-      buc_info "About produced by combined ${RBCG_VESSEL_MODE_ANNEX_BASE} job — proceeding to vouch"
+      buc_info "About produced by combined ${RBCG_VESSEL_MODE_ANNEX_BASE} job — proceeding to ${RBCG_ARK_VOUCH_BASE}"
       rbfvv_vouch "${z_vessel_dir}" "${z_hallmark}"
       ;;
     *)

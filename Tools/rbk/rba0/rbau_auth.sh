@@ -280,19 +280,19 @@ zrbau_sederunt_write() {
   local -r z_subject="${3:-}"
 
   local z_path
-  z_path=$(zrbau_sederunt_path_capture) || buc_die_now "Failed to resolve the ${RBCC_noun_sederunt} cache path"
+  z_path=$(zrbau_sederunt_path_capture) || buc_die_now "Failed to resolve the ${RBCG_SEDERUNT_BASE} cache path"
   local -r z_tmp="${z_path}.tmp.${$}"
 
   local -r z_record_filter='{federated_token: env.zSECRET_federated, expiry_epoch: $e, subject: $s}'
   local zSECRET_record=""
   zSECRET_record=$(zSECRET_federated="${zSECRET_token}" jq -n --argjson e "${z_expiry_epoch}" --arg s "${z_subject}" "${z_record_filter}" 2>"${ZRBAU_FED_JQ_STDERR_FILE}") \
-    || buc_die_now "Failed to compose the ${RBCC_noun_sederunt} cache — see ${ZRBAU_FED_JQ_STDERR_FILE}"
+    || buc_die_now "Failed to compose the ${RBCG_SEDERUNT_BASE} cache — see ${ZRBAU_FED_JQ_STDERR_FILE}"
   (
-    umask 077 || buc_die_now "Failed to set umask for the ${RBCC_noun_sederunt} cache"
-    printf '%s' "${zSECRET_record}" > "${z_tmp}" || buc_die_now "Failed to write the ${RBCC_noun_sederunt} cache: ${z_tmp}"
-  ) || buc_die_now "Failed to write the ${RBCC_noun_sederunt} cache"
-  chmod 600 "${z_tmp}" || buc_die_now "Failed to restrict the ${RBCC_noun_sederunt} cache: ${z_tmp}"
-  mv -f "${z_tmp}" "${z_path}" || buc_die_now "Failed to place the ${RBCC_noun_sederunt} cache: ${z_path}"
+    umask 077 || buc_die_now "Failed to set umask for the ${RBCG_SEDERUNT_BASE} cache"
+    printf '%s' "${zSECRET_record}" > "${z_tmp}" || buc_die_now "Failed to write the ${RBCG_SEDERUNT_BASE} cache: ${z_tmp}"
+  ) || buc_die_now "Failed to write the ${RBCG_SEDERUNT_BASE} cache"
+  chmod 600 "${z_tmp}" || buc_die_now "Failed to restrict the ${RBCG_SEDERUNT_BASE} cache: ${z_tmp}"
+  mv -f "${z_tmp}" "${z_path}" || buc_die_now "Failed to place the ${RBCG_SEDERUNT_BASE} cache: ${z_path}"
 }
 
 # Best-effort: decode the federated subject (oid, else sub) from the IdP id_token
@@ -383,7 +383,7 @@ zrbau_leg1_idtoken_capture() {
   # threat.
   buym_href_yawp "${z_verification_uri}" "${z_verification_uri}"; local -r z_uri_yp="${z_buym_yelp}"
   buym_ui_yawp   "${z_user_code}";                                local -r z_code_yp="${z_buym_yelp}"
-  buc_step "Avowal — sign in to open your ${RBCC_noun_sederunt}:"
+  buc_step "Avowal — sign in to open your ${RBCG_SEDERUNT_BASE}:"
   buc_step "    ${z_uri_yp}"
   buc_step "    code: ${z_code_yp} (good for ${z_code_life_words})"
   zrbau_user_code_clipboard "${z_user_code}"
@@ -619,12 +619,12 @@ zrbau_sederunt_open() {
   local zSECRET_idtoken=""
   case "${RBRF_MECHANISM}" in
     rbnfe_interactive)
-      buc_step "Opening a ${RBCC_noun_sederunt} via device-flow avowal"
+      buc_step "Opening a ${RBCG_SEDERUNT_BASE} via device-flow avowal"
       zSECRET_idtoken=$(zrbau_leg1_idtoken_capture) \
-        || buc_die_now "${RBCG_AVOW_NOMINALIZATION_LETTRINE} failed at Leg 1 (device flow): no ${RBCC_noun_sederunt} was opened, and any that stood is untouched; ${RBCG_SEDERUNT_NOVATE_BASE} again with rbw-aN for a fresh code; the cause stands in the transcript: ${BURD_TRANSCRIPT:-}"
+        || buc_die_now "${RBCG_AVOW_NOMINALIZATION_LETTRINE} failed at Leg 1 (device flow): no ${RBCG_SEDERUNT_BASE} was opened, and any that stood is untouched; ${RBCG_SEDERUNT_NOVATE_BASE} again with rbw-aN for a fresh code; the cause stands in the transcript: ${BURD_TRANSCRIPT:-}"
       ;;
     rbnfe_programmatic)
-      buc_step "Acquiring a ${RBCC_noun_sederunt} via the RFC 7523 programmatic grant"
+      buc_step "Acquiring a ${RBCG_SEDERUNT_BASE} via the RFC 7523 programmatic grant"
       zSECRET_idtoken=$(zrbau_leg1_programmatic_idtoken_capture) \
         || buc_die_now "Acquisition failed at Leg 1 (RFC 7523 grant); see the transcript"
       ;;
@@ -656,7 +656,7 @@ zrbau_sederunt_open() {
 
   zrbau_sederunt_write "${zSECRET_federated}" "${z_expiry_epoch}" "${z_subject}"
 
-  buc_step "${RBCC_noun_sederunt_lettrine} opened (federated token expires in ${z_expires_in}s)"
+  buc_step "${RBCG_SEDERUNT_BASE_LETTRINE} opened (federated token expires in ${z_expires_in}s)"
 }
 
 # rbau_avow — the avowal accessor step. Ensures a live sederunt with sufficient
@@ -684,22 +684,22 @@ rbau_avow() {
   # Mirrors the Payor OAuth token-mint guard (rbgp_payor.sh) so the federated
   # path honors the same invariant, under either mechanism arm.
   test "${BURE_TWEAK_NAME:-}" != "${RBCC_tweak_credless_guard}" \
-    || buc_reject "${RBCG_CREDLESS_DENTIL}" "Credless guard: ${RBCC_noun_sederunt} acquisition refused — this run carries the reveille-tier guard (reveille cases must never reach the IdP)"
+    || buc_reject "${RBCG_CREDLESS_DENTIL}" "Credless guard: ${RBCG_SEDERUNT_BASE} acquisition refused — this run carries the reveille-tier guard (reveille cases must never reach the IdP)"
 
   if zrbau_sederunt_live_predicate; then
     local z_runway
     z_runway=$(zrbau_sederunt_runway_capture) \
-      || buc_die_now "Live ${RBCC_noun_sederunt} became unreadable while gauging its runway"
+      || buc_die_now "Live ${RBCG_SEDERUNT_BASE} became unreadable while gauging its runway"
     test "${z_runway}" -ge "${z_required_runway}" \
-      || buc_reject "${RBCG_RUNWAY_DENTIL}" "${RBCC_noun_sederunt_lettrine} runway too short: ${z_runway}s remain, ${z_required_runway}s required — novate to open a fresh full-window ${RBCC_noun_sederunt} (rbw-aN), then re-run"
-    buc_step "${RBCC_noun_sederunt_lettrine} already live — reusing the cached federated token (runway ${z_runway}s)"
+      || buc_reject "${RBCG_RUNWAY_DENTIL}" "${RBCG_SEDERUNT_BASE_LETTRINE} runway too short: ${z_runway}s remain, ${z_required_runway}s required — novate to open a fresh full-window ${RBCG_SEDERUNT_BASE} (rbw-aN), then re-run"
+    buc_step "${RBCG_SEDERUNT_BASE_LETTRINE} already live — reusing the cached federated token (runway ${z_runway}s)"
     return 0
   fi
 
   test "${RBRF_MECHANISM}" != "rbnfe_interactive" \
-    || buc_reject "${RBCG_RUNWAY_DENTIL}" "No live ${RBCC_noun_sederunt} — open a fresh full-window ${RBCC_noun_sederunt} with rbw-aN, the one door that signs in, then re-run"
+    || buc_reject "${RBCG_RUNWAY_DENTIL}" "No live ${RBCG_SEDERUNT_BASE} — open a fresh full-window ${RBCG_SEDERUNT_BASE} with rbw-aN, the one door that signs in, then re-run"
 
-  buc_step "No live ${RBCC_noun_sederunt} — acquiring a fresh one"
+  buc_step "No live ${RBCG_SEDERUNT_BASE} — acquiring a fresh one"
   zrbau_sederunt_open
 }
 
@@ -718,16 +718,16 @@ rbau_novate() {
   # Credless guard — novation is a sederunt acquisition, so the reveille-tier
   # invariant holds here exactly as at the rbau_avow entry.
   test "${BURE_TWEAK_NAME:-}" != "${RBCC_tweak_credless_guard}" \
-    || buc_reject "${RBCG_CREDLESS_DENTIL}" "Credless guard: ${RBCC_noun_sederunt} acquisition refused — this run carries the reveille-tier guard (reveille cases must never reach the IdP)"
+    || buc_reject "${RBCG_CREDLESS_DENTIL}" "Credless guard: ${RBCG_SEDERUNT_BASE} acquisition refused — this run carries the reveille-tier guard (reveille cases must never reach the IdP)"
 
   local z_stood=1
   zrbau_sederunt_live_predicate || z_stood=0
 
-  buc_step "${RBCG_SEDERUNT_NOVATE_PROGRESSIVE_LETTRINE} the ${RBCC_noun_sederunt}: opening a fresh one"
+  buc_step "${RBCG_SEDERUNT_NOVATE_PROGRESSIVE_LETTRINE} the ${RBCG_SEDERUNT_BASE}: opening a fresh one"
   zrbau_sederunt_open
 
   test "${z_stood}" -eq 0 \
-    || buc_step "The ${RBCC_noun_sederunt} that stood is extinguished, replaced by the one just opened"
+    || buc_step "The ${RBCG_SEDERUNT_BASE} that stood is extinguished, replaced by the one just opened"
 }
 
 ######################################################################
@@ -822,7 +822,7 @@ rbau_don_capture() {
     z_federated_status=0
     zSECRET_federated=$(zrbau_sederunt_read_capture) || z_federated_status=$?
     test "${z_federated_status}" -eq 0 || {
-      buc_log_args "${RBCC_noun_sederunt_lettrine} lapsed — no live federated token is cached; ${RBCG_SEDERUNT_NOVATE_BASE} with rbw-aN, then re-run"
+      buc_log_args "${RBCG_SEDERUNT_BASE_LETTRINE} lapsed — no live federated token is cached; ${RBCG_SEDERUNT_NOVATE_BASE} with rbw-aN, then re-run"
       return 1
     }
     z_now="${SECONDS}"
@@ -917,7 +917,7 @@ rbau_don_die() {
   test "${z_status}" -ne "${RBCG_ADMISSION_DENTIL}" \
     || buc_reject "${RBCG_ADMISSION_DENTIL}" "${RBCG_DON_NOMINALIZATION_LETTRINE} the ${z_mantle} mantle was still refused (HTTP 403) after its bounded mint retries; admission may be missing or enforcement may still be settling. ${z_admission_advice}"
   test "${z_status}" -ne "${RBCG_RUNWAY_DENTIL}" \
-    || buc_reject "${RBCG_RUNWAY_DENTIL}" "Cannot ${RBCG_DON_BASE} the ${z_mantle} mantle without a ${RBCC_noun_sederunt} that has the runway: ${RBCG_SEDERUNT_NOVATE_BASE} a fresh one with rbw-aN, as the refusal above says, then run this again"
+    || buc_reject "${RBCG_RUNWAY_DENTIL}" "Cannot ${RBCG_DON_BASE} the ${z_mantle} mantle without a ${RBCG_SEDERUNT_BASE} that has the runway: ${RBCG_SEDERUNT_NOVATE_BASE} a fresh one with rbw-aN, as the refusal above says, then run this again"
   if test "${z_status}" -ge "${BUBG_BAND_FRIEZE_BASE}" \
      && test "${z_status}" -lt "$((BUBG_BAND_FRIEZE_BASE + BUBG_BAND_FRIEZE_WIDTH))"; then
     buc_reject "${z_status}" "Cannot ${RBCG_DON_BASE} the ${z_mantle} mantle: the refusal above says why"

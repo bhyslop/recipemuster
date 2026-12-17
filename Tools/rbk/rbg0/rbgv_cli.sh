@@ -67,8 +67,8 @@ rbgv_check_avowal() {
   # colophon), like the mantle operand on rbgv_check_mantle. Empty = the floor.
   local -r z_required_runway="${BUZ_FOLIO:-}"
 
-  buc_doc_brief "Check federated access — reuse a live ${RBCC_noun_sederunt} against the RBRF trust, or refuse naming rbw-aN when none is live"
-  buc_doc_oparm "required_runway" "Seconds of ${RBCC_noun_sederunt} runway the probe demands; omit for the kindled floor"
+  buc_doc_brief "Check federated access — reuse a live ${RBCG_SEDERUNT_BASE} against the RBRF trust, or refuse naming rbw-aN when none is live"
+  buc_doc_oparm "required_runway" "Seconds of ${RBCG_SEDERUNT_BASE} runway the probe demands; omit for the kindled floor"
   buc_doc_shown || return 0
 
   buc_step "Federated access probe — avowal against the RBRF trust"
@@ -80,9 +80,9 @@ rbgv_check_avowal() {
   rbau_avow "${z_required_runway}"
 
   local zSECRET_token
-  zSECRET_token=$(zrbau_sederunt_read_capture) || buc_die_now "${RBCC_noun_sederunt_lettrine} not readable after avowal"
-  test -n "${zSECRET_token}" || buc_die_now "${RBCC_noun_sederunt_lettrine} holds an empty federated token"
-  buc_success "Federated ${RBCC_noun_sederunt} live — federated token obtained (${#zSECRET_token} chars)"
+  zSECRET_token=$(zrbau_sederunt_read_capture) || buc_die_now "${RBCG_SEDERUNT_BASE_LETTRINE} not readable after avowal"
+  test -n "${zSECRET_token}" || buc_die_now "${RBCG_SEDERUNT_BASE_LETTRINE} holds an empty federated token"
+  buc_success "Federated ${RBCG_SEDERUNT_BASE} live — federated token obtained (${#zSECRET_token} chars)"
 }
 
 # Don-mantle probe — exercises the freehold rig end to end: resolve the freehold
@@ -126,7 +126,7 @@ rbgv_check_mantle() {
   test -n "${RBPC_freehold_subject:-}" || buc_die_now "RBPC_freehold_subject is not set — rbpc_constants.sh must be sourced"
   buc_info "Freehold subject (avow as this identity): ${RBPC_freehold_subject}"
 
-  buc_step "Avow against the RBRF trust to reuse the live ${RBCC_noun_sederunt}"
+  buc_step "Avow against the RBRF trust to reuse the live ${RBCG_SEDERUNT_BASE}"
   zrbrf_kindle
   zrbrw_kindle
   zrbrf_enforce
@@ -143,7 +143,7 @@ rbgv_check_mantle() {
   z_cached_subject=$(zrbau_sederunt_subject_capture) || z_cached_subject_status=$?
   test "${z_cached_subject_status}" -eq 0 || z_cached_subject=""
   if test -z "${z_cached_subject}"; then
-    buc_log_args "Avowed subject not decodable from the ${RBCC_noun_sederunt} cache — skipping the freehold-identity confirmation (informational only)"
+    buc_log_args "Avowed subject not decodable from the ${RBCG_SEDERUNT_BASE} cache — skipping the freehold-identity confirmation (informational only)"
   elif test "${z_cached_subject}" = "${RBPC_freehold_subject}"; then
     buc_info "Avowed subject matches the freehold subject"
   else
@@ -167,7 +167,7 @@ rbgv_check_mantle() {
   elif test "${z_don_status}" -eq "${RBCG_ADMISSION_DENTIL}"; then
     buc_reject "${RBCG_ADMISSION_DENTIL}" "Donning the ${z_polity_mantle} mantle remained refused after bounded mint retries; inspect admission for freehold subject '${RBPC_freehold_subject}' with rbw-pr. If absent, brevet it (rbw-pB ${RBPC_freehold_subject} ${z_polity_mantle}); otherwise enforcement or service access remains unresolved"
   elif test "${z_don_status}" -ne 0; then
-    buc_die_now "Don of the ${z_polity_mantle} mantle failed — see the transcript (lapsed ${RBCC_noun_sederunt} or transport/HTTP failure)"
+    buc_die_now "Don of the ${z_polity_mantle} mantle failed — see the transcript (lapsed ${RBCG_SEDERUNT_BASE} or transport/HTTP failure)"
   fi
   test -n "${zSECRET_mantle_token}" || buc_die_now "Don of the ${z_polity_mantle} mantle returned an empty token"
 
