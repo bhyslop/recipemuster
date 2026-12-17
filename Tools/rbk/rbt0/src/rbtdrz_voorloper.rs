@@ -114,8 +114,7 @@ const ZRBTDRZ_CLIENT_SECRETS: &str = "client_secrets";
 /// The station a leftovers case lays beside its clone, and the log directory it
 /// names one level up from the clone.
 const ZRBTDRZ_STATION_LOGS: &str = "nettick";
-const ZRBTDRZ_STATION_BODY: &str =
-    "BURS_USER=osrick\nBURS_TINCTURE=jod\nBURS_LOG_DIR=../nettick\n";
+const ZRBTDRZ_STATION_BODY: &str = "BURS_USER=osrick\nBURS_TINCTURE=jod\nBURS_LOG_DIR=../nettick\n";
 
 /// The station body a refusal case lays, which the door must leave as it found.
 const ZRBTDRZ_STANDING_STATION: &str =
