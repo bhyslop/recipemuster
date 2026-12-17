@@ -195,8 +195,10 @@ pub fn rbvcex_text_verdict(raw: &str) -> Result<String, Vec<String>> {
 /// the prepared text essai checked — or, given none, the fixed subject the
 /// freshness re-cut carries.
 /// Fatal on any deficit; returns the regulus clone path only when every
-/// refusal is satisfied: one commit atop the public base on POSTULANT_LOCAL,
-/// no withheld path in the delta, zero remotes.
+/// refusal is satisfied: a staged change against the base, refused in plain
+/// words ahead of the commit where the candidate carries none; one commit
+/// atop the public base on POSTULANT_LOCAL, no withheld path in the delta,
+/// zero remotes.
 pub fn rbvcex_cut(
     top: &Path,
     target_dir: &Path,
@@ -674,6 +676,13 @@ pub fn rbvcex_cut(
     // the prepared text is committed exactly as essai checked it.
     rbvcel_log::rbvcel_step("Committing the regulus");
     zrbvcex_git_capture(&clone, &["add", "--all"], top, "stage the regulus");
+    let staged = zrbvcex_staged_reads(&clone, top);
+    if let Err(refusal) = zrbvcex_staged_verdict(&staged) {
+        crate::rbvcel_fatal!(
+            "{}",
+            refusal, //
+        );
+    }
     let message = text.unwrap_or(RBVCEX_REGULUS_SUBJECT);
     zrbvcex_git_capture(
         &clone,
@@ -833,6 +842,32 @@ fn zrbvcex_graph_paths(clone_dir: &Path, range: &[&str], label: &str) -> Vec<Str
         .filter(|path| !path.is_empty())
         .map(|path| path.to_string())
         .collect()
+}
+
+/// The staged reading: git diff --cached --quiet in the clone, whose exit
+/// says whether the index differs from the base. On an empty base, the
+/// unborn branch, git judges the index against the empty tree, so the one
+/// reading serves both bases.
+pub(crate) fn zrbvcex_staged_reads(clone: &str, cwd: &Path) -> rbvcer_run::rbvcer_Captured {
+    rbvcer_run::rbvcer_capture("git", &["-C", clone, "diff", "--cached", "--quiet"], cwd)
+}
+
+/// The staged verdict, pure: a change against the base passes; an index equal
+/// to the base refuses in plain words ahead of the commit, which would
+/// otherwise die inside git's own; any other exit refuses as a failed read.
+pub(crate) fn zrbvcex_staged_verdict(staged: &rbvcer_run::rbvcer_Captured) -> Result<(), String> {
+    match staged.code {
+        1 => Ok(()),
+        0 => Err(format!(
+            "the candidate carries no change against the base, so the {} would commit nothing — land a change on the committed tree before cutting again",
+            rbvgeb_breviary::RBVGEB_REGULUS_BASE, //
+        )),
+        code => Err(format!(
+            "failed to read the staged change against the base (git exited {}):\n{}",
+            code,
+            staged.stderr.trim(), //
+        )),
+    }
 }
 
 /// git -C <clone> <args>, captured, fatal on non-zero with the act named.
