@@ -3159,7 +3159,11 @@ fn zrbtccc_station_address() -> Result<Ipv4Addr, String> {
 
 /// The host addresses the container runtime binds the fixture's entry port
 /// at, one per binding, as its own port listing reports them.
-fn zrbtccc_entry_bindings(ctx: &rbtcei_Context, port: u16, dir: &Path) -> Result<Vec<String>, String> {
+fn zrbtccc_entry_bindings(
+    ctx: &rbtcei_Context,
+    port: u16,
+    dir: &Path,
+) -> Result<Vec<String>, String> {
     let runtime = zrbtccc_read_nameplate_field(ctx, "RBRN_RUNTIME")?;
     let port_spec = format!(
         "{}/tcp",
@@ -3189,7 +3193,11 @@ fn zrbtccc_entry_bindings(ctx: &rbtcei_Context, port: u16, dir: &Path) -> Result
             String::from_utf8_lossy(&ps.stderr), //
         ));
     }
-    let ids: Vec<&str> = ps_out.lines().map(str::trim).filter(|l| !l.is_empty()).collect();
+    let ids: Vec<&str> = ps_out
+        .lines()
+        .map(str::trim)
+        .filter(|l| !l.is_empty())
+        .collect();
     if ids.len() != 1 {
         return Err(format!(
             "expected one container publishing {}, found {}: {:?}",
@@ -3342,7 +3350,12 @@ fn zrbtccc_entry_global_probe(ctx: &mut rbtcei_Context, dir: &Path) -> rbtcee_Ve
         ],
     ) {
         Ok(r) => r,
-        Err(e) => return rbtcee_Verdict::Fail(format!("starting the every-address crucible failed to run: {}", e)),
+        Err(e) => {
+            return rbtcee_Verdict::Fail(format!(
+                "starting the every-address crucible failed to run: {}",
+                e
+            ))
+        }
     };
     let _ = std::fs::write(dir.join("global-charge-stdout.txt"), &charge.stdout);
     let _ = std::fs::write(dir.join("global-charge-stderr.txt"), &charge.stderr);
@@ -3354,7 +3367,9 @@ fn zrbtccc_entry_global_probe(ctx: &mut rbtcei_Context, dir: &Path) -> rbtcee_Ve
             charge.stderr, //
         ));
     }
-    if !charge.stdout.contains(RBTCCC_ENTRY_GLOBAL_NOTICE) && !charge.stderr.contains(RBTCCC_ENTRY_GLOBAL_NOTICE) {
+    if !charge.stdout.contains(RBTCCC_ENTRY_GLOBAL_NOTICE)
+        && !charge.stderr.contains(RBTCCC_ENTRY_GLOBAL_NOTICE)
+    {
         return rbtcee_Verdict::Fail(format!(
             "starting the crucible under {} never said the entry port is {}",
             RBTCCC_ENTRY_GLOBAL_POISON,
