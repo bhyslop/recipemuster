@@ -28,6 +28,19 @@ tmux send-keys -t rb-ccyolo-walk 'CLONE/tt/rbw-cS.SshTo.ccyolo.sh' Enter
 if test -n "${TMUX:-}"; then tmux switch-client -t rb-ccyolo-walk; else tmux attach -t rb-ccyolo-walk; fi
 ```
 
+Hand them with that tmux block the sign-in reminder below, word for word, filling in as the account the block's "Claude account": Claude Code prints its sign-in address inside that session, where you do not see it, so the reminder goes ahead of the sign-in, its steps in the order Claude Code asks them.
+The automated Chrome is the Chrome window on the browser profile `rbvp_mystagogue`, kept for the walks that drive a browser: this walk opens no page in it, and the reminder's check keeps the sign-in out of it.
+Where a sign-in is made in it all the same, report it; no remedy is yours to build.
+
+```text
+**Sign-in needed, in your own browser.**
+If it is Chrome: click the round profile picture at the window's top right, and check that the first line of text in the menu is not `rbvp_mystagogue`. If it is, select a different profile.
+
+1. When Claude Code prints a sign-in address, paste it into that browser (do not click it in the terminal).
+2. Sign in as: «the account's address»
+3. Paste the code the page gives into Claude Code's prompt.
+```
+
 Read that file once their acts are done; it holds the terminal's control codes as well as its text, so strip those as you read.
 Where the track has you run the network probes inside the Bottle while signed in there by SSH, run each yourself as `docker exec rb-ccyolo-bottle` followed by the probe exactly as the track spells it, from any folder: it runs inside the Bottle, on the network the Sentry gives it, as a command typed in the SSH session would, and it leaves the attendant's session alone.
 Tell the attendant before you run the track's Quench, since it ends their session in the Bottle.
@@ -36,8 +49,8 @@ Tell the attendant before you run the track's Quench, since it ends their sessio
 
 Each act below is the attendant's to perform, never yours.
 
-Reserved to the attendant, at their own terminal and then in a browser of their own, proving identity: the attendant pastes the block you give them at their own terminal on this machine, which runs the SSH door the track gives, `tt/rbw-cS.SshTo.ccyolo.sh`, inside that session, and at the prompt it lands at types the two lines the track gives there, which move into the sample project and start Claude Code.
-Where Claude Code asks how to sign in, they choose their Claude subscription, as the track says; when it prints a sign-in address, they open it in a browser of their own, sign in there as the block's "Claude account", and paste the code that page gives back at Claude Code's prompt, or type it where the paste does not take, as the track says to.
+Reserved to the attendant, at their own terminal and then in their own browser and never the automated Chrome, proving identity: the attendant pastes the block you give them at their own terminal on this machine, which runs the SSH door the track gives, `tt/rbw-cS.SshTo.ccyolo.sh`, inside that session, and at the prompt it lands at types the two lines the track gives there, which move into the sample project and start Claude Code.
+Where Claude Code asks how to sign in, they choose their Claude subscription, as the track says; when it prints a sign-in address, they paste it into their own browser, as the reminder you handed them says, sign in there as the block's "Claude account", and paste the code that page gives back at Claude Code's prompt, or type it where the paste does not take, as the track says to.
 They go on without stopping to tell you what it asked: that file carries each question and what Claude Code shows once signed in.
 
 Reserved to the attendant at their own terminal, granting access — entrusting Claude Code with the workspace: where Claude Code asks whether to trust the folder it starts in, or whether to accept working with no permission prompts, the attendant accepts, as the track's word that it starts in full autonomy says to expect; then they type the track's first prompt at Claude Code's prompt exactly as the track spells it, and let it work until it stops; what it said it found and what it changed you read in that file.

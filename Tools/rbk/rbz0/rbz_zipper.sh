@@ -87,8 +87,7 @@ zrbz_kindle() {
   # affiance / jilt / gird (gird seats a fresh depot's first governor, the one
   # admission the payor wields) — plus instaurate, the ensure-exists manor-setup finisher
   # (workforce pool + terrier bucket; the depot-grain polity folder is founded at
-  # depot levy), raze, its withheld
-  # pool-destroyer inverse (internal release-ladder infra, stripped at delivery),
+  # depot levy), raze, its pool-destroyer inverse,
   # and escheat, the terrier-hygiene sweep.
   # The M5 colophon regroup later gathers levy/establish into it.
   buz_group RBZ__GROUP_MANOR      "rbw-m"   "Manor — IdP federation founding"
@@ -101,10 +100,10 @@ zrbz_kindle() {
   # ships to consumers (not withheld).
   buz_enroll RBZ_INSTAURATE_MANOR            "rbw-mI"  "${z_mod}" "rbgp_manor_instaurate"    ""  "Instaurate the manor — idempotently ensure payor-project APIs, billing linkage, the workforce pool, and terrier bucket (post-payor-guide manor-setup finisher)"
   # raze force-deletes the whole pool — the deliberate destroyer, distinct from
-  # jilt's provider-level break. WITHHELD from delivery (prep-release Step 9c
-  # strips the tabtarget); the verb ships in rbgp_payor.sh. Internal release-ladder
-  # infra only — consumers never get a one-keystroke pool-destroyer.
-  buz_enroll RBZ_RAZE_MANOR             "rbw-mR"  "${z_mod}" "rbgp_manor_raze"     ""  "Raze the manor — force-delete its workforce pool to start clean (internal release-ladder infra; withheld from delivery)"
+  # jilt's provider-level break. It ships, and is never one keystroke: the
+  # operator types the pool's id to confirm, and only a pool Recipe Bottle
+  # founded is deleted.
+  buz_enroll RBZ_RAZE_MANOR             "rbw-mR"  "${z_mod}" "rbgp_manor_raze"     ""  "Raze the manor — force-delete its workforce pool and every provider under it (confirm by typing the pool's id)"
   # escheat is the manor-hygiene sweep of the terrier: plan-then-confirm
   # strike of orphaned polity slices and dead-schema strays; the mutating sibling
   # of the pure read rehearse. Ships to consumers (idempotent, confirm-gated).

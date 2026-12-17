@@ -130,15 +130,14 @@ pub const RBVCEM_ROWS: &[(&str, rbvcem_Disposition)] = &[
     ("Tools/brk/bkd_brood/bpen_", Withhold),
     ("Tools/bpk/", Withhold),
     // TABTARGETS ARE FILE-GRAIN, because tt/ is not uniform. The marshal
-    // family and the manor raze are the release rig itself; a consumer running
-    // any of them holds the wrong end of the tool. The stem rows outrank the
-    // family rows by length, so a marshal tabtarget minted tomorrow is
-    // withheld without a new row, and the hierophant's own dispatch stem
-    // tt/rbvw- rides the same logic. The kennel's doors are a withheld family
+    // family is the release rig itself; a consumer running any of it holds
+    // the wrong end of the tool. The stem rows outrank the family rows by
+    // length, so a marshal tabtarget minted tomorrow is withheld without a
+    // new row, and the hierophant's own dispatch stem tt/rbvw- rides the
+    // same logic. The kennel's doors are a withheld family
     // beside the hierophant's, on its kit's reason above: they drive what the
     // delivered rb does not carry.
     ("tt/rbw-M", Withhold),
-    ("tt/rbw-mR.", Withhold),
     ("tt/rbvw-", Withhold),
     ("tt/bkw-", Withhold),
     ("tt/rbw-", Ship),

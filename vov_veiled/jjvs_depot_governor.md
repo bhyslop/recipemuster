@@ -24,8 +24,11 @@ Where it takes up a standing pool whose session duration differs from the one th
 
 ### The browser window
 
-A browser window on a profile of its own, signed in to Google Cloud, at `https://console.cloud.google.com/`, as the block's "Google account", the account that administers the attendant's organization, and to the Microsoft Entra admin center, at `https://entra.microsoft.com/`, as the block's "Microsoft Entra administrator", the tenant's administrator, and to no other account.
-The profile is the browser profile named `rbvp_mystagogue`, so the window's profile badge should read that name.
+A browser window on a profile of its own, signed in to Google Cloud, at `https://console.cloud.google.com/`, as the block's "Google account", the account that administers the attendant's organization, and to the Microsoft Entra admin center, at `https://entra.microsoft.com/`, as the block's "Microsoft Entra administrator", the tenant's administrator.
+The profile is the browser profile named `rbvp_mystagogue`.
+To the attendant this window is the automated Chrome, and the profile's name only text to match: in the one yes the hand-over asks, ask too that the first line of text in the menu the round profile picture at the window's top right opens reads `rbvp_mystagogue`.
+Whatever other account the profile holds signed in, this walk opens no page of it.
+Where, at the hand-over, a notice titled `Project scheduled for deletion` stands over the Google Cloud page, the account picture shows no tooltip while it stands: close the notice by its own button, touching nothing else in it, open `https://console.cloud.google.com/` again in the same tab, and read the account the page then names; where a sign-in page, or one asking the account to verify it is them, stands in that tab instead, read the account that page names.
 You read the console in it yourself, save the acts below.
 
 ### Acts reserved to the attendant
@@ -37,8 +40,18 @@ Where Google asks that account for its password again, on a page saying the orga
 
 Reserved to the attendant at the window, proving identity — signing in to the Microsoft Entra admin center: where the admin center asks for a sign-in, or names an account other than the block's "Microsoft Entra administrator", the attendant signs in there, in the tab you opened, as that account.
 
-Reserved to the attendant, at the terminal and then at the window, proving identity — renewing the payor's credential, owed only where a door refuses saying the payor's sign-in has lapsed: the install door waits for a paste at a hidden prompt your own terminal cannot answer, so the attendant runs it, `tt/rbw-gPI.PayorInstall.sh`, at their own terminal, by the path you give them, which serves from any directory, exactly as the payor track's step "Install OAuth credentials" gives it with the path of the JSON file, and reads back to you what it prints before going on.
-At the window they open the address it printed, and where the page asks them to choose an account, they choose the block's "Google account".
+Reserved to the attendant, at the window and at their own terminal, proving identity — renewing the payor's credential, owed only where a door refuses saying the payor's sign-in has lapsed: the install door waits for a paste at a hidden prompt your own terminal cannot answer, so the attendant runs it, `tt/rbw-gPI.PayorInstall.sh`, in a terminal of their own, exactly as the payor track's step "Install OAuth credentials" gives it with the path of the JSON file, and reads nothing back to you while it runs.
+Give them one block to paste at their terminal, which starts the door inside a tmux session named `rb-payor-install` and copies everything that session shows into a file, then puts them in that session; name that file outside the clone, where you can read it, and spell the block with its path in place of FILE, the clone's in place of CLONE and the JSON file's in place of JSON:
+
+```bash
+tmux new-session -d -s rb-payor-install
+tmux pipe-pane -t rb-payor-install -o 'cat >> FILE'
+tmux send-keys -t rb-payor-install 'CLONE/tt/rbw-gPI.PayorInstall.sh JSON' Enter
+if test -n "${TMUX:-}"; then tmux switch-client -t rb-payor-install; else tmux attach -t rb-payor-install; fi
+```
+
+The door prints an address to open in a browser and names none: the attendant pastes it into the address bar of the window, the automated Chrome, the one whose profile menu's first line of text reads `rbvp_mystagogue`, and does not click it in the terminal; where the page asks them to choose an account, they choose the block's "Google account".
+Once the door has ended and the attendant says so, read that file for what it printed, stripping the terminal's control codes as you read.
 
 Reserved to the attendant at the window, granting access — consenting to the payor's permissions at that re-run: on the screens that follow, the attendant reviews the permissions the payor's application asks for, checks each one to grant it, and continues; when the window lands on a page saying the localhost site cannot be reached, they copy that page's whole address and paste it at the install door's waiting prompt.
 
@@ -58,7 +71,7 @@ Reserved to the attendant at the terminal, committing money: that same levy run 
 
 Reserved to the attendant at the terminal, granting access — seating the depot's first governor: the Gird door the track gives, naming as its subject the Object ID of the attendant's own user, which you read at the window where the federation guide says it is found.
 
-Reserved to the attendant at the window, proving identity: when the Novate door you run prints a sign-in address and a code, the attendant opens that address, enters the code, and signs in as the user the Gird just seated.
+Reserved to the attendant at the window, proving identity: when the Novate door you run prints a sign-in address and a code, open that address in a tab of your own, and the attendant enters the code there and signs in as the block's "Microsoft Entra administrator", the user the Gird just seated.
 
 Reserved to the attendant at the window, granting access — consenting at the citizen's first sign-in: where the tenant then asks the user to consent to the scopes the sign-in requests, the attendant accepts, as the federation guide says to expect.
 

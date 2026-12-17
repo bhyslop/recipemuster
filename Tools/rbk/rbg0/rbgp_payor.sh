@@ -1553,12 +1553,12 @@ rbgp_manor_jilt() {
 rbgp_manor_raze() {
   zrbgp_sentinel
 
-  buc_doc_brief "Raze the manor — force-delete its workforce pool to start from a clean manor (internal release-ladder infra)"
+  buc_doc_brief "Raze the manor — force-delete its workforce pool to start from a clean manor"
   buc_doc_shown || return 0
 
   # The deliberate inverse of the ensure-exists manor finisher: a dangerous,
-  # standalone pool-destroyer that lets a release ladder wipe the manor back to
-  # nothing before re-founding. Distinct from manor_jilt on purpose — jilt is the
+  # standalone pool-destroyer that wipes the manor back to nothing, whether to
+  # give it up or re-found it. Distinct from manor_jilt on purpose — jilt is the
   # everyday provider-level break, while raze levels the whole pool, re-enrolling
   # every citizen under the manor by construction (bindings key on the pool). The
   # danger lives in this separate, scary-gated verb so everyday jilt can never nuke
