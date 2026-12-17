@@ -50,7 +50,7 @@ use crate::rbtcei_invocation::{
     RBTCEI_BURE_CONFIRM_SKIP,
     RBTCEI_BURV_OUTPUT_SUBDIR, //
 };
-use crate::rbtcep_platform::rbtdrx_path_from_dispatch;
+use crate::rbtcep_platform::rbtcep_path_from_dispatch;
 use crate::rbtgec_consts::{
     RBTGEC_LIST_DEPOT,
     RBTGEC_RBRD_FILE,
@@ -110,7 +110,7 @@ const RBTDRK_DISPATCH_STATION_FILE: &str = "BURD_STATION_FILE";
 /// guarantees the value is 1-3 chars of lowercase alphanumeric starting with a
 /// letter.
 pub(crate) fn rbtcgf_burs_tincture() -> Result<String, String> {
-    let path = rbtdrx_path_from_dispatch(RBTDRK_DISPATCH_STATION_FILE)?;
+    let path = rbtcep_path_from_dispatch(RBTDRK_DISPATCH_STATION_FILE)?;
     let station = brp::brprc_catena::brprc_read(&path)?;
     station
         .brprc_scalar("BURS_TINCTURE")
