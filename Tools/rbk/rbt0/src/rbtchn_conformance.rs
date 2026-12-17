@@ -806,12 +806,12 @@ fn rbtchn_self_a8_residue(_dir: &Path) -> rbtcee_Verdict {
 /// A synthetic stem that appears in no real source — the self-tests run the
 /// matcher against in-memory corpora only, never the live tree, so the proof is
 /// hermetic and plants nothing in the repo.
-const ZRBTCHN_SELF_STEM: &str = "zzdeadstem";
+const ZRBTCHN_SELF_STEM: &str = "dorrick";
 
 /// A sanctioned identifier that embeds ZRBTCHN_SELF_STEM by construction — the
 /// "stem inside a kept identifier" case. (The enum holds `&'static str`, so this
 /// coupling is a literal, not a derivation.)
-const ZRBTCHN_SELF_KEPT_ID: &str = "rbtchn_zzdeadstem_kept";
+const ZRBTCHN_SELF_KEPT_ID: &str = "rbtchn_dorrick_kept";
 
 /// One corpus, both halves of the discrimination: a bare stem that MUST be
 /// caught and the same stem inside a kept identifier that MUST be respected.
@@ -820,7 +820,7 @@ fn rbtchn_self_catch_and_keep_identifier(_dir: &Path) -> rbtcee_Verdict {
         kill_stem: ZRBTCHN_SELF_STEM,
         keep_contexts: &[zrbtchn_KeepContext::Identifier(ZRBTCHN_SELF_KEPT_ID)],
     };
-    let content = "a bare zzdeadstem here\nlet x = rbtchn_zzdeadstem_kept();\n";
+    let content = "a bare dorrick here\nlet x = rbtchn_dorrick_kept();\n";
     let hits = zrbtchn_match("Tools/rbk/probe_selftest.txt", content, &row);
 
     if hits.len() != 1 {
@@ -849,7 +849,7 @@ fn rbtchn_self_keep_path_prefix(_dir: &Path) -> rbtcee_Verdict {
         kill_stem: ZRBTCHN_SELF_STEM,
         keep_contexts: &[zrbtchn_KeepContext::PathPrefix("Tools/rbk/vendor/legacy/")],
     };
-    let content = "zzdeadstem all over\nanother zzdeadstem line\n";
+    let content = "dorrick all over\nanother dorrick line\n";
     let hits = zrbtchn_match("Tools/rbk/vendor/legacy/old.adoc", content, &row);
 
     if hits.is_empty() {
@@ -870,7 +870,7 @@ fn rbtchn_self_catch_sprue(_dir: &Path) -> rbtcee_Verdict {
         kill_stem: ZRBTCHN_SELF_STEM,
         keep_contexts: &[],
     };
-    let hits = zrbtchn_match("tt/rbw-zzdeadstem.Run.sh", "", &row);
+    let hits = zrbtchn_match("tt/rbw-dorrick.Run.sh", "", &row);
 
     if hits.len() != 1 || hits[0].line != 0 || hits[0].token != ZRBTCHN_SELF_STEM {
         return rbtcee_Verdict::Fail(format!(
@@ -891,7 +891,7 @@ fn rbtchn_self_pure_corpse(_dir: &Path) -> rbtcee_Verdict {
         keep_contexts: &[],
     };
 
-    let present = zrbtchn_match("Tools/rbk/x.md", "x zzdeadstem y\n", &row);
+    let present = zrbtchn_match("Tools/rbk/x.md", "x dorrick y\n", &row);
     if present.len() != 1 {
         return rbtcee_Verdict::Fail(format!(
             "pure corpse: expected 1 hit on a bare use, got {}:\n{}",
