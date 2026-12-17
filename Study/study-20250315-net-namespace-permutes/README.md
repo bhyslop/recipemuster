@@ -32,7 +32,7 @@ For each Podman version to be tested:
 
 1. **Stop VM**: `bash tt/rbw-z.PodmanStop.sh`
 2. **Start VM**: `bash tt/rbw-a.PodmanStart.sh` 
-3. **Run Test Script**: `bash Study/study-net-namespace-permutes/[SCRIPT_NAME].sh`
+3. **Run Test Script**: `bash Study/study-20250315-net-namespace-permutes/[SCRIPT_NAME].sh`
 4. **Document Results**: **APPEND** a new version documentation block to the script (do not edit existing blocks)
 5. **Clean Up**: Stop VM before next version
 
