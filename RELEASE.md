@@ -8,7 +8,7 @@ The words in capitals are defined in the glossary at the end.
 Run every command from the maintainer repository, or in practice from the practice seat where one stands, with its tree committed and pushed: each [hierophant](#Hierophant) command refuses an uncommitted tree, [essai](#Essai) also refuses an unpushed one, and each builds itself before it runs.
 Run the long commands inside a terminal multiplexer session, and keep a second pane open beside it for the lines you type.
 
-Some acts need your own hands: every console act, the two pushes into the [narthex](#Narthex) that [docimasy](#Docimasy) prints, every answer to a prompt, the two public pushes among them, launching the real confirmation introit, the private reading of the candidate at its pull request in the [narthex](#Narthex), and ruling each finding.
+Some acts need your own hands: every console act, every answer to a prompt, those to the four pushes among them, launching the real confirmation introit, the private reading of the candidate at its pull request in the [narthex](#Narthex), and ruling each finding.
 An agent working beside you may conduct the rest: the commands that prompt nothing, reading what they print against this procedure, drafting the prepared text for your word, committing findings memos, and in practice the confirmation introit.
 
 Every command conducts in the world its tabtarget names last: a door ending `.agora.sh` conducts the real ceremony in the [agora](#Agora), and one ending `.palaestra.sh` the practice ceremony in the [palaestra](#Palaestra), against a private stand-in for the public repository.
@@ -23,7 +23,7 @@ There is no default world, and the two never mix: each world has its own reposit
 ## <a id="Rules"></a>Rules
 
 - Only the staging push inside [ostend](#Ostend) cannot be undone. [Essai](#Essai), [docimasy](#Docimasy) and [harbinger](#Harbinger) never touch the public face, but once a [cachet](#Cachet) stands, run [essai](#Essai) again only when a finding forces a re-cut: a new [cohobation](#Cohobation) discards the [cachet](#Cachet) and the preview.
-- The tool makes the two public pushes itself, each from the [regulus](#Regulus) behind a yes-or-no prompt of its own, and answering `y` is your act. The two pushes into the private [narthex](#Narthex) it prints for you: leave its prompt waiting, type each line exactly in the second pane, and answer `y` only after the pushes have returned.
+- The tool makes every push of the reveal itself, the two into the private [narthex](#Narthex) and the two public ones, each from the [regulus](#Regulus) behind a yes-or-no prompt of its own that names the address and the refspec, and answering `y` is your act.
 - A finding means re-cut, never patch forward: repair on the maintainer tree, commit and push, and run a new [cohobation](#Cohobation).
 - The [regulus](#Regulus) the reveal shows is the one the dry [cohobation](#Cohobation) proved, never a fresh cut.
 - A [cachet](#Cachet) granted in the [palaestra](#Palaestra) never admits a showing in the [agora](#Agora), nor one granted in the [agora](#Agora) a showing in the [palaestra](#Palaestra); [ostend](#Ostend) refuses it and names both worlds.
@@ -152,7 +152,7 @@ Then run the four commands under their practice doors, reading each stop as the 
    Run from a practice seat, it also warns that the one-home corpus check stands down for want of a kraal register; a seat never stands beside one, and the warning costs the cohobation nothing.
 2. At the console, delete the stand-in's `POSTULANT_LOCAL` branch, as the reveal's preparation deletes the real one.
 3. Run `tt/rbvw-d.Docimasy.palaestra.sh`.
-   It gates the practice [narthex](#Narthex), confirms the [regulus](#Regulus) still matches the maintainer tree, and stops once, for the base and preview push lines into the practice [narthex](#Narthex): type them in the second pane in order, then answer `y`.
+   It gates the practice [narthex](#Narthex), confirms the [regulus](#Regulus) still matches the maintainer tree, and stops twice, for the base push and then the preview push into the practice [narthex](#Narthex): answer `y` to each and it makes the push, then confirms both by remote read.
    It asks for no sign-in and runs no `gauntlet`, hands off the private reading, and grants a practice [cachet](#Cachet).
    Take the reading as the reveal describes it: open the pull request in the practice [narthex](#Narthex), read its files and merge it, never deleting its branch.
 4. Run `tt/rbvw-o.Ostend.palaestra.sh`.
@@ -229,13 +229,15 @@ At the GitHub console, by hand:
 ### <a id="DocimasyAct"></a>Docimasy
 
 Run `tt/rbvw-d.Docimasy.agora.sh` in the multiplexer session, since its last hour runs unattended.
-It gates the [narthex](#Narthex), confirms the [regulus](#Regulus) still matches the maintainer tree, and then stops three times:
+It gates the [narthex](#Narthex), confirms the [regulus](#Regulus) still matches the maintainer tree, and then stops four times:
 
-1. It prints two push lines into the private [narthex](#Narthex), in this order: the base, public main's tip pushed as the main of the [narthex](#Narthex), which the pull request needs before it can be opened, and then the preview, the [regulus](#Regulus) pushed as `POSTULANT_LOCAL`.
-   Type both in the second pane in that order, then answer `y`; it verifies each by remote read and prints a line for each.
-2. It prints a sign-in URL and code to renew your session.
+1. It names the base push into the private [narthex](#Narthex): public main's tip pushed as the main of the [narthex](#Narthex), which the pull request needs before it can be opened.
+   Answer `y` and it makes the push.
+2. It names the preview push: the [regulus](#Regulus) pushed as `POSTULANT_LOCAL` into the [narthex](#Narthex).
+   Answer `y` and it makes the push, then verifies both by remote read and prints a line for each.
+3. It prints a sign-in URL and code to renew your session.
    Open the URL in a browser and enter the code before it times out; this is the fresh sign-in the unattended hour needs.
-3. It hands off the private reading, printing the compare and commit links, the console steps and the prepared text, and then asks whether to proceed with marshal zero and the `gauntlet`.
+4. It hands off the private reading, printing the compare and commit links, the console steps and the prepared text, and then asks whether to proceed with marshal zero and the `gauntlet`.
    Answer `y`; that answer is marshal zero's confirmation too, so it lists what it blanks and asks nothing more.
    Leave only once the `gauntlet` has begun: marshal zero blanks the regime and commits that, and the `gauntlet` runs for about an hour on two new cloud projects, committing regime changes as it goes.
 
@@ -287,7 +289,7 @@ If promotion is refused as a non-fast-forward, public main moved since the cut: 
 Ostend closes by pointing you to [harbinger](#Harbinger).
 
 <a id="FreshCloneRecipe"></a>[Ostend](#Ostend) makes both public pushes itself, from the [regulus](#Regulus) to the public repository's URL, each naming one explicit refspec and never forced, and the [regulus](#Regulus) keeps no remote and no upstream through both.
-No fresh clone is made for the promotion, and the only push lines you type in the reveal are the two into the [narthex](#Narthex).
+No fresh clone is made for the promotion, and you type no push line in the reveal.
 
 ### <a id="HarbingerAct"></a>Harbinger
 
@@ -333,7 +335,7 @@ Named for a herald's public proclamation.
 
 <a id="Hierophant"></a>**Hierophant**
 
-The veiled application that conducts the release ceremony through four commands; it checks everything, and of the pushes it makes only the two public ones, each on your answer.
+The veiled application that conducts the release ceremony through four commands; it checks everything, and makes the reveal's four pushes itself, each on your answer.
 
 <a id="Essai"></a>**Essai**
 

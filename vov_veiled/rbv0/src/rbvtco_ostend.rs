@@ -52,13 +52,13 @@ const ZRBVTCO_FORBIDDEN: [&str; 8] = [
     "--tags",
 ];
 
-struct zrbvtco_Scratch {
-    root: PathBuf,
-    global: PathBuf,
-    public: PathBuf,
-    regulus: PathBuf,
-    base: String,
-    tip: String,
+pub(crate) struct zrbvtco_Scratch {
+    pub(crate) root: PathBuf,
+    pub(crate) global: PathBuf,
+    pub(crate) public: PathBuf,
+    pub(crate) regulus: PathBuf,
+    pub(crate) base: String,
+    pub(crate) tip: String,
 }
 
 fn zrbvtco_git(dir: &Path, args: &[&str], global: &Path) -> String {
@@ -71,8 +71,8 @@ fn zrbvtco_str(p: &Path) -> String {
 
 /// A scratch root: a bare public base whose main holds one commit, and a
 /// regulus cloned from it carrying one commit more on its sole branch, its
-/// origin severed, as the cut leaves it.
-fn zrbvtco_scratch(tag: &str) -> zrbvtco_Scratch {
+/// origin severed, as the cut leaves it. Shared with docimasy's hurdles.
+pub(crate) fn zrbvtco_scratch(tag: &str) -> zrbvtco_Scratch {
     let nanos = std::time::SystemTime::now()
         .duration_since(std::time::UNIX_EPOCH)
         .expect("clock after the epoch")
