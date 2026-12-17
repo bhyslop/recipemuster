@@ -2862,33 +2862,6 @@ pub const RBVGEB_EXEDRA_POSSESSIVE_VERSAL: &str = rbvgeb_exedra_possessive_versa
 macro_rules! rbvgeb_exedra_possessive_lettrine { () => { "Exedra's" }; }
 pub(crate) use rbvgeb_exedra_possessive_lettrine;
 pub const RBVGEB_EXEDRA_POSSESSIVE_LETTRINE: &str = rbvgeb_exedra_possessive_lettrine!();
-macro_rules! rbvgeb_harbinger_base { () => { "harbinger" }; }
-pub(crate) use rbvgeb_harbinger_base;
-pub const RBVGEB_HARBINGER_BASE: &str = rbvgeb_harbinger_base!();
-macro_rules! rbvgeb_harbinger_base_versal { () => { "HARBINGER" }; }
-pub(crate) use rbvgeb_harbinger_base_versal;
-pub const RBVGEB_HARBINGER_BASE_VERSAL: &str = rbvgeb_harbinger_base_versal!();
-macro_rules! rbvgeb_harbinger_base_lettrine { () => { "Harbinger" }; }
-pub(crate) use rbvgeb_harbinger_base_lettrine;
-pub const RBVGEB_HARBINGER_BASE_LETTRINE: &str = rbvgeb_harbinger_base_lettrine!();
-macro_rules! rbvgeb_harbinger_plural { () => { "harbingers" }; }
-pub(crate) use rbvgeb_harbinger_plural;
-pub const RBVGEB_HARBINGER_PLURAL: &str = rbvgeb_harbinger_plural!();
-macro_rules! rbvgeb_harbinger_plural_versal { () => { "HARBINGERS" }; }
-pub(crate) use rbvgeb_harbinger_plural_versal;
-pub const RBVGEB_HARBINGER_PLURAL_VERSAL: &str = rbvgeb_harbinger_plural_versal!();
-macro_rules! rbvgeb_harbinger_plural_lettrine { () => { "Harbingers" }; }
-pub(crate) use rbvgeb_harbinger_plural_lettrine;
-pub const RBVGEB_HARBINGER_PLURAL_LETTRINE: &str = rbvgeb_harbinger_plural_lettrine!();
-macro_rules! rbvgeb_harbinger_possessive { () => { "harbinger's" }; }
-pub(crate) use rbvgeb_harbinger_possessive;
-pub const RBVGEB_HARBINGER_POSSESSIVE: &str = rbvgeb_harbinger_possessive!();
-macro_rules! rbvgeb_harbinger_possessive_versal { () => { "HARBINGER'S" }; }
-pub(crate) use rbvgeb_harbinger_possessive_versal;
-pub const RBVGEB_HARBINGER_POSSESSIVE_VERSAL: &str = rbvgeb_harbinger_possessive_versal!();
-macro_rules! rbvgeb_harbinger_possessive_lettrine { () => { "Harbinger's" }; }
-pub(crate) use rbvgeb_harbinger_possessive_lettrine;
-pub const RBVGEB_HARBINGER_POSSESSIVE_LETTRINE: &str = rbvgeb_harbinger_possessive_lettrine!();
 macro_rules! rbvgeb_hierophant_base { () => { "hierophant" }; }
 pub(crate) use rbvgeb_hierophant_base;
 pub const RBVGEB_HIEROPHANT_BASE: &str = rbvgeb_hierophant_base!();
@@ -3141,33 +3114,6 @@ pub const RBVGEB_SEPOSE_NOMINALIZATION_VERSAL: &str = rbvgeb_sepose_nominalizati
 macro_rules! rbvgeb_sepose_nominalization_lettrine { () => { "Seposition" }; }
 pub(crate) use rbvgeb_sepose_nominalization_lettrine;
 pub const RBVGEB_SEPOSE_NOMINALIZATION_LETTRINE: &str = rbvgeb_sepose_nominalization_lettrine!();
-macro_rules! rbvgeb_temenos_base { () => { "temenos" }; }
-pub(crate) use rbvgeb_temenos_base;
-pub const RBVGEB_TEMENOS_BASE: &str = rbvgeb_temenos_base!();
-macro_rules! rbvgeb_temenos_base_versal { () => { "TEMENOS" }; }
-pub(crate) use rbvgeb_temenos_base_versal;
-pub const RBVGEB_TEMENOS_BASE_VERSAL: &str = rbvgeb_temenos_base_versal!();
-macro_rules! rbvgeb_temenos_base_lettrine { () => { "Temenos" }; }
-pub(crate) use rbvgeb_temenos_base_lettrine;
-pub const RBVGEB_TEMENOS_BASE_LETTRINE: &str = rbvgeb_temenos_base_lettrine!();
-macro_rules! rbvgeb_temenos_plural { () => { "temene" }; }
-pub(crate) use rbvgeb_temenos_plural;
-pub const RBVGEB_TEMENOS_PLURAL: &str = rbvgeb_temenos_plural!();
-macro_rules! rbvgeb_temenos_plural_versal { () => { "TEMENE" }; }
-pub(crate) use rbvgeb_temenos_plural_versal;
-pub const RBVGEB_TEMENOS_PLURAL_VERSAL: &str = rbvgeb_temenos_plural_versal!();
-macro_rules! rbvgeb_temenos_plural_lettrine { () => { "Temene" }; }
-pub(crate) use rbvgeb_temenos_plural_lettrine;
-pub const RBVGEB_TEMENOS_PLURAL_LETTRINE: &str = rbvgeb_temenos_plural_lettrine!();
-macro_rules! rbvgeb_temenos_possessive { () => { "temenos's" }; }
-pub(crate) use rbvgeb_temenos_possessive;
-pub const RBVGEB_TEMENOS_POSSESSIVE: &str = rbvgeb_temenos_possessive!();
-macro_rules! rbvgeb_temenos_possessive_versal { () => { "TEMENOS'S" }; }
-pub(crate) use rbvgeb_temenos_possessive_versal;
-pub const RBVGEB_TEMENOS_POSSESSIVE_VERSAL: &str = rbvgeb_temenos_possessive_versal!();
-macro_rules! rbvgeb_temenos_possessive_lettrine { () => { "Temenos's" }; }
-pub(crate) use rbvgeb_temenos_possessive_lettrine;
-pub const RBVGEB_TEMENOS_POSSESSIVE_LETTRINE: &str = rbvgeb_temenos_possessive_lettrine!();
 macro_rules! rbvgeb_sortie_base { () => { "sortie" }; }
 pub(crate) use rbvgeb_sortie_base;
 pub const RBVGEB_SORTIE_BASE: &str = rbvgeb_sortie_base!();
@@ -3294,9 +3240,6 @@ pub const RBVGEB_RBLDV_PRESAGE_PEDIMENT: &str = rbvgeb_rbldv_presage_pediment!()
 macro_rules! rbvgeb_rblm_feign_pediment { () => { "rbw-MF" }; }
 pub(crate) use rbvgeb_rblm_feign_pediment;
 pub const RBVGEB_RBLM_FEIGN_PEDIMENT: &str = rbvgeb_rblm_feign_pediment!();
-macro_rules! rbvgeb_rblm_harbinger_pediment { () => { "rbw-MH" }; }
-pub(crate) use rbvgeb_rblm_harbinger_pediment;
-pub const RBVGEB_RBLM_HARBINGER_PEDIMENT: &str = rbvgeb_rblm_harbinger_pediment!();
 macro_rules! rbvgeb_rblm_voorloper_leftovers_pediment { () => { "rbw-vl" }; }
 pub(crate) use rbvgeb_rblm_voorloper_leftovers_pediment;
 pub const RBVGEB_RBLM_VOORLOPER_LEFTOVERS_PEDIMENT: &str = rbvgeb_rblm_voorloper_leftovers_pediment!();

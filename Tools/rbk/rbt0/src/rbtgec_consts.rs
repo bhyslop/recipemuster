@@ -82,7 +82,6 @@ pub const RBTGEC_WREST_HALLMARK_IMAGE: &str = "rbw-iwh";
 pub const RBTGEC_JETTISON_HALLMARK_IMAGE: &str = "rbw-iJh";
 pub const RBTGEC_MARSHAL_ZERO: &str = "rbw-MZ";
 pub const RBTGEC_MARSHAL_FEIGN: &str = "rbw-MF";
-pub const RBTGEC_MARSHAL_HARBINGER: &str = "rbw-MH";
 pub const RBTGEC_LIST_NAMEPLATES: &str = "rbw-rnl";
 pub const RBTGEC_SURVEY_NAMEPLATES: &str = "rbw-ni";
 pub const RBTGEC_AUDIT_NAMEPLATES: &str = "rbw-nv";

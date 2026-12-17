@@ -95,12 +95,6 @@ pub const RBVCEM_ROWS: &[(&str, rbvcem_Disposition)] = &[
     // sibling agent texts beside it ship.
     ("Tools/buk/buai0/buais_oikoumene.md", Withhold),
     ("Tools/rbk/", Ship),
-    // The remaining release-rig verb module in the shipped kit tree. The bash
-    // harbinger stands until the hierophant earns its retirement through real
-    // service; it is withheld from every regulus meanwhile. (Its former
-    // siblings — the bash perambulation and expede — died with the cut
-    // absorption: the crate you are reading is their one home now.)
-    ("Tools/rbk/rbl0/rblm_harbinger.sh", Withhold),
     // THE WITHHELD KITS. Whole trees: the operator's own tooling, or projects
     // that share the repo but not the delivery. None is uniform by accident —
     // each is a tree the consumer has no seat for.

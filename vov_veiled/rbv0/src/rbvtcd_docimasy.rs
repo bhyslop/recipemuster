@@ -14,19 +14,43 @@
 // none of them. Every printed command splits into lines of at most 72
 // characters that the shell reads back as the command unsplit. The expected
 // lines are the procedure's own, spelled here as the independent oracle.
+//
+// Docimasy's two pushes into the narthex (RBSHD step 3): in both worlds each
+// goes from the regulus to the bundle's narthex URL alone, never its base URL,
+// naming one refspec and no flag. Run over a scratch bare narthex and a
+// severed candidate, ostend's scratch, each push is made on yes and not made
+// on any other answer, the scratch base receives nothing, and the candidate
+// keeps no remote and no upstream. Every git call the hurdle makes runs with a
+// scratch global, no system config and the file protocol alone.
 
-use std::path::Path;
+use std::path::{
+    Path,
+    PathBuf, //
+};
 
 use crate::rbvccd_docimasy::{
+    zrbvccd_base_refspec,
     zrbvccd_narthex_fresh,
-    zrbvccd_narthex_refusal, //
+    zrbvccd_narthex_refusal,
+    zrbvccd_preview_refspec,
+    zrbvccd_prompted_push,
+    zrbvccd_push_args, //
 };
 use crate::rbvcel_log::{
     rbvcel_command_block,
     RBVCEL_COMMAND_WIDTH, //
 };
-use crate::rbvcew_world::rbvcew_World;
+use crate::rbvcew_world::{
+    rbvcew_Bundle,
+    rbvcew_World,
+    RBVCEW_AGORA,
+    RBVCEW_PALAESTRA, //
+};
 use crate::rbvcex_expede::RBVCEX_REGULUS_BRANCH;
+use crate::rbvtco_ostend::{
+    zrbvtco_Scratch,
+    zrbvtco_scratch, //
+};
 
 /// The practice narthex, as the console shows it.
 const ZRBVTCD_NARTHEX_SLUG: &str = "bhyslop/recipebottle-picadero-practice";
@@ -357,4 +381,195 @@ fn rbvtcd_practice_refusal_prints_the_narthex_steps_and_agora_does_not() {
         practice.starts_with(&agora),
         "the practice refusal does not open on the real world's text", //
     );
+}
+
+/// The flags a push of the ceremony never carries.
+const ZRBVTCD_FORBIDDEN: [&str; 8] = [
+    "-f",
+    "--force",
+    "--force-with-lease",
+    "-u",
+    "--set-upstream",
+    "--all",
+    "--mirror",
+    "--tags",
+];
+
+/// The answers that are no: a decline, an empty line, closed input, and words
+/// that only begin like a yes.
+const ZRBVTCD_NO_ANSWERS: [&str; 6] = ["n\n", "no\n", "\n", "", "yep\n", "y es\n"];
+
+fn zrbvtcd_git(dir: &Path, args: &[&str], global: &Path) -> String {
+    crate::rbvtce_essai::zrbvtce_git(dir, args, global)
+}
+
+/// Every ref a repository holds, one `sha name` line each.
+fn zrbvtcd_refs(repo: &Path, global: &Path) -> String {
+    zrbvtcd_git(
+        repo,
+        &["for-each-ref", "--format=%(objectname) %(refname)"],
+        global,
+    )
+}
+
+/// Ostend's scratch with an empty bare narthex beside it, and a bundle whose
+/// narthex URL is that narthex and whose base URL is the scratch public base,
+/// the practice bundle's other fields kept. Leaked, since a bundle holds
+/// static addresses.
+fn zrbvtcd_scratch(tag: &str) -> (zrbvtco_Scratch, PathBuf, &'static rbvcew_Bundle) {
+    let s = zrbvtco_scratch(tag);
+    let narthex = s.root.join("antechamber.git");
+    let path = narthex.to_str().expect("scratch path is UTF-8").to_string();
+    zrbvtcd_git(&s.root, &["init", "-q", "--bare", &path], &s.global);
+    let public = s
+        .public
+        .to_str()
+        .expect("scratch path is UTF-8")
+        .to_string();
+    let bundle: &'static rbvcew_Bundle = Box::leak(Box::new(rbvcew_Bundle {
+        narthex_url: Box::leak(path.into_boxed_str()),
+        base_url: Box::leak(public.into_boxed_str()),
+        ..RBVCEW_PALAESTRA
+    }));
+    (s, narthex, bundle)
+}
+
+/// The candidate keeps no remote and no branch config, so no upstream.
+fn zrbvtcd_assert_severed(s: &zrbvtco_Scratch) {
+    assert_eq!(zrbvtcd_git(&s.regulus, &["remote"], &s.global), "");
+    let config = zrbvtcd_git(&s.regulus, &["config", "--local", "--list"], &s.global);
+    assert!(
+        !config.lines().any(|l| l.starts_with("branch.")),
+        "the candidate carries branch config: {}",
+        config, //
+    );
+}
+
+/// In both worlds each push into the narthex names the regulus, the bundle's
+/// narthex URL alone and one refspec, never its base URL, and no flag a
+/// force, an upstream or a fan-out would need.
+#[test]
+fn rbvtcd_narthex_pushes_name_the_narthex_url_and_one_refspec_in_both_worlds() {
+    let base = format!(
+        "{}:refs/heads/main",
+        ZRBVTCD_BASE, //
+    );
+    let preview = format!(
+        "{}:{}",
+        RBVCEX_REGULUS_BRANCH,
+        RBVCEX_REGULUS_BRANCH, //
+    );
+    assert_eq!(zrbvccd_base_refspec(ZRBVTCD_BASE), base);
+    assert_eq!(zrbvccd_preview_refspec(), preview);
+    for bundle in [&RBVCEW_AGORA, &RBVCEW_PALAESTRA] {
+        assert_ne!(bundle.narthex_url, bundle.base_url);
+        for refspec in [&base, &preview] {
+            let args = zrbvccd_push_args("/r", bundle, refspec);
+            assert_eq!(
+                args,
+                vec!["-C", "/r", "push", bundle.narthex_url, refspec.as_str()],
+            );
+            assert!(
+                !args.iter().any(|a| a == bundle.base_url),
+                "a private push names the base URL",
+            );
+            for flag in ZRBVTCD_FORBIDDEN {
+                assert!(!args.iter().any(|a| a == flag), "a push carries {}", flag);
+            }
+        }
+    }
+}
+
+/// On yes each push is made: the narthex's main stands at the base and its
+/// regulus branch at the tip, nothing else, the scratch base receives
+/// nothing, and the candidate keeps no remote and no upstream.
+#[test]
+fn rbvtcd_narthex_pushes_made_on_yes() {
+    let (s, narthex, bundle) = zrbvtcd_scratch("docimasy_yes");
+    let public_before = zrbvtcd_refs(&s.public, &s.global);
+    let branch_ref = format!(
+        "refs/heads/{}",
+        RBVCEX_REGULUS_BRANCH, //
+    );
+
+    assert_eq!(
+        zrbvccd_prompted_push(
+            &s.regulus,
+            bundle,
+            &zrbvccd_base_refspec(&s.base),
+            "base",
+            &s.root,
+            &mut "y\n".as_bytes(),
+        ),
+        Some(0),
+    );
+    assert_eq!(
+        zrbvtcd_git(&narthex, &["rev-parse", "refs/heads/main"], &s.global),
+        s.base,
+    );
+    assert_eq!(
+        zrbvccd_prompted_push(
+            &s.regulus,
+            bundle,
+            &zrbvccd_preview_refspec(),
+            "preview",
+            &s.root,
+            &mut " YES \n".as_bytes(),
+        ),
+        Some(0),
+    );
+    assert_eq!(
+        zrbvtcd_refs(&narthex, &s.global),
+        format!(
+            "{} {}\n{} refs/heads/main",
+            s.tip,
+            branch_ref,
+            s.base, //
+        ),
+    );
+    assert_eq!(
+        zrbvtcd_refs(&s.public, &s.global),
+        public_before,
+        "the scratch base received a push",
+    );
+    zrbvtcd_assert_severed(&s);
+    std::fs::remove_dir_all(&s.root).expect("scratch root must be removable");
+}
+
+/// On any answer but yes neither push is made: the narthex stays empty, the
+/// scratch base receives nothing, and the candidate keeps no remote and no
+/// upstream.
+#[test]
+fn rbvtcd_narthex_pushes_not_made_on_no() {
+    let (s, narthex, bundle) = zrbvtcd_scratch("docimasy_no");
+    let public_before = zrbvtcd_refs(&s.public, &s.global);
+    for answer in ZRBVTCD_NO_ANSWERS {
+        for (refspec, what) in [
+            (zrbvccd_base_refspec(&s.base), "base"),
+            (zrbvccd_preview_refspec(), "preview"),
+        ] {
+            assert_eq!(
+                zrbvccd_prompted_push(
+                    &s.regulus,
+                    bundle,
+                    &refspec,
+                    what,
+                    &s.root,
+                    &mut answer.as_bytes(),
+                ),
+                None,
+                "the {} push was made on {:?}",
+                what,
+                answer, //
+            );
+        }
+    }
+    assert_eq!(zrbvtcd_refs(&narthex, &s.global), "");
+    assert_eq!(
+        zrbvtcd_refs(&s.public, &s.global),
+        public_before,
+        "the scratch base received a push",
+    );
+    zrbvtcd_assert_severed(&s);
+    std::fs::remove_dir_all(&s.root).expect("scratch root must be removable");
 }

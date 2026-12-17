@@ -14,7 +14,7 @@
 # workbench (rbvw_workbench.sh) via its own zipper (rbvz_zipper.sh) — never the
 # shipped rbw workbench, so no shipped manifest references the veiled crate.
 #
-# The four ceremony commands each conduct in the world their tabtarget's
+# The three ceremony commands each conduct in the world their tabtarget's
 # imprint names (BUZ_FOLIO, the imprint channel). The folio is handed to the
 # binary as it stands, empty included, with any trailing argument behind it:
 # the binary alone judges the world and refuses a missing, unknown or extra
@@ -96,7 +96,7 @@ rbve_build() {
 }
 
 rbve_essai() {
-  buc_doc_brief "Essai — the reversible repair cohobation (gate, cut, prove, temenos; zero remote acts); takes the absolute path of the prepared text, the candidate's commit message"
+  buc_doc_brief "Essai — the reversible repair cohobation (gate, cut, prove; zero remote acts); takes the absolute path of the prepared text, the candidate's commit message"
   buc_doc_shown || return 0
 
   zrbve_heel
@@ -120,15 +120,6 @@ rbve_ostend() {
   zrbve_heel
   buc_step "Conducting ostend"
   "${z_rbve_binary}" ostend "${BUZ_FOLIO:-}" "$@"
-}
-
-rbve_harbinger() {
-  buc_doc_brief "Harbinger — the introit against promoted public main (zero remote acts)"
-  buc_doc_shown || return 0
-
-  zrbve_heel
-  buc_step "Conducting harbinger"
-  "${z_rbve_binary}" harbinger "${BUZ_FOLIO:-}" "$@"
 }
 
 # Stands up a practice seat beneath an absolute practice home: a clone of the tree it runs in, the settings file and the empty secrets directory that clone needs, and its kennel built; it contacts no remote and refuses a home where a seat already stands.

@@ -23,8 +23,7 @@ use crate::rbvcer_run;
 // spellings declared in the cosmology's cadaster; none is spelled here.
 
 /// The clone subdir the cut creates beneath its target dir (rbvcex_expede
-/// builds there; the cohobation and the temenos stage find what it built through this
-/// one name).
+/// builds there; the cohobation finds what it built through this one name).
 pub const RBVCEP_REGULUS_SUBDIR: &str = "regulus";
 
 /// The identity-free station tree the regulus gets, a sibling of the clone
@@ -92,7 +91,7 @@ pub fn rbvcep_parent(top: &Path) -> PathBuf {
 }
 
 /// Sepose a directory: dispose of it by RENAME to a timestamped sibling — never
-/// a delete (RBSHE step 3, the dispose-by-rename discipline the temenos proves).
+/// a delete (RBSHE step 3, the dispose-by-rename discipline of the sepose).
 /// Absent target is a no-op. The caller asserts the target's identity (fixed
 /// basename, not the repo root) before calling; this only refuses to clobber an
 /// existing seposed sibling. Returns whether anything was seposed.

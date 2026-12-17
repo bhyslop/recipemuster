@@ -13,7 +13,9 @@
 // steps name the practice bundle's repositories whatever the reads were taken
 // over, so the expected lines are the procedure's own, spelled here as the
 // independent oracle, each printed command read back unsplit and every line
-// of it no wider than the width. The scratch stands under the crate's own ignored build
+// of it no wider than the width. And the cut's judgment of a staged change
+// against the base, read over a scratch repository and judged against the
+// refusal's words spelled here. The scratch stands under the crate's own ignored build
 // directory; every git call runs with a scratch global, no system config and
 // the file protocol alone, set per command and never on the process.
 
@@ -35,6 +37,10 @@ use crate::rbvcew_world::{
 };
 use crate::rbvcex_expede::rbvcex_text_verdict;
 use crate::rbvcex_expede::RBVCEX_REGULUS_BRANCH;
+use crate::rbvcex_expede::{
+    zrbvcex_staged_reads,
+    zrbvcex_staged_verdict, //
+};
 use crate::rbvtcd_docimasy::{
     zrbvtcd_assert_console_lines,
     zrbvtcd_assert_narrow,
@@ -502,4 +508,69 @@ fn rbvtce_essai_elects_the_world_then_the_text() {
             refusal, //
         );
     }
+}
+
+/// The cut's own refusal where the candidate carries nothing, spelled here as
+/// the independent oracle.
+const ZRBVTCE_NO_CHANGE: &str = "the candidate carries no change against the base";
+
+/// A scratch root under the crate's build directory, holding a scratch global
+/// and one working repository on main with nothing in it.
+fn zrbvtce_staged_scratch(tag: &str) -> (PathBuf, PathBuf, PathBuf) {
+    let nanos = std::time::SystemTime::now()
+        .duration_since(std::time::UNIX_EPOCH)
+        .expect("clock after the epoch")
+        .as_nanos();
+    let root = Path::new(env!("CARGO_MANIFEST_DIR"))
+        .join("target")
+        .join(format!(
+            "rbvtce_staged_{}_{}_{}",
+            tag,
+            std::process::id(),
+            nanos, //
+        ));
+    let repo = root.join("repo");
+    std::fs::create_dir_all(&repo).expect("scratch repository must be creatable");
+    let global = root.join("global.gitconfig");
+    std::fs::write(
+        &global,
+        "[user]\n\tname = rbvtce\n\temail = rbvtce@example.invalid\n[init]\n\tdefaultBranch = main\n",
+    )
+    .expect("scratch global must be writable");
+    zrbvtce_git(&repo, &["init", "-q", "-b", "main"], &global);
+    (root, repo, global)
+}
+
+/// The staged reading over the scratch repository, judged.
+fn zrbvtce_staged(root: &Path, repo: &Path) -> Result<(), String> {
+    zrbvcex_staged_verdict(&zrbvcex_staged_reads(&zrbvtce_str(repo), root))
+}
+
+/// A candidate equal to its base refuses in the plain words ahead of the
+/// commit; a staged change atop a commit passes, and so does a staged file
+/// on an empty base, the unborn branch.
+#[test]
+fn rbvtce_cut_refuses_a_candidate_with_no_change() {
+    let (root, repo, global) = zrbvtce_staged_scratch("based");
+    std::fs::write(repo.join("README.md"), "first\n").expect("scratch file must be writable");
+    zrbvtce_git(&repo, &["add", "README.md"], &global);
+    zrbvtce_git(&repo, &["commit", "-q", "-m", "first"], &global);
+    zrbvtce_git(&repo, &["add", "--all"], &global);
+    let refusal = zrbvtce_staged(&root, &repo).expect_err("nothing staged must refuse");
+    assert!(
+        refusal.contains(ZRBVTCE_NO_CHANGE),
+        "the refusal lacks '{}': {}",
+        ZRBVTCE_NO_CHANGE,
+        refusal, //
+    );
+    std::fs::write(repo.join("README.md"), "second\n").expect("scratch file must be writable");
+    zrbvtce_git(&repo, &["add", "--all"], &global);
+    assert_eq!(zrbvtce_staged(&root, &repo), Ok(()));
+    std::fs::remove_dir_all(&root).expect("scratch root must be removable");
+
+    let (root, repo, global) = zrbvtce_staged_scratch("unborn");
+    std::fs::write(repo.join("README.md"), "first\n").expect("scratch file must be writable");
+    zrbvtce_git(&repo, &["add", "--all"], &global);
+    assert_eq!(zrbvtce_staged(&root, &repo), Ok(()));
+    std::fs::remove_dir_all(&root).expect("scratch root must be removable");
 }
