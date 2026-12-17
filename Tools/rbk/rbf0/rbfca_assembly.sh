@@ -80,6 +80,14 @@ zrbfca_assemble_about_steps() {
   test -n "${z_output_file}" || buc_die_now "zrbfca_assemble_about_steps: output_file required"
   test -n "${z_temp_prefix}" || buc_die_now "zrbfca_assemble_about_steps: temp_prefix required"
 
+  # Every tool ref this assembly bakes must be resolved: an empty one would
+  # hand a step no image.
+  local -r z_about_unresolved="tool image ref stands empty — resolve the reliquary's tool images before assembling about steps"
+  test -n "${z_rbfc_tool_gcloud}"   || buc_die_now "zrbfca_assemble_about_steps: the gcloud ${z_about_unresolved}"
+  test -n "${z_rbfc_tool_docker}"   || buc_die_now "zrbfca_assemble_about_steps: the docker ${z_about_unresolved}"
+  test -n "${z_rbfc_tool_syft}"     || buc_die_now "zrbfca_assemble_about_steps: the syft ${z_about_unresolved}"
+  test -n "${z_rbfc_tool_buildkit}" || buc_die_now "zrbfca_assemble_about_steps: the buildkit ${z_about_unresolved}"
+
   # Step definitions: script|builder|entrypoint|id
   # Delimiter is | because image refs contain colons (sha256 digests)
   local -r z_about_step_defs=(
