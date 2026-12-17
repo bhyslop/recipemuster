@@ -174,7 +174,7 @@ rblm_zero() {
   test "${z_any_np}" = "1" || buh_line "    (no nameplates found)"
   buh_e
   buh_line "  Vessel regime fields BLANKED (depot-scoped, stale after depot change):"
-  buh_line "    RBRV_RELIQUARY, RBRV_IMAGE_*_ANCHOR in all rbrv.env"
+  buh_line "    RBRV_RELIQUARY, RBRV_IMAGE_*_ANCHOR, RBRV_GRAFT_IMAGE in all rbrv.env"
   local z_vr_preview=""
   local z_any_vr=0
   for z_vr_preview in "${z_vessel_dir}"/*/"${RBCC_rbrv_file}"; do
@@ -233,8 +233,8 @@ rblm_zero() {
 # outside the tree, counting each fixed field it meets, and record one
 # "temp<TAB>target" line per file in MANIFEST. A fixed field never found dies
 # here, before any file is replaced, so a line the patterns miss can never pass
-# through into a commit that reads complete. The image-anchor family takes no
-# count. Nothing in the tree is written: the caller replaces, or compares.
+# through into a commit that reads complete. The image-anchor family and the
+# graft image take no count. Nothing in the tree is written: the caller replaces, or compares.
 zrblm_zero_rewrite() {
   local -r z_vessel_dir="${1:-}"
   local -r z_manifest="${2:-}"
@@ -324,7 +324,10 @@ zrblm_zero_rewrite() {
   # Blank depot-scoped fields in all vessel regime files.
   # RBRV_RELIQUARY references a reliquary-kind Lode in the prior depot's GAR.
   # RBRV_IMAGE_*_ANCHOR references bole Lodes in the prior depot's GAR.
-  # Both become stale after depot change — onboarding requires conclave + ensconce.
+  # RBRV_GRAFT_IMAGE references a graft vessel's image in the prior depot's GAR.
+  # All become stale after depot change — onboarding requires conclave + ensconce,
+  # and a graft vessel a fresh graft. Only the reliquary is counted: the anchors
+  # and the graft image stand only on the vessels that carry them.
   local z_vr=""
   local z_vr_tmp=""
   local z_vr_index=0
@@ -338,6 +341,7 @@ zrblm_zero_rewrite() {
       case "${z_line}" in
         RBRV_RELIQUARY=*)       z_out="RBRV_RELIQUARY="                  ;;
         RBRV_IMAGE_*_ANCHOR=*)  z_out="${z_line%%=*}="; z_counted=0      ;;
+        RBRV_GRAFT_IMAGE=*)     z_out="RBRV_GRAFT_IMAGE="; z_counted=0   ;;
         *)                      z_out="${z_line}"; z_counted=0           ;;
       esac
       test "${z_counted}" = "0" || z_found="${z_found} ${z_line%%=*}"

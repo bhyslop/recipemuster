@@ -2271,6 +2271,11 @@ fn rbtchf_rt_lapse_advisory(dir: &Path) -> rbtcee_Verdict {
     }
 }
 
+/// Retry-line fragments, delay then budget. Mirror: rbau_auth.sh
+/// `rbau_don_capture` retry buc_warn — same literals.
+const RBTCHF_RT_DON_RETRY_IN: &str = "retrying in ";
+const RBTCHF_RT_DON_RETRY_BUDGET: &str = "s, giving up after ";
+
 // RBr_3f4.
 fn rbtchf_rt_don_recovery(dir: &Path) -> rbtcee_Verdict {
     let root = match std::env::current_dir() {
@@ -2279,8 +2284,12 @@ fn rbtchf_rt_don_recovery(dir: &Path) -> rbtcee_Verdict {
     };
     let dir_p = rbtcep_native_to_posix(dir);
     let rbk_p = rbtcep_native_to_posix(&root.join(RBTCHF_RBK_ROOT));
-    let script = format!("set -euo pipefail\nmock_root='{dir_p}'\nmock_rbk='{rbk_p}'\n",)
-        + r#"
+    let script = format!(
+        "set -euo pipefail\nmock_root='{dir_p}'\nmock_rbk='{rbk_p}'\n\
+         mock_retry_in='{retry_in}'\nmock_retry_budget='{retry_budget}'\n",
+        retry_in = RBTCHF_RT_DON_RETRY_IN,
+        retry_budget = RBTCHF_RT_DON_RETRY_BUDGET, //
+    ) + r#"
 source "${mock_rbk}/rba0/rbau_auth.sh"
 source "${mock_rbk}/rbg0/rbgc_constants.sh"
 zrbgc_kindle
@@ -2376,7 +2385,8 @@ for mock_case in success recover returning permanent unauthorized throttled serv
       test "${mock_first}" = mock-mantle-secret || exit 90
     fi
     mock_status=0
-    mock_result=$(rbau_don_capture "${mock_identity}") || mock_status=$?
+    mock_result=$(rbau_don_capture "${mock_identity}" 2>"${mock_dir}/stderr") || mock_status=$?
+    cat "${mock_dir}/stderr" >&2
     test "${mock_status}" -eq "${mock_expected}" || {
       printf 'case %s: status %s expected %s\n' "${mock_case}" "${mock_status}" "${mock_expected}" >&2
       exit 90
@@ -2398,6 +2408,16 @@ for mock_case in success recover returning permanent unauthorized throttled serv
         test "$(<"${mock_dir}/sleeps")" = "${mock_expected_sleeps}" || exit 94
         test "$(<"${mock_dir}/reads")" -eq "${mock_requests}" || exit 95 ;;
       *) test ! -s "${mock_dir}/sleeps" || exit 94 ;;
+    esac
+    case "${mock_case}" in
+      recover|permanent)
+        test -s "${mock_dir}/sleeps" || exit 89
+        while IFS= read -r mock_d; do
+          grep -F -q -- "${mock_retry_in}${mock_d}${mock_retry_budget}${RBGC_PROPAGATION_DEADLINE_SEC}s" "${mock_dir}/stderr" || {
+            printf 'case %s: stderr carries no retry line naming %ss and the %ss budget\n' "${mock_case}" "${mock_d}" "${RBGC_PROPAGATION_DEADLINE_SEC}" >&2
+            exit 88
+          }
+        done < "${mock_dir}/sleeps" ;;
     esac
     if test "${mock_case}" = request_time; then
       grep -E 'attempt 1 at [3-9]s' "${mock_dir}/diagnostics" || exit 97
@@ -2440,6 +2460,14 @@ const RBTCHF_RT_DON_BREVET: &str = concat!(
     crate::rbtgeb_breviary::rbtgeb_citizen_brevet_base!(),
     " you (rbw-pB)", //
 );
+/// Governor admission fragment, the advice that sends no one refused the
+/// governor mantle to a door that dons it. Mirror: rbau_auth.sh
+/// `rbau_don_die` governor advice — same literals.
+const RBTCHF_RT_DON_GOVERNOR_BREVET: &str = concat!(
+    "another governor must ",
+    crate::rbtgeb_breviary::rbtgeb_citizen_brevet_base!(),
+    " you (rbw-pB)", //
+);
 /// Runway fragment. Mirror: rbau_auth.sh `rbau_don_die` runway buc_reject.
 const RBTCHF_RT_DON_NOVATE: &str = concat!(
     crate::rbtgeb_breviary::rbtgeb_sederunt_novate_base!(),
@@ -2471,29 +2499,49 @@ fn rbtchf_rt_don_refusal_words(dir: &Path) -> rbtcee_Verdict {
         RBTCHF_RT_DON_TRANSCRIPT, //
     );
 
-    // (label, status handed, exit expected, fragments the words must carry)
+    // (label, mantle variable, status handed, exit expected, fragments the
+    // words must carry, fragments they must not)
     let transcript_fragment = format!(
         "{}{}",
         RBTCHF_RT_DON_CAUSE,
         transcript, //
     );
-    let statuses: [(&str, i32, i32, Vec<&str>); 3] = [
+    let statuses: [(&str, &str, i32, i32, Vec<&str>, Vec<&str>); 4] = [
         (
             "admission",
+            "RBCC_mantle_director",
             RBTGEB_ADMISSION_DENTIL,
             RBTGEB_ADMISSION_DENTIL,
             vec![RBTCHF_RT_DON_SETTLING, RBTCHF_RT_DON_BREVET],
+            vec![],
+        ),
+        (
+            "admission-governor",
+            "RBCC_mantle_governor",
+            RBTGEB_ADMISSION_DENTIL,
+            RBTGEB_ADMISSION_DENTIL,
+            vec![RBTCHF_RT_DON_SETTLING, RBTCHF_RT_DON_GOVERNOR_BREVET],
+            vec![crate::rbtgeb_breviary::RBTGEB_TERRIER_REHEARSE_PEDIMENT],
         ),
         (
             "runway",
+            "RBCC_mantle_director",
             RBTGEB_RUNWAY_DENTIL,
             RBTGEB_RUNWAY_DENTIL,
             vec![RBTCHF_RT_DON_NOVATE],
+            vec![],
         ),
-        ("plain", 1, 1, vec![transcript_fragment.as_str()]),
+        (
+            "plain",
+            "RBCC_mantle_director",
+            1,
+            1,
+            vec![transcript_fragment.as_str()],
+            vec![],
+        ),
     ];
 
-    for (label, status, expected, fragments) in statuses.iter() {
+    for (label, mantle_var, status, expected, fragments, forbidden) in statuses.iter() {
         let script = format!(
             "set -euo pipefail\n\
              BURD_TEMP_DIR='{dir_p}'\n\
@@ -2532,7 +2580,7 @@ fn rbtchf_rt_don_refusal_words(dir: &Path) -> rbtcee_Verdict {
              source \"${{RBCC_rbrw_file}}\"\n\
              zrbrf_kindle\n\
              zrbrw_kindle\n\
-             (exit {status}) || rbau_don_die \"${{RBCC_mantle_director}}\"\n",
+             (exit {status}) || rbau_don_die \"${{{mantle_var}}}\"\n",
             moorings = crate::rbtgec_consts::RBTGEC_MOORINGS_DIR, //
         );
         let trace = format!(
@@ -2560,6 +2608,17 @@ fn rbtchf_rt_don_refusal_words(dir: &Path) -> rbtcee_Verdict {
                     if !said.contains(fragment) {
                         return rbtcee_Verdict::Fail(format!(
                             "rt-mantle-refusal: status {} ({}) printed no '{}':\n{}",
+                            status,
+                            label,
+                            fragment,
+                            said, //
+                        ));
+                    }
+                }
+                for fragment in forbidden.iter() {
+                    if said.contains(fragment) {
+                        return rbtcee_Verdict::Fail(format!(
+                            "rt-mantle-refusal: status {} ({}) printed '{}', a door wearing the very mantle refused:\n{}",
                             status,
                             label,
                             fragment,
@@ -2895,6 +2954,139 @@ fn rbtchf_bx_builder_named(dir: &Path) -> rbtcee_Verdict {
     match readings {
         Ok(()) => rbtcee_Verdict::Pass,
         Err(e) => rbtcee_Verdict::Fail(e),
+    }
+}
+
+// About assembly refuses unresolved tool refs. The about steps bake the
+// reliquary's tool refs into their scripts and builders, and a caller that
+// assembles before resolving would hand a step no image, so the assembly
+// refuses an empty ref at use. Arm one assembles with nothing resolved and
+// expects the refusal; arm two, the control, resolves from a fixed touchmark
+// first and expects the assembly to finish. It kindles as the vacant-reliquary
+// case does, adding the layout module the resolve composes refs from; no door
+// is launched and nothing is submitted.
+
+/// The tabtarget directory the zipper resolves a colophon's door in. Mirror:
+/// burc.env BURC_TABTARGET_DIR — same literal.
+const RBTCHF_AB_TABTARGET_DIR: &str = "tt";
+/// A fixed reliquary touchmark; the resolve composes refs from it and checks
+/// nothing in the registry.
+const RBTCHF_AB_TOUCHMARK: &str = "r260101000000";
+/// Words of the refusal. Mirror: rbfca_assembly.sh
+/// `zrbfca_assemble_about_steps` — same literal.
+const RBTCHF_AB_REFUSAL_FRAGMENT: &str = "tool image ref stands empty";
+
+/// The kindle both arms share, then the arm's own lines.
+fn rbtchf_ab_script(root: &Path, dir: &Path, arm: &str) -> String {
+    let dir_p = rbtcep_native_to_posix(dir);
+    let buc_p = rbtcep_native_to_posix(&root.join(RBTCHF_BUC_COMMAND));
+    let buym_p = rbtcep_native_to_posix(&root.join(RBTCHF_BUYM_YELP));
+    let bubc_p = rbtcep_native_to_posix(&root.join(RBTCHF_BUBC_CONSTANTS));
+    let buv_p = rbtcep_native_to_posix(&root.join(RBTCHF_BUV_VALIDATION));
+    let burd_p = rbtcep_native_to_posix(&root.join(RBTCHF_BURD_REGIME));
+    let buz_p = rbtcep_native_to_posix(&root.join(RBTCHF_BUZ_ZIPPER));
+    let rbk_p = rbtcep_native_to_posix(&root.join(RBTCHF_RBK_ROOT));
+    format!(
+        "set -euo pipefail\n\
+         BURD_TEMP_DIR='{dir_p}'\n\
+         BURD_OUTPUT_DIR='{dir_p}'\n\
+         BURD_MOORINGS_DIR='{moorings}'\n\
+         BURD_TABTARGET_DIR='{tt}'\n\
+         source '{buc_p}'\n\
+         source '{buym_p}'\n\
+         source '{bubc_p}'\n\
+         source '{buv_p}'\n\
+         source '{burd_p}'\n\
+         source '{rbk_p}/rbc0/rbcc_constants.sh'\n\
+         source '{rbk_p}/rbg0/rbgc_constants.sh'\n\
+         source '{rbk_p}/rbg0/rbgl_layout.sh'\n\
+         source '{rbk_p}/rbg0/rbgd_depot.sh'\n\
+         source '{rbk_p}/rbr0/rbrr_regime.sh'\n\
+         source '{rbk_p}/rbr0/rbrd_regime.sh'\n\
+         source '{rbk_p}/rbd0/rbdc_derived.sh'\n\
+         source '{rbk_p}/rbf0/rbfc0_core.sh'\n\
+         source '{buz_p}'\n\
+         source '{rbk_p}/rbz0/rbz_zipper.sh'\n\
+         zbuv_kindle\n\
+         zburd_kindle\n\
+         source \"${{PWD}}/{moorings}/rbrr.env\"\n\
+         source \"${{PWD}}/{moorings}/rbrd.env\"\n\
+         zrbcc_kindle\n\
+         zrbrr_kindle\n\
+         zrbrd_kindle\n\
+         zrbdc_kindle\n\
+         zrbgc_kindle\n\
+         zrbgl_kindle\n\
+         zrbgd_kindle\n\
+         zrbfc0_kindle\n\
+         zbuz_kindle\n\
+         zrbz_kindle\n\
+         {arm}\
+         zrbfca_assemble_about_steps \"${{BURD_TEMP_DIR}}/ab-steps.json\" \"${{BURD_TEMP_DIR}}/ab-\"\n",
+        moorings = crate::rbtgec_consts::RBTGEC_MOORINGS_DIR,
+        tt = RBTCHF_AB_TABTARGET_DIR, //
+    )
+}
+
+fn rbtchf_ab_unresolved_tools_refusal(dir: &Path) -> rbtcee_Verdict {
+    let root = match std::env::current_dir() {
+        Ok(r) => r,
+        Err(e) => {
+            return rbtcee_Verdict::Fail(format!(
+                "cannot get cwd: {}",
+                e, //
+            ));
+        }
+    };
+
+    let bare = rbtchf_ab_script(&root, dir, "");
+    match rbtchf_run_bash(&root, &bare, dir, "ab-unresolved") {
+        Ok((code, stdout, stderr)) => {
+            let said = format!(
+                "{}{}",
+                stderr,
+                stdout, //
+            );
+            if code == 0 {
+                return rbtcee_Verdict::Fail(format!(
+                    "ab-unresolved: expected the about assembly to refuse unresolved tool refs, got exit 0:\n{}",
+                    said, //
+                ));
+            }
+            if !said.contains(RBTCHF_AB_REFUSAL_FRAGMENT) {
+                return rbtcee_Verdict::Fail(format!(
+                    "ab-unresolved: exit {} printed no '{}':\n{}",
+                    code,
+                    RBTCHF_AB_REFUSAL_FRAGMENT,
+                    said, //
+                ));
+            }
+        }
+        Err(e) => {
+            return rbtcee_Verdict::Fail(format!(
+                "ab-unresolved: {}",
+                e, //
+            ));
+        }
+    }
+
+    let resolve = format!(
+        "zrbfca_resolve_tool_images_from '{}'\n",
+        RBTCHF_AB_TOUCHMARK, //
+    );
+    let resolved = rbtchf_ab_script(&root, dir, &resolve);
+    match rbtchf_run_bash(&root, &resolved, dir, "ab-resolved") {
+        Ok((0, _, _)) => rbtcee_Verdict::Pass,
+        Ok((code, stdout, stderr)) => rbtcee_Verdict::Fail(format!(
+            "ab-resolved: the control's assembly exited {}:\n{}{}",
+            code,
+            stderr,
+            stdout, //
+        )),
+        Err(e) => rbtcee_Verdict::Fail(format!(
+            "ab-resolved: {}",
+            e, //
+        )),
     }
 }
 
@@ -3952,7 +4144,8 @@ pub static RBTCHF_CASES_FOUNDRY_PATH: &[rbtcee_Case] = &[
     rbtcee_case!(rbtchf_kc_readme_leaves_current),
     rbtcee_case!(rbtchf_kc_other_vessel_leaves_current),
     rbtcee_case!(rbtchf_kc_shared_context_stales),
-    rbtcee_case!(rbtchf_kc_own_rbrv_stales), //
+    rbtcee_case!(rbtchf_kc_own_rbrv_stales),
+    rbtcee_case!(rbtchf_ab_unresolved_tools_refusal), //
 ];
 
 pub static RBTCHF_FIXTURE_FOUNDRY_PATH: rbtcee_Fixture = rbtcee_Fixture {

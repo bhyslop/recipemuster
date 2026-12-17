@@ -162,7 +162,9 @@ rbgv_check_mantle() {
   local zSECRET_mantle_token
   local z_don_status=0
   zSECRET_mantle_token=$(rbau_don_capture "${z_mantle}") || z_don_status=$?
-  if test "${z_don_status}" -eq "${RBCG_ADMISSION_DENTIL}"; then
+  if test "${z_don_status}" -eq "${RBCG_ADMISSION_DENTIL}" && test "${z_mantle}" = "${RBCC_mantle_governor}"; then
+    buc_reject "${RBCG_ADMISSION_DENTIL}" "${RBCG_DON_NOMINALIZATION_LETTRINE} the ${z_polity_mantle} mantle remained refused after bounded mint retries; if freehold subject '${RBPC_freehold_subject}' holds no ${z_polity_mantle} admission, another governor must ${RBCG_CITIZEN_BREVET_BASE} it (rbw-pB ${RBPC_freehold_subject} ${z_polity_mantle}); otherwise enforcement or service access remains unresolved"
+  elif test "${z_don_status}" -eq "${RBCG_ADMISSION_DENTIL}"; then
     buc_reject "${RBCG_ADMISSION_DENTIL}" "Donning the ${z_polity_mantle} mantle remained refused after bounded mint retries; inspect admission for freehold subject '${RBPC_freehold_subject}' with rbw-pr. If absent, brevet it (rbw-pB ${RBPC_freehold_subject} ${z_polity_mantle}); otherwise enforcement or service access remains unresolved"
   elif test "${z_don_status}" -ne 0; then
     buc_die_now "Don of the ${z_polity_mantle} mantle failed — see the transcript (lapsed ${RBCC_noun_sederunt} or transport/HTTP failure)"
