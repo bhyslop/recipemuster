@@ -233,8 +233,8 @@ fn rbvtem_sweep_silent_on_clean_list() {
 
 // ── The matcher's own grains ────────────────────────────────
 
-/// Longest-wins across the three grains: the withheld harbinger outranks its
-/// shipping kit, the marshal stem outranks the shipped tabtarget family, and
+/// Longest-wins across the three grains: the withheld estate-geography text
+/// outranks its shipping kit, the marshal stem outranks the shipped tabtarget family, and
 /// an unjudged root is None — never a default in either direction. The veiled
 /// tree probes the root tree row itself, which outranks nothing: standing
 /// outside every kit is exactly what the relocation bought.
@@ -246,11 +246,10 @@ fn rbvtem_matcher_longest_wins() {
         "the veiled tree is withheld", //
     );
 
-    let harbinger = rbvcem_judge("Tools/rbk/rbl0/rblm_harbinger.sh");
+    let geography = rbvcem_judge("Tools/buk/buai0/buais_oikoumene.md");
     assert!(
-        matches!(harbinger, Some((rbvcem_Disposition::Withhold, _))),
-        "the {} must outrank the shipping kit",
-        crate::rbvgeb_breviary::RBVGEB_HARBINGER_BASE, //
+        matches!(geography, Some((rbvcem_Disposition::Withhold, _))),
+        "the estate-geography text must outrank the shipping kit", //
     );
 
     let shipped_code = rbvcem_judge("Tools/rbk/rba0/rbau_auth.sh");

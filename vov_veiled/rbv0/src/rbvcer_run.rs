@@ -103,8 +103,8 @@ pub fn rbvcer_stream(
 }
 
 /// A `date`-formatted stamp, shelled to match the bash workers' own stamps
-/// exactly (rblm_harbinger.sh). Fatal on empty — a stamp is load-bearing in the
-/// seposition and the memo path.
+/// exactly. Fatal on empty — a stamp is load-bearing in the seposition and the
+/// cachet.
 fn zrbvcer_date(format: &str, cwd: &Path) -> String {
     let got = rbvcer_capture("date", &[format], cwd);
     if got.code != 0 {
@@ -122,11 +122,6 @@ fn zrbvcer_date(format: &str, cwd: &Path) -> String {
         );
     }
     stamp
-}
-
-/// YYYYMMDD — the findings-memo date.
-pub fn rbvcer_datestamp(cwd: &Path) -> String {
-    zrbvcer_date("+%Y%m%d", cwd)
 }
 
 /// YYYYMMDD-HHMMSS — the seposition stamp; second-grained so two runs in one
