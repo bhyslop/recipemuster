@@ -12,9 +12,11 @@
 //
 // Workers are sequenced as subprocesses, never re-implemented (RBSHC), mirroring
 // rbvcce_essai's worker-sequencing and tabtarget-location shape. Its two
-// pushes, both into the private narthex, are shown, never held: the operator
-// types them, this module re-verifies by remote read after — no `git push`
-// lives in this file. The two public pushes are ostend's (RBSHO).
+// pushes, both into the private narthex, it makes itself, each behind a
+// yes-or-no prompt of its own: from the regulus to the elected bundle's
+// narthex URL alone, never its base URL, naming one explicit refspec, never
+// forced, and re-verified by remote read after. The regulus keeps no remote
+// and no upstream through both. The two public pushes are ostend's (RBSHO).
 //
 // The docimasy conducts in the world its one argument elects (RBSHC "The
 // election"). In the real world every step runs. In the practice world the
@@ -25,12 +27,14 @@
 // recreate steps and the read proving it empty, since the practice narthex is
 // recreated before every round.
 
+use std::io::BufRead;
 use std::path::{
     Path,
     PathBuf, //
 };
 use std::process::ExitCode;
 
+use crate::rbvcco_ostend;
 use crate::rbvcel_log;
 use crate::rbvcep_repo;
 use crate::rbvcer_run;
@@ -277,37 +281,29 @@ fn zrbvccd_preview(
     let base_owed = if main_stands { None } else { regulus_base };
     if preview_stands && base_owed.is_none() {
         rbvcel_log::rbvcel_line(&format!(
-            "{} already carries this {} preview and a main — no line is re-typed",
+            "{} already carries this {} preview and a main — no push is made again",
             rbvgeb_breviary::RBVGEB_NARTHEX_BASE,
             rbvgeb_breviary::RBVGEB_REGULUS_POSSESSIVE, //
         ));
         return;
     }
 
-    let clone = rbvcep_repo::rbvcep_as_str(regulus_clone);
-    rbvcel_log::rbvcel_blank();
-    rbvcel_log::rbvcel_line("Type these yourself, in this order, into a terminal of your own:");
     if let Some(base) = base_owed {
-        let base_refspec = format!(
-            "{}:{}",
-            base,
-            RBVCCD_MAIN_REF, //
-        );
         rbvcel_log::rbvcel_blank();
         rbvcel_log::rbvcel_line(&format!(
             "Base push — the {} parent, public main's tip, as the {} main:",
             rbvgeb_breviary::RBVGEB_REGULUS_POSSESSIVE,
             rbvgeb_breviary::RBVGEB_NARTHEX_POSSESSIVE, //
         ));
-        rbvcel_log::rbvcel_blank();
-        rbvcel_log::rbvcel_command(&["git", "-C", &clone, "push", narthex_url, &base_refspec]);
+        zrbvccd_push_or_fatal(
+            top,
+            regulus_clone,
+            bundle,
+            &zrbvccd_base_refspec(base),
+            RBVCCD_PUSH_BASE,
+        );
     }
     if !preview_stands {
-        let preview_refspec = format!(
-            "{}:{}",
-            branch,
-            branch, //
-        );
         rbvcel_log::rbvcel_blank();
         rbvcel_log::rbvcel_line(&format!(
             "Preview push — the {} as the {} {}:",
@@ -315,11 +311,14 @@ fn zrbvccd_preview(
             rbvgeb_breviary::RBVGEB_NARTHEX_POSSESSIVE,
             branch, //
         ));
-        rbvcel_log::rbvcel_blank();
-        rbvcel_log::rbvcel_command(&["git", "-C", &clone, "push", narthex_url, &preview_refspec]);
+        zrbvccd_push_or_fatal(
+            top,
+            regulus_clone,
+            bundle,
+            &zrbvccd_preview_refspec(),
+            RBVCCD_PUSH_PREVIEW,
+        );
     }
-    rbvcel_log::rbvcel_blank();
-    rbvcel_log::rbvcel_confirm("pushed the line(s) above?");
 
     let refs = rbvcep_repo::rbvcep_ls_remote(narthex_url, top);
     let landed = refs
@@ -327,7 +326,7 @@ fn zrbvccd_preview(
         .any(|(sha, name)| name == &branch_ref && sha == regulus_tip);
     if !landed {
         crate::rbvcel_fatal!(
-            "the narthex's {} tip does not equal the regulus tip {} after the reported push — resolve and re-run docimasy",
+            "the narthex's {} tip does not equal the regulus tip {} after the push — resolve and re-run docimasy",
             branch, regulus_tip, //
         );
     }
@@ -337,7 +336,7 @@ fn zrbvccd_preview(
             .any(|(sha, name)| name == RBVCCD_MAIN_REF && sha == base);
         if !based {
             crate::rbvcel_fatal!(
-                "the {} main does not stand at the {} parent {} after the reported push — resolve and re-run {}",
+                "the {} main does not stand at the {} parent {} after the push — resolve and re-run {}",
                 rbvgeb_breviary::RBVGEB_NARTHEX_POSSESSIVE,
                 rbvgeb_breviary::RBVGEB_REGULUS_POSSESSIVE,
                 base,
@@ -351,6 +350,113 @@ fn zrbvccd_preview(
         ));
     }
     rbvcel_log::rbvcel_line("narthex previews the regulus: tip verified by remote read");
+}
+
+/// The two pushes into the narthex, as their prompts name them.
+const RBVCCD_PUSH_BASE: &str = "base";
+const RBVCCD_PUSH_PREVIEW: &str = "preview";
+
+/// The base push's one refspec: the regulus's parent, public main's tip, onto
+/// the narthex's main. Pure.
+pub(crate) fn zrbvccd_base_refspec(base: &str) -> String {
+    format!(
+        "{}:{}",
+        base,
+        RBVCCD_MAIN_REF, //
+    )
+}
+
+/// The preview push's one refspec: the regulus branch onto its namesake. Pure.
+pub(crate) fn zrbvccd_preview_refspec() -> String {
+    format!(
+        "{}:{}",
+        rbvcex_expede::RBVCEX_REGULUS_BRANCH,
+        rbvcex_expede::RBVCEX_REGULUS_BRANCH, //
+    )
+}
+
+/// The git arguments of one of docimasy's two pushes, pure: from the regulus,
+/// to the bundle's narthex URL alone, naming one explicit refspec — no force,
+/// no upstream, no fan-out, no remote. The address is read off the bundle's
+/// narthex_url and nowhere else: a push reaching its base_url would be a
+/// disclosure.
+pub(crate) fn zrbvccd_push_args(
+    regulus: &str,
+    bundle: &rbvcew_world::rbvcew_Bundle,
+    refspec: &str,
+) -> Vec<String> {
+    rbvcco_ostend::zrbvcco_push_args(regulus, bundle.narthex_url, refspec)
+}
+
+/// The question one push into the narthex is asked behind.
+fn zrbvccd_push_question(what: &str) -> String {
+    format!(
+        "make the {} push to the {} now?",
+        what,
+        rbvgeb_breviary::RBVGEB_NARTHEX_BASE, //
+    )
+}
+
+/// One push into the narthex behind a prompt of its own: names the address
+/// and the refspec, asks whether to make the `what` push, reads the answer
+/// from `answer`, and pushes only on `y` or `yes`. None where the answer is
+/// anything else, no push made; otherwise git's exit.
+pub(crate) fn zrbvccd_prompted_push(
+    regulus_clone: &Path,
+    bundle: &rbvcew_world::rbvcew_Bundle,
+    refspec: &str,
+    what: &str,
+    cwd: &Path,
+    answer: &mut dyn BufRead,
+) -> Option<i32> {
+    rbvcel_log::rbvcel_line(&format!(
+        "{} pushes from the {} to {}, the one refspec {}.",
+        rbvgeb_breviary::RBVGEB_DOCIMASY_BASE_LETTRINE,
+        rbvgeb_breviary::RBVGEB_REGULUS_BASE,
+        bundle.narthex_url,
+        refspec, //
+    ));
+    if !rbvcel_log::rbvcel_ask(&zrbvccd_push_question(what), answer) {
+        return None;
+    }
+    let regulus = rbvcep_repo::rbvcep_as_str(regulus_clone);
+    let args = zrbvccd_push_args(&regulus, bundle, refspec);
+    let args: Vec<&str> = args.iter().map(|a| a.as_str()).collect();
+    Some(rbvcer_run::rbvcer_stream("git", &args, cwd, &[]))
+}
+
+/// One of the conduct's two pushes, answered on the hierophant's own stdin:
+/// fatal on a decline, exactly as rbvcel_confirm is, and on a push git
+/// refused.
+fn zrbvccd_push_or_fatal(
+    top: &Path,
+    regulus_clone: &Path,
+    bundle: &rbvcew_world::rbvcew_Bundle,
+    refspec: &str,
+    what: &str,
+) {
+    let made = zrbvccd_prompted_push(
+        regulus_clone,
+        bundle,
+        refspec,
+        what,
+        top,
+        &mut std::io::stdin().lock(),
+    );
+    match made {
+        None => crate::rbvcel_fatal!(
+            "declined: {}",
+            zrbvccd_push_question(what), //
+        ),
+        Some(0) => {}
+        Some(code) => crate::rbvcel_fatal!(
+            "the {} push failed (git exited {}) — read the {}, then resolve and re-run {}",
+            what,
+            code,
+            rbvgeb_breviary::RBVGEB_NARTHEX_BASE,
+            rbvgeb_breviary::RBVGEB_DOCIMASY_BASE, //
+        ),
+    }
 }
 
 // ── Step 5: the private reading's hand-off (both worlds) ─
