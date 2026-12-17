@@ -82,7 +82,7 @@ use crate::rbtcee_engine::{
 };
 use crate::rbtcei_invocation::{
     rbtcei_bash_program,
-    rbtdri_rooted_tabtarget_command,
+    rbtcei_rooted_tabtarget_command,
     RBTCEI_BURE_CONFIRM_KEY,
     RBTCEI_BURE_CONFIRM_SKIP, //
 };
@@ -1832,7 +1832,7 @@ fn zrbtdrt_marshal_refuses(
     label: &str,
     fragment: &str,
 ) -> Result<(), String> {
-    let mut cmd = rbtdri_rooted_tabtarget_command(door, dir)?;
+    let mut cmd = rbtcei_rooted_tabtarget_command(door, dir)?;
     let output = cmd
         .args(args)
         .env(RBTCEI_BURE_CONFIRM_KEY, RBTCEI_BURE_CONFIRM_SKIP)
