@@ -2271,6 +2271,11 @@ fn rbtchf_rt_lapse_advisory(dir: &Path) -> rbtcee_Verdict {
     }
 }
 
+/// Retry-line fragments, delay then budget. Mirror: rbau_auth.sh
+/// `rbau_don_capture` retry buc_warn — same literals.
+const RBTCHF_RT_DON_RETRY_IN: &str = "retrying in ";
+const RBTCHF_RT_DON_RETRY_BUDGET: &str = "s, giving up after ";
+
 // RBr_3f4.
 fn rbtdrf_rt_don_recovery(dir: &Path) -> rbtcee_Verdict {
     let root = match std::env::current_dir() {
@@ -2279,8 +2284,12 @@ fn rbtdrf_rt_don_recovery(dir: &Path) -> rbtcee_Verdict {
     };
     let dir_p = rbtcep_native_to_posix(dir);
     let rbk_p = rbtcep_native_to_posix(&root.join(RBTCHF_RBK_ROOT));
-    let script = format!("set -euo pipefail\nmock_root='{dir_p}'\nmock_rbk='{rbk_p}'\n",)
-        + r#"
+    let script = format!(
+        "set -euo pipefail\nmock_root='{dir_p}'\nmock_rbk='{rbk_p}'\n\
+         mock_retry_in='{retry_in}'\nmock_retry_budget='{retry_budget}'\n",
+        retry_in = RBTCHF_RT_DON_RETRY_IN,
+        retry_budget = RBTCHF_RT_DON_RETRY_BUDGET, //
+    ) + r#"
 source "${mock_rbk}/rba0/rbau_auth.sh"
 source "${mock_rbk}/rbg0/rbgc_constants.sh"
 zrbgc_kindle
@@ -2376,7 +2385,8 @@ for mock_case in success recover returning permanent unauthorized throttled serv
       test "${mock_first}" = mock-mantle-secret || exit 90
     fi
     mock_status=0
-    mock_result=$(rbau_don_capture "${mock_identity}") || mock_status=$?
+    mock_result=$(rbau_don_capture "${mock_identity}" 2>"${mock_dir}/stderr") || mock_status=$?
+    cat "${mock_dir}/stderr" >&2
     test "${mock_status}" -eq "${mock_expected}" || {
       printf 'case %s: status %s expected %s\n' "${mock_case}" "${mock_status}" "${mock_expected}" >&2
       exit 90
@@ -2398,6 +2408,16 @@ for mock_case in success recover returning permanent unauthorized throttled serv
         test "$(<"${mock_dir}/sleeps")" = "${mock_expected_sleeps}" || exit 94
         test "$(<"${mock_dir}/reads")" -eq "${mock_requests}" || exit 95 ;;
       *) test ! -s "${mock_dir}/sleeps" || exit 94 ;;
+    esac
+    case "${mock_case}" in
+      recover|permanent)
+        test -s "${mock_dir}/sleeps" || exit 89
+        while IFS= read -r mock_d; do
+          grep -F -q -- "${mock_retry_in}${mock_d}${mock_retry_budget}${RBGC_PROPAGATION_DEADLINE_SEC}s" "${mock_dir}/stderr" || {
+            printf 'case %s: stderr carries no retry line naming %ss and the %ss budget\n' "${mock_case}" "${mock_d}" "${RBGC_PROPAGATION_DEADLINE_SEC}" >&2
+            exit 88
+          }
+        done < "${mock_dir}/sleeps" ;;
     esac
     if test "${mock_case}" = request_time; then
       grep -E 'attempt 1 at [3-9]s' "${mock_dir}/diagnostics" || exit 97
@@ -2440,6 +2460,14 @@ const RBTDRF_RT_DON_BREVET: &str = concat!(
     crate::rbtgeb_breviary::rbtgeb_citizen_brevet_base!(),
     " you (rbw-pB)", //
 );
+/// Governor admission fragment, the advice that sends no one refused the
+/// governor mantle to a door that dons it. Mirror: rbau_auth.sh
+/// `rbau_don_die` governor advice — same literals.
+const RBTCHF_RT_DON_GOVERNOR_BREVET: &str = concat!(
+    "another governor must ",
+    crate::rbtgeb_breviary::rbtgeb_citizen_brevet_base!(),
+    " you (rbw-pB)", //
+);
 /// Runway fragment. Mirror: rbau_auth.sh `rbau_don_die` runway buc_reject.
 const RBTDRF_RT_DON_NOVATE: &str = concat!(
     crate::rbtgeb_breviary::rbtgeb_sederunt_novate_base!(),
@@ -2471,29 +2499,49 @@ fn rbtdrf_rt_don_refusal_words(dir: &Path) -> rbtcee_Verdict {
         RBTDRF_RT_DON_TRANSCRIPT, //
     );
 
-    // (label, status handed, exit expected, fragments the words must carry)
+    // (label, mantle variable, status handed, exit expected, fragments the
+    // words must carry, fragments they must not)
     let transcript_fragment = format!(
         "{}{}",
         RBTDRF_RT_DON_CAUSE,
         transcript, //
     );
-    let statuses: [(&str, i32, i32, Vec<&str>); 3] = [
+    let statuses: [(&str, &str, i32, i32, Vec<&str>, Vec<&str>); 4] = [
         (
             "admission",
+            "RBCC_mantle_director",
             RBTGEB_ADMISSION_DENTIL,
             RBTGEB_ADMISSION_DENTIL,
             vec![RBTDRF_RT_DON_SETTLING, RBTDRF_RT_DON_BREVET],
+            vec![],
+        ),
+        (
+            "admission-governor",
+            "RBCC_mantle_governor",
+            RBTGEB_ADMISSION_DENTIL,
+            RBTGEB_ADMISSION_DENTIL,
+            vec![RBTDRF_RT_DON_SETTLING, RBTCHF_RT_DON_GOVERNOR_BREVET],
+            vec![crate::rbtgeb_breviary::RBTGEB_TERRIER_REHEARSE_PEDIMENT],
         ),
         (
             "runway",
+            "RBCC_mantle_director",
             RBTGEB_RUNWAY_DENTIL,
             RBTGEB_RUNWAY_DENTIL,
             vec![RBTDRF_RT_DON_NOVATE],
+            vec![],
         ),
-        ("plain", 1, 1, vec![transcript_fragment.as_str()]),
+        (
+            "plain",
+            "RBCC_mantle_director",
+            1,
+            1,
+            vec![transcript_fragment.as_str()],
+            vec![],
+        ),
     ];
 
-    for (label, status, expected, fragments) in statuses.iter() {
+    for (label, mantle_var, status, expected, fragments, forbidden) in statuses.iter() {
         let script = format!(
             "set -euo pipefail\n\
              BURD_TEMP_DIR='{dir_p}'\n\
@@ -2532,7 +2580,7 @@ fn rbtdrf_rt_don_refusal_words(dir: &Path) -> rbtcee_Verdict {
              source \"${{RBCC_rbrw_file}}\"\n\
              zrbrf_kindle\n\
              zrbrw_kindle\n\
-             (exit {status}) || rbau_don_die \"${{RBCC_mantle_director}}\"\n",
+             (exit {status}) || rbau_don_die \"${{{mantle_var}}}\"\n",
             moorings = crate::rbtgec_consts::RBTGEC_MOORINGS_DIR, //
         );
         let trace = format!(
@@ -2560,6 +2608,17 @@ fn rbtdrf_rt_don_refusal_words(dir: &Path) -> rbtcee_Verdict {
                     if !said.contains(fragment) {
                         return rbtcee_Verdict::Fail(format!(
                             "rt-mantle-refusal: status {} ({}) printed no '{}':\n{}",
+                            status,
+                            label,
+                            fragment,
+                            said, //
+                        ));
+                    }
+                }
+                for fragment in forbidden.iter() {
+                    if said.contains(fragment) {
+                        return rbtcee_Verdict::Fail(format!(
+                            "rt-mantle-refusal: status {} ({}) printed '{}', a door wearing the very mantle refused:\n{}",
                             status,
                             label,
                             fragment,

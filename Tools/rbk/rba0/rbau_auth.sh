@@ -738,10 +738,11 @@ rbau_novate() {
 # here by minting a mantle service-account access token from the cached federated
 # token via iamcredentials generateAccessToken. Emits the mantle token on stdout
 # once on success; failure returns 1, except the Leg-3 403 admission deficit,
-# which returns the distinguished RBCG_ADMISSION_DENTIL code — never buc_die_now,
-# never stderr; the consuming verb supplies the loud death over the returned
-# code, by rbau_don_die below (or a band-aware buc_reject of its own), which
-# says on the terminal what the forensic lines below carry. The unknown-identity guard returns 1 behind a forensic line — a caller
+# which returns the distinguished RBCG_ADMISSION_DENTIL code — never buc_die_now;
+# its only terminal words are the warning each retry prints on stderr, naming
+# the delay and the budget, and the consuming verb supplies the loud death over
+# the returned code, by rbau_don_die below (or a band-aware buc_reject of its
+# own), which says on the terminal what the forensic lines below carry. The unknown-identity guard returns 1 behind a forensic line — a caller
 # bug, not a runtime condition — exactly as rbau_token_capture does.
 #
 # Custody: the mantle token reaches only this function's stdout, read in memory
@@ -770,10 +771,11 @@ rbau_don_capture() {
   # underscore it carries never reaches the SA-id — it is consumed here and only
   # the bare rbma-<role> fragment composes the SA email below.
   local z_mantle_account
+  local z_mantle_word=""
   case "${z_identity}" in
-    "${RBCC_mantle_governor}")  z_mantle_account="${RBCC_account_mantle_governor}"  ;;
-    "${RBCC_mantle_director}")  z_mantle_account="${RBCC_account_mantle_director}"  ;;
-    "${RBCC_mantle_retriever}") z_mantle_account="${RBCC_account_mantle_retriever}" ;;
+    "${RBCC_mantle_governor}")  z_mantle_account="${RBCC_account_mantle_governor}";  z_mantle_word="governor"  ;;
+    "${RBCC_mantle_director}")  z_mantle_account="${RBCC_account_mantle_director}";  z_mantle_word="director"  ;;
+    "${RBCC_mantle_retriever}") z_mantle_account="${RBCC_account_mantle_retriever}"; z_mantle_word="retriever" ;;
     *) buc_log_args "rbau_don_capture: unknown mantle token '${z_identity}' (expected ${RBCC_mantle_governor} | ${RBCC_mantle_director} | ${RBCC_mantle_retriever})"; return 1 ;;
   esac
 
@@ -851,6 +853,7 @@ rbau_don_capture() {
         buc_log_args "Leg 3 (${RBCG_DON_BASE}) denied (HTTP 403) for mantle ${z_mantle_email}, attempt ${z_attempt} at ${z_elapsed}s: ${z_errmsg}"
         test "$((z_elapsed + z_delay))" -lt "${RBGC_PROPAGATION_DEADLINE_SEC}" || break
         buc_log_args "${RBCG_DON_NOMINALIZATION_LETTRINE} ${z_identity} was refused (HTTP 403); retrying the mint in ${z_delay}s (${z_elapsed}s elapsed, budget ${RBGC_PROPAGATION_DEADLINE_SEC}s)"
+        buc_warn "${RBCG_DON_NOMINALIZATION_LETTRINE} the ${z_mantle_word} mantle was refused (HTTP 403); retrying in ${z_delay}s, giving up after ${RBGC_PROPAGATION_DEADLINE_SEC}s (${z_elapsed}s so far)"
         sleep "${z_delay}" || {
           buc_log_args "Sleep failed during mantle mint recovery"
           return 1
@@ -902,15 +905,17 @@ rbau_don_die() {
   zrbcc_sentinel
 
   local z_mantle=""
+  local z_admission_advice="Check who holds what with rbw-pr; if admission is absent, a governor must ${RBCG_CITIZEN_BREVET_BASE} you (rbw-pB)"
   case "${z_identity}" in
-    "${RBCC_mantle_governor}")  z_mantle="governor"  ;;
+    "${RBCC_mantle_governor}")  z_mantle="governor"
+                                z_admission_advice="If admission is absent, another governor must ${RBCG_CITIZEN_BREVET_BASE} you (rbw-pB)" ;;
     "${RBCC_mantle_director}")  z_mantle="director"  ;;
     "${RBCC_mantle_retriever}") z_mantle="retriever" ;;
     *) buc_die_now "rbau_don_die: unknown mantle token '${z_identity}' (expected ${RBCC_mantle_governor} | ${RBCC_mantle_director} | ${RBCC_mantle_retriever})" ;;
   esac
 
   test "${z_status}" -ne "${RBCG_ADMISSION_DENTIL}" \
-    || buc_reject "${RBCG_ADMISSION_DENTIL}" "${RBCG_DON_NOMINALIZATION_LETTRINE} the ${z_mantle} mantle was still refused (HTTP 403) after its bounded mint retries; admission may be missing or enforcement may still be settling. Check who holds what with rbw-pr; if admission is absent, a governor must ${RBCG_CITIZEN_BREVET_BASE} you (rbw-pB)"
+    || buc_reject "${RBCG_ADMISSION_DENTIL}" "${RBCG_DON_NOMINALIZATION_LETTRINE} the ${z_mantle} mantle was still refused (HTTP 403) after its bounded mint retries; admission may be missing or enforcement may still be settling. ${z_admission_advice}"
   test "${z_status}" -ne "${RBCG_RUNWAY_DENTIL}" \
     || buc_reject "${RBCG_RUNWAY_DENTIL}" "Cannot ${RBCG_DON_BASE} the ${z_mantle} mantle without a ${RBCC_noun_sederunt} that has the runway: ${RBCG_SEDERUNT_NOVATE_BASE} a fresh one with rbw-aN, as the refusal above says, then run this again"
   if test "${z_status}" -ge "${BUBG_BAND_FRIEZE_BASE}" \
