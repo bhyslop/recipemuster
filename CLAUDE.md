@@ -18,8 +18,8 @@ tt/rbw-o.ONBOARDING.sh
 ## Domain Vocabulary
 
 Recipe Bottle names its concepts and operations with words of its own, in its commands and its documentation alike.
-When you meet an unfamiliar term, read `README.md`: its glossary, the last section of the page, defines every term in alphabetical order, each under an anchor named for the term.
-Link to one directly, as in `README.md#Ordain`, `README.md#Depot` or `README.md#Charge`.
+When you meet an unfamiliar term, read `README.md`: its glossary, the last section of the page, defines every term in alphabetical order, each under an anchor named for the term: `rb.` and the term in lowercase.
+Link to one directly, as in `README.md#rb.ordain`, `README.md#rb.depot` or `README.md#rb.charge`.
 
 The terms fall into a few families:
 
@@ -125,22 +125,26 @@ The payor is the only role needing manual console work.
 Every other role signs in against the foedus and dons its mantle per call, so authority is short-lived by construction and each use traces to the person who wore it.
 Each role, as the project defines it:
 
-<a id="rbsfr_payor"></a>**Payor Role**
+<a id="rbsfr_payor"></a>
+**Payor Role**
 
 An RB Role that enables an Operator to manage billing accounts and create depot projects using OAuth user authentication rather than service accounts.
 The [Payor Role](#rbsfr_payor) operates through OAuth 2.0 desktop application flow.
 Everyday depot-side management requires no organization-level permissions; the payor's one org-scoped authority is exercising the Manor's command of its GCP Organization: founding the manor's workforce pool at manor setup and pledging or dissolving foedus providers (Affiance, Jilt).
 That asymmetry keeps every RB Depot org-blind.
 
-<a id="rbsfr_governor"></a>**Governor Role**
+<a id="rbsfr_governor"></a>
+**Governor Role**
 
 An RB Role whose Mantle holds Owner permissions on the RB Depot Project without billing authority, granted at Levy; the Citizen donning it administers admission onto the [Director Role](#rbsfr_director) and [Retriever Role](#rbsfr_retriever) Mantles.
 
-<a id="rbsfr_director"></a>**Director Role**
+<a id="rbsfr_director"></a>
+**Director Role**
 
 An RB Role that grants an Operator full build lifecycle permissions including Cloud Build submission and RB Container Repository management.
 
-<a id="rbsfr_retriever"></a>**Retriever Role**
+<a id="rbsfr_retriever"></a>
+**Retriever Role**
 
 An RB Role that allows an Operator read-only access to the RB Container Repository for pulling RB Images.
 
