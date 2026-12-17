@@ -152,8 +152,8 @@ fn rbtcga_check_nameplate_hallmarks(root: &Path, violations: &mut Vec<String>) {
     }
 }
 
-/// Class D — every vessel rbrv.env has RBRV_RELIQUARY blank and every
-/// RBRV_IMAGE_*_ANCHOR field blank.
+/// Class D — every vessel rbrv.env has RBRV_RELIQUARY blank, every
+/// RBRV_IMAGE_*_ANCHOR field blank, and any RBRV_GRAFT_IMAGE blank.
 fn rbtcga_check_vessel_depot_fields(root: &Path, vessel_dir: &str, violations: &mut Vec<String>) {
     if vessel_dir.is_empty() {
         violations.push("RBRR_VESSEL_DIR is blank — cannot scan vessels".to_string());
@@ -184,8 +184,8 @@ fn rbtcga_check_vessel_depot_fields(root: &Path, vessel_dir: &str, violations: &
     }
 }
 
-/// Scan a single rbrv.env for non-blank RBRV_RELIQUARY and RBRV_IMAGE_*_ANCHOR
-/// fields.
+/// Scan a single rbrv.env for non-blank RBRV_RELIQUARY, RBRV_IMAGE_*_ANCHOR
+/// and RBRV_GRAFT_IMAGE fields.
 fn rbtcga_scan_rbrv_file(rbrv: &Path, violations: &mut Vec<String>) {
     let content = match std::fs::read_to_string(rbrv) {
         Ok(c) => c,
@@ -209,7 +209,8 @@ fn rbtcga_scan_rbrv_file(rbrv: &Path, violations: &mut Vec<String>) {
         };
         let is_reliquary = key == "RBRV_RELIQUARY";
         let is_anchor = key.starts_with("RBRV_IMAGE_") && key.ends_with("_ANCHOR");
-        if (is_reliquary || is_anchor) && !value.is_empty() {
+        let is_graft_image = key == "RBRV_GRAFT_IMAGE";
+        if (is_reliquary || is_anchor || is_graft_image) && !value.is_empty() {
             violations.push(format!(
                 "vessel depot-scoped field non-blank: {}={} (in {})",
                 key,

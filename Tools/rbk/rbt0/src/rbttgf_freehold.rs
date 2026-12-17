@@ -191,7 +191,7 @@ fn rbttgf_install_freehold_prefixes_rejects_missing_rbrr() {
 /// prefix ending in a doubled hyphen keeps one, and a prefix carrying the
 /// project infix inside it stays whole.
 #[test]
-fn rbtdtk_cloud_prefix_subdir_strips_one_hyphen() {
+fn rbttgf_cloud_prefix_subdir_strips_one_hyphen() {
     let tmp: PathBuf = rbtteh_scratch_root().join("rbtdtk-cloud-prefix-subdir");
     let rbrd = tmp.join(crate::rbtgec_consts::RBTGEC_RBRD_FILE);
     let parent = rbrd.parent().expect("rbrd parent");

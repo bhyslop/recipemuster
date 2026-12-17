@@ -50,7 +50,7 @@ use crate::rbtcee_engine::{
 };
 use crate::rbtcei_invocation::{
     rbtcei_find_tabtarget_global,
-    rbtdri_rooted_tabtarget_command,
+    rbtcei_rooted_tabtarget_command,
     RBTCEI_BURE_TWEAK_NAME_KEY,
     RBTCEI_BURE_TWEAK_VALUE_KEY, //
 };
@@ -116,7 +116,7 @@ fn rbtchs_poison(
         Ok(p) => p,
         Err(e) => return rbtcee_Verdict::Fail(e),
     };
-    let mut cmd = match rbtdri_rooted_tabtarget_command(&tt, dir) {
+    let mut cmd = match rbtcei_rooted_tabtarget_command(&tt, dir) {
         Ok(c) => c,
         Err(e) => return rbtcee_Verdict::Fail(e),
     };
@@ -590,7 +590,7 @@ fn rbtchs_optional(
         Ok(p) => p,
         Err(e) => return rbtcee_Verdict::Fail(e),
     };
-    let mut baseline_cmd = match rbtdri_rooted_tabtarget_command(&tt, dir) {
+    let mut baseline_cmd = match rbtcei_rooted_tabtarget_command(&tt, dir) {
         Ok(c) => c,
         Err(e) => return rbtcee_Verdict::Fail(e),
     };

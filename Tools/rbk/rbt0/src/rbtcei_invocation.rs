@@ -70,17 +70,17 @@ pub const RBTCEI_BURD_TEMP_DIR_KEY: &str = "BURD_TEMP_DIR";
 
 /// A tabtarget's configuration line opens with this, the launcher basename and
 /// any mode words following inside the single quotes.
-const RBTDRI_CONFIGURATION_HEAD: &str = "set -- '";
+const RBTCEI_CONFIGURATION_HEAD: &str = "set -- '";
 
 /// The configuration word selecting no-log mode.
-const RBTDRI_WORD_NOLOG: &str = "buuc_nolog";
+const RBTCEI_WORD_NOLOG: &str = "buuc_nolog";
 
 /// The trampoline every tabtarget execs, beside it in the tabtarget directory.
-const RBTDRI_TRAMPOLINE: &str = "z-launcher.sh";
+const RBTCEI_TRAMPOLINE: &str = "z-launcher.sh";
 
 /// The run roots a rooted direct launch is handed, beneath its case directory.
-const RBTDRI_ROOTED_OUTPUT_SUBDIR: &str = "burv-o";
-const RBTDRI_ROOTED_TEMP_SUBDIR: &str = "burv-t";
+const RBTCEI_ROOTED_OUTPUT_SUBDIR: &str = "burv-o";
+const RBTCEI_ROOTED_TEMP_SUBDIR: &str = "burv-t";
 
 /// Canonical Cygwin bash in POSIX form. theurge nativizes this via RBTDRX
 /// (cygpath) to launch scripts: a bare "bash" from a Windows-native binary
@@ -212,7 +212,7 @@ impl rbtcei_Context {
     /// repository's own trampoline by absolute path. Its basename is the
     /// tabtarget's, so the dispatch parses the same colophon, frontispiece and
     /// imprint.
-    pub fn rbtdri_nolog_next_invoke(&mut self) {
+    pub fn rbtcei_nolog_next_invoke(&mut self) {
         self.nolog_next = true;
     }
 }
@@ -548,7 +548,7 @@ pub fn rbtcei_tabtarget_command(tabtarget: &Path) -> Command {
 /// tabtarget's basename, and exec'ing this repository's trampoline by absolute
 /// path. Covers a plain configuration alone: a tabtarget already carrying a
 /// mode word is refused rather than having its mode guessed at.
-fn zrbtdri_nolog_stub(tabtarget: &Path, burv_temp: &Path) -> Result<PathBuf, String> {
+fn zrbtcei_nolog_stub(tabtarget: &Path, burv_temp: &Path) -> Result<PathBuf, String> {
     let body = std::fs::read_to_string(tabtarget).map_err(|e| {
         format!(
             "rbtdri: cannot read {}: {}",
@@ -558,7 +558,7 @@ fn zrbtdri_nolog_stub(tabtarget: &Path, burv_temp: &Path) -> Result<PathBuf, Str
     })?;
     let configuration = body
         .lines()
-        .find_map(|line| line.strip_prefix(RBTDRI_CONFIGURATION_HEAD))
+        .find_map(|line| line.strip_prefix(RBTCEI_CONFIGURATION_HEAD))
         .and_then(|rest| rest.split('\'').next())
         .ok_or_else(|| {
             format!(
@@ -587,7 +587,7 @@ fn zrbtdri_nolog_stub(tabtarget: &Path, burv_temp: &Path) -> Result<PathBuf, Str
             tabtarget.display(), //
         )
     })?;
-    let trampoline = rbtcep_native_to_posix(&dir.join(RBTDRI_TRAMPOLINE));
+    let trampoline = rbtcep_native_to_posix(&dir.join(RBTCEI_TRAMPOLINE));
     if trampoline.contains('\'') {
         return Err(format!(
             "rbtdri: trampoline path {} carries a single quote",
@@ -596,9 +596,9 @@ fn zrbtdri_nolog_stub(tabtarget: &Path, burv_temp: &Path) -> Result<PathBuf, Str
     }
     let stub = format!(
         "#!/bin/bash\n{}{} {}' \"$@\"\nexec '{}' \"${{0##*/}}\" \"${{@}}\"\n",
-        RBTDRI_CONFIGURATION_HEAD,
+        RBTCEI_CONFIGURATION_HEAD,
         launcher,
-        RBTDRI_WORD_NOLOG,
+        RBTCEI_WORD_NOLOG,
         trampoline, //
     );
     let path = burv_temp.join(name);
@@ -620,12 +620,12 @@ fn zrbtdri_nolog_stub(tabtarget: &Path, burv_temp: &Path) -> Result<PathBuf, Str
 /// its own lands on station ground, beside every other dispatch standing there.
 /// This one is handed an output root and a temp root beneath the case's own
 /// directory.
-pub fn rbtdri_rooted_tabtarget_command(
+pub fn rbtcei_rooted_tabtarget_command(
     tabtarget: &Path,
     root_dir: &Path,
 ) -> Result<Command, String> {
-    let output = root_dir.join(RBTDRI_ROOTED_OUTPUT_SUBDIR);
-    let temp = root_dir.join(RBTDRI_ROOTED_TEMP_SUBDIR);
+    let output = root_dir.join(RBTCEI_ROOTED_OUTPUT_SUBDIR);
+    let temp = root_dir.join(RBTCEI_ROOTED_TEMP_SUBDIR);
     for root in [&output, &temp] {
         std::fs::create_dir_all(root).map_err(|e| {
             format!(
@@ -727,7 +727,7 @@ fn rbtcei_invoke_impl(
     }
 
     let launched = if nolog {
-        zrbtdri_nolog_stub(tabtarget, &burv_temp)?
+        zrbtcei_nolog_stub(tabtarget, &burv_temp)?
     } else {
         tabtarget.to_path_buf()
     };
@@ -773,7 +773,7 @@ pub fn rbtcei_invoke(
 /// Invoke a fixture-imprinted tabtarget (like `rbtcei_invoke`) with extra
 /// environment variables threaded into the child process — e.g. a BURE_ tweak
 /// or BURE_CONFIRM; a child's log mode is its configuration line, chosen
-/// through `rbtdri_nolog_next_invoke`, never a variable.
+/// through `rbtcei_nolog_next_invoke`, never a variable.
 pub fn rbtcei_invoke_env(
     ctx: &mut rbtcei_Context,
     colophon: &str,

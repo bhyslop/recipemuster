@@ -535,7 +535,7 @@ pub fn rbvcex_cut(
         );
     }
 
-    // Removed rather than overwritten. A path the previous release shipped
+    // Removed rather than overwritten. A path the previous olympiad shipped
     // and this one withholds must LEAVE the tree; materializing on top of the
     // base would let it persist forever, unnoticed, because nothing would
     // ever name it again.

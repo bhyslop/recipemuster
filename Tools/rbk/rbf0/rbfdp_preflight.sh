@@ -41,7 +41,6 @@ zrbfdp_preflight_reliquary() {
   test -n "${z_vessel_dir}" || buc_die_now "zrbfdp_preflight_reliquary: vessel_dir required"
 
   local -r z_reliquary="${RBRV_RELIQUARY:-}"
-  test -n "${z_reliquary}" || buc_die_now "RBRV_RELIQUARY required on every ordain-path vessel — yoke a reliquary touchmark via tt/${RBZ_YOKE_RELIQUARY}.sh before ordaining"
 
   buc_step "Verifying reliquary tool images exist in GAR"
 

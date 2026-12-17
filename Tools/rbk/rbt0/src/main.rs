@@ -72,7 +72,7 @@ use rbt::rbtcei_invocation::{
     rbtcei_invoke_global,
     RBTCEI_BURD_TEMP_DIR_KEY, //
 };
-use rbt::rbtcep_platform::rbtdrx_path_from_dispatch;
+use rbt::rbtcep_platform::rbtcep_path_from_dispatch;
 use rbt::rbtgec_consts::RBTGEC_CRUCIBLE_ACTIVE;
 
 /// The flag the election that asks puts to a standing binary before it launches
@@ -139,7 +139,7 @@ struct rbtm_Roots {
 }
 
 fn rbtm_allocate_roots() -> Result<rbtm_Roots, String> {
-    let burd_temp = rbtdrx_path_from_dispatch(RBTCEI_BURD_TEMP_DIR_KEY)?;
+    let burd_temp = rbtcep_path_from_dispatch(RBTCEI_BURD_TEMP_DIR_KEY)?;
 
     // Both BURV roots are anchored under the per-run trace dir
     // (BURD_TEMP_DIR/trace), which is stable for the life of the run. The output
