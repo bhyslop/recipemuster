@@ -1079,11 +1079,7 @@ fn rbtchx_readme_anchors(dir: &Path) -> rbtcee_Verdict {
     let (declared, unresolved) =
         zrbtchx_declared_anchors(&source, &zrbtchx_constant_values(&constants));
     let consumed = [
-        (
-            ZRBTCHX_CONSUMER_YELP,
-            ZRBTCHX_ANCHOR_SOURCE,
-            declared,
-        ),
+        (ZRBTCHX_CONSUMER_YELP, ZRBTCHX_ANCHOR_SOURCE, declared),
         (
             ZRBTCHX_CONSUMER_README,
             ZRBTCHX_ANCHOR_TARGET,

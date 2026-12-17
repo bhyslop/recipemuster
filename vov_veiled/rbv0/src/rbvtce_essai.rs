@@ -747,7 +747,11 @@ fn rbvtce_the_built_address_carries_the_name() {
     let lines: Vec<&str> = got.stdout.lines().collect();
     assert_eq!(lines.first().copied(), Some(address));
     let fragment = lines.get(2).copied().unwrap_or_default();
-    assert!(!fragment.is_empty(), "the linked term's constant holds no fragment: {:?}", lines);
+    assert!(
+        !fragment.is_empty(),
+        "the linked term's constant holds no fragment: {:?}",
+        lines
+    );
     assert!(
         lines.get(1).is_some_and(|l| l.contains(&format!(
             "{}#{}",
