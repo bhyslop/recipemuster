@@ -40,7 +40,6 @@ use crate::rbtcem_manifest::RBTCEM_FIXTURE_HANDBOOK_RENDER;
 use crate::rbtcep_platform::rbtcep_native_to_posix;
 use crate::rbtchf_fast::{
     rbtchf_run_bash,
-    rbtchf_tinder_sources,
     RBTCHF_RBK_ROOT, //
 };
 use crate::rbtgec_consts::{
@@ -155,6 +154,10 @@ fn rbtchh_hb_quota_build(dir: &Path) -> rbtcee_Verdict {
 
 // ── Link address case (1) ───────────────────────────────────
 
+/// The two kit modules the link vocabulary needs sourced ahead of it.
+const ZRBTCHH_BUC_COMMAND: &str = "Tools/buk/buc_command.sh";
+const ZRBTCHH_BUYM_YELP: &str = "Tools/buk/buym_yelp.sh";
+
 /// Where the kit's own address opens, ahead of the olympiad's name.
 const ZRBTCHH_PUBLIC_BLOB: &str = "https://github.com/scaleinv/recipebottle/blob/";
 
@@ -176,14 +179,16 @@ fn zrbtchh_address(
     let rbk = rbtcep_native_to_posix(&root.join(RBTCHF_RBK_ROOT));
     let script = format!(
         "set -euo pipefail\n\
-         {tinder}\
+         source '{buc}'\n\
+         source '{buym}'\n\
          source '{rbk}/rbc0/rbcc_constants.sh'\n\
          source '{rbk}/rby0/rbyc_common.sh'\n\
          buym_plain\n\
          RBRR_PUBLIC_DOCS_URL='{setting}'\n\
          zrbyc_kindle\n\
          printf '%s\\n' \"${{RBCC_olympiad_name}}\" \"${{RBYC_README_URL}}\" \"${{RBYC_DEPOT}}\"\n",
-        tinder = rbtchf_tinder_sources(root),
+        buc = rbtcep_native_to_posix(&root.join(ZRBTCHH_BUC_COMMAND)),
+        buym = rbtcep_native_to_posix(&root.join(ZRBTCHH_BUYM_YELP)),
         rbk = rbk,
         setting = setting, //
     );

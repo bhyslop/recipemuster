@@ -99,7 +99,7 @@ const RBTCHF_RBLDS_SPINE: &str = "Tools/rbk/rbl0/rblds_spine.sh";
 /// buc_die_now), buym before buc's emitters run, bubc before buv (whose vet
 /// expands BUBG_ENROLL_DENTIL unguarded). No module chains another, so each
 /// snippet states the chain itself. Ends with a newline.
-pub(crate) fn rbtchf_tinder_sources(root: &Path) -> String {
+fn rbtchf_tinder_sources(root: &Path) -> String {
     [
         RBTCHF_BUC_COMMAND,
         RBTCHF_BUYM_YELP,
