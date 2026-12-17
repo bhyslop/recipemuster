@@ -67,7 +67,9 @@ zrbrn_kindle() {
   buv_enum_enroll    RBRN_ENTRY_MODE                           "Entry functionality: disabled or enabled" \
                      rbnne_disabled rbnne_enabled
   buv_gate_enroll    RBRN_ENTRY_MODE  rbnne_enabled
-  buv_port_enroll    RBRN_ENTRY_PORT_WORKSTATION               "Port published on 127.0.0.1 for entry"
+  buv_enum_enroll    RBRN_ENTRY_ACCESS_MODE                    "Who reaches the entry port: this workstation alone, or any machine that reaches it" \
+                     rbnne_station_only rbnne_global
+  buv_port_enroll    RBRN_ENTRY_PORT_WORKSTATION               "Port this workstation publishes for entry, at the addresses RBRN_ENTRY_ACCESS_MODE names"
   buv_port_enroll    RBRN_ENTRY_PORT_ENCLAVE                   "Enclave port between Sentry and Bottle"
 
   buv_group_enroll "Enclave Network Configuration"

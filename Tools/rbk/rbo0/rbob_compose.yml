@@ -14,6 +14,8 @@
 #
 # Image refs arrive whole via the rbscc_codicil.env codicil (written at
 # zrbob_kindle): per-vessel, kludge-namespace or GAR-namespace by hallmark kind.
+# The entry port's publish address arrives the same way, derived from the
+# nameplate's entry access mode, so this file names no address.
 #
 # Network topology:
 #   sentry: transit (uplink to internet via bridge) + enclave (down to bottle)
@@ -38,7 +40,7 @@ services:
       enclave:
         ipv4_address: ${RBRN_ENCLAVE_SENTRY_IP}
     ports:
-      - "127.0.0.1:${RBRN_ENTRY_PORT_WORKSTATION}:${RBRN_ENTRY_PORT_WORKSTATION}"
+      - "${RBOB_ENTRY_ADDRESS}:${RBRN_ENTRY_PORT_WORKSTATION}:${RBRN_ENTRY_PORT_WORKSTATION}"
     environment:
       - RBRN_ENCLAVE_BASE_IP
       - RBRN_ENCLAVE_NETMASK

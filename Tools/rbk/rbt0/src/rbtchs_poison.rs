@@ -443,6 +443,17 @@ fn rbtchs_rbrn_invalid_access_mode(dir: &Path) -> rbtcee_Verdict {
     )
 }
 
+fn rbtchs_rbrn_invalid_entry_access_mode(dir: &Path) -> rbtcee_Verdict {
+    rbtchs_poison(
+        dir,
+        RBTGEC_VALIDATE_NAMEPLATE,
+        &[RBTCHS_NAMEPLATE_TADMOR],
+        "RBRN_ENTRY_ACCESS_MODE=bogus",
+        RBTGEB_BUSX_ENROLL_DENTIL,
+        "rbrn-invalid-entry-access-mode",
+    )
+}
+
 fn rbtchs_rbrn_bad_ip(dir: &Path) -> rbtcee_Verdict {
     // Malformed address fails the buv_ipv4_enroll check → enroll.
     rbtchs_poison(
@@ -666,6 +677,7 @@ pub static RBTCHS_CASES_REGIME_POISON: &[rbtcee_Case] = &[
     rbtcee_case!(rbtchs_rbrn_invalid_entry_mode),
     rbtcee_case!(rbtchs_rbrn_invalid_dns_mode),
     rbtcee_case!(rbtchs_rbrn_invalid_access_mode),
+    rbtcee_case!(rbtchs_rbrn_invalid_entry_access_mode),
     rbtcee_case!(rbtchs_rbrn_bad_ip),
     rbtcee_case!(rbtchs_rbrn_unexpected_var),
     rbtcee_case!(rbtchs_rbrn_port_conflict),

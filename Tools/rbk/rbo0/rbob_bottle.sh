@@ -195,14 +195,28 @@ zrbob_kindle() {
   fi
   readonly ZRBOB_BOTTLE_USER="${z_bottle_user}"
 
+  # The address the entry port is published on, derived from the entry access
+  # mode so the compose file names no address of its own. Both values publish on
+  # the IPv4 family alone. With entry disabled the mode is gated out and the
+  # loopback address stands, as it did before the mode existed.
+  local z_entry_address="127.0.0.1"
+  if test "${RBRN_ENTRY_MODE}" = "rbnne_enabled"; then
+    case "${RBRN_ENTRY_ACCESS_MODE}" in
+      rbnne_station_only) z_entry_address="127.0.0.1" ;;
+      rbnne_global)       z_entry_address="0.0.0.0"   ;;
+      *) buc_die_now "Unknown RBRN_ENTRY_ACCESS_MODE: ${RBRN_ENTRY_ACCESS_MODE}" ;;
+    esac
+  fi
+  readonly ZRBOB_ENTRY_ADDRESS="${z_entry_address}"
+
   # The codicil (rbscc_codicil): the values only this kindle derives, handed to
   # compose as an env file beside the regime files. Compose takes every value it
   # interpolates or forwards bare from those files, and this process exports
   # none of them. An empty vessel user is written empty: the image's default.
   local -r z_codicil="${BURD_TEMP_DIR}/rbscc_codicil.env"
-  printf 'RBOB_SENTRY_IMAGE=%s\nRBOB_BOTTLE_IMAGE=%s\nRBOB_CHARGE_PROVENANCE=%s\nRBRV_USER=%s\nRBOB_HOST_UID=%s\nRBOB_HOST_GID=%s\n' \
+  printf 'RBOB_SENTRY_IMAGE=%s\nRBOB_BOTTLE_IMAGE=%s\nRBOB_CHARGE_PROVENANCE=%s\nRBRV_USER=%s\nRBOB_HOST_UID=%s\nRBOB_HOST_GID=%s\nRBOB_ENTRY_ADDRESS=%s\n' \
     "${ZRBOB_SENTRY_IMAGE}" "${ZRBOB_BOTTLE_IMAGE}" "${ZRBOB_PROVENANCE}" \
-    "${ZRBOB_BOTTLE_USER}" "${z_host_uid}" "${z_host_gid}" > "${z_codicil}" \
+    "${ZRBOB_BOTTLE_USER}" "${z_host_uid}" "${z_host_gid}" "${ZRBOB_ENTRY_ADDRESS}" > "${z_codicil}" \
     || buc_die_now "Failed to write compose env file: ${z_codicil}"
   readonly ZRBOB_ENV_CODICIL="${z_codicil}"
 
@@ -758,6 +772,11 @@ rbob_charge() {
   # regardless of prefix or creation method — is sufficient and subsumes any
   # name-lineage collision check.
   zrbob_reclaim_subnet
+
+  if test "${RBRN_ENTRY_MODE}" = "rbnne_enabled" \
+    && test "${RBRN_ENTRY_ACCESS_MODE}" = "rbnne_global"; then
+    buc_warn "Entry port ${RBRN_ENTRY_PORT_WORKSTATION} is published on every address of this workstation: any machine that reaches this workstation can reach the entry (RBRN_ENTRY_ACCESS_MODE=rbnne_global)"
+  fi
 
   # Start services via compose (--profile sessile includes bottle)
   # --wait blocks until all health checks pass (sentry → pentacle → bottle chain)
