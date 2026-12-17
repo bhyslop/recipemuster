@@ -90,7 +90,9 @@ rbho_first_crucible() {
   buh_e
   buh_line "Only this workstation can reach that SSH port, and anyone signed"
   buh_line "in here gets in with no password asked. Another machine reaches it"
-  buh_line "only through an SSH tunnel to this workstation."
+  buh_line "only through an SSH tunnel to this workstation: the ${RBYC_NAMEPLATE}'s"
+  buh_line "RBRN_ENTRY_ACCESS_MODE stands at rbnne_station_only, and rbnne_global"
+  buh_line "would let any machine that reaches this workstation in, with no password."
   buh_e
   buh_line "You land in the claude user's home, /home/claude. Your prompt may"
   buh_line "name the user node: the ${RBYC_BOTTLE} gives claude your workstation's"

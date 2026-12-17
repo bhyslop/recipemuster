@@ -25,6 +25,13 @@
 
 use std::cell::RefCell;
 use std::io::Write;
+use std::net::{
+    IpAddr,
+    Ipv4Addr,
+    SocketAddr,
+    TcpStream,
+    UdpSocket, //
+};
 use std::path::{
     Path,
     PathBuf, //
@@ -33,6 +40,7 @@ use std::process::{
     Command,
     Stdio, //
 };
+use std::time::Duration;
 
 use crate::rbtcea_almanac::rbtcea_lookup_fixture;
 use crate::rbtcee_case;
@@ -46,8 +54,11 @@ use crate::rbtcee_engine::{
 use crate::rbtcei_invocation::{
     rbtcei_Context,
     rbtcei_invoke,
+    rbtcei_invoke_env,
     rbtcei_invoke_global,
-    rbtcei_parse_ifrit_verdict, //
+    rbtcei_parse_ifrit_verdict,
+    RBTCEI_BURE_TWEAK_NAME_KEY,
+    RBTCEI_BURE_TWEAK_VALUE_KEY, //
 };
 use crate::rbtgec_consts::{
     RBTGEC_CRUCIBLE_ACTIVE,
@@ -55,7 +66,8 @@ use crate::rbtgec_consts::{
     RBTGEC_CRUCIBLE_CHARGE,
     RBTGEC_CRUCIBLE_FIAT,
     RBTGEC_CRUCIBLE_QUENCH,
-    RBTGEC_CRUCIBLE_WRIT, //
+    RBTGEC_CRUCIBLE_WRIT,
+    RBTGEC_TWEAK_REGIME_POISON, //
 };
 
 // ── Thread-local invocation context ──────────────────────────
@@ -2095,6 +2107,18 @@ fn rbtccc_coordinated_mac_flood_resilience(dir: &Path) -> rbtcee_Verdict {
 /// Caller's fixture name must equal a valid nameplate moniker — only crucible
 /// fixtures (srjcl/pluml) call this.
 fn rbtccc_read_nameplate_port(ctx: &rbtcei_Context) -> Result<u16, String> {
+    let value = zrbtccc_read_nameplate_field(ctx, "RBRN_ENTRY_PORT_WORKSTATION")?;
+    value.parse::<u16>().map_err(|e| {
+        format!(
+            "invalid port '{}': {}",
+            value,
+            e, //
+        )
+    })
+}
+
+/// One field of the fixture's nameplate, read from its rbrn.env as the tree holds it.
+fn zrbtccc_read_nameplate_field(ctx: &rbtcei_Context, field: &str) -> Result<String, String> {
     let env_path = ctx
         .rbtcei_project_root()
         .join(crate::rbtgec_consts::RBTGEC_MOORINGS_DIR)
@@ -2111,19 +2135,18 @@ fn rbtccc_read_nameplate_port(ctx: &rbtcei_Context) -> Result<u16, String> {
             e, //
         )
     })?;
+    let prefix = format!(
+        "{}=",
+        field, //
+    );
     for line in content.lines() {
-        if let Some(rest) = line.strip_prefix("RBRN_ENTRY_PORT_WORKSTATION=") {
-            return rest.trim().parse::<u16>().map_err(|e| {
-                format!(
-                    "invalid port '{}': {}",
-                    rest.trim(),
-                    e, //
-                )
-            });
+        if let Some(rest) = line.strip_prefix(prefix.as_str()) {
+            return Ok(rest.trim().to_string());
         }
     }
     Err(format!(
-        "RBRN_ENTRY_PORT_WORKSTATION not found in {}",
+        "{} not found in {}",
+        field,
         env_path.display(), //
     ))
 }
@@ -3086,6 +3109,294 @@ fn rbtccc_pluml_render_diagrams(dir: &Path) -> rbtcee_Verdict {
 
 // ── Crucible fixtures (charge/quench lifecycle) ──────────────
 
+// ── PLUML entry access mode cases ────────────────────────────
+//
+// Where charge publishes the entry port, read from outside the crucible: the
+// runtime's own binding of the port, and a connect at an address of this
+// station that is not loopback.
+
+/// The regime poison a case charges under to publish the entry port on every
+/// address of the station, leaving the tree's nameplate as it stands.
+const RBTCCC_ENTRY_GLOBAL_POISON: &str = "RBRN_ENTRY_ACCESS_MODE=rbnne_global";
+
+/// Words charge's terminal carries when it publishes on every address.
+const RBTCCC_ENTRY_GLOBAL_NOTICE: &str = "published on every address of this workstation";
+
+/// A documentation address (RFC 5737). Connecting a UDP socket toward it
+/// sends nothing; it only asks the kernel which local address routes outward.
+const RBTCCC_ROUTE_PROBE: &str = "192.0.2.1:9";
+
+const RBTCCC_ENTRY_CONNECT_TIMEOUT: Duration = Duration::from_secs(3);
+
+/// This station's own address on its outward route, which must be neither
+/// loopback nor unspecified: a station holding none cannot prove where the
+/// entry port is published, and that is a failure, never a skip.
+fn zrbtccc_station_address() -> Result<Ipv4Addr, String> {
+    let socket = UdpSocket::bind("0.0.0.0:0").map_err(|e| {
+        format!(
+            "cannot open a UDP socket to find this host's address: {}",
+            e, //
+        )
+    })?;
+    socket.connect(RBTCCC_ROUTE_PROBE).map_err(|e| {
+        format!(
+            "this host has no outward route, so no address that is not loopback: {}",
+            e, //
+        )
+    })?;
+    match socket.local_addr() {
+        Ok(SocketAddr::V4(a)) if !a.ip().is_loopback() && !a.ip().is_unspecified() => Ok(*a.ip()),
+        Ok(other) => Err(format!(
+            "this host's outward address {} is no IPv4 address outside loopback",
+            other, //
+        )),
+        Err(e) => Err(format!(
+            "cannot read this host's outward address: {}",
+            e, //
+        )),
+    }
+}
+
+/// The host addresses the container runtime binds the fixture's entry port
+/// at, one per binding, as its own port listing reports them.
+fn zrbtccc_entry_bindings(ctx: &rbtcei_Context, port: u16, dir: &Path) -> Result<Vec<String>, String> {
+    let runtime = zrbtccc_read_nameplate_field(ctx, "RBRN_RUNTIME")?;
+    let port_spec = format!(
+        "{}/tcp",
+        port, //
+    );
+    let publish_filter = format!(
+        "publish={}",
+        port_spec, //
+    );
+    let ps = Command::new(&runtime)
+        .args(["ps", "-q", "--filter", publish_filter.as_str()])
+        .output()
+        .map_err(|e| {
+            format!(
+                "{} ps failed to run: {}",
+                runtime,
+                e, //
+            )
+        })?;
+    let ps_out = String::from_utf8_lossy(&ps.stdout).into_owned();
+    let _ = std::fs::write(dir.join("entry-publishers.txt"), &ps_out);
+    if !ps.status.success() {
+        return Err(format!(
+            "{} ps exited {}: {}",
+            runtime,
+            ps.status.code().unwrap_or(-1),
+            String::from_utf8_lossy(&ps.stderr), //
+        ));
+    }
+    let ids: Vec<&str> = ps_out.lines().map(str::trim).filter(|l| !l.is_empty()).collect();
+    if ids.len() != 1 {
+        return Err(format!(
+            "expected one container publishing {}, found {}: {:?}",
+            port_spec,
+            ids.len(),
+            ids, //
+        ));
+    }
+    let listing = Command::new(&runtime)
+        .args(["port", ids[0], port_spec.as_str()])
+        .output()
+        .map_err(|e| {
+            format!(
+                "{} port failed to run: {}",
+                runtime,
+                e, //
+            )
+        })?;
+    let listing_out = String::from_utf8_lossy(&listing.stdout).into_owned();
+    let _ = std::fs::write(dir.join("entry-bindings.txt"), &listing_out);
+    if !listing.status.success() {
+        return Err(format!(
+            "{} port exited {}: {}",
+            runtime,
+            listing.status.code().unwrap_or(-1),
+            String::from_utf8_lossy(&listing.stderr), //
+        ));
+    }
+    let mut hosts = Vec::new();
+    for line in listing_out.lines().map(str::trim).filter(|l| !l.is_empty()) {
+        let host = match line.rsplit_once(':') {
+            Some((h, _)) => h.trim_start_matches('[').trim_end_matches(']'),
+            None => {
+                return Err(format!(
+                    "unreadable binding '{}'",
+                    line, //
+                ));
+            }
+        };
+        hosts.push(host.to_string());
+    }
+    if hosts.is_empty() {
+        return Err(format!(
+            "the runtime binds {} at no address",
+            port_spec, //
+        ));
+    }
+    Ok(hosts)
+}
+
+fn zrbtccc_host_is(host: &str, wanted: fn(&IpAddr) -> bool) -> bool {
+    host.parse::<IpAddr>().map(|a| wanted(&a)).unwrap_or(false)
+}
+
+/// At the shipped nameplate's station-only value: the runtime binds the entry
+/// port at loopback alone, loopback answers, and the station's own address
+/// outside loopback refuses the connect.
+fn rbtccc_pluml_entry_station_only(dir: &Path) -> rbtcee_Verdict {
+    rbtccc_with_ctx(|ctx| {
+        let port = match rbtccc_read_nameplate_port(ctx) {
+            Ok(p) => p,
+            Err(e) => return rbtcee_Verdict::Fail(format!("port discovery: {}", e)),
+        };
+        let hosts = match zrbtccc_entry_bindings(ctx, port, dir) {
+            Ok(h) => h,
+            Err(e) => return rbtcee_Verdict::Fail(e),
+        };
+        for host in &hosts {
+            if !zrbtccc_host_is(host, IpAddr::is_loopback) {
+                return rbtcee_Verdict::Fail(format!(
+                    "entry port {} bound at {} — expected loopback alone, bindings {:?}",
+                    port,
+                    host,
+                    hosts, //
+                ));
+            }
+        }
+        let station = match zrbtccc_station_address() {
+            Ok(a) => a,
+            Err(e) => return rbtcee_Verdict::Fail(e),
+        };
+        let _ = std::fs::write(dir.join("station-address.txt"), station.to_string());
+        let loopback = SocketAddr::new(IpAddr::V4(Ipv4Addr::LOCALHOST), port);
+        if let Err(e) = TcpStream::connect_timeout(&loopback, RBTCCC_ENTRY_CONNECT_TIMEOUT) {
+            return rbtcee_Verdict::Fail(format!(
+                "control: entry port {} did not answer at loopback ({}), so a refusal elsewhere would prove nothing",
+                port,
+                e, //
+            ));
+        }
+        let outward = SocketAddr::new(IpAddr::V4(station), port);
+        match TcpStream::connect_timeout(&outward, RBTCCC_ENTRY_CONNECT_TIMEOUT) {
+            Ok(_) => rbtcee_Verdict::Fail(format!(
+                "entry port {} answered at this host's address {} — expected the connect refused",
+                port,
+                station, //
+            )),
+            Err(e) if e.kind() == std::io::ErrorKind::ConnectionRefused => rbtcee_Verdict::Pass,
+            Err(e) => rbtcee_Verdict::Fail(format!(
+                "connect at {} failed as {:?}, not refused: {}",
+                outward,
+                e.kind(),
+                e, //
+            )),
+        }
+    })
+}
+
+/// Charges the fixture's crucible again under the regime poison that sets the
+/// entry access mode global, proves charge said so and that the port answers
+/// at the station's own address outside loopback, then quenches that charge,
+/// whatever the probe found, so the exposure lasts no longer than the case.
+/// It stands last among the fixture's cases, since it leaves no crucible charged.
+fn rbtccc_pluml_entry_global(dir: &Path) -> rbtcee_Verdict {
+    rbtccc_with_ctx(|ctx| {
+        let probe = zrbtccc_entry_global_probe(ctx, dir);
+        let quench = rbtcei_invoke(ctx, RBTGEC_CRUCIBLE_QUENCH, &[]);
+        match (probe, quench) {
+            (rbtcee_Verdict::Pass, Ok(r)) if r.exit_code != 0 => rbtcee_Verdict::Fail(format!(
+                "taking down the every-address crucible exited {}\n{}",
+                r.exit_code,
+                r.stderr, //
+            )),
+            (rbtcee_Verdict::Pass, Err(e)) => rbtcee_Verdict::Fail(format!(
+                "taking down the every-address crucible failed to run: {}",
+                e, //
+            )),
+            (verdict, _) => verdict,
+        }
+    })
+}
+
+fn zrbtccc_entry_global_probe(ctx: &mut rbtcei_Context, dir: &Path) -> rbtcee_Verdict {
+    let port = match rbtccc_read_nameplate_port(ctx) {
+        Ok(p) => p,
+        Err(e) => return rbtcee_Verdict::Fail(format!("port discovery: {}", e)),
+    };
+    let station = match zrbtccc_station_address() {
+        Ok(a) => a,
+        Err(e) => return rbtcee_Verdict::Fail(e),
+    };
+    let _ = std::fs::write(dir.join("station-address.txt"), station.to_string());
+    let charge = match rbtcei_invoke_env(
+        ctx,
+        RBTGEC_CRUCIBLE_CHARGE,
+        &[],
+        &[
+            (RBTCEI_BURE_TWEAK_NAME_KEY, RBTGEC_TWEAK_REGIME_POISON),
+            (RBTCEI_BURE_TWEAK_VALUE_KEY, RBTCCC_ENTRY_GLOBAL_POISON),
+        ],
+    ) {
+        Ok(r) => r,
+        Err(e) => return rbtcee_Verdict::Fail(format!("starting the every-address crucible failed to run: {}", e)),
+    };
+    let _ = std::fs::write(dir.join("global-charge-stdout.txt"), &charge.stdout);
+    let _ = std::fs::write(dir.join("global-charge-stderr.txt"), &charge.stderr);
+    if charge.exit_code != 0 {
+        return rbtcee_Verdict::Fail(format!(
+            "starting the crucible under {} exited {}\n{}",
+            RBTCCC_ENTRY_GLOBAL_POISON,
+            charge.exit_code,
+            charge.stderr, //
+        ));
+    }
+    if !charge.stdout.contains(RBTCCC_ENTRY_GLOBAL_NOTICE) && !charge.stderr.contains(RBTCCC_ENTRY_GLOBAL_NOTICE) {
+        return rbtcee_Verdict::Fail(format!(
+            "starting the crucible under {} never said the entry port is {}",
+            RBTCCC_ENTRY_GLOBAL_POISON,
+            RBTCCC_ENTRY_GLOBAL_NOTICE, //
+        ));
+    }
+    let hosts = match zrbtccc_entry_bindings(ctx, port, dir) {
+        Ok(h) => h,
+        Err(e) => return rbtcee_Verdict::Fail(e),
+    };
+    for host in &hosts {
+        if !zrbtccc_host_is(host, IpAddr::is_unspecified) {
+            return rbtcee_Verdict::Fail(format!(
+                "entry port {} bound at {} — expected every address, bindings {:?}",
+                port,
+                host,
+                hosts, //
+            ));
+        }
+    }
+    let url = format!(
+        "http://{}:{}/txt/{}",
+        station,
+        port,
+        RBTCCC_PLUML_KNOWN_HASH, //
+    );
+    let (body, _) = match rbtccc_curl_get(&url) {
+        Ok(r) => r,
+        Err(e) => return rbtcee_Verdict::Fail(format!("curl error: {}", e)),
+    };
+    let _ = std::fs::write(dir.join("curl-response.txt"), &body);
+    if !body.contains("Alice") {
+        return rbtcee_Verdict::Fail(format!(
+            "entry port {} did not answer at this host's address {}:\n{}",
+            port,
+            station,
+            body, //
+        ));
+    }
+    rbtcee_Verdict::Pass
+}
+
 pub static RBTCCC_FIXTURE_TADMOR: rbtcee_Fixture = rbtcee_Fixture {
     name: crate::rbtcem_manifest::RBTCEM_FIXTURE_TADMOR,
     disposition: rbtcee_Disposition::Independent,
@@ -3157,7 +3468,9 @@ pub static RBTCCC_CASES_PLUML: &[rbtcee_Case] = &[
     rbtcee_case!(rbtccc_pluml_http_headers),
     rbtcee_case!(rbtccc_pluml_invalid_hash),
     rbtcee_case!(rbtccc_pluml_malformed_diagram),
-    rbtcee_case!(rbtccc_pluml_render_diagrams), //
+    rbtcee_case!(rbtccc_pluml_render_diagrams),
+    rbtcee_case!(rbtccc_pluml_entry_station_only),
+    rbtcee_case!(rbtccc_pluml_entry_global), //
 ];
 
 // Bottle/sentry security cases — shared by RBTCCC_FIXTURE_TADMOR and

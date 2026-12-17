@@ -270,6 +270,7 @@ zrblm_kindle() {
   zrblm_enroll RBRN RBRN_BOTTLE_HALLMARK             "${z_site}"    "" ""
   zrblm_enroll RBRN RBRN_BOTTLE_READINESS_DELAY_SEC  "${z_common}"
   zrblm_enroll RBRN RBRN_ENTRY_MODE                  "${z_common}"
+  zrblm_enroll RBRN RBRN_ENTRY_ACCESS_MODE           "${z_common}"
   zrblm_enroll RBRN RBRN_ENTRY_PORT_WORKSTATION      "${z_common}"
   zrblm_enroll RBRN RBRN_ENTRY_PORT_ENCLAVE          "${z_common}"
   zrblm_enroll RBRN RBRN_ENCLAVE_BASE_IP             "${z_common}"
