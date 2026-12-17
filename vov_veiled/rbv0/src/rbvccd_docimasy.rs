@@ -524,7 +524,7 @@ fn zrbvccd_reading(
     );
     rbvcel_log::rbvcel_line("  2. Read the pull request's \"Files changed\".");
     rbvcel_log::rbvcel_line(
-        "  3. Press \"Merge pull request\" and confirm; any of the merge buttons serves.",
+        "  3. Choose \"Squash and merge\" from the merge button's menu, and before you confirm, look that the commit's text shows the brief and its bullets and no branch name.",
     );
     rbvcel_log::rbvcel_line(&format!(
         "  4. Never press \"Delete branch\": {} needs {} standing in the {}.",
