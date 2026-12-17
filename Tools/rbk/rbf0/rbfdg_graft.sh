@@ -26,6 +26,10 @@
 
 set -euo pipefail
 
+# The governed words this file prints, from rb's generated constants. The sourced
+# file carries its own inclusion guard, so a sibling sourcing it costs nothing.
+source "${BASH_SOURCE[0]%/*}/../rbc0/rbcg_breviary.sh" || buc_die_now "Failed to source rbcg_breviary.sh"
+
 ######################################################################
 # External Functions (rbfdg_*)
 
@@ -35,7 +39,7 @@ rbfdg_graft() {
   local z_vessel_dir="${1:-}"
 
   # Documentation block
-  buc_doc_brief "Graft a locally-built image into GAR"
+  buc_doc_brief "${RBCG_ARK_GRAFT_BASE_LETTRINE} a locally-built image into GAR"
   buc_doc_param "vessel_dir" "Path to vessel directory containing rbrv.env"
   buc_doc_shown || return 0
 
@@ -56,10 +60,10 @@ rbfdg_graft() {
   # Load and validate vessel
   zrbfcv_load_vessel "${z_vessel_dir}"
   test "${RBRV_VESSEL_MODE:-}" = "rbnve_graft" \
-    || buc_die_now "Vessel '${RBRV_SIGIL}' is not a graft vessel (mode: ${RBRV_VESSEL_MODE:-unset})"
+    || buc_die_now "Vessel '${RBRV_SIGIL}' is not a ${RBCG_ARK_GRAFT_BASE} vessel (mode: ${RBRV_VESSEL_MODE:-unset})"
 
   test -n "${RBRV_GRAFT_IMAGE:-}" \
-    || buc_die_now "RBRV_GRAFT_IMAGE not set for graft vessel '${RBRV_SIGIL}' — anoint the vessel from a build, or set the slot by hand"
+    || buc_die_now "RBRV_GRAFT_IMAGE not set for ${RBCG_ARK_GRAFT_BASE} vessel '${RBRV_SIGIL}' — ${RBCG_DIRECTOR_ANOINT_BASE} the vessel from a build, or set the slot by hand"
 
   # Resolve tool images from reliquary (graft about+vouch steps use tool images)
   zrbfca_resolve_tool_images
@@ -160,7 +164,7 @@ rbfdg_graft() {
 
   # Summary
   echo "" || buc_die_now "Failed to print the summary"
-  buc_success "Graft complete: ${RBRV_SIGIL}"
+  buc_success "${RBCG_ARK_GRAFT_BASE_LETTRINE} complete: ${RBRV_SIGIL}"
   echo "  Hallmark: ${z_hallmark}" || buc_die_now "Failed to print the summary"
   echo "  Source:  ${z_local_image}" || buc_die_now "Failed to print the summary"
   echo "  Image:   ${z_image_ref}" || buc_die_now "Failed to print the summary"

@@ -20,10 +20,6 @@
 
 set -euo pipefail
 
-# The governed words this file prints, from rb's generated constants. The sourced
-# file carries its own inclusion guard, so a sibling sourcing it costs nothing.
-source "${BASH_SOURCE[0]%/*}/../rbc0/rbcg_breviary.sh" || buc_die_now "Failed to source rbcg_breviary.sh"
-
 source "${BURD_BUK_DIR}/buc_command.sh" || exit 1
 source "${BURD_BUK_DIR}/buym_yelp.sh" || exit 1
 
@@ -90,6 +86,6 @@ zrbfv0_furnish() {
   zrbz_kindle
 }
 
-buc_execute rbfv "Recipe ${RBCG_BOTTLE_BASE_LETTRINE} Foundry Verify" zrbfv0_furnish "$@"
+buc_execute rbfv "Recipe Bottle Foundry Verify" zrbfv0_furnish "$@"
 
 # eof

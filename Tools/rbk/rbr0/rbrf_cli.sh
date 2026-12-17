@@ -21,10 +21,6 @@
 
 set -euo pipefail
 
-# The governed words this file prints, from rb's generated constants. The sourced
-# file carries its own inclusion guard, so a sibling sourcing it costs nothing.
-source "${BASH_SOURCE[0]%/*}/../rbc0/rbcg_breviary.sh" || buc_die_now "Failed to source rbcg_breviary.sh"
-
 source "${BURD_BUK_DIR}/buc_command.sh" || exit 1
 source "${BURD_BUK_DIR}/buym_yelp.sh" || buc_die_now "Failed to source buym_yelp.sh"
 
@@ -50,7 +46,7 @@ rbrf_render() {
 
   local z_rbrf
   z_rbrf=$(rbcc_rbrf_file_flint_capture "${RBRR_ACTIVE_FOEDUS:-}") || buc_die_now "No active foedus resolved — RBRR_ACTIVE_FOEDUS unset or blank"
-  buv_render RBRF "RBRF - Recipe ${RBCG_BOTTLE_BASE_LETTRINE} Regime Federation" "${z_rbrf}"
+  buv_render RBRF "RBRF - Recipe Bottle Regime Federation" "${z_rbrf}"
 }
 
 ######################################################################
@@ -82,6 +78,6 @@ zrbrf_furnish() {
   zbupr_kindle
 }
 
-buc_execute rbrf_ "Recipe ${RBCG_BOTTLE_BASE_LETTRINE} Federation Regime" zrbrf_furnish "$@"
+buc_execute rbrf_ "Recipe Bottle Federation Regime" zrbrf_furnish "$@"
 
 # eof

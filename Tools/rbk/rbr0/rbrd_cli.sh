@@ -21,10 +21,6 @@
 
 set -euo pipefail
 
-# The governed words this file prints, from rb's generated constants. The sourced
-# file carries its own inclusion guard, so a sibling sourcing it costs nothing.
-source "${BASH_SOURCE[0]%/*}/../rbc0/rbcg_breviary.sh" || buc_die_now "Failed to source rbcg_breviary.sh"
-
 source "${BURD_BUK_DIR}/buc_command.sh" || exit 1
 source "${BURD_BUK_DIR}/buym_yelp.sh" || buc_die_now "Failed to source buym_yelp.sh"
 
@@ -46,7 +42,7 @@ rbrd_render() {
   buc_doc_brief "Display diagnostic view of RBRD depot regime configuration"
   buc_doc_shown || return 0
 
-  buv_render RBRD "RBRD - Recipe ${RBCG_BOTTLE_BASE_LETTRINE} Regime Depot" "${RBCC_rbrd_file}"
+  buv_render RBRD "RBRD - Recipe Bottle Regime Depot" "${RBCC_rbrd_file}"
 }
 
 ######################################################################
@@ -75,6 +71,6 @@ zrbrd_furnish() {
   zbupr_kindle
 }
 
-buc_execute rbrd_ "Recipe ${RBCG_BOTTLE_BASE_LETTRINE} Depot Regime" zrbrd_furnish "$@"
+buc_execute rbrd_ "Recipe Bottle Depot Regime" zrbrd_furnish "$@"
 
 # eof

@@ -25,6 +25,10 @@
 
 set -euo pipefail
 
+# The governed words this file prints, from rb's generated constants. The sourced
+# file carries its own inclusion guard, so a sibling sourcing it costs nothing.
+source "${BASH_SOURCE[0]%/*}/../rbc0/rbcg_breviary.sh" || buc_die_now "Failed to source rbcg_breviary.sh"
+
 ######################################################################
 # External Functions (rbfvg_*)
 
@@ -39,7 +43,7 @@ rbfvg_vouch_gate() {
 
   # Vouch package = rbi_hm/<H>/vouch, tag = <H> (hallmark-as-tag).
   local -r z_vouch_tag="${z_hallmark}"
-  buc_step "Vouch gate: checking ${RBGL_HALLMARKS_ROOT}/${z_hallmark}/${RBGC_ARK_BASENAME_VOUCH}:${z_vouch_tag}"
+  buc_step "${RBCG_ARK_VOUCH_BASE_LETTRINE} gate: checking ${RBGL_HALLMARKS_ROOT}/${z_hallmark}/${RBGC_ARK_BASENAME_VOUCH}:${z_vouch_tag}"
 
   local zSECRET_token
   zSECRET_token=$(rbau_token_capture "${RBCC_mantle_director}") \
@@ -56,10 +60,10 @@ rbfvg_vouch_gate() {
   z_vouch_http_code=$(<"${ZRBFC0_SCRATCH_FILE}") || buc_die_now "Failed to read: ${ZRBFC0_SCRATCH_FILE}"
 
   if test "${z_vouch_http_code}" != "200"; then
-    buc_die_now "Hallmark not vouched: ${z_hallmark} (HTTP ${z_vouch_http_code} — refusing to use unvouched image)"
+    buc_die_now "Hallmark not ${RBCG_ARK_VOUCH_PAST}: ${z_hallmark} (HTTP ${z_vouch_http_code} — refusing to use unvouched image)"
   fi
 
-  buc_info "Vouch verified: ${RBGL_HALLMARKS_ROOT}/${z_hallmark}/${RBGC_ARK_BASENAME_VOUCH}:${z_vouch_tag}"
+  buc_info "${RBCG_ARK_VOUCH_BASE_LETTRINE} verified: ${RBGL_HALLMARKS_ROOT}/${z_hallmark}/${RBGC_ARK_BASENAME_VOUCH}:${z_vouch_tag}"
 }
 
 # eof

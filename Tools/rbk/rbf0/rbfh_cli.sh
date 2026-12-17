@@ -29,10 +29,6 @@
 
 set -euo pipefail
 
-# The governed words this file prints, from rb's generated constants. The sourced
-# file carries its own inclusion guard, so a sibling sourcing it costs nothing.
-source "${BASH_SOURCE[0]%/*}/../rbc0/rbcg_breviary.sh" || buc_die_now "Failed to source rbcg_breviary.sh"
-
 source "${BURD_BUK_DIR}/buc_command.sh" || exit 1
 source "${BURD_BUK_DIR}/buym_yelp.sh" || exit 1
 
@@ -58,7 +54,7 @@ rbfh_check_vessel() {
   zrbfh_sentinel
   zrbfc0_sentinel
 
-  buc_doc_brief "Check a vessel's ${RBCG_ARK_CONJURE_BASE} Dockerfile against the FROM-line hygiene contract"
+  buc_doc_brief "Check a vessel's conjure Dockerfile against the FROM-line hygiene contract"
   buc_doc_param "vessel" "Vessel sigil or path to vessel directory"
   buc_doc_shown || return 0
 
@@ -136,6 +132,6 @@ zrbfh_furnish() {
   zrbz_kindle
 }
 
-buc_execute rbfh_ "Recipe ${RBCG_BOTTLE_BASE_LETTRINE} Foundry Hygiene" zrbfh_furnish "$@"
+buc_execute rbfh_ "Recipe Bottle Foundry Hygiene" zrbfh_furnish "$@"
 
 # eof
