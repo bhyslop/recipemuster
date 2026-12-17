@@ -560,7 +560,6 @@ zrblm_furnish() {
 
   local z_rbk_kit_dir="${BASH_SOURCE[0]%/*/*}"
   source "${z_rbk_kit_dir}/rbc0/rbcc_constants.sh"      || buc_die_now "Failed to source rbcc_constants.sh"
-  source "${z_rbk_kit_dir}/rbc0/rbcg_breviary.sh"       || buc_die_now "Failed to source rbcg_breviary.sh"
   source "${z_rbk_kit_dir}/rbl0/rblm_proscription.sh"       || buc_die_now "Failed to source rblm_proscription.sh"
 
   source "${BURD_BUK_DIR}/buh_handbook.sh"      || buc_die_now "Failed to source buh_handbook.sh"

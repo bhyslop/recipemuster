@@ -115,9 +115,12 @@ zrbgp_furnish() {
   # drives the shared core with the payor credential, not a don, and the
   # pool-scoped admission core reads no provider, so gird enforces RBRW
   # without RBRF — an active foedus need not stand before the founding admission.
+  # install writes the payor's credential, whose path rides the repo regime's
+  # secrets directory, and reads no depot field, so it enforces RBRR alone.
   # Every other command works a specific depot.
   case "${z_command}" in
     rbgp_depot_list|rbgp_depot_leftovers|rbgp_billing_links|rbgp_manor_escheat) : ;;
+    rbgp_install)                                       zrbrr_enforce ;;
     rbgp_manor_affiance|rbgp_manor_jilt)                zrbrw_enforce; zrbrf_enforce ;;
     rbgp_manor_raze)                                    zrbrw_enforce ;;
     rbgp_manor_instaurate)                              zrbrw_enforce; zrbrd_enforce ;;

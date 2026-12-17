@@ -29,6 +29,8 @@ zrbfl0_furnish() {
   buc_doc_env_row "BURD_NOW_STAMP        " "Bash Dispatch Utility provided string unique between invocations"
   buc_doc_env_done || return 0
 
+  local -r z_command="${1:-}"
+
   local z_rbk_kit_dir="${BASH_SOURCE[0]%/*/*}"
   source "${BURD_BUK_DIR}/buf_fact.sh" || buc_die_now "Failed to source buf_fact.sh"
   source "${z_rbk_kit_dir}/rbc0/rbcc_constants.sh" || buc_die_now "Failed to source rbcc_constants.sh"
@@ -62,10 +64,15 @@ zrbfl0_furnish() {
   zrbrd_kindle
   zrbrf_kindle
   zrbrw_kindle
-  zrbrr_enforce
-  zrbrd_enforce
-  zrbrf_enforce
-  zrbrw_enforce
+  # Per-command regime enforcement. anoint, feoff and seise each rewrite one
+  # local file from a chained fact or a given touchmark: they read the repo
+  # regime (the vessel directory, the substrate field) and no depot, federation
+  # or workforce value, so they enforce RBRR alone. Every other command reaches
+  # the registry under a donned mantle and enforces all four.
+  case "${z_command}" in
+    rbfla_anoint|rbflf_feoff|rbfls_seise) zrbrr_enforce ;;
+    *)                                    zrbrr_enforce; zrbrd_enforce; zrbrf_enforce; zrbrw_enforce ;;
+  esac
   zrbdc_kindle
 
   source "${z_rbk_kit_dir}/rbr0/rbrv_regime.sh" || buc_die_now "Failed to source rbrv_regime.sh"
