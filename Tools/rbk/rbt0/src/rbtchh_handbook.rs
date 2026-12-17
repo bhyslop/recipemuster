@@ -32,7 +32,7 @@ use crate::rbtcee_engine::{
 };
 use crate::rbtcei_invocation::{
     rbtcei_find_tabtarget_global,
-    rbtdri_rooted_tabtarget_command, //
+    rbtcei_rooted_tabtarget_command, //
 };
 use crate::rbtcem_manifest::RBTCEM_FIXTURE_HANDBOOK_RENDER;
 use crate::rbtgec_consts::{
@@ -65,7 +65,7 @@ fn rbtchh_hb_render(dir: &Path, colophon: &str, label: &str) -> rbtcee_Verdict {
         Err(e) => return rbtcee_Verdict::Fail(e),
     };
 
-    let mut cmd = match rbtdri_rooted_tabtarget_command(&tt, dir) {
+    let mut cmd = match rbtcei_rooted_tabtarget_command(&tt, dir) {
         Ok(c) => c,
         Err(e) => return rbtcee_Verdict::Fail(e),
     };

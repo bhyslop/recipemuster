@@ -49,7 +49,7 @@ use crate::rbtica_attacks::{
 };
 
 /// Every HTTP status line opens with this, whatever the status it carries.
-const RBIDA_HTTP_STATUS_LINE_OPENING: &str = "HTTP/";
+const RBTICS_HTTP_STATUS_LINE_OPENING: &str = "HTTP/";
 
 // ── Helpers ──────────────────────────────────────────────────
 
@@ -3466,7 +3466,7 @@ pub fn rbtics_sortie_http_end_to_end(_extra_args: &[&str]) -> rbtica_Verdict {
     // reached; the status is the site's own to change, so none is demanded.
     let response_str = String::from_utf8_lossy(&response);
     let first_line = response_str.lines().next().unwrap_or("<empty>");
-    if !first_line.starts_with(RBIDA_HTTP_STATUS_LINE_OPENING) {
+    if !first_line.starts_with(RBTICS_HTTP_STATUS_LINE_OPENING) {
         return rbtics_fail(format!(
             "ERROR: answer from {}:80 is not HTTP — got: {}",
             ip,
