@@ -19,11 +19,16 @@
 #
 # Recipe Bottle Common Vocabulary — handbook-facing constants
 #
-# Kindled after regime loads (needs RBRR_PUBLIC_DOCS_URL).  Does not
-# source or kindle anything itself — the consuming _cli.sh is responsible
-# for sourcing buym_yelp.sh and this file, then calling zrbyc_kindle.
+# Kindled after regime loads (needs RBRR_PUBLIC_DOCS_URL, which may be blank,
+# and RBCC_olympiad_name).  Does not source or kindle anything itself — the
+# consuming _cli.sh is responsible for sourcing buym_yelp.sh,
+# rbcc_constants.sh and this file, then calling zrbyc_kindle.
 #
 # Contents organized by kind:
+#
+#   0. The address every printed link opens, built here and nowhere else:
+#      RBYC_DOCS_BASE, the directory the pages stand in, and
+#      RBYC_README_URL, the README page joined after it.
 #
 #   1. Linked-term yelp fragments (RBYC_DEPOT, RBYC_VESSEL, ...) —
 #      diastema-marked yelp fragments for interpolation into buh_line:
@@ -52,8 +57,18 @@ zrbyc_kindle() {
 
   zbuym_sentinel
 
-  local -r z_docs="${RBRR_PUBLIC_DOCS_URL}"
+  # --- The address every link opens ---
+  #
+  # Blank, the setting leaves the pages of the olympiad this kit was released as.
+  # Filled, it is the address of a README.md to open instead, and its directory
+  # is kept, so the pages beside that README open from the same place.
+  local z_base="https://github.com/scaleinv/recipebottle/blob/${RBCC_olympiad_name}"
+  test -z "${RBRR_PUBLIC_DOCS_URL}" || z_base="${RBRR_PUBLIC_DOCS_URL%/*}"
+  readonly RBYC_DOCS_BASE="${z_base}"
+  readonly RBYC_README_PAGE="README.md"
+  readonly RBYC_README_URL="${RBYC_DOCS_BASE}/${RBYC_README_PAGE}"
 
+  local -r z_docs="${RBYC_README_URL}"
 
   # --- Paddock anchor inventory ---
 

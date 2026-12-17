@@ -110,7 +110,7 @@ rbho_director_graft() {
     fi
   fi
 
-  buym_link_yawp "${RBRR_PUBLIC_DOCS_URL}" "Vessel" "${z_vessel}"; local -r z_lk_vessel="${z_buym_yelp}"
+  buym_link_yawp "${RBYC_README_URL}" "Vessel" "${z_vessel}"; local -r z_lk_vessel="${z_buym_yelp}"
 
   buh_section "Graft — Push a Local Image to the Depot"
   buh_e

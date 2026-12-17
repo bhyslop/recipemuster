@@ -15,8 +15,14 @@
 // the regulus atop it, and PUSHES NOTHING. It severs the clone's origin, so
 // the finished regulus holds zero remotes and no upstream: the cut wires no
 // remote that could reach the public target, so no bug in it can, and a bare
-// push from the regulus goes nowhere. The two public pushes are ostend's
+// push from the regulus goes nowhere. The three public pushes are ostend's
 // alone, each naming its address and its one refspec behind its own prompt.
+//
+// THE CUT WRITES ONE LINE OF THE KIT. The olympiad's public name goes into the
+// kit's one constant holding it, ahead of the sterilize, so the links a
+// delivered kit prints name the tag ostend puts on the promoted commit. The
+// freshness re-cut writes the name the standing regulus carries, read off its
+// commit, since a re-cut without it would differ from every standing regulus.
 //
 // THE REGULUS IS BUILT BY ADDITION, and everything else here follows from
 // it. The clone is of the PUBLIC repository, so the object graph the push
@@ -82,6 +88,19 @@ const RBVCEX_TEXT_BULLETS_MIN: usize = 3;
 const RBVCEX_TEXT_BULLETS_MAX: usize = 5;
 const RBVCEX_TEXT_BULLET: &str = "- ";
 const RBVCEX_TEXT_CONTINUE: &str = "  ";
+
+/// The kit's own bash constants module, relative to a repo root: the home of the
+/// one line holding the olympiad's public name, and of the probe branch's name.
+pub(crate) const RBVCEX_CONSTANTS_MODULE: &str = "Tools/rbk/rbc0/rbcc_constants.sh";
+
+/// The one line of that module holding the olympiad's public name, as the text
+/// ahead of the name and the text after it; the line carries nothing else.
+const RBVCEX_NAME_OPEN: &str = "readonly RBCC_olympiad_name=\"";
+const RBVCEX_NAME_CLOSE: &str = "\"";
+
+/// How many numbers an olympiad's public name holds, and what parts them.
+const RBVCEX_NAME_NUMBERS: usize = 3;
+const RBVCEX_NAME_JOINT: char = '.';
 
 /// The sterilize script, repo-relative. The cut runs THE REGULUS'S copy of
 /// this path, never the maintainer's — the perambulation is what guarantees
@@ -190,8 +209,180 @@ pub fn rbvcex_text_verdict(raw: &str) -> Result<String, Vec<String>> {
     }
 }
 
+/// An olympiad's public name judged against its shape, pure: three decimal
+/// numbers joined by dots, none opening on a zero unless it is zero itself, and
+/// nothing else.
+pub fn rbvcex_name_shape(name: &str) -> Result<(), String> {
+    let numbers: Vec<&str> = name.split(RBVCEX_NAME_JOINT).collect();
+    let number = |n: &&str| {
+        !n.is_empty() && n.chars().all(|c| c.is_ascii_digit()) && (*n == "0" || !n.starts_with('0'))
+    };
+    if numbers.len() == RBVCEX_NAME_NUMBERS && numbers.iter().all(number) {
+        return Ok(());
+    }
+    Err(format!(
+        "'{}' is not an {} public name: three numbers joined by dots, none opening on a zero, as 1.2.3",
+        name,
+        rbvgeb_breviary::RBVGEB_OLYMPIAD_POSSESSIVE, //
+    ))
+}
+
+/// The name one line of the constants module holds, where the line is the one
+/// that holds it.
+fn zrbvcex_name_on(line: &str) -> Option<&str> {
+    line.strip_prefix(RBVCEX_NAME_OPEN)
+        .and_then(|rest| rest.strip_suffix(RBVCEX_NAME_CLOSE))
+}
+
+/// The one name the constants module's text holds, pure: a refusal where no
+/// line holds one, or more than one does.
+pub(crate) fn zrbvcex_name_read(module: &str) -> Result<String, String> {
+    let held: Vec<&str> = module.lines().filter_map(zrbvcex_name_on).collect();
+    match held.as_slice() {
+        [name] => Ok(name.to_string()),
+        _ => Err(format!(
+            "{} carries {} line(s) holding the {} public name, not exactly one",
+            RBVCEX_CONSTANTS_MODULE,
+            held.len(),
+            rbvgeb_breviary::RBVGEB_OLYMPIAD_POSSESSIVE, //
+        )),
+    }
+}
+
+/// The constants module's text with `name` on its one line, every other byte as
+/// it stood, pure: a refusal unless exactly one such line stands.
+pub(crate) fn zrbvcex_name_written(module: &str, name: &str) -> Result<String, String> {
+    zrbvcex_name_read(module)?;
+    Ok(module
+        .split_inclusive('\n')
+        .map(|line| {
+            let body = line.strip_suffix('\n').unwrap_or(line);
+            match zrbvcex_name_on(body) {
+                Some(_) => format!(
+                    "{}{}{}{}",
+                    RBVCEX_NAME_OPEN,
+                    name,
+                    RBVCEX_NAME_CLOSE,
+                    &line[body.len()..], //
+                ),
+                None => line.to_string(),
+            }
+        })
+        .collect())
+}
+
+/// Write the olympiad's public name into the clone's own constants module,
+/// before its sterilize sources it. Fatal unless exactly one line holds it.
+fn zrbvcex_write_name(clone_dir: &Path, name: &str) {
+    let path = clone_dir.join(RBVCEX_CONSTANTS_MODULE);
+    let module = std::fs::read_to_string(&path).unwrap_or_else(|e| {
+        crate::rbvcel_fatal!(
+            "cannot read {}: {}",
+            path.display(),
+            e, //
+        )
+    });
+    let written = zrbvcex_name_written(&module, name).unwrap_or_else(|refusal| {
+        crate::rbvcel_fatal!(
+            "{}",
+            refusal, //
+        )
+    });
+    std::fs::write(&path, written).unwrap_or_else(|e| {
+        crate::rbvcel_fatal!(
+            "cannot write {}: {}",
+            path.display(),
+            e, //
+        )
+    });
+}
+
+/// The olympiad's public name a standing regulus carries, read off its one
+/// commit and never its working files. Fatal where it holds none of the shape,
+/// as one cut before the name was written into it does.
+pub fn rbvcex_standing_name(regulus_clone: &Path, top: &Path) -> String {
+    let clone = rbvcep_repo::rbvcep_as_str(regulus_clone);
+    let blob = format!(
+        "HEAD:{}",
+        RBVCEX_CONSTANTS_MODULE, //
+    );
+    let got = rbvcer_run::rbvcer_capture("git", &["-C", &clone, "show", &blob], top);
+    let name = if got.code == 0 {
+        zrbvcex_name_read(&got.stdout)
+    } else {
+        Err(got.stderr.trim().to_string())
+    };
+    name.and_then(|n| rbvcex_name_shape(&n).map(|_| n))
+        .unwrap_or_else(|refusal| {
+            crate::rbvcel_fatal!(
+                "the standing {} carries no {} public name: {}; run {} again, naming one",
+                rbvgeb_breviary::RBVGEB_REGULUS_BASE,
+                rbvgeb_breviary::RBVGEB_OLYMPIAD_POSSESSIVE,
+                refusal,
+                rbvgeb_breviary::RBVGEB_ESSAI_BASE, //
+            )
+        })
+}
+
+/// The ref an olympiad's public name stands at as a tag.
+pub(crate) fn rbvcex_tag_ref(name: &str) -> String {
+    format!(
+        "refs/tags/{}",
+        name, //
+    )
+}
+
+/// The commit a listing's tag of `name` comes to, pure: the peeled line where
+/// the tag is annotated, else the tag's own; None where no such tag is listed.
+pub(crate) fn rbvcex_tag_commit(refs: &[(String, String)], name: &str) -> Option<String> {
+    let tag_ref = rbvcex_tag_ref(name);
+    let peeled_ref = format!(
+        "{}^{{}}",
+        tag_ref, //
+    );
+    let at = |wanted: &str| {
+        refs.iter()
+            .find(|(_, n)| n == wanted)
+            .map(|(sha, _)| sha.clone())
+    };
+    at(&peeled_ref).or_else(|| at(&tag_ref))
+}
+
+/// Whether `name` is free to be given on the repository a listing was read from,
+/// pure. A branch of that name refuses wherever it stands, since a link could
+/// not tell it from the tag; a tag of it refuses unless it comes to `tip`, the
+/// commit being given the name, where one is given. A name once held is spent:
+/// a tag never moves.
+pub(crate) fn rbvcex_name_free(
+    refs: &[(String, String)],
+    name: &str,
+    tip: Option<&str>,
+    base_noun: &str,
+) -> Result<(), String> {
+    let branch_ref = format!(
+        "refs/heads/{}",
+        name, //
+    );
+    let branch = refs.iter().find(|(_, n)| n == &branch_ref);
+    let (kind, sha) = match (branch, rbvcex_tag_commit(refs, name)) {
+        (Some((sha, _)), _) => ("a branch", sha.clone()),
+        (None, Some(sha)) if tip != Some(sha.as_str()) => ("a tag", sha),
+        _ => return Ok(()),
+    };
+    Err(format!(
+        "the {} already holds {} as {} at {}, and an {} public name is given once and never moved; run {} again under a name nothing holds",
+        base_noun,
+        name,
+        kind,
+        sha,
+        rbvgeb_breviary::RBVGEB_OLYMPIAD_POSSESSIVE,
+        rbvgeb_breviary::RBVGEB_ESSAI_BASE, //
+    ))
+}
+
 /// Cut the delivery regulus by addition into {target_dir}/regulus, atop the
-/// elected world's public base, its one commit carrying `text` as its message —
+/// elected world's public base, its kit carrying `name` as the olympiad's public
+/// name and its one commit carrying `text` as its message —
 /// the prepared text essai checked — or, given none, the fixed subject the
 /// freshness re-cut carries.
 /// Fatal on any deficit; returns the regulus clone path only when every
@@ -203,6 +394,7 @@ pub fn rbvcex_cut(
     top: &Path,
     target_dir: &Path,
     world: rbvcew_world::rbvcew_World,
+    name: &str,
     text: Option<&str>,
 ) -> PathBuf {
     let bundle = rbvcew_world::rbvcew_bundle(world);
@@ -380,6 +572,10 @@ pub fn rbvcex_cut(
     rbvcel_log::rbvcel_line(&format!(
         "Regulus branch:     {}",
         RBVCEX_REGULUS_BRANCH, //
+    ));
+    rbvcel_log::rbvcel_line(&format!(
+        "Public name:        {}",
+        name, //
     ));
     rbvcel_log::rbvcel_blank();
     rbvcel_log::rbvcel_line(&format!(
@@ -598,6 +794,13 @@ pub fn rbvcex_cut(
         );
     }
 
+    rbvcel_log::rbvcel_step(&format!(
+        "Writing the {} public name {} into the kit",
+        rbvgeb_breviary::RBVGEB_OLYMPIAD_POSSESSIVE,
+        name, //
+    ));
+    zrbvcex_write_name(&clone_dir, name);
+
     // The clone runs ITS OWN copy — a process cannot regenerate from
     // lustrated values unless its modules are the lustrated modules (see
     // rblm_sterilize.sh). The one subprocess of the cut, by design. Its
@@ -740,7 +943,7 @@ pub fn rbvcex_cut(
     // The clone was severed above; this proves the sever held and nothing
     // re-wired a remote. With no remote, no bare command in the clone can
     // reach the public target: only a push naming the address outright does,
-    // and ostend's two are the only such pushes.
+    // and ostend's three are the only such pushes.
     rbvcel_log::rbvcel_step("Asserting the regulus holds zero remotes");
     let remotes = rbvcer_run::rbvcer_capture("git", &["-C", &clone, "remote"], top);
     if remotes.code != 0 {
@@ -930,7 +1133,8 @@ pub fn rbvcex_assert_narthex_private(top: &Path, world: rbvcew_world::rbvcew_Wor
 ///
 /// The elected world threads into the re-cut and never defaults: a practice
 /// re-cut against the real base would pass by coincidence of trees and prove
-/// nothing.
+/// nothing. The re-cut carries the public name the standing regulus carries, read
+/// off its commit: the name is the one thing the maintainer tree does not hold.
 ///
 /// Fatal on drift, naming the standing remedy: the cycle returns to essai,
 /// never forward.
@@ -950,7 +1154,8 @@ pub fn rbvcex_assert_fresh(
     rbvcel_log::rbvcel_step(
         "Scratch re-cutting the maintainer tree's shipped bytes to assert freshness",
     );
-    let scratch_clone = rbvcex_cut(top, &freshness_parent, world, None);
+    let name = rbvcex_standing_name(regulus_clone, top);
+    let scratch_clone = rbvcex_cut(top, &freshness_parent, world, &name, None);
 
     let standing_tree = rbvcep_repo::rbvcep_tree_hash(regulus_clone, top);
     let scratch_tree = rbvcep_repo::rbvcep_tree_hash(&scratch_clone, top);

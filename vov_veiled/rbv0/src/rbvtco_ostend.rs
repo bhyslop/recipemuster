@@ -4,15 +4,18 @@
 //
 // Author: Brad Hyslop <bhyslop@scaleinvariant.org>
 //
-// RBVTCO — ostend's private-reading gate (RBSHO step 2) and its two public
-// pushes (RBSHO steps 4 and 5). Scratch bare repositories on the file protocol
+// RBVTCO — ostend's private-reading gate (RBSHO step 2) and its three public
+// pushes (RBSHO steps 4, 5 and 6). Scratch bare repositories on the file protocol
 // stand as the narthex and the public base: a narthex whose main holds the
 // regulus tree admits the showing, and one whose main is unmerged or absent
 // refuses with the compare link. In both worlds each push goes from the
 // regulus to the bundle's base URL alone, naming one refspec and no flag; run
 // over the scratch base, the staging push leaves main untouched, the promotion
 // fast-forwards it to the regulus tip, a moved main refuses the promotion, and
-// the regulus keeps no remote and no upstream through both. The scratch stands
+// the regulus keeps no remote and no upstream through both. The tag that gives
+// the promoted commit its public name is pushed on yes and on no other answer,
+// a tag already at the tip asks nothing, and a name the base holds elsewhere, as
+// a tag or as a branch, refuses with no question asked. The scratch stands
 // under the crate's own ignored build directory; every git call the hurdle
 // makes runs with a scratch global, no system config and the file protocol
 // alone, set per command and never on the process.
@@ -23,18 +26,27 @@ use std::path::{
 };
 
 use crate::rbvcco_ostend::{
+    zrbvcco_Tagged,
     zrbvcco_narthex_main_tree,
+    zrbvcco_promoted,
     zrbvcco_promotion_refspec,
+    zrbvcco_prompted_tag,
     zrbvcco_push,
     zrbvcco_push_args,
     zrbvcco_reading_verdict,
-    zrbvcco_staging_refspec, //
+    zrbvcco_staging_refspec,
+    zrbvcco_tag_refspec, //
 };
+use crate::rbvcep_repo::rbvcep_ls_remote_capture;
 use crate::rbvcew_world::{
     RBVCEW_AGORA,
     RBVCEW_PALAESTRA, //
 };
-use crate::rbvcex_expede::RBVCEX_REGULUS_BRANCH;
+use crate::rbvcex_expede::{
+    rbvcex_name_free,
+    rbvcex_tag_commit,
+    RBVCEX_REGULUS_BRANCH, //
+};
 
 /// A compare link standing in for the bundle's, spelled here as the oracle.
 const ZRBVTCO_COMPARE: &str =
@@ -51,6 +63,13 @@ const ZRBVTCO_FORBIDDEN: [&str; 8] = [
     "--mirror",
     "--tags",
 ];
+
+/// A public name no olympiad and no repository holds, and its tag's ref.
+const ZRBVTCO_NAME: &str = "7.8.9";
+const ZRBVTCO_TAG_REF: &str = "refs/tags/7.8.9";
+
+/// How the hurdles' scratch base is named in what is said about it.
+const ZRBVTCO_NOUN: &str = "scratch base";
 
 pub(crate) struct zrbvtco_Scratch {
     pub(crate) root: PathBuf,
@@ -258,7 +277,7 @@ fn rbvtco_unmerged_or_absent_reading_refuses_with_the_compare_link() {
 /// In both worlds each push names the regulus, the bundle's base URL alone
 /// and one refspec, and no flag a fan-out or a force would need.
 #[test]
-fn rbvtco_both_pushes_name_the_base_url_and_one_refspec_in_both_worlds() {
+fn rbvtco_each_push_names_the_base_url_and_one_refspec_in_both_worlds() {
     let staging = format!(
         "{}:{}",
         RBVCEX_REGULUS_BRANCH,
@@ -270,8 +289,10 @@ fn rbvtco_both_pushes_name_the_base_url_and_one_refspec_in_both_worlds() {
     );
     assert_eq!(zrbvcco_staging_refspec(), staging);
     assert_eq!(zrbvcco_promotion_refspec(), promotion);
+    let tag = "refs/tags/7.8.9:refs/tags/7.8.9".to_string();
+    assert_eq!(zrbvcco_tag_refspec(ZRBVTCO_NAME), tag);
     for bundle in [&RBVCEW_AGORA, &RBVCEW_PALAESTRA] {
-        for refspec in [&staging, &promotion] {
+        for refspec in [&staging, &promotion, &tag] {
             let args = zrbvcco_push_args("/r", bundle.base_url, refspec);
             assert_eq!(
                 args,
@@ -365,6 +386,187 @@ fn rbvtco_moved_main_refuses_the_promotion() {
     assert_eq!(
         zrbvtco_git(&s.public, &["rev-parse", "refs/heads/main"], &s.global),
         moved,
+    );
+    std::fs::remove_dir_all(&s.root).expect("scratch root must be removable");
+}
+
+/// Ask for the tag over the scratch base with `answer` typed, and say how much
+/// of the answer was read.
+fn zrbvtco_ask_tag(s: &zrbvtco_Scratch, answer: &str) -> (Result<zrbvcco_Tagged, String>, u64) {
+    let mut typed = std::io::Cursor::new(answer.as_bytes().to_vec());
+    let got = zrbvcco_prompted_tag(
+        &s.regulus,
+        &zrbvtco_str(&s.public),
+        ZRBVTCO_NOUN,
+        ZRBVTCO_NAME,
+        &s.tip,
+        &s.root,
+        &mut typed,
+    );
+    (got, typed.position())
+}
+
+/// Every ref the scratch base holds, one to a line.
+fn zrbvtco_public_refs(s: &zrbvtco_Scratch) -> String {
+    zrbvtco_git(
+        &s.public,
+        &["for-each-ref", "--format=%(objectname) %(refname)"],
+        &s.global,
+    )
+}
+
+/// Promote the candidate over the scratch base, staging push first.
+fn zrbvtco_promote(s: &zrbvtco_Scratch) {
+    let base_url = zrbvtco_str(&s.public);
+    for refspec in [zrbvcco_staging_refspec(), zrbvcco_promotion_refspec()] {
+        assert_eq!(zrbvcco_push(&s.regulus, &base_url, &refspec, &s.root), 0);
+    }
+}
+
+/// On any answer but yes no tag reaches the base and nothing on it moves; on
+/// yes the tag stands there at the candidate's tip, both branches where the
+/// promotion left them, and the candidate keeps no remote.
+#[test]
+fn rbvtco_the_tag_is_pushed_on_yes_and_on_nothing_else() {
+    let s = zrbvtco_scratch("tag_answer");
+    zrbvtco_promote(&s);
+    let before = zrbvtco_public_refs(&s);
+    for answer in ["n\n", "\n", "", "yess\n"] {
+        let (got, _) = zrbvtco_ask_tag(&s, answer);
+        assert_eq!(got, Ok(zrbvcco_Tagged::Declined), "answer {:?}", answer);
+        assert_eq!(
+            zrbvtco_public_refs(&s),
+            before,
+            "answer {:?} moved a ref",
+            answer, //
+        );
+    }
+    let (got, _) = zrbvtco_ask_tag(&s, "y\n");
+    assert_eq!(got, Ok(zrbvcco_Tagged::Pushed(0)));
+    assert_eq!(
+        zrbvtco_git(
+            &s.public,
+            &["rev-parse", &format!("{}^{{commit}}", ZRBVTCO_TAG_REF)],
+            &s.global,
+        ),
+        s.tip,
+    );
+    assert_eq!(
+        zrbvtco_public_refs(&s),
+        format!(
+            "{}\n{} {}",
+            before,
+            s.tip,
+            ZRBVTCO_TAG_REF, //
+        ),
+        "the tag push must add the one ref and move none",
+    );
+    assert_eq!(zrbvtco_git(&s.regulus, &["remote"], &s.global), "");
+    std::fs::remove_dir_all(&s.root).expect("scratch root must be removable");
+}
+
+/// A tag already at the candidate's tip, lightweight or annotated, is said and
+/// asked nothing: not a byte of the answer is read and no ref moves.
+#[test]
+fn rbvtco_a_tag_at_the_tip_asks_nothing() {
+    for annotated in [false, true] {
+        let s = zrbvtco_scratch("tag_stands");
+        zrbvtco_promote(&s);
+        let args: Vec<&str> = if annotated {
+            vec!["tag", "-a", "-m", "named", ZRBVTCO_NAME, &s.tip]
+        } else {
+            vec!["tag", ZRBVTCO_NAME, &s.tip]
+        };
+        zrbvtco_git(&s.public, &args, &s.global);
+        let before = zrbvtco_public_refs(&s);
+        let (got, read) = zrbvtco_ask_tag(&s, "y\n");
+        assert_eq!(got, Ok(zrbvcco_Tagged::Stood), "annotated {}", annotated);
+        assert_eq!(read, 0, "an answer was read where none was asked");
+        assert_eq!(zrbvtco_public_refs(&s), before);
+        let refs =
+            rbvcep_ls_remote_capture(&zrbvtco_str(&s.public), &s.root).expect("the base must read");
+        assert_eq!(rbvcex_tag_commit(&refs, ZRBVTCO_NAME), Some(s.tip.clone()));
+        std::fs::remove_dir_all(&s.root).expect("scratch root must be removable");
+    }
+}
+
+/// A name the base holds anywhere but at the candidate's tip refuses the
+/// showing on the listing taken before the staging push, and refuses the tag
+/// with no question asked: a tag at another commit, lightweight or annotated,
+/// and a branch, even one at the tip. The base is as it stood.
+#[test]
+fn rbvtco_a_held_name_refuses_before_the_staging_push() {
+    for case in ["tag", "annotated tag", "branch", "branch at the tip"] {
+        let s = zrbvtco_scratch("tag_held");
+        match case {
+            "tag" => zrbvtco_git(&s.public, &["tag", ZRBVTCO_NAME, &s.base], &s.global),
+            "annotated tag" => zrbvtco_git(
+                &s.public,
+                &["tag", "-a", "-m", "held", ZRBVTCO_NAME, &s.base],
+                &s.global,
+            ),
+            "branch" => zrbvtco_git(&s.public, &["branch", ZRBVTCO_NAME, &s.base], &s.global),
+            _ => zrbvtco_git(
+                &s.regulus,
+                &[
+                    "push",
+                    "-q",
+                    &zrbvtco_str(&s.public),
+                    "HEAD:refs/heads/7.8.9",
+                ],
+                &s.global,
+            ),
+        };
+        let before = zrbvtco_public_refs(&s);
+        let refs =
+            rbvcep_ls_remote_capture(&zrbvtco_str(&s.public), &s.root).expect("the base must read");
+        assert!(
+            !refs.iter().any(|(_, n)| n.ends_with(RBVCEX_REGULUS_BRANCH)),
+            "{}: the listing must be the one before the staging push",
+            case, //
+        );
+        let refusal = rbvcex_name_free(&refs, ZRBVTCO_NAME, Some(&s.tip), ZRBVTCO_NOUN)
+            .expect_err("a held name must refuse the showing");
+        assert!(
+            refusal.contains("already holds 7.8.9"),
+            "{}: the refusal does not name what is held: {}",
+            case,
+            refusal, //
+        );
+        let (got, read) = zrbvtco_ask_tag(&s, "y\n");
+        assert_eq!(got, Err(refusal), "{}", case);
+        assert_eq!(read, 0, "{}: an answer was read", case);
+        assert_eq!(zrbvtco_public_refs(&s), before, "{}: a ref moved", case);
+        std::fs::remove_dir_all(&s.root).expect("scratch root must be removable");
+    }
+}
+
+/// The base's main reads as promoted only once it stands at the candidate's
+/// tip, which is what lets a run be taken up again for its tag alone.
+#[test]
+fn rbvtco_promoted_reads_the_tip_alone() {
+    let s = zrbvtco_scratch("promoted");
+    let read = || {
+        let refs =
+            rbvcep_ls_remote_capture(&zrbvtco_str(&s.public), &s.root).expect("the base must read");
+        zrbvcco_promoted(&refs, &s.tip)
+    };
+    assert!(!read(), "a main at the base is not promoted");
+    assert_eq!(
+        zrbvcco_push(
+            &s.regulus,
+            &zrbvtco_str(&s.public),
+            &zrbvcco_staging_refspec(),
+            &s.root
+        ),
+        0
+    );
+    assert!(!read(), "a staged branch is not a promotion");
+    zrbvtco_promote(&s);
+    assert!(read(), "a main at the tip is promoted");
+    assert!(
+        !zrbvcco_promoted(&[], &s.tip),
+        "an empty base is not promoted"
     );
     std::fs::remove_dir_all(&s.root).expect("scratch root must be removable");
 }

@@ -8,7 +8,7 @@ The words in capitals are defined in the glossary at the end.
 Run every command from the maintainer repository, or in practice from the practice seat where one stands, with its tree committed and pushed: each [hierophant](#Hierophant) command refuses an uncommitted tree, [essai](#Essai) also refuses an unpushed one, and each builds itself before it runs.
 Run the long commands inside a terminal multiplexer session, and keep a second pane open beside it for the lines you type.
 
-Some acts need your own hands: every console act, every answer to a prompt, those to the four pushes among them, the private reading of the candidate at its pull request in the [narthex](#Narthex), and ruling each finding.
+Some acts need your own hands: every console act, every answer to a prompt, those to the five pushes among them, the private reading of the candidate at its pull request in the [narthex](#Narthex), and ruling each finding.
 An agent working beside you may conduct the rest: the commands that prompt nothing, reading what they print against this procedure, drafting the prepared text for your word, and committing findings memos.
 
 Every command conducts in the world its tabtarget names last: a door ending `.agora.sh` conducts the real ceremony in the [agora](#Agora), and one ending `.palaestra.sh` the practice ceremony in the [palaestra](#Palaestra), against a private stand-in for the public repository.
@@ -23,9 +23,10 @@ There is no default world, and the two never mix: each world has its own reposit
 ## <a id="Rules"></a>Rules
 
 - Only the staging push inside [ostend](#Ostend) cannot be undone. [Essai](#Essai) and [docimasy](#Docimasy) never touch the public face, but once a [cachet](#Cachet) stands, run [essai](#Essai) again only when a finding forces a re-cut: a new [cohobation](#Cohobation) discards the [cachet](#Cachet) and the preview.
-- The tool makes every push of the reveal itself, the two into the private [narthex](#Narthex) and the two public ones, each from the [regulus](#Regulus) behind a yes-or-no prompt of its own that names the address and the refspec, and answering `y` is your act.
+- The tool makes every push of the reveal itself, the two into the private [narthex](#Narthex) and the three public ones, the last of them a tag, each from the [regulus](#Regulus) behind a yes-or-no prompt of its own that names the address and the refspec, and answering `y` is your act.
 - A finding means re-cut, never patch forward: repair on the maintainer tree, commit and push, and run a new [cohobation](#Cohobation).
 - The [regulus](#Regulus) the reveal shows is the one the dry [cohobation](#Cohobation) proved, never a fresh cut.
+- A public name is given once: the tag that gives it never moves, and no name the public repository holds is given again.
 - A [cachet](#Cachet) granted in the [palaestra](#Palaestra) never admits a showing in the [agora](#Agora), nor one granted in the [agora](#Agora) a showing in the [palaestra](#Palaestra); [ostend](#Ostend) refuses it and names both worlds.
 
 <a id="RuledOrder"></a>[Ostend](#Ostend) stages and promotes in one run, so whatever proves the candidate to a stranger comes before the reveal.
@@ -104,8 +105,9 @@ Either way, read it and confirm it is empty; the line prints nothing:
 
 The tool prints each reset where it is owed: in the [palaestra](#Palaestra), [docimasy](#Docimasy) prints the steps above when it refuses a [narthex](#Narthex) that is not fresh, and [essai](#Essai) reads both repositories below before it cuts and prints the stand-in steps when the stand-in has drifted.
 
-The stand-in `bhyslop/recipebottle-grandstand-practice` is recreated only when it no longer carries exactly the real repository's two branches, main and `POSTULANT_LOCAL`, both at real public main's commit.
-Any round that went past its first command leaves it so.
+The stand-in `bhyslop/recipebottle-grandstand-practice` is recreated only when it no longer carries exactly the real repository's two branches, main and `POSTULANT_LOCAL`, both at real public main's commit, and no other ref.
+Any round that went past its first command leaves it so, and a round that ran through leaves its tag there as well, which refuses the stand-in by itself.
+The real repository's own tags are no part of a fit stand-in: the two seed pushes below carry branches alone.
 Read both repositories to decide:
 
 - `git ls-remote git@github.com:bhyslop/recipebottle-grandstand-practice.git`
@@ -136,18 +138,12 @@ Discard the fresh clone afterwards with `rm -rf "${FRESH_CLONE}"`; it is never a
 ### <a id="PracticeRound"></a>A practice round
 
 A practice cut needs a delivered change against public main, or there is nothing for its one commit to carry.
-Where the tree you practice from carries none, as just after a promotion, give it a marker in the seat: a branch of its own carrying one changed line in a delivered file, its upstream a local twin branch so that [essai](#Essai) finds it pushed, and nothing pushed to any remote.
-Type each line in the seat, as shown:
+The public name makes one by itself, since the cut writes it into the kit: give a name other than the one public main's kit carries, as the next [olympiad](#Olympiad) will, and the tree you practice from needs no change of its own.
+A name given in practice is spent on the stand-in alone.
 
-- `git switch -c practice-marker`
-- `echo "practice marker" >> Tools/rbk/rbai0/rbaie_theurge.md`
-- `git commit -am "Practice marker"`
-- `git branch practice-marker-twin`
-- `git branch --set-upstream-to=practice-marker-twin`
+Run the three commands under their practice doors, reading each stop as the real section of the same name describes it:
 
-Then run the three commands under their practice doors, reading each stop as the real section of the same name describes it:
-
-1. Run `tt/rbvw-e.Essai.palaestra.sh «prepared text»`, naming a prepared text by its absolute path, as the cohobations below describe it.
+1. Run `tt/rbvw-e.Essai.palaestra.sh «prepared text» «public name»`, naming a prepared text by its absolute path and a public name, as the cohobations below describe them.
    It cuts the [regulus](#Regulus) into `../palaestra_regulus/regulus` atop the stand-in.
    Run from a practice seat, it also warns that the one-home corpus check stands down for want of a kraal register; a seat never stands beside one, and the warning costs the cohobation nothing.
 2. At the console, delete the stand-in's `POSTULANT_LOCAL` branch, as the reveal's preparation deletes the real one.
@@ -156,12 +152,12 @@ Then run the three commands under their practice doors, reading each stop as the
    It asks for no sign-in and runs no `gauntlet`, hands off the private reading, and grants a practice [cachet](#Cachet).
    Take the reading as the reveal describes it: open the pull request in the practice [narthex](#Narthex), read its files and merge it, never deleting its branch.
 4. Run `tt/rbvw-o.Ostend.palaestra.sh`.
-   It refuses until the main of the practice [narthex](#Narthex) holds the [regulus](#Regulus) tree, then stops three times, exactly as the real [ostend](#Ostend) does (the file list with the prepared text, the staging push, the promotion), but both pushes it makes land on the stand-in, never the public repository.
+   It refuses until the main of the practice [narthex](#Narthex) holds the [regulus](#Regulus) tree, then stops four times, exactly as the real [ostend](#Ostend) does (the file list with the prepared text and the public name, the staging push, the promotion, the tag), but every push it makes lands on the stand-in, never the public repository.
 
 A practice cohobation whose battery is green has run dry for the round.
 The reading's pull request is a console act, yours in practice as in the reveal.
 
-<a id="PracticeCloneRecipe"></a>At the practice staging and promotion stops, [ostend](#Ostend) makes each push itself on your `y`, from the practice [regulus](#Regulus) to the stand-in; no clone is made and no push line is typed.
+<a id="PracticeCloneRecipe"></a>At the practice staging, promotion and tag stops, [ostend](#Ostend) makes each push itself on your `y`, from the practice [regulus](#Regulus) to the stand-in; no clone is made and no push line is typed.
 
 ### <a id="PracticeClosing"></a>Closing a round
 
@@ -169,7 +165,7 @@ The reading's pull request is a console act, yours in practice as in the reveal.
 2. Delete every `palaestra_*` directory beside the maintainer repository.
 3. Record what the round surfaced.
    A finding in the procedure is an edit to this ordinatio and a re-render; a finding in the instrument is a repair and another round.
-   The next round opens by recreating the practice [narthex](#Narthex), and the stand-in too where it no longer carries the real repository's two branches, so neither is deleted here.
+   The next round opens by recreating the practice [narthex](#Narthex), and the stand-in too where it no longer carries the real repository's two branches and nothing else, so neither is deleted here, and neither is the tag the round left.
 
 ## <a id="TheCohobations"></a>The cohobations
 
@@ -178,15 +174,18 @@ The reading's pull request is a console act, yours in practice as in the reveal.
    The bullets say what the [olympiad](#Olympiad) changes and why, grouped by area.
    A session may draft its words; you give your word on them before the cut.
    The text guides the private reading and replaces none of it.
-2. Run `tt/rbvw-e.Essai.agora.sh «prepared text»`, naming the text by its absolute path.
-   It asks nothing of you while it runs and makes no remote act: it checks the text's shape before anything else and refuses one out of shape, then gates the tree and the base, cuts the [regulus](#Regulus) into `../rbthdr_regulus/regulus` with the text as its commit message, and proves it.
+2. Settle the public name the [olympiad](#Olympiad) will carry: three numbers joined by dots, none opening on a zero unless it is zero itself, as `0.4.0`, and one the public repository holds as no tag and no branch.
+   The name is yours to give; a re-cut keeps it, since it is spent only when [ostend](#Ostend) tags it.
+   It is written into the kit, so it is part of the delivered tree: the cut a run of the walk scripts is laid from takes this same name, or the run proves another tree.
+3. Run `tt/rbvw-e.Essai.agora.sh «prepared text» «public name»`, naming the text by its absolute path.
+   It asks nothing of you while it runs and makes no remote act: it checks the name's shape and then the text's before anything else and refuses either out of shape, then gates the tree and the base, refusing a name the public repository already holds, cuts the [regulus](#Regulus) into `../rbthdr_regulus/regulus` with the text as its commit message and the name written into its kit, and proves it.
    A [regulus](#Regulus) already standing there is first moved aside by [sepose](#Sepose).
-3. Read its verdict and the base inventory it prints.
+4. Read its verdict and the base inventory it prints.
    On any red, repair on the maintainer tree, commit and push, and run it again.
-4. On a green battery, have a run of the walk scripts made on the delivered tree the cohobation cut, from the guide `RBSEO-ephebeia_order.adoc` and its handbook `RBSEG-ephebeia_ground.adoc`, which lays the run from a cut taken in the [palaestra](#Palaestra); the test is the delivered tree, never the world that cut it.
+5. On a green battery, have a run of the walk scripts made on the delivered tree the cohobation cut, from the guide `RBSEO-ephebeia_order.adoc` and its handbook `RBSEG-ephebeia_ground.adoc`, which lays the run from a cut taken in the [palaestra](#Palaestra); the test is the delivered tree, never the world that cut it.
    No further run is owed where one has already run dry on the delivered tree this [regulus](#Regulus) carries.
    Every step of the run stands in those two and the texts they cite, and none stands here.
-5. Where the run did not run dry, run another cohobation once its repairs have landed, and have a fresh run made on the delivered tree that one cuts.
+6. Where the run did not run dry, run another cohobation once its repairs have landed, and have a fresh run made on the delivered tree that one cuts.
 
 A cohobation has run dry when its battery is green and a run made from the guide has run dry, as the guide defines that, on a cut carrying the same delivered tree as the cohobation's [regulus](#Regulus); only then do the two steps below follow.
 A cohobation whose delivered tree no run has judged still owes its run.
@@ -268,27 +267,33 @@ On red:
 
 Run `tt/rbvw-o.Ostend.agora.sh` and stay with it throughout; it is short.
 It requires the [cachet](#Cachet), re-checks the [narthex](#Narthex) and the maintainer tree, and refuses to go further until the main of the [narthex](#Narthex) holds the [regulus](#Regulus) tree, the private reading merged; its refusal prints the compare link.
-Then it stops three times:
+Then it stops four times:
 
-1. It shows the full file list of the [regulus](#Regulus) and the prepared text public main will carry.
+1. It shows the full file list of the [regulus](#Regulus), the prepared text public main will carry, and the public name.
    Read them, then answer `y`.
-2. It names the staging push, the [kerygma](#Kerygma), the one act that cannot be undone.
+2. It reads the public repository, and refuses a public name held there anywhere but as a tag at the [regulus](#Regulus) tip: nothing is pushed, and the cycle returns to the cohobations under another name.
+   Then it names the staging push, the [kerygma](#Kerygma), the one act that cannot be undone.
    Answer `y` and it pushes the [regulus](#Regulus) to the public repository as `POSTULANT_LOCAL`, main untouched.
    It confirms public main did not move and `POSTULANT_LOCAL` stands at the [regulus](#Regulus) tip.
 3. It names the promotion.
    Answer `y` and it pushes the [regulus](#Regulus) onto public main as a fast-forward, never forced.
    It confirms public main now equals the [regulus](#Regulus) tip.
+4. It names the tag, the public name going onto the commit just promoted, for good.
+   Answer `y` and it pushes that one tag, never forced.
+   It confirms the tag on the public repository comes to the [regulus](#Regulus) tip; from then on the links a delivered kit prints open.
 
 If a push fails, [ostend](#Ostend) stops and names git's exit: fix the cause, relaxing the ruleset at its editable page and restoring it at once if it refused, and run [ostend](#Ostend) again; a staging push that already landed lands again as no change and is confirmed.
+Where the promotion landed and the tag did not, declined or refused, run [ostend](#Ostend) again too, before any delete of the closeout: it passes the freshness check by, since public main already stands at the [regulus](#Regulus) tip, makes the two landed pushes again as no change, and asks for the tag.
 If promotion is refused as a non-fast-forward, public main moved since the cut: stop, never force, and re-cut atop it.
 
-<a id="FreshCloneRecipe"></a>[Ostend](#Ostend) makes both public pushes itself, from the [regulus](#Regulus) to the public repository's URL, each naming one explicit refspec and never forced, and the [regulus](#Regulus) keeps no remote and no upstream through both.
+<a id="FreshCloneRecipe"></a>[Ostend](#Ostend) makes the three public pushes itself, from the [regulus](#Regulus) to the public repository's URL, each naming one explicit refspec and never forced, and the [regulus](#Regulus) keeps no remote and no upstream through all of them.
 No fresh clone is made for the promotion, and you type no push line in the reveal.
 
 ## <a id="Closeout"></a>Closeout
 
 1. Confirm the public README serves at its URL and that every anchor in it resolves on the live page.
-   Links into main go live only at promotion; before the push only their structure was checked, by the `pyx` sweep.
+   Open the same page at the tag, `https://github.com/scaleinv/recipebottle/blob/«public name»/README.md`, the address the delivered kit's own links name.
+   Links into main go live only at promotion, and those into the tag only once it is pushed; before the push only their structure was checked, by the `pyx` sweep.
    A reading that finds each id present has not proven a link lands: among the links you open by hand, open one to an anchor written with a capital, such as `#Provenance`, and see that the page moves to it.
 2. Spot-check the repository front page and the github.io render.
 3. Delete the public `POSTULANT_LOCAL` branch: the branch ruleset refuses the delete, so relax it at `https://github.com/scaleinv/recipebottle/settings/rules/1880505`, delete the branch, and restore the ruleset at once.
@@ -297,13 +302,14 @@ No fresh clone is made for the promotion, and you type no push line in the revea
 
    An agent beside you may read both repositories to confirm the deletes.
 4. Delete every `rbthdr_*` directory beside the maintainer repository.
-5. Record the [olympiad](#Olympiad) in `RBSPH-ProjectHistory.adoc`, the project's history; this procedure carries no dated record.
+5. Record the [olympiad](#Olympiad), its public name with it, in `RBSPH-ProjectHistory.adoc`, the project's history; this procedure carries no dated record.
 
 ## Glossary
 
 <a id="Olympiad"></a>**Olympiad**
 
-One dated public state of Recipe Bottle, one in a series: the tree public `main` carries once a reveal has promoted it, known ever after by its date and its commit.
+One dated public state of Recipe Bottle, one in a series: the tree public `main` carries once a reveal has promoted it, known ever after by its public name, its date and its commit.
+The public name is three numbers joined by dots, as `0.4.0`, given once and to one commit: it stands as a tag on the public repository that never moves, and in the one constant of the kit that the kit's printed links are built from.
 Each [olympiad](#Olympiad) stands as the public face until the next promotion makes its successor.
 Named for the numbered span of four years by which the Greeks dated events, each one counted in its series.
 
@@ -322,11 +328,11 @@ Named for a herald's public proclamation.
 
 <a id="Hierophant"></a>**Hierophant**
 
-The veiled application that conducts the release ceremony through three commands; it checks everything, and makes the reveal's four pushes itself, each on your answer.
+The veiled application that conducts the release ceremony through three commands; it checks everything, and makes the reveal's five pushes itself, each on your answer.
 
 <a id="Essai"></a>**Essai**
 
-The repair command: checks the prepared text, gates, cuts the [regulus](#Regulus) and proves it, with no remote act.
+The repair command: checks the public name and the prepared text, gates, cuts the [regulus](#Regulus) and proves it, with no remote act.
 
 <a id="Cohobation"></a>**Cohobation**
 
@@ -346,7 +352,7 @@ The recorded verdict that the `gauntlet` ran green against exactly this [regulus
 
 <a id="Ostend"></a>**Ostend**
 
-The showing command: the file-list review, the [kerygma](#Kerygma) and promotion.
+The showing command: the file-list review, the [kerygma](#Kerygma), promotion, and the tag that gives the public name.
 
 <a id="Sepose"></a>**Sepose**
 
