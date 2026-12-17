@@ -55,7 +55,10 @@
 // the approved set — so a typo in the table cannot quietly widen it. No case
 // plants a real violation in the repo.
 
-use std::collections::BTreeSet;
+use std::collections::{
+    BTreeMap,
+    BTreeSet, //
+};
 use std::path::{
     Path,
     PathBuf, //
@@ -430,6 +433,18 @@ pub(crate) const ZRBTCHX_ANCHOR_TARGET: &str = "README.md";
 
 /// The call whose second argument names an anchor in the target document.
 pub(crate) const ZRBTCHX_ANCHOR_CALL: &str = "buym_link_yawp";
+
+/// Repo-relative file of rb's generated constants, where a call's `${NAME}`
+/// argument is resolved to the fragment it carries.
+pub(crate) const ZRBTCHX_ANCHOR_CONSTANTS: &str = "Tools/rbk/rbc0/rbcg_breviary.sh";
+
+/// How the generated constants declare a value: the line opens with this, then
+/// the name, `="`, the value and a closing quote.
+pub(crate) const ZRBTCHX_CONSTANT_DECL: &str = "readonly ";
+
+/// How a call spells a variable argument: the name between these.
+pub(crate) const ZRBTCHX_VARIABLE_OPEN: &str = "${";
+pub(crate) const ZRBTCHX_VARIABLE_CLOSE: &str = "}";
 
 /// How an anchor is declared in the target document. The consumer-facing README
 /// carries explicit `<a id="…">` anchors rather than relying on a renderer's
@@ -910,11 +925,34 @@ fn rbtchx_secret_shapes(dir: &Path) -> rbtcee_Verdict {
 
 // ── Case: README anchors ────────────────────────────────────
 
+/// The value of each constant the generated constants declare, by name.
+pub(crate) fn zrbtchx_constant_values(constants: &str) -> BTreeMap<String, String> {
+    let mut values = BTreeMap::new();
+    for line in constants.lines() {
+        let Some(rest) = line.strip_prefix(ZRBTCHX_CONSTANT_DECL) else {
+            continue;
+        };
+        let Some((name, value)) = rest.split_once("=\"") else {
+            continue;
+        };
+        if let Some(value) = value.strip_suffix('"') {
+            values.insert(name.to_string(), value.to_string());
+        }
+    }
+    values
+}
+
 /// Extract the anchor named by each linked-term declaration in the yelp source:
 /// the second whitespace-separated argument of a `buym_link_yawp` call, stripped
-/// of the statement-ending semicolon and its surrounding quotes.
-pub(crate) fn zrbtchx_declared_anchors(source: &str) -> BTreeSet<String> {
+/// of the statement-ending semicolon and its surrounding quotes. An argument
+/// spelled `${NAME}` is resolved to the value `values` holds for NAME; one it
+/// holds no value for is returned in the second set, unresolved.
+pub(crate) fn zrbtchx_declared_anchors(
+    source: &str,
+    values: &BTreeMap<String, String>,
+) -> (BTreeSet<String>, BTreeSet<String>) {
     let mut anchors = BTreeSet::new();
+    let mut unresolved = BTreeSet::new();
     for line in source.lines() {
         let trimmed = line.trim();
         if trimmed.starts_with('#') || !trimmed.starts_with(ZRBTCHX_ANCHOR_CALL) {
@@ -925,11 +963,26 @@ pub(crate) fn zrbtchx_declared_anchors(source: &str) -> BTreeSet<String> {
             continue;
         }
         let anchor = fields[2].trim_end_matches(';').trim_matches('"');
-        if !anchor.is_empty() {
-            anchors.insert(anchor.to_string());
+        let variable = anchor
+            .strip_prefix(ZRBTCHX_VARIABLE_OPEN)
+            .and_then(|a| a.strip_suffix(ZRBTCHX_VARIABLE_CLOSE));
+        match variable {
+            Some(name) => match values.get(name) {
+                Some(value) => {
+                    anchors.insert(value.clone());
+                }
+                None => {
+                    unresolved.insert(name.to_string());
+                }
+            },
+            None => {
+                if !anchor.is_empty() {
+                    anchors.insert(anchor.to_string());
+                }
+            }
         }
     }
-    anchors
+    (anchors, unresolved)
 }
 
 /// Extract every anchor the target document defines.
@@ -1011,12 +1064,25 @@ fn rbtchx_readme_anchors(dir: &Path) -> rbtcee_Verdict {
         }
     };
 
+    let constants = match std::fs::read_to_string(root.join(ZRBTCHX_ANCHOR_CONSTANTS)) {
+        Ok(s) => s,
+        Err(e) => {
+            return rbtcee_Verdict::Fail(format!(
+                "cannot read {}: {}",
+                ZRBTCHX_ANCHOR_CONSTANTS,
+                e, //
+            ));
+        }
+    };
+
     let defined = zrbtchx_defined_anchors(&target);
+    let (declared, unresolved) =
+        zrbtchx_declared_anchors(&source, &zrbtchx_constant_values(&constants));
     let consumed = [
         (
             ZRBTCHX_CONSUMER_YELP,
             ZRBTCHX_ANCHOR_SOURCE,
-            zrbtchx_declared_anchors(&source),
+            declared,
         ),
         (
             ZRBTCHX_CONSUMER_README,
@@ -1027,6 +1093,19 @@ fn rbtchx_readme_anchors(dir: &Path) -> rbtcee_Verdict {
 
     let mut findings = Vec::new();
     let mut inventory = BTreeSet::new();
+
+    for name in &unresolved {
+        findings.push(zrbtchx_Finding {
+            file: ZRBTCHX_ANCHOR_SOURCE.to_string(),
+            line: 0,
+            detail: format!(
+                "{} names constant {:?}, which {} does not declare",
+                ZRBTCHX_CONSUMER_YELP,
+                name,
+                ZRBTCHX_ANCHOR_CONSTANTS, //
+            ),
+        });
+    }
 
     if defined.is_empty() {
         findings.push(zrbtchx_Finding {
