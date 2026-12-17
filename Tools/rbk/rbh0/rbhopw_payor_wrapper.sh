@@ -187,6 +187,12 @@ rbho_payor_handbook() {
   buh_e
   buh_tt  "  " "${RBZ_INSTAURATE_MANOR}"
   buh_e
+  buh_line "Should you ever give the pool up, this command deletes it, ending federated"
+  buh_line "sign-in for every citizen of the ${RBYC_MANOR}, and the deleted pool's ID stays"
+  buh_line "burned for about thirty days, so a pool founded after it takes a fresh ID:"
+  buh_e
+  buh_tt  "  " "${RBZ_RAZE_MANOR}"
+  buh_e
 
   buh_step1 "Affiance the foedus"
   buh_e

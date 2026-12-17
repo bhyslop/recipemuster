@@ -20,7 +20,8 @@ Where an Ordain warns that the depot's build quota is short, report the warning 
 ### The browser window
 
 A browser window on a profile of its own, signed in to the Microsoft Entra admin center, at `https://entra.microsoft.com/`, as the block's "Microsoft Entra administrator", the attendant's own user, the one wearing the director and retriever Mantles in this depot.
-The profile is the browser profile named `rbvp_mystagogue`, so the window's profile badge should read that name.
+The profile is the browser profile named `rbvp_mystagogue`.
+To the attendant this window is the automated Chrome, and the profile's name only text to match: in the one yes the hand-over asks, ask too that the first line of text in the menu the round profile picture at the window's top right opens reads `rbvp_mystagogue`.
 The walk works two pages in it beyond that console: the sign-in address the Novate door prints, where the attendant signs in as that user, and the page the pluml Crucible serves at `http://localhost:8001`, which needs no account.
 Whatever other account the profile holds signed in from the walks before this one, this walk opens no page of it.
 You work in the window yourself, save the act below.

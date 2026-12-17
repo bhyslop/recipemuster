@@ -119,9 +119,9 @@ rbvq_validate() {
   buc_step "Qualification valid"
 }
 
-# Checks the Qualification fields, then prints the block pasted to a walking session: each value beside its plain name, the try's joined values among them; or nothing but the refusal.
+# Checks the Qualification fields, then prints the block each walk reads from a file laid into the try: each value beside its plain name, the try's joined values among them; or nothing but the refusal.
 rbvq_block() {
-  buc_doc_brief "Checks the Qualification fields, then prints the block pasted to a walking session: each value beside its plain name, the try's joined values among them; or nothing but the refusal."
+  buc_doc_brief "Checks the Qualification fields, then prints the block each walk reads from a file laid into the try: each value beside its plain name, the try's joined values among them; or nothing but the refusal."
   buc_doc_param "file" "Optional: the values file; rbrq.env beside the BURS file when omitted"
   buc_doc_shown || return 0
   zrbvq_no_extra_arguments "$@"

@@ -18,7 +18,20 @@ Where an Ordain warns that the depot's build quota is short, report the warning 
 
 ### Acts reserved to the attendant
 
-Reserved to the attendant, in a browser of their own, proving identity: when the Novate door the track gives, which you run, prints a sign-in address and a code, the attendant opens that address, enters the code, and signs in as their own user, the one the depot walk's Gird seated as governor.
+Reserved to the attendant, in their own browser and never the automated Chrome, proving identity: when the Novate door the track gives, which you run, prints a sign-in address and a code, hand the attendant the sign-in reminder below word for word, filling in the address and the code as the door printed them and, as the account, the block's "Microsoft Entra administrator", their own user, the one the depot walk's Gird seated as governor.
+The automated Chrome is the Chrome window on the browser profile `rbvp_mystagogue`, kept for the walks that drive a browser: this walk opens no page in it, and the reminder's check keeps the sign-in out of it.
+Where a sign-in is made in it all the same, report it; no remedy is yours to build.
+
+```text
+**Sign-in needed, in your own browser.**
+If it is Chrome: click the round profile picture at the window's top right, and check that the first line of text in the menu is not `rbvp_mystagogue`. If it is, select a different profile.
+
+1. Paste this address into that browser (do not click it here): «address»
+2. Enter this code: «code»
+3. Sign in as: «the account's address»
+
+Say `done` when the page says you are signed in.
+```
 
 Reserved to the attendant at the terminal, granting access — admitting their own user onto the director Mantle: the Brevet door, `tt/rbw-pB.GovernorBrevetsCitizen.sh`, naming first the subject you read in the terrier and then `director`.
 
