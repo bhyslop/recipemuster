@@ -7,24 +7,26 @@
 // RBVCCO — ostend: the reveal ceremony's irreversible showing (RBSHO). The
 // once-per-cycle kerygma of the standing dry regulus under a granted
 // cachet: the re-asserted ground, the private reading proven merged, the
-// operator's own file-list eyes, the kerygma, and promotion — every assert
-// machine-performed, and the two public pushes made by this module itself,
+// operator's own file-list eyes, the kerygma, promotion, and the tag that gives
+// the promoted commit its public name — every assert
+// machine-performed, and the three public pushes made by this module itself,
 // each behind a yes-or-no prompt of its own. Never re-cuts: the dry regulus
 // is bit-for-bit what ships, and a terminal re-cut would break exactly that
 // identity.
 //
 // Machine-asserts-around-prompted-pushes (RBSHC "The command seam"): this
 // module holds no cloud credential and spends nothing; its acts are remote
-// reads and two pushes, each from the regulus to the elected world's base URL
+// reads and three pushes, each from the regulus to the elected world's base URL
 // alone, naming one explicit refspec, never forced and never fanned out. The
-// regulus keeps no remote and no upstream through both, so a bare push from it
-// still goes nowhere.
+// regulus keeps no remote and no upstream through all three, so a bare push
+// from it still goes nowhere.
 //
 // The ostend conducts in the world its one argument elects (RBSHC "The
 // election"): it admits only a cachet granted in that world, in both
 // directions, and in the practice world the kerygma and the promotion land on
 // the private stand-in, never on the public repository.
 
+use std::io::BufRead;
 use std::path::Path;
 use std::process::ExitCode;
 
@@ -43,8 +45,8 @@ use crate::rbvgeb_breviary;
 const RBVCCO_READING_DIRNAME: &str = "narthex_main.git";
 
 /// Conduct the ostend in the elected world. Fatal on any deficit;
-/// ExitCode::SUCCESS only when the kerygma and promotion both verified by
-/// remote read.
+/// ExitCode::SUCCESS only when the kerygma, the promotion and the public name's
+/// tag each verified by remote read.
 pub fn rbvcco_ostend_conduct(world: rbvcew_world::rbvcew_World) -> ExitCode {
     rbvcel_log::rbvcel_elect(world);
     let bundle = rbvcew_world::rbvcew_bundle(world);
@@ -71,6 +73,7 @@ pub fn rbvcco_ostend_conduct(world: rbvcew_world::rbvcew_World) -> ExitCode {
         regulus_clone.display(),
         regulus_tip, //
     ));
+    let name = rbvcex_expede::rbvcex_standing_name(&regulus_clone, &top);
 
     zrbvcco_require_cachet(&regulus_parent, &regulus_clone, &top, world);
     zrbvcco_reassert_ground(
@@ -81,22 +84,28 @@ pub fn rbvcco_ostend_conduct(world: rbvcew_world::rbvcew_World) -> ExitCode {
         &regulus_tip,
         world,
     );
-    zrbvcco_file_list_review(&top, &regulus_clone);
+    zrbvcco_file_list_review(&top, &regulus_clone, &name);
 
-    zrbvcco_kerygma(&top, &regulus_clone, &regulus_tip, world, bundle);
+    zrbvcco_kerygma(&top, &regulus_clone, &regulus_tip, &name, world, bundle);
     zrbvcco_promotion(&top, &regulus_clone, &regulus_tip, bundle);
+    zrbvcco_naming(&top, &regulus_clone, &regulus_tip, &name, bundle);
     zrbvcco_close(world, bundle);
 
     if world == rbvcew_world::rbvcew_World::Palaestra {
         rbvcel_log::rbvcel_success(&format!(
-            "{} complete in the {} — staged and promoted on the {}, every assert machine-performed, both pushes made behind their prompts (RBSHO completion).",
+            "{} complete in the {} — staged, promoted and tagged {} on the {}, every assert machine-performed, each push made behind its prompt (RBSHO completion).",
             rbvgeb_breviary::RBVGEB_OSTEND_BASE_LETTRINE,
             rbvcew_world::rbvcew_word(world),
+            name,
             bundle.base_noun, //
         ));
         return ExitCode::SUCCESS;
     }
-    rbvcel_log::rbvcel_success("Ostend complete — disclosed and promoted, every assert machine-performed, both pushes made behind their prompts (RBSHO completion).");
+    rbvcel_log::rbvcel_success(&format!(
+        "{} complete — disclosed, promoted and tagged {}, every assert machine-performed, each push made behind its prompt (RBSHO completion).",
+        rbvgeb_breviary::RBVGEB_OSTEND_BASE_LETTRINE,
+        name, //
+    ));
     ExitCode::SUCCESS
 }
 
@@ -146,6 +155,21 @@ fn zrbvcco_reassert_ground(
 
     zrbvcco_reading_merged(top, regulus_parent, regulus_clone, bundle);
 
+    // A run taken up again after its promotion landed, as one is whose tag was
+    // declined or refused: everything the freshness guards is already shown, and
+    // the re-cut could not be taken, a cut atop the promoted main carrying no
+    // change.
+    if zrbvcco_promoted(
+        &rbvcep_repo::rbvcep_ls_remote(bundle.base_url, top),
+        regulus_tip,
+    ) {
+        rbvcel_log::rbvcel_line(&format!(
+            "the {}'s main already stands at the {} tip: the promotion has landed, and no freshness re-cut is taken",
+            bundle.base_noun,
+            rbvgeb_breviary::RBVGEB_REGULUS_BASE, //
+        ));
+        return;
+    }
     rbvcex_expede::rbvcex_assert_fresh(top, parent, regulus_clone, world);
 }
 
@@ -252,7 +276,7 @@ pub(crate) fn zrbvcco_reading_verdict(
 
 // ── Step 3: file-list review — the operator's own eyes ──────
 
-fn zrbvcco_file_list_review(top: &Path, regulus_clone: &Path) {
+fn zrbvcco_file_list_review(top: &Path, regulus_clone: &Path, name: &str) {
     rbvcel_log::rbvcel_section("File-list review — the operator's own eyes (RBSHO step 3)");
     let clone = rbvcep_repo::rbvcep_as_str(regulus_clone);
     let files = rbvcer_run::rbvcer_capture("git", &["-C", &clone, "ls-files"], top);
@@ -268,17 +292,23 @@ fn zrbvcco_file_list_review(top: &Path, regulus_clone: &Path) {
     rbvcel_log::rbvcel_blank();
     rbvcel_log::rbvcel_raw(&rbvccd_docimasy::rbvccd_regulus_text(regulus_clone, top));
     rbvcel_log::rbvcel_blank();
+    rbvcel_log::rbvcel_line(&format!(
+        "The {} public name, in the kit's links and, after promotion, a tag that never moves: {}",
+        rbvgeb_breviary::RBVGEB_OLYMPIAD_POSSESSIVE,
+        name, //
+    ));
+    rbvcel_log::rbvcel_blank();
     rbvcel_log::rbvcel_line(
         "no machine judgment substitutes for the maintainer reading what they are about to publish",
     );
-    rbvcel_log::rbvcel_confirm("reviewed the regulus's file list and message above?");
+    rbvcel_log::rbvcel_confirm("reviewed the regulus's file list, message and public name above?");
 }
 
-// ── The two public pushes ───────────────────────────────────
+// ── The three public pushes ─────────────────────────────────
 
 /// The git arguments of one push from the regulus, pure: to the one URL given,
 /// naming one explicit refspec — no force, no upstream, no fan-out, no remote.
-/// Ostend's two public pushes give it the elected world's base URL alone;
+/// Ostend's three public pushes give it the elected world's base URL alone;
 /// docimasy's two into the narthex give it the narthex URL alone.
 pub(crate) fn zrbvcco_push_args(regulus: &str, base_url: &str, refspec: &str) -> Vec<String> {
     ["-C", regulus, "push", base_url, refspec]
@@ -305,7 +335,18 @@ pub(crate) fn zrbvcco_promotion_refspec() -> String {
     )
 }
 
-/// Run one of the two pushes with live output, returning git's exit.
+/// The tag push's one refspec: the public name's tag onto its namesake, spelled
+/// whole on both sides so it can reach no branch.
+pub(crate) fn zrbvcco_tag_refspec(name: &str) -> String {
+    let tag_ref = rbvcex_expede::rbvcex_tag_ref(name);
+    format!(
+        "{}:{}",
+        tag_ref,
+        tag_ref, //
+    )
+}
+
+/// Run one of the three pushes with live output, returning git's exit.
 pub(crate) fn zrbvcco_push(regulus_clone: &Path, base_url: &str, refspec: &str, cwd: &Path) -> i32 {
     let regulus = rbvcep_repo::rbvcep_as_str(regulus_clone);
     let args = zrbvcco_push_args(&regulus, base_url, refspec);
@@ -320,12 +361,18 @@ fn zrbvcco_main_sha(refs: &[(String, String)]) -> Option<String> {
         .map(|(sha, _)| sha.clone())
 }
 
+/// Whether a listing's main stands at the regulus tip: the promotion landed.
+pub(crate) fn zrbvcco_promoted(refs: &[(String, String)], regulus_tip: &str) -> bool {
+    zrbvcco_main_sha(refs).as_deref() == Some(regulus_tip)
+}
+
 // ── Step 4: the kerygma (irreversible) ───────────────────
 
 fn zrbvcco_kerygma(
     top: &Path,
     regulus_clone: &Path,
     regulus_tip: &str,
+    name: &str,
     world: rbvcew_world::rbvcew_World,
     bundle: &rbvcew_world::rbvcew_Bundle,
 ) {
@@ -338,7 +385,18 @@ fn zrbvcco_kerygma(
     );
     let refspec = zrbvcco_staging_refspec();
 
-    let main_before = zrbvcco_main_sha(&rbvcep_repo::rbvcep_ls_remote(public_url, top));
+    // The public name is proven free before anything is shown: past this push the
+    // kit that prints it is disclosed, and a name already spent could not be made.
+    let before = rbvcep_repo::rbvcep_ls_remote(public_url, top);
+    if let Err(refusal) =
+        rbvcex_expede::rbvcex_name_free(&before, name, Some(regulus_tip), bundle.base_noun)
+    {
+        crate::rbvcel_fatal!(
+            "{}",
+            refusal, //
+        );
+    }
+    let main_before = zrbvcco_main_sha(&before);
 
     rbvcel_log::rbvcel_blank();
     match world {
@@ -463,6 +521,184 @@ fn zrbvcco_promotion(
         ),
         None => crate::rbvcel_fatal!(
             "the {} carries no main ref after the promotion",
+            bundle.base_noun, //
+        ),
+    }
+}
+
+// ── Step 6: the public name's tag ───────────────────────────
+
+/// What became of the tag: it stood at the tip already, the operator declined
+/// it, or it was pushed, carrying git's exit.
+#[derive(Debug, PartialEq)]
+pub(crate) enum zrbvcco_Tagged {
+    Stood,
+    Declined,
+    Pushed(i32),
+}
+
+/// The question the tag's push is asked behind.
+fn zrbvcco_tag_question(name: &str, base_noun: &str) -> String {
+    format!(
+        "make the tag push now, giving the {}'s promoted commit the name {} for good?",
+        base_noun,
+        name, //
+    )
+}
+
+/// Stand the public name's tag on the tip in the regulus itself, which holds no
+/// remote: the object the push then carries. Lightweight, so it is the commit's
+/// own name and no push set to carry annotated tags takes it along.
+fn zrbvcco_tag_tip(
+    regulus_clone: &Path,
+    name: &str,
+    regulus_tip: &str,
+    cwd: &Path,
+) -> Result<(), String> {
+    let regulus = rbvcep_repo::rbvcep_as_str(regulus_clone);
+    let peeled = format!(
+        "{}^{{commit}}",
+        rbvcex_expede::rbvcex_tag_ref(name), //
+    );
+    let standing = rbvcer_run::rbvcer_capture(
+        "git",
+        &["-C", &regulus, "rev-parse", "--verify", "--quiet", &peeled],
+        cwd,
+    );
+    if standing.code == 0 {
+        let at = standing.stdout.trim();
+        if at == regulus_tip {
+            return Ok(());
+        }
+        return Err(format!(
+            "the {} itself already holds the tag {} at {}, not at its tip {}",
+            rbvgeb_breviary::RBVGEB_REGULUS_BASE,
+            name,
+            at,
+            regulus_tip, //
+        ));
+    }
+    let made = rbvcer_run::rbvcer_capture(
+        "git",
+        &["-C", &regulus, "tag", "--no-sign", name, regulus_tip],
+        cwd,
+    );
+    if made.code != 0 {
+        return Err(format!(
+            "cannot tag the {} tip {} (git exited {}): {}",
+            rbvgeb_breviary::RBVGEB_REGULUS_BASE,
+            name,
+            made.code,
+            made.stderr.trim(), //
+        ));
+    }
+    Ok(())
+}
+
+/// Give the promoted commit its public name behind a prompt of its own. A tag
+/// already at the tip on the base is said and asked nothing; a name held
+/// anywhere else refuses. Otherwise the tip is tagged in the regulus, the
+/// address and the one refspec are named, the answer is read from `answer`, and
+/// the push is made only on `y` or `yes`.
+pub(crate) fn zrbvcco_prompted_tag(
+    regulus_clone: &Path,
+    base_url: &str,
+    base_noun: &str,
+    name: &str,
+    regulus_tip: &str,
+    cwd: &Path,
+    answer: &mut dyn BufRead,
+) -> Result<zrbvcco_Tagged, String> {
+    let refs = rbvcep_repo::rbvcep_ls_remote_capture(base_url, cwd)?;
+    rbvcex_expede::rbvcex_name_free(&refs, name, Some(regulus_tip), base_noun)?;
+    if rbvcex_expede::rbvcex_tag_commit(&refs, name).is_some() {
+        rbvcel_log::rbvcel_line(&format!(
+            "the {} already holds the tag {} at the {} tip: no push is made again",
+            base_noun,
+            name,
+            rbvgeb_breviary::RBVGEB_REGULUS_BASE, //
+        ));
+        return Ok(zrbvcco_Tagged::Stood);
+    }
+    zrbvcco_tag_tip(regulus_clone, name, regulus_tip, cwd)?;
+    let refspec = zrbvcco_tag_refspec(name);
+    rbvcel_log::rbvcel_line(&format!(
+        "{} pushes the {} public name from the {} to {}, the one refspec {}: a tag, which never moves once it is made.",
+        rbvgeb_breviary::RBVGEB_OSTEND_BASE_LETTRINE,
+        rbvgeb_breviary::RBVGEB_OLYMPIAD_POSSESSIVE,
+        rbvgeb_breviary::RBVGEB_REGULUS_BASE,
+        base_url,
+        refspec, //
+    ));
+    if !rbvcel_log::rbvcel_ask(&zrbvcco_tag_question(name, base_noun), answer) {
+        return Ok(zrbvcco_Tagged::Declined);
+    }
+    Ok(zrbvcco_Tagged::Pushed(zrbvcco_push(
+        regulus_clone,
+        base_url,
+        &refspec,
+        cwd,
+    )))
+}
+
+/// The naming, answered on the hierophant's own stdin: fatal on a refusal, a
+/// decline and a push git refused, each saying the promotion stands and the run
+/// is taken up again, and proven by remote read.
+fn zrbvcco_naming(
+    top: &Path,
+    regulus_clone: &Path,
+    regulus_tip: &str,
+    name: &str,
+    bundle: &rbvcew_world::rbvcew_Bundle,
+) {
+    rbvcel_log::rbvcel_section("The public name's tag (RBSHO step 6)");
+    let again = format!(
+        "the promotion has landed and stands; run {} again to give it its name",
+        rbvgeb_breviary::RBVGEB_OSTEND_BASE, //
+    );
+    let tagged = zrbvcco_prompted_tag(
+        regulus_clone,
+        bundle.base_url,
+        bundle.base_noun,
+        name,
+        regulus_tip,
+        top,
+        &mut std::io::stdin().lock(),
+    );
+    match tagged {
+        Err(refusal) => crate::rbvcel_fatal!(
+            "the tag was not pushed: {}",
+            refusal, //
+        ),
+        Ok(zrbvcco_Tagged::Declined) => crate::rbvcel_fatal!(
+            "declined: {} {}",
+            zrbvcco_tag_question(name, bundle.base_noun),
+            again, //
+        ),
+        Ok(zrbvcco_Tagged::Pushed(code)) if code != 0 => crate::rbvcel_fatal!(
+            "the tag push failed (git exited {}); {}",
+            code,
+            again, //
+        ),
+        Ok(_) => {}
+    }
+    let refs = rbvcep_repo::rbvcep_ls_remote(bundle.base_url, top);
+    match rbvcex_expede::rbvcex_tag_commit(&refs, name) {
+        Some(sha) if sha == regulus_tip => {
+            rbvcel_log::rbvcel_line(&format!(
+                "named: the {}'s tag {} comes to the {} tip, verified by remote read",
+                bundle.base_noun,
+                name,
+                rbvgeb_breviary::RBVGEB_REGULUS_BASE, //
+            ));
+        }
+        other => crate::rbvcel_fatal!(
+            "the {}'s tag {} comes to {} and not the {} tip {}; never move it, read the {} before anything else",
+            bundle.base_noun,
+            name,
+            other.as_deref().unwrap_or("nothing"),
+            rbvgeb_breviary::RBVGEB_REGULUS_BASE,
+            regulus_tip,
             bundle.base_noun, //
         ),
     }

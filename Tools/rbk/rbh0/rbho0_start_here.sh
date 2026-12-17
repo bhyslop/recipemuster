@@ -38,7 +38,7 @@ rbho_start_here() {
   buc_doc_brief "Menu — route learner into the handbook track that fits their state"
   buc_doc_shown || return 0
 
-  local -r z_docs="${RBRR_PUBLIC_DOCS_URL}"
+  local -r z_docs="${RBYC_README_URL}"
   buym_link_yawp "${z_docs}" "ccyolo"; local -r z_ccyolo="${z_buym_yelp}"
   buym_link_yawp "${z_docs}" "tadmor"; local -r z_tadmor="${z_buym_yelp}"
 

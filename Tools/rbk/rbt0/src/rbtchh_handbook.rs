@@ -18,7 +18,9 @@
 // RBTDRF — handbook-render reveille-tier fixture for theurge
 //
 // Exercises every handbook display tabtarget and reports per-case pass/fail.
-// Each case invokes a handbook colophon with no arguments and asserts exit 0.
+// Each render case invokes a handbook colophon with no arguments and asserts
+// exit 0. One case beside them judges the address those handbooks' links open:
+// the kit's own with the setting blank, the setting's own where it is filled.
 
 use std::path::Path;
 
@@ -30,11 +32,17 @@ use crate::rbtcee_engine::{
     rbtcee_Tariff,
     rbtcee_Verdict, //
 };
+use crate::rbtchf_fast::{
+    rbtchf_run_bash,
+    rbtchf_tinder_sources,
+    RBTCHF_RBK_ROOT, //
+};
 use crate::rbtcei_invocation::{
     rbtcei_find_tabtarget_global,
     rbtcei_rooted_tabtarget_command, //
 };
 use crate::rbtcem_manifest::RBTCEM_FIXTURE_HANDBOOK_RENDER;
+use crate::rbtcep_platform::rbtcep_native_to_posix;
 use crate::rbtgec_consts::{
     RBTGEC_ONBOARD_CRASH_COURSE,
     RBTGEC_ONBOARD_DIR_FIRST_BUILD,
@@ -145,6 +153,115 @@ fn rbtchh_hb_quota_build(dir: &Path) -> rbtcee_Verdict {
     rbtchh_hb_render(dir, RBTGEC_QUOTA_BUILD, "quota-build")
 }
 
+// ── Link address case (1) ───────────────────────────────────
+
+/// Where the kit's own address opens, ahead of the olympiad's name.
+const ZRBTCHH_PUBLIC_BLOB: &str = "https://github.com/scaleinv/recipebottle/blob/";
+
+/// The page every standing link opens.
+const ZRBTCHH_README_PAGE: &str = "README.md";
+
+/// An override as a fork would write it: no real address, its ref unlike any the
+/// kit could hold.
+const ZRBTCHH_OVERRIDE: &str = "https://docs.example.invalid/fork/blob/elsewhere/README.md";
+
+/// Build the link vocabulary once with the setting at `setting`, and read back
+/// the name the constant holds, the README's address, and one linked term.
+fn zrbtchh_address(
+    root: &Path,
+    dir: &Path,
+    label: &str,
+    setting: &str,
+) -> Result<[String; 3], String> {
+    let rbk = rbtcep_native_to_posix(&root.join(RBTCHF_RBK_ROOT));
+    let script = format!(
+        "set -euo pipefail\n\
+         {tinder}\
+         source '{rbk}/rbc0/rbcc_constants.sh'\n\
+         source '{rbk}/rby0/rbyc_common.sh'\n\
+         buym_plain\n\
+         RBRR_PUBLIC_DOCS_URL='{setting}'\n\
+         zrbyc_kindle\n\
+         printf '%s\\n' \"${{RBCC_olympiad_name}}\" \"${{RBYC_README_URL}}\" \"${{RBYC_DEPOT}}\"\n",
+        tinder = rbtchf_tinder_sources(root),
+        rbk = rbk,
+        setting = setting, //
+    );
+    let (code, stdout, stderr) = rbtchf_run_bash(root, &script, dir, label)?;
+    let lines: Vec<&str> = stdout.lines().collect();
+    match (code, lines.as_slice()) {
+        (0, [name, readme, depot]) => {
+            Ok([name.to_string(), readme.to_string(), depot.to_string()])
+        }
+        _ => Err(format!(
+            "{}: the address read exited {} with {} line(s), not 0 with 3: {}",
+            label,
+            code,
+            lines.len(),
+            stderr.trim(), //
+        )),
+    }
+}
+
+/// A BLANK SETTING GIVES THE KIT'S OWN ADDRESS AND A FILLED ONE OVERRIDES IT:
+/// blank, the README's address is the public repository's at the name the
+/// constant holds, whatever that name is; filled, it is the setting's own. In
+/// both arms a linked term opens that same address.
+fn rbtchh_link_address(dir: &Path) -> rbtcee_Verdict {
+    let judged = (|| {
+        let root = std::env::current_dir().map_err(|e| {
+            format!(
+                "cannot get cwd: {}",
+                e, //
+            )
+        })?;
+        for (label, setting) in [("blank", ""), ("filled", ZRBTCHH_OVERRIDE)] {
+            let [name, readme, depot] = zrbtchh_address(&root, dir, label, setting)?;
+            if name.is_empty() {
+                return Err(format!(
+                    "{}: the constant holds no name",
+                    label, //
+                ));
+            }
+            let expected = if setting.is_empty() {
+                format!(
+                    "{}{}/{}",
+                    ZRBTCHH_PUBLIC_BLOB,
+                    name,
+                    ZRBTCHH_README_PAGE, //
+                )
+            } else {
+                setting.to_string()
+            };
+            if readme != expected {
+                return Err(format!(
+                    "{}: the README's address is {}, not {}",
+                    label,
+                    readme,
+                    expected, //
+                ));
+            }
+            let opened = format!(
+                "{}#Depot",
+                expected, //
+            );
+            if !depot.contains(&opened) {
+                return Err(format!(
+                    "{}: the linked term does not open {}: {}",
+                    label,
+                    opened,
+                    depot, //
+                ));
+            }
+        }
+        Ok(())
+    })();
+    match judged {
+        Ok(()) => rbtcee_Verdict::Pass,
+        Err(e) => rbtcee_Verdict::Fail(e),
+    }
+}
+
 // ── Case array ──────────────────────────────────────────────
 
 pub static RBTCHH_CASES_HANDBOOK_RENDER: &[rbtcee_Case] = &[
@@ -154,7 +271,8 @@ pub static RBTCHH_CASES_HANDBOOK_RENDER: &[rbtcee_Case] = &[
     rbtcee_case!(rbtchh_hb_onboard_dir_first_build),
     rbtcee_case!(rbtchh_hb_onboard_payor_hb),
     rbtcee_case!(rbtchh_hb_payor_establish),
-    rbtcee_case!(rbtchh_hb_quota_build), //
+    rbtcee_case!(rbtchh_hb_quota_build),
+    rbtcee_case!(rbtchh_link_address), //
 ];
 
 // ── Fixture static ───────────────────────────────────────────

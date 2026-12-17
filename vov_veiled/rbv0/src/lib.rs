@@ -10,7 +10,7 @@
 // tests (RBSHC). It owns three commands split on the one load-bearing seam,
 // reversible vs irreversible: essai (the repair cohobation), docimasy (the reveal's
 // reversible proving act) and ostend (the reveal's irreversible showing), each
-// conducting in the world its one argument elects (rbvcew_world); beside them one station chore, the practice seat
+// conducting in the world its first argument elects (rbvcew_world); beside them one station chore, the practice seat
 // (rbvces_seat), stands up the seat a practice round runs from. This crate is withheld from delivery by
 // directory construction; it may therefore cite the closed spec
 // (RBSHE/RBSHC/RBSHD/RBSHO, rbshc_ quoins) directly, which shipped

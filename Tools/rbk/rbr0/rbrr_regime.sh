@@ -54,7 +54,7 @@ zrbrr_kindle() {
   buv_string_enroll  RBRR_SECRETS_DIR              1  512  "Directory containing credential files"
 
   buv_group_enroll "Public Docs"
-  buv_string_enroll  RBRR_PUBLIC_DOCS_URL          1  512  "Public docs URL — readme target for buh_tlt glossary links, updated per-release or per-incorporation"
+  buv_string_enroll  RBRR_PUBLIC_DOCS_URL          0  512  "Optional override of where the handbook's links open: blank for the pages this kit was released with, or the full address of another README.md, such as a fork's, the pages beside it opened from the same place"
 
   buv_group_enroll "Active Foedus"
   buv_xname_enroll   RBRR_ACTIVE_FOEDUS            6   64  "Active-foedus selector — the rbef_ subdirectory of the moorings foedera library the manor authenticates against"

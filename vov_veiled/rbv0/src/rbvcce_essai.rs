@@ -27,6 +27,11 @@
 // the gate and before any prior regulus is seposed, and committed by the cut
 // exactly as checked, so a pull request of the one commit fills its title and
 // description from it and the same words reach public main at promotion.
+//
+// Its third argument is the olympiad's public name, three numbers joined by
+// dots: its shape is judged with the arguments, ahead of everything, the gate
+// refuses a name the base already holds as a tag or a branch, and the cut
+// writes it into the kit, whose links then name the tag ostend makes.
 
 use std::path::{
     Path,
@@ -64,12 +69,10 @@ const RBVCCE_FIX_CUPEL: &str = "cupel";
 const RBVCCE_FIX_PYX: &str = "pyx";
 const RBVCCE_FIX_DAMNATIO: &str = "damnatio";
 
-/// The regulus clone's own bash constants module, relative to its root: the one
-/// declaration of the throwaway probe branch's name, and the copy the feign door
-/// reads. The essai declares no second name.
-const RBVCCE_CONSTANTS_MODULE: &str = "Tools/rbk/rbc0/rbcc_constants.sh";
-
-/// The bash child that sources that module and prints the probe branch's name.
+/// The bash child that sources the regulus clone's own constants module
+/// (rbvcex_expede::RBVCEX_CONSTANTS_MODULE) and prints the probe branch's name:
+/// the one declaration of it, and the copy the feign door reads. The essai
+/// declares no second name.
 const RBVCCE_PROBE_READ: &str = r#"source "$1" && printf '%s\n' "${RBCC_probe_branch}""#;
 
 /// The marshal feign tabtarget the regulus must be handed: its verb ships
@@ -87,14 +90,14 @@ const RBVCCE_STATION_TINCTURE: &str = "cnd";
 /// beside the regulus branch, both at public main's commit (RBSHE step 1).
 const RBVCCE_MAIN_BRANCH: &str = "main";
 
-/// Elect the world and the prepared text from the arguments that follow
-/// essai: the world, judged by the election's own parser, then the absolute
-/// path of the prepared text, and nothing after it. Pure — the self-proofs
-/// reach it.
+/// Elect the world, the prepared text and the olympiad's public name from the
+/// arguments that follow essai: the world, judged by the election's own parser,
+/// then the absolute path of the prepared text, then the name in its shape, and
+/// nothing after it. Pure — the self-proofs reach it.
 pub fn rbvcce_elect(
     command: &str,
     args: &[String],
-) -> Result<(rbvcew_world::rbvcew_World, PathBuf), String> {
+) -> Result<(rbvcew_world::rbvcew_World, PathBuf, String), String> {
     let world = rbvcew_world::rbvcew_elect(command, &args[..args.len().min(1)])?;
     let conductor = rbvgeb_breviary::RBVGEB_HIEROPHANT_BASE;
     match &args[1..] {
@@ -104,15 +107,30 @@ pub fn rbvcce_elect(
             command,
             rbvgeb_breviary::RBVGEB_REGULUS_POSSESSIVE, //
         )),
-        [text] if Path::new(text).is_absolute() => Ok((world, PathBuf::from(text))),
-        [text] => Err(format!(
+        [text, ..] if !Path::new(text).is_absolute() => Err(format!(
             "{} {}: the prepared text's path is not absolute: {}",
             conductor,
             command,
             text, //
         )),
-        [_, extra, ..] => Err(format!(
-            "{} {}: unexpected extra argument '{}' after the prepared text",
+        [_] => Err(format!(
+            "{} {}: no public name given; name the {} after the prepared text, three numbers joined by dots, as 1.2.3",
+            conductor,
+            command,
+            rbvgeb_breviary::RBVGEB_OLYMPIAD_BASE, //
+        )),
+        [text, name] => rbvcex_expede::rbvcex_name_shape(name)
+            .map(|_| (world, PathBuf::from(text), name.to_string()))
+            .map_err(|fault| {
+                format!(
+                    "{} {}: {}",
+                    conductor,
+                    command,
+                    fault, //
+                )
+            }),
+        [_, _, extra, ..] => Err(format!(
+            "{} {}: unexpected extra argument '{}' after the public name",
             conductor,
             command,
             extra, //
@@ -121,13 +139,22 @@ pub fn rbvcce_elect(
 }
 
 /// Conduct one essai cohobation in the elected world, the regulus carrying the
-/// prepared text at `text_path`. Fatal (exit 1) on any deficit or red;
+/// prepared text at `text_path` and its kit the olympiad's public `name`. Fatal (exit 1) on any deficit or red;
 /// ExitCode::SUCCESS only when a proven regulus stands.
-pub fn rbvcce_essai_conduct(world: rbvcew_world::rbvcew_World, text_path: &Path) -> ExitCode {
+pub fn rbvcce_essai_conduct(
+    world: rbvcew_world::rbvcew_World,
+    text_path: &Path,
+    name: &str,
+) -> ExitCode {
     rbvcel_log::rbvcel_elect(world);
     let bundle = rbvcew_world::rbvcew_bundle(world);
     rbvcel_log::rbvcel_section("Hierophant Essai — the reversible repair cohobation (RBSHE)");
     rbvcel_log::rbvcel_line("Gate, cut, prove — zero remote acts. A finding means re-cut.");
+    rbvcel_log::rbvcel_line(&format!(
+        "The {} public name: {}",
+        rbvgeb_breviary::RBVGEB_OLYMPIAD_POSSESSIVE,
+        name, //
+    ));
 
     let text = zrbvcce_prepared_text(text_path);
 
@@ -138,9 +165,9 @@ pub fn rbvcce_essai_conduct(world: rbvcew_world::rbvcew_World, text_path: &Path)
         top.display(), //
     ));
 
-    zrbvcce_gate(&top, world, bundle);
+    zrbvcce_gate(&top, world, bundle, name);
     zrbvcce_precut_assays(&top);
-    let regulus_clone = zrbvcce_cut(&top, &parent, world, &text);
+    let regulus_clone = zrbvcce_cut(&top, &parent, world, name, &text);
     zrbvcce_prove(&parent, &regulus_clone, &top, bundle);
 
     rbvcel_log::rbvcel_blank();
@@ -199,6 +226,7 @@ fn zrbvcce_gate(
     top: &Path,
     world: rbvcew_world::rbvcew_World,
     bundle: &rbvcew_world::rbvcew_Bundle,
+    name: &str,
 ) {
     rbvcel_log::rbvcel_section("Gate the maintainer tree and the base (RBSHE step 1)");
 
@@ -283,6 +311,21 @@ fn zrbvcce_gate(
     if world == rbvcew_world::rbvcew_World::Palaestra {
         zrbvcce_gate_standin(top, bundle);
     }
+
+    // After the stand-in's own gate, whose refusal of a tagged stand-in carries
+    // the steps that recreate it.
+    let refs = rbvcep_repo::rbvcep_ls_remote(bundle.base_url, top);
+    if let Err(refusal) = rbvcex_expede::rbvcex_name_free(&refs, name, None, bundle.base_noun) {
+        crate::rbvcel_fatal!(
+            "{}",
+            refusal, //
+        );
+    }
+    rbvcel_log::rbvcel_line(&format!(
+        "the {} holds no tag and no branch named {}",
+        bundle.base_noun,
+        name, //
+    ));
 }
 
 /// The practice stand-in's fitness to cut atop (RBSHE step 1, the palaestra
@@ -552,11 +595,12 @@ fn zrbvcce_precut_assays(top: &Path) {
 // ── Step 3: cut the regulus — the absorbed cut, in-process ─
 
 /// Returns the regulus clone path ({parent}/{the world's regulus dirname}/regulus),
-/// its one commit carrying the prepared text.
+/// its kit carrying the public name and its one commit the prepared text.
 fn zrbvcce_cut(
     top: &Path,
     parent: &Path,
     world: rbvcew_world::rbvcew_World,
+    name: &str,
     text: &str,
 ) -> PathBuf {
     rbvcel_log::rbvcel_section("Cut the regulus (RBSHE step 3)");
@@ -583,7 +627,7 @@ fn zrbvcce_cut(
         "Expediting the regulus into {}",
         regulus_parent.display(), //
     ));
-    let regulus_clone = rbvcex_expede::rbvcex_cut(top, &regulus_parent, world, Some(text));
+    let regulus_clone = rbvcex_expede::rbvcex_cut(top, &regulus_parent, world, name, Some(text));
 
     rbvcel_log::rbvcel_line(&format!(
         "regulus cut: {}",
@@ -789,7 +833,7 @@ fn zrbvcce_feign_probe(regulus_clone: &Path, tt: &Path, top: &Path) {
 /// regulus clone's own constants module — the one declaration, and the copy the
 /// feign door reads. Fatal on a nonzero exit or an empty value.
 fn zrbvcce_probe_branch(regulus_clone: &Path, top: &Path) -> String {
-    let module = rbvcep_repo::rbvcep_as_str(&regulus_clone.join(RBVCCE_CONSTANTS_MODULE));
+    let module = rbvcep_repo::rbvcep_as_str(&regulus_clone.join(rbvcex_expede::RBVCEX_CONSTANTS_MODULE));
     let got = rbvcer_run::rbvcer_capture("bash", &["-c", RBVCCE_PROBE_READ, "bash", &module], top);
     if got.code != 0 {
         crate::rbvcel_fatal!(

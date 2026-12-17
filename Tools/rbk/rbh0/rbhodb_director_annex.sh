@@ -88,8 +88,8 @@ rbho_director_annex() {
     test -z "${z_vessel_stamp}" || z_vessel_yoked=1
   fi
 
-  buym_link_yawp "${RBRR_PUBLIC_DOCS_URL}" "Vessel"    "${z_vessel}";   local -r z_lk_vessel="${z_buym_yelp}"
-  buym_link_yawp "${RBRR_PUBLIC_DOCS_URL}" "Nameplate" "${z_moniker}";  local -r z_lk_pluml="${z_buym_yelp}"
+  buym_link_yawp "${RBYC_README_URL}" "Vessel"    "${z_vessel}";   local -r z_lk_vessel="${z_buym_yelp}"
+  buym_link_yawp "${RBYC_README_URL}" "Nameplate" "${z_moniker}";  local -r z_lk_pluml="${z_buym_yelp}"
 
   buh_section "${RBHO_TRACK_ANNEX} — Pin Upstream by Digest"
   buh_e

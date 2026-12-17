@@ -15,7 +15,10 @@
 // independent oracle, each printed command read back unsplit and every line
 // of it no wider than the width. And the cut's judgment of a staged change
 // against the base, read over a scratch repository and judged against the
-// refusal's words spelled here. The scratch stands under the crate's own ignored build
+// refusal's words spelled here. And the olympiad's public name: its shape, the
+// refusal of one the base already holds, and the cut's writing of it into the
+// kit's one line, taken over the kit's own constants module as this repository
+// carries it and proven by the address the kit's own bash then builds. The scratch stands under the crate's own ignored build
 // directory; every git call runs with a scratch global, no system config and
 // the file protocol alone, set per command and never on the process.
 
@@ -38,6 +41,11 @@ use crate::rbvcew_world::{
 use crate::rbvcex_expede::rbvcex_text_verdict;
 use crate::rbvcex_expede::RBVCEX_REGULUS_BRANCH;
 use crate::rbvcex_expede::{
+    rbvcex_name_free,
+    rbvcex_name_shape,
+    rbvcex_standing_name,
+    zrbvcex_name_read,
+    zrbvcex_name_written,
     zrbvcex_staged_reads,
     zrbvcex_staged_verdict, //
 };
@@ -469,33 +477,63 @@ fn rbvtce_prepared_text_out_of_shape_refuses() {
     }
 }
 
-/// Essai elects the world and then the prepared text's absolute path, and
-/// refuses a missing or relative path and an argument after it.
+/// Essai elects the world, the prepared text's absolute path and the public
+/// name, in that order, and refuses a missing or relative path, a missing name
+/// or one out of shape, and an argument after it.
 #[test]
-fn rbvtce_essai_elects_the_world_then_the_text() {
+fn rbvtce_essai_elects_the_world_the_text_and_the_name() {
     let command = crate::rbvgeb_breviary::RBVGEB_ESSAI_BASE;
     let palaestra = crate::rbvgeb_breviary::RBVGEB_PALAESTRA_BASE;
     let agora = crate::rbvgeb_breviary::RBVGEB_AGORA_BASE;
     assert_eq!(
-        rbvcce_elect(command, &zrbvtce_args(&[palaestra, "/tmp/text.md"])),
-        Ok((rbvcew_World::Palaestra, PathBuf::from("/tmp/text.md"))),
+        rbvcce_elect(
+            command,
+            &zrbvtce_args(&[palaestra, "/tmp/text.md", ZRBVTCE_NAME])
+        ),
+        Ok((
+            rbvcew_World::Palaestra,
+            PathBuf::from("/tmp/text.md"),
+            ZRBVTCE_NAME.to_string()
+        )),
     );
     assert_eq!(
-        rbvcce_elect(command, &zrbvtce_args(&[agora, "/tmp/text.md"])),
-        Ok((rbvcew_World::Agora, PathBuf::from("/tmp/text.md"))),
+        rbvcce_elect(
+            command,
+            &zrbvtce_args(&[agora, "/tmp/text.md", ZRBVTCE_NAME])
+        ),
+        Ok((
+            rbvcew_World::Agora,
+            PathBuf::from("/tmp/text.md"),
+            ZRBVTCE_NAME.to_string()
+        )),
     );
     for (case, words, needle) in [
         ("bare", vec![], "no world named"),
         ("no text", vec![palaestra], "no prepared text named"),
         ("relative text", vec![palaestra, "text.md"], "not absolute"),
         (
-            "extra",
+            "relative text ahead of a name",
+            vec![palaestra, "text.md", ZRBVTCE_NAME],
+            "not absolute",
+        ),
+        (
+            "no name",
+            vec![palaestra, "/tmp/text.md"],
+            "no public name given",
+        ),
+        (
+            "name out of shape",
             vec![palaestra, "/tmp/text.md", "more"],
+            "'more' is not",
+        ),
+        (
+            "extra",
+            vec![palaestra, "/tmp/text.md", ZRBVTCE_NAME, "more"],
             "unexpected extra argument 'more'",
         ),
         (
             "unknown world",
-            vec!["forum", "/tmp/text.md"],
+            vec!["forum", "/tmp/text.md", ZRBVTCE_NAME],
             "unknown world 'forum'",
         ),
     ] {
@@ -508,6 +546,235 @@ fn rbvtce_essai_elects_the_world_then_the_text() {
             refusal, //
         );
     }
+}
+
+/// A public name no olympiad and no repository holds.
+const ZRBVTCE_NAME: &str = "7.8.9";
+
+/// The kit's one line holding the name, spelled here as the independent oracle.
+fn zrbvtce_name_line(name: &str) -> String {
+    format!(
+        "readonly RBCC_olympiad_name=\"{}\"",
+        name, //
+    )
+}
+
+/// This repository's root, whose kit the cut would ship.
+fn zrbvtce_kit_root() -> PathBuf {
+    Path::new(env!("CARGO_MANIFEST_DIR"))
+        .ancestors()
+        .nth(2)
+        .expect("the crate stands two directories below the repository root")
+        .to_path_buf()
+}
+
+/// The kit's constants module as this repository carries it.
+fn zrbvtce_kit_module() -> String {
+    std::fs::read_to_string(zrbvtce_kit_root().join("Tools/rbk/rbc0/rbcc_constants.sh"))
+        .expect("the kit's constants module must be readable")
+}
+
+/// Three numbers joined by dots pass, zero among them; a missing or a fourth
+/// number, a number opening on a zero, a letter, a sign, a space, a digit of
+/// another script and an empty name each refuse.
+#[test]
+fn rbvtce_public_name_shape() {
+    for name in ["0.4.0", "1.0.0", "0.0.0", "10.20.30", ZRBVTCE_NAME] {
+        assert_eq!(rbvcex_name_shape(name), Ok(()), "{} must pass", name);
+    }
+    for name in [
+        "",
+        "1",
+        "1.2",
+        "1.2.3.4",
+        "01.2.3",
+        "1.02.3",
+        "1.2.00",
+        "v1.2.3",
+        "1.2.3-rc1",
+        "1..3",
+        ".1.2",
+        "1.2.",
+        "1.-2.3",
+        "1.+2.3",
+        " 1.2.3",
+        "1.2.3 ",
+        "1,2,3",
+        "1.2.\u{0663}",
+        "main",
+    ] {
+        let refusal = rbvcex_name_shape(name).expect_err(name);
+        assert!(
+            refusal.contains("three numbers joined by dots"),
+            "the refusal of '{}' does not say the shape: {}",
+            name,
+            refusal, //
+        );
+    }
+}
+
+/// The refs of the scratch stand-in, read as the gate reads the base.
+fn zrbvtce_base_refs(s: &zrbvtce_Scratch) -> Vec<(String, String)> {
+    zrbvtce_reads(
+        &zrbvtce_str(&s.standin),
+        &zrbvtce_str(&s.public),
+        &s.root, //
+    )
+    .0
+    .expect("the scratch base must read")
+}
+
+/// The base holding the name as a tag or as a branch refuses it, at whatever
+/// commit; a base holding neither, or only names the name is part of, passes.
+#[test]
+fn rbvtce_public_name_held_by_the_base_refuses() {
+    let s = zrbvtce_scratch("held");
+    zrbvtce_plant(&s, &s.first, "refs/heads/main");
+    let judge = || {
+        let refs = zrbvtce_base_refs(&s);
+        rbvcex_name_free(&refs, ZRBVTCE_NAME, None, "scratch base")
+    };
+    assert_eq!(judge(), Ok(()), "a base holding no tag must pass");
+    for near in [
+        "refs/tags/17.8.9",
+        "refs/tags/7.8.90",
+        "refs/heads/7.8.9-next",
+    ] {
+        zrbvtce_plant(&s, &s.first, near);
+        assert_eq!(judge(), Ok(()), "{} is another name", near);
+    }
+    let tag = format!(
+        "refs/tags/{}",
+        ZRBVTCE_NAME, //
+    );
+    zrbvtce_plant(&s, &s.second, &tag);
+    let refusal = judge().expect_err("a held tag must refuse");
+    assert!(
+        refusal.contains("already holds 7.8.9 as a tag") && refusal.contains(&s.second),
+        "the tag's refusal names neither it nor its commit: {}",
+        refusal, //
+    );
+    std::fs::remove_dir_all(&s.root).expect("scratch root must be removable");
+
+    let s = zrbvtce_scratch("held_branch");
+    zrbvtce_plant(&s, &s.first, "refs/heads/main");
+    zrbvtce_plant(&s, &s.first, "refs/heads/7.8.9");
+    let refs = zrbvtce_base_refs(&s);
+    for tip in [None, Some(s.first.as_str())] {
+        let refusal = rbvcex_name_free(&refs, ZRBVTCE_NAME, tip, "scratch base")
+            .expect_err("a held branch must refuse");
+        assert!(
+            refusal.contains("already holds 7.8.9 as a branch"),
+            "the branch's refusal does not name it: {}",
+            refusal, //
+        );
+    }
+    std::fs::remove_dir_all(&s.root).expect("scratch root must be removable");
+}
+
+/// The cut writes the name on the kit's one line and changes no other byte, and
+/// refuses a module carrying no such line or two.
+#[test]
+fn rbvtce_the_written_constant_carries_the_name() {
+    let module = zrbvtce_kit_module();
+    let written = zrbvcex_name_written(&module, ZRBVTCE_NAME).expect("the kit's module must take");
+    assert_eq!(zrbvcex_name_read(&written), Ok(ZRBVTCE_NAME.to_string()));
+    let changed: Vec<(&str, &str)> = module
+        .lines()
+        .zip(written.lines())
+        .filter(|(was, is)| was != is)
+        .collect();
+    assert_eq!(changed.len(), 1, "one line must change: {:?}", changed);
+    assert_eq!(changed[0].1, zrbvtce_name_line(ZRBVTCE_NAME));
+    assert_eq!(module.lines().count(), written.lines().count());
+    assert_eq!(
+        module.ends_with('\n'),
+        written.ends_with('\n'),
+        "the module's last byte must stand",
+    );
+
+    let none = module.replace("readonly RBCC_olympiad_name=", "readonly RBCC_other=");
+    let two = format!(
+        "{}{}\n",
+        module,
+        zrbvtce_name_line("1.1.1"), //
+    );
+    for (text, count) in [(none, "0 line(s)"), (two, "2 line(s)")] {
+        let refusal =
+            zrbvcex_name_written(&text, ZRBVTCE_NAME).expect_err("not exactly one must refuse");
+        assert!(
+            refusal.contains(count),
+            "the refusal lacks '{}': {}",
+            count,
+            refusal, //
+        );
+    }
+}
+
+/// The address the kit's own bash builds from the module the cut wrote names the
+/// candidate's own public name, in the README's address and in a linked term.
+#[test]
+fn rbvtce_the_built_address_carries_the_name() {
+    let (root, _, _) = zrbvtce_staged_scratch("address");
+    let written = zrbvcex_name_written(&zrbvtce_kit_module(), ZRBVTCE_NAME)
+        .expect("the kit's module must take");
+    let module = root.join("rbcc_constants.sh");
+    std::fs::write(&module, written).expect("scratch module must be writable");
+    let kit = zrbvtce_kit_root();
+    let script = "set -euo pipefail\n\
+         unset BURD_BURD_FILE\n\
+         source \"$1/Tools/buk/buc_command.sh\"\n\
+         source \"$1/Tools/buk/buym_yelp.sh\"\n\
+         source \"$2\"\n\
+         source \"$1/Tools/rbk/rby0/rbyc_common.sh\"\n\
+         buym_plain\n\
+         RBRR_PUBLIC_DOCS_URL=''\n\
+         zrbyc_kindle\n\
+         printf '%s\\n' \"${RBYC_README_URL}\" \"${RBYC_DEPOT}\"\n";
+    let got = crate::rbvcer_run::rbvcer_capture(
+        "bash",
+        &[
+            "-c",
+            script,
+            "bash",
+            &zrbvtce_str(&kit),
+            &zrbvtce_str(&module),
+        ],
+        &kit,
+    );
+    assert_eq!(got.code, 0, "the kit's bash failed: {}", got.stderr);
+    let address = "https://github.com/scaleinv/recipebottle/blob/7.8.9/README.md";
+    let lines: Vec<&str> = got.stdout.lines().collect();
+    assert_eq!(lines.first().copied(), Some(address));
+    assert!(
+        lines.get(1).is_some_and(|l| l.contains(&format!(
+            "{}#Depot",
+            address, //
+        ))),
+        "the linked term does not open the candidate's own page: {:?}",
+        lines, //
+    );
+    std::fs::remove_dir_all(&root).expect("scratch root must be removable");
+}
+
+/// The freshness re-cut's name is read off the standing regulus's commit: a
+/// working file changed after the cut does not move it.
+#[test]
+fn rbvtce_the_standing_name_is_the_committed_one() {
+    let (root, repo, global) = zrbvtce_staged_scratch("standing");
+    let module = repo.join("Tools/rbk/rbc0/rbcc_constants.sh");
+    std::fs::create_dir_all(module.parent().expect("the module has a directory"))
+        .expect("scratch kit directory must be creatable");
+    let write = |name: &str| {
+        let text = zrbvcex_name_written(&zrbvtce_kit_module(), name).expect("the module must take");
+        std::fs::write(&module, text).expect("scratch module must be writable");
+    };
+    write(ZRBVTCE_NAME);
+    zrbvtce_git(&repo, &["add", "--all"], &global);
+    zrbvtce_git(&repo, &["commit", "-q", "-m", "candidate"], &global);
+    write("9.9.9");
+    assert_eq!(rbvcex_standing_name(&repo, &root), ZRBVTCE_NAME);
+    std::fs::remove_dir_all(&root).expect("scratch root must be removable");
 }
 
 /// The cut's own refusal where the candidate carries nothing, spelled here as

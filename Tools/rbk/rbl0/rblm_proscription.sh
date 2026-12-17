@@ -83,13 +83,6 @@ readonly RBLM_disposition_offtree="offtree"
 readonly RBLM_column_sterile="sterile"
 readonly RBLM_column_feigned="feigned"
 
-# The delivery documentation base. The working repo's RBRR_PUBLIC_DOCS_URL points
-# at the maintainer's development repo; the delivered tree must point consumers at
-# the public home: the public repo's README blob, because blob rendering preserves
-# the literal <a id> anchors the handbook links resolve, while staging and
-# candidate branches are transient.
-readonly RBLM_public_docs_url="https://github.com/scaleinv/recipebottle/blob/main/README.md"
-
 # The freehold subject's sterile value. NOT a blank: rbpc_emit_consts projects
 # this constant into the generated Rust (RBTGEC_FREEHOLD_SUBJECT) through
 # buz_emit_const_str, which rejects an empty value — so a blank here dies at the
@@ -117,9 +110,8 @@ readonly RBLM_runtime_prefix_default="rb-"
 # The STERILE value is what lustration writes. An empty one blanks the field to
 # the onboarding-start state, which is what a consumer must fill in anyway. A
 # NON-EMPTY sterile value is used only where a blank would break the delivered
-# tree — never for cosmetics. Today those are RBRR_PUBLIC_DOCS_URL, whose whole
-# purpose is to be a live URL in the consumer's hands, and RBRR_RUNTIME_PREFIX,
-# whose blank refuses a fresh clone's first local command.
+# tree — never for cosmetics. Today that is RBRR_RUNTIME_PREFIX alone, whose blank
+# refuses a fresh clone's first local command.
 #
 # The FEIGNED value is what feigning writes. A lustrated tree cannot VALIDATE:
 # twelve of the site fields carry format checks a blank cannot satisfy and a
@@ -127,9 +119,10 @@ readonly RBLM_runtime_prefix_default="rb-"
 # test suite. Feigning writes a
 # shape-valid stand-in over each, on a throwaway probe branch, so the ceremony can
 # run the consumer's own reveille in the consumer's own tree. An empty feigned
-# value means "stay sterile": the eight min-length-0 site fields validate blank
-# and need no stand-in, RBRR_PUBLIC_DOCS_URL must keep the sterile URL it was
-# just given, and RBRR_RUNTIME_PREFIX already holds a valid sterile default.
+# value means "stay sterile": a site field whose minimum length is 0 validates
+# blank and needs no stand-in, RBRR_PUBLIC_DOCS_URL among them, whose blank leaves
+# the kit's links on its own olympiad's pages, and RBRR_RUNTIME_PREFIX already
+# holds a valid sterile default.
 #
 # Every feigned value is deliberately, visibly false — zeros where an id is
 # numeric, the .invalid reserved TLD where a host is wanted, the verb's own name
@@ -191,7 +184,7 @@ zrblm_kindle() {
   zrblm_enroll RBRR RBRR_GCB_TIMEOUT                 "${z_common}"
   zrblm_enroll RBRR RBRR_GCB_MIN_CONCURRENT_BUILDS   "${z_common}"
   zrblm_enroll RBRR RBRR_SECRETS_DIR                 "${z_common}"
-  zrblm_enroll RBRR RBRR_PUBLIC_DOCS_URL             "${z_site}"    "${RBLM_public_docs_url}" ""
+  zrblm_enroll RBRR RBRR_PUBLIC_DOCS_URL             "${z_site}"    "" ""
   zrblm_enroll RBRR RBRR_ACTIVE_FOEDUS               "${z_common}"
   zrblm_enroll RBRR RBRR_SUBSTRATE_RELIQUARY         "${z_site}"    "" ""
 

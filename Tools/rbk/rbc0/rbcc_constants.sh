@@ -223,6 +223,15 @@ readonly RBCC_tweak_redon_cadence="buorb_redon_cadence"
 # from the clone it cuts in. Not projected to Rust: no theurge reads it.
 readonly RBCC_probe_branch="probe"
 
+# Olympiad tinder: the public name of the olympiad this kit was released as, and
+# the ref on the public repository that every link the kit prints names. The
+# release rewrites this one line with the olympiad's own name, which stands there
+# as a tag that never moves, so a released kit's links open the pages it was
+# released with. Between olympiads the line holds the public repository's main
+# branch. Not projected to Rust: the case that judges the built address reads it
+# through bash.
+readonly RBCC_olympiad_name="main"
+
 # Voorloper tinder — the one tincture the prepare door writes into a fresh
 # clone's station file, the same in every clone it prepares and distinct from
 # any station a maintainer keeps beside it. Projected to Rust: the theurge's

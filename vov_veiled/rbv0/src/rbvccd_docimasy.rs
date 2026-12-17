@@ -16,7 +16,7 @@
 // yes-or-no prompt of its own: from the regulus to the elected bundle's
 // narthex URL alone, never its base URL, naming one explicit refspec, never
 // forced, and re-verified by remote read after. The regulus keeps no remote
-// and no upstream through both. The two public pushes are ostend's (RBSHO).
+// and no upstream through both. The three public pushes are ostend's (RBSHO).
 //
 // The docimasy conducts in the world its one argument elects (RBSHC "The
 // election"). In the real world every step runs. In the practice world the

@@ -19,7 +19,8 @@
 # binary as it stands, empty included, with any trailing argument behind it:
 # the binary alone judges the world and refuses a missing, unknown or extra
 # one, so no world is defaulted here. Essai alone takes one trailing argument,
-# the absolute path of the prepared text the candidate commits.
+# the absolute path of the prepared text the candidate commits, then the public
+# name its kit carries.
 #
 # Beside them the practice seat, a chore beside the ceremony that the practice
 # imprint alone carries, is handed the practice home behind the folio, and the maintainer
@@ -96,7 +97,7 @@ rbve_build() {
 }
 
 rbve_essai() {
-  buc_doc_brief "Essai — the reversible repair cohobation (gate, cut, prove; zero remote acts); takes the absolute path of the prepared text, the candidate's commit message"
+  buc_doc_brief "Essai — the reversible repair cohobation (gate, cut, prove; zero remote acts); takes the absolute path of the prepared text, the candidate's commit message, then its public name, three numbers joined by dots"
   buc_doc_shown || return 0
 
   zrbve_heel
@@ -114,7 +115,7 @@ rbve_docimasy() {
 }
 
 rbve_ostend() {
-  buc_doc_brief "Ostend — the reveal's irreversible showing (re-asserted ground, file-list eyes, kerygma, promotion)"
+  buc_doc_brief "Ostend — the reveal's irreversible showing (re-asserted ground, file-list eyes, kerygma, promotion, the public name's tag)"
   buc_doc_shown || return 0
 
   zrbve_heel
