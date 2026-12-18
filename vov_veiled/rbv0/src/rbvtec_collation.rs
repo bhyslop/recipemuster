@@ -94,23 +94,23 @@ fn zrbvtec_scratch_root(tag: &str) -> PathBuf {
 fn rbvtec_citation_integrity_catches_each_kind() {
     let a = (
         "vov_veiled/RBSAA-fake.adoc",
-        ":rbk_present:                 <<rbk_present,Present>>\n\
-         :rbk_present_s:               <<rbk_present,Presents>>\n\
-         :rbk_absent:                  <<rbk_absent,Absent>>\n\
-         :rbk_listed:                  <<rbk_listed,Listed>>\n\
-         :rbk_sameline:                <<rbk_sameline,Sameline>>\n\
-         [[rbk_present]]\n\
-         rbk_present:: defined here.\n\
-         * [[rbk_listed]]\n\
-         {rbk_listed}\n\
+        ":qzb_present:                 <<qzb_present,Present>>\n\
+         :qzb_present_s:               <<qzb_present,Presents>>\n\
+         :qzb_absent:                  <<qzb_absent,Absent>>\n\
+         :qzb_listed:                  <<qzb_listed,Listed>>\n\
+         :qzb_sameline:                <<qzb_sameline,Sameline>>\n\
+         [[qzb_present]]\n\
+         qzb_present:: defined here.\n\
+         * [[qzb_listed]]\n\
+         {qzb_listed}\n\
          lives on a list-bullet anchor line (JJS0's `* [[name]]` pattern).\n\
-         [[rbk_sameline]] {rbk_sameline}:: anchor and term share one line (JJS0's `[[x]] {x}::` pattern).\n\
-         Cites the present one {rbk_present}, its variant {rbk_present_s}, the list-anchored {rbk_listed}, the same-line {rbk_sameline}, and the broken one {rbk_missing}.\n\
+         [[qzb_sameline]] {qzb_sameline}:: anchor and term share one line (JJS0's `[[x]] {x}::` pattern).\n\
+         Cites the present one {qzb_present}, its variant {qzb_present_s}, the list-anchored {qzb_listed}, the same-line {qzb_sameline}, and the broken one {qzb_missing}.\n\
          Also cites RBr_zzz which has no anchor.\n",
     );
     let exempt = (
         "vov_veiled/RBSAB-fake-exempt.adoc",
-        ":rbk_exempt:                  <<rbk_exempt,Exempt>>\n",
+        ":qzb_exempt:                  <<qzb_exempt,Exempt>>\n",
     );
     let adoc = vec![a, exempt];
     let all = vec![a, exempt];

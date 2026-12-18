@@ -81,7 +81,7 @@ const RBVCCE_PROBE_READ: &str = r#"source "$1" && printf '%s\n' "${RBCC_probe_br
 /// under this name dispatches to feign (the trampolines are byte-generic).
 const RBVCCE_FEIGN_TT: &str = "rbw-MF.MarshalFeigns.sh";
 
-/// The regulus's identity-free station (RELEASE.md step 5 / rbk-expede) — the
+/// The regulus's identity-free station (RELEASE.md step 5, the expede step) — the
 /// consumer's first onboarding act reproduced, never a leak.
 const RBVCCE_STATION_USER: &str = "regulus";
 const RBVCCE_STATION_TINCTURE: &str = "cnd";
