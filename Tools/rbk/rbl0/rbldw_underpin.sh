@@ -84,7 +84,7 @@ zrbldw_underpin_submit() {
   # pattern, extended to the vessel-less substrate captures (RBr_p7c).
   local -r z_recipe=(
     "${ZRBLD0_RBGJL_STEPS_DIR}/rbgjl04-underpin-capture.sh|${z_rbfc_tool_docker}|underpin-fetch|bash"
-    "${ZRBLD0_RBGJL_STEPS_DIR}/rbgjl05-underpin-wrap.sh|${z_rbfc_tool_gcrane}|underpin-wrap|busybox"
+    "${ZRBLD0_RBGJL_STEPS_DIR}/rbgjl05-underpin-append.sh|${z_rbfc_tool_gcrane}|underpin-append|busybox"
     "${ZRBLD0_RBGJL_STEPS_DIR}/rbgjl02-assemble-push-vouch.sh|${z_rbfc_tool_gcrane}|assemble-push-vouch|busybox"
   )
 
