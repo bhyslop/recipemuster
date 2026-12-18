@@ -75,9 +75,11 @@ zrbro_furnish() {
   source "${RBCC_rbrr_file}" || buc_die_now "Failed to source RBRR: ${RBCC_rbrr_file}"
   source "${RBCC_rbrd_file}" || buc_die_now "Failed to source RBRD: ${RBCC_rbrd_file}"
   zrbrr_kindle
-  zrbrd_kindle
   zrbrr_enforce
-  zrbrd_enforce
+  # The depot is loaded and not enforced: the credential file's path derives from
+  # the repo regime's secrets directory alone, and no depot value is read here.
+  # The derived names are composed from the depot, so it stays kindled.
+  zrbrd_kindle
   zrbdc_kindle
 
   zrbro_kindle

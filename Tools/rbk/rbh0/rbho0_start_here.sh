@@ -38,9 +38,8 @@ rbho_start_here() {
   buc_doc_brief "Menu — route learner into the handbook track that fits their state"
   buc_doc_shown || return 0
 
-  local -r z_docs="${RBYC_README_URL}"
-  buym_link_yawp "${z_docs}" "ccyolo"; local -r z_ccyolo="${z_buym_yelp}"
-  buym_link_yawp "${z_docs}" "tadmor"; local -r z_tadmor="${z_buym_yelp}"
+  buym_link_yawp "${RBYC_DOCS_BASE}/${RBCG_RBSCP_CCYOLO_PROSOPON_PAGE}" "${RBCG_RBSCP_CCYOLO_PROSOPON_FRAGMENT}" "${RBCG_RBSCP_CCYOLO_PROSOPON}"; local -r z_ccyolo="${z_buym_yelp}"
+  buym_link_yawp "${RBYC_DOCS_BASE}/${RBCG_RBSCP_TADMOR_PROSOPON_PAGE}" "${RBCG_RBSCP_TADMOR_PROSOPON_FRAGMENT}" "${RBCG_RBSCP_TADMOR_PROSOPON}"; local -r z_tadmor="${z_buym_yelp}"
 
   buh_section "Recipe Bottle — Onboarding Start"
   buh_e
@@ -142,7 +141,7 @@ rbho_start_here() {
   buh_tt   "        " "${RBZ_ONBOARD_DIR_AIRGAP}"
   buh_e
   buh_line "    ${RBYC_ANNEX} — Safe PlantUML Container (~10 min)"
-  buym_link_yawp "${z_docs}" "pluml" "pluml"; local -r z_pluml="${z_buym_yelp}"
+  buym_link_yawp "${RBYC_DOCS_BASE}/${RBCG_RBSCP_PLUML_PROSOPON_PAGE}" "${RBCG_RBSCP_PLUML_PROSOPON_FRAGMENT}" "${RBCG_RBSCP_PLUML_PROSOPON}"; local -r z_pluml="${z_buym_yelp}"
   buh_line "      Mirror an upstream image by digest — no Dockerfile, no build."
   buh_line "      PlantUML renders diagrams but its Docker Hub image could"
   buh_line "      phone home. ${RBYC_ANNEX} pins it; the ${RBYC_SENTRY} blocks all egress."
