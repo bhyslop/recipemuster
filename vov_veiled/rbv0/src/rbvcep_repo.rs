@@ -27,7 +27,7 @@ use crate::rbvcer_run;
 pub const RBVCEP_REGULUS_SUBDIR: &str = "regulus";
 
 /// The identity-free station tree the regulus gets, a sibling of the clone
-/// (RELEASE.md step 5 / rbk-expede): {parent}/station-files/{burs.env,secrets/}.
+/// (RELEASE.md step 5, the expede step): {parent}/station-files/{burs.env,secrets/}.
 pub const RBVCEP_STATION_SUBDIR: &str = "station-files";
 pub const RBVCEP_STATION_FILE: &str = "burs.env";
 pub const RBVCEP_SECRETS_SUBDIR: &str = "secrets";
