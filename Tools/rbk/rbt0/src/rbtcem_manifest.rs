@@ -161,8 +161,9 @@ pub const RBTCEM_FIXTURE_CHAINING_FACT_BAND: &str = "chaining-fact-band";
 // handle, and the case self-contains a banish-if-present baseline + best-effort
 // cleanup (no setup hook — that channel is the crucible-charge signal).
 pub const RBTCEM_FIXTURE_CHAINING_LIVERY: &str = "chaining-fact-livery";
-// Cupel — command-dependency static analysis over all Tools/ bash. No
-// external dependency; partitions kit-bash (strict) from GCB-bash (looser).
+// Cupel — static reads of shipped rb source: the python cloud steps' import
+// and subprocess floors, and the export roster over shipped rb bash. No
+// external dependency.
 pub const RBTCEM_FIXTURE_CUPEL: &str = "cupel";
 // Pyx — release-hygiene tree-invariants: crate-license allowlist over the
 // committed Cargo.lock, root LICENSE presence, a curated secret-shape scan over
@@ -199,6 +200,16 @@ pub const RBTCEM_FIXTURE_ONBOARDING_SEQUENCE: &str = "onboarding-sequence";
 pub const RBTCEM_FIXTURE_KLUDGE_TADMOR: &str = concat!(
     crate::rbtgeb_breviary::rbtgeb_ark_kludge_base!(),
     "-tadmor", //
+);
+// Kludge-origin fixture: a local build takes each base from the origin its
+// vessel declares and never reads the depot's registry. One case drives the
+// local build of a vessel whose slot-1 anchor is filled with a locator captured
+// nowhere and asserts it passes, saying the anchor is the cloud build's; one
+// drives the vessel whose origin names another vessel and asserts the refusal
+// comes before any pull or build. Stands first in siege.
+pub const RBTCEM_FIXTURE_KLUDGE_ORIGIN: &str = concat!(
+    crate::rbtgeb_breviary::rbtgeb_ark_kludge_base!(),
+    "-origin", //
 );
 // Dogfight cloud-build viability fixture — runs against a standing
 // operator-levied depot, proving the cloud-build → summon → run path yields a
@@ -418,6 +429,8 @@ pub fn rbtcem_required_colophons(fixture: &str) -> Option<&'static [&'static str
         RBTCEM_FIXTURE_KLUDGE_TADMOR => {
             Some(&[RBTGEC_CRUCIBLE_KLUDGE_SENTRY, RBTGEC_CRUCIBLE_KLUDGE_BOTTLE])
         }
+        // kludge-origin drives the local build door alone, once per case.
+        RBTCEM_FIXTURE_KLUDGE_ORIGIN => Some(&[RBTGEC_KLUDGE_VESSEL]),
         // dogfight ordains/summons/abjures a single conjure-mode hallmark; the
         // bare container-runtime run is shelled directly, not via a colophon.
         RBTCEM_FIXTURE_DOGFIGHT => Some(&[

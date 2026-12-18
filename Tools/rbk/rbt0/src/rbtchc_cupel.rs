@@ -15,39 +15,31 @@
 //
 // Author: Brad Hyslop <bhyslop@scaleinvariant.org>
 //
-// RBTDRU — cupel: command-dependency static-analysis fixture.
+// RBTDRU — cupel: static reads of shipped rb source.
 //
 // A cupel is the assay vessel in which base metals are driven off and the
-// noble metal remains. This fixture drives off command-position tokens that
-// violate the Bash Console Guide's Command Dependency Discipline, leaving a
-// corpus whose external-command surface is exactly the declared dependency
-// floor.
+// noble metal remains. This fixture reads two surfaces of the shipped kits:
+// the python cloud steps, held to a stdlib import floor and a subprocess
+// tool floor, and the command-position `export`s of shipped rb bash, held to
+// a roster naming each one rb makes on purpose. No bash command dependency
+// is classified here.
 //
-// This module is the fixture frame: the allowlists
-// (POSIX floor, declared deps, the curated GCB
-// container-tool list, the python stdlib import floor, the eviction table),
-// the shared finding/result types, the corpus walk, the trace-file reporting,
-// and the case/fixture wiring. The per-language scanning lives in two sibling
-// modules:
-//   - rbtchb_bash   — the command-position lexer and the kit-bash / GCB-bash
-//                     classification (two-pass, function-aware).
+// This module is the fixture frame: the python step floors (the POSIX floor
+// and the curated GCB container-tool list a subprocess argv[0] is classified
+// against, and the stdlib import floor), the export roster, the shared
+// finding/result types, the corpus walk, the trace-file reporting, and the
+// case/fixture wiring. Two sibling modules carry the reading:
+//   - rbtchb_bash   — the command-position lexer the export case reads.
 //   - rbtchy_python — the python cloud-step conformance scan (import floor,
 //                     dynamic-import ban, subprocess argv[0] tool floor).
 //
 // Corpus scope — only the release-relevant kit roots (Tools/buk, Tools/rbk) are
-// linted. These are the kits that ship in the recipe-bottle consumer release;
-// other kits under Tools/ are separate products never
-// written to the discipline, and holding them to it would surface noise, not
-// defects. A kit adopts the discipline by being added to ZRBTCHC_KIT_ROOTS —
-// opt-in, never by default. Within the lint target, ABANDONED* and FUTURE*
-// directories are excluded (dead / not-yet-live); the pass-1 function universe
-// excludes only ABANDONED* (FUTURE* code is present and sourceable, so its
-// definitions stay visible).
+// read. These are the kits that ship in the recipe-bottle consumer release;
+// other kits under Tools/ are separate products. A kit adopts the reading by
+// being added to ZRBTCHC_KIT_ROOTS — opt-in, never by default. ABANDONED* and
+// FUTURE* directories are excluded (dead / not-yet-live).
 //
-// Four cases: one per scan surface — kit-bash and GCB-bash (rbtchb_bash) and
-// the python cloud steps (rbtchy_python) — and the export roster, which reads
-// every command-position `export` in shipped rb bash against a roster naming
-// each one rb ships on purpose.
+// Two cases: the python cloud steps (rbtchy_python) and the export roster.
 
 use std::collections::BTreeSet;
 use std::path::{
@@ -66,8 +58,7 @@ use crate::rbtcee_engine::{
 use crate::rbtcem_manifest::RBTCEM_FIXTURE_CUPEL;
 use crate::rbtchb_bash::{
     zrbtchb_command_words,
-    zrbtchb_read_word,
-    zrbtchb_scan_domain, //
+    zrbtchb_read_word, //
 };
 use crate::rbtchy_python::zrbtchy_scan_python;
 
@@ -77,9 +68,9 @@ use crate::rbtchy_python::zrbtchy_scan_python;
 pub(crate) const ZRBTCHC_TOOLS_SUBDIR: &str = "Tools";
 
 /// Release-relevant kit roots under Tools/, each walked recursively. Only these
-/// kits ship in the recipe-bottle consumer release,
-/// so only these are held to the discipline. Names are directory basenames under
-/// Tools/; adding one opts that kit into the lint deliberately.
+/// kits ship in the recipe-bottle consumer release, so only these are read.
+/// Names are directory basenames under Tools/; adding one opts that kit in
+/// deliberately.
 pub(crate) const ZRBTCHC_KIT_ROOTS: &[&str] = &[
     "buk",
     "rbk", //
@@ -93,39 +84,29 @@ pub(crate) const ZRBTCHC_SH_EXT: &str = "sh";
 /// (e.g. in-bottle attack scripts) is not cloud-step surface.
 pub(crate) const ZRBTCHC_PY_EXT: &str = "py";
 
-/// Directory-name prefix marking the Google Cloud Build job family. Any bash
-/// under a `Tools/rbk/rbgj*` directory is GCB-bash. Partitioning by this prefix
-/// — rather than a hardcoded directory list — keeps the partition drift-proof
-/// as new rbgj* job groups are added.
+/// Directory-name prefix marking the Google Cloud Build job family. Any file
+/// under a `Tools/rbk/rbgj*` directory is cloud-step surface. Selecting by this
+/// prefix — rather than a hardcoded directory list — keeps the selection
+/// drift-proof as new rbgj* job groups are added.
 pub(crate) const ZRBTCHC_GCB_DIR_PREFIX: &str = "rbgj";
 
-/// Dead-code directory prefixes excluded from the function-visibility universe.
-/// `ABANDONED*` is retained for reference but unbuilt and unsourceable, so its
-/// definitions must NOT clear a live command-position token — a live reference
-/// to a dead function is a defect the lint should still surface.
-pub(crate) const ZRBTCHC_UNIVERSE_EXCLUDED_DIR_PREFIXES: &[&str] = &["ABANDONED"];
-
-/// Lint-target directory prefixes — additionally exclude `FUTURE*`. Not-yet-live
-/// code is present on disk (so its functions stay visible for pass-1 collection,
-/// resolving live code that sources it) but is not itself held to the discipline.
+/// Directory prefixes excluded from every walk: `ABANDONED*` is dead code kept
+/// for reference, and `FUTURE*` is not-yet-live code, neither held to a reading.
 pub(crate) const ZRBTCHC_LINT_EXCLUDED_DIR_PREFIXES: &[&str] = &[
     "ABANDONED",
     "FUTURE", //
 ];
 
-/// Filename affixes for the per-domain trace files written into the case dir:
+/// Filename affixes for the per-case trace files written into the case dir:
 /// `cupel-<label>-findings.txt` (violations) and `cupel-<label>-inventory.txt`
-/// (the full external-command surface — every command-position token that is
-/// neither a bash builtin nor a local function, allowed or not). The inventory
-/// is the empirical basis for curating an allowlist; it is always emitted,
-/// independent of pass/fail.
+/// (everything the case read, allowed or not). The inventory is the empirical
+/// basis for curating a floor or a roster; it is always emitted, independent of
+/// pass/fail.
 pub(crate) const ZRBTCHC_TRACE_PREFIX: &str = "cupel-";
 pub(crate) const ZRBTCHC_FINDINGS_SUFFIX: &str = "-findings.txt";
 pub(crate) const ZRBTCHC_INVENTORY_SUFFIX: &str = "-inventory.txt";
 
-/// Domain labels — name the findings trace and the verdict message per domain.
-pub(crate) const ZRBTCHC_LABEL_KIT: &str = "kit";
-pub(crate) const ZRBTCHC_LABEL_GCB: &str = "gcb";
+/// Case labels — name the findings trace and the verdict message per case.
 pub(crate) const ZRBTCHC_LABEL_PY: &str = "py";
 pub(crate) const ZRBTCHC_LABEL_EXPORT: &str = "export";
 
@@ -142,8 +123,10 @@ pub(crate) const ZRBTCHC_EXPORT_ROSTER: &[(&str, &str)] = &[(
     "GNUPGHOME", //
 )];
 
-/// POSIX Utility Allowlist — the irreducible external-command floor. No bash
-/// 3.2 builtin replacement; mandated by POSIX wherever bash runs.
+/// The python case's POSIX subprocess floor — the utilities a python cloud
+/// step's `subprocess` argv[0] may name in any controlled builder, POSIX
+/// mandating them wherever a shell runs. A step's argv[0] clears against this
+/// floor or the curated GCB container-tool list below.
 pub(crate) const ZRBTCHC_POSIX_FLOOR: &[&str] = &[
     "chmod",
     "cp",
@@ -157,50 +140,17 @@ pub(crate) const ZRBTCHC_POSIX_FLOOR: &[&str] = &[
     "stty", //
 ];
 
-/// Declared dependencies — (consumer + developer
-/// + specialized). A cost accepted by every consumer.
-pub(crate) const ZRBTCHC_DECLARED_DEPS: &[&str] = &[
-    "bash",
-    "cargo",
-    "curl",
-    "docker",
-    "git",
-    "jq",
-    "openssl",
-    "podman",
-    "scp",
-    "shellcheck",
-    "ssh",
-    "ssh-keygen",
-    "stat",
-    "tar",
-    "tee",
-    "timeout",
-    // Optional probe-and-skip clipboard tier (one inventory row): probed
-    // by buc_clipboard_copy_predicate, never required on any host.
-    "clip.exe",
-    "pbcopy",
-    "wl-copy",
-    "xclip", //
-];
-
-/// Curated GCB container-tool allowlist — the external commands present in the
-/// controlled builder images (alpine/docker→busybox, gcloud→Debian,
-/// gcrane:debug→busybox, the wsl-underpin fetch step→Debian) that GCB-bash
-/// legitimately uses, enumerated empirically via the cupel inventory over
-/// Tools/rbk/rbgj*. GCB-allowed = POSIX floor (universal in every container) ∪
-/// this list. It deliberately does NOT inherit the kit declared deps: membership
-/// is per-container-presence, not portability. Each entry is empirically present
+/// The python case's curated GCB container-tool list — the external commands
+/// present in the controlled builder images (alpine/docker→busybox,
+/// gcloud→Debian, gcrane:debug→busybox, the wsl-underpin fetch step→Debian)
+/// that a cloud step may spawn. A python `subprocess` argv[0] literal clears
+/// against the POSIX floor above or this list. Membership is
+/// per-container-presence, not portability: each entry is empirically present
 /// in the controlled builder that uses it — openssl/gpg/apt-get on the Debian
 /// wsl-underpin fetch builder, gcrane/tar in gcrane:debug busybox — while jq is
-/// still absent everywhere and the rbgj* scripts avoid it by hand ("no jq
-/// dependency — use grep+cut"), so a GCB script reaching for a tool outside its
-/// controlled container still fails — a supply-chain conformance check, not
-/// merely a portability one.
-///
-/// This list is the single tool floor for BOTH step languages: bash
-/// command-position tokens and python `subprocess` argv[0] literals are
-/// classified against the same membership (one floor, two languages).
+/// absent everywhere, so a step reaching for a tool outside its controlled
+/// container still fails — a supply-chain conformance check, not merely a
+/// portability one.
 pub(crate) const ZRBTCHC_GCB_ALLOWED: &[&str] = &[
     "apt-get",
     "awk",
@@ -217,8 +167,7 @@ pub(crate) const ZRBTCHC_GCB_ALLOWED: &[&str] = &[
     "head",
     "ls",
     // mktemp: rbgjs-gpg-verify-sums.sh's clean throwaway GNUPGHOME, native on
-    // the Debian wsl-underpin fetch builder. Cloud-side build tooling, not
-    // kit-bash — evicted from the kit floor, kept here.
+    // the Debian wsl-underpin fetch builder.
     "mktemp",
     "openssl",
     "sha256sum",
@@ -251,113 +200,9 @@ pub(crate) const ZRBTCHC_PY_IMPORT_ALLOWED: &[&str] = &[
     "urllib", //
 ];
 
-/// Bash builtins and command-position keywords that name no external command —
-/// never flagged. Keywords with control-flow semantics ([[, ]], the loop/branch
-/// words) are handled structurally in the lexer; the rest live here so that a
-/// builtin reaching classification (echo, printf, read, local, …) is cleared.
-pub(crate) const ZRBTCHC_BUILTINS: &[&str] = &[
-    ":",
-    ".",
-    "[",
-    "[[",
-    "]",
-    "]]",
-    "alias",
-    "bg",
-    "bind",
-    "break",
-    "builtin",
-    "caller",
-    "cd",
-    "command",
-    "compgen",
-    "complete",
-    "compopt",
-    "continue",
-    "coproc",
-    "declare",
-    "dirs",
-    "disown",
-    "echo",
-    "enable",
-    "eval",
-    "exec",
-    "exit",
-    "export",
-    "false",
-    "fc",
-    "fg",
-    "getopts",
-    "hash",
-    "help",
-    "history",
-    "jobs",
-    "kill",
-    "let",
-    "local",
-    "logout",
-    "mapfile",
-    "popd",
-    "printf",
-    "pushd",
-    "pwd",
-    "read",
-    "readarray",
-    "readonly",
-    "return",
-    "set",
-    "shift",
-    "shopt",
-    "source",
-    "suspend",
-    "test",
-    "times",
-    "trap",
-    "true",
-    "type",
-    "typeset",
-    "ulimit",
-    "umask",
-    "unalias",
-    "unset",
-    "wait", //
-];
+// ── Findings ────────────────────────────────────────────────
 
-/// One evicted command and the prescribed replacement reported in its
-/// stead.
-pub(crate) struct zrbtchc_Eviction {
-    pub(crate) command: &'static str,
-    pub(crate) replacement: &'static str,
-}
-
-/// The enforced eviction table. In kit-bash these fail with the replacement; in
-/// GCB-bash they are tolerated (the cloud-sdk image carries them and the
-/// portability concern is moot).
-pub(crate) const ZRBTCHC_EVICTIONS: &[zrbtchc_Eviction] = &[
-    zrbtchc_Eviction { command: "awk", replacement: "read with IFS + parameter expansion" },
-    zrbtchc_Eviction { command: "base64", replacement: "openssl enc -base64" },
-    zrbtchc_Eviction { command: "cut", replacement: "read with IFS + parameter expansion" },
-    zrbtchc_Eviction { command: "grep", replacement: "case / test / [[ =~ ]]" },
-    zrbtchc_Eviction { command: "head", replacement: "read -r" },
-    zrbtchc_Eviction { command: "ls", replacement: "glob expansion (for f in dir/*)" },
-    zrbtchc_Eviction { command: "mktemp", replacement: "\"${BURD_TEMP_DIR}\"/\"${BUT_TEMP_DIR}\" scratch names (counter-keyed, never $$) / $(...) capture with no file at all" },
-    zrbtchc_Eviction { command: "sed", replacement: "${var//pattern/repl} (extglob) / [[ =~ ]] BASH_REMATCH" },
-    zrbtchc_Eviction { command: "sha256sum", replacement: "openssl dgst -sha256 -r" },
-    zrbtchc_Eviction { command: "shasum", replacement: "openssl dgst -sha256 -r" },
-    zrbtchc_Eviction { command: "tr", replacement: "${var//old/new} parameter expansion" },
-    zrbtchc_Eviction { command: "wc", replacement: "${#var} / ${#arr[@]}" }, //
-];
-
-// ── Domain and findings ─────────────────────────────────────
-
-/// Execution-environment partition controlling allowlist strictness.
-#[derive(Copy, Clone, PartialEq, Eq, Debug)]
-pub(crate) enum zrbtchc_Domain {
-    Kit,
-    Gcb,
-}
-
-/// A single command-discipline violation: where it is and why it failed.
+/// A single violation: where it is and why it failed.
 #[derive(Clone, Debug)]
 pub(crate) struct zrbtchc_Finding {
     pub(crate) file: String,
@@ -366,9 +211,9 @@ pub(crate) struct zrbtchc_Finding {
     pub(crate) detail: String,
 }
 
-/// One scan's result: violations, plus the full external-command inventory
-/// (base command names, deduplicated and sorted) — the empirical basis for
-/// curating an allowlist.
+/// One scan's result: violations, plus the inventory of what the scan read
+/// (deduplicated and sorted) — the empirical basis for curating a floor or a
+/// roster.
 pub(crate) struct zrbtchc_ScanResult {
     pub(crate) findings: Vec<zrbtchc_Finding>,
     pub(crate) inventory: BTreeSet<String>,
@@ -441,7 +286,7 @@ fn zrbtchc_render(findings: &[zrbtchc_Finding]) -> String {
 
 /// Persist a scan's findings and inventory traces into the case dir and turn
 /// the result into a verdict. `what` names the violation class in the fail
-/// message (e.g. "command-discipline violation(s) in kit-bash").
+/// message (e.g. "python step-conformance violation(s)").
 fn zrbtchc_report(
     dir: &Path,
     label: &str,
@@ -481,30 +326,6 @@ fn zrbtchc_report(
             report, //
         ))
     }
-}
-
-/// Drive one bash domain's scan, persist its traces, and fail the verdict
-/// when any violation remains.
-fn zrbtchc_run_domain(dir: &Path, domain: zrbtchc_Domain, label: &str) -> rbtcee_Verdict {
-    let root = match std::env::current_dir() {
-        Ok(r) => r,
-        Err(e) => {
-            return rbtcee_Verdict::Fail(format!(
-                "cannot get cwd: {}",
-                e, //
-            ));
-        }
-    };
-    let tools = root.join(ZRBTCHC_TOOLS_SUBDIR);
-    let scan = match zrbtchb_scan_domain(&tools, domain) {
-        Ok(s) => s,
-        Err(e) => return rbtcee_Verdict::Fail(e),
-    };
-    let what = format!(
-        "command-discipline violation(s) in {}-bash",
-        label, //
-    );
-    zrbtchc_report(dir, label, &scan, &what)
 }
 
 /// Drive the python cloud-step scan, persist its traces, and fail the verdict
@@ -670,14 +491,6 @@ fn zrbtchc_run_exports(dir: &Path) -> rbtcee_Verdict {
 
 // ── Cases and fixture ───────────────────────────────────────
 
-fn rbtchc_kit_bash(dir: &Path) -> rbtcee_Verdict {
-    zrbtchc_run_domain(dir, zrbtchc_Domain::Kit, ZRBTCHC_LABEL_KIT)
-}
-
-fn rbtchc_gcb_bash(dir: &Path) -> rbtcee_Verdict {
-    zrbtchc_run_domain(dir, zrbtchc_Domain::Gcb, ZRBTCHC_LABEL_GCB)
-}
-
 fn rbtchc_gcb_python(dir: &Path) -> rbtcee_Verdict {
     zrbtchc_run_python(dir)
 }
@@ -687,8 +500,6 @@ fn rbtchc_kit_exports(dir: &Path) -> rbtcee_Verdict {
 }
 
 pub static RBTCHC_CASES_CUPEL: &[rbtcee_Case] = &[
-    rbtcee_case!(rbtchc_kit_bash),
-    rbtcee_case!(rbtchc_gcb_bash),
     rbtcee_case!(rbtchc_gcb_python),
     rbtcee_case!(rbtchc_kit_exports), //
 ];

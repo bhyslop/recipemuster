@@ -383,11 +383,11 @@ zrbau_leg1_idtoken_capture() {
   # threat.
   buym_href_yawp "${z_verification_uri}" "${z_verification_uri}"; local -r z_uri_yp="${z_buym_yelp}"
   buym_ui_yawp   "${z_user_code}";                                local -r z_code_yp="${z_buym_yelp}"
-  buc_step "Avowal — sign in to open your ${RBCG_SEDERUNT_BASE}:"
+  buc_step "${RBCG_AVOW_NOMINALIZATION_LETTRINE} — sign in to open your ${RBCG_SEDERUNT_BASE}:"
   buc_step "    ${z_uri_yp}"
   buc_step "    code: ${z_code_yp} (good for ${z_code_life_words})"
   zrbau_user_code_clipboard "${z_user_code}"
-  buc_log_args "Avowal prompt emitted; polling for sign-in"
+  buc_log_args "${RBCG_AVOW_NOMINALIZATION_LETTRINE} prompt emitted; polling for sign-in"
 
   # Each poll sends the device code urlencoded from curl's stdin through the
   # secret pipe and holds the response in memory; an id_token ends the polling.
@@ -619,7 +619,7 @@ zrbau_sederunt_open() {
   local zSECRET_idtoken=""
   case "${RBRF_MECHANISM}" in
     rbnfe_interactive)
-      buc_step "Opening a ${RBCG_SEDERUNT_BASE} via device-flow avowal"
+      buc_step "Opening a ${RBCG_SEDERUNT_BASE} via device-flow ${RBCG_AVOW_NOMINALIZATION}"
       zSECRET_idtoken=$(zrbau_leg1_idtoken_capture) \
         || buc_die_now "${RBCG_AVOW_NOMINALIZATION_LETTRINE} failed at Leg 1 (device flow): no ${RBCG_SEDERUNT_BASE} was opened, and any that stood is untouched; ${RBCG_SEDERUNT_NOVATE_BASE} again with rbw-aN for a fresh code; the cause stands in the transcript: ${BURD_TRANSCRIPT:-}"
       ;;
@@ -634,7 +634,7 @@ zrbau_sederunt_open() {
   esac
 
   local zSECRET_sts
-  zSECRET_sts=$(zrbau_leg2_federated_capture "${zSECRET_idtoken}") || buc_die_now "Avowal failed at Leg 2 (STS exchange); see the transcript"
+  zSECRET_sts=$(zrbau_leg2_federated_capture "${zSECRET_idtoken}") || buc_die_now "${RBCG_AVOW_NOMINALIZATION_LETTRINE} failed at Leg 2 (STS exchange); see the transcript"
 
   local zSECRET_federated
   zSECRET_federated=$(printf '%s' "${zSECRET_sts}" | jq -r '.access_token' 2>"${ZRBAU_FED_JQ_STDERR_FILE}") || buc_die_now "Leg 2 (STS exchange): cannot read the federated token — see ${ZRBAU_FED_JQ_STDERR_FILE}"
@@ -691,7 +691,7 @@ rbau_avow() {
     z_runway=$(zrbau_sederunt_runway_capture) \
       || buc_die_now "Live ${RBCG_SEDERUNT_BASE} became unreadable while gauging its runway"
     test "${z_runway}" -ge "${z_required_runway}" \
-      || buc_reject "${RBCG_RUNWAY_DENTIL}" "${RBCG_SEDERUNT_BASE_LETTRINE} runway too short: ${z_runway}s remain, ${z_required_runway}s required — novate to open a fresh full-window ${RBCG_SEDERUNT_BASE} (rbw-aN), then re-run"
+      || buc_reject "${RBCG_RUNWAY_DENTIL}" "${RBCG_SEDERUNT_BASE_LETTRINE} runway too short: ${z_runway}s remain, ${z_required_runway}s required — ${RBCG_SEDERUNT_NOVATE_BASE} to open a fresh full-window ${RBCG_SEDERUNT_BASE} (rbw-aN), then re-run"
     buc_step "${RBCG_SEDERUNT_BASE_LETTRINE} already live — reusing the cached federated token (runway ${z_runway}s)"
     return 0
   fi
@@ -785,12 +785,12 @@ rbau_don_capture() {
   # must stay literal, so the email is not urlencoded here.
   local -r z_mantle_email="${z_mantle_account}@${RBDC_DEPOT_PROJECT_ID}.${RBGC_SA_EMAIL_DOMAIN}"
   local -r z_don_url="${RBGC_API_ROOT_IAMCREDENTIALS}${RBGC_IAMCREDENTIALS_V1}/projects/-/serviceAccounts/${z_mantle_email}${RBGC_IAMCREDENTIALS_GENERATE_ACCESS_TOKEN_SUFFIX}"
-  buc_log_args "Donning the ${z_identity} mantle: ${z_mantle_email}"
+  buc_log_args "${RBCG_DON_PROGRESSIVE_LETTRINE} the ${z_identity} mantle: ${z_mantle_email}"
 
   # Non-secret request body: cloud-platform scope, default lifetime (1 h ceiling).
   jq -n --arg scope "${RBGC_SCOPE_CLOUD_PLATFORM}" '{scope: [$scope]}' \
      > "${ZRBAU_FED_DON_BODY_FILE}" 2>"${ZRBAU_FED_JQ_STDERR_FILE}" || {
-    buc_log_args "Failed to compose the don request body; see ${ZRBAU_FED_JQ_STDERR_FILE}"
+    buc_log_args "Failed to compose the ${RBCG_DON_BASE} request body; see ${ZRBAU_FED_JQ_STDERR_FILE}"
     return 1
   }
 
