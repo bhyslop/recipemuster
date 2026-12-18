@@ -31,6 +31,7 @@ pub mod rbvcec_collation;
 pub mod rbvcex_expede;
 pub mod rbvcet_cachet;
 pub mod rbvces_seat;
+pub mod rbvcee_epopteia;
 pub mod rbvcce_essai;
 pub mod rbvccd_docimasy;
 pub mod rbvcco_ostend;
@@ -47,6 +48,8 @@ mod rbvtet_cachet;
 mod rbvtew_world;
 #[cfg(test)]
 mod rbvtes_seat;
+#[cfg(test)]
+mod rbvtee_epopteia;
 #[cfg(test)]
 mod rbvtce_essai;
 #[cfg(test)]
