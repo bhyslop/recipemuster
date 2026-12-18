@@ -436,7 +436,7 @@ pub(crate) const ZRBVCEC_CORPUS_ROAD_ROLES: &[&str] = &[
 ];
 
 /// RBK's spec home on the corpus road — the JUDGED set's root. Scoped to
-/// `specs/rbk` (not the whole `specs/`) to hold the same RBK-only jurisdiction
+/// `specs/rbk` (not the whole `specs/`) to hold the same Recipe Bottle-only jurisdiction
 /// the in-repo roots keep. Also the rendering root's tail: a corpus file renders
 /// CORPUS-ROOT-relative whichever tree holds the corpus.
 pub(crate) const ZRBVCEC_CORPUS_SPEC_SUBDIR: &str = "specs/rbk";

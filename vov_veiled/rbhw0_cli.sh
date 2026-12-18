@@ -17,7 +17,7 @@ set -euo pipefail
 source "${BURD_BUK_DIR}/buc_command.sh"
 source "${BURD_BUK_DIR}/buym_yelp.sh" || exit 1
 
-zrbhw_furnish() {
+zrbhw0_furnish() {
   buc_doc_env_row "BURD_BUK_DIR          " "BUK module directory (dispatch-provided)"
   buc_doc_env_row "BURD_TOOLS_DIR        " "Project tools root directory (dispatch-provided)"
   buc_doc_env_done || return 0
@@ -34,13 +34,13 @@ zrbhw_furnish() {
   zrbz_kindle
   source "${z_rbh0_dir}/rbhw0_windows.sh"                    || buc_die_now "Failed to source rbhw0_windows.sh"
   source "${z_rbh0_dir}/rbhwht_handbook_top.sh"              || buc_die_now "Failed to source rbhwht_handbook_top.sh"
-  source "${z_rbh0_dir}/rbhw0_top.sh"                        || buc_die_now "Failed to source rbhw0_top.sh"
+  source "${z_rbh0_dir}/rbhwto_top.sh"                       || buc_die_now "Failed to source rbhwto_top.sh"
   source "${z_rbh0_dir}/rbhwdd_docker_desktop.sh"            || buc_die_now "Failed to source rbhwdd_docker_desktop.sh"
   source "${z_rbh0_dir}/rbhwcd_docker_context_discipline.sh" || buc_die_now "Failed to source rbhwcd_docker_context_discipline.sh"
 
-  zrbhw_kindle
+  zrbhw0_kindle
 }
 
-buc_execute rbhw_ "Windows Handbook" zrbhw_furnish "$@"
+buc_execute rbhw "Windows Handbook" zrbhw0_furnish "$@"
 
 # eof

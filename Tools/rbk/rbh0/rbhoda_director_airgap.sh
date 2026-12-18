@@ -35,10 +35,10 @@ ZRBHODA_SOURCED=1
 # nothing.
 source "${BASH_SOURCE[0]%/*}/../rbc0/rbcg_breviary.sh" || buc_die_now "Failed to source rbcg_breviary.sh"
 
-rbho_director_airgap() {
-  zrbho_sentinel
+rbhoda_director_airgap() {
+  zrbho0_sentinel
 
-  buc_doc_brief "${RBHO_TRACK_AIRGAP} — ${RBCG_LODE_ENSCONCE_BASE} and ${RBCG_DIRECTOR_FEOFF_BASE}, conjure base, conjure airgap, charge moriah, compare plumb"
+  buc_doc_brief "${RBHO0_TRACK_AIRGAP} — ${RBCG_LODE_ENSCONCE_BASE} and ${RBCG_DIRECTOR_FEOFF_BASE}, conjure base, conjure airgap, charge moriah, compare plumb"
   buc_doc_shown || return 0
 
   local -r z_moniker="moriah"
@@ -61,7 +61,7 @@ rbho_director_airgap() {
   if test -f "${z_forge_rbrv}"; then
     local z_forge_anchor=""
     local z_forge_anchor_status=0
-    z_forge_anchor=$(zrbho_po_extract_capture "${z_forge_rbrv}" "RBRV_IMAGE_1_ANCHOR") || z_forge_anchor_status=$?
+    z_forge_anchor=$(zrbho0_po_extract_capture "${z_forge_rbrv}" "RBRV_IMAGE_1_ANCHOR") || z_forge_anchor_status=$?
     test "${z_forge_anchor_status}" -eq 0 || z_forge_anchor=""
     test -z "${z_forge_anchor}" || z_forge_base_anchored=1
   fi
@@ -70,7 +70,7 @@ rbho_director_airgap() {
   if test -f "${z_airgap_rbrv}"; then
     local z_anchor=""
     local z_anchor_status=0
-    z_anchor=$(zrbho_po_extract_capture "${z_airgap_rbrv}" "RBRV_IMAGE_1_ANCHOR") || z_anchor_status=$?
+    z_anchor=$(zrbho0_po_extract_capture "${z_airgap_rbrv}" "RBRV_IMAGE_1_ANCHOR") || z_anchor_status=$?
     test "${z_anchor_status}" -eq 0 || z_anchor=""
     test -z "${z_anchor}" || z_airgap_base_anchored=1
   fi
@@ -80,12 +80,12 @@ rbho_director_airgap() {
   if test -f "${z_moriah_rbrn}"; then
     local z_sentry_hallmark=""
     local z_sentry_hallmark_status=0
-    z_sentry_hallmark=$(zrbho_po_extract_capture "${z_moriah_rbrn}" "RBRN_SENTRY_HALLMARK") || z_sentry_hallmark_status=$?
+    z_sentry_hallmark=$(zrbho0_po_extract_capture "${z_moriah_rbrn}" "RBRN_SENTRY_HALLMARK") || z_sentry_hallmark_status=$?
     test "${z_sentry_hallmark_status}" -eq 0 || z_sentry_hallmark=""
     test -z "${z_sentry_hallmark}" || z_sentry_ready=1
     local z_moriah_hallmark=""
     local z_moriah_hallmark_status=0
-    z_moriah_hallmark=$(zrbho_po_extract_capture "${z_moriah_rbrn}" "RBRN_BOTTLE_HALLMARK") || z_moriah_hallmark_status=$?
+    z_moriah_hallmark=$(zrbho0_po_extract_capture "${z_moriah_rbrn}" "RBRN_BOTTLE_HALLMARK") || z_moriah_hallmark_status=$?
     test "${z_moriah_hallmark_status}" -eq 0 || z_moriah_hallmark=""
     test -z "${z_moriah_hallmark}" || z_airgap_ordained=1
   fi
@@ -95,9 +95,9 @@ rbho_director_airgap() {
   buym_link_yawp "${RBYC_DOCS_BASE}/${RBCG_RBSAT_NAMEPLATE_PROSOPON_PAGE}" "${RBCG_RBSAT_NAMEPLATE_PROSOPON_FRAGMENT}" "${z_moniker}";        local -r z_lk_moriah="${z_buym_yelp}"
   buym_link_yawp "${RBYC_DOCS_BASE}/${RBCG_RBSAT_NAMEPLATE_PROSOPON_PAGE}" "${RBCG_RBSAT_NAMEPLATE_PROSOPON_FRAGMENT}" "${z_tether_moniker}"; local -r z_lk_tadmor="${z_buym_yelp}"
 
-  buh_section "${RBHO_TRACK_AIRGAP} — Your Own Supply Chain"
+  buh_section "${RBHO0_TRACK_AIRGAP} — Your Own Supply Chain"
   buh_e
-  buh_line "In ${RBHO_TRACK_FIRST_BUILD} you ${RBYC_ORDAIN}ed a ${RBYC_VESSEL} on the"
+  buh_line "In ${RBHO0_TRACK_FIRST_BUILD} you ${RBYC_ORDAIN}ed a ${RBYC_VESSEL} on the"
   buh_line "${RBYC_TETHERED} pool — Cloud Build pulled base images from the"
   buh_line "public internet during the build. The ${RBYC_AIRGAP} pool removes that"
   buh_line "dependency: every input is pre-staged in your ${RBYC_DEPOT}, and when"
@@ -127,7 +127,7 @@ rbho_director_airgap() {
     buh_tt "      " "${RBZ_ONBOARD_PAYOR_HB}"
   fi
   buh_e
-  buh_line "This track assumes you have completed ${RBHO_TRACK_FIRST_BUILD} —"
+  buh_line "This track assumes you have completed ${RBHO0_TRACK_FIRST_BUILD} —"
   buh_line "the ${RBYC_RELIQUARY} is conclaved and you have ${RBYC_ORDAIN}ed at least"
   buh_line "one ${RBYC_VESSEL} on the ${RBYC_TETHERED} pool."
   buh_e

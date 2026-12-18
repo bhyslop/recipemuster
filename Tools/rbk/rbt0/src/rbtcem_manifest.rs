@@ -49,7 +49,10 @@ pub const RBTCEM_FIXTURE_SRJCL: &str = "srjcl";
 pub const RBTCEM_FIXTURE_PLUML: &str = "pluml";
 // Bare fixtures (GCP credentials, no container runtime)
 pub const RBTCEM_FIXTURE_HALLMARK_LIFECYCLE: &str = "hallmark-lifecycle";
-pub const RBTCEM_FIXTURE_BATCH_VOUCH: &str = "batch-vouch";
+pub const RBTCEM_FIXTURE_BATCH_VOUCH: &str = concat!(
+    "batch-",
+    crate::rbtgeb_breviary::rbtgeb_ark_vouch_base!(), //
+);
 pub const RBTCEM_FIXTURE_ACCESS_PROBE: &str = "access-probe";
 // Credential-readiness — the standing-freehold readiness leader of the release
 // ladders: skirmish/dogfight/blockade run it ahead of any cloud spend, and
@@ -158,8 +161,9 @@ pub const RBTCEM_FIXTURE_CHAINING_FACT_BAND: &str = "chaining-fact-band";
 // handle, and the case self-contains a banish-if-present baseline + best-effort
 // cleanup (no setup hook — that channel is the crucible-charge signal).
 pub const RBTCEM_FIXTURE_CHAINING_LIVERY: &str = "chaining-fact-livery";
-// Cupel — command-dependency static analysis over all Tools/ bash. No
-// external dependency; partitions kit-bash (strict) from GCB-bash (looser).
+// Cupel — static reads of shipped rb source: the python cloud steps' import
+// and subprocess floors, and the export roster over shipped rb bash. No
+// external dependency.
 pub const RBTCEM_FIXTURE_CUPEL: &str = "cupel";
 // Pyx — release-hygiene tree-invariants: crate-license allowlist over the
 // committed Cargo.lock, root LICENSE presence, a curated secret-shape scan over
@@ -193,7 +197,10 @@ pub const RBTCEM_FIXTURE_ONBOARDING_SEQUENCE: &str = "onboarding-sequence";
 // locally and commits each hallmark (so the subsequent tadmor crucible fixture
 // charges against a clean nameplate). Reuses onboarding's kludge helper minus
 // its reliquary-touchmark witness probe — local kludge has no GCP/reliquary dep.
-pub const RBTCEM_FIXTURE_KLUDGE_TADMOR: &str = "kludge-tadmor";
+pub const RBTCEM_FIXTURE_KLUDGE_TADMOR: &str = concat!(
+    crate::rbtgeb_breviary::rbtgeb_ark_kludge_base!(),
+    "-tadmor", //
+);
 // Kludge-origin fixture: a local build takes each base from the origin its
 // vessel declares and never reads the depot's registry. One case drives the
 // local build of a vessel whose slot-1 anchor is filled with a locator captured

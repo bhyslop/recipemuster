@@ -24,8 +24,8 @@ set -euo pipefail
 test -z "${ZRBHOPW_SOURCED:-}" || return 0
 ZRBHOPW_SOURCED=1
 
-rbho_payor_handbook() {
-  zrbho_sentinel
+rbhopw_payor_handbook() {
+  zrbho0_sentinel
 
   buc_doc_brief "Payor — establish a Manor and provision the Depot"
   buc_doc_shown || return 0

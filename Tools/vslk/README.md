@@ -1,6 +1,6 @@
 # VSLK - Visual SlickEdit Local Kit
 
-A portable, template-based Visual SlickEdit project installer for BUK-based repositories.
+A portable, template-based Visual SlickEdit project installer for repositories based on the Bash Utility Kit.
 
 ## Overview
 

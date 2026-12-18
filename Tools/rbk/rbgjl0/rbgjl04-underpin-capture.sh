@@ -14,7 +14,7 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 #
-# RBGJL Step 04: Fetch + GPG-verify a WSL rootfs and stage it for the wrap step
+# RBGJL Step 04: Fetch + GPG-verify a WSL rootfs and stage it for the append step
 # Builder: the pinned docker member of the repo-elected substrate reliquary (resolved
 #          from RBRR_SUBSTRATE_RELIQUARY by the host — zero unpinned aspects, RBr_p7c;
 #          Debian-based — carries curl, and gnupg is apt-installed by the
@@ -22,8 +22,8 @@
 #          not a registry pull, so capture pulls no upstream image — but the builder
 #          itself is reliquary-pinned, not a floating Google-hosted tag. This step does
 #          NOT push: it fetches, verifies, authors the envelope, and stages rootfs.tar
-#          for the gcrane-append wrap (rbgjl05) — the fetch/verify builder (curl+gpg,
-#          Debian) and the wrap builder (reliquary gcrane, busybox) cannot be one image.
+#          for the gcrane append step (rbgjl05) — the fetch/verify builder (curl+gpg,
+#          Debian) and the append builder (reliquary gcrane, busybox) cannot be one image.
 # Substitutions: _RBGL_GAR_HOST, _RBGL_GAR_PATH, _RBGL_LODES_ROOT, _RBGL_LODE_STAMP,
 #                _RBGL_TAG_ROOTFS, _RBGL_TRUST_GRADE, _RBGL_VOUCH_SCHEMA,
 #                _RBGL_ACQUIRED_BY, _RBGL_WSL_URL, _RBGL_WSL_KEY_FPR
@@ -32,7 +32,7 @@
 # over HTTPS, DISCOVER its checksum from Canonical's published, GPG-signed
 # SHA256SUMS (verified against the pinned signing-key fingerprint — the
 # verified-against-published gate), verify the rootfs bytes against it, then stage the
-# OPAQUE tarball for the wrap step (rbgjl05), which gcrane-appends it as a single-layer
+# OPAQUE tarball for the append step (rbgjl05), which gcrane-appends it as a single-layer
 # OCI member (never extracted) into ONE GAR package rbi_ld/<stamp> under the clean
 # member tag :rbi_rootfs. Author the batch provenance envelope (members[]
 # length 1 — the cardinality axis) and stage it for step 02 (the :rbi_vouch
@@ -112,13 +112,13 @@ if [ "${ACTUAL_SHA}" != "${EXPECTED_SHA}" ]; then
 fi
 echo "Verified: sha256:${ACTUAL_SHA} (matches GPG-signed published checksum)"
 
-# --- Stage the verified OPAQUE tarball for the wrap step (rbgjl05) ---
+# --- Stage the verified OPAQUE tarball for the append step (rbgjl05) ---
 # The rootfs is staged byte-for-byte into a context dir holding ONLY rootfs.tar;
 # rbgjl05 gcrane-appends that dir as a FROM-scratch single-layer member (rootfs.tar at
-# image root, never extracted — gcrane append wraps the blob, it does not unpack it).
-# The wrap is a separate step because gcrane:debug busybox has no curl/gpg: this Debian
-# builder fetches and verifies, the gcrane builder wraps and pushes.
-echo "--- Staging verified rootfs for the wrap step -> ${DEST} ---"
+# image root, never extracted — gcrane append lays the blob down, it does not unpack it).
+# The append is a separate step because gcrane:debug busybox has no curl/gpg: this Debian
+# builder fetches and verifies, the gcrane builder appends and pushes.
+echo "--- Staging verified rootfs for the append step -> ${DEST} ---"
 CTX="/workspace/underpin_ctx_${STAMP}"
 mkdir -p "${CTX}"
 cp "${ROOTFS}" "${CTX}/rootfs.tar"
