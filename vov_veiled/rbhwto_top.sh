@@ -6,24 +6,24 @@
 #
 # Author: Brad Hyslop <bhyslop@scaleinvariant.org>
 #
-# Recipe Bottle Windows Handbook - rbhw_top function
+# Recipe Bottle Windows Handbook - rbhwto_top function
 
 set -euo pipefail
 
-test -z "${ZRBHW0_SOURCED:-}" || return 0
-ZRBHW0_SOURCED=1
+test -z "${ZRBHWTO_SOURCED:-}" || return 0
+ZRBHWTO_SOURCED=1
 
-rbhw_top() {
-  zrbhw_sentinel
+rbhwto_top() {
+  zrbhw0_sentinel
 
   buc_doc_brief "Display Windows handbook orchestrator — full setup sequence"
   buc_doc_shown || return 0
 
   buh_section  "Windows Test Infrastructure Setup"
   buh_line     "Complete setup sequence for running Recipe Bottle tests on a Windows host."
-  buym_cmd_yawp "${ZRBHW_WSL_DISTRO}"; local -r z_wsl_distro_yelp="${z_buym_yelp}"
+  buym_cmd_yawp "${ZRBHW0_WSL_DISTRO}"; local -r z_wsl_distro_yelp="${z_buym_yelp}"
   buh_line "   Target WSL distro: ${z_wsl_distro_yelp}"
-  buym_cmd_yawp "${ZRBHW_DOCKER_CONTEXT}"; local -r z_docker_context_yelp="${z_buym_yelp}"
+  buym_cmd_yawp "${ZRBHW0_DOCKER_CONTEXT}"; local -r z_docker_context_yelp="${z_buym_yelp}"
   buh_line "   Docker context:    ${z_docker_context_yelp}"
   buh_e
   buh_section  "Phase 1: SSH Reachability (BUK — operator-manual prerequisite)"

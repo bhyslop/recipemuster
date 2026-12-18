@@ -21,19 +21,19 @@
 
 set -euo pipefail
 
-test -z "${ZRBHO0_SOURCED:-}" || return 0
-ZRBHO0_SOURCED=1
+test -z "${ZRBHOSH_SOURCED:-}" || return 0
+ZRBHOSH_SOURCED=1
 
 # The vessel-mode words this module prints, from rb's generated constants. The
 # sourced file carries its own inclusion guard, so a sibling sourcing it costs
 # nothing.
 source "${BASH_SOURCE[0]%/*}/../rbc0/rbcg_breviary.sh" || buc_die_now "Failed to source rbcg_breviary.sh"
 
-# rbho_start_here — menu into the handbook family. The menu itself is
+# rbhosh_start_here — menu into the handbook family. The menu itself is
 # static prose; each track opens with its own filesystem probes, so
 # state-awareness lives in the tracks, not here.
-rbho_start_here() {
-  zrbho_sentinel
+rbhosh_start_here() {
+  zrbho0_sentinel
 
   buc_doc_brief "Menu — route learner into the handbook track that fits their state"
   buc_doc_shown || return 0
@@ -115,7 +115,7 @@ rbho_start_here() {
   buh_line "  brevetted onto the ${RBYC_DIRECTOR} mantle, and onto the ${RBYC_RETRIEVER} mantle"
   buh_line "  that ${RBYC_TALLY}, ${RBYC_PLUMB} and ${RBYC_SUMMON} wear — donned at sign-in, no key file."
   buh_e
-  buh_line "    ${RBHO_TRACK_FIRST_BUILD} (~30 min, under 10 of which is Cloud Build wall-clock)"
+  buh_line "    ${RBHO0_TRACK_FIRST_BUILD} (~30 min, under 10 of which is Cloud Build wall-clock)"
   buh_line "      Build your first image in the cloud with verified provenance."
   buh_line "      Steps:"
   buh_line "        * Provision the builder toolchain (Conclave the ${RBYC_RELIQUARY})"

@@ -10,20 +10,20 @@
 
 set -euo pipefail
 
-test -z "${ZRBHW_SOURCED:-}" || buc_die_now "Module rbhw multiply sourced - check sourcing hierarchy"
-ZRBHW_SOURCED=1
+test -z "${ZRBHW0_SOURCED:-}" || buc_die_now "Module rbhw multiply sourced - check sourcing hierarchy"
+ZRBHW0_SOURCED=1
 
-zrbhw_kindle() {
-  test -z "${ZRBHW_KINDLED:-}" || buc_die_now "Module rbhw already kindled"
+zrbhw0_kindle() {
+  test -z "${ZRBHW0_KINDLED:-}" || buc_die_now "Module rbhw already kindled"
 
-  readonly ZRBHW_WSL_DISTRO="rbtww-main"
-  readonly ZRBHW_DOCKER_CONTEXT="wsl-native"
+  readonly ZRBHW0_WSL_DISTRO="rbtww-main"
+  readonly ZRBHW0_DOCKER_CONTEXT="wsl-native"
 
-  readonly ZRBHW_KINDLED=1
+  readonly ZRBHW0_KINDLED=1
 }
 
-zrbhw_sentinel() {
-  test "${ZRBHW_KINDLED:-}" = "1" || buc_die_now "Module rbhw not kindled - call zrbhw_kindle first"
+zrbhw0_sentinel() {
+  test "${ZRBHW0_KINDLED:-}" = "1" || buc_die_now "Module rbhw not kindled - call zrbhw0_kindle first"
 }
 
 # eof
