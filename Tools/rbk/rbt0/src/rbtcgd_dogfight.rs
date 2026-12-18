@@ -168,11 +168,19 @@ fn zrbtcgd_build_run_lifecycle_impl(ctx: &mut rbtcei_Context, dir: &Path) -> rbt
     // Ordain (conjure-mode): build busybox into the standing depot, capturing
     // the hallmark plus the gar_root/ark_stem facts needed to name the
     // locally-pulled image after summon.
-    let (hallmark, gar_root, ark_stem) =
-        match rbtcei_ordain_capture_full(ctx, dir, vessel_dir, &[], "01-ordain") {
-            Ok(facts) => facts,
-            Err(v) => return v,
-        };
+    let (hallmark, gar_root, ark_stem) = match rbtcei_ordain_capture_full(
+        ctx,
+        dir,
+        vessel_dir,
+        &[],
+        concat!(
+            "01-",
+            crate::rbtgeb_breviary::rbtgeb_ark_ordain_base!(), //
+        ),
+    ) {
+        Ok(facts) => facts,
+        Err(v) => return v,
+    };
 
     // The image ref summon pulls locally: <gar_root>/<ark_stem>/image:<hallmark>.
     // Same construction onboarding's conjure verification tail uses.
@@ -181,22 +189,29 @@ fn zrbtcgd_build_run_lifecycle_impl(ctx: &mut rbtcei_Context, dir: &Path) -> rbt
 
     // Summon: retriever pulls the hallmark's arks locally. Confirm the image
     // ark is resolvable before attempting to run it.
-    let _ = std::fs::write(dir.join("03-summon.txt"), "summoning");
+    let _ = std::fs::write(
+        dir.join("03-summon.txt"),
+        crate::rbtgeb_breviary::RBTGEB_ARK_SUMMON_PROGRESSIVE,
+    );
     if let Err(v) = rbtcei_invoke_or_fail(
         ctx,
-        "summon",
+        crate::rbtgeb_breviary::RBTGEB_ARK_SUMMON_BASE,
         &hallmark,
         RBTGEC_SUMMON_HALLMARK,
         &[&hallmark],
         &[],
         dir,
-        "03-summon",
+        concat!(
+            "03-",
+            crate::rbtgeb_breviary::rbtgeb_ark_summon_base!(), //
+        ),
     ) {
         return v;
     }
     if !rbtcgp_docker_inspect(&image_ref) {
         return rbtcee_Verdict::Fail(format!(
-            "summon: image ark not local after pull: {}",
+            "{}: image ark not local after pull: {}",
+            crate::rbtgeb_breviary::RBTGEB_ARK_SUMMON_BASE,
             image_ref, //
         ));
     }
@@ -282,16 +297,22 @@ fn zrbtcgd_build_run_lifecycle_impl(ctx: &mut rbtcei_Context, dir: &Path) -> rbt
 
     // Abjure — remove the hallmark's arks, restoring the standing depot to its
     // pre-run inventory. BURE_CONFIRM skipped for non-interactive teardown.
-    let _ = std::fs::write(dir.join("05-abjure.txt"), "abjuring");
+    let _ = std::fs::write(
+        dir.join("05-abjure.txt"),
+        crate::rbtgeb_breviary::RBTGEB_ARK_ABJURE_PROGRESSIVE,
+    );
     if let Err(v) = rbtcei_invoke_or_fail(
         ctx,
-        "abjure",
+        crate::rbtgeb_breviary::RBTGEB_ARK_ABJURE_BASE,
         &hallmark,
         RBTGEC_ABJURE_HALLMARK,
         &[&hallmark],
         &[(RBTCEI_BURE_CONFIRM_KEY, RBTCEI_BURE_CONFIRM_SKIP)],
         dir,
-        "05-abjure",
+        concat!(
+            "05-",
+            crate::rbtgeb_breviary::rbtgeb_ark_abjure_base!(), //
+        ),
     ) {
         return v;
     }
