@@ -439,7 +439,7 @@ fn rbvtee_recreate_steps_invite_the_identity_by_hand() {
         .find("https://github.com/bhyslop/recipebottle-grandstand-practice/settings/access")
         .expect("the steps must name the collaborators page");
     let reread = steps
-        .find("git ls-remote git@github.com:bhyslop/recipebottle-grandstand-practice.git")
+        .find("Then read the stand-in again")
         .expect("the steps must re-read the stand-in");
     assert!(
         reread < invite && invite < page,
