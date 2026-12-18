@@ -47,11 +47,11 @@ zrbrv_kindle() {
   buv_xname_enroll  RBRV_SIGIL             1   64  "Unique identifier (must match directory name)"
   buv_string_enroll RBRV_DESCRIPTION       0  512  "Human-readable description"
   buv_string_enroll RBRV_USER              0   64  "Container runtime user (unset means image default)"
-  buv_enum_enroll   RBRV_VESSEL_MODE               "Operation mode: ${RBCG_VESSEL_MODE_ANNEX_BASE}, conjure, or graft" \
+  buv_enum_enroll   RBRV_VESSEL_MODE               "Operation mode: ${RBCG_VESSEL_MODE_ANNEX_BASE}, ${RBCG_ARK_CONJURE_BASE}, or ${RBCG_ARK_GRAFT_BASE}" \
                     rbnve_annex rbnve_conjure rbnve_graft
 
   buv_group_enroll "Tool Image Reliquary"
-  buv_string_enroll RBRV_RELIQUARY             0   14  "Reliquary Lode touchmark (e.g., r260324193326) — identifies the conclave tool-image Lode in GAR; legal-empty until ${RBCG_DIRECTOR_YOKE_PAST}, and an ${RBCG_ARK_ORDAIN_BASE} against an empty one rejects at use time"
+  buv_string_enroll RBRV_RELIQUARY             0   14  "Reliquary Lode touchmark (e.g., r260324193326) — identifies the ${RBCG_LODE_CONCLAVE_BASE} tool-image Lode in GAR; legal-empty until ${RBCG_DIRECTOR_YOKE_PAST}, and an ${RBCG_ARK_ORDAIN_BASE} against an empty one rejects at use time"
 
   buv_group_enroll "Egress Mode"
   buv_enum_enroll   RBRV_EGRESS_MODE                   "Pool routing for primary build operation" \
@@ -62,7 +62,7 @@ zrbrv_kindle() {
   buv_fqin_enroll   RBRV_ANNEX_IMAGE               1  512  "Source image to copy from registry"
   buv_string_enroll RBRV_ANNEX_OPTIONAL_DOCKERFILE 0  512  "Optional Dockerfile for about recipe.txt"
 
-  buv_group_enroll "Conjuring Configuration"
+  buv_group_enroll "${RBCG_ARK_CONJURE_PROGRESSIVE_LETTRINE} Configuration"
   buv_gate_enroll   RBRV_VESSEL_MODE  rbnve_conjure
   buv_string_enroll RBRV_CONJURE_DOCKERFILE    1  512  "Dockerfile path relative to repo root"
   buv_string_enroll RBRV_CONJURE_BLDCONTEXT    1  512  "Build context relative to repo root"
@@ -77,9 +77,9 @@ zrbrv_kindle() {
   buv_string_enroll RBRV_IMAGE_3_ORIGIN   0  512  "Upstream base image tag slot 3"
   buv_string_enroll RBRV_IMAGE_3_ANCHOR   0  512  "GAR base locator slot 3 (package-path:tag: rbi_ld/<touchmark>:rbi_bole, elected by ${RBCG_DIRECTOR_FEOFF_BASE} from the touchmark of an ${RBCG_LODE_ENSCONCE_BASE}, or rbi_hm/<hallmark>/image:<hallmark>, set by hand)"
 
-  buv_group_enroll "Grafting Configuration"
+  buv_group_enroll "${RBCG_ARK_GRAFT_PROGRESSIVE_LETTRINE} Configuration"
   buv_gate_enroll   RBRV_VESSEL_MODE  rbnve_graft
-  buv_string_enroll RBRV_GRAFT_IMAGE                0  512  "Local image reference for graft operations — legal-empty until ${RBCG_DIRECTOR_ANOINT_PAST} or set by hand; a ${RBCG_ARK_GRAFT_BASE} against an empty one rejects at use time"
+  buv_string_enroll RBRV_GRAFT_IMAGE                0  512  "Local image reference for ${RBCG_ARK_GRAFT_BASE} operations — legal-empty until ${RBCG_DIRECTOR_ANOINT_PAST} or set by hand; a ${RBCG_ARK_GRAFT_BASE} against an empty one rejects at use time"
   buv_string_enroll RBRV_GRAFT_OPTIONAL_DOCKERFILE  0  512  "Optional Dockerfile for about recipe.txt"
 
   # Guard against unexpected RBRV_ variables not in enrollment
