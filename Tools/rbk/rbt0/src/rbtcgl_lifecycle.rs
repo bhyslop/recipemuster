@@ -244,7 +244,14 @@ fn zrbtcgl_depot_stand_up_impl(ctx: &mut rbtcei_Context, dir: &Path) -> rbtcee_V
         ));
     }
 
-    let levy = match rbtcgf_invoke_logged(ctx, RBTGEC_LEVY_DEPOT, &[], &[], dir, crate::rbtgeb_breviary::RBTGEB_DEPOT_LEVY_BASE) {
+    let levy = match rbtcgf_invoke_logged(
+        ctx,
+        RBTGEC_LEVY_DEPOT,
+        &[],
+        &[],
+        dir,
+        crate::rbtgeb_breviary::RBTGEB_DEPOT_LEVY_BASE,
+    ) {
         Ok(r) => r,
         Err(e) => {
             return rbtcee_Verdict::Fail(format!(

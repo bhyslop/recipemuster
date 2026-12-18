@@ -213,7 +213,14 @@ fn rbtcgk_freehold_ensure_impl(ctx: &mut rbtcei_Context, dir: &Path) -> rbtcee_V
                 e, //
             ));
         }
-        let levy = match rbtcgf_invoke_logged(ctx, RBTGEC_LEVY_DEPOT, &[], &[], dir, crate::rbtgeb_breviary::RBTGEB_DEPOT_LEVY_BASE) {
+        let levy = match rbtcgf_invoke_logged(
+            ctx,
+            RBTGEC_LEVY_DEPOT,
+            &[],
+            &[],
+            dir,
+            crate::rbtgeb_breviary::RBTGEB_DEPOT_LEVY_BASE,
+        ) {
             Ok(r) => r,
             Err(e) => {
                 return rbtcee_Verdict::Fail(format!(
@@ -293,17 +300,23 @@ fn rbtcgk_depot_recognosce(dir: &Path) -> rbtcee_Verdict {
 }
 
 fn rbtcgk_depot_recognosce_impl(ctx: &mut rbtcei_Context, dir: &Path) -> rbtcee_Verdict {
-    let recognosce =
-        match rbtcgf_invoke_logged(ctx, RBTGEC_RECOGNOSCE_DEPOT, &[], &[], dir, crate::rbtgeb_breviary::RBTGEB_DEPOT_RECOGNOSCE_BASE) {
-            Ok(r) => r,
-            Err(e) => {
-                return rbtcee_Verdict::Fail(format!(
-                    "depot {}: {}",
-                    crate::rbtgeb_breviary::RBTGEB_DEPOT_RECOGNOSCE_BASE,
-                    e, //
-                ));
-            }
-        };
+    let recognosce = match rbtcgf_invoke_logged(
+        ctx,
+        RBTGEC_RECOGNOSCE_DEPOT,
+        &[],
+        &[],
+        dir,
+        crate::rbtgeb_breviary::RBTGEB_DEPOT_RECOGNOSCE_BASE,
+    ) {
+        Ok(r) => r,
+        Err(e) => {
+            return rbtcee_Verdict::Fail(format!(
+                "depot {}: {}",
+                crate::rbtgeb_breviary::RBTGEB_DEPOT_RECOGNOSCE_BASE,
+                e, //
+            ));
+        }
+    };
     if recognosce.exit_code != 0 {
         return rbtcee_Verdict::Fail(format!(
             "depot {} exit {} — founding not whole\n{}",
@@ -391,7 +404,14 @@ fn rbtcgk_avow(dir: &Path) -> rbtcee_Verdict {
         return v;
     }
     rbtccc_with_ctx(|ctx| {
-        let r = match rbtcgf_invoke_logged(ctx, RBTGEC_CHECK_AVOWAL, &[], &[], dir, crate::rbtgeb_breviary::RBTGEB_AVOW_BASE) {
+        let r = match rbtcgf_invoke_logged(
+            ctx,
+            RBTGEC_CHECK_AVOWAL,
+            &[],
+            &[],
+            dir,
+            crate::rbtgeb_breviary::RBTGEB_AVOW_BASE,
+        ) {
             Ok(r) => r,
             Err(e) => {
                 return rbtcee_Verdict::Fail(format!(
