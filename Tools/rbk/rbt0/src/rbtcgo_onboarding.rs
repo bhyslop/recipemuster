@@ -713,7 +713,11 @@ const RBTCGO_KLUDGE_ORIGIN_PULL_LINE: &str = "pulling from upstream";
 const RBTCGO_KLUDGE_ORIGIN_BUILD_STEP: &str = "Building image locally";
 
 /// Write one drive's stdout and stderr into the case directory.
-fn zrbtcgo_kludge_origin_keep(dir: &Path, label: &str, result: &crate::rbtcei_invocation::rbtcei_InvokeResult) {
+fn zrbtcgo_kludge_origin_keep(
+    dir: &Path,
+    label: &str,
+    result: &crate::rbtcei_invocation::rbtcei_InvokeResult,
+) {
     let _ = std::fs::write(
         dir.join(format!(
             "{}-stdout.txt",
@@ -732,9 +736,7 @@ fn zrbtcgo_kludge_origin_keep(dir: &Path, label: &str, result: &crate::rbtcei_in
 
 /// Zero the busybox slot-1 anchor and commit; a no-op where it already reads blank.
 fn zrbtcgo_kludge_origin_restore(root: &Path) -> Result<(), String> {
-    let rbrv = root
-        .join(RBTCGO_VESSEL_DIR_BUSYBOX)
-        .join(RBTGEC_RBRV_FILE);
+    let rbrv = root.join(RBTCGO_VESSEL_DIR_BUSYBOX).join(RBTGEC_RBRV_FILE);
     rbtcee_config_zero(&rbrv, RBTCGO_KLUDGE_ORIGIN_ANCHOR_VAR)?;
     rbtcee_commit_vessels(
         root,
@@ -757,9 +759,7 @@ fn rbtcgo_kludge_origin_over_anchor(dir: &Path) -> rbtcee_Verdict {
 
 fn zrbtcgo_kludge_origin_over_anchor_impl(ctx: &mut rbtcei_Context, dir: &Path) -> rbtcee_Verdict {
     let root = ctx.rbtcei_project_root().to_path_buf();
-    let rbrv = root
-        .join(RBTCGO_VESSEL_DIR_BUSYBOX)
-        .join(RBTGEC_RBRV_FILE);
+    let rbrv = root.join(RBTCGO_VESSEL_DIR_BUSYBOX).join(RBTGEC_RBRV_FILE);
 
     let filled = rbtcee_config_set_field(
         &rbrv,
