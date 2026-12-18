@@ -25,6 +25,10 @@ set -euo pipefail
 test -z "${ZRBRR_SOURCED:-}" || buc_die_now "Module rbrr multiply sourced - check sourcing hierarchy"
 ZRBRR_SOURCED=1
 
+# The surface forms of the governed words this module speaks. The sourced file
+# carries its own inclusion guard, so a sibling sourcing it costs nothing.
+source "${BASH_SOURCE[0]%/*}/../rbc0/rbcg_breviary.sh" || buc_die_now "Failed to source rbcg_breviary.sh"
+
 ######################################################################
 # Internal Functions (zrbrr_*)
 
@@ -43,7 +47,7 @@ zrbrr_kindle() {
 
   buv_group_enroll "Vessel and Local Configuration"
   buv_string_enroll  RBRR_VESSEL_DIR           1  255  "Vessel definitions directory"
-  buv_string_enroll  RBRR_BOTTLE_WORKSPACE     1   64  "Container workspace path for bottle working directory"
+  buv_string_enroll  RBRR_BOTTLE_WORKSPACE     1   64  "Container workspace path for ${RBCG_BOTTLE_BASE} working directory"
   buv_ipv4_enroll    RBRR_DNS_SERVER                   "DNS server for containers"
 
   buv_group_enroll "Google Cloud Build Configuration"
@@ -60,7 +64,7 @@ zrbrr_kindle() {
   buv_xname_enroll   RBRR_ACTIVE_FOEDUS            6   64  "Active-foedus selector — the rbef_ subdirectory of the moorings foedera library the manor authenticates against"
 
   buv_group_enroll "Substrate Reliquary"
-  buv_string_enroll  RBRR_SUBSTRATE_RELIQUARY      0   14  "Reliquary Lode touchmark the vessel-less substrate captures (underpin, immure) resolve their build tools from — legal-empty until seised; a substrate capture against an empty election rejects at use time"
+  buv_string_enroll  RBRR_SUBSTRATE_RELIQUARY      0   14  "Reliquary Lode touchmark the vessel-less substrate captures (${RBCG_LODE_UNDERPIN_BASE}, ${RBCG_LODE_IMMURE_BASE}) resolve their build tools from — legal-empty until ${RBCG_DIRECTOR_SEISE_PAST}; a substrate capture against an empty election rejects at use time"
 
   # Guard against unexpected RBRR_ variables not in enrollment
   buv_scope_sentinel RBRR RBRR_

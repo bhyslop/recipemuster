@@ -27,6 +27,10 @@ ZRBQ_SCRIPT_DIR="${BASH_SOURCE[0]%/*}"
 test -z "${ZRBQ_SOURCED:-}" || buc_die_now "Module rbq multiply sourced - check sourcing hierarchy"
 ZRBQ_SOURCED=1
 
+# The surface forms of the governed words this module speaks. The sourced file
+# carries its own inclusion guard, so a sibling sourcing it costs nothing.
+source "${BASH_SOURCE[0]%/*}/../rbc0/rbcg_breviary.sh" || buc_die_now "Failed to source rbcg_breviary.sh"
+
 ######################################################################
 # Internal Functions (zrbq_*)
 
@@ -233,8 +237,8 @@ rbq_shellcheck() {
   # example-vessel scripts that share those parents. The envois are globbed
   # (per-nameplate, recurring by construction); the jailers are singletons.
   local z_extras=(
-    "${ZRBQ_PROJECT_ROOT}/rbmm_moorings/rbmv_vessels/common-sentry-context/rbjs_sentry.sh"
-    "${ZRBQ_PROJECT_ROOT}/rbmm_moorings/rbmv_vessels/common-sentry-context/rbjp_pentacle.sh"
+    "${ZRBQ_PROJECT_ROOT}/rbmm_moorings/rbmv_vessels/common-${RBCG_SENTRY_BASE}-context/rbjs_sentry.sh"
+    "${ZRBQ_PROJECT_ROOT}/rbmm_moorings/rbmv_vessels/common-${RBCG_SENTRY_BASE}-context/rbjp_pentacle.sh"
   )
   local z_envoi=""
   for z_envoi in "${ZRBQ_PROJECT_ROOT}"/rbmm_moorings/*/rbnnh_envoi.sh; do
