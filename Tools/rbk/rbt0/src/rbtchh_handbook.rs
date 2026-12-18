@@ -169,13 +169,14 @@ const ZRBTCHH_README_PAGE: &str = "README.md";
 const ZRBTCHH_OVERRIDE: &str = "https://docs.example.invalid/fork/blob/elsewhere/README.md";
 
 /// Build the link vocabulary once with the setting at `setting`, and read back
-/// the name the constant holds, the README's address, and one linked term.
+/// the name the constant holds, the README's address, one linked term, and the
+/// fragment that term's constant gives it.
 fn zrbtchh_address(
     root: &Path,
     dir: &Path,
     label: &str,
     setting: &str,
-) -> Result<[String; 3], String> {
+) -> Result<[String; 4], String> {
     let rbk = rbtcep_native_to_posix(&root.join(RBTCHF_RBK_ROOT));
     let script = format!(
         "set -euo pipefail\n\
@@ -186,7 +187,7 @@ fn zrbtchh_address(
          buym_plain\n\
          RBRR_PUBLIC_DOCS_URL='{setting}'\n\
          zrbyc_kindle\n\
-         printf '%s\\n' \"${{RBCC_olympiad_name}}\" \"${{RBYC_README_URL}}\" \"${{RBYC_DEPOT}}\"\n",
+         printf '%s\\n' \"${{RBCC_olympiad_name}}\" \"${{RBYC_README_URL}}\" \"${{RBYC_DEPOT}}\" \"${{RBCG_RBSGI_DEPOT_PROSOPON_FRAGMENT}}\"\n",
         buc = rbtcep_native_to_posix(&root.join(ZRBTCHH_BUC_COMMAND)),
         buym = rbtcep_native_to_posix(&root.join(ZRBTCHH_BUYM_YELP)),
         rbk = rbk,
@@ -195,9 +196,14 @@ fn zrbtchh_address(
     let (code, stdout, stderr) = rbtchf_run_bash(root, &script, dir, label)?;
     let lines: Vec<&str> = stdout.lines().collect();
     match (code, lines.as_slice()) {
-        (0, [name, readme, depot]) => Ok([name.to_string(), readme.to_string(), depot.to_string()]),
+        (0, [name, readme, depot, fragment]) => Ok([
+            name.to_string(),
+            readme.to_string(),
+            depot.to_string(),
+            fragment.to_string(),
+        ]),
         _ => Err(format!(
-            "{}: the address read exited {} with {} line(s), not 0 with 3: {}",
+            "{}: the address read exited {} with {} line(s), not 0 with 4: {}",
             label,
             code,
             lines.len(),
@@ -219,10 +225,16 @@ fn rbtchh_link_address(dir: &Path) -> rbtcee_Verdict {
             )
         })?;
         for (label, setting) in [("blank", ""), ("filled", ZRBTCHH_OVERRIDE)] {
-            let [name, readme, depot] = zrbtchh_address(&root, dir, label, setting)?;
+            let [name, readme, depot, fragment] = zrbtchh_address(&root, dir, label, setting)?;
             if name.is_empty() {
                 return Err(format!(
                     "{}: the constant holds no name",
+                    label, //
+                ));
+            }
+            if fragment.is_empty() {
+                return Err(format!(
+                    "{}: the linked term's constant holds no fragment",
                     label, //
                 ));
             }
@@ -245,8 +257,9 @@ fn rbtchh_link_address(dir: &Path) -> rbtcee_Verdict {
                 ));
             }
             let opened = format!(
-                "{}#Depot",
-                expected, //
+                "{}#{}",
+                expected,
+                fragment, //
             );
             if !depot.contains(&opened) {
                 return Err(format!(

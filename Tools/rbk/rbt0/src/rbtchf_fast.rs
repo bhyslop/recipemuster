@@ -3297,9 +3297,9 @@ fn rbtchf_gm_https_remote(dir: &Path) -> rbtcee_Verdict {
 
 const RBTCHF_BUZ_ZIPPER: &str = "Tools/buk/buz_zipper.sh";
 const RBTCHF_KC_NAMEPLATE: &str = "tadmor";
-const RBTCHF_KC_PIN_VESSEL: &str = "zqpin";
-const RBTCHF_KC_OTHER_VESSEL: &str = "zqoth";
-const RBTCHF_KC_SHARED_CONTEXT: &str = "common-zqshared-context";
+const RBTCHF_KC_PIN_VESSEL: &str = "garvel";
+const RBTCHF_KC_OTHER_VESSEL: &str = "hollin";
+const RBTCHF_KC_SHARED_CONTEXT: &str = "common-irvane-context";
 const RBTCHF_KC_README: &str = "README.md";
 const RBTCHF_KC_DOCKERFILE: &str = "Dockerfile";
 const RBTCHF_KC_PAYLOAD: &str = "payload.txt";
@@ -3308,19 +3308,19 @@ const RBTCHF_KC_SCRATCH_DIR: &str = "scratch";
 const RBTCHF_KC_EDIT_LINE: &str = "\n# edited\n";
 
 /// Marker echoed after the gate returns, so an early exit cannot read as current.
-const RBTCHF_KC_RETURNED_MARKER: &str = "zqmarker-returned-intact";
+const RBTCHF_KC_RETURNED_MARKER: &str = "kirrel-returned-intact";
 
 /// Stale-pin fragment asserted on the gate's refusal. Mirror:
 /// rbob_bottle.sh `zrbob_kludge_currency_gate` refusal text — same literal.
 const RBTCHF_KC_STALE_FRAGMENT: &str = "rather than rebuilding";
 
 const RBTCHF_KC_PIN_RBRV: &str = concat!(
-    "RBRV_SIGIL=zqpin\n",
-    "RBRV_CONJURE_DOCKERFILE=\"${RBRR_VESSEL_DIR}/common-zqshared-context/Dockerfile\"\n",
-    "RBRV_CONJURE_BLDCONTEXT=\"${RBRR_VESSEL_DIR}/common-zqshared-context\"\n", //
+    "RBRV_SIGIL=garvel\n",
+    "RBRV_CONJURE_DOCKERFILE=\"${RBRR_VESSEL_DIR}/common-irvane-context/Dockerfile\"\n",
+    "RBRV_CONJURE_BLDCONTEXT=\"${RBRR_VESSEL_DIR}/common-irvane-context\"\n", //
 );
 const RBTCHF_KC_OTHER_RBRV: &str = concat!(
-    "RBRV_SIGIL=zqoth\n",
+    "RBRV_SIGIL=hollin\n",
     "RBRV_CONJURE_DOCKERFILE=\"${RBRR_VESSEL_DIR}/${RBRV_SIGIL}/Dockerfile\"\n",
     "RBRV_CONJURE_BLDCONTEXT=\"${RBRR_VESSEL_DIR}/${RBRV_SIGIL}\"\n", //
 );

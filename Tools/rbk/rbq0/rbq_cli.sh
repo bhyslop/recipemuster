@@ -48,6 +48,9 @@ zrbq_furnish() {
   zbuwz_kindle
   zrbcc_kindle
   zrbgc_kindle
+  # The nameplate regime is kindled with no nameplate loaded and not enforced:
+  # the preflight reads every nameplate file in a subshell of its own, so no
+  # one nameplate is this command's to check.
   zrbrn_kindle
   zrbq_kindle
 }

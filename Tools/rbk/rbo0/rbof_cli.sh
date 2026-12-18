@@ -63,15 +63,15 @@ zrbof_furnish() {
       source "${RBCC_rbrd_file}" || buc_die_now "Failed to source RBRD: ${RBCC_rbrd_file}"
       source "${RBCC_rbrp_file}" || buc_die_now "Failed to source RBRP: ${RBCC_rbrp_file}"
 
-      # RBDC derives the payor's credential path and the sederunt directory from
-      # the repo regime's secrets directory alone, and the depot's identity
-      # (project, repository, pools) from the depot regime, so RBRD must be
-      # kindled before RBDC even though descry reads no depot resource.
       zrbgc_kindle
       zrbrr_kindle
       zrbrr_enforce
+      # RBDC derives the payor's credential path and the sederunt directory from
+      # the repo regime's secrets directory alone, and the depot's identity
+      # (project, repository, pools) from the depot regime, so RBRD must be
+      # kindled before RBDC; descry and canvass read no depot value, so it is
+      # not enforced.
       zrbrd_kindle
-      zrbrd_enforce
       zrbdc_kindle
       zrbrp_kindle
       zrbrp_enforce

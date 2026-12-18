@@ -97,12 +97,12 @@ zrbrv_furnish() {
   source "${RBCC_rbrr_file}" || buc_die_now "Failed to source ${RBCC_rbrr_file}"
   source "${RBCC_rbrd_file}" || buc_die_now "Failed to source ${RBCC_rbrd_file}"
   zrbrr_kindle
-  zrbrd_kindle
   zrbrr_enforce
   # The depot is loaded and not enforced: no vessel verb reads a depot value —
   # list, render and validate read the vessel directory and the vessel file
   # alone, so a blank depot must not refuse them. RBRD stays kindled: enrolled,
   # locked, inert strings, which zrbdc_kindle composes its derived names from.
+  zrbrd_kindle
   zrbdc_kindle
 
   # If BUZ_FOLIO is set, load and kindle the specified vessel

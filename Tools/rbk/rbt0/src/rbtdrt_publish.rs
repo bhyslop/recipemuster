@@ -157,7 +157,7 @@ fn zrbtdrt_module(root: &Path, rel: &str) -> String {
 
 /// The scratch root beneath a case, where the copied homes stand at their
 /// tree-relative paths.
-const ZRBTDRT_SCRATCH_ROOT: &str = "zqlustral";
+const ZRBTDRT_SCRATCH_ROOT: &str = "vorlend";
 
 /// Section markers in the listing child's output.
 const ZRBTDRT_MARK_PROSCRIPTION: &str = "##PROSCRIPTION";
@@ -165,7 +165,7 @@ const ZRBTDRT_MARK_HOMES: &str = "##HOMES";
 const ZRBTDRT_MARK_HARDPOINTS: &str = "##HARDPOINTS";
 
 /// The synthetic value the export plant assigns.
-const ZRBTDRT_PLANT_VALUE: &str = "zqplantedlive";
+const ZRBTDRT_PLANT_VALUE: &str = "kestrun";
 
 /// What the proscription judges, relative to the tree: every path to copy (each
 /// home, the repo regime file among them, and each hardpoint), and the plant's
@@ -396,8 +396,8 @@ fn rbtdrt_lustration_export_plant(dir: &Path) -> rbtcee_Verdict {
 /// The await's identities in the harness, all synthetic. A poll's infix is the
 /// prefix, the variant and the poll's ordinal joined as the await joins them.
 /// Mirror: rbgp_payor.sh `zrbgp_pool_build_submit_await`, its poll infix line.
-const ZRBTDRT_POLL_PREFIX: &str = "zqpoll";
-const ZRBTDRT_POLL_VARIANT: &str = "zqvariant";
+const ZRBTDRT_POLL_PREFIX: &str = "tamblow";
+const ZRBTDRT_POLL_VARIANT: &str = "pellick";
 const ZRBTDRT_POLL_INFIX_JOIN: &str = "_poll_";
 const ZRBTDRT_POLL_LABEL: &str = "PollProof";
 
@@ -406,8 +406,8 @@ const ZRBTDRT_POLL_FORCED: &str = "503";
 
 /// The served bodies: the submit naming the build, a 200 carrying no status, and
 /// the two terminal statuses. Synthetic throughout.
-const ZRBTDRT_SERVED_SUBMIT: &str = "200\t{\"metadata\":{\"build\":{\"id\":\"zqbuild\"}}}";
-const ZRBTDRT_SERVED_STATUSLESS: &str = "200\t{\"id\":\"zqbuild\"}";
+const ZRBTDRT_SERVED_SUBMIT: &str = "200\t{\"metadata\":{\"build\":{\"id\":\"sorrin\"}}}";
+const ZRBTDRT_SERVED_STATUSLESS: &str = "200\t{\"id\":\"sorrin\"}";
 const ZRBTDRT_SERVED_SUCCESS: &str = "200\t{\"status\":\"SUCCESS\"}";
 const ZRBTDRT_SERVED_FAILURE: &str = "200\t{\"status\":\"FAILURE\"}";
 
@@ -480,9 +480,9 @@ fn zrbtdrt_payor_kindled(root: &Path, temp: &Path) -> String {
          source '{rbk}/rbg0/rbgp_payor.sh'\n\
          zbuv_kindle\n\
          zburd_kindle\n\
-         RBRD_GCP_REGION='zqregion'\n\
-         RBDC_DEPOT_PROJECT_ID='zqdepot'\n\
-         RBRP_PAYOR_PROJECT_ID='zqpayor'\n\
+         RBRD_GCP_REGION='dunmoy'\n\
+         RBDC_DEPOT_PROJECT_ID='fabrel'\n\
+         RBRP_PAYOR_PROJECT_ID='gilmot'\n\
          zrbcc_kindle\n\
          zrbgc_kindle\n\
          zrbgo_kindle\n\
@@ -556,7 +556,7 @@ fn zrbtdrt_poll(
          z_exhausted=$'404\\t{{}}'\n\
          {stubs}\
          {tweak}\
-         zrbgp_pool_build_submit_await 'zqtoken' '{variant}' 'zqpool' '{build}' '{prefix}' '{op}' ''\n",
+         zrbgp_pool_build_submit_await 'harnow' '{variant}' 'jostel' '{build}' '{prefix}' '{op}' ''\n",
         kindled = zrbtdrt_payor_kindled(&root, &temp),
         sequence = rbtcep_native_to_posix(&sequence_path),
         served = rbtcep_native_to_posix(&served_path),
@@ -682,13 +682,13 @@ fn rbtdrt_poll_ended_failure(dir: &Path) -> rbtcee_Verdict {
 
 /// The organization, the pool and the session length the guard runs under, all
 /// synthetic, and the session length a planted pool stands drifted to.
-const ZRBTDRT_GUARD_ORG: &str = "zqorg";
-const ZRBTDRT_GUARD_POOL: &str = "zqguarded";
+const ZRBTDRT_GUARD_ORG: &str = "lummet";
+const ZRBTDRT_GUARD_POOL: &str = "nobbit";
 const ZRBTDRT_GUARD_SESSION: &str = "43200s";
 const ZRBTDRT_GUARD_DRIFTED: &str = "3600s";
 
 /// The description a pool no founding marked stands with.
-const ZRBTDRT_GUARD_UNMARKED: &str = "zq some other use";
+const ZRBTDRT_GUARD_UNMARKED: &str = "orvane some other use";
 
 /// The founding marker, read by the child from its one home. Mirror:
 /// rbgc_constants.sh `RBGC_WORKFORCE_POOL_MARKER` — same name.
@@ -697,34 +697,34 @@ const ZRBTDRT_GUARD_MARKER: &str = "${RBGC_WORKFORCE_POOL_MARKER}";
 /// The verb's lines the cases assert, each naming the planted pool. Mirror:
 /// rbgp_payor.sh `rbgp_manor_instaurate`, its closing banner and its refusal of
 /// an unmarked pool — same literals.
-const ZRBTDRT_GUARD_FOUNDED_FRAGMENT: &str = "founded workforce pool zqguarded";
-const ZRBTDRT_GUARD_TAKEN_FRAGMENT: &str = "took up standing workforce pool zqguarded";
-const ZRBTDRT_GUARD_REFUSED_FRAGMENT: &str = "Workforce pool zqguarded was not founded by";
+const ZRBTDRT_GUARD_FOUNDED_FRAGMENT: &str = "founded workforce pool nobbit";
+const ZRBTDRT_GUARD_TAKEN_FRAGMENT: &str = "took up standing workforce pool nobbit";
+const ZRBTDRT_GUARD_REFUSED_FRAGMENT: &str = "Workforce pool nobbit was not founded by";
 
 /// The requests the cases look for, as the stub logs them: the method, a space
 /// and the URL's own fragment. Mirror: rbgp_payor.sh `rbgp_manor_instaurate`,
 /// its pool create and its pool patch.
 const ZRBTDRT_GUARD_CREATE: &str = "POST ";
-const ZRBTDRT_GUARD_CREATE_URL: &str = "/workforcePools?workforcePoolId=zqguarded";
+const ZRBTDRT_GUARD_CREATE_URL: &str = "/workforcePools?workforcePoolId=nobbit";
 const ZRBTDRT_GUARD_PATCH: &str = "PATCH ";
-const ZRBTDRT_GUARD_PATCH_URL: &str = "/workforcePools/zqguarded?updateMask=sessionDuration";
+const ZRBTDRT_GUARD_PATCH_URL: &str = "/workforcePools/nobbit?updateMask=sessionDuration";
 
 /// The teardown verb's lines the cases assert, each naming the planted pool.
 /// Mirror: rbgp_payor.sh `rbgp_manor_raze`, its refusal of an unmarked pool and
 /// its closing banner — same literals.
-const ZRBTDRT_GUARD_SPARED_FRAGMENT: &str = "Workforce pool zqguarded unmarked";
-const ZRBTDRT_GUARD_DELETED_FRAGMENT: &str = "workforce pool zqguarded force-deleted";
+const ZRBTDRT_GUARD_SPARED_FRAGMENT: &str = "Workforce pool nobbit unmarked";
+const ZRBTDRT_GUARD_DELETED_FRAGMENT: &str = "workforce pool nobbit force-deleted";
 
 /// The teardown verb's delete, as the stub logs it. Mirror: rbgp_payor.sh
 /// `rbgp_manor_raze`, its pool delete.
 const ZRBTDRT_GUARD_DELETE: &str = "DELETE ";
-const ZRBTDRT_GUARD_DELETE_URL: &str = "/workforcePools/zqguarded";
+const ZRBTDRT_GUARD_DELETE_URL: &str = "/workforcePools/nobbit";
 
 /// Google's words refusing a read of an API its project has not yet enabled, as
 /// the founding run of 261130 logged them for the brands read, the project made
 /// synthetic. Mirror: rbgc_constants.sh `RBGC_API_DISABLED_SIGNATURE` — the
 /// text it matches.
-const ZRBTDRT_GUARD_UNENABLED_WORDS: &str = "Cloud Identity-Aware Proxy API has not been used in project zqpayor before or it is disabled. Enable it by visiting https://console.developers.google.com/apis/api/iap.googleapis.com/overview?project=zqpayor then retry. If you enabled this API recently, wait a few minutes for the action to propagate to our systems and retry.";
+const ZRBTDRT_GUARD_UNENABLED_WORDS: &str = "Cloud Identity-Aware Proxy API has not been used in project gilmot before or it is disabled. Enable it by visiting https://console.developers.google.com/apis/api/iap.googleapis.com/overview?project=gilmot then retry. If you enabled this API recently, wait a few minutes for the action to propagate to our systems and retry.";
 
 /// A refusal in any other words.
 const ZRBTDRT_GUARD_OTHER_WORDS: &str = "The caller does not have permission";
@@ -770,7 +770,7 @@ date() {
     command date "$@"
   fi
 }
-rbgp_authenticate_capture() { printf '%s' 'zqtoken'; }
+rbgp_authenticate_capture() { printf '%s' 'harnow'; }
 rbge_api_enable() { :; }
 rbgi_add_project_iam_role() { :; }
 rbgb_bucket_ensure() { :; }
@@ -802,7 +802,7 @@ curl() {
         printf '%s' '{"brands":[{"orgInternalOnly":true}]}' > "${z_stub_out}"
       fi
       ;;
-    "GET "*/billingInfo)                       printf '%s' '{"billingAccountName":"billingAccounts/zqbilling"}' > "${z_stub_out}" ;;
+    "GET "*/billingInfo)                       printf '%s' '{"billingAccountName":"billingAccounts/pickrel"}' > "${z_stub_out}" ;;
     "GET "*"/workforcePools?parent="*)         printf '%s' "${z_listing}" > "${z_stub_out}" ;;
     "POST "*"/workforcePools?workforcePoolId="*) printf '%s' '{"done":true}' > "${z_stub_out}" ;;
     "PATCH "*"/workforcePools/"*)              printf '%s' '{}' > "${z_stub_out}" ;;
@@ -957,8 +957,8 @@ fn zrbtdrt_guard_drive(
     };
     let script = format!(
         "{kindled}\
-         RBRP_OPERATOR_EMAIL='zqpayor@invalid'\n\
-         RBRP_BILLING_ACCOUNT_ID='zqbilling'\n\
+         RBRP_OPERATOR_EMAIL='gilmot@invalid'\n\
+         RBRP_BILLING_ACCOUNT_ID='pickrel'\n\
          RBRW_ORG_ID='{org}'\n\
          RBRW_WORKFORCE_POOL_ID='{pool}'\n\
          RBRW_SESSION_DURATION='{session}'\n\
@@ -1264,32 +1264,32 @@ fn rbtdrt_guard_watch_exhausts(dir: &Path) -> rbtcee_Verdict {
 
 /// The accounts the install meets, all synthetic: the one the settings name and
 /// another that authorizes in its place.
-const ZRBTDRT_INSTALL_CONFIGURED: &str = "zqoperator@invalid";
-const ZRBTDRT_INSTALL_OTHER: &str = "zqother@invalid";
+const ZRBTDRT_INSTALL_CONFIGURED: &str = "rastow@invalid";
+const ZRBTDRT_INSTALL_OTHER: &str = "sendal@invalid";
 
 /// The client the synthetic client JSON names, its secret, and the address the
 /// case pastes. The JSON's project is the payor project the opening sets.
-const ZRBTDRT_INSTALL_CLIENT: &str = "zqclient.apps.googleusercontent.com";
-const ZRBTDRT_INSTALL_CLIENT_SECRET: &str = "zqclientsecret";
-const ZRBTDRT_INSTALL_PASTE: &str = "http://localhost:8085/?code=zqcode&scope=email\n";
+const ZRBTDRT_INSTALL_CLIENT: &str = "vennet.apps.googleusercontent.com";
+const ZRBTDRT_INSTALL_CLIENT_SECRET: &str = "uplow";
+const ZRBTDRT_INSTALL_PASTE: &str = "http://localhost:8085/?code=wardel&scope=email\n";
 
 /// The bytes a standing credential holds before the install runs.
 const ZRBTDRT_INSTALL_STANDING: &str =
-    "RBRO_zSECRET_CLIENT_SECRET=zqstanding\nRBRO_zSECRET_REFRESH_TOKEN=zqstanding\n";
+    "RBRO_zSECRET_CLIENT_SECRET=cardew\nRBRO_zSECRET_REFRESH_TOKEN=cardew\n";
 
 /// The line a stored credential carries, from the refresh token the stub's
 /// token endpoint returns.
-const ZRBTDRT_INSTALL_STORED_LINE: &str = "RBRO_zSECRET_REFRESH_TOKEN=zqrefresh";
+const ZRBTDRT_INSTALL_STORED_LINE: &str = "RBRO_zSECRET_REFRESH_TOKEN=ennet";
 
 /// The verb's refusals the cases assert. Mirror: rbgp_payor.sh `rbgp_install`,
 /// its refusal of another account and of a blank setting — same literals.
 const ZRBTDRT_INSTALL_OTHER_FRAGMENT: &str =
-    "authorized as zqother@invalid, not as RBRP_OPERATOR_EMAIL zqoperator@invalid";
+    "authorized as sendal@invalid, not as RBRP_OPERATOR_EMAIL rastow@invalid";
 const ZRBTDRT_INSTALL_BLANK_FRAGMENT: &str = "RBRP_OPERATOR_EMAIL is blank";
 
 /// The project read, as the stub logs its URL. Mirror: rbgp_payor.sh
 /// `rbgp_install`, its payor project read.
-const ZRBTDRT_INSTALL_PROJECT_READ: &str = "/projects/zqpayor/services/serviceusage.googleapis.com";
+const ZRBTDRT_INSTALL_PROJECT_READ: &str = "/projects/gilmot/services/serviceusage.googleapis.com";
 
 /// The harness's stand-ins for the transport and the wait. `curl` reads its
 /// output file, method and URL from its options, drains its standard input and
@@ -1313,7 +1313,7 @@ curl() {
   cat > /dev/null
   printf '%s %s\n' "${z_stub_method}" "${z_stub_url}" >> "${z_asked}"
   if test -z "${z_stub_out}"; then
-    printf '%s' '{"access_token":"zqaccess","refresh_token":"zqrefresh","token_type":"Bearer"}'
+    printf '%s' '{"access_token":"gorrel","refresh_token":"ennet","token_type":"Bearer"}'
     return 0
   fi
   case "${z_stub_url}" in
@@ -1323,8 +1323,8 @@ curl() {
   printf '%s' '200'
 }
 buc_tabtarget() { printf '%s\n' "$*" >&2; }
-RBZ_INSTAURATE_MANOR='zqinstaurate'
-RBZ_LEVY_DEPOT='zqlevy'
+RBZ_INSTAURATE_MANOR='hobbart'
+RBZ_LEVY_DEPOT='ibbelin'
 "#;
 
 /// What one install run left behind: its exit, both streams together, the
@@ -1426,7 +1426,7 @@ fn zrbtdrt_install(
         label, //
     ));
     let json = format!(
-        "{{\"installed\":{{\"client_id\":\"{}\",\"client_secret\":\"{}\",\"project_id\":\"zqpayor\"}}}}",
+        "{{\"installed\":{{\"client_id\":\"{}\",\"client_secret\":\"{}\",\"project_id\":\"gilmot\"}}}}",
         ZRBTDRT_INSTALL_CLIENT,
         ZRBTDRT_INSTALL_CLIENT_SECRET, //
     );
@@ -1452,7 +1452,7 @@ fn zrbtdrt_install(
          zbuh_kindle\n\
          RBDC_PAYOR_RBRO_FILE='{rbro}'\n\
          RBRP_OAUTH_CLIENT_ID='{client}'\n\
-         RBRP_BILLING_ACCOUNT_ID='zqbilling'\n\
+         RBRP_BILLING_ACCOUNT_ID='pickrel'\n\
          RBRP_OPERATOR_EMAIL='{configured}'\n\
          BUZ_FOLIO='{json}'\n\
          unset BURE_TWEAK_NAME BURE_TWEAK_VALUE\n\
@@ -1622,11 +1622,11 @@ fn rbtdrt_install_stores_configured(dir: &Path) -> rbtcee_Verdict {
 // ── The marshal refusals ─────────────────────────────────────
 
 /// The scratch clone's basename, and the folio zero is handed, which is not it.
-const ZRBTDRT_CLONE: &str = "zqtree";
-const ZRBTDRT_ZERO_FOLIO: &str = "zqothertree";
+const ZRBTDRT_CLONE: &str = "jarrow";
+const ZRBTDRT_ZERO_FOLIO: &str = "kellick";
 
 /// The branch the regulus-shaped clone stands on: any branch but the probe.
-const ZRBTDRT_OFF_PROBE_BRANCH: &str = "zqregulus";
+const ZRBTDRT_OFF_PROBE_BRANCH: &str = "lorrimer";
 
 /// The clone's remote, as git names the origin a clone keeps.
 const ZRBTDRT_ORIGIN: &str = "origin";
@@ -1635,8 +1635,8 @@ const ZRBTDRT_ORIGIN: &str = "origin";
 /// station file under, the synthetic station's values, and the stores it names
 /// one level up from the clone.
 const ZRBTDRT_STATION_KEY: &str = "BURC_STATION_FILE=";
-const ZRBTDRT_STATION_USER: &str = "zqmarshal";
-const ZRBTDRT_STATION_TINCTURE: &str = "zqm";
+const ZRBTDRT_STATION_USER: &str = "mandrel";
+const ZRBTDRT_STATION_TINCTURE: &str = "bix";
 const ZRBTDRT_STATION_LOGS: &str = "logs-buk";
 const ZRBTDRT_STATION_TACKROOM: &str = "tackroom-buk";
 const ZRBTDRT_CONFIG_REGIME: &str = "burc.env";
