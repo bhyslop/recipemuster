@@ -26,14 +26,14 @@ set -euo pipefail
 test -z "${ZRBGC_SOURCED:-}" || buc_die_now "Module rbgc multiply sourced - check sourcing hierarchy"
 ZRBGC_SOURCED=1
 
-# The surface forms of the governed words this module speaks. The sourced file
-# carries its own inclusion guard, so a sibling sourcing it costs nothing.
-source "${BASH_SOURCE[0]%/*}/../rbc0/rbcg_breviary.sh" || buc_die_now "Failed to source rbcg_breviary.sh"
-
 # Tinder constants (pure string literals, no variable expansion — available at source time)
 # Depot project ID infix between RBRD_CLOUD_PREFIX and RBRD_DEPOT_MONIKER, consumed
 # by rbdc_derived.sh's RBDC_DEPOT_PROJECT_ID derivation.
 readonly RBGC_depot_project_infix="d-"
+
+# The surface forms of the governed words this module speaks. The sourced file
+# carries its own inclusion guard, so a sibling sourcing it costs nothing.
+source "${BASH_SOURCE[0]%/*}/../rbc0/rbcg_breviary.sh" || buc_die_now "Failed to source rbcg_breviary.sh"
 
 ######################################################################
 # Internal Functions (zrbgc_*)
