@@ -161,8 +161,9 @@ pub const RBTCEM_FIXTURE_CHAINING_FACT_BAND: &str = "chaining-fact-band";
 // handle, and the case self-contains a banish-if-present baseline + best-effort
 // cleanup (no setup hook — that channel is the crucible-charge signal).
 pub const RBTCEM_FIXTURE_CHAINING_LIVERY: &str = "chaining-fact-livery";
-// Cupel — command-dependency static analysis over all Tools/ bash. No
-// external dependency; partitions kit-bash (strict) from GCB-bash (looser).
+// Cupel — static reads of shipped rb source: the python cloud steps' import
+// and subprocess floors, and the export roster over shipped rb bash. No
+// external dependency.
 pub const RBTCEM_FIXTURE_CUPEL: &str = "cupel";
 // Pyx — release-hygiene tree-invariants: crate-license allowlist over the
 // committed Cargo.lock, root LICENSE presence, a curated secret-shape scan over

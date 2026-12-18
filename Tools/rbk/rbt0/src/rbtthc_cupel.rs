@@ -15,25 +15,19 @@
 //
 // Author: Brad Hyslop <bhyslop@scaleinvariant.org>
 //
-// RBTDTU — unit tests for the cupel command-position lexer and classifier.
+// RBTDTU — unit tests for the cupel command-position lexer, the export-name
+// reader and the python step scan.
 
 use std::collections::BTreeSet;
 
 use super::rbtchb_bash::{
-    zrbtchb_classify,
-    zrbtchb_collect_functions,
     zrbtchb_command_words,
     zrbtchb_is_assignment,
     zrbtchb_keyword_kind, //
 };
 use super::rbtchc_cupel::{
-    zrbtchc_Domain,
     zrbtchc_Finding,
     zrbtchc_export_names,
-    ZRBTCHC_DECLARED_DEPS,
-    ZRBTCHC_EVICTIONS,
-    ZRBTCHC_GCB_ALLOWED,
-    ZRBTCHC_POSIX_FLOOR,
     ZRBTCHC_PY_IMPORT_ALLOWED, //
 };
 use super::rbtchy_python::{
@@ -248,133 +242,6 @@ fn rbtthc_keyword_kind_classes() {
     assert_eq!(zrbtchb_keyword_kind("for"), Some(false));
     assert_eq!(zrbtchb_keyword_kind("case"), Some(false));
     assert_eq!(zrbtchb_keyword_kind("grep"), None);
-}
-
-#[test]
-fn rbtthc_collect_functions_both_forms() {
-    let mut set = BTreeSet::new();
-    zrbtchb_collect_functions("zrbq_kindle() {\n  :\n}\nfunction bar_fn\n", &mut set);
-    assert!(set.contains("zrbq_kindle"));
-    assert!(set.contains("bar_fn"));
-}
-
-// The classify-membership tests derive their inputs from the source-of-truth
-// allowlist arrays rather than hardcoded command names: every entry must obey
-// its array's contract, and renaming a dep cannot silently drift the test.
-
-#[test]
-fn rbtthc_classify_evictions_flagged_in_kit() {
-    let locals = BTreeSet::new();
-    for ev in ZRBTCHC_EVICTIONS {
-        let verdict = zrbtchb_classify(ev.command, &locals, zrbtchc_Domain::Kit);
-        assert!(
-            verdict.as_deref().is_some_and(|d| d.contains("evicted")),
-            "eviction-table command must be flagged as evicted in kit: {}",
-            ev.command, //
-        );
-    }
-}
-
-#[test]
-fn rbtthc_classify_floor_clears_in_both_domains() {
-    let locals = BTreeSet::new();
-    for cmd in ZRBTCHC_POSIX_FLOOR {
-        assert!(
-            zrbtchb_classify(cmd, &locals, zrbtchc_Domain::Kit).is_none(),
-            "POSIX floor must clear in kit: {cmd}", //
-        );
-        assert!(
-            zrbtchb_classify(cmd, &locals, zrbtchc_Domain::Gcb).is_none(),
-            "POSIX floor is universal — must clear in gcb: {cmd}", //
-        );
-    }
-}
-
-#[test]
-fn rbtthc_classify_declared_deps_clear_in_kit() {
-    let locals = BTreeSet::new();
-    for cmd in ZRBTCHC_DECLARED_DEPS {
-        assert!(
-            zrbtchb_classify(cmd, &locals, zrbtchc_Domain::Kit).is_none(),
-            "declared dependency must clear in kit: {cmd}", //
-        );
-    }
-}
-
-#[test]
-fn rbtthc_classify_gcb_curated_list_clears_in_gcb() {
-    let locals = BTreeSet::new();
-    for cmd in ZRBTCHC_GCB_ALLOWED {
-        assert!(
-            zrbtchb_classify(cmd, &locals, zrbtchc_Domain::Gcb).is_none(),
-            "curated GCB container tool must clear in gcb: {cmd}", //
-        );
-    }
-}
-
-#[test]
-fn rbtthc_classify_gcb_does_not_inherit_kit_only_deps() {
-    // GCB inherits the floor but NOT the kit declared deps: any declared dep
-    // absent from both the floor and the curated GCB list must be flagged —
-    // the supply-chain conformance contract (jq/openssl/etc. aren't in the
-    // reliquary containers).
-    let locals = BTreeSet::new();
-    for cmd in ZRBTCHC_DECLARED_DEPS {
-        if ZRBTCHC_POSIX_FLOOR.contains(cmd) || ZRBTCHC_GCB_ALLOWED.contains(cmd) {
-            continue;
-        }
-        assert!(
-            zrbtchb_classify(cmd, &locals, zrbtchc_Domain::Gcb).is_some(),
-            "kit-only declared dep must be flagged in gcb: {cmd}", //
-        );
-    }
-}
-
-#[test]
-fn rbtthc_classify_gcb_has_no_eviction_free_pass() {
-    // Evictions are not blanket-tolerated in GCB: an eviction-table command
-    // absent from the curated list must be flagged.
-    let locals = BTreeSet::new();
-    for ev in ZRBTCHC_EVICTIONS {
-        if ZRBTCHC_GCB_ALLOWED.contains(&ev.command) {
-            continue;
-        }
-        assert!(
-            zrbtchb_classify(ev.command, &locals, zrbtchc_Domain::Gcb).is_some(),
-            "eviction absent from the curated GCB list must be flagged in gcb: {}",
-            ev.command, //
-        );
-    }
-}
-
-#[test]
-fn rbtthc_classify_local_function_clear() {
-    let mut locals = BTreeSet::new();
-    locals.insert("buc_die_now".to_string());
-    assert!(zrbtchb_classify("buc_die_now", &locals, zrbtchc_Domain::Kit).is_none());
-}
-
-#[test]
-fn rbtthc_classify_unknown_command_flagged() {
-    let locals = BTreeSet::new();
-    let verdict = zrbtchb_classify("frobnicate", &locals, zrbtchc_Domain::Kit);
-    assert!(verdict.is_some());
-    assert!(verdict.unwrap().contains("unknown"));
-}
-
-#[test]
-fn rbtthc_classify_dynamic_token_skipped() {
-    let locals = BTreeSet::new();
-    assert!(zrbtchb_classify("${RBGC_CMD}", &locals, zrbtchc_Domain::Kit).is_none());
-}
-
-#[test]
-fn rbtthc_classify_path_command_uses_basename() {
-    let locals = BTreeSet::new();
-    // A path-qualified evicted command is still evicted by its basename.
-    let verdict = zrbtchb_classify("/usr/bin/grep", &locals, zrbtchc_Domain::Kit);
-    assert!(verdict.is_some());
-    assert!(verdict.unwrap().contains("evicted"));
 }
 
 // ── Python step scan ────────────────────────────────────────
