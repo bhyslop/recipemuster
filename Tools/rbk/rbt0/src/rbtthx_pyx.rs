@@ -74,8 +74,16 @@ fn zrbtthx_one_refusal(findings: &[zrbtchx_Finding], file: &str, words: &str) {
 
 #[test]
 fn rbtthx_agreeing_tree_passes() {
-    let findings = zrbtthx_judge(&[(ZRBTTHX_TABLE, ZRBTTHX_GOOD_CALL)], ZRBTTHX_README, ZRBTTHX_CONSTANTS);
-    assert!(findings.is_empty(), "an agreeing tree must pass: {:?}", findings);
+    let findings = zrbtthx_judge(
+        &[(ZRBTTHX_TABLE, ZRBTTHX_GOOD_CALL)],
+        ZRBTTHX_README,
+        ZRBTTHX_CONSTANTS,
+    );
+    assert!(
+        findings.is_empty(),
+        "an agreeing tree must pass: {:?}",
+        findings
+    );
 }
 
 #[test]
@@ -96,19 +104,28 @@ fn rbtthx_refuses_id_off_ruled_form() {
         "{}<a id=\"Depot\"></a>\n**Depot, spelled the old way**\n",
         ZRBTTHX_README, //
     );
-    let findings = zrbtthx_judge(&[(ZRBTTHX_TABLE, ZRBTTHX_GOOD_CALL)], &readme, ZRBTTHX_CONSTANTS);
-    zrbtthx_one_refusal(&findings, "README.md", "defines anchor \"Depot\", off the ruled form");
+    let findings = zrbtthx_judge(
+        &[(ZRBTTHX_TABLE, ZRBTTHX_GOOD_CALL)],
+        &readme,
+        ZRBTTHX_CONSTANTS,
+    );
+    zrbtthx_one_refusal(
+        &findings,
+        "README.md",
+        "defines anchor \"Depot\", off the ruled form",
+    );
 }
 
 #[test]
 fn rbtthx_refuses_fragment_off_ruled_form() {
-    let constants = "readonly RBCG_DEPOT_PAGE=\"README.md\"\nreadonly RBCG_DEPOT_FRAGMENT=\"rb.Depot\"\n";
+    let constants =
+        "readonly RBCG_DEPOT_PAGE=\"README.md\"\nreadonly RBCG_DEPOT_FRAGMENT=\"rb.Depot\"\n";
     let readme = "<a id=\"rb.depot\"></a>\n<a id=\"rb.Depot\"></a>\nSee [the depot](#rb.depot).\n";
     let findings = zrbtthx_judge(&[(ZRBTTHX_TABLE, ZRBTTHX_GOOD_CALL)], readme, constants);
     assert!(
-        findings
-            .iter()
-            .any(|f| f.file == ZRBTTHX_TABLE && f.detail.contains("carries fragment \"rb.Depot\", off the ruled form")),
+        findings.iter().any(|f| f.file == ZRBTTHX_TABLE
+            && f.detail
+                .contains("carries fragment \"rb.Depot\", off the ruled form")),
         "a fragment off the ruled form must be refused at its call: {:?}",
         findings, //
     );
@@ -118,11 +135,18 @@ fn rbtthx_refuses_fragment_off_ruled_form() {
 fn rbtthx_refuses_hand_spelled_name_outside_table() {
     let planted = "  buym_link_yawp \"${RBYC_DOCS_BASE}/README.md\" \"rb.depot\" \"Depot\"\n";
     let findings = zrbtthx_judge(
-        &[(ZRBTTHX_TABLE, ZRBTTHX_GOOD_CALL), (ZRBTTHX_HANDBOOK, planted)],
+        &[
+            (ZRBTTHX_TABLE, ZRBTTHX_GOOD_CALL),
+            (ZRBTTHX_HANDBOOK, planted),
+        ],
         ZRBTTHX_README,
         ZRBTTHX_CONSTANTS,
     );
-    zrbtthx_one_refusal(&findings, ZRBTTHX_HANDBOOK, "spells its anchor \"rb.depot\" by hand");
+    zrbtthx_one_refusal(
+        &findings,
+        ZRBTTHX_HANDBOOK,
+        "spells its anchor \"rb.depot\" by hand",
+    );
 }
 
 #[test]
@@ -133,7 +157,11 @@ fn rbtthx_refuses_undeclared_constant() {
         ZRBTTHX_README,
         ZRBTTHX_CONSTANTS,
     );
-    zrbtthx_one_refusal(&findings, ZRBTTHX_HANDBOOK, "\"RBCG_NOWHERE_FRAGMENT\", which");
+    zrbtthx_one_refusal(
+        &findings,
+        ZRBTTHX_HANDBOOK,
+        "\"RBCG_NOWHERE_FRAGMENT\", which",
+    );
 }
 
 #[test]
@@ -142,13 +170,21 @@ fn rbtthx_refuses_readme_reference_no_id_equals() {
         "{}See [the lost](#rb.lost).\n",
         ZRBTTHX_README, //
     );
-    let findings = zrbtthx_judge(&[(ZRBTTHX_TABLE, ZRBTTHX_GOOD_CALL)], &readme, ZRBTTHX_CONSTANTS);
+    let findings = zrbtthx_judge(
+        &[(ZRBTTHX_TABLE, ZRBTTHX_GOOD_CALL)],
+        &readme,
+        ZRBTTHX_CONSTANTS,
+    );
     zrbtthx_one_refusal(&findings, "README.md", "\"rb.lost\", which no id");
 }
 
 #[test]
 fn rbtthx_refuses_when_no_call_is_found() {
-    let findings = zrbtthx_judge(&[(ZRBTTHX_TABLE, "# no call here\n")], ZRBTTHX_README, ZRBTTHX_CONSTANTS);
+    let findings = zrbtthx_judge(
+        &[(ZRBTTHX_TABLE, "# no call here\n")],
+        ZRBTTHX_README,
+        ZRBTTHX_CONSTANTS,
+    );
     zrbtthx_one_refusal(&findings, "Tools/rbk", "the extractor matched nothing");
 }
 
@@ -183,9 +219,27 @@ fn rbtthx_link_call_without_second_argument_is_refused() {
 #[test]
 fn rbtthx_ruled_form_reads_cipher_mark_and_lowercase() {
     for good in ["rb.depot", "rb.rbrr", "rb.a1"] {
-        assert!(zrbtchx_ruled_form(good), "{} must stand in the ruled form", good);
+        assert!(
+            zrbtchx_ruled_form(good),
+            "{} must stand in the ruled form",
+            good
+        );
     }
-    for bad in ["rb.", "rb.Depot", "rb-depot", "Depot", "depot", "jj.depot", "rb.de-pot", "rb.de.pot", ""] {
-        assert!(!zrbtchx_ruled_form(bad), "{} must stand off the ruled form", bad);
+    for bad in [
+        "rb.",
+        "rb.Depot",
+        "rb-depot",
+        "Depot",
+        "depot",
+        "jj.depot",
+        "rb.de-pot",
+        "rb.de.pot",
+        "",
+    ] {
+        assert!(
+            !zrbtchx_ruled_form(bad),
+            "{} must stand off the ruled form",
+            bad
+        );
     }
 }

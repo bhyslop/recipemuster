@@ -1232,7 +1232,11 @@ fn rbtchx_readme_anchors(dir: &Path) -> rbtcee_Verdict {
     }
 
     let mut paths = Vec::new();
-    zrbtchx_walk_paths(&root.join(ZRBTCHX_ANCHOR_ROOT), ZRBTCHX_SKIP_DIRS, &mut paths);
+    zrbtchx_walk_paths(
+        &root.join(ZRBTCHX_ANCHOR_ROOT),
+        ZRBTCHX_SKIP_DIRS,
+        &mut paths,
+    );
     paths.sort();
     let mut sources = Vec::new();
     for path in paths {
