@@ -17,9 +17,9 @@
 // ref a practice round left there, the stand-in's address in place of the
 // public one, signed in as the machine identity in its own profile; in the real
 // world at the printed address, the tag, and on public main, in a fresh profile
-// signed in to nothing. Before a practice read the tool brings the identity onto
-// the stand-in where a recreate dropped it: the owner's credential invites and
-// the identity's accepts.
+// signed in to nothing. Before a practice read the identity accepts the
+// invitation the recreate's hand step made, with its own narrow credential; no
+// credential of the stand-in owner's account is made, kept or read.
 //
 // A target is found by getElementById, by its exact value, never by a selector:
 // an id holding a period reads as a class under a selector.
@@ -644,7 +644,7 @@ pub fn rbvcee_elect(
 /// The settings file beside the station file, holding the machine identity's
 /// account name and the absolute place of its own browser profile; and the
 /// credential file in the station's secrets directory, holding the identity's
-/// own token and the stand-in owner's token that invites it.
+/// own token and nothing else.
 pub(crate) const RBVCEE_SETTINGS_FILE: &str = "rbvi.env";
 pub(crate) const RBVCEE_CREDENTIAL_FILE: &str = "rbvi_credential.env";
 
@@ -652,8 +652,7 @@ pub(crate) const RBVCEE_CREDENTIAL_FILE: &str = "rbvi_credential.env";
 /// line, as the practice seat reads the station file.
 const ZRBVCEE_SETTINGS_READ: &str =
     r#"source "$1" && printf '%s\n%s\n' "${RBVI_ACCOUNT:-}" "${RBVI_PROFILE:-}""#;
-const ZRBVCEE_CREDENTIAL_READ: &str =
-    r#"source "$1" && printf '%s\n%s\n' "${RBVI_TOKEN:-}" "${RBVI_OWNER_TOKEN:-}""#;
+const ZRBVCEE_CREDENTIAL_READ: &str = r#"source "$1" && printf '%s\n' "${RBVI_TOKEN:-}""#;
 
 /// Where the repository's settings name the station's secrets directory.
 const ZRBVCEE_REPO_SETTINGS: &str = "rbmm_moorings/rbrr.env";
@@ -772,8 +771,14 @@ pub(crate) fn rbvcee_door(top: &Path, colophon: &str, world: Option<&str>) -> St
     }
 }
 
-/// The two values a file holds, read as bash reads it, or why they cannot be had.
-fn zrbvcee_pair(script: &str, file: &Path, top: &Path) -> Result<(String, String), String> {
+/// The values a file holds, as many as its read prints, read as bash reads it,
+/// or why they cannot be had.
+fn zrbvcee_values(
+    script: &str,
+    file: &Path,
+    top: &Path,
+    count: usize,
+) -> Result<Vec<String>, String> {
     if !file.is_file() {
         return Err(format!(
             "{} does not stand; print the guide with {}",
@@ -783,13 +788,11 @@ fn zrbvcee_pair(script: &str, file: &Path, top: &Path) -> Result<(String, String
     }
     let path = rbvcep_repo::rbvcep_as_str(file);
     let got = rbvcer_run::rbvcer_capture("bash", &["-c", script, "bash", &path], top);
-    let mut lines = got.stdout.lines();
-    match (got.code, lines.next(), lines.next()) {
-        (0, Some(first), Some(second)) if !first.is_empty() && !second.is_empty() => {
-            Ok((first.to_string(), second.to_string()))
-        }
+    let values: Vec<String> = got.stdout.lines().map(|l| l.to_string()).collect();
+    match got.code {
+        0 if values.len() == count && values.iter().all(|v| !v.is_empty()) => Ok(values),
         _ => Err(format!(
-            "{} does not hold both of its values; print the guide with {}",
+            "{} does not hold every value it owes; print the guide with {}",
             file.display(),
             rbvcee_door(top, RBVCEE_GUIDE_COLOPHON, None), //
         )),
@@ -829,19 +832,20 @@ pub(crate) fn rbvcee_invitation_for(invitations: &rbvcee_Json, full_name: &str) 
     }
 }
 
-/// Bring the identity onto the stand-in where it is not on it, by GitHub's API
-/// from a tab standing on the API's own origin: the identity's token is first
-/// proved to be the account the settings name, then where it cannot read the
-/// stand-in the owner's token invites it and the identity's own accepts, and
-/// the read is made again.
+/// Bring the identity onto the stand-in where the recreate's hand step invited
+/// it, by GitHub's API from a tab standing on the API's own origin, under the
+/// identity's own token alone: the token is first proved to be the account the
+/// settings name, then where it cannot read the stand-in the invitation waiting
+/// for it is accepted, and the read is made again. No invitation waiting is a
+/// refusal naming the page the hand step invites it on.
 fn zrbvcee_admit(
     browser: &mut zrbvcee_Browser,
     identity: &rbvcee_Identity,
-    tokens: &(String, String),
+    token: &str,
     standin_https: &str,
 ) -> Result<(), String> {
     let (target, session) = browser.zrbvcee_tab_open()?;
-    let outcome = zrbvcee_admit_in(browser, &session, identity, tokens, standin_https);
+    let outcome = zrbvcee_admit_in(browser, &session, identity, token, standin_https);
     browser.zrbvcee_tab_shut(&target);
     outcome
 }
@@ -850,10 +854,9 @@ fn zrbvcee_admit_in(
     browser: &mut zrbvcee_Browser,
     session: &str,
     identity: &rbvcee_Identity,
-    tokens: &(String, String),
+    token: &str,
     standin_https: &str,
 ) -> Result<(), String> {
-    let (token, owner_token) = tokens;
     browser.zrbvcee_load(session, ZRBVCEE_API_ORIGIN)?;
     let (status, body) = browser.zrbvcee_api_in(session, "GET", "/user", token)?;
     let login = rbvcee_json(&body).ok().and_then(|j| {
@@ -890,28 +893,6 @@ fn zrbvcee_admit_in(
         return Ok(());
     }
 
-    rbvcel_log::rbvcel_step(&format!(
-        "The identity {} cannot read {} ({}): inviting it under the owner's token",
-        identity.account,
-        full_name,
-        status, //
-    ));
-    let invite_path = format!(
-        "{}/collaborators/{}",
-        repo_path,
-        identity.account, //
-    );
-    let (status, body) = browser.zrbvcee_api_in(session, "PUT", &invite_path, owner_token)?;
-    if status != 201 && status != 204 {
-        return Err(format!(
-            "the owner's invitation of {} to {} answered {}: {}",
-            identity.account,
-            full_name,
-            status,
-            body.trim(), //
-        ));
-    }
-
     let (status, body) =
         browser.zrbvcee_api_in(session, "GET", "/user/repository_invitations", token)?;
     if status != 200 {
@@ -922,33 +903,38 @@ fn zrbvcee_admit_in(
         ));
     }
     let invitations = rbvcee_json(&body)?;
-    if let Some(id) = rbvcee_invitation_for(&invitations, &full_name) {
-        let accept_path = format!(
-            "/user/repository_invitations/{}",
-            id, //
-        );
-        let (status, body) = browser.zrbvcee_api_in(session, "PATCH", &accept_path, token)?;
-        if status != 204 {
-            return Err(format!(
-                "the identity's acceptance of invitation {} answered {}: {}",
-                id,
-                status,
-                body.trim(), //
-            ));
-        }
+    let Some(id) = rbvcee_invitation_for(&invitations, &full_name) else {
+        return Err(format!(
+            "the identity {} cannot read {} and no invitation to it waits: invite it by hand at {}/settings/access (Add people), as the stand-in's recreate steps say, then run this again",
+            identity.account,
+            full_name,
+            standin_https, //
+        ));
+    };
+    let accept_path = format!(
+        "/user/repository_invitations/{}",
+        id, //
+    );
+    let (status, body) = browser.zrbvcee_api_in(session, "PATCH", &accept_path, token)?;
+    if status != 204 {
+        return Err(format!(
+            "the identity's acceptance of invitation {} answered {}: {}",
+            id,
+            status,
+            body.trim(), //
+        ));
     }
-
     let (status, _) = browser.zrbvcee_api_in(session, "GET", &repo_path, token)?;
     if status != 200 {
         return Err(format!(
-            "the identity {} still cannot read {} after the invitation ({})",
+            "the identity {} still cannot read {} after accepting its invitation ({})",
             identity.account,
             full_name,
             status, //
         ));
     }
     rbvcel_log::rbvcel_success(&format!(
-        "The identity {} is on {} again.",
+        "The identity {} accepted its invitation to {}.",
         identity.account,
         full_name, //
     ));
@@ -1774,11 +1760,11 @@ pub fn rbvcee_epopteia_conduct(world: rbvcew_world::rbvcew_World, reference: &st
     let (profile, sets, admission) = match world {
         rbvcew_world::rbvcew_World::Palaestra => {
             let settings = rbvcee_settings_path();
-            let (account, profile) =
-                zrbvcee_or_die(zrbvcee_pair(ZRBVCEE_SETTINGS_READ, &settings, &top));
+            let settled = zrbvcee_or_die(zrbvcee_values(ZRBVCEE_SETTINGS_READ, &settings, &top, 2));
+            let (account, profile) = (&settled[0], &settled[1]);
             let identity = zrbvcee_or_die(rbvcee_identity_judged(
-                &account,
-                &profile,
+                account,
+                profile,
                 &settings.display().to_string(),
                 &top,
             ));
@@ -1790,7 +1776,8 @@ pub fn rbvcee_epopteia_conduct(world: rbvcew_world::rbvcew_World, reference: &st
                 );
             }
             let credential = zrbvcee_or_die(rbvcee_secrets_dir(&top)).join(RBVCEE_CREDENTIAL_FILE);
-            let tokens = zrbvcee_or_die(zrbvcee_pair(ZRBVCEE_CREDENTIAL_READ, &credential, &top));
+            let token = zrbvcee_or_die(zrbvcee_values(ZRBVCEE_CREDENTIAL_READ, &credential, &top, 1))
+                .remove(0);
             rbvcel_log::rbvcel_step(&format!(
                 "Reading the {} as the identity {}",
                 bundle.base_noun,
@@ -1800,7 +1787,7 @@ pub fn rbvcee_epopteia_conduct(world: rbvcew_world::rbvcew_World, reference: &st
             (
                 identity.profile.clone(),
                 vec![set],
-                Some((identity, tokens)),
+                Some((identity, token)),
             )
         }
         rbvcew_world::rbvcew_World::Agora => {
@@ -1825,8 +1812,8 @@ pub fn rbvcee_epopteia_conduct(world: rbvcew_world::rbvcew_World, reference: &st
     };
 
     let mut browser = zrbvcee_or_die(zrbvcee_Browser::zrbvcee_launch(&profile));
-    if let Some((identity, tokens)) = &admission {
-        if let Err(e) = zrbvcee_admit(&mut browser, identity, tokens, bundle.base_https) {
+    if let Some((identity, token)) = &admission {
+        if let Err(e) = zrbvcee_admit(&mut browser, identity, token, bundle.base_https) {
             browser.zrbvcee_quit();
             crate::rbvcel_fatal!(
                 "{}",
@@ -1962,26 +1949,25 @@ pub fn rbvcee_guide_conduct() -> ExitCode {
         "   https://github.com/settings/tokens/new?scopes=repo&description=epopteia".to_string(),
         "   choose an expiration, keep the repo scope ticked, and generate the token.".to_string(),
         String::new(),
-        "6. Make the owner's token".to_string(),
-        format!(
-            "   The stand-in {} is yours; signed in as",
-            standin, //
-        ),
-        "   its owner in your own browser, open".to_string(),
-        "   https://github.com/settings/personal-access-tokens/new".to_string(),
-        "   name it epopteia, choose All repositories, and under Repository permissions"
-            .to_string(),
-        "   set Administration to Read and write; generate the token.".to_string(),
-        String::new(),
-        "7. Write the credential file".to_string(),
+        "6. Write the credential file".to_string(),
         format!(
             "   Write this file: {}",
             credential.display(), //
         ),
-        "   with these two lines, then make it readable by you alone (chmod 600):".to_string(),
+        "   with this one line, then make it readable by you alone (chmod 600):".to_string(),
         "   RBVI_TOKEN=«the identity's token»".to_string(),
-        "   RBVI_OWNER_TOKEN=«the owner's token»".to_string(),
-        "   Neither token is ever written into a repository.".to_string(),
+        "   The token is never written into a repository, and no token of your own".to_string(),
+        "   account is made for this reading.".to_string(),
+        String::new(),
+        "7. Invite the identity onto the stand-in".to_string(),
+        "   In your own browser, signed in as the stand-in's owner, open".to_string(),
+        format!(
+            "   {}/settings/access",
+            standin, //
+        ),
+        "   choose Add people, name the identity's account, and send the invitation.".to_string(),
+        "   Each recreate of the stand-in drops the identity, and its printed steps".to_string(),
+        "   end on this same invitation.".to_string(),
         String::new(),
         "8. Read the stand-in once".to_string(),
         "   From the tree you run the practice doors from, a practice seat where one".to_string(),
@@ -1990,9 +1976,8 @@ pub fn rbvcee_guide_conduct() -> ExitCode {
             "   {} main",
             reading_door, //
         ),
-        "   It invites the identity onto the stand-in where it is not on it, accepts the"
-            .to_string(),
-        "   invitation as the identity, and reads; both controls must read true.".to_string(),
+        "   It accepts the waiting invitation as the identity, then reads; both".to_string(),
+        "   controls must read true.".to_string(),
     ];
     for line in lines {
         rbvcel_log::rbvcel_line(&line);

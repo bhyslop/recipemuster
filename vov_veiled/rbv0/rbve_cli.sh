@@ -149,9 +149,9 @@ rbve_epopteia() {
     "${z_rbve_binary}" epopteia "${BUZ_FOLIO:-}" "$@"
 }
 
-# Prints the guide to the machine identity the practice reading signs in as: its account, its own browser profile and its token, and the owner's token that invites it.
+# Prints the guide to the machine identity the practice reading signs in as: its account, its own browser profile, its token, and the hand invitation that brings it onto the stand-in.
 rbve_epopteia_guide() {
-  buc_doc_brief "Prints the guide to the machine identity the practice reading signs in as: its account, its own browser profile and its token, and the owner's token that invites it."
+  buc_doc_brief "Prints the guide to the machine identity the practice reading signs in as: its account, its own browser profile, its token, and the hand invitation that brings it onto the stand-in."
   buc_doc_shown || return 0
 
   zrbve_heel

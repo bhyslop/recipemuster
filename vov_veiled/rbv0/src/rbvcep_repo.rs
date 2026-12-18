@@ -288,6 +288,15 @@ pub fn rbvcep_github_settings_link(ssh_url: &str) -> String {
     )
 }
 
+/// The collaborators page of the repository a GitHub SSH address names, where
+/// its owner invites another account by hand. Pure.
+pub fn rbvcep_github_access_link(ssh_url: &str) -> String {
+    format!(
+        "https://github.com/{}/settings/access",
+        rbvcep_github_slug(ssh_url), //
+    )
+}
+
 /// The same read with an unreachable remote captured rather than fatal: the
 /// refs on success, git's trimmed stderr on a non-zero exit. For the caller
 /// whose refusal must carry its own text beside the git error (the practice

@@ -33,7 +33,7 @@ zrbvz_kindle() {
   buz_enroll RBVZ_ENCAMP "rbvw-p" "rbve_cli.sh" "rbve_encamp" "imprint" "Stands up a practice seat beneath an absolute practice home: a clone of the tree it runs in, the settings file and the empty secrets directory that clone needs, and its kennel built; it contacts no remote and refuses a home where a seat already stands."
 
   buz_enroll RBVZ_EPOPTEIA "rbvw-l" "rbve_cli.sh" "rbve_epopteia" "imprint" "Reads where each link the kit prints comes to rest, in a headless browser with a positive and a negative control on every page; the world is the imprint, the ref the one argument."
-  buz_enroll RBVZ_EPOPTEIA_GUIDE "rbvw-i" "rbve_cli.sh" "rbve_epopteia_guide" "" "Prints the guide to the machine identity the practice reading signs in as: its account, its own browser profile and its token, and the owner's token that invites it."
+  buz_enroll RBVZ_EPOPTEIA_GUIDE "rbvw-i" "rbve_cli.sh" "rbve_epopteia_guide" "" "Prints the guide to the machine identity the practice reading signs in as: its account, its own browser profile, its token, and the hand invitation that brings it onto the stand-in."
 
   # The Qualification Regime's doors: each takes the values file as its one
   # optional argument, rbrq.env beside the station file when given none.

@@ -422,3 +422,22 @@ fn rbvtee_the_kit_prints_its_links_for_a_name() {
     }
     std::fs::remove_dir_all(&scratch).expect("scratch must be removable");
 }
+
+/// The stand-in's recreate steps the essai prints end by inviting the machine
+/// identity at the stand-in's collaborators page, by hand: no tool invites it.
+#[test]
+fn rbvtee_recreate_steps_invite_the_identity_by_hand() {
+    let standin = "git@github.com:bhyslop/recipebottle-grandstand-practice.git";
+    let steps = crate::rbvcce_essai::zrbvcce_standin_steps(standin, "git@github.com:scaleinv/recipebottle.git");
+    let invite = steps
+        .find("Then invite the landing reading's machine identity onto it")
+        .expect("the steps must invite the identity");
+    let page = steps
+        .find("https://github.com/bhyslop/recipebottle-grandstand-practice/settings/access")
+        .expect("the steps must name the collaborators page");
+    let reread = steps
+        .find("git ls-remote git@github.com:bhyslop/recipebottle-grandstand-practice.git")
+        .expect("the steps must re-read the stand-in");
+    assert!(reread < invite && invite < page, "the invitation follows the seed and its re-read: {}", steps);
+    assert!(steps.contains(crate::rbvcee_epopteia::RBVCEE_SETTINGS_FILE), "{}", steps);
+}
