@@ -38,10 +38,10 @@ ZRBHODG_SOURCED=1
 # nothing.
 source "${BASH_SOURCE[0]%/*}/../rbc0/rbcg_breviary.sh" || buc_die_now "Failed to source rbcg_breviary.sh"
 
-rbho_director_graft() {
-  zrbho_sentinel
+rbhodg_director_graft() {
+  zrbho0_sentinel
 
-  buc_doc_brief "${RBHO_TRACK_GRAFT} — push locally-built image, inspect GRAFTED Vouch verdict"
+  buc_doc_brief "${RBHO0_TRACK_GRAFT} — push locally-built image, inspect GRAFTED Vouch verdict"
   buc_doc_shown || return 0
 
   local -r z_vessel="rbev_graft_demo"
@@ -61,7 +61,7 @@ rbho_director_graft() {
   if test -f "${z_vessel_rbrv}"; then
     local z_mode=""
     local z_mode_status=0
-    z_mode=$(zrbho_po_extract_capture "${z_vessel_rbrv}" "RBRV_VESSEL_MODE") || z_mode_status=$?
+    z_mode=$(zrbho0_po_extract_capture "${z_vessel_rbrv}" "RBRV_VESSEL_MODE") || z_mode_status=$?
     test "${z_mode_status}" -eq 0 || z_mode=""
     test "${z_mode}" != "rbnve_graft" || z_vessel_ready=1
   fi
@@ -70,7 +70,7 @@ rbho_director_graft() {
   if test -f "${z_vessel_rbrv}"; then
     local z_vessel_stamp=""
     local z_vessel_stamp_status=0
-    z_vessel_stamp=$(zrbho_po_extract_capture "${z_vessel_rbrv}" "RBRV_RELIQUARY") || z_vessel_stamp_status=$?
+    z_vessel_stamp=$(zrbho0_po_extract_capture "${z_vessel_rbrv}" "RBRV_RELIQUARY") || z_vessel_stamp_status=$?
     test "${z_vessel_stamp_status}" -eq 0 || z_vessel_stamp=""
     test -z "${z_vessel_stamp}" || z_vessel_yoked=1
   fi
@@ -82,13 +82,13 @@ rbho_director_graft() {
     local z_region=""
     if test -f "${RBCC_rbrd_file}"; then
       local z_cloud_prefix_status=0
-      z_cloud_prefix=$(zrbho_po_extract_capture "${RBCC_rbrd_file}" "RBRD_CLOUD_PREFIX") || z_cloud_prefix_status=$?
+      z_cloud_prefix=$(zrbho0_po_extract_capture "${RBCC_rbrd_file}" "RBRD_CLOUD_PREFIX") || z_cloud_prefix_status=$?
       test "${z_cloud_prefix_status}" -eq 0 || z_cloud_prefix=""
       local z_depot_moniker_status=0
-      z_depot_moniker=$(zrbho_po_extract_capture "${RBCC_rbrd_file}" "RBRD_DEPOT_MONIKER") || z_depot_moniker_status=$?
+      z_depot_moniker=$(zrbho0_po_extract_capture "${RBCC_rbrd_file}" "RBRD_DEPOT_MONIKER") || z_depot_moniker_status=$?
       test "${z_depot_moniker_status}" -eq 0 || z_depot_moniker=""
       local z_region_status=0
-      z_region=$(zrbho_po_extract_capture "${RBCC_rbrd_file}" "RBRD_GCP_REGION") || z_region_status=$?
+      z_region=$(zrbho0_po_extract_capture "${RBCC_rbrd_file}" "RBRD_GCP_REGION") || z_region_status=$?
       test "${z_region_status}" -eq 0 || z_region=""
     fi
     if test -n "${z_region}" && test -n "${z_cloud_prefix}" && test -n "${z_depot_moniker}"; then
@@ -96,8 +96,8 @@ rbho_director_graft() {
       local -r z_project_id="${z_cloud_prefix}${RBGC_depot_project_infix}${z_depot_moniker}"
       local -r z_gar_repository="${z_cloud_prefix}${z_depot_moniker}-gar"
       local -r z_gar_prefix="${z_region}${RBGC_GAR_HOST_SUFFIX}/${z_project_id}/${z_gar_repository}/${RBGC_GAR_CATEGORY_HALLMARKS}/"
-      local -r z_df_out="${ZRBHO_DOCKER_IMAGES_PREFIX}9_graft_repotag.txt"
-      local -r z_df_err="${ZRBHO_DOCKER_STDERR_PREFIX}9_graft_repotag.txt"
+      local -r z_df_out="${ZRBHO0_DOCKER_IMAGES_PREFIX}9_graft_repotag.txt"
+      local -r z_df_err="${ZRBHO0_DOCKER_STDERR_PREFIX}9_graft_repotag.txt"
       if docker images --format "{{.Repository}}:{{.Tag}}" \
            > "${z_df_out}" 2>"${z_df_err}"; then
         local z_line=""
@@ -214,7 +214,7 @@ rbho_director_graft() {
   buh_line "If the probe at the end of this step shows the touchmark set, every"
   buh_line "${RBYC_VESSEL} is already ${RBCG_DIRECTOR_YOKE_PAST}: skip to the next step."
   buh_e
-  buh_line "If you completed ${RBHO_TRACK_FIRST_BUILD}, your ${RBYC_RELIQUARY} is already"
+  buh_line "If you completed ${RBHO0_TRACK_FIRST_BUILD}, your ${RBYC_RELIQUARY} is already"
   buh_line "conclaved. Otherwise conclave it now — once per ${RBYC_DEPOT}, shared"
   buh_line "across every ${RBYC_VESSEL}:"
   buh_e

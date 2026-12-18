@@ -35,8 +35,8 @@ ZRBHODB_SOURCED=1
 # nothing.
 source "${BASH_SOURCE[0]%/*}/../rbc0/rbcg_breviary.sh" || buc_die_now "Failed to source rbcg_breviary.sh"
 
-rbho_director_annex() {
-  zrbho_sentinel
+rbhodb_director_annex() {
+  zrbho0_sentinel
 
   buc_doc_brief "${RBCG_VESSEL_MODE_ANNEX_BASE_LETTRINE} Cloud Build — pin upstream image by digest, mode-mixture pluml Crucible"
   buc_doc_shown || return 0
@@ -59,7 +59,7 @@ rbho_director_annex() {
   if test -f "${z_pluml_rbrn}"; then
     local z_sentry_hallmark=""
     local z_sentry_hallmark_status=0
-    z_sentry_hallmark=$(zrbho_po_extract_capture "${z_pluml_rbrn}" "RBRN_SENTRY_HALLMARK") || z_sentry_hallmark_status=$?
+    z_sentry_hallmark=$(zrbho0_po_extract_capture "${z_pluml_rbrn}" "RBRN_SENTRY_HALLMARK") || z_sentry_hallmark_status=$?
     test "${z_sentry_hallmark_status}" -eq 0 || z_sentry_hallmark=""
     case "${z_sentry_hallmark}" in
       ""|PENDING-*) ;;
@@ -71,7 +71,7 @@ rbho_director_annex() {
   if test -f "${z_pluml_rbrn}"; then
     local z_bottle_hallmark=""
     local z_bottle_hallmark_status=0
-    z_bottle_hallmark=$(zrbho_po_extract_capture "${z_pluml_rbrn}" "RBRN_BOTTLE_HALLMARK") || z_bottle_hallmark_status=$?
+    z_bottle_hallmark=$(zrbho0_po_extract_capture "${z_pluml_rbrn}" "RBRN_BOTTLE_HALLMARK") || z_bottle_hallmark_status=$?
     test "${z_bottle_hallmark_status}" -eq 0 || z_bottle_hallmark=""
     case "${z_bottle_hallmark}" in
       ""|PENDING-*) ;;
@@ -83,7 +83,7 @@ rbho_director_annex() {
   if test -f "${z_vessel_rbrv}"; then
     local z_vessel_stamp=""
     local z_vessel_stamp_status=0
-    z_vessel_stamp=$(zrbho_po_extract_capture "${z_vessel_rbrv}" "RBRV_RELIQUARY") || z_vessel_stamp_status=$?
+    z_vessel_stamp=$(zrbho0_po_extract_capture "${z_vessel_rbrv}" "RBRV_RELIQUARY") || z_vessel_stamp_status=$?
     test "${z_vessel_stamp_status}" -eq 0 || z_vessel_stamp=""
     test -z "${z_vessel_stamp}" || z_vessel_yoked=1
   fi
@@ -91,9 +91,9 @@ rbho_director_annex() {
   buym_link_yawp "${RBYC_DOCS_BASE}/${RBCG_RBSGA_VESSEL_PROSOPON_PAGE}" "${RBCG_RBSGA_VESSEL_PROSOPON_FRAGMENT}" "${z_vessel}";   local -r z_lk_vessel="${z_buym_yelp}"
   buym_link_yawp "${RBYC_DOCS_BASE}/${RBCG_RBSAT_NAMEPLATE_PROSOPON_PAGE}" "${RBCG_RBSAT_NAMEPLATE_PROSOPON_FRAGMENT}" "${z_moniker}";  local -r z_lk_pluml="${z_buym_yelp}"
 
-  buh_section "${RBHO_TRACK_ANNEX} — Pin Upstream by Digest"
+  buh_section "${RBHO0_TRACK_ANNEX} — Pin Upstream by Digest"
   buh_e
-  buh_line "${RBHO_TRACK_FIRST_BUILD} taught ${RBYC_CONJURE} — Cloud Build constructs"
+  buh_line "${RBHO0_TRACK_FIRST_BUILD} taught ${RBYC_CONJURE} — Cloud Build constructs"
   buh_line "the ${RBYC_VESSEL} image from the project's Dockerfile, and SLSA"
   buh_line "${RBYC_PROVENANCE} attests the build chain. ${RBYC_ANNEX} is the simplest"
   buh_line "${RBYC_ORDAIN} mode: no Dockerfile, no build context, no image build —"
@@ -152,7 +152,7 @@ rbho_director_annex() {
   buh_line "If the probe at the end of this step shows the touchmark set, every"
   buh_line "${RBYC_VESSEL} is already ${RBCG_DIRECTOR_YOKE_PAST}: skip to the next step."
   buh_e
-  buh_line "If you completed ${RBHO_TRACK_FIRST_BUILD}, your ${RBYC_RELIQUARY} is already"
+  buh_line "If you completed ${RBHO0_TRACK_FIRST_BUILD}, your ${RBYC_RELIQUARY} is already"
   buh_line "conclaved. Otherwise conclave it now — once per ${RBYC_DEPOT}, shared"
   buh_line "across every ${RBYC_VESSEL}:"
   buh_e
@@ -187,7 +187,7 @@ rbho_director_annex() {
   buh_e
   buh_line "Before you can ${RBYC_CHARGE} ${z_lk_pluml}, the ${RBYC_NAMEPLATE} needs a"
   buh_line "${RBYC_SENTRY} ${RBYC_HALLMARK}. ${RBYC_KLUDGE} the ${RBYC_SENTRY} locally — the same"
-  buh_line "pattern you met in ${RBHO_TRACK_FIRST_CRUCIBLE}: the host builds the"
+  buh_line "pattern you met in ${RBHO0_TRACK_FIRST_CRUCIBLE}: the host builds the"
   buh_line "image and writes the resulting ${RBYC_HALLMARK} into the ${z_lk_pluml}"
   buh_line "${RBYC_NAMEPLATE} automatically. ${RBYC_KLUDGE} refuses on a dirty working tree,"
   buh_line "so commit anything pending first:"

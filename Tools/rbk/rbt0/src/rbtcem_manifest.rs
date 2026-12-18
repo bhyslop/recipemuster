@@ -49,7 +49,10 @@ pub const RBTCEM_FIXTURE_SRJCL: &str = "srjcl";
 pub const RBTCEM_FIXTURE_PLUML: &str = "pluml";
 // Bare fixtures (GCP credentials, no container runtime)
 pub const RBTCEM_FIXTURE_HALLMARK_LIFECYCLE: &str = "hallmark-lifecycle";
-pub const RBTCEM_FIXTURE_BATCH_VOUCH: &str = "batch-vouch";
+pub const RBTCEM_FIXTURE_BATCH_VOUCH: &str = concat!(
+    "batch-",
+    crate::rbtgeb_breviary::rbtgeb_ark_vouch_base!(), //
+);
 pub const RBTCEM_FIXTURE_ACCESS_PROBE: &str = "access-probe";
 // Credential-readiness — the standing-freehold readiness leader of the release
 // ladders: skirmish/dogfight/blockade run it ahead of any cloud spend, and
@@ -193,7 +196,10 @@ pub const RBTCEM_FIXTURE_ONBOARDING_SEQUENCE: &str = "onboarding-sequence";
 // locally and commits each hallmark (so the subsequent tadmor crucible fixture
 // charges against a clean nameplate). Reuses onboarding's kludge helper minus
 // its reliquary-touchmark witness probe — local kludge has no GCP/reliquary dep.
-pub const RBTCEM_FIXTURE_KLUDGE_TADMOR: &str = "kludge-tadmor";
+pub const RBTCEM_FIXTURE_KLUDGE_TADMOR: &str = concat!(
+    crate::rbtgeb_breviary::rbtgeb_ark_kludge_base!(),
+    "-tadmor", //
+);
 // Dogfight cloud-build viability fixture — runs against a standing
 // operator-levied depot, proving the cloud-build → summon → run path yields a
 // runnable artifact with NO crucible charged (the orthogonal axis skirmish

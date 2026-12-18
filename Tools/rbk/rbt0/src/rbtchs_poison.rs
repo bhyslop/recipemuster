@@ -527,7 +527,10 @@ fn rbtchs_rbrv_partial_conjure(dir: &Path) -> rbtcee_Verdict {
         &[RBTCHS_VESSEL_BUSYBOX],
         "RBRV_CONJURE_PLATFORMS",
         RBTGEB_BUSX_ENROLL_DENTIL,
-        "rbrv-partial-conjure",
+        concat!(
+            "rbrv-partial-",
+            crate::rbtgeb_breviary::rbtgeb_ark_conjure_base!(), //
+        ),
     )
 }
 
@@ -539,7 +542,11 @@ fn rbtchs_rbrv_no_annex_image(dir: &Path) -> rbtcee_Verdict {
         &[RBTCHS_VESSEL_PLANTUML],
         "RBRV_ANNEX_IMAGE",
         RBTGEB_BUSX_ENROLL_DENTIL,
-        "rbrv-no-annex-image",
+        concat!(
+            "rbrv-no-",
+            crate::rbtgeb_breviary::rbtgeb_vessel_mode_annex_base!(),
+            "-image", //
+        ),
     )
 }
 
@@ -552,7 +559,11 @@ fn rbtchs_rbrv_annex_image_tag_only(dir: &Path) -> rbtcee_Verdict {
         &[RBTCHS_VESSEL_PLANTUML],
         "RBRV_ANNEX_IMAGE=docker.io/plantuml/plantuml-server:1.2024.7",
         RBTGEB_BUSX_REGIME_DENTIL,
-        "rbrv-annex-image-tag-only",
+        concat!(
+            "rbrv-",
+            crate::rbtgeb_breviary::rbtgeb_vessel_mode_annex_base!(),
+            "-image-tag-only", //
+        ),
     )
 }
 

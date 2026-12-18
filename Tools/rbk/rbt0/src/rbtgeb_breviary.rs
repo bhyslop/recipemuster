@@ -3213,33 +3213,33 @@ pub const RBTGEB_RBGP_DEPOT_INFO_PEDIMENT: &str = rbtgeb_rbgp_depot_info_pedimen
 macro_rules! rbtgeb_rbgp_incuse_pediment { () => { "rbw-rdi" }; }
 pub(crate) use rbtgeb_rbgp_incuse_pediment;
 pub const RBTGEB_RBGP_INCUSE_PEDIMENT: &str = rbtgeb_rbgp_incuse_pediment!();
-macro_rules! rbtgeb_rbho_crash_course_pediment { () => { "rbw-Occ" }; }
-pub(crate) use rbtgeb_rbho_crash_course_pediment;
-pub const RBTGEB_RBHO_CRASH_COURSE_PEDIMENT: &str = rbtgeb_rbho_crash_course_pediment!();
-macro_rules! rbtgeb_rbho_director_airgap_pediment { () => { "rbw-Oda" }; }
-pub(crate) use rbtgeb_rbho_director_airgap_pediment;
-pub const RBTGEB_RBHO_DIRECTOR_AIRGAP_PEDIMENT: &str = rbtgeb_rbho_director_airgap_pediment!();
-macro_rules! rbtgeb_rbho_director_annex_pediment { () => { "rbw-Odb" }; }
-pub(crate) use rbtgeb_rbho_director_annex_pediment;
-pub const RBTGEB_RBHO_DIRECTOR_ANNEX_PEDIMENT: &str = rbtgeb_rbho_director_annex_pediment!();
-macro_rules! rbtgeb_rbho_director_first_build_pediment { () => { "rbw-Odf" }; }
-pub(crate) use rbtgeb_rbho_director_first_build_pediment;
-pub const RBTGEB_RBHO_DIRECTOR_FIRST_BUILD_PEDIMENT: &str = rbtgeb_rbho_director_first_build_pediment!();
-macro_rules! rbtgeb_rbho_director_graft_pediment { () => { "rbw-Odg" }; }
-pub(crate) use rbtgeb_rbho_director_graft_pediment;
-pub const RBTGEB_RBHO_DIRECTOR_GRAFT_PEDIMENT: &str = rbtgeb_rbho_director_graft_pediment!();
-macro_rules! rbtgeb_rbho_first_crucible_pediment { () => { "rbw-Ofc" }; }
-pub(crate) use rbtgeb_rbho_first_crucible_pediment;
-pub const RBTGEB_RBHO_FIRST_CRUCIBLE_PEDIMENT: &str = rbtgeb_rbho_first_crucible_pediment!();
-macro_rules! rbtgeb_rbho_payor_handbook_pediment { () => { "rbw-Op" }; }
-pub(crate) use rbtgeb_rbho_payor_handbook_pediment;
-pub const RBTGEB_RBHO_PAYOR_HANDBOOK_PEDIMENT: &str = rbtgeb_rbho_payor_handbook_pediment!();
-macro_rules! rbtgeb_rbho_start_here_pediment { () => { "rbw-o" }; }
-pub(crate) use rbtgeb_rbho_start_here_pediment;
-pub const RBTGEB_RBHO_START_HERE_PEDIMENT: &str = rbtgeb_rbho_start_here_pediment!();
-macro_rules! rbtgeb_rbho_tadmor_security_pediment { () => { "rbw-Ots" }; }
-pub(crate) use rbtgeb_rbho_tadmor_security_pediment;
-pub const RBTGEB_RBHO_TADMOR_SECURITY_PEDIMENT: &str = rbtgeb_rbho_tadmor_security_pediment!();
+macro_rules! rbtgeb_rbhocc_crash_course_pediment { () => { "rbw-Occ" }; }
+pub(crate) use rbtgeb_rbhocc_crash_course_pediment;
+pub const RBTGEB_RBHOCC_CRASH_COURSE_PEDIMENT: &str = rbtgeb_rbhocc_crash_course_pediment!();
+macro_rules! rbtgeb_rbhoda_director_airgap_pediment { () => { "rbw-Oda" }; }
+pub(crate) use rbtgeb_rbhoda_director_airgap_pediment;
+pub const RBTGEB_RBHODA_DIRECTOR_AIRGAP_PEDIMENT: &str = rbtgeb_rbhoda_director_airgap_pediment!();
+macro_rules! rbtgeb_rbhodb_director_annex_pediment { () => { "rbw-Odb" }; }
+pub(crate) use rbtgeb_rbhodb_director_annex_pediment;
+pub const RBTGEB_RBHODB_DIRECTOR_ANNEX_PEDIMENT: &str = rbtgeb_rbhodb_director_annex_pediment!();
+macro_rules! rbtgeb_rbhodf_director_first_build_pediment { () => { "rbw-Odf" }; }
+pub(crate) use rbtgeb_rbhodf_director_first_build_pediment;
+pub const RBTGEB_RBHODF_DIRECTOR_FIRST_BUILD_PEDIMENT: &str = rbtgeb_rbhodf_director_first_build_pediment!();
+macro_rules! rbtgeb_rbhodg_director_graft_pediment { () => { "rbw-Odg" }; }
+pub(crate) use rbtgeb_rbhodg_director_graft_pediment;
+pub const RBTGEB_RBHODG_DIRECTOR_GRAFT_PEDIMENT: &str = rbtgeb_rbhodg_director_graft_pediment!();
+macro_rules! rbtgeb_rbhofc_first_crucible_pediment { () => { "rbw-Ofc" }; }
+pub(crate) use rbtgeb_rbhofc_first_crucible_pediment;
+pub const RBTGEB_RBHOFC_FIRST_CRUCIBLE_PEDIMENT: &str = rbtgeb_rbhofc_first_crucible_pediment!();
+macro_rules! rbtgeb_rbhopw_payor_handbook_pediment { () => { "rbw-Op" }; }
+pub(crate) use rbtgeb_rbhopw_payor_handbook_pediment;
+pub const RBTGEB_RBHOPW_PAYOR_HANDBOOK_PEDIMENT: &str = rbtgeb_rbhopw_payor_handbook_pediment!();
+macro_rules! rbtgeb_rbhosh_start_here_pediment { () => { "rbw-o" }; }
+pub(crate) use rbtgeb_rbhosh_start_here_pediment;
+pub const RBTGEB_RBHOSH_START_HERE_PEDIMENT: &str = rbtgeb_rbhosh_start_here_pediment!();
+macro_rules! rbtgeb_rbhots_tadmor_security_pediment { () => { "rbw-Ots" }; }
+pub(crate) use rbtgeb_rbhots_tadmor_security_pediment;
+pub const RBTGEB_RBHOTS_TADMOR_SECURITY_PEDIMENT: &str = rbtgeb_rbhots_tadmor_security_pediment!();
 macro_rules! rbtgeb_rbhpf_federation_entra_pediment { () => { "rbw-gPF" }; }
 pub(crate) use rbtgeb_rbhpf_federation_entra_pediment;
 pub const RBTGEB_RBHPF_FEDERATION_ENTRA_PEDIMENT: &str = rbtgeb_rbhpf_federation_entra_pediment!();

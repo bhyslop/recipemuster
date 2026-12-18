@@ -24,10 +24,10 @@ set -euo pipefail
 test -z "${ZRBHODF_SOURCED:-}" || return 0
 ZRBHODF_SOURCED=1
 
-rbho_director_first_build() {
-  zrbho_sentinel
+rbhodf_director_first_build() {
+  zrbho0_sentinel
 
-  buc_doc_brief "${RBHO_TRACK_FIRST_BUILD} — conclave, conjure, tour, summon, abjure"
+  buc_doc_brief "${RBHO0_TRACK_FIRST_BUILD} — conclave, conjure, tour, summon, abjure"
   buc_doc_shown || return 0
 
   local -r z_vessel="rbev_sentry_deb_tether"
@@ -47,13 +47,13 @@ rbho_director_first_build() {
     local z_region=""
     if test -f "${RBCC_rbrd_file}"; then
       local z_cloud_prefix_status=0
-      z_cloud_prefix=$(zrbho_po_extract_capture "${RBCC_rbrd_file}" "RBRD_CLOUD_PREFIX") || z_cloud_prefix_status=$?
+      z_cloud_prefix=$(zrbho0_po_extract_capture "${RBCC_rbrd_file}" "RBRD_CLOUD_PREFIX") || z_cloud_prefix_status=$?
       test "${z_cloud_prefix_status}" -eq 0 || z_cloud_prefix=""
       local z_depot_moniker_status=0
-      z_depot_moniker=$(zrbho_po_extract_capture "${RBCC_rbrd_file}" "RBRD_DEPOT_MONIKER") || z_depot_moniker_status=$?
+      z_depot_moniker=$(zrbho0_po_extract_capture "${RBCC_rbrd_file}" "RBRD_DEPOT_MONIKER") || z_depot_moniker_status=$?
       test "${z_depot_moniker_status}" -eq 0 || z_depot_moniker=""
       local z_region_status=0
-      z_region=$(zrbho_po_extract_capture "${RBCC_rbrd_file}" "RBRD_GCP_REGION") || z_region_status=$?
+      z_region=$(zrbho0_po_extract_capture "${RBCC_rbrd_file}" "RBRD_GCP_REGION") || z_region_status=$?
       test "${z_region_status}" -eq 0 || z_region=""
     fi
     if test -n "${z_region}" && test -n "${z_cloud_prefix}" && test -n "${z_depot_moniker}"; then
@@ -61,8 +61,8 @@ rbho_director_first_build() {
       local -r z_project_id="${z_cloud_prefix}${RBGC_depot_project_infix}${z_depot_moniker}"
       local -r z_gar_repository="${z_cloud_prefix}${z_depot_moniker}-gar"
       local -r z_gar_prefix="${z_region}${RBGC_GAR_HOST_SUFFIX}/${z_project_id}/${z_gar_repository}/${RBGC_GAR_CATEGORY_HALLMARKS}/"
-      local -r z_df_out="${ZRBHO_DOCKER_IMAGES_PREFIX}5_repotag.txt"
-      local -r z_df_err="${ZRBHO_DOCKER_STDERR_PREFIX}7_repotag.txt"
+      local -r z_df_out="${ZRBHO0_DOCKER_IMAGES_PREFIX}5_repotag.txt"
+      local -r z_df_err="${ZRBHO0_DOCKER_STDERR_PREFIX}7_repotag.txt"
       if docker images --format "{{.Repository}}:{{.Tag}}" \
            > "${z_df_out}" 2>"${z_df_err}"; then
         local z_line=""
@@ -77,7 +77,7 @@ rbho_director_first_build() {
 
   buym_link_yawp "${RBYC_DOCS_BASE}/${RBCG_RBSGA_VESSEL_PROSOPON_PAGE}" "${RBCG_RBSGA_VESSEL_PROSOPON_FRAGMENT}" "${z_vessel}"; local -r z_lk_vessel_name="${z_buym_yelp}"
 
-  buh_section "${RBHO_TRACK_FIRST_BUILD}"
+  buh_section "${RBHO0_TRACK_FIRST_BUILD}"
   buh_e
   buh_line "This track walks you through the complete ${RBYC_CONJURE} lifecycle:"
   buh_line "provision the builder toolchain, ${RBYC_ORDAIN} your first ${RBYC_VESSEL} via"
