@@ -116,9 +116,11 @@ zrbfh_furnish() {
   zrbcc_kindle
 
   zrbrr_kindle
-  zrbrd_kindle
   zrbrr_enforce
-  zrbrd_enforce
+  # The depot is loaded and not enforced: a check reads the Dockerfile it is
+  # given or the vessel directory, never a depot value. RBRD stays kindled:
+  # enrolled, locked, inert strings, which zrbdc_kindle composes its names from.
+  zrbrd_kindle
   zrbdc_kindle
 
   zrbgc_kindle

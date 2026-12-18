@@ -225,10 +225,10 @@ rbho_crash_course() {
   buh_line "   p  ${RBYC_RBRP}  ${z_rp_r}    ${z_rp_v}"
   buh_line "   o  ${RBYC_RBRO}  ${z_ro_r}    ${z_ro_v}"
   buh_e
-  buh_line "On a clone no ${RBYC_PAYOR} has set up, the d, p and o"
-  buh_line "${RBYC_TABTARGETS} refuse, each naming the first blank field it meets:"
-  buh_line "the ${RBYC_PAYOR} track fills them. The o ${RBYC_TABTARGETS} read"
-  buh_line "${RBYC_RBRD} before their own file, so they name a depot field first."
+  buh_line "On a clone no ${RBYC_PAYOR} has set up, the d and p ${RBYC_TABTARGETS}"
+  buh_line "refuse, each naming the first blank field it meets, and the o"
+  buh_line "${RBYC_TABTARGETS} refuse naming the ${RBYC_PAYOR}'s credential file,"
+  buh_line "not yet written: the ${RBYC_PAYOR} track fills the fields and writes the file."
   buh_e
   buh_line "These take a target name after the command, a vessel or a nameplate:"
   buh_e
