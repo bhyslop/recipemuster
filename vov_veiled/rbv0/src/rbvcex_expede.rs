@@ -821,7 +821,7 @@ pub fn rbvcex_cut(
     }
     let sterilize = rbvcep_repo::rbvcep_as_str(&sterilize);
     let scratch = rbvcep_repo::rbvcep_as_str(&scratch_dir);
-    let buk_dir = rbvcep_repo::rbvcep_as_str(&clone_dir.join(RBVCEX_BUK_SUBDIR));
+    let utilities_dir = rbvcep_repo::rbvcep_as_str(&clone_dir.join(RBVCEX_BUK_SUBDIR));
     let burc = rbvcep_repo::rbvcep_as_str(&clone_dir.join(RBVCEX_BURC_PATH));
     let moorings = std::path::Path::new(RBVCEX_BURC_PATH)
         .parent()
@@ -836,7 +836,7 @@ pub fn rbvcex_cut(
     let mut burd = String::new();
     for (name, value) in [
         ("BURD_TEMP_DIR", scratch.as_str()),
-        ("BURD_BUK_DIR", buk_dir.as_str()),
+        ("BURD_BUK_DIR", utilities_dir.as_str()),
         ("BURD_TABTARGET_DIR", RBVCCD_TT_SUBDIR),
         ("BURD_REGIME_FILE", burc.as_str()),
         ("BURD_MOORINGS_DIR", moorings),
@@ -866,7 +866,7 @@ pub fn rbvcex_cut(
         "bash",
         &[&sterilize],
         top,
-        &[("BURD_BURD_FILE", &burd_file), ("BURD_BUK_DIR", &buk_dir)],
+        &[("BURD_BURD_FILE", &burd_file), ("BURD_BUK_DIR", &utilities_dir)],
     );
     if code != 0 {
         crate::rbvcel_fatal!(
