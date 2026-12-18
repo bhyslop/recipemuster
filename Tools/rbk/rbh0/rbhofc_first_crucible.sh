@@ -27,8 +27,8 @@ ZRBHOFC_SOURCED=1
 # Explorer-intimate top/tail; mechanical middle delegates to
 # rbhoct_crucible_trunk + rbhocq_crucible_quench.
 
-rbho_first_crucible() {
-  zrbho_sentinel
+rbhofc_first_crucible() {
+  zrbho0_sentinel
 
   buc_doc_brief "Start a Crucible using local builds — kludge, charge, SSH, verify containment"
   buc_doc_shown || return 0

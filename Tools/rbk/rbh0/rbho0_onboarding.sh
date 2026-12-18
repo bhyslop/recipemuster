@@ -21,8 +21,8 @@
 
 set -euo pipefail
 
-test -z "${ZRBHO_SOURCED:-}" || buc_die_now "Module rbho multiply sourced - check sourcing hierarchy"
-ZRBHO_SOURCED=1
+test -z "${ZRBHO0_SOURCED:-}" || buc_die_now "Module rbho multiply sourced - check sourcing hierarchy"
+ZRBHO0_SOURCED=1
 
 # The vessel-mode words this module prints, from rb's generated constants. The
 # sourced file carries its own inclusion guard, so a sibling sourcing it costs
@@ -33,40 +33,40 @@ source "${BASH_SOURCE[0]%/*}/../rbc0/rbcg_breviary.sh" || buc_die_now "Failed to
 # filesystem directly and render via buh_*). The kindle exists to assert
 # the dependency ordering is correct at furnish time.
 
-zrbho_kindle() {
-  test -z "${ZRBHO_KINDLED:-}" || buc_die_now "Module rbho already kindled"
+zrbho0_kindle() {
+  test -z "${ZRBHO0_KINDLED:-}" || buc_die_now "Module rbho already kindled"
   zrbgc_sentinel
   zbuz_sentinel
   zrbz_sentinel
 
   # stderr-capture prefixes for docker probes — discriminator appended at use site.
   # BURD_TEMP_DIR is dispatcher-provided (rbho is thin furnish — does not kindle burd).
-  readonly ZRBHO_DOCKER_IMAGES_PREFIX="${BURD_TEMP_DIR}/zrbho_docker_images_"
-  readonly ZRBHO_DOCKER_PS_PREFIX="${BURD_TEMP_DIR}/zrbho_docker_ps_"
-  readonly ZRBHO_DOCKER_STDERR_PREFIX="${BURD_TEMP_DIR}/zrbho_docker_stderr_"
+  readonly ZRBHO0_DOCKER_IMAGES_PREFIX="${BURD_TEMP_DIR}/zrbho_docker_images_"
+  readonly ZRBHO0_DOCKER_PS_PREFIX="${BURD_TEMP_DIR}/zrbho_docker_ps_"
+  readonly ZRBHO0_DOCKER_STDERR_PREFIX="${BURD_TEMP_DIR}/zrbho_docker_stderr_"
 
   # Handbook track display names — plain strings, not linked-term yelps.
   # Used where tracks cross-reference each other and in the start-here menu.
-  readonly RBHO_TRACK_CRASH_COURSE="Crash Course"
-  readonly RBHO_TRACK_FIRST_CRUCIBLE="Your First Crucible"
-  readonly RBHO_TRACK_TADMOR="Tadmor Security"
-  readonly RBHO_TRACK_FIRST_BUILD="Your First Cloud Build"
-  readonly RBHO_TRACK_AIRGAP="Airgap Cloud Build"
-  readonly RBHO_TRACK_ANNEX="${RBCG_VESSEL_MODE_ANNEX_BASE_LETTRINE} Cloud Build"
-  readonly RBHO_TRACK_GRAFT="${RBCG_ARK_GRAFT_BASE_LETTRINE} Cloud Build"
+  readonly RBHO0_TRACK_CRASH_COURSE="Crash Course"
+  readonly RBHO0_TRACK_FIRST_CRUCIBLE="Your First Crucible"
+  readonly RBHO0_TRACK_TADMOR="Tadmor Security"
+  readonly RBHO0_TRACK_FIRST_BUILD="Your First Cloud Build"
+  readonly RBHO0_TRACK_AIRGAP="Airgap Cloud Build"
+  readonly RBHO0_TRACK_ANNEX="${RBCG_VESSEL_MODE_ANNEX_BASE_LETTRINE} Cloud Build"
+  readonly RBHO0_TRACK_GRAFT="${RBCG_ARK_GRAFT_BASE_LETTRINE} Cloud Build"
 
-  readonly ZRBHO_KINDLED=1
+  readonly ZRBHO0_KINDLED=1
 }
 
-zrbho_sentinel() {
-  test "${ZRBHO_KINDLED:-}" = "1" || buc_die_now "Module rbho not kindled - call zrbho_kindle first"
+zrbho0_sentinel() {
+  test "${ZRBHO0_KINDLED:-}" = "1" || buc_die_now "Module rbho not kindled - call zrbho0_kindle first"
 }
 
 # Probe utilities — no sentinels, all work pre-kindle. Filesystem probes
 # for onboarding status; callers declare caller-scope variables locally.
 
-zrbho_po_status() {
-  zrbho_sentinel
+zrbho0_po_status() {
+  zrbho0_sentinel
 
   local -r z_flag="${1:-}"
   local -r z_text="${2:-}"
@@ -78,8 +78,8 @@ zrbho_po_status() {
 }
 
 # Extract a KEY=VALUE from a file; stdout empty if missing.  No sourcing.
-zrbho_po_extract_capture() {
-  zrbho_sentinel
+zrbho0_po_extract_capture() {
+  zrbho0_sentinel
 
   local -r z_file="${1:-}"
   local -r z_key="${2:-}"

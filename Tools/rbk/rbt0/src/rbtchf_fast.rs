@@ -1195,7 +1195,7 @@ fn rbtchf_rv_rbrv_all_vessels(dir: &Path) -> rbtcee_Verdict {
     // Discover vessels: source rbrr.env to get RBRR_VESSEL_DIR, scan it
     let rbk = root.join(RBTCHF_RBK_ROOT);
     let tinder = rbtchf_tinder_sources(&root);
-    let rbk_p = rbtcep_native_to_posix(&rbk);
+    let posix_root = rbtcep_native_to_posix(&rbk);
     let script = format!(
         "set -euo pipefail\n\
          {}\
@@ -1210,11 +1210,11 @@ fn rbtchf_rv_rbrv_all_vessels(dir: &Path) -> rbtcee_Verdict {
          zrbrr_kindle\nzrbrd_kindle\nzrbrr_enforce\nzrbrd_enforce\nzrbdc_kindle\n\
          echo \"${{RBRR_VESSEL_DIR}}\"",
         tinder,
-        rbk_p,
-        rbk_p,
-        rbk_p,
-        rbk_p,
-        rbk_p,
+        posix_root,
+        posix_root,
+        posix_root,
+        posix_root,
+        posix_root,
         moorings = crate::rbtgec_consts::RBTGEC_MOORINGS_DIR, //
     );
 
@@ -1282,8 +1282,8 @@ fn rbtchf_rv_rbrn_all_nameplates(dir: &Path) -> rbtcee_Verdict {
     };
 
     // Discover nameplates by listing rbmm_moorings/*/rbrn.env
-    let rbk_dir = root.join(crate::rbtgec_consts::RBTGEC_MOORINGS_DIR);
-    let entries = match std::fs::read_dir(&rbk_dir) {
+    let moorings_dir = root.join(crate::rbtgec_consts::RBTGEC_MOORINGS_DIR);
+    let entries = match std::fs::read_dir(&moorings_dir) {
         Ok(e) => e,
         Err(e) => {
             return rbtcee_Verdict::Fail(format!(
@@ -1392,8 +1392,8 @@ fn rbtchf_rs_rbrn(dir: &Path) -> rbtcee_Verdict {
     };
 
     // Discover nameplates by listing rbmm_moorings/*/rbrn.env
-    let rbk_dir = root.join(crate::rbtgec_consts::RBTGEC_MOORINGS_DIR);
-    let entries = match std::fs::read_dir(&rbk_dir) {
+    let moorings_dir = root.join(crate::rbtgec_consts::RBTGEC_MOORINGS_DIR);
+    let entries = match std::fs::read_dir(&moorings_dir) {
         Ok(e) => e,
         Err(e) => {
             return rbtcee_Verdict::Fail(format!(
@@ -1467,7 +1467,7 @@ fn rbtchf_rs_rbrr_nonempty_prefix(dir: &Path) -> rbtcee_Verdict {
     let rbk = root.join(RBTCHF_RBK_ROOT);
 
     let tinder = rbtchf_tinder_sources(&root);
-    let rbk_p = rbtcep_native_to_posix(&rbk);
+    let posix_root = rbtcep_native_to_posix(&rbk);
     let script = format!(
         "set -euo pipefail\n\
          {}\
@@ -1485,11 +1485,11 @@ fn rbtchf_rs_rbrr_nonempty_prefix(dir: &Path) -> rbtcee_Verdict {
          echo \"hallmarks_root=${{RBGL_HALLMARKS_ROOT}}\"\n\
          echo \"runtime_prefix=${{{runtime_var}}}\"",
         tinder,
-        rbk_p,
-        rbk_p,
-        rbk_p,
-        rbk_p,
-        rbk_p,
+        posix_root,
+        posix_root,
+        posix_root,
+        posix_root,
+        posix_root,
         cloud_var = RBTCHF_VAR_RBRD_CLOUD_PREFIX,
         runtime_var = RBTCHF_VAR_RBRR_RUNTIME_PREFIX,
         moorings = crate::rbtgec_consts::RBTGEC_MOORINGS_DIR, //
@@ -1543,7 +1543,7 @@ fn rbtchf_rs_rbrv(dir: &Path) -> rbtcee_Verdict {
     let rbk = root.join(RBTCHF_RBK_ROOT);
 
     let tinder = rbtchf_tinder_sources(&root);
-    let rbk_p = rbtcep_native_to_posix(&rbk);
+    let posix_root = rbtcep_native_to_posix(&rbk);
     let script = format!(
         "set -euo pipefail\n\
          {}\
@@ -1558,11 +1558,11 @@ fn rbtchf_rs_rbrv(dir: &Path) -> rbtcee_Verdict {
          zrbrr_kindle\nzrbrd_kindle\nzrbrr_enforce\nzrbrd_enforce\nzrbdc_kindle\n\
          echo \"${{RBRR_VESSEL_DIR}}\"",
         tinder,
-        rbk_p,
-        rbk_p,
-        rbk_p,
-        rbk_p,
-        rbk_p,
+        posix_root,
+        posix_root,
+        posix_root,
+        posix_root,
+        posix_root,
         moorings = crate::rbtgec_consts::RBTGEC_MOORINGS_DIR, //
     );
 
@@ -1938,7 +1938,7 @@ fn rbtchf_dh_all_vessels_pass(dir: &Path) -> rbtcee_Verdict {
     // for derived-path resolution).
     let rbk = root.join(RBTCHF_RBK_ROOT);
     let tinder = rbtchf_tinder_sources(&root);
-    let rbk_p = rbtcep_native_to_posix(&rbk);
+    let posix_root = rbtcep_native_to_posix(&rbk);
     let resolve_script = format!(
         "set -euo pipefail\n\
          {}\
@@ -1953,11 +1953,11 @@ fn rbtchf_dh_all_vessels_pass(dir: &Path) -> rbtcee_Verdict {
          zrbrr_kindle\nzrbrd_kindle\nzrbrr_enforce\nzrbrd_enforce\nzrbdc_kindle\n\
          printf '%s' \"${{RBRR_VESSEL_DIR}}\"",
         tinder,
-        rbk_p,
-        rbk_p,
-        rbk_p,
-        rbk_p,
-        rbk_p,
+        posix_root,
+        posix_root,
+        posix_root,
+        posix_root,
+        posix_root,
         moorings = crate::rbtgec_consts::RBTGEC_MOORINGS_DIR, //
     );
     let vessel_dir = match rbtchf_run_bash(&root, &resolve_script, dir, "resolve-vessel-dir") {
@@ -2196,7 +2196,7 @@ fn rbtchf_rt_lapse_advisory(dir: &Path) -> rbtcee_Verdict {
     let bubc_p = rbtcep_native_to_posix(&root.join(RBTCHF_BUBC_CONSTANTS));
     let buv_p = rbtcep_native_to_posix(&root.join(RBTCHF_BUV_VALIDATION));
     let burd_p = rbtcep_native_to_posix(&root.join(RBTCHF_BURD_REGIME));
-    let rbk_p = rbtcep_native_to_posix(&root.join(RBTCHF_RBK_ROOT));
+    let posix_root = rbtcep_native_to_posix(&root.join(RBTCHF_RBK_ROOT));
 
     let script = format!(
         "set -euo pipefail\n\
@@ -2207,17 +2207,17 @@ fn rbtchf_rt_lapse_advisory(dir: &Path) -> rbtcee_Verdict {
          source '{bubc_p}'\n\
          source '{buv_p}'\n\
          source '{burd_p}'\n\
-         source '{rbk_p}/rbr0/rbrr_regime.sh'\n\
-         source '{rbk_p}/rbr0/rbrd_regime.sh'\n\
-         source '{rbk_p}/rbr0/rbrf_regime.sh'\n\
-         source '{rbk_p}/rbr0/rbrw_regime.sh'\n\
-         source '{rbk_p}/rbc0/rbcc_constants.sh'\n\
-         source '{rbk_p}/rbg0/rbgc_constants.sh'\n\
-         source '{rbk_p}/rbd0/rbdc_derived.sh'\n\
-         source '{rbk_p}/rbg0/rbgo_oauth.sh'\n\
-         source '{rbk_p}/rbu0/rbuh_http.sh'\n\
-         source '{rbk_p}/rba0/rbau_auth.sh'\n\
-         source '{rbk_p}/rbf0/rbfcb_host.sh'\n\
+         source '{posix_root}/rbr0/rbrr_regime.sh'\n\
+         source '{posix_root}/rbr0/rbrd_regime.sh'\n\
+         source '{posix_root}/rbr0/rbrf_regime.sh'\n\
+         source '{posix_root}/rbr0/rbrw_regime.sh'\n\
+         source '{posix_root}/rbc0/rbcc_constants.sh'\n\
+         source '{posix_root}/rbg0/rbgc_constants.sh'\n\
+         source '{posix_root}/rbd0/rbdc_derived.sh'\n\
+         source '{posix_root}/rbg0/rbgo_oauth.sh'\n\
+         source '{posix_root}/rbu0/rbuh_http.sh'\n\
+         source '{posix_root}/rba0/rbau_auth.sh'\n\
+         source '{posix_root}/rbf0/rbfcb_host.sh'\n\
          zbuv_kindle\n\
          zburd_kindle\n\
          source \"${{PWD}}/{moorings}/rbrr.env\"\n\
@@ -2283,9 +2283,9 @@ fn rbtchf_rt_don_recovery(dir: &Path) -> rbtcee_Verdict {
         Err(e) => return rbtcee_Verdict::Fail(e.to_string()),
     };
     let dir_p = rbtcep_native_to_posix(dir);
-    let rbk_p = rbtcep_native_to_posix(&root.join(RBTCHF_RBK_ROOT));
+    let posix_root = rbtcep_native_to_posix(&root.join(RBTCHF_RBK_ROOT));
     let script = format!(
-        "set -euo pipefail\nmock_root='{dir_p}'\nmock_rbk='{rbk_p}'\n\
+        "set -euo pipefail\nmock_root='{dir_p}'\nmock_rbk='{posix_root}'\n\
          mock_retry_in='{retry_in}'\nmock_retry_budget='{retry_budget}'\n",
         retry_in = RBTCHF_RT_DON_RETRY_IN,
         retry_budget = RBTCHF_RT_DON_RETRY_BUDGET, //
@@ -2491,7 +2491,7 @@ fn rbtchf_rt_don_refusal_words(dir: &Path) -> rbtcee_Verdict {
     let bubc_p = rbtcep_native_to_posix(&root.join(RBTCHF_BUBC_CONSTANTS));
     let buv_p = rbtcep_native_to_posix(&root.join(RBTCHF_BUV_VALIDATION));
     let burd_p = rbtcep_native_to_posix(&root.join(RBTCHF_BURD_REGIME));
-    let rbk_p = rbtcep_native_to_posix(&root.join(RBTCHF_RBK_ROOT));
+    let posix_root = rbtcep_native_to_posix(&root.join(RBTCHF_RBK_ROOT));
     let transcript = format!(
         "{}/{}",
         dir_p,
@@ -2551,16 +2551,16 @@ fn rbtchf_rt_don_refusal_words(dir: &Path) -> rbtcee_Verdict {
              source '{bubc_p}'\n\
              source '{buv_p}'\n\
              source '{burd_p}'\n\
-             source '{rbk_p}/rbr0/rbrr_regime.sh'\n\
-             source '{rbk_p}/rbr0/rbrd_regime.sh'\n\
-             source '{rbk_p}/rbr0/rbrf_regime.sh'\n\
-             source '{rbk_p}/rbr0/rbrw_regime.sh'\n\
-             source '{rbk_p}/rbc0/rbcc_constants.sh'\n\
-             source '{rbk_p}/rbg0/rbgc_constants.sh'\n\
-             source '{rbk_p}/rbd0/rbdc_derived.sh'\n\
-             source '{rbk_p}/rbg0/rbgo_oauth.sh'\n\
-             source '{rbk_p}/rbu0/rbuh_http.sh'\n\
-             source '{rbk_p}/rba0/rbau_auth.sh'\n\
+             source '{posix_root}/rbr0/rbrr_regime.sh'\n\
+             source '{posix_root}/rbr0/rbrd_regime.sh'\n\
+             source '{posix_root}/rbr0/rbrf_regime.sh'\n\
+             source '{posix_root}/rbr0/rbrw_regime.sh'\n\
+             source '{posix_root}/rbc0/rbcc_constants.sh'\n\
+             source '{posix_root}/rbg0/rbgc_constants.sh'\n\
+             source '{posix_root}/rbd0/rbdc_derived.sh'\n\
+             source '{posix_root}/rbg0/rbgo_oauth.sh'\n\
+             source '{posix_root}/rbu0/rbuh_http.sh'\n\
+             source '{posix_root}/rba0/rbau_auth.sh'\n\
              zbuv_kindle\n\
              zburd_kindle\n\
              source \"${{PWD}}/{moorings}/rbrr.env\"\n\
@@ -2668,7 +2668,7 @@ fn rbtchf_rt_vacant_reliquary_refusal(dir: &Path) -> rbtcee_Verdict {
     let buv_p = rbtcep_native_to_posix(&root.join(RBTCHF_BUV_VALIDATION));
     let burd_p = rbtcep_native_to_posix(&root.join(RBTCHF_BURD_REGIME));
     let buz_p = rbtcep_native_to_posix(&root.join(RBTCHF_BUZ_ZIPPER));
-    let rbk_p = rbtcep_native_to_posix(&root.join(RBTCHF_RBK_ROOT));
+    let posix_root = rbtcep_native_to_posix(&root.join(RBTCHF_RBK_ROOT));
 
     let script = format!(
         "set -euo pipefail\n\
@@ -2681,15 +2681,15 @@ fn rbtchf_rt_vacant_reliquary_refusal(dir: &Path) -> rbtcee_Verdict {
          source '{bubc_p}'\n\
          source '{buv_p}'\n\
          source '{burd_p}'\n\
-         source '{rbk_p}/rbc0/rbcc_constants.sh'\n\
-         source '{rbk_p}/rbg0/rbgc_constants.sh'\n\
-         source '{rbk_p}/rbg0/rbgd_depot.sh'\n\
-         source '{rbk_p}/rbr0/rbrr_regime.sh'\n\
-         source '{rbk_p}/rbr0/rbrd_regime.sh'\n\
-         source '{rbk_p}/rbd0/rbdc_derived.sh'\n\
-         source '{rbk_p}/rbf0/rbfc0_core.sh'\n\
+         source '{posix_root}/rbc0/rbcc_constants.sh'\n\
+         source '{posix_root}/rbg0/rbgc_constants.sh'\n\
+         source '{posix_root}/rbg0/rbgd_depot.sh'\n\
+         source '{posix_root}/rbr0/rbrr_regime.sh'\n\
+         source '{posix_root}/rbr0/rbrd_regime.sh'\n\
+         source '{posix_root}/rbd0/rbdc_derived.sh'\n\
+         source '{posix_root}/rbf0/rbfc0_core.sh'\n\
          source '{buz_p}'\n\
-         source '{rbk_p}/rbz0/rbz_zipper.sh'\n\
+         source '{posix_root}/rbz0/rbz_zipper.sh'\n\
          zbuv_kindle\n\
          zburd_kindle\n\
          source \"${{PWD}}/{moorings}/rbrr.env\"\n\
@@ -2856,7 +2856,7 @@ fn rbtchf_bx_builder_named(dir: &Path) -> rbtcee_Verdict {
     let bubc_p = rbtcep_native_to_posix(&root.join(RBTCHF_BUBC_CONSTANTS));
     let buv_p = rbtcep_native_to_posix(&root.join(RBTCHF_BUV_VALIDATION));
     let burd_p = rbtcep_native_to_posix(&root.join(RBTCHF_BURD_REGIME));
-    let rbk_p = rbtcep_native_to_posix(&root.join(RBTCHF_RBK_ROOT));
+    let posix_root = rbtcep_native_to_posix(&root.join(RBTCHF_RBK_ROOT));
 
     let script = format!(
         "set -euo pipefail\n\
@@ -2869,14 +2869,14 @@ fn rbtchf_bx_builder_named(dir: &Path) -> rbtcee_Verdict {
          source '{bubc_p}'\n\
          source '{buv_p}'\n\
          source '{burd_p}'\n\
-         source '{rbk_p}/rbc0/rbcc_constants.sh'\n\
-         source '{rbk_p}/rbg0/rbgc_constants.sh'\n\
-         source '{rbk_p}/rbg0/rbgl_layout.sh'\n\
-         source '{rbk_p}/rbg0/rbgd_depot.sh'\n\
-         source '{rbk_p}/rbr0/rbrr_regime.sh'\n\
-         source '{rbk_p}/rbr0/rbrd_regime.sh'\n\
-         source '{rbk_p}/rbd0/rbdc_derived.sh'\n\
-         source '{rbk_p}/rbf0/rbfd0_director.sh'\n\
+         source '{posix_root}/rbc0/rbcc_constants.sh'\n\
+         source '{posix_root}/rbg0/rbgc_constants.sh'\n\
+         source '{posix_root}/rbg0/rbgl_layout.sh'\n\
+         source '{posix_root}/rbg0/rbgd_depot.sh'\n\
+         source '{posix_root}/rbr0/rbrr_regime.sh'\n\
+         source '{posix_root}/rbr0/rbrd_regime.sh'\n\
+         source '{posix_root}/rbd0/rbdc_derived.sh'\n\
+         source '{posix_root}/rbf0/rbfd0_director.sh'\n\
          zbuv_kindle\n\
          zburd_kindle\n\
          source \"${{PWD}}/{moorings}/rbrr.env\"\n\
@@ -2984,7 +2984,7 @@ fn rbtchf_ab_script(root: &Path, dir: &Path, arm: &str) -> String {
     let buv_p = rbtcep_native_to_posix(&root.join(RBTCHF_BUV_VALIDATION));
     let burd_p = rbtcep_native_to_posix(&root.join(RBTCHF_BURD_REGIME));
     let buz_p = rbtcep_native_to_posix(&root.join(RBTCHF_BUZ_ZIPPER));
-    let rbk_p = rbtcep_native_to_posix(&root.join(RBTCHF_RBK_ROOT));
+    let posix_root = rbtcep_native_to_posix(&root.join(RBTCHF_RBK_ROOT));
     format!(
         "set -euo pipefail\n\
          BURD_TEMP_DIR='{dir_p}'\n\
@@ -2996,16 +2996,16 @@ fn rbtchf_ab_script(root: &Path, dir: &Path, arm: &str) -> String {
          source '{bubc_p}'\n\
          source '{buv_p}'\n\
          source '{burd_p}'\n\
-         source '{rbk_p}/rbc0/rbcc_constants.sh'\n\
-         source '{rbk_p}/rbg0/rbgc_constants.sh'\n\
-         source '{rbk_p}/rbg0/rbgl_layout.sh'\n\
-         source '{rbk_p}/rbg0/rbgd_depot.sh'\n\
-         source '{rbk_p}/rbr0/rbrr_regime.sh'\n\
-         source '{rbk_p}/rbr0/rbrd_regime.sh'\n\
-         source '{rbk_p}/rbd0/rbdc_derived.sh'\n\
-         source '{rbk_p}/rbf0/rbfc0_core.sh'\n\
+         source '{posix_root}/rbc0/rbcc_constants.sh'\n\
+         source '{posix_root}/rbg0/rbgc_constants.sh'\n\
+         source '{posix_root}/rbg0/rbgl_layout.sh'\n\
+         source '{posix_root}/rbg0/rbgd_depot.sh'\n\
+         source '{posix_root}/rbr0/rbrr_regime.sh'\n\
+         source '{posix_root}/rbr0/rbrd_regime.sh'\n\
+         source '{posix_root}/rbd0/rbdc_derived.sh'\n\
+         source '{posix_root}/rbf0/rbfc0_core.sh'\n\
          source '{buz_p}'\n\
-         source '{rbk_p}/rbz0/rbz_zipper.sh'\n\
+         source '{posix_root}/rbz0/rbz_zipper.sh'\n\
          zbuv_kindle\n\
          zburd_kindle\n\
          source \"${{PWD}}/{moorings}/rbrr.env\"\n\
@@ -3196,7 +3196,7 @@ fn rbtchf_gm_run(
     let bubc_p = rbtcep_native_to_posix(&root.join(RBTCHF_BUBC_CONSTANTS));
     let buv_p = rbtcep_native_to_posix(&root.join(RBTCHF_BUV_VALIDATION));
     let burd_p = rbtcep_native_to_posix(&root.join(RBTCHF_BURD_REGIME));
-    let rbk_p = rbtcep_native_to_posix(&root.join(RBTCHF_RBK_ROOT));
+    let posix_root = rbtcep_native_to_posix(&root.join(RBTCHF_RBK_ROOT));
 
     let script = format!(
         "set -euo pipefail\n\
@@ -3208,13 +3208,13 @@ fn rbtchf_gm_run(
          source '{bubc_p}'\n\
          source '{buv_p}'\n\
          source '{burd_p}'\n\
-         source '{rbk_p}/rbc0/rbcc_constants.sh'\n\
-         source '{rbk_p}/rbg0/rbgc_constants.sh'\n\
-         source '{rbk_p}/rbg0/rbgd_depot.sh'\n\
-         source '{rbk_p}/rbr0/rbrr_regime.sh'\n\
-         source '{rbk_p}/rbr0/rbrd_regime.sh'\n\
-         source '{rbk_p}/rbd0/rbdc_derived.sh'\n\
-         source '{rbk_p}/rbf0/rbfc0_core.sh'\n\
+         source '{posix_root}/rbc0/rbcc_constants.sh'\n\
+         source '{posix_root}/rbg0/rbgc_constants.sh'\n\
+         source '{posix_root}/rbg0/rbgd_depot.sh'\n\
+         source '{posix_root}/rbr0/rbrr_regime.sh'\n\
+         source '{posix_root}/rbr0/rbrd_regime.sh'\n\
+         source '{posix_root}/rbd0/rbdc_derived.sh'\n\
+         source '{posix_root}/rbf0/rbfc0_core.sh'\n\
          zbuv_kindle\n\
          zburd_kindle\n\
          source \"${{PWD}}/{moorings}/rbrr.env\"\n\
@@ -3523,7 +3523,7 @@ fn zrbtchf_kc_run(dir: &Path, label: &str, edit_rel: &str, expect_stale: bool) -
     let buv_p = rbtcep_native_to_posix(&root.join(RBTCHF_BUV_VALIDATION));
     let burd_p = rbtcep_native_to_posix(&root.join(RBTCHF_BURD_REGIME));
     let buz_p = rbtcep_native_to_posix(&root.join(RBTCHF_BUZ_ZIPPER));
-    let rbk_p = rbtcep_native_to_posix(&root.join(RBTCHF_RBK_ROOT));
+    let posix_root = rbtcep_native_to_posix(&root.join(RBTCHF_RBK_ROOT));
 
     let script = format!(
         "set -euo pipefail\n\
@@ -3536,21 +3536,21 @@ fn zrbtchf_kc_run(dir: &Path, label: &str, edit_rel: &str, expect_stale: bool) -
          source '{buv_p}'\n\
          source '{burd_p}'\n\
          source '{buz_p}'\n\
-         source '{rbk_p}/rbr0/rbrn_regime.sh'\n\
-         source '{rbk_p}/rbc0/rbcc_constants.sh'\n\
-         source '{rbk_p}/rbr0/rbrr_regime.sh'\n\
-         source '{rbk_p}/rbr0/rbrd_regime.sh'\n\
-         source '{rbk_p}/rbr0/rbrf_regime.sh'\n\
-         source '{rbk_p}/rbr0/rbrw_regime.sh'\n\
-         source '{rbk_p}/rbd0/rbdc_derived.sh'\n\
-         source '{rbk_p}/rbg0/rbgc_constants.sh'\n\
-         source '{rbk_p}/rbg0/rbgl_layout.sh'\n\
-         source '{rbk_p}/rbg0/rbgd_depot.sh'\n\
-         source '{rbk_p}/rbg0/rbgo_oauth.sh'\n\
-         source '{rbk_p}/rbu0/rbuh_http.sh'\n\
-         source '{rbk_p}/rba0/rbau_auth.sh'\n\
-         source '{rbk_p}/rbo0/rbob_bottle.sh'\n\
-         source '{rbk_p}/rbz0/rbz_zipper.sh'\n\
+         source '{posix_root}/rbr0/rbrn_regime.sh'\n\
+         source '{posix_root}/rbc0/rbcc_constants.sh'\n\
+         source '{posix_root}/rbr0/rbrr_regime.sh'\n\
+         source '{posix_root}/rbr0/rbrd_regime.sh'\n\
+         source '{posix_root}/rbr0/rbrf_regime.sh'\n\
+         source '{posix_root}/rbr0/rbrw_regime.sh'\n\
+         source '{posix_root}/rbd0/rbdc_derived.sh'\n\
+         source '{posix_root}/rbg0/rbgc_constants.sh'\n\
+         source '{posix_root}/rbg0/rbgl_layout.sh'\n\
+         source '{posix_root}/rbg0/rbgd_depot.sh'\n\
+         source '{posix_root}/rbg0/rbgo_oauth.sh'\n\
+         source '{posix_root}/rbu0/rbuh_http.sh'\n\
+         source '{posix_root}/rba0/rbau_auth.sh'\n\
+         source '{posix_root}/rbo0/rbob_bottle.sh'\n\
+         source '{posix_root}/rbz0/rbz_zipper.sh'\n\
          zbuv_kindle\n\
          zburd_kindle\n\
          zrbcc_kindle\n\
@@ -3658,7 +3658,7 @@ fn rbtchf_kc_own_rbrv_stales(dir: &Path) -> rbtcee_Verdict {
 //
 // Drives buc_clipboard_copy_predicate — BUK's platform-normalized clipboard
 // copy (probe chain: pbcopy / clip.exe / wl-copy / xclip), the foundry-path
-// sibling on the BUK-footing axis. The decline case proves the fail-soft
+// sibling on the Bash Utility Kit footing axis. The decline case proves the fail-soft
 // contract deterministically by emptying PATH: the predicate must return
 // non-zero without dying, leaving the z_buc_clipboard_tool result-global
 // empty. The round-trip case proves a real copy lands by reading the
