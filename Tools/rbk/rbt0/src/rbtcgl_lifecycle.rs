@@ -196,14 +196,16 @@ fn zrbtcgl_depot_stand_up_impl(ctx: &mut rbtcei_Context, dir: &Path) -> rbtcee_V
         Ok(r) => r,
         Err(e) => {
             return rbtcee_Verdict::Fail(format!(
-                "depot list (pre-levy): {}",
+                "depot list (pre-{}): {}",
+                crate::rbtgeb_breviary::RBTGEB_DEPOT_LEVY_BASE,
                 e, //
             ));
         }
     };
     if list_pre.exit_code != 0 {
         return rbtcee_Verdict::Fail(format!(
-            "depot list (pre-levy) exit {}\n{}",
+            "depot list (pre-{}) exit {}\n{}",
+            crate::rbtgeb_breviary::RBTGEB_DEPOT_LEVY_BASE,
             list_pre.exit_code,
             list_pre.stderr, //
         ));
@@ -242,21 +244,24 @@ fn zrbtcgl_depot_stand_up_impl(ctx: &mut rbtcei_Context, dir: &Path) -> rbtcee_V
         ));
     }
 
-    let levy = match rbtcgf_invoke_logged(ctx, RBTGEC_LEVY_DEPOT, &[], &[], dir, "levy") {
+    let levy = match rbtcgf_invoke_logged(ctx, RBTGEC_LEVY_DEPOT, &[], &[], dir, crate::rbtgeb_breviary::RBTGEB_DEPOT_LEVY_BASE) {
         Ok(r) => r,
         Err(e) => {
             return rbtcee_Verdict::Fail(format!(
-                "depot levy: {}",
+                "depot {}: {}",
+                crate::rbtgeb_breviary::RBTGEB_DEPOT_LEVY_BASE,
                 e, //
             ));
         }
     };
     if levy.exit_code != RBTGEB_BUSX_CLEAN_DENTIL {
         return rbtcee_Verdict::Fail(format!(
-            "depot levy exit {} — expected the clean-tree band {} from the \
-             tripwire inscription refusal at the levy tail\n{}",
+            "depot {} exit {} — expected the clean-tree band {} from the \
+             tripwire inscription refusal at the {} tail\n{}",
+            crate::rbtgeb_breviary::RBTGEB_DEPOT_LEVY_BASE,
             levy.exit_code,
             RBTGEB_BUSX_CLEAN_DENTIL,
+            crate::rbtgeb_breviary::RBTGEB_DEPOT_LEVY_BASE,
             levy.stderr, //
         ));
     }
@@ -266,14 +271,16 @@ fn zrbtcgl_depot_stand_up_impl(ctx: &mut rbtcei_Context, dir: &Path) -> rbtcee_V
             Ok(r) => r,
             Err(e) => {
                 return rbtcee_Verdict::Fail(format!(
-                    "depot list (after levy): {}",
+                    "depot list (after {}): {}",
+                    crate::rbtgeb_breviary::RBTGEB_DEPOT_LEVY_BASE,
                     e, //
                 ));
             }
         };
     if list_present.exit_code != 0 {
         return rbtcee_Verdict::Fail(format!(
-            "depot list (after levy) exit {}\n{}",
+            "depot list (after {}) exit {}\n{}",
+            crate::rbtgeb_breviary::RBTGEB_DEPOT_LEVY_BASE,
             list_present.exit_code,
             list_present.stderr, //
         ));
@@ -306,7 +313,11 @@ fn zrbtcgl_depot_stand_up_impl(ctx: &mut rbtcei_Context, dir: &Path) -> rbtcee_V
 /// payor-credentialed, no positional token) and expects a clean inscription.
 fn rbtcgl_tripwire_recover(dir: &Path) -> rbtcee_Verdict {
     let probe = rbtccp_Probe {
-        name: "depot levied (RBRD_CLOUD_PREFIX + RBRD_DEPOT_MONIKER set)",
+        name: concat!(
+            "depot ",
+            crate::rbtgeb_breviary::rbtgeb_depot_levy_past!(),
+            " (RBRD_CLOUD_PREFIX + RBRD_DEPOT_MONIKER set)", //
+        ),
         check: rbtcgl_probe_depot_levied,
         remediation: "rerun the stand-up case (rbtcgl_depot_stand_up) before this case",
     };
@@ -356,7 +367,11 @@ fn zrbtcgl_tripwire_recover_impl(ctx: &mut rbtcei_Context, dir: &Path) -> rbtcee
 /// ceremony's proof leg.
 fn rbtcgl_tripwire_confirm(dir: &Path) -> rbtcee_Verdict {
     let probe = rbtccp_Probe {
-        name: "depot levied (RBRD_CLOUD_PREFIX + RBRD_DEPOT_MONIKER set)",
+        name: concat!(
+            "depot ",
+            crate::rbtgeb_breviary::rbtgeb_depot_levy_past!(),
+            " (RBRD_CLOUD_PREFIX + RBRD_DEPOT_MONIKER set)", //
+        ),
         check: rbtcgl_probe_depot_levied,
         remediation: "rerun the stand-up case (rbtcgl_depot_stand_up) before this case",
     };
@@ -404,7 +419,11 @@ const RBTCGL_LIVE_DISQUALIFY_RECOVERY: &str = "RBRD_DEPOT_MONIKER";
 /// occurs — assertion is on exit-code + diagnostic shape only.
 fn rbtcgl_depot_live_disqualify(dir: &Path) -> rbtcee_Verdict {
     let probe = rbtccp_Probe {
-        name: "depot levied (RBRD_CLOUD_PREFIX + RBRD_DEPOT_MONIKER set)",
+        name: concat!(
+            "depot ",
+            crate::rbtgeb_breviary::rbtgeb_depot_levy_past!(),
+            " (RBRD_CLOUD_PREFIX + RBRD_DEPOT_MONIKER set)", //
+        ),
         check: rbtcgl_probe_depot_levied,
         remediation: "rerun the stand-up case (rbtcgl_depot_stand_up) before this case",
     };
@@ -554,7 +573,7 @@ fn zrbtcgl_depot_tear_down_impl(ctx: &mut rbtcei_Context, dir: &Path) -> rbtcee_
                                 (RBRD_DEPOT_MONIKER is blank)",
             project_id_filename: "project-id.txt",
             placeholder_moniker: RBTCGL_TEAR_DOWN_PLACEHOLDER_MONIKER,
-            unmake_label: "unmake",
+            unmake_label: crate::rbtgeb_breviary::RBTGEB_DEPOT_UNMAKE_BASE,
         },
     ) {
         Ok(o) => o,
@@ -586,11 +605,12 @@ fn zrbtcgl_depot_tear_down_impl(ctx: &mut rbtcei_Context, dir: &Path) -> rbtcee_
     }
 
     rbtcee_Verdict::Fail(format!(
-        "depot '{}' (project '{}') still present with unexpected state '{}' after unmake \
+        "depot '{}' (project '{}') still present with unexpected state '{}' after {} \
          (expected absent or '{}')",
         outcome.moniker,
         outcome.project_id,
         depot_state,
+        crate::rbtgeb_breviary::RBTGEB_DEPOT_UNMAKE_BASE,
         RBTCGL_DELETE_REQUESTED, //
     ))
 }
