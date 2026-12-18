@@ -6,15 +6,15 @@
 #
 # Author: Brad Hyslop <bhyslop@scaleinvariant.org>
 #
-# Recipe Bottle Windows Handbook - rbhw_handbook_top function
+# Recipe Bottle Windows Handbook - rbhwht_handbook_top function
 
 set -euo pipefail
 
 test -z "${ZRBHWHT_SOURCED:-}" || return 0
 ZRBHWHT_SOURCED=1
 
-rbhw_handbook_top() {
-  zrbhw_sentinel
+rbhwht_handbook_top() {
+  zrbhw0_sentinel
 
   buc_doc_brief "Display top-level handbook index across all groups"
   buc_doc_shown || return 0

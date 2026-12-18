@@ -6,15 +6,15 @@
 #
 # Author: Brad Hyslop <bhyslop@scaleinvariant.org>
 #
-# Recipe Bottle Windows Handbook - rbhw_docker_desktop function
+# Recipe Bottle Windows Handbook - rbhwdd_docker_desktop function
 
 set -euo pipefail
 
 test -z "${ZRBHWDD_SOURCED:-}" || return 0
 ZRBHWDD_SOURCED=1
 
-rbhw_docker_desktop() {
-  zrbhw_sentinel
+rbhwdd_docker_desktop() {
+  zrbhw0_sentinel
 
   buc_doc_brief "Display Docker Desktop installation procedure"
   buc_doc_shown || return 0
