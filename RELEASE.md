@@ -231,6 +231,13 @@ At the GitHub console, by hand:
    [Docimasy](#rb.docimasy) refuses a [narthex](#rb.narthex) holding an earlier cut.
 2. Delete the public repository's `POSTULANT_LOCAL` branch left by the previous [olympiad](#rb.olympiad), so the staging push creates it fresh.
    The repository's branch ruleset refuses the delete: relax it at its editable page, `https://github.com/scaleinv/recipebottle/settings/rules/1880505`, delete the branch, and restore the ruleset at once.
+   That page prints no rule's state, so read the ruleset restored by GitHub's API, which asks no sign-in, and see that its `enforcement` reads `active`:
+
+   ```
+   curl -s https://api.github.com/repos/scaleinv/recipebottle/rulesets/1880505
+   ```
+
+   A read just after a save can still show the old state; where it does, read again after a pause.
 3. List the billing links again with `tt/rbw-db.PayorListsBillingLinks.sh`, and remove any depot no longer needed.
    Then check the payor credential with `tt/rbw-ap.CheckPayorCredential.sh`, since the payor's sign-in can lapse within hours under the organization's sign-in policy, and cure a lapse as the [docimasy](#rb.docimasy) red path below says.
 4. Close any stale open pull request on the public repository.
@@ -256,6 +263,14 @@ While the `gauntlet` runs, take the private reading.
 The [regulus](#rb.regulus) is one commit atop public main, so that commit is everything the public will newly see, and its pull request in the private [narthex](#rb.narthex) is where you read it; the file list [ostend](#rb.ostend) shows later carries names only.
 Signed in to GitHub, open the compare link [docimasy](#rb.docimasy) printed, `main...POSTULANT_LOCAL`, its base `main` and its head `POSTULANT_LOCAL`, never the reverse, and press "Create pull request"; its title and description fill from the prepared text.
 Read its "Files changed" through, then merge it by "Squash and merge", which the merge button's menu offers, looking before you confirm that the commit's text shows the brief and its bullets and no branch name, and never press "Delete branch": [ostend](#rb.ostend) needs `POSTULANT_LOCAL` standing in the [narthex](#rb.narthex).
+Before you give your word that it is merged, see the merge by a read: the main of the [narthex](#rb.narthex) has moved off the base [docimasy](#rb.docimasy) pushed, public main's tip, and an agent beside you may make the read.
+The two lines name different commits once the merge has landed; where they name the same one, no pull request was merged, so return to the compare link:
+
+```
+git ls-remote git@github.com:scaleinv/recipebottle-staging.git main
+git ls-remote git@github.com:scaleinv/recipebottle.git main
+```
+
 Anything that should not be public means no merge, a repair and another cohobation, the `gauntlet` then running or run being spent.
 A pull request's page can show a large diff only in part (GitHub documents a limit of 20,000 lines or 1 MB of diff for its Enterprise Server editions, and github.com's own figure is unread), so what the page does not show stands on the cut's assays alone.
 [Ostend](#rb.ostend) refuses to open until the main of the [narthex](#rb.narthex) holds the [regulus](#rb.regulus) tree.
@@ -317,12 +332,23 @@ No fresh clone is made for the promotion, and you type no push line in the revea
    A reading that finds each id present has not proven a link lands: among the links you open by hand, open one to an anchor written with a capital, such as `#Provenance`, and see that the page moves to it.
 2. Spot-check the repository front page and the github.io render.
 3. Delete the public `POSTULANT_LOCAL` branch: the branch ruleset refuses the delete, so relax it at `https://github.com/scaleinv/recipebottle/settings/rules/1880505`, delete the branch, and restore the ruleset at once.
+   Read it restored by GitHub's API, as the preparation does, and see that its `enforcement` reads `active`, reading again after a pause where a read just after the save shows the old state:
+
+   ```
+   curl -s https://api.github.com/repos/scaleinv/recipebottle/rulesets/1880505
+   ```
+
    Then delete the [narthex](#rb.narthex) repository at the foot of its settings page:
    - `https://github.com/scaleinv/recipebottle-staging/settings`
 
    An agent beside you may read both repositories to confirm the deletes.
 4. Delete every `rbthdr_*` directory beside the maintainer repository.
-5. Record the [olympiad](#rb.olympiad), its public name with it, in `RBSPH-ProjectHistory.adoc`, the project's history; this procedure carries no dated record.
+5. Release any depot the `gauntlet` left standing: a green run leaves the one it levied in place, its link the one the billing account gained since the preparation's listing.
+   First check the payor credential with `tt/rbw-ap.CheckPayorCredential.sh`, curing a lapse as the [docimasy](#rb.docimasy) red path says, then list the depots with `tt/rbw-dl.PayorListsDepots.sh` and the billing links with `tt/rbw-db.PayorListsBillingLinks.sh`.
+   Release each such depot with `tt/rbw-dU.PayorUnmakesDepot.sh «project-id»`, run from a tree whose settings do not select it, since from a tree whose settings name it the door refuses and names its recovery.
+   Then run all three again: the credential holds, the depots list shows the released one marked for deletion, and the billing links no longer name it, save where its unlink failed and its link waits on the project's purge.
+6. Record the [olympiad](#rb.olympiad) in `RBSPH-ProjectHistory.adoc`, the project's history, with its public name and the commit of the maintainer trunk the dry [cohobation](#rb.cohobation) cut its [regulus](#rb.regulus) from, which the maintainer repository's move reads; this procedure carries no dated record.
+   Name each ruling the entry cites by what it ruled and whose word it was, never by a date: the census's timeless-prose reading, `VOr_h8v`, finds a date-shaped token in the history's prose.
 
 ## Glossary
 
