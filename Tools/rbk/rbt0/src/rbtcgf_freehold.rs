@@ -666,7 +666,8 @@ pub(crate) fn rbtcgf_unmake_preamble(
 
     if let Err(e) = rbtcgf_install_depot_moniker(&root, spec.placeholder_moniker) {
         return Err(rbtcee_Verdict::Fail(format!(
-            "rotate moniker before unmake: {}",
+            "rotate moniker before {}: {}",
+            crate::rbtgeb_breviary::RBTGEB_DEPOT_UNMAKE_BASE,
             e, //
         )));
     }
@@ -682,14 +683,16 @@ pub(crate) fn rbtcgf_unmake_preamble(
         Ok(r) => r,
         Err(e) => {
             return Err(rbtcee_Verdict::Fail(format!(
-                "depot unmake: {}",
+                "depot {}: {}",
+                crate::rbtgeb_breviary::RBTGEB_DEPOT_UNMAKE_BASE,
                 e, //
             )));
         }
     };
     if unmake.exit_code != 0 {
         return Err(rbtcee_Verdict::Fail(format!(
-            "depot unmake exit {}\n{}",
+            "depot {} exit {}\n{}",
+            crate::rbtgeb_breviary::RBTGEB_DEPOT_UNMAKE_BASE,
             unmake.exit_code,
             unmake.stderr, //
         )));
@@ -700,14 +703,16 @@ pub(crate) fn rbtcgf_unmake_preamble(
         Ok(r) if r.exit_code == 0 => r,
         Ok(r) => {
             return Err(rbtcee_Verdict::Fail(format!(
-                "depot list (after unmake) exit {}\n{}",
+                "depot list (after {}) exit {}\n{}",
+                crate::rbtgeb_breviary::RBTGEB_DEPOT_UNMAKE_BASE,
                 r.exit_code,
                 r.stderr, //
             )));
         }
         Err(e) => {
             return Err(rbtcee_Verdict::Fail(format!(
-                "depot list (after unmake): {}",
+                "depot list (after {}): {}",
+                crate::rbtgeb_breviary::RBTGEB_DEPOT_UNMAKE_BASE,
                 e, //
             )));
         }
