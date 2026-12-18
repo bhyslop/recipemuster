@@ -137,14 +137,16 @@ fn rbtcgk_freehold_ensure_impl(ctx: &mut rbtcei_Context, dir: &Path) -> rbtcee_V
         Ok(r) => r,
         Err(e) => {
             return rbtcee_Verdict::Fail(format!(
-                "depot list (pre-levy): {}",
+                "depot list (pre-{}): {}",
+                crate::rbtgeb_breviary::RBTGEB_DEPOT_LEVY_BASE,
                 e, //
             ));
         }
     };
     if list_pre.exit_code != 0 {
         return rbtcee_Verdict::Fail(format!(
-            "depot list (pre-levy) exit {}\n{}",
+            "depot list (pre-{}) exit {}\n{}",
+            crate::rbtgeb_breviary::RBTGEB_DEPOT_LEVY_BASE,
             list_pre.exit_code,
             list_pre.stderr, //
         ));
@@ -211,18 +213,27 @@ fn rbtcgk_freehold_ensure_impl(ctx: &mut rbtcei_Context, dir: &Path) -> rbtcee_V
                 e, //
             ));
         }
-        let levy = match rbtcgf_invoke_logged(ctx, RBTGEC_LEVY_DEPOT, &[], &[], dir, "levy") {
+        let levy = match rbtcgf_invoke_logged(
+            ctx,
+            RBTGEC_LEVY_DEPOT,
+            &[],
+            &[],
+            dir,
+            crate::rbtgeb_breviary::RBTGEB_DEPOT_LEVY_BASE,
+        ) {
             Ok(r) => r,
             Err(e) => {
                 return rbtcee_Verdict::Fail(format!(
-                    "depot levy: {}",
+                    "depot {}: {}",
+                    crate::rbtgeb_breviary::RBTGEB_DEPOT_LEVY_BASE,
                     e, //
                 ));
             }
         };
         if levy.exit_code != 0 {
             return rbtcee_Verdict::Fail(format!(
-                "depot levy exit {}\n{}",
+                "depot {} exit {}\n{}",
+                crate::rbtgeb_breviary::RBTGEB_DEPOT_LEVY_BASE,
                 levy.exit_code,
                 levy.stderr, //
             ));
@@ -230,7 +241,8 @@ fn rbtcgk_freehold_ensure_impl(ctx: &mut rbtcei_Context, dir: &Path) -> rbtcee_V
         let _ = std::fs::write(
             dir.join("freehold-decision.txt"),
             format!(
-                "levied {}",
+                "{} {}",
+                crate::rbtgeb_breviary::RBTGEB_DEPOT_LEVY_PAST,
                 m, //
             ),
         );
@@ -247,14 +259,16 @@ fn rbtcgk_freehold_ensure_impl(ctx: &mut rbtcei_Context, dir: &Path) -> rbtcee_V
             Ok(r) if r.exit_code == 0 => r,
             Ok(r) => {
                 return rbtcee_Verdict::Fail(format!(
-                    "depot list (after levy) exit {}\n{}",
+                    "depot list (after {}) exit {}\n{}",
+                    crate::rbtgeb_breviary::RBTGEB_DEPOT_LEVY_BASE,
                     r.exit_code,
                     r.stderr, //
                 ));
             }
             Err(e) => {
                 return rbtcee_Verdict::Fail(format!(
-                    "depot list (after levy): {}",
+                    "depot list (after {}): {}",
+                    crate::rbtgeb_breviary::RBTGEB_DEPOT_LEVY_BASE,
                     e, //
                 ));
             }
@@ -286,19 +300,27 @@ fn rbtcgk_depot_recognosce(dir: &Path) -> rbtcee_Verdict {
 }
 
 fn rbtcgk_depot_recognosce_impl(ctx: &mut rbtcei_Context, dir: &Path) -> rbtcee_Verdict {
-    let recognosce =
-        match rbtcgf_invoke_logged(ctx, RBTGEC_RECOGNOSCE_DEPOT, &[], &[], dir, "recognosce") {
-            Ok(r) => r,
-            Err(e) => {
-                return rbtcee_Verdict::Fail(format!(
-                    "depot recognosce: {}",
-                    e, //
-                ));
-            }
-        };
+    let recognosce = match rbtcgf_invoke_logged(
+        ctx,
+        RBTGEC_RECOGNOSCE_DEPOT,
+        &[],
+        &[],
+        dir,
+        crate::rbtgeb_breviary::RBTGEB_DEPOT_RECOGNOSCE_BASE,
+    ) {
+        Ok(r) => r,
+        Err(e) => {
+            return rbtcee_Verdict::Fail(format!(
+                "depot {}: {}",
+                crate::rbtgeb_breviary::RBTGEB_DEPOT_RECOGNOSCE_BASE,
+                e, //
+            ));
+        }
+    };
     if recognosce.exit_code != 0 {
         return rbtcee_Verdict::Fail(format!(
-            "depot recognosce exit {} — founding not whole\n{}",
+            "depot {} exit {} — founding not whole\n{}",
+            crate::rbtgeb_breviary::RBTGEB_DEPOT_RECOGNOSCE_BASE,
             recognosce.exit_code,
             recognosce.stderr, //
         ));
@@ -332,7 +354,10 @@ fn rbtcgk_depot_churn_impl(ctx: &mut rbtcei_Context, dir: &Path) -> rbtcee_Verdi
             blank_moniker_msg: "RBRD_DEPOT_MONIKER blank — no freehold to churn",
             project_id_filename: "churned-project-id.txt",
             placeholder_moniker: RBTCGK_CHURN_PLACEHOLDER_MONIKER,
-            unmake_label: "churn-unmake",
+            unmake_label: concat!(
+                "churn-",
+                crate::rbtgeb_breviary::rbtgeb_depot_unmake_base!(), //
+            ),
         },
     ) {
         Ok(o) => o,
@@ -347,8 +372,9 @@ fn rbtcgk_depot_churn_impl(ctx: &mut rbtcei_Context, dir: &Path) -> rbtcee_Verdi
     if let Ok(s) = std::fs::read_to_string(&outcome.state_fact) {
         if s.trim() == RBTCGF_DEPOT_STATE_COMPLETE {
             return rbtcee_Verdict::Fail(format!(
-                "freehold {} still ACTIVE after unmake",
-                outcome.project_id, //
+                "freehold {} still ACTIVE after {}",
+                outcome.project_id,
+                crate::rbtgeb_breviary::RBTGEB_DEPOT_UNMAKE_BASE, //
             ));
         }
     }
@@ -378,19 +404,28 @@ fn rbtcgk_avow(dir: &Path) -> rbtcee_Verdict {
         return v;
     }
     rbtccc_with_ctx(|ctx| {
-        let r = match rbtcgf_invoke_logged(ctx, RBTGEC_CHECK_AVOWAL, &[], &[], dir, "avow") {
+        let r = match rbtcgf_invoke_logged(
+            ctx,
+            RBTGEC_CHECK_AVOWAL,
+            &[],
+            &[],
+            dir,
+            crate::rbtgeb_breviary::RBTGEB_AVOW_BASE,
+        ) {
             Ok(r) => r,
             Err(e) => {
                 return rbtcee_Verdict::Fail(format!(
-                    "avowal probe: {}",
+                    "{} probe: {}",
+                    crate::rbtgeb_breviary::RBTGEB_AVOW_NOMINALIZATION,
                     e, //
                 ));
             }
         };
         if r.exit_code != 0 {
             return rbtcee_Verdict::Fail(format!(
-                "avowal failed (exit {}) — open a fresh {} before the run with {} \
+                "{} failed (exit {}) — open a fresh {} before the run with {} \
                  (one device-flow click), then re-run\n{}",
+                crate::rbtgeb_breviary::RBTGEB_AVOW_NOMINALIZATION,
                 r.exit_code,
                 RBTGEB_SEDERUNT_BASE,
                 RBTGEC_NOVATE_SEDERUNT,
@@ -421,19 +456,24 @@ fn rbtcgk_gird_governor(dir: &Path) -> rbtcee_Verdict {
             &[RBTGEC_FREEHOLD_SUBJECT],
             &[],
             dir,
-            "gird-governor",
+            concat!(
+                crate::rbtgeb_breviary::rbtgeb_governor_gird_base!(),
+                "-governor", //
+            ),
         ) {
             Ok(r) => r,
             Err(e) => {
                 return rbtcee_Verdict::Fail(format!(
-                    "gird governor: {}",
+                    "{} governor: {}",
+                    crate::rbtgeb_breviary::RBTGEB_GOVERNOR_GIRD_BASE,
                     e, //
                 ));
             }
         };
         if gird.exit_code != 0 {
             return rbtcee_Verdict::Fail(format!(
-                "gird governor exit {}\n{}",
+                "{} governor exit {}\n{}",
+                crate::rbtgeb_breviary::RBTGEB_GOVERNOR_GIRD_BASE,
                 gird.exit_code,
                 gird.stderr, //
             ));
@@ -460,7 +500,8 @@ fn rbtcgk_brevet_don_impl(
 ) -> rbtcee_Verdict {
     // RBr_3f4.
     let label_brevet = format!(
-        "brevet-{}",
+        "{}-{}",
+        crate::rbtgeb_breviary::RBTGEB_CITIZEN_BREVET_BASE,
         mantle, //
     );
     let brevet = match rbtcgf_invoke_logged(
@@ -474,7 +515,8 @@ fn rbtcgk_brevet_don_impl(
         Ok(r) => r,
         Err(e) => {
             return rbtcee_Verdict::Fail(format!(
-                "brevet {}: {}",
+                "{} {}: {}",
+                crate::rbtgeb_breviary::RBTGEB_CITIZEN_BREVET_BASE,
                 mantle,
                 e, //
             ));
@@ -482,7 +524,8 @@ fn rbtcgk_brevet_don_impl(
     };
     if brevet.exit_code != 0 {
         return rbtcee_Verdict::Fail(format!(
-            "brevet {} exit {}\n{}",
+            "{} {} exit {}\n{}",
+            crate::rbtgeb_breviary::RBTGEB_CITIZEN_BREVET_BASE,
             mantle,
             brevet.exit_code,
             brevet.stderr, //
@@ -490,7 +533,8 @@ fn rbtcgk_brevet_don_impl(
     }
 
     let label_don = format!(
-        "don-{}",
+        "{}-{}",
+        crate::rbtgeb_breviary::RBTGEB_DON_BASE,
         mantle, //
     );
     let don = match rbtcgf_invoke_logged(
@@ -504,7 +548,8 @@ fn rbtcgk_brevet_don_impl(
         Ok(r) => r,
         Err(e) => {
             return rbtcee_Verdict::Fail(format!(
-                "don {}: {}",
+                "{} {}: {}",
+                crate::rbtgeb_breviary::RBTGEB_DON_BASE,
                 mantle,
                 e, //
             ));
@@ -512,7 +557,8 @@ fn rbtcgk_brevet_don_impl(
     };
     if don.exit_code != 0 {
         return rbtcee_Verdict::Fail(format!(
-            "don {} exit {} — mantle not donnable or AR unreachable\n{}",
+            "{} {} exit {} — mantle not donnable or AR unreachable\n{}",
+            crate::rbtgeb_breviary::RBTGEB_DON_BASE,
             mantle,
             don.exit_code,
             don.stderr, //
@@ -526,7 +572,13 @@ fn rbtcgk_brevet_don_director(dir: &Path) -> rbtcee_Verdict {
     let probe = rbtccp_Probe {
         name: "freehold depot moniker installed",
         check: rbtcgf_probe_freehold_moniker,
-        remediation: "rerun the full freehold-establish fixture (ensure → avow → gird) first",
+        remediation: concat!(
+            "rerun the full freehold-establish fixture (ensure → ",
+            crate::rbtgeb_breviary::rbtgeb_avow_base!(),
+            " → ",
+            crate::rbtgeb_breviary::rbtgeb_governor_gird_base!(),
+            ") first", //
+        ),
     };
     if let Err(v) = rbtccp_assert(&probe) {
         return v;
@@ -541,7 +593,13 @@ fn rbtcgk_brevet_don_retriever(dir: &Path) -> rbtcee_Verdict {
     let probe = rbtccp_Probe {
         name: "freehold depot moniker installed",
         check: rbtcgf_probe_freehold_moniker,
-        remediation: "rerun the full freehold-establish fixture (ensure → avow → gird) first",
+        remediation: concat!(
+            "rerun the full freehold-establish fixture (ensure → ",
+            crate::rbtgeb_breviary::rbtgeb_avow_base!(),
+            " → ",
+            crate::rbtgeb_breviary::rbtgeb_governor_gird_base!(),
+            ") first", //
+        ),
     };
     if let Err(v) = rbtccp_assert(&probe) {
         return v;
