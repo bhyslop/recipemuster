@@ -80,6 +80,8 @@ mod rbtdtp_lifecycle;
 #[cfg(test)]
 mod rbtthc_cupel;
 #[cfg(test)]
+mod rbtthx_pyx;
+#[cfg(test)]
 mod rbttcd_dowse;
 #[cfg(test)]
 mod rbttep_platform;
