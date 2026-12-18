@@ -29,6 +29,8 @@ zrbld0_furnish() {
   buc_doc_env_row "BURD_NOW_STAMP        " "Bash Dispatch Utility provided string unique between invocations"
   buc_doc_env_done || return 0
 
+  local -r z_command="${1:-}"
+
   local z_rbk_kit_dir="${BASH_SOURCE[0]%/*/*}"
   source "${BURD_BUK_DIR}/buf_fact.sh" || buc_die_now "Failed to source buf_fact.sh"
   source "${BURD_BUK_DIR}/bug_git.sh" || buc_die_now "Failed to source bug_git.sh"
@@ -63,10 +65,14 @@ zrbld0_furnish() {
   zrbrd_kindle
   zrbrf_kindle
   zrbrw_kindle
-  zrbrr_enforce
-  zrbrd_enforce
-  zrbrf_enforce
-  zrbrw_enforce
+  # Per-command regime enforcement. presage only prints what an immure would
+  # capture, reading no credential, network or depot, federation or workforce
+  # value, so it enforces RBRR alone. Every other command reaches the registry
+  # under a donned mantle and enforces all four.
+  case "${z_command}" in
+    rbldv_presage) zrbrr_enforce ;;
+    *)             zrbrr_enforce; zrbrd_enforce; zrbrf_enforce; zrbrw_enforce ;;
+  esac
   zrbdc_kindle
 
   source "${z_rbk_kit_dir}/rbr0/rbrv_regime.sh" || buc_die_now "Failed to source rbrv_regime.sh"

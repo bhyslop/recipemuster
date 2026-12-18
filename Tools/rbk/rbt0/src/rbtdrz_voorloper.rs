@@ -98,7 +98,7 @@ const ZRBTDRZ_BURD_REGIME: &str = "Tools/buk/burd_regime.sh";
 const ZRBTDRZ_BUH_HANDBOOK: &str = "Tools/buk/buh_handbook.sh";
 
 /// The scratch clone's basename, and the tabtarget directory inside it.
-const ZRBTDRZ_CLONE: &str = "zqtree";
+const ZRBTDRZ_CLONE: &str = "jarrow";
 const ZRBTDRZ_TT_DIR: &str = "tt";
 
 /// The config regime naming the station file, and the key it is named under.
@@ -113,23 +113,22 @@ const ZRBTDRZ_CLIENT_SECRETS: &str = "client_secrets";
 
 /// The station a leftovers case lays beside its clone, and the log directory it
 /// names one level up from the clone.
-const ZRBTDRZ_STATION_LOGS: &str = "zqlogs";
-const ZRBTDRZ_STATION_BODY: &str =
-    "BURS_USER=zqnewcomer\nBURS_TINCTURE=zqv\nBURS_LOG_DIR=../zqlogs\n";
+const ZRBTDRZ_STATION_LOGS: &str = "nettick";
+const ZRBTDRZ_STATION_BODY: &str = "BURS_USER=osrick\nBURS_TINCTURE=jod\nBURS_LOG_DIR=../nettick\n";
 
 /// The station body a refusal case lays, which the door must leave as it found.
 const ZRBTDRZ_STANDING_STATION: &str =
-    "BURS_USER=zqstanding\nBURS_TINCTURE=zqs\nBURS_LOG_DIR=../zqlogs\n";
+    "BURS_USER=dellow\nBURS_TINCTURE=lun\nBURS_LOG_DIR=../nettick\n";
 
 /// The station field the prepare door sets.
 const ZRBTDRZ_TINCTURE_FIELD: &str = "BURS_TINCTURE=";
 
 /// The planted payor credential's body: present, never usable.
-const ZRBTDRZ_PLANTED_CREDENTIAL: &str = "# zq planted payor credential, never read\n";
+const ZRBTDRZ_PLANTED_CREDENTIAL: &str = "# planted payor credential, never read\n";
 
 /// The identity a prepare case commits its clone's new shape under.
-const ZRBTDRZ_COMMIT_NAME: &str = "user.name=zqfixture";
-const ZRBTDRZ_COMMIT_EMAIL: &str = "user.email=zqfixture@invalid";
+const ZRBTDRZ_COMMIT_NAME: &str = "user.name=pennow";
+const ZRBTDRZ_COMMIT_EMAIL: &str = "user.email=pennow@invalid";
 
 /// Marshal zero's blank set, the fields it leaves blank. Mirror: rblm_cli.sh
 /// `zrblm_zero_rewrite`, the fields it rewrites to a bare "FIELD=", the vessel
@@ -148,7 +147,7 @@ const ZRBTDRZ_BLANK_RBRV: &[&str] = &[
 /// value it plants there. Mirror: rblm_proscription.sh `zrblm_kindle`, whose row
 /// gives this payor field a blank sterile value.
 const ZRBTDRZ_PLANTED_FIELD: &str = "RBRP_PAYOR_PROJECT_ID";
-const ZRBTDRZ_PLANTED_VALUE: &str = "zqplanted-payor";
+const ZRBTDRZ_PLANTED_VALUE: &str = "rudvane";
 
 /// The field the blanked state is refused on: the repo regime's first site
 /// line, which zero leaves blank where the table gives its working default.
@@ -190,13 +189,13 @@ const ZRBTDRZ_EXIT_COULD_NOT_ASK: i32 = 1;
 
 /// The planted depot facts: this tree's own cloud prefix, and a foreign one
 /// whose standing depot the reading must pass over.
-const ZRBTDRZ_FACTS_ROOT: &str = "zqfacts";
-const ZRBTDRZ_OWN_PREFIX: &str = "zqmine-";
-const ZRBTDRZ_FOREIGN_PREFIX: &str = "zqother-";
+const ZRBTDRZ_FACTS_ROOT: &str = "tennick";
+const ZRBTDRZ_OWN_PREFIX: &str = "umbril-";
+const ZRBTDRZ_FOREIGN_PREFIX: &str = "varrow-";
 const ZRBTDRZ_DEPOT_INFIX: &str = "d-";
-const ZRBTDRZ_MONIKER_STANDING: &str = "zqaa";
-const ZRBTDRZ_MONIKER_UNMADE: &str = "zqbb";
-const ZRBTDRZ_MONIKER_FOREIGN: &str = "zqcc";
+const ZRBTDRZ_MONIKER_STANDING: &str = "nev";
+const ZRBTDRZ_MONIKER_UNMADE: &str = "pog";
+const ZRBTDRZ_MONIKER_FOREIGN: &str = "rud";
 
 /// One depot a reading case plants: its prefix, its moniker, and whether it
 /// stands in the complete state or the unmade one. The child writes its two
@@ -209,7 +208,7 @@ struct zrbtdrz_Plant {
 
 /// The child's planting function: FACTS_ROOT PREFIX MONIKER STATE, laying the
 /// state fact and the project fact under the prefix's own subdirectory.
-const ZRBTDRZ_PLANT_FN: &str = r#"zq_plant() {
+const ZRBTDRZ_PLANT_FN: &str = r#"wexley_plant() {
   local -r z_dir="$1/${2%-}"
   mkdir -p "${z_dir}"
   printf '%s' "$4" > "${z_dir}/$3.${RBCC_fact_ext_depot}"
@@ -562,7 +561,7 @@ fn zrbtdrz_deliver_clone(dir: &Path, clone: &Path, label: &str) -> Result<(), St
             ));
         }
     }
-    zrbtdrz_commit(clone, "zq delivered shape")
+    zrbtdrz_commit(clone, "delivered shape")
 }
 
 /// Plant one value on a regime file's `FIELD=` line, keeping every other line
@@ -659,7 +658,7 @@ fn zrbtdrz_zero_clone(clone: &Path) -> Result<(), String> {
             "-a",
             "--allow-empty",
             "-m",
-            "zq marshal-zero state",
+            "marshal-zero state",
         ],
         "commit the zeroed clone",
     )?;
@@ -785,7 +784,7 @@ fn rbtdrz_prepare_field_filled(dir: &Path) -> rbtcee_Verdict {
             ZRBTDRZ_PLANTED_FIELD,
             ZRBTDRZ_PLANTED_VALUE,
         )?;
-        zrbtdrz_commit(&clone, "zq one site value planted")?;
+        zrbtdrz_commit(&clone, "one site value planted")?;
         let station = zrbtdrz_station(&clone)?;
         let (code, said) = zrbtdrz_drive(dir, &clone, RBTGEC_VOORLOPER_PREPARE, label, &[])?;
         zrbtdrz_expect_shape_refusal(
@@ -877,7 +876,7 @@ fn rbtdrz_leftovers_could_not_ask(dir: &Path) -> rbtcee_Verdict {
             ZRBTDRZ_DEPOT_BLANK_FIELD,
             ZRBTDRZ_OWN_PREFIX,
         )?;
-        zrbtdrz_commit(&clone, "zq cloud prefix stood")?;
+        zrbtdrz_commit(&clone, "cloud prefix stood")?;
         zrbtdrz_lay_station(dir, &clone)?;
         zrbtdrz_write(&zrbtdrz_credential(&clone)?, ZRBTDRZ_PLANTED_CREDENTIAL)?;
         let (code, said) = zrbtdrz_drive(
@@ -920,7 +919,7 @@ fn zrbtdrz_read_planted(
     let mut planting = String::from(ZRBTDRZ_PLANT_FN);
     for plant in plants {
         planting.push_str(&format!(
-            "zq_plant '{}' '{}' '{}' \"{}\"\n",
+            "wexley_plant '{}' '{}' '{}' \"{}\"\n",
             facts,
             plant.prefix,
             plant.moniker,
@@ -949,9 +948,9 @@ fn zrbtdrz_read_planted(
          source '{rbk}/rbg0/rbgp_payor.sh'\n\
          zbuv_kindle\n\
          zburd_kindle\n\
-         RBRD_GCP_REGION='zqregion'\n\
-         RBDC_DEPOT_PROJECT_ID='zqdepot'\n\
-         RBRP_PAYOR_PROJECT_ID='zqpayor'\n\
+         RBRD_GCP_REGION='dunmoy'\n\
+         RBDC_DEPOT_PROJECT_ID='fabrel'\n\
+         RBRP_PAYOR_PROJECT_ID='gilmot'\n\
          zrbcc_kindle\n\
          zrbgc_kindle\n\
          zrbgo_kindle\n\

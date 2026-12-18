@@ -570,16 +570,16 @@ fn zrbtchd_state_words() -> String {
 /// The value reader's self-proof planted files: one in a regime home's shape, a
 /// bare assignment, and one in a hardpoint's, a readonly quoted assignment. The
 /// names and values are synthetic and carry no identity of any shape.
-const ZRBTCHD_PLANT_REGIME_FILE: &str = "zqplant-regime.env";
-const ZRBTCHD_PLANT_HARDPOINT_FILE: &str = "zqplant-hardpoint.sh";
-const ZRBTCHD_PLANT_REPO_FILE: &str = "zqplant-repo.env";
-const ZRBTCHD_PLANT_REGIME_VAR: &str = "ZQPLANT_SITE_FIELD";
-const ZRBTCHD_PLANT_REGIME_VALUE: &str = "zqregimeplant";
-const ZRBTCHD_PLANT_HARDPOINT_VAR: &str = "ZQPLANT_HARDPOINT";
-const ZRBTCHD_PLANT_HARDPOINT_VALUE: &str = "zqhardpointplant";
+const ZRBTCHD_PLANT_REGIME_FILE: &str = "yellam-regime.env";
+const ZRBTCHD_PLANT_HARDPOINT_FILE: &str = "yellam-hardpoint.sh";
+const ZRBTCHD_PLANT_REPO_FILE: &str = "yellam-repo.env";
+const ZRBTCHD_PLANT_REGIME_VAR: &str = "YELLAM_SITE_FIELD";
+const ZRBTCHD_PLANT_REGIME_VALUE: &str = "cresset";
+const ZRBTCHD_PLANT_HARDPOINT_VAR: &str = "YELLAM_HARDPOINT";
+const ZRBTCHD_PLANT_HARDPOINT_VALUE: &str = "dunnock";
 
 /// The trace prefix of the self-proof's bash run.
-pub(crate) const ZRBTCHD_VALUE_SELF_TRACE: &str = "zqreader-assay";
+pub(crate) const ZRBTCHD_VALUE_SELF_TRACE: &str = "edlow";
 
 /// A self-proof finding: it points at this module's own source.
 fn zrbtchd_self_finding(detail: String) -> zrbtchx_Finding {

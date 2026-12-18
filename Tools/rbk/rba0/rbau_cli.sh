@@ -135,19 +135,18 @@ zrbau_furnish() {
   source "${z_rbk}/rbu0/rbuh_http.sh" || buc_die_now "Failed to source rbuh_http.sh"
   source "${z_rbk}/rba0/rbau_auth.sh" || buc_die_now "Failed to source rbau_auth.sh"
 
-
-  # RBRR is sourced for the RBRR_ACTIVE_FOEDUS selector alone (the trust
-  # resolve in rbcc_source_active_rbrf_flint); depot-agnostic, so no RBRR
-  # enforcement — mirroring the avowal probe's furnish posture. RBRD is
-  # kindled for the sederunt cache directory's derivation and stays as
-  # enrolled, locked, inert strings, as in rbfk_cli.sh.
   source "${RBCC_rbrr_file}" || buc_die_now "Failed to source ${RBCC_rbrr_file}"
   source "${RBCC_rbrd_file}" || buc_die_now "Failed to source ${RBCC_rbrd_file}"
   rbcc_source_active_rbrf_flint "${RBRR_ACTIVE_FOEDUS:-}"
   source "${RBCC_rbrw_file}" || buc_die_now "Failed to source RBRW: ${RBCC_rbrw_file}"
-  zrbrr_kindle
   zrbcc_kindle
   zrbgc_kindle
+  # Neither regime is enforced. RBRR is read for the RBRR_ACTIVE_FOEDUS selector
+  # (the trust resolve in rbcc_source_active_rbrf_flint) and for the secrets
+  # directory the sederunt cache stands under; depot-agnostic, mirroring the
+  # avowal probe's furnish posture. RBRD is read for no value: it stays kindled,
+  # enrolled, locked, inert strings, which zrbdc_kindle composes its names from.
+  zrbrr_kindle
   zrbrd_kindle
   zrbdc_kindle
   zrbgo_kindle
