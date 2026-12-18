@@ -1053,7 +1053,7 @@ const ZRBVCEE_READ_JS: &str = r#"((fragment, served) => {
 /// link is a fragment its own id ends on, so reaching it moves the page
 /// furthest; what its id carries ahead of the fragment is the served prefix,
 /// empty where the page serves ids bare.
-const ZRBVCEE_HEADING_JS: &str = r#"(() => {
+const ZRBVCEE_HEADING_JS: &str = r##"(() => {
   let found = { fragment: "", served: "" };
   for (const link of document.links) {
     const href = link.getAttribute("href") || "";
@@ -1063,7 +1063,7 @@ const ZRBVCEE_HEADING_JS: &str = r#"(() => {
     }
   }
   return JSON.stringify(found);
-})"#;
+})"##;
 
 /// A call to GitHub's API made from a page standing on the API's own origin:
 /// the token rides the request's header alone and the answer is never cached.
