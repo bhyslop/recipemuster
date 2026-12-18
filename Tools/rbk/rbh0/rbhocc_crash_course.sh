@@ -24,8 +24,8 @@ set -euo pipefail
 test -z "${ZRBHOCC_SOURCED:-}" || return 0
 ZRBHOCC_SOURCED=1
 
-rbho_crash_course() {
-  zrbho_sentinel
+rbhocc_crash_course() {
+  zrbho0_sentinel
 
   buc_doc_brief "Configure your Repo's Environment — tabtargets, regimes, station setup, logs"
   buc_doc_shown || return 0
@@ -34,7 +34,7 @@ rbho_crash_course() {
   local z_rbrd_populated=0
   if test -f "${RBCC_rbrd_file}"; then
     local z_rbrd_moniker_status=0
-    z_rbrd_moniker=$(zrbho_po_extract_capture "${RBCC_rbrd_file}" "RBRD_DEPOT_MONIKER") || z_rbrd_moniker_status=$?
+    z_rbrd_moniker=$(zrbho0_po_extract_capture "${RBCC_rbrd_file}" "RBRD_DEPOT_MONIKER") || z_rbrd_moniker_status=$?
     test "${z_rbrd_moniker_status}" -eq 0 || z_rbrd_moniker=""
     test -z "${z_rbrd_moniker}" || z_rbrd_populated=1
   fi
@@ -44,7 +44,7 @@ rbho_crash_course() {
   if test -n "${BURD_STATION_FILE:-}" && test -f "${BURD_STATION_FILE}"; then
     z_station_present=1
     local z_log_dir_status=0
-    z_log_dir=$(zrbho_po_extract_capture "${BURD_STATION_FILE}" "BURS_LOG_DIR") || z_log_dir_status=$?
+    z_log_dir=$(zrbho0_po_extract_capture "${BURD_STATION_FILE}" "BURS_LOG_DIR") || z_log_dir_status=$?
     test "${z_log_dir_status}" -eq 0 || z_log_dir=""
   fi
 
@@ -116,7 +116,7 @@ rbho_crash_course() {
     buym_cmd_yawp "${BURD_STATION_FILE}"; local -r z_path="${z_buym_yelp}"
     buh_line "${z_mark} Station file present at ${z_path}"
   else
-    zrbho_po_status 0 "Station file not found"
+    zrbho0_po_status 0 "Station file not found"
   fi
   buh_e
 
@@ -154,9 +154,9 @@ rbho_crash_course() {
   buh_line "builds (Cloud Build, GAR-hosted images) — the ${RBYC_PAYOR} track further down."
   buh_e
   if test "${z_rbrd_populated}" = "1"; then
-    zrbho_po_status 1 "${RBYC_RBRD} populated — depot moniker: ${z_rbrd_moniker}"
+    zrbho0_po_status 1 "${RBYC_RBRD} populated — depot moniker: ${z_rbrd_moniker}"
   else
-    zrbho_po_status 0 "${RBYC_RBRD} not populated — depot identity fields are blank"
+    zrbho0_po_status 0 "${RBYC_RBRD} not populated — depot identity fields are blank"
   fi
   buh_e
 

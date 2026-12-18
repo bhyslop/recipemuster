@@ -28,7 +28,7 @@ set -euo pipefail
 source "${BURD_BUK_DIR}/buc_command.sh" || exit 1
 source "${BURD_BUK_DIR}/buym_yelp.sh" || exit 1
 
-zrbho_furnish() {
+zrbho0_furnish() {
   buc_doc_env_row "BURD_BUK_DIR          " "BUK module directory (dispatch-provided)"
   buc_doc_env_row "BURD_TEMP_DIR         " "Temporary directory for intermediate files"
   buc_doc_env_row "BURD_OUTPUT_DIR       " "Directory for command outputs"
@@ -69,9 +69,9 @@ zrbho_furnish() {
   source "${z_rbh0_dir}/rbhodb_director_annex.sh"        || buc_die_now "Failed to source rbhodb_director_annex.sh"
   source "${z_rbh0_dir}/rbhodg_director_graft.sh"       || buc_die_now "Failed to source rbhodg_director_graft.sh"
   source "${z_rbh0_dir}/rbhopw_payor_wrapper.sh"        || buc_die_now "Failed to source rbhopw_payor_wrapper.sh"
-  zrbho_kindle
+  zrbho0_kindle
 }
 
-buc_execute rbho_ "Onboarding Guides" zrbho_furnish "$@"
+buc_execute rbho "Onboarding Guides" zrbho0_furnish "$@"
 
 # eof
