@@ -26,6 +26,10 @@ set -euo pipefail
 test -z "${ZRBGC_SOURCED:-}" || buc_die_now "Module rbgc multiply sourced - check sourcing hierarchy"
 ZRBGC_SOURCED=1
 
+# The surface forms of the governed words this module speaks. The sourced file
+# carries its own inclusion guard, so a sibling sourcing it costs nothing.
+source "${BASH_SOURCE[0]%/*}/../rbc0/rbcg_breviary.sh" || buc_die_now "Failed to source rbcg_breviary.sh"
+
 # Tinder constants (pure string literals, no variable expansion — available at source time)
 # Depot project ID infix between RBRD_CLOUD_PREFIX and RBRD_DEPOT_MONIKER, consumed
 # by rbdc_derived.sh's RBDC_DEPOT_PROJECT_ID derivation.
@@ -55,7 +59,7 @@ zrbgc_kindle() {
   # Basic Configuration
   readonly RBGC_ADMIN_ROLE="rbw-admin"
   readonly RBGC_PAYOR_ROLE="rbw-payor"
-  readonly RBGC_PAYOR_APP_NAME="Recipe Bottle Payor"
+  readonly RBGC_PAYOR_APP_NAME="Recipe ${RBCG_BOTTLE_BASE_LETTRINE} Payor"
 
   # Timeouts
   readonly RBGC_MAX_CONSISTENCY_SEC=90
@@ -179,7 +183,7 @@ zrbgc_kindle() {
   # Each ark type is a plain basename sibling under rbi_hm/<hallmark>/.
   readonly RBGC_ARK_BASENAME_IMAGE="image"
   readonly RBGC_ARK_BASENAME_ABOUT="about"
-  readonly RBGC_ARK_BASENAME_VOUCH="vouch"
+  readonly RBGC_ARK_BASENAME_VOUCH="${RBCG_ARK_VOUCH_BASE}"
   readonly RBGC_ARK_BASENAME_DIAGS="diags"
   readonly RBGC_ARK_BASENAME_ATTEST="attest"
   readonly RBGC_ARK_BASENAME_POUCH="pouch"
@@ -236,7 +240,7 @@ zrbgc_kindle() {
   # rbld-vouch-3: rblv_git_commit added — the dispatching HEAD commit, stamped at
   #   the shared vouch-push step (rbgjl02) from the spine-injected substitution.
   # Pre-MVP: no back-compat; every author writes rblv_ keys, augur reads rblv_ ONLY.
-  readonly RBGC_LODE_VOUCH_SCHEMA="rbld-vouch-3"    # unsigned, schema-versioned, rblv_ sprue
+  readonly RBGC_LODE_VOUCH_SCHEMA="rbld-${RBCG_ARK_VOUCH_BASE}-3"    # unsigned, schema-versioned, rblv_ sprue
 
   # Conjure resolved-base image label — the sprued key prefix for the per-slot base
   # digest pins rbgjb03/rbgjb04 emit onto the consumer image (and which survive the
@@ -318,7 +322,7 @@ zrbgc_kindle() {
   # recognizes the manor's pool by it among the org's others in its list-and-match drift
   # guard; the manor's teardown (rbgp_manor_raze) deletes only a pool carrying it. The
   # value never changes: every standing Recipe Bottle pool carries it.
-  readonly RBGC_WORKFORCE_POOL_MARKER="Recipe Bottle manor federation pool"
+  readonly RBGC_WORKFORCE_POOL_MARKER="Recipe ${RBCG_BOTTLE_BASE_LETTRINE} manor federation pool"
 
   # DisplayName anchor used across depot-creation sites (depot project,
   # Mason SA, Governor SA). Search backend filters CRM v3 projects:search
