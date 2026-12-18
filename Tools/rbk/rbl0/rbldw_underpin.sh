@@ -21,7 +21,7 @@
 #   underpin — capture a vendor-published WSL rootfs into a Lode (Director creds)
 # The wsl kind rides the capture-assembly spine (rblds_): this body owns only the
 # kind-specific data — the underpin recipe (curl+gpg fetch/verify + gcrane-append
-# wrap + vouch-push) and the substitutions blob — and composes them through
+# append + vouch-push) and the substitutions blob — and composes them through
 # zrblds_spine_dispatch / zrblds_spine_extract_single. No build-submission or
 # step-composition machinery lives here.
 #
@@ -29,7 +29,7 @@
 # tarball + an out-of-band published checksum, NOT an OCI registry image — so it
 # cannot reuse the gcrane/docker registry-pull steps. Its fetch step (rbgjl04) fetches
 # over curl, GPG-verifies the vendor's published SHA256SUMS against a pinned
-# signing-key fingerprint, verifies the rootfs bytes, and stages the tarball; the wrap
+# signing-key fingerprint, verifies the rootfs bytes, and stages the tarball; the append
 # step (rbgjl05) gcrane-appends it as an opaque single-layer OCI member (never
 # extracted). Acquisition runs cloud-side; the workstation only assembles the URL from
 # the version arguments.
@@ -53,11 +53,11 @@ source "${BASH_SOURCE[0]%/*}/../rbc0/rbcg_breviary.sh" || buc_die_now "Failed to
 # Internal Helpers (zrbldw_*)
 
 # Internal: compose the underpin capture recipe (curl+gpg fetch/verify + gcrane-append
-# wrap + vouch-push) and its substitutions blob, then ride the capture spine to submit
+# append + vouch-push) and its substitutions blob, then ride the capture spine to submit
 # and poll. The spine owns the capture-domain build knobs (mason SA, TETHER pool,
 # regime timeout); this body chooses only the recipe, the substitutions, and the poll
 # ceiling. Three steps across two builders: the fetch/verify rides the reliquary docker
-# builder (curl + apt-installed gnupg), the wrap and vouch-push ride the reliquary gcrane
+# builder (curl + apt-installed gnupg), the append and vouch-push ride the reliquary gcrane
 # builder. wsl is vessel-less — it carries no RBRV_RELIQUARY — but resolves the pinned
 # cohort from the repo-elected RBRR_SUBSTRATE_RELIQUARY, so every builder is a content-
 # pinned reliquary member, zero unpinned aspects (RBr_p7c), same as bole. The caller
@@ -78,7 +78,7 @@ zrbldw_underpin_submit() {
   local -r z_gar_path="${RBGD_GAR_PROJECT_ID}/${RBDC_GAR_REPOSITORY}"
 
   # Recipe rows: script_path|builder_image|id|entrypoint, pre-resolved for the spine.
-  # Fetch/verify on the reliquary docker builder (curl + apt-installed gnupg); wrap +
+  # Fetch/verify on the reliquary docker builder (curl + apt-installed gnupg); append +
   # vouch on the reliquary gcrane builder (busybox). Both resolve from the pinned
   # substrate-reliquary cohort (z_rbfc_tool_*), never a floating bootstrap — bole's
   # pattern, extended to the vessel-less substrate captures (RBr_p7c).
@@ -181,7 +181,7 @@ rbldw_underpin() {
 
   zrbldw_underpin_submit "${zSECRET_token}" "${z_url}" "${z_stamp}"
   # Shared single-slot extract (rblds_): the fetch step (step 0) authors the
-  # output; the wrap and vouch-push steps write none.
+  # output; the append and vouch-push steps write none.
   zrblds_spine_extract_single "${ZRBLD0_UNDERPIN_PREFIX}" "${RBGC_LODE_BRAND_WSL}" "Underpin"
 
   buc_success "Underpin complete: ${z_url} -> ${RBGL_LODES_ROOT}/${z_stamp}"
