@@ -93,6 +93,13 @@ It contacts no remote, and refuses a home where a seat already stands.
 A seat needs none of steps 2, 3 and 5: it builds its own kennel, the opening of each round reads the public repository, and no retired instrument ever stood beside it.
 Run the practice doors from the seat and never from the maintainer repository: its [regulus](#rb.regulus) lands inside the practice home.
 
+Then make the landing reading's machine identity, once in each tree you run the practice doors from: run `tt/rbvw-i.PrintIdentityGuide.sh` there and follow what it prints.
+The identity is a GitHub account of its own, named for the mystagogue, signed in only in a Chrome profile of its own, never the walks' profile and never your own sign-in.
+Its settings stand beside the station file, and its own token stands in the station's secrets directory, never in a repository, the profile standing outside every repository too.
+No credential of the stand-in owner's account is made for it: you invite it onto the stand-in by hand at the console, as the guide's last steps and every recreate say, and its own token accepts.
+It reaches the stand-in and nothing else; on a repository a personal account owns, a collaborator is given write access, never read alone.
+The reading needs Google Chrome on the station: on Linux `google-chrome` on the search path, on macOS in the system's applications folder.
+
 <a id="rb.practiceopening"></a>
 ### Opening a round
 
@@ -140,6 +147,10 @@ Type each line in order, editing only the first to give an absolute path for a n
 
 Then read the stand-in again with the first line above and confirm both branches stand at real public main's commit.
 
+Then invite the landing reading's machine identity onto it, the recreate having dropped it: at its collaborators page choose Add people and name the account the settings file `rbvi.env` beside the station file holds; the landing reading's next read accepts the invitation as the identity:
+
+- `https://github.com/bhyslop/recipebottle-grandstand-practice/settings/access`
+
 Discard the fresh clone afterwards with `rm -rf "${FRESH_CLONE}"`; it is never a working directory of the ceremony.
 
 <a id="rb.practiceround"></a>
@@ -161,6 +172,9 @@ Run the three commands under their practice doors, reading each stop as the real
    Take the reading as the reveal describes it: open the pull request in the practice [narthex](#rb.narthex), read its files and merge it, never deleting its branch.
 4. Run `tt/rbvw-o.Ostend.palaestra.sh`.
    It refuses until the main of the practice [narthex](#rb.narthex) holds the [regulus](#rb.regulus) tree, then stops four times, exactly as the real [ostend](#rb.ostend) does (the file list with the prepared text and the public name, the staging push, the promotion, the tag), but every push it makes lands on the stand-in, never the public repository.
+5. Run `tt/rbvw-l.Epopteia.palaestra.sh «public name»`.
+   It reads, as the machine identity, where each link the kit prints comes to rest on the stand-in at the tag the round left there, the stand-in's address in place of the public one, with a positive and a negative control on every page.
+   Either control reading wrong halts it with exit 1, and a link that missed ends it with exit 2 and is a finding.
 
 A practice cohobation whose battery is green has run dry for the round.
 The reading's pull request is a console act, yours in practice as in the reveal.
@@ -326,10 +340,11 @@ No fresh clone is made for the promotion, and you type no push line in the revea
 <a id="rb.closeout"></a>
 ## Closeout
 
-1. Confirm the public README serves at its URL and that every anchor in it resolves on the live page.
-   Open the same page at the tag, `https://github.com/scaleinv/recipebottle/blob/«public name»/README.md`, the address the delivered kit's own links name.
-   Links into main go live only at promotion, and those into the tag only once it is pushed; before the push only their structure was checked, by the `pyx` sweep.
-   A reading that finds each id present has not proven a link lands: among the links you open by hand, open one to an anchor written with a capital, such as `#Provenance`, and see that the page moves to it.
+1. Run `tt/rbvw-l.Epopteia.agora.sh «public name»`.
+   It reads where each link the delivered kit prints comes to rest, at the address the kit prints, the tag, and on public main's README, in a fresh browser profile signed in to nothing, with a positive and a negative control on every page.
+   Either control reading wrong halts it with exit 1, and a link that missed ends it with exit 2 and is a finding.
+   Links into main go live only at promotion, and those into the tag only once it is pushed; before the push the `pyx` sweep proved that each link's fragment equals an id the README holds, and the practice round's reading that the links land on the stand-in.
+   A reading that finds each id present has not proven a link lands, so no step here takes one as proof.
 2. Spot-check the repository front page and the github.io render.
 3. Delete the public `POSTULANT_LOCAL` branch: the branch ruleset refuses the delete, so relax it at `https://github.com/scaleinv/recipebottle/settings/rules/1880505`, delete the branch, and restore the ruleset at once.
    Read it restored by GitHub's API, as the preparation does, and see that its `enforcement` reads `active`, reading again after a pause where a read just after the save shows the old state:
