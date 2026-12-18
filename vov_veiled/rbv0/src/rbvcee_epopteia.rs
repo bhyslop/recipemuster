@@ -98,10 +98,7 @@ pub(crate) struct rbvcee_Call {
 /// word of letters, digits and the marks a constant reference and an address
 /// carry, so a call's text can never run as a command.
 pub(crate) fn rbvcee_argument_admitted(argument: &str) -> bool {
-    let Some(inner) = argument
-        .strip_prefix('"')
-        .and_then(|a| a.strip_suffix('"'))
-    else {
+    let Some(inner) = argument.strip_prefix('"').and_then(|a| a.strip_suffix('"')) else {
         return false;
     };
     !inner.is_empty()
@@ -248,14 +245,12 @@ pub(crate) fn rbvcee_parted(link: &str) -> Result<(String, String), String> {
 
 /// The owner and name of a github.com repository's https address.
 pub(crate) fn rbvcee_owner_and_name(https: &str) -> Result<(String, String), String> {
-    let rest = https
-        .strip_prefix("https://github.com/")
-        .ok_or_else(|| {
-            format!(
-                "{} is no github.com address",
-                https, //
-            )
-        })?;
+    let rest = https.strip_prefix("https://github.com/").ok_or_else(|| {
+        format!(
+            "{} is no github.com address",
+            https, //
+        )
+    })?;
     match rest.split('/').collect::<Vec<_>>().as_slice() {
         [owner, name] if !owner.is_empty() && !name.is_empty() => {
             Ok((owner.to_string(), name.to_string()))
@@ -461,7 +456,7 @@ fn zrbvcee_value(bytes: &[u8], at: &mut usize) -> Result<rbvcee_Json, String> {
                         return Err(format!(
                             "JSON: a list unclosed at byte {}",
                             at, //
-                        ))
+                        ));
                     }
                 }
             }
@@ -504,7 +499,7 @@ fn zrbvcee_value(bytes: &[u8], at: &mut usize) -> Result<rbvcee_Json, String> {
                         return Err(format!(
                             "JSON: a map unclosed at byte {}",
                             at, //
-                        ))
+                        ));
                     }
                 }
             }
@@ -692,7 +687,9 @@ pub(crate) fn rbvcee_identity_judged(
     let shaped = !account.is_empty()
         && !account.starts_with('-')
         && !account.ends_with('-')
-        && account.chars().all(|c| c.is_ascii_alphanumeric() || c == '-');
+        && account
+            .chars()
+            .all(|c| c.is_ascii_alphanumeric() || c == '-');
     if !shaped {
         return Err(format!(
             "{}: the account {:?} is no GitHub account name",
@@ -1236,7 +1233,12 @@ impl zrbvcee_Browser {
         }
     }
 
-    fn zrbvcee_await_event(&mut self, method: &str, session: &str, wait: Duration) -> Result<bool, String> {
+    fn zrbvcee_await_event(
+        &mut self,
+        method: &str,
+        session: &str,
+        wait: Duration,
+    ) -> Result<bool, String> {
         let until = Instant::now() + wait;
         loop {
             let held = self.events.iter().position(|e| {
@@ -1279,7 +1281,8 @@ impl zrbvcee_Browser {
 
     /// A new tab, sized and speaking as an ordinary browser, and its session.
     fn zrbvcee_tab_open(&mut self) -> Result<(String, String), String> {
-        let created = self.zrbvcee_send("Target.createTarget", "{\"url\":\"about:blank\"}", None)?;
+        let created =
+            self.zrbvcee_send("Target.createTarget", "{\"url\":\"about:blank\"}", None)?;
         let target = created
             .rbvcee_get("targetId")
             .and_then(|t| t.rbvcee_text())
@@ -1308,7 +1311,11 @@ impl zrbvcee_Browser {
             RBVCEE_VIEW_WIDTH,
             RBVCEE_VIEW_HEIGHT, //
         );
-        self.zrbvcee_send("Emulation.setDeviceMetricsOverride", &metrics, Some(&session))?;
+        self.zrbvcee_send(
+            "Emulation.setDeviceMetricsOverride",
+            &metrics,
+            Some(&session),
+        )?;
         Ok((target, session))
     }
 
@@ -1402,7 +1409,11 @@ impl zrbvcee_Browser {
         outcome
     }
 
-    fn zrbvcee_heading_in(&mut self, session: &str, page: &str) -> Result<(String, String), String> {
+    fn zrbvcee_heading_in(
+        &mut self,
+        session: &str,
+        page: &str,
+    ) -> Result<(String, String), String> {
         self.zrbvcee_load(session, page)?;
         self.zrbvcee_settle(session)?;
         let said = self.zrbvcee_evaluate(session, &format!("{}()", ZRBVCEE_HEADING_JS), false)?;
@@ -1516,7 +1527,11 @@ fn zrbvcee_kit_calls(top: &Path) -> Result<Vec<rbvcee_Call>, String> {
                 e, //
             )
         })?;
-        let rel = path.strip_prefix(top).unwrap_or(&path).display().to_string();
+        let rel = path
+            .strip_prefix(top)
+            .unwrap_or(&path)
+            .display()
+            .to_string();
         calls.extend(rbvcee_calls(&rel, &text)?);
     }
     if calls.is_empty() {
@@ -1532,7 +1547,11 @@ fn zrbvcee_kit_calls(top: &Path) -> Result<Vec<rbvcee_Call>, String> {
 /// The links the kit prints for `name`, each once, in call order, and the
 /// repository address they open: the kit's own bash, kindled over a scratch copy
 /// of the constants module carrying the name.
-pub(crate) fn rbvcee_printed(top: &Path, scratch: &Path, name: &str) -> Result<(String, Vec<String>), String> {
+pub(crate) fn rbvcee_printed(
+    top: &Path,
+    scratch: &Path,
+    name: &str,
+) -> Result<(String, Vec<String>), String> {
     let calls = zrbvcee_kit_calls(top)?;
     for needed in [ZRBVCEE_BUC_COMMAND, ZRBVCEE_BUYM_YELP, ZRBVCEE_VOCABULARY] {
         if !top.join(needed).is_file() {
@@ -1778,7 +1797,11 @@ pub fn rbvcee_epopteia_conduct(world: rbvcew_world::rbvcew_World, reference: &st
                 identity.account, //
             ));
             let set = relocated(bundle.base_https, reference);
-            (identity.profile.clone(), vec![set], Some((identity, tokens)))
+            (
+                identity.profile.clone(),
+                vec![set],
+                Some((identity, tokens)),
+            )
         }
         rbvcew_world::rbvcew_World::Agora => {
             if printed_repository != bundle.base_https {
@@ -1863,7 +1886,9 @@ pub fn rbvcee_guide_conduct() -> ExitCode {
     let reading_door = rbvcee_door(
         &top,
         RBVCEE_READING_COLOPHON,
-        Some(rbvcew_world::rbvcew_word(rbvcew_world::rbvcew_World::Palaestra)),
+        Some(rbvcew_world::rbvcew_word(
+            rbvcew_world::rbvcew_World::Palaestra,
+        )),
     );
     let program = rbvcee_program()
         .map(|p| p.display().to_string())
@@ -1885,9 +1910,12 @@ pub fn rbvcee_guide_conduct() -> ExitCode {
         "Machine identity for the landing reading".to_string(),
         String::new(),
         "The landing reading reads the private practice stand-in signed in as a GitHub".to_string(),
-        "account of its own, the machine identity, in a Chrome profile of its own: never".to_string(),
-        "the walks' profile and never your own sign-in. Making the account and signing its".to_string(),
-        "profile in is done by your hands, once on each computer. This guide changes nothing.".to_string(),
+        "account of its own, the machine identity, in a Chrome profile of its own: never"
+            .to_string(),
+        "the walks' profile and never your own sign-in. Making the account and signing its"
+            .to_string(),
+        "profile in is done by your hands, once on each computer. This guide changes nothing."
+            .to_string(),
         String::new(),
         "1. What this computer needs".to_string(),
         format!(
@@ -1921,7 +1949,8 @@ pub fn rbvcee_guide_conduct() -> ExitCode {
             "   {}",
             window.join(" "), //
         ),
-        "   A Chrome window opens on the new profile at GitHub's sign-in page. Sign in as".to_string(),
+        "   A Chrome window opens on the new profile at GitHub's sign-in page. Sign in as"
+            .to_string(),
         "   the identity, then quit that Chrome window: its menu, then Exit or Quit.".to_string(),
         "   Never sign this window in to Chrome itself and never turn on sync.".to_string(),
         String::new(),
@@ -1937,7 +1966,8 @@ pub fn rbvcee_guide_conduct() -> ExitCode {
         ),
         "   its owner in your own browser, open".to_string(),
         "   https://github.com/settings/personal-access-tokens/new".to_string(),
-        "   name it epopteia, choose All repositories, and under Repository permissions".to_string(),
+        "   name it epopteia, choose All repositories, and under Repository permissions"
+            .to_string(),
         "   set Administration to Read and write; generate the token.".to_string(),
         String::new(),
         "7. Write the credential file".to_string(),
@@ -1956,7 +1986,8 @@ pub fn rbvcee_guide_conduct() -> ExitCode {
             "   {} main",
             reading_door, //
         ),
-        "   It invites the identity onto the stand-in where it is not on it, accepts the".to_string(),
+        "   It invites the identity onto the stand-in where it is not on it, accepts the"
+            .to_string(),
         "   invitation as the identity, and reads; both controls must read true.".to_string(),
     ];
     for line in lines {
