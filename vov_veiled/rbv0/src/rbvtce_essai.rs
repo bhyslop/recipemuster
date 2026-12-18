@@ -730,7 +730,7 @@ fn rbvtce_the_built_address_carries_the_name() {
          buym_plain\n\
          RBRR_PUBLIC_DOCS_URL=''\n\
          zrbyc_kindle\n\
-         printf '%s\\n' \"${RBYC_README_URL}\" \"${RBYC_DEPOT}\"\n";
+         printf '%s\\n' \"${RBYC_README_URL}\" \"${RBYC_DEPOT}\" \"${RBCG_RBSGI_DEPOT_PROSOPON_FRAGMENT}\"\n";
     let got = crate::rbvcer_run::rbvcer_capture(
         "bash",
         &[
@@ -746,10 +746,17 @@ fn rbvtce_the_built_address_carries_the_name() {
     let address = "https://github.com/scaleinv/recipebottle/blob/7.8.9/README.md";
     let lines: Vec<&str> = got.stdout.lines().collect();
     assert_eq!(lines.first().copied(), Some(address));
+    let fragment = lines.get(2).copied().unwrap_or_default();
+    assert!(
+        !fragment.is_empty(),
+        "the linked term's constant holds no fragment: {:?}",
+        lines
+    );
     assert!(
         lines.get(1).is_some_and(|l| l.contains(&format!(
-            "{}#Depot",
-            address, //
+            "{}#{}",
+            address,
+            fragment, //
         ))),
         "the linked term does not open the candidate's own page: {:?}",
         lines, //
