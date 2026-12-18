@@ -88,6 +88,7 @@ pub static RBTCEA_FIXTURES: &[&'static rbtcee_Fixture] = &[
     &crate::rbtcgk_depot::RBTCGK_FIXTURE_FREEHOLD_ESTABLISH,
     &crate::rbtcgk_depot::RBTCGK_FIXTURE_FREEHOLD_CHURN,
     &crate::rbtcgo_onboarding::RBTCGO_FIXTURE_ONBOARDING_SEQUENCE,
+    &crate::rbtcgo_onboarding::RBTCGO_FIXTURE_KLUDGE_ORIGIN,
     &crate::rbtcgo_onboarding::RBTCGO_FIXTURE_KLUDGE_TADMOR,
     &crate::rbtcgd_dogfight::RBTCGD_FIXTURE_DOGFIGHT,
     &crate::rbtchl_calibrant::RBTCHL_FIXTURE_VERDICTS,
@@ -365,10 +366,13 @@ pub static RBTCEA_SUITES: &[rbtcee_Suite] = &[
             &crate::rbtcgd_dogfight::RBTCGD_FIXTURE_DOGFIGHT, //
         ],
     },
-    // Tadmor self-contained — fully local, no GCP/depot/project. Two fixtures in
-    // sequence: kludge-tadmor builds BOTH vessels (sentry + bottle) locally and
-    // commits each hallmark (the fixture owns the notch — same precedent as
-    // onboarding's rbtcgo_kludge_nameplate); then the tadmor crucible fixture
+    // Tadmor self-contained — fully local, no GCP/depot/project. Three fixtures in
+    // sequence: kludge-origin first proves a local build takes its base from the
+    // origin over a filled anchor and refuses a vessel built from another vessel's
+    // image, leaving the tree as it found it; then kludge-tadmor builds BOTH
+    // vessels (sentry + bottle) locally and commits each hallmark (the fixture
+    // owns the notch — same precedent as onboarding's rbtcgo_kludge_nameplate);
+    // then the tadmor crucible fixture
     // charges against the now-clean nameplate, runs the security cases, quenches.
     // The build is a separate fixture (nameplate passed explicitly) rather than
     // a self-charging tadmor fixture, because the crucible security cases resolve
@@ -376,6 +380,7 @@ pub static RBTCEA_SUITES: &[rbtcee_Suite] = &[
     rbtcee_Suite {
         name: "siege",
         fixtures: &[
+            &crate::rbtcgo_onboarding::RBTCGO_FIXTURE_KLUDGE_ORIGIN,
             &crate::rbtcgo_onboarding::RBTCGO_FIXTURE_KLUDGE_TADMOR,
             &crate::rbtccc_crucible::RBTCCC_FIXTURE_TADMOR, //
         ],

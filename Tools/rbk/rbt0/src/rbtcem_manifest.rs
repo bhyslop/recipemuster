@@ -194,6 +194,16 @@ pub const RBTCEM_FIXTURE_ONBOARDING_SEQUENCE: &str = "onboarding-sequence";
 // charges against a clean nameplate). Reuses onboarding's kludge helper minus
 // its reliquary-touchmark witness probe — local kludge has no GCP/reliquary dep.
 pub const RBTCEM_FIXTURE_KLUDGE_TADMOR: &str = "kludge-tadmor";
+// Kludge-origin fixture: a local build takes each base from the origin its
+// vessel declares and never reads the depot's registry. One case drives the
+// local build of a vessel whose slot-1 anchor is filled with a locator captured
+// nowhere and asserts it passes, saying the anchor is the cloud build's; one
+// drives the vessel whose origin names another vessel and asserts the refusal
+// comes before any pull or build. Stands first in siege.
+pub const RBTCEM_FIXTURE_KLUDGE_ORIGIN: &str = concat!(
+    crate::rbtgeb_breviary::rbtgeb_ark_kludge_base!(),
+    "-origin", //
+);
 // Dogfight cloud-build viability fixture — runs against a standing
 // operator-levied depot, proving the cloud-build → summon → run path yields a
 // runnable artifact with NO crucible charged (the orthogonal axis skirmish
@@ -412,6 +422,8 @@ pub fn rbtcem_required_colophons(fixture: &str) -> Option<&'static [&'static str
         RBTCEM_FIXTURE_KLUDGE_TADMOR => {
             Some(&[RBTGEC_CRUCIBLE_KLUDGE_SENTRY, RBTGEC_CRUCIBLE_KLUDGE_BOTTLE])
         }
+        // kludge-origin drives the local build door alone, once per case.
+        RBTCEM_FIXTURE_KLUDGE_ORIGIN => Some(&[RBTGEC_KLUDGE_VESSEL]),
         // dogfight ordains/summons/abjures a single conjure-mode hallmark; the
         // bare container-runtime run is shelled directly, not via a colophon.
         RBTCEM_FIXTURE_DOGFIGHT => Some(&[
