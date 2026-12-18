@@ -58,7 +58,7 @@ zrbho_furnish() {
   zrbrd_kindle
   zrbyc_kindle
   source "${z_rbh0_dir}/rbho0_onboarding.sh"            || buc_die_now "Failed to source rbho0_onboarding.sh"
-  source "${z_rbh0_dir}/rbho0_start_here.sh"            || buc_die_now "Failed to source rbho0_start_here.sh"
+  source "${z_rbh0_dir}/rbhosh_start_here.sh"           || buc_die_now "Failed to source rbhosh_start_here.sh"
   source "${z_rbh0_dir}/rbhocc_crash_course.sh"         || buc_die_now "Failed to source rbhocc_crash_course.sh"
   source "${z_rbh0_dir}/rbhoct_crucible_trunk.sh"       || buc_die_now "Failed to source rbhoct_crucible_trunk.sh"
   source "${z_rbh0_dir}/rbhocq_crucible_quench.sh"      || buc_die_now "Failed to source rbhocq_crucible_quench.sh"

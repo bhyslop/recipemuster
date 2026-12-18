@@ -10,8 +10,8 @@
 
 set -euo pipefail
 
-test -z "${ZRBHW0_SOURCED:-}" || return 0
-ZRBHW0_SOURCED=1
+test -z "${ZRBHWTO_SOURCED:-}" || return 0
+ZRBHWTO_SOURCED=1
 
 rbhw_top() {
   zrbhw_sentinel

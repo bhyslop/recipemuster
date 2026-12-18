@@ -34,7 +34,7 @@ zrbhw_furnish() {
   zrbz_kindle
   source "${z_rbh0_dir}/rbhw0_windows.sh"                    || buc_die_now "Failed to source rbhw0_windows.sh"
   source "${z_rbh0_dir}/rbhwht_handbook_top.sh"              || buc_die_now "Failed to source rbhwht_handbook_top.sh"
-  source "${z_rbh0_dir}/rbhw0_top.sh"                        || buc_die_now "Failed to source rbhw0_top.sh"
+  source "${z_rbh0_dir}/rbhwto_top.sh"                       || buc_die_now "Failed to source rbhwto_top.sh"
   source "${z_rbh0_dir}/rbhwdd_docker_desktop.sh"            || buc_die_now "Failed to source rbhwdd_docker_desktop.sh"
   source "${z_rbh0_dir}/rbhwcd_docker_context_discipline.sh" || buc_die_now "Failed to source rbhwcd_docker_context_discipline.sh"
 

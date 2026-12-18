@@ -21,8 +21,8 @@
 
 set -euo pipefail
 
-test -z "${ZRBHO0_SOURCED:-}" || return 0
-ZRBHO0_SOURCED=1
+test -z "${ZRBHOSH_SOURCED:-}" || return 0
+ZRBHOSH_SOURCED=1
 
 # The vessel-mode words this module prints, from rb's generated constants. The
 # sourced file carries its own inclusion guard, so a sibling sourcing it costs
