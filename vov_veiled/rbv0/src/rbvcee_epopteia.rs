@@ -1816,8 +1816,11 @@ pub fn rbvcee_epopteia_conduct(world: rbvcew_world::rbvcew_World, reference: &st
             rbvcel_log::rbvcel_step(
                 "Reading the public pages in a fresh profile signed in to nothing",
             );
-            let main_set = relocated(bundle.base_https, RBVCEE_MAIN_REF);
-            (profile, vec![printed.clone(), main_set], None)
+            let mut sets = vec![printed.clone()];
+            if reference != RBVCEE_MAIN_REF {
+                sets.push(relocated(bundle.base_https, RBVCEE_MAIN_REF));
+            }
+            (profile, sets, None)
         }
     };
 
@@ -1981,7 +1984,8 @@ pub fn rbvcee_guide_conduct() -> ExitCode {
         "   Neither token is ever written into a repository.".to_string(),
         String::new(),
         "8. Read the stand-in once".to_string(),
-        "   From the maintainer repository, run".to_string(),
+        "   From the tree you run the practice doors from, a practice seat where one".to_string(),
+        "   stands, run".to_string(),
         format!(
             "   {} main",
             reading_door, //
