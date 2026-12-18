@@ -55,12 +55,14 @@ use crate::rbtcee_engine::{
     rbtcee_commit_nameplates,
     rbtcee_commit_vessels,
     rbtcee_commit_vessels_all,
-    rbtcee_config_set_field, //
+    rbtcee_config_set_field,
+    rbtcee_config_zero, //
 };
 use crate::rbtcei_invocation::{
     rbtcei_Context,
     rbtcei_gar_ref_categorical,
     rbtcei_gar_ref_fact,
+    rbtcei_invoke_global,
     rbtcei_invoke_or_fail,
     rbtcei_ordain_capture,
     rbtcei_ordain_capture_full,
@@ -69,6 +71,7 @@ use crate::rbtcei_invocation::{
     RBTCEI_BURE_CONFIRM_SKIP, //
 };
 use crate::rbtcem_manifest::{
+    RBTCEM_FIXTURE_KLUDGE_ORIGIN,
     RBTCEM_FIXTURE_KLUDGE_TADMOR,
     RBTCEM_FIXTURE_ONBOARDING_SEQUENCE, //
 };
@@ -95,6 +98,7 @@ use crate::rbtgec_consts::{
     RBTGEC_ENSCONCE_BOLE,
     RBTGEC_FEOFF_BOLE,
     RBTGEC_JETTISON_HALLMARK_IMAGE,
+    RBTGEC_KLUDGE_VESSEL,
     RBTGEC_MITRE_HALLMARK,
     RBTGEC_PLUMB_COMPACT,
     RBTGEC_PLUMB_FULL,
@@ -135,6 +139,10 @@ const RBTCGO_VESSEL_DIR_JUPYTER: &str = concat!(
 const RBTCGO_VESSEL_DIR_GRAFT: &str = concat!(
     crate::rbtcee_vessels_dir!(),
     "/rbev_graft_demo", //
+);
+const RBTCGO_VESSEL_DIR_BUSYBOX: &str = concat!(
+    crate::rbtcee_vessels_dir!(),
+    "/rbev_busybox", //
 );
 
 // ── Nameplate monikers ────────────────────────────────────────
@@ -664,6 +672,252 @@ pub static RBTCGO_FIXTURE_KLUDGE_TADMOR: rbtcee_Fixture = rbtcee_Fixture {
     setup: None,
     teardown: None,
     cases: RBTCGO_CASES_KLUDGE_TADMOR,
+    credless: false,
+    tariff: rbtcee_Tariff {
+        min_secs: None,
+        max_secs: Some(600),
+        invocations: None,
+    },
+};
+
+// ── Kludge origin: a local build takes its base from the origin ──
+//
+// A local build never reads the depot's registry: each slot's base is the
+// origin its vessel declares, whatever the anchor holds, and a vessel whose
+// origin names another vessel has no local build. One case holds the pass over
+// a filled anchor, one the refusal.
+
+/// Slot-1 anchor field the pass case fills and restores.
+const RBTCGO_KLUDGE_ORIGIN_ANCHOR_VAR: &str = "RBRV_IMAGE_1_ANCHOR";
+
+/// A well-formed bole locator naming an image captured nowhere: the touchmark
+/// is dated to a day no capture ever ran. Shape mirrors rbflf_feoff.sh's
+/// `${RBGL_LODES_ROOT}/${touchmark}:${tag}`.
+const RBTCGO_KLUDGE_ORIGIN_UNCAPTURED_LOCATOR: &str = concat!(
+    "rbi_ld",
+    "/b000101000000:",
+    "rbi_bole", //
+);
+
+/// The door's anchor line, as rbfk_kludge.sh prints it for a filled anchor:
+/// the field named filled, and the public origin the build takes instead.
+const RBTCGO_KLUDGE_ORIGIN_ANCHOR_FILLED: &str = "RBRV_IMAGE_1_ANCHOR is filled";
+const RBTCGO_KLUDGE_ORIGIN_PUBLIC_ORIGIN: &str = "builds from the public origin";
+
+/// rbfk_kludge.sh's refusal of a vessel built from another vessel's image.
+const RBTCGO_KLUDGE_ORIGIN_REFUSAL: &str = "has no local build";
+
+/// rbfk_kludge.sh's pull line and build step; neither may stand in a capture
+/// the refusal ended.
+const RBTCGO_KLUDGE_ORIGIN_PULL_LINE: &str = "pulling from upstream";
+const RBTCGO_KLUDGE_ORIGIN_BUILD_STEP: &str = "Building image locally";
+
+/// Write one drive's stdout and stderr into the case directory.
+fn zrbtcgo_kludge_origin_keep(
+    dir: &Path,
+    label: &str,
+    result: &crate::rbtcei_invocation::rbtcei_InvokeResult,
+) {
+    let _ = std::fs::write(
+        dir.join(format!(
+            "{}-stdout.txt",
+            label, //
+        )),
+        &result.stdout,
+    );
+    let _ = std::fs::write(
+        dir.join(format!(
+            "{}-stderr.txt",
+            label, //
+        )),
+        &result.stderr,
+    );
+}
+
+/// Zero the busybox slot-1 anchor and commit; a no-op where it already reads blank.
+fn zrbtcgo_kludge_origin_restore(root: &Path) -> Result<(), String> {
+    let rbrv = root.join(RBTCGO_VESSEL_DIR_BUSYBOX).join(RBTGEC_RBRV_FILE);
+    rbtcee_config_zero(&rbrv, RBTCGO_KLUDGE_ORIGIN_ANCHOR_VAR)?;
+    rbtcee_commit_vessels(
+        root,
+        &[RBTCGO_VESSEL_DIR_BUSYBOX],
+        &format!(
+            "{}: restore {} blank",
+            RBTCEM_FIXTURE_KLUDGE_ORIGIN,
+            RBTCGO_KLUDGE_ORIGIN_ANCHOR_VAR, //
+        ),
+    )
+}
+
+/// Fill busybox's slot-1 anchor with a locator naming an image captured
+/// nowhere, commit it, and drive the local build of busybox: it passes, taking
+/// its base from the public origin, and says the anchor is the cloud build's.
+/// The anchor is zeroed and committed again whatever the drive returned.
+fn rbtcgo_kludge_origin_over_anchor(dir: &Path) -> rbtcee_Verdict {
+    rbtccc_with_ctx(|ctx| zrbtcgo_kludge_origin_over_anchor_impl(ctx, dir))
+}
+
+fn zrbtcgo_kludge_origin_over_anchor_impl(ctx: &mut rbtcei_Context, dir: &Path) -> rbtcee_Verdict {
+    let root = ctx.rbtcei_project_root().to_path_buf();
+    let rbrv = root.join(RBTCGO_VESSEL_DIR_BUSYBOX).join(RBTGEC_RBRV_FILE);
+
+    let filled = rbtcee_config_set_field(
+        &rbrv,
+        RBTCGO_KLUDGE_ORIGIN_ANCHOR_VAR,
+        RBTCGO_KLUDGE_ORIGIN_UNCAPTURED_LOCATOR,
+    )
+    .and_then(|()| {
+        rbtcee_commit_vessels(
+            &root,
+            &[RBTCGO_VESSEL_DIR_BUSYBOX],
+            &format!(
+                "{}: fill {} with a locator captured nowhere",
+                RBTCEM_FIXTURE_KLUDGE_ORIGIN,
+                RBTCGO_KLUDGE_ORIGIN_ANCHOR_VAR, //
+            ),
+        )
+    });
+    if let Err(e) = filled {
+        let restored = zrbtcgo_kludge_origin_restore(&root);
+        return rbtcee_Verdict::Fail(format!(
+            "fill {}: {} (restore: {:?})",
+            RBTCGO_KLUDGE_ORIGIN_ANCHOR_VAR,
+            e,
+            restored, //
+        ));
+    }
+
+    let drive = rbtcei_invoke_global(
+        ctx,
+        RBTGEC_KLUDGE_VESSEL,
+        &[RBTCGO_VESSEL_DIR_BUSYBOX],
+        &[], //
+    );
+    let restored = zrbtcgo_kludge_origin_restore(&root);
+
+    let result = match drive {
+        Ok(r) => r,
+        Err(e) => {
+            return rbtcee_Verdict::Fail(format!(
+                "{} {} invocation: {}",
+                RBTGEC_KLUDGE_VESSEL,
+                RBTCGO_VESSEL_DIR_BUSYBOX,
+                e, //
+            ));
+        }
+    };
+    zrbtcgo_kludge_origin_keep(dir, "over-anchor", &result);
+
+    if let Err(e) = restored {
+        return rbtcee_Verdict::Fail(format!(
+            "restore {}: {}",
+            RBTCGO_KLUDGE_ORIGIN_ANCHOR_VAR,
+            e, //
+        ));
+    }
+    if result.exit_code != 0 {
+        return rbtcee_Verdict::Fail(format!(
+            "{} {} over a filled anchor exit {}\n{}",
+            RBTGEC_KLUDGE_VESSEL,
+            RBTCGO_VESSEL_DIR_BUSYBOX,
+            result.exit_code,
+            result.stderr, //
+        ));
+    }
+    let capture = format!(
+        "{}{}",
+        result.stdout,
+        result.stderr, //
+    );
+    if !capture.contains(RBTCGO_KLUDGE_ORIGIN_ANCHOR_FILLED)
+        || !capture.contains(RBTCGO_KLUDGE_ORIGIN_PUBLIC_ORIGIN)
+    {
+        return rbtcee_Verdict::Fail(format!(
+            "no anchor line ('{}' ... '{}') in the capture:\n{}",
+            RBTCGO_KLUDGE_ORIGIN_ANCHOR_FILLED,
+            RBTCGO_KLUDGE_ORIGIN_PUBLIC_ORIGIN,
+            capture, //
+        ));
+    }
+    rbtcee_Verdict::Pass
+}
+
+/// Drive the local build of the airgap bottle, whose origin names the forge
+/// vessel: it refuses, naming that the vessel has no local build, before any
+/// pull and before any build step.
+fn rbtcgo_kludge_origin_vessel_base_refused(dir: &Path) -> rbtcee_Verdict {
+    rbtccc_with_ctx(|ctx| zrbtcgo_kludge_origin_vessel_base_refused_impl(ctx, dir))
+}
+
+fn zrbtcgo_kludge_origin_vessel_base_refused_impl(
+    ctx: &mut rbtcei_Context,
+    dir: &Path,
+) -> rbtcee_Verdict {
+    let result = match rbtcei_invoke_global(
+        ctx,
+        RBTGEC_KLUDGE_VESSEL,
+        &[RBTCGO_VESSEL_DIR_AIRGAP_BOTTLE],
+        &[], //
+    ) {
+        Ok(r) => r,
+        Err(e) => {
+            return rbtcee_Verdict::Fail(format!(
+                "{} {} invocation: {}",
+                RBTGEC_KLUDGE_VESSEL,
+                RBTCGO_VESSEL_DIR_AIRGAP_BOTTLE,
+                e, //
+            ));
+        }
+    };
+    zrbtcgo_kludge_origin_keep(dir, "vessel-base", &result);
+
+    let capture = format!(
+        "{}{}",
+        result.stdout,
+        result.stderr, //
+    );
+    if result.exit_code == 0 {
+        return rbtcee_Verdict::Fail(format!(
+            "{} {} exit 0, expected a refusal:\n{}",
+            RBTGEC_KLUDGE_VESSEL,
+            RBTCGO_VESSEL_DIR_AIRGAP_BOTTLE,
+            capture, //
+        ));
+    }
+    if !capture.contains(RBTCGO_KLUDGE_ORIGIN_REFUSAL) {
+        return rbtcee_Verdict::Fail(format!(
+            "exit {} without the refusal line ('{}'):\n{}",
+            result.exit_code,
+            RBTCGO_KLUDGE_ORIGIN_REFUSAL,
+            capture, //
+        ));
+    }
+    for absent in [
+        RBTCGO_KLUDGE_ORIGIN_PULL_LINE,
+        RBTCGO_KLUDGE_ORIGIN_BUILD_STEP, //
+    ] {
+        if capture.contains(absent) {
+            return rbtcee_Verdict::Fail(format!(
+                "the refusal came after '{}' stood in the capture:\n{}",
+                absent,
+                capture, //
+            ));
+        }
+    }
+    rbtcee_Verdict::Pass
+}
+
+pub static RBTCGO_CASES_KLUDGE_ORIGIN: &[rbtcee_Case] = &[
+    rbtcee_case!(rbtcgo_kludge_origin_over_anchor),
+    rbtcee_case!(rbtcgo_kludge_origin_vessel_base_refused),
+];
+
+pub static RBTCGO_FIXTURE_KLUDGE_ORIGIN: rbtcee_Fixture = rbtcee_Fixture {
+    name: RBTCEM_FIXTURE_KLUDGE_ORIGIN,
+    disposition: rbtcee_Disposition::StateProgressing,
+    setup: None,
+    teardown: None,
+    cases: RBTCGO_CASES_KLUDGE_ORIGIN,
     credless: false,
     tariff: rbtcee_Tariff {
         min_secs: None,

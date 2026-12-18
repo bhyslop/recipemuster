@@ -154,7 +154,7 @@ The [retriever](#rb.retriever) [summons](#rb.summon) images for local use, [tall
 
 A specification for a container image, built from source ([conjure](#rb.conjure)), mirrored from upstream ([annex](#rb.annex)), or pushed from local ([graft](#rb.graft)).
 Each [vessel](#rb.vessel) is a directory under `rbmm_moorings/rbmv_vessels/` containing at minimum an `rbrv.env` configuration file; [conjure](#rb.conjure) [vessels](#rb.vessel) also include a Dockerfile.
-A [conjure](#rb.conjure) [vessel](#rb.vessel) can also be [kludged](#rb.kludge) (built locally for development, its base images fetched beforehand), which is an operation rather than a fourth mode.
+A [conjure](#rb.conjure) [vessel](#rb.vessel) can also be [kludged](#rb.kludge) (built locally for development, each base image pulled from the public upstream its [vessel](#rb.vessel) declares), which is an operation rather than a fourth mode.
 
 ### Hallmark
 
@@ -861,7 +861,8 @@ Tearing down the pool itself is a manor-teardown act, deliberately not [jilt](#r
 **Kludge**
 
 Build a [conjure](#rb.conjure) [vessel's](#rb.vessel) image locally for fast iteration, without [depot](#rb.depot) registry push.
-[Kludging](#rb.kludge) produces a local Docker image for development and testing without involving Cloud Build, its base images already fetched to the [station](#rb.station).
+[Kludging](#rb.kludge) produces a local Docker image for development and testing without involving Cloud Build or the [depot](#rb.depot): each base image is the public upstream the [vessel](#rb.vessel) declares, pulled to the [station](#rb.station) where it is not already there, and no sign-in is asked for.
+A base captured into the [depot](#rb.depot) serves a cloud build alone, and a [vessel](#rb.vessel) built from an image of another [vessel](#rb.vessel) has no local build.
 It builds for the [station's](#rb.station) own platform alone; an image for another platform is [conjured](#rb.conjure) in Cloud Build.
 The resulting image can be used to [charge](#rb.charge) a [crucible](#rb.crucible) directly.
 

@@ -66,10 +66,10 @@ zrbfk_furnish() {
 
   zrbrr_kindle
   zrbrr_enforce
-  # No zrbrd_enforce: kludge is depot-free — its output refs live in the
-  # local kludge namespace (RBGC_KLUDGE_REGISTRY_ROOT), and an anchored
-  # slot's GAR ref miss fails into the wrest remediation, whose own verb
-  # enforces RBRD. RBRD stays kindled: enrolled, locked, inert strings.
+  # No zrbrd_enforce: kludge reads no depot setting — each base image is its
+  # vessel's origin and its output refs live in the local kludge namespace
+  # (RBGC_KLUDGE_REGISTRY_ROOT). RBRD stays kindled because zrbfc0_kindle
+  # composes its module constants from depot names: enrolled, locked, inert.
   zrbrd_kindle
   zrbdc_kindle
 
