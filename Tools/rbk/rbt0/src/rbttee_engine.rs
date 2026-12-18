@@ -654,8 +654,8 @@ fn rbttee_tariff_bounds_are_independent() {
 // None, and each test overrides with its synthetic declared set AFTER
 // set_context. rbtccc_take_context disarms, leaving the worker thread clean.
 
-const ZRBTTEE_CENSUS_COL_USED: &str = "zrbtdte-plinch-used";
-const ZRBTTEE_CENSUS_COL_UNUSED: &str = "zrbtdte-plinch-unused";
+const ZRBTTEE_CENSUS_COL_USED: &str = "pavel-plinch-used";
+const ZRBTTEE_CENSUS_COL_UNUSED: &str = "pavel-plinch-unused";
 
 fn zrbttee_census_invoke_used(_dir: &Path) -> rbtcee_Verdict {
     crate::rbtccc_crucible::rbtccc_with_ctx(|ctx| {
@@ -674,7 +674,7 @@ fn zrbttee_census_invoke_used(_dir: &Path) -> rbtcee_Verdict {
 static ZRBTTEE_CENSUS_CASES: &[rbtcee_Case] = &[crate::rbtcee_case!(zrbttee_census_invoke_used)];
 
 static ZRBTTEE_CENSUS_FIXTURE: rbtcee_Fixture = rbtcee_Fixture {
-    name: "zrbtdte-census-fixture",
+    name: "pavel-census-fixture",
     disposition: rbtcee_Disposition::Independent,
     setup: None,
     teardown: None,
@@ -824,7 +824,7 @@ fn rbttee_run_fixture_permitted_colophon_invocation_not_refused() {
 static ZRBTTEE_CENSUS_NOINVOKE_CASES: &[rbtcee_Case] = &[crate::rbtcee_case!(rbttee_pass)];
 
 static ZRBTTEE_CENSUS_NOINVOKE_FIXTURE: rbtcee_Fixture = rbtcee_Fixture {
-    name: "zrbtdte-census-noinvoke-fixture",
+    name: "pavel-census-noinvoke-fixture",
     disposition: rbtcee_Disposition::Independent,
     setup: None,
     teardown: None,
@@ -878,7 +878,7 @@ fn zrbttee_census_skip(_dir: &Path) -> rbtcee_Verdict {
 static ZRBTTEE_CENSUS_SKIP_CASES: &[rbtcee_Case] = &[crate::rbtcee_case!(zrbttee_census_skip)];
 
 static ZRBTTEE_CENSUS_SKIP_FIXTURE: rbtcee_Fixture = rbtcee_Fixture {
-    name: "zrbtdte-census-skip-fixture",
+    name: "pavel-census-skip-fixture",
     disposition: rbtcee_Disposition::Independent,
     setup: None,
     teardown: None,

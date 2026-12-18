@@ -106,7 +106,7 @@ use crate::rbtgec_consts::{
 const RBTCGH_FACT_TOUCHMARK: &str = "rbgc_fact_lode_touchmark"; // RBF_FACT_LODE_TOUCHMARK
 const RBTCGH_BOLE_TOUCHMARK: &str = "b260327172456"; // RBGC_LODE_KIND_BOLE "b"
 const RBTCGH_RELIQUARY_TOUCHMARK: &str = "r260327172456"; // RBGC_LODE_KIND_RELIQUARY "r"
-const RBTCGH_UNKNOWN_TOUCHMARK: &str = "zz260327172456"; // no RBGC_LODE_KIND_* prefix
+const RBTCGH_UNKNOWN_TOUCHMARK: &str = "kel260327172456"; // no RBGC_LODE_KIND_* prefix
 const RBTCGH_TAG_BOLE: &str = "rbi_bole"; // RBGC_LODE_TAG_BOLE
 
 // The staged vessel's rbrv.env — one populated RBRV_IMAGE_1_ORIGIN slot, which

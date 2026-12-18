@@ -1225,14 +1225,14 @@ pub(crate) fn zrbtchx_walk_paths(dir: &Path, skip_dirs: &[&str], out: &mut Vec<P
 fn zrbtchx_adoc_self_proof() -> Vec<zrbtchx_Finding> {
     let mut findings = Vec::new();
 
-    if !zrbtchx_is_shipped_adoc("Tools/rbk/ZZQ-Example.adoc") {
+    if !zrbtchx_is_shipped_adoc("Tools/rbk/LAVEND-Example.adoc") {
         findings.push(zrbtchx_Finding {
             file: ZRBTCHX_SELF_EXEMPT.to_string(),
             line: 0,
             detail: "adoc matcher missed a known shipping .adoc path".to_string(),
         });
     }
-    if zrbtchx_is_shipped_adoc("Tools/rbk/ZZQ-Example.md") {
+    if zrbtchx_is_shipped_adoc("Tools/rbk/LAVEND-Example.md") {
         findings.push(zrbtchx_Finding {
             file: ZRBTCHX_SELF_EXEMPT.to_string(),
             line: 0,
