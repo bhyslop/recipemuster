@@ -1776,19 +1776,20 @@ pub fn rbvcee_epopteia_conduct(world: rbvcew_world::rbvcew_World, reference: &st
                 );
             }
             let credential = zrbvcee_or_die(rbvcee_secrets_dir(&top)).join(RBVCEE_CREDENTIAL_FILE);
-            let token = zrbvcee_or_die(zrbvcee_values(ZRBVCEE_CREDENTIAL_READ, &credential, &top, 1))
-                .remove(0);
+            let token = zrbvcee_or_die(zrbvcee_values(
+                ZRBVCEE_CREDENTIAL_READ,
+                &credential,
+                &top,
+                1,
+            ))
+            .remove(0);
             rbvcel_log::rbvcel_step(&format!(
                 "Reading the {} as the identity {}",
                 bundle.base_noun,
                 identity.account, //
             ));
             let set = relocated(bundle.base_https, reference);
-            (
-                identity.profile.clone(),
-                vec![set],
-                Some((identity, token)),
-            )
+            (identity.profile.clone(), vec![set], Some((identity, token)))
         }
         rbvcew_world::rbvcew_World::Agora => {
             if printed_repository != bundle.base_https {

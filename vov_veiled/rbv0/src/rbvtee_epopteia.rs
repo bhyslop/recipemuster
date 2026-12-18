@@ -428,7 +428,10 @@ fn rbvtee_the_kit_prints_its_links_for_a_name() {
 #[test]
 fn rbvtee_recreate_steps_invite_the_identity_by_hand() {
     let standin = "git@github.com:bhyslop/recipebottle-grandstand-practice.git";
-    let steps = crate::rbvcce_essai::zrbvcce_standin_steps(standin, "git@github.com:scaleinv/recipebottle.git");
+    let steps = crate::rbvcce_essai::zrbvcce_standin_steps(
+        standin,
+        "git@github.com:scaleinv/recipebottle.git",
+    );
     let invite = steps
         .find("Then invite the landing reading's machine identity onto it")
         .expect("the steps must invite the identity");
@@ -438,6 +441,14 @@ fn rbvtee_recreate_steps_invite_the_identity_by_hand() {
     let reread = steps
         .find("git ls-remote git@github.com:bhyslop/recipebottle-grandstand-practice.git")
         .expect("the steps must re-read the stand-in");
-    assert!(reread < invite && invite < page, "the invitation follows the seed and its re-read: {}", steps);
-    assert!(steps.contains(crate::rbvcee_epopteia::RBVCEE_SETTINGS_FILE), "{}", steps);
+    assert!(
+        reread < invite && invite < page,
+        "the invitation follows the seed and its re-read: {}",
+        steps
+    );
+    assert!(
+        steps.contains(crate::rbvcee_epopteia::RBVCEE_SETTINGS_FILE),
+        "{}",
+        steps
+    );
 }
