@@ -141,25 +141,24 @@ rbfk_kludge_build() {
   test -d "${RBRV_CONJURE_BLDCONTEXT}" \
     || buc_die_now "Build context not found: ${RBRV_CONJURE_BLDCONTEXT}"
 
-  # Resolve base images — mirror conjure's anchor-aware resolution so an anchored
-  # vessel built via kludge resolves the same GAR-anchored layers as conjure.
-  # Slot types diverge by credential need: anchored refs point into GAR and need
-  # GCP auth, so misses refuse with a wrest remediation (credentialed-out-of-band).
-  # Origin refs are public upstream and need no credentials, so misses auto-pull
-  # inline. The presence guard's local-cache assertion is the tag-drift defense:
-  # docker build (buildx default: no re-pull) runs against the cached image.
-  local -r z_gar_repo_base="${RBGD_GAR_LOCATION}${RBGC_GAR_HOST_SUFFIX}/${RBGD_GAR_PROJECT_ID}/${RBDC_GAR_REPOSITORY}"
+  # Resolve base images. A local build never reads the depot's registry: each
+  # slot's base is the origin its vessel declares, whatever the anchor holds, and
+  # a filled anchor is announced as the cloud build's and chooses nothing. An
+  # origin naming a vessel directory is that vessel's image, which has no local
+  # build, so the vessel is refused once every slot is read and before any pull.
+  # The presence guard's local-cache assertion is the tag-drift defense: docker
+  # build (buildx default: no re-pull) runs against the cached image.
   local z_build_args=()
+  local z_slots=()
+  local z_origins=()
+  local z_vessel_bases=()
   local z_slot=""
   local z_origin_var=""
   local z_anchor_var=""
   local z_origin=""
   local z_anchor=""
-  local z_slot_ref=""
-  local z_pkg_path=""
-  local z_tag=""
-  local z_miss=""
-  local z_anchored_misses=()
+  local z_index=""
+  local z_base=""
   local -r z_name_lead="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz_"
   for z_slot in 1 2 3; do
     z_origin_var="RBRV_IMAGE_${z_slot}_ORIGIN"
@@ -176,48 +175,42 @@ rbfk_kludge_build() {
     fi
     test -n "${z_origin}" || continue
 
-    if test -n "${z_anchor}"; then
-      case "${z_anchor}" in
-        *:*) : ;;
-        *)   buc_die_now "Invalid ${z_anchor_var} locator format (expected package-path:tag): ${z_anchor}" ;;
-      esac
-      z_pkg_path="${z_anchor%:*}"
-      z_tag="${z_anchor##*:}"
-      test -n "${z_pkg_path}" || buc_die_now "Package path is empty in ${z_anchor_var}: ${z_anchor}"
-      test -n "${z_tag}"      || buc_die_now "Tag is empty in ${z_anchor_var}: ${z_anchor}"
-      z_slot_ref="${z_gar_repo_base}/${z_pkg_path}:${z_tag}"
-      buc_info "Image slot ${z_slot} (anchored): ${z_slot_ref}"
-      zrbfk_image_present_predicate "${z_slot_ref}" \
-        || z_anchored_misses+=("${z_anchor}")
-    else
-      z_slot_ref="${z_origin}"
-      buc_info "Image slot ${z_slot} (pass-through): ${z_slot_ref}"
-      if ! zrbfk_image_present_predicate "${z_slot_ref}"; then
-        buc_info "Origin image not cached — pulling from upstream: ${z_slot_ref}"
-        docker pull "${z_slot_ref}" \
-          || buc_die_now "docker pull failed for origin slot ${z_slot}: ${z_slot_ref}"
-        zrbfk_image_present_predicate "${z_slot_ref}" \
-          || buc_die_now "Origin image still absent from local cache after pull: ${z_slot_ref}"
-      fi
+    if test -d "${RBRR_VESSEL_DIR}/${z_origin}"; then
+      z_vessel_bases+=("${z_origin_var}=${z_origin}")
+      continue
     fi
 
-    z_build_args+=("--build-arg" "RBF_IMAGE_${z_slot}=${z_slot_ref}")
+    if test -n "${z_anchor}"; then
+      buc_warn "Image slot ${z_slot}: ${z_anchor_var} is filled, and is read by ${RBCG_ARK_CONJURE_NOMINALIZATION} alone; this ${RBCG_ARK_KLUDGE_BASE} builds from the public origin ${z_origin}"
+    fi
+    z_slots+=("${z_slot}")
+    z_origins+=("${z_origin}")
+  done
+
+  if (( ${#z_vessel_bases[@]} )); then
+    buc_warn "${RBRV_SIGIL} has no local build: its base is another vessel's image"
+    for z_base in "${z_vessel_bases[@]}"; do
+      buc_bare "  ${z_base} names a vessel directory under ${RBRR_VESSEL_DIR}"
+    done
+    buc_bare "  A vessel built from another vessel's image is ${RBCG_ARK_ORDAIN_PAST} in the cloud alone:"
+    buc_tabtarget "${RBZ_ORDAIN_HALLMARK}" "${z_vessel_dir}"
+    buc_die_now "No local build for ${RBRV_SIGIL}, whose base is another vessel's image"
+  fi
+
+  for z_index in "${!z_slots[@]}"; do
+    z_slot="${z_slots[${z_index}]}"
+    z_origin="${z_origins[${z_index}]}"
+    buc_info "Image slot ${z_slot} (origin): ${z_origin}"
+    if ! zrbfk_image_present_predicate "${z_origin}"; then
+      buc_info "Origin image not cached — pulling from upstream: ${z_origin}"
+      docker pull "${z_origin}" \
+        || buc_die_now "docker pull failed for origin slot ${z_slot}: ${z_origin}"
+      zrbfk_image_present_predicate "${z_origin}" \
+        || buc_die_now "Origin image still absent from local cache after pull: ${z_origin}"
+    fi
+    z_build_args+=("--build-arg" "RBF_IMAGE_${z_slot}=${z_origin}")
   done
   (( ${#z_build_args[@]} )) || buc_die_now "No RBRV_IMAGE_n_ORIGIN found in vessel config"
-
-  if (( ${#z_anchored_misses[@]} )); then
-    buc_warn "Kludge cannot proceed — anchored base image(s) not cached locally"
-    buc_bare "  Anchored slots point into GAR and require credentials. Kludge runs"
-    buc_bare "  uncredentialed, so anchored images must be wrested into the local"
-    buc_bare "  docker cache out-of-band before kludge runs."
-    buc_bare ""
-    buc_bare "  Anchored slots (wrest from GAR):"
-    for z_miss in "${z_anchored_misses[@]}"; do
-      buc_tabtarget "${RBZ_WREST_IMAGE}" "${z_miss}"
-    done
-    buc_bare ""
-    buc_die_now "Local image cache incomplete — see remediation above"
-  fi
 
   buc_step "Validating Dockerfile hygiene"
   rbfh_dockerfile_check "${RBRV_CONJURE_DOCKERFILE}"
