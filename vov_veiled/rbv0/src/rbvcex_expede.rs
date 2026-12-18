@@ -866,7 +866,10 @@ pub fn rbvcex_cut(
         "bash",
         &[&sterilize],
         top,
-        &[("BURD_BURD_FILE", &burd_file), ("BURD_BUK_DIR", &utilities_dir)],
+        &[
+            ("BURD_BURD_FILE", &burd_file),
+            ("BURD_BUK_DIR", &utilities_dir),
+        ],
     );
     if code != 0 {
         crate::rbvcel_fatal!(
