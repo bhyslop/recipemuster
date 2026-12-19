@@ -1036,12 +1036,12 @@ const ZRBVCEE_READ_JS: &str = r#"((fragment, served) => {
 /// furthest; what its id carries ahead of the fragment is the served prefix,
 /// empty where the page serves ids bare.
 const ZRBVCEE_HEADING_JS: &str = r##"(() => {
-  let found = { fragment: "", served: "" };
+  let found = { fragment: "", served: "", title: document.title };
   for (const link of document.links) {
     const href = link.getAttribute("href") || "";
     const fragment = href.startsWith("#") ? href.slice(1) : "";
     if (fragment && link.id && link.id.endsWith(fragment)) {
-      found = { fragment: fragment, served: link.id.slice(0, link.id.length - fragment.length) };
+      found = { fragment: fragment, served: link.id.slice(0, link.id.length - fragment.length), title: document.title };
     }
   }
   return JSON.stringify(found);
@@ -1413,7 +1413,7 @@ impl zrbvcee_Browser {
         &mut self,
         session: &str,
         page: &str,
-    ) -> Result<(String, String), String> {
+    ) -> Result<(String, String, String), String> {
         self.zrbvcee_load(session, page)?;
         self.zrbvcee_settle(session)?;
         let said = self.zrbvcee_evaluate(session, &format!("{}()", ZRBVCEE_HEADING_JS), false)?;
@@ -1424,12 +1424,12 @@ impl zrbvcee_Browser {
                 .unwrap_or_default()
                 .to_string()
         };
-        Ok((field("fragment"), field("served")))
+        Ok((field("fragment"), field("served"), field("title")))
     }
 
     /// The positive control's fragment and the served prefix, on a page loaded
     /// without a fragment.
-    fn zrbvcee_heading(&mut self, page: &str) -> Result<(String, String), String> {
+    fn zrbvcee_heading(&mut self, page: &str) -> Result<(String, String, String), String> {
         let (target, session) = self.zrbvcee_tab_open()?;
         let outcome = self.zrbvcee_heading_in(&session, page);
         self.zrbvcee_tab_shut(&target);
@@ -1656,11 +1656,12 @@ fn zrbvcee_read_set(
             "Controls on {}",
             page, //
         ));
-        let (heading, prefix) = browser.zrbvcee_heading(page)?;
+        let (heading, prefix, title) = browser.zrbvcee_heading(page)?;
         if heading.is_empty() {
             return Err(format!(
-                "the positive control found no heading link on {}: the page did not render as a document this reading can see",
-                page, //
+                "the positive control found no heading link on {}: the page did not render as a document this reading can see; it came to rest titled {:?}",
+                page,
+                title, //
             ));
         }
         *served = prefix;
