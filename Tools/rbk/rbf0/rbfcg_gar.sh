@@ -170,7 +170,7 @@ zrbfcg_manifest_code_fetch() {
     || buc_die_now "HEAD request failed for ${z_package}:${z_tag} (curl exit ${z_curl_status}) — see ${z_stderr}"
 }
 
-# Internal: extract files from a FROM-scratch artifact in GAR to a local directory.
+# Extract files from a FROM-scratch artifact in GAR to a local directory.
 # Handles multi-platform manifest lists by picking the first platform (content is
 # identical for architecture-independent artifacts like -about and -vouch).
 # Args: token package tag extract_dir [absent_message]
@@ -178,6 +178,13 @@ zrbfcg_manifest_code_fetch() {
 # tar); a caller that branches on presence asks zrbfcg_manifest_code_fetch first.
 rbfcg_gar_extract_artifact() {
   zrbfc0_sentinel
+
+  buc_doc_brief "Extract the files of a from-scratch Artifact Registry artifact to a directory"
+  buc_doc_param "token" "Bearer token for the registry"
+  buc_doc_param "package" "Registry package holding the artifact"
+  buc_doc_param "tag" "Tag of the artifact"
+  buc_doc_param "extract_dir" "Directory the files are extracted into"
+  buc_doc_shown || return 0
 
   local -r zSECRET_token="${1:-}"
   local -r z_package="${2:-}"

@@ -207,6 +207,11 @@ zrbfcb_failure_tail() {
 rbfcb_wait_build_completion() {
   zrbfc0_sentinel
 
+  buc_doc_brief "Poll the submitted Cloud Build until it completes"
+  buc_doc_param "max_polls" "Most polls to make before giving up"
+  buc_doc_param "label" "Label naming the build in messages"
+  buc_doc_shown || return 0
+
   local z_max_polls="${1:?rbfcb_wait_build_completion: max_polls required}"
   local z_label="${2:?rbfcb_wait_build_completion: label required}"
 
@@ -415,10 +420,13 @@ rbfcb_wait_build_completion() {
   buc_success "${z_label}: Build completed successfully"
 }
 
-# Internal: capture git metadata to module temp files (idempotent)
+# Capture git metadata to module temp files (idempotent)
 # No args — reads from git, writes to ZRBFC0_GIT_*_FILE kindle constants
 rbfcb_ensure_git_metadata() {
   zrbfc0_sentinel
+
+  buc_doc_brief "Capture the git commit, branch and repo to temp files, once"
+  buc_doc_shown || return 0
 
   # Idempotent — skip if already captured
   test ! -s "${ZRBFC0_GIT_COMMIT_FILE}" || return 0
@@ -462,10 +470,14 @@ rbfcb_ensure_git_metadata() {
     || buc_die_now "Failed to write derived git repo"
 }
 
-# Internal: write a script's body (everything after the shebang line) to a file
+# Write a script's body (everything after the shebang line) to a file
 # using only builtins — the portable replacement for `tail -n +2 src > dst`.
 # Dies if the source is unreadable or the destination unwritable.
 rbfcb_write_script_body() {
+  buc_doc_brief "Write a script's body, everything after its shebang line, to a file"
+  buc_doc_param "src" "Script to read"
+  buc_doc_param "dst" "File the body is written to"
+  buc_doc_shown || return 0
   local -r z_src="${1:-}"
   local -r z_dst="${2:-}"
   test -n "${z_src}" || buc_die_now "rbfcb_write_script_body: src required"
@@ -498,6 +510,10 @@ rbfcb_write_script_body() {
 # no snippet, or a named snippet file is absent (crash-fast, no silent skip).
 # Args: body_file snippets_dir
 rbfcb_expand_includes() {
+  buc_doc_brief "Splice shared snippet files into a step body at its include markers"
+  buc_doc_param "body_file" "Step body file expanded in place"
+  buc_doc_param "snippets_dir" "Directory holding the snippet files"
+  buc_doc_shown || return 0
   local -r z_body_file="${1:-}"
   local -r z_snippets_dir="${2:-}"
   test -n "${z_body_file}" || buc_die_now "rbfcb_expand_includes: body_file required"

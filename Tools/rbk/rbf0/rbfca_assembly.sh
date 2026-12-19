@@ -26,7 +26,7 @@ set -euo pipefail
 ######################################################################
 # Step Assembly (zrbfca_*)
 
-# Internal: Resolve tool image references from a named reliquary-kind (conclave)
+# Resolve tool image references from a named reliquary-kind (conclave)
 # Lode touchmark. Sets module-level z_rbfc_tool_* mutable kindle state for
 # downstream step assembly. Idempotent — safe to call multiple times.
 #
@@ -38,6 +38,10 @@ set -euo pipefail
 #       the caller, which supplies the caller-specific empty-reject message).
 rbfca_resolve_tool_images_from() {
   zrbfc0_sentinel
+
+  buc_doc_brief "Resolve the tool image refs from one reliquary touchmark"
+  buc_doc_param "touchmark" "Reliquary Lode touchmark"
+  buc_doc_shown || return 0
 
   local -r z_reliquary="${1:?Reliquary touchmark required}"
 
@@ -52,10 +56,13 @@ rbfca_resolve_tool_images_from() {
   buc_log_args "Tool images resolved from reliquary Lode: ${RBGL_LODES_ROOT}/${z_reliquary}"
 }
 
-# Internal: Resolve tool images from the loaded vessel's RBRV_RELIQUARY (the
+# Resolve tool images from the loaded vessel's RBRV_RELIQUARY (the
 # made side and bole). Must be called after vessel load.
 rbfca_resolve_tool_images() {
   zrbfc0_sentinel
+
+  buc_doc_brief "Resolve the tool image refs from the loaded vessel's reliquary"
+  buc_doc_shown || return 0
 
   local -r z_reliquary="${RBRV_RELIQUARY:-}"
   if test -z "${z_reliquary}"; then
@@ -69,11 +76,16 @@ rbfca_resolve_tool_images() {
   rbfca_resolve_tool_images_from "${z_reliquary}"
 }
 
-# Internal: assemble about step scripts into JSON array file
+# Assemble about step scripts into JSON array file
 # Args: output_file temp_prefix
 # Reads ZRBFC0_RBGJA_STEPS_DIR and z_rbfc_tool_* image refs from module state
 rbfca_assemble_about_steps() {
   zrbfc0_sentinel
+
+  buc_doc_brief "Assemble the about step scripts into a JSON array file"
+  buc_doc_param "output_file" "File the steps JSON array is written to"
+  buc_doc_param "temp_prefix" "Prefix for the working files the assembly writes"
+  buc_doc_shown || return 0
 
   local -r z_output_file="${1:-}"
   local -r z_temp_prefix="${2:-}"
@@ -156,11 +168,16 @@ rbfca_assemble_about_steps() {
   done
 }
 
-# Internal: assemble vouch step scripts into JSON array file
+# Assemble vouch step scripts into JSON array file
 # Args: output_file temp_prefix
 # Reads ZRBFC0_RBGJV_STEPS_DIR and z_rbfc_tool_* image refs from module state
 rbfca_assemble_vouch_steps() {
   zrbfc0_sentinel
+
+  buc_doc_brief "Assemble the verification step scripts into a JSON array file"
+  buc_doc_param "output_file" "File the steps JSON array is written to"
+  buc_doc_param "temp_prefix" "Prefix for the working files the assembly writes"
+  buc_doc_shown || return 0
 
   local -r z_output_file="${1:-}"
   local -r z_temp_prefix="${2:-}"
@@ -234,7 +251,7 @@ rbfca_assemble_vouch_steps() {
   done
 }
 
-# Internal: assemble single-step preflight JSON array file
+# Assemble single-step preflight JSON array file
 # Args: output_file temp_prefix
 # Reads ZRBFC0_RBGJR_STEPS_DIR and z_rbfc_tool_alpine from module state.
 # Single step prepends to every ordain-path Cloud Build job (conjure, annex,
@@ -242,6 +259,11 @@ rbfca_assemble_vouch_steps() {
 # the worker pool's vantage before expensive work runs.
 rbfca_assemble_preflight_step() {
   zrbfc0_sentinel
+
+  buc_doc_brief "Assemble the single reliquary preflight step into a JSON array file"
+  buc_doc_param "output_file" "File the steps JSON array is written to"
+  buc_doc_param "temp_prefix" "Prefix for the working files the assembly writes"
+  buc_doc_shown || return 0
 
   local -r z_output_file="${1:-}"
   local -r z_temp_prefix="${2:-}"

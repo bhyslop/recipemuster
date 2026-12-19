@@ -54,8 +54,8 @@ source "${BASH_SOURCE[0]%/*}/rbfdo_ordain.sh" || buc_die_now "Failed to source r
 zrbfd0_kindle() {
   test -z "${ZRBFD0_KINDLED:-}" || buc_die_now "Module rbfd already kindled"
 
-  buc_log_args 'Kindle shared Foundry Core infrastructure'
-  zrbfc0_kindle
+  buc_log_args 'Validate Foundry Core is kindled'
+  zrbfc0_sentinel
 
   buc_log_args 'RBGJ files in same Tools directory as this implementation'
   # Acronym: rbgjb = Recipe Bottle Google Json Build (step scripts in rbgjb0/ dir)
@@ -85,8 +85,8 @@ zrbfd0_kindle() {
   buc_log_args 'Define context push operation files'
   readonly ZRBFD0_CONTEXT_PREFIX="${BURD_TEMP_DIR}/rbfd_context_"
 
-  buc_log_args 'Kindle verify module (cross-module calls from ordain)'
-  zrbfv0_kindle
+  buc_log_args 'Validate the verify module is kindled (cross-module calls from ordain)'
+  zrbfv0_sentinel
 
   readonly ZRBFD0_KINDLED=1
 }

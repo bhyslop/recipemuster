@@ -33,8 +33,8 @@ source "${BASH_SOURCE[0]%/*}/../rbc0/rbcg_breviary.sh" || buc_die_now "Failed to
 zrbfk_kindle() {
   test -z "${ZRBFK_KINDLED:-}" || buc_die_now "Module rbfk already kindled"
 
-  buc_log_args 'Kindle shared Foundry Core infrastructure'
-  zrbfc0_kindle
+  buc_log_args 'Validate Foundry Core is kindled'
+  zrbfc0_sentinel
 
   buc_log_args 'Define forensic temp prefix for docker image inspect stderr capture'
   readonly ZRBFK_INSPECT_STDERR_PREFIX="${BURD_TEMP_DIR}/rbfk_inspect_stderr_"

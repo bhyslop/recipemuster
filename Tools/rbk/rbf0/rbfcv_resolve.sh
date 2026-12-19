@@ -59,6 +59,10 @@ rbfcv_require_vessel_sigil() {
 rbfcv_resolve_vessel() {
   zrbfc0_sentinel
 
+  buc_doc_brief "Resolve a vessel sigil or path to its directory"
+  buc_doc_param "vessel" "Vessel sigil or path; absent, the available vessels are listed and the call dies"
+  buc_doc_shown || return 0
+
   local -r z_arg="${1:-}"
 
   # Try as path first, then as sigil under RBRR_VESSEL_DIR
@@ -91,6 +95,10 @@ rbfcv_resolve_vessel() {
 
 rbfcv_load_vessel() {
   zrbfc0_sentinel
+
+  buc_doc_brief "Load a vessel from its directory"
+  buc_doc_param "vessel_dir" "Directory holding the vessel's configuration file"
+  buc_doc_shown || return 0
 
   local z_vessel_dir="${1:-}"
   test -n "${z_vessel_dir}" || buc_die_now "rbfcv_load_vessel: vessel_dir required"

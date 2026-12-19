@@ -29,12 +29,17 @@ set -euo pipefail
 ######################################################################
 # Internal Functions (zrbfvm_*)
 
-# Internal: submit combined about+vouch Cloud Build job for graft mode.
+# Submit combined about+vouch Cloud Build job for graft mode.
 # Eliminates the orphan gap between standalone about and vouch by running
 # both step sets in a single GCB submission.
 # Args: vessel_dir hallmark
 rbfvm_graft_metadata_submit() {
   zrbfv0_sentinel
+
+  buc_doc_brief "Submit the one Cloud Build that writes a hallmark's about and verification artifacts together"
+  buc_doc_param "vessel_dir" "Directory holding the vessel's configuration file"
+  buc_doc_param "hallmark" "Hallmark the build writes for"
+  buc_doc_shown || return 0
 
   local -r z_vessel_dir="${1:-}"
   local -r z_hallmark="${2:-}"

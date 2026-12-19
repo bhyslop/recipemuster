@@ -44,7 +44,7 @@ ZRBLDD_SOURCED=1
 ######################################################################
 # Cloud delete dispatch (zrbldd_*)
 
-# Internal: dispatch a Director-run cloud build that deletes a list of GAR
+# Dispatch a Director-run cloud build that deletes a list of GAR
 # packages, blocking until terminal. The build runs the rbgjl06 step, which
 # loops the package list in-pool — one build per call, never one build per
 # package (so an N-package abjure is a single build). The Director SA email (the
@@ -56,6 +56,13 @@ ZRBLDD_SOURCED=1
 # Args: token label temp_prefix packages
 rbldd_cloud_delete_dispatch() {
   zrbfc0_sentinel
+
+  buc_doc_brief "Dispatch the Cloud Build that deletes a set of registry packages"
+  buc_doc_param "token" "Bearer token for the registry"
+  buc_doc_param "label" "Label naming the delete in messages"
+  buc_doc_param "temp_prefix" "Prefix for the forensic files the dispatch writes"
+  buc_doc_param "packages" "Space-separated package names to delete"
+  buc_doc_shown || return 0
 
   local -r zSECRET_token="${1:-}"
   local -r z_label="${2:-}"

@@ -2888,6 +2888,8 @@ fn rbtchf_bx_builder_named(dir: &Path) -> rbtcee_Verdict {
          zrbgc_kindle\n\
          zrbgl_kindle\n\
          zrbgd_kindle\n\
+         zrbfc0_kindle\n\
+         zrbfv0_kindle\n\
          zrbfd0_kindle\n\
          RBRV_RELIQUARY='{touchmark}'\n\
          RBRV_CONJURE_DOCKERFILE='Dockerfile'\n\
