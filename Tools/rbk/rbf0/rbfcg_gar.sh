@@ -31,7 +31,7 @@ set -euo pipefail
 # An empty file is a valid result (no elements).
 # Args: token, subtree_root (e.g., RBGL_HALLMARKS_ROOT)
 # Pagination: pageSize=1000 — deferred until evidence of >1000 packages.
-zrbfcg_list_packages_capture() {
+rbfcg_list_packages_capture() {
   zrbfc0_sentinel
 
   local -r zSECRET_token="${1:-}"
@@ -108,7 +108,7 @@ zrbfcg_list_packages_capture() {
 # line, sorted) to ZRBFC0_PACKAGE_LIST_FILE. An empty file is a valid result.
 # Args: token, subtree_root (e.g., RBGL_LODES_ROOT)
 # Pagination: pageSize=1000 — deferred until evidence of >1000 packages.
-zrbfcg_list_anchors_capture() {
+rbfcg_list_anchors_capture() {
   zrbfc0_sentinel
 
   local -r zSECRET_token="${1:-}"
@@ -176,7 +176,7 @@ zrbfcg_manifest_code_fetch() {
 # Args: token package tag extract_dir [absent_message]
 # Dies when the artifact is absent (with absent_message where the caller gives one) or on any infrastructure failure (curl, jq,
 # tar); a caller that branches on presence asks zrbfcg_manifest_code_fetch first.
-zrbfcg_gar_extract_artifact() {
+rbfcg_gar_extract_artifact() {
   zrbfc0_sentinel
 
   local -r zSECRET_token="${1:-}"
@@ -184,10 +184,10 @@ zrbfcg_gar_extract_artifact() {
   local -r z_tag="${3:-}"
   local -r z_extract_dir="${4:-}"
   local -r z_absent_message="${5:-}"
-  test -n "${zSECRET_token}" || buc_die_now "zrbfcg_gar_extract_artifact: token required"
-  test -n "${z_package}" || buc_die_now "zrbfcg_gar_extract_artifact: package required"
-  test -n "${z_tag}" || buc_die_now "zrbfcg_gar_extract_artifact: tag required"
-  test -n "${z_extract_dir}" || buc_die_now "zrbfcg_gar_extract_artifact: extract_dir required"
+  test -n "${zSECRET_token}" || buc_die_now "rbfcg_gar_extract_artifact: token required"
+  test -n "${z_package}" || buc_die_now "rbfcg_gar_extract_artifact: package required"
+  test -n "${z_tag}" || buc_die_now "rbfcg_gar_extract_artifact: tag required"
+  test -n "${z_extract_dir}" || buc_die_now "rbfcg_gar_extract_artifact: extract_dir required"
 
   local -r z_safe_pkg="${z_package//\//_}"
   local -r z_prefix="${BURD_TEMP_DIR}/gar_${z_safe_pkg}_${z_tag}_"
@@ -401,7 +401,7 @@ rbfcg_vessel_for_hallmark_capture() {
   local -r z_scratch="${BURD_TEMP_DIR}/rbfc_vessel_for_hallmark"
   rm -rf "${z_scratch}" || return 1
 
-  zrbfcg_gar_extract_artifact "${zSECRET_token}" "${z_vouch_pkg}" "${z_hallmark}" "${z_scratch}"
+  rbfcg_gar_extract_artifact "${zSECRET_token}" "${z_vouch_pkg}" "${z_hallmark}" "${z_scratch}"
 
   test -f "${z_scratch}/vouch_summary.json" \
     || return 1

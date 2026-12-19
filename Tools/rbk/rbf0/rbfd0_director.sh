@@ -37,7 +37,7 @@ readonly RBFD0_hallmark_echo_step_id="derive-tag-base"
 # Source shared Foundry Core module
 source "${BASH_SOURCE[0]%/*}/rbfc0_core.sh" || buc_die_now "Failed to source rbfc0_core.sh"
 
-# Source Foundry Verify module (ordain cross-module calls: rbfvv_vouch, zrbfvm_graft_metadata_submit)
+# Source Foundry Verify module (ordain cross-module calls: rbfvv_vouch, rbfvm_graft_metadata_submit)
 source "${BASH_SOURCE[0]%/*}/rbfv0_verify.sh" || buc_die_now "Failed to source rbfv0_verify.sh"
 
 # Director body clusters, sourced once here at the single rbfd entry — all

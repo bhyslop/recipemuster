@@ -204,11 +204,11 @@ zrbfcb_failure_tail() {
   done
 }
 
-zrbfcb_wait_build_completion() {
+rbfcb_wait_build_completion() {
   zrbfc0_sentinel
 
-  local z_max_polls="${1:?zrbfcb_wait_build_completion: max_polls required}"
-  local z_label="${2:?zrbfcb_wait_build_completion: label required}"
+  local z_max_polls="${1:?rbfcb_wait_build_completion: max_polls required}"
+  local z_label="${2:?rbfcb_wait_build_completion: label required}"
 
   buc_step "${z_label}: Waiting for build completion"
 
@@ -417,7 +417,7 @@ zrbfcb_wait_build_completion() {
 
 # Internal: capture git metadata to module temp files (idempotent)
 # No args — reads from git, writes to ZRBFC0_GIT_*_FILE kindle constants
-zrbfcb_ensure_git_metadata() {
+rbfcb_ensure_git_metadata() {
   zrbfc0_sentinel
 
   # Idempotent — skip if already captured
@@ -465,11 +465,11 @@ zrbfcb_ensure_git_metadata() {
 # Internal: write a script's body (everything after the shebang line) to a file
 # using only builtins — the portable replacement for `tail -n +2 src > dst`.
 # Dies if the source is unreadable or the destination unwritable.
-zrbfcb_write_script_body() {
+rbfcb_write_script_body() {
   local -r z_src="${1:-}"
   local -r z_dst="${2:-}"
-  test -n "${z_src}" || buc_die_now "zrbfcb_write_script_body: src required"
-  test -n "${z_dst}" || buc_die_now "zrbfcb_write_script_body: dst required"
+  test -n "${z_src}" || buc_die_now "rbfcb_write_script_body: src required"
+  test -n "${z_dst}" || buc_die_now "rbfcb_write_script_body: dst required"
   local z_line
   local z_seen_shebang=""
   test -r "${z_src}" || buc_die_now "Script not readable: ${z_src}"
@@ -487,21 +487,21 @@ zrbfcb_write_script_body() {
 # Internal: expand "#@rbgjs_include <name>" markers in a step body file IN PLACE.
 # Each marker line (any leading indentation tolerated) is replaced by the body of
 # <snippets_dir>/rbgjs-<name>.sh with its leading shebang stripped — the same
-# shebang-strip rule zrbfcb_write_script_body applies. A body with no markers is
+# shebang-strip rule rbfcb_write_script_body applies. A body with no markers is
 # rewritten unchanged (a no-op), so every assembler may call this for every step.
 # This is the host side of the shared cloud-step library (the "Composed-snippet
 # library"): a snippet reads shell vars the kind sets before the marker and is
 # blind to substitution names, which is what lets one snippet serve callers with
 # disjoint _RBGx_ substitution sets. Pure primitive — args only, no kindle state,
-# no sentinel — so it stays unit-testable alongside zrbfcb_write_script_body.
+# no sentinel — so it stays unit-testable alongside rbfcb_write_script_body.
 # Dies if the body is unreadable, the snippets dir is missing, a marker names
 # no snippet, or a named snippet file is absent (crash-fast, no silent skip).
 # Args: body_file snippets_dir
-zrbfcb_expand_includes() {
+rbfcb_expand_includes() {
   local -r z_body_file="${1:-}"
   local -r z_snippets_dir="${2:-}"
-  test -n "${z_body_file}" || buc_die_now "zrbfcb_expand_includes: body_file required"
-  test -n "${z_snippets_dir}" || buc_die_now "zrbfcb_expand_includes: snippets_dir required"
+  test -n "${z_body_file}" || buc_die_now "rbfcb_expand_includes: body_file required"
+  test -n "${z_snippets_dir}" || buc_die_now "rbfcb_expand_includes: snippets_dir required"
   test -f "${z_body_file}"    || buc_die_now "Step body file not found: ${z_body_file}"
   test -d "${z_snippets_dir}" || buc_die_now "Snippets directory not found: ${z_snippets_dir}"
 

@@ -28,7 +28,7 @@ set -euo pipefail
 
 # Validate that a vessel sigil is non-empty and corresponds to a known vessel.
 # On missing or invalid sigil, lists available vessels and dies.
-# Does NOT resolve to a directory — use zrbfcv_resolve_vessel for that.
+# Does NOT resolve to a directory — use rbfcv_resolve_vessel for that.
 rbfcv_require_vessel_sigil() {
   zrbfc0_sentinel
 
@@ -56,7 +56,7 @@ rbfcv_require_vessel_sigil() {
 # Resolve vessel argument: accepts a sigil (e.g., rbev_sentry_deb_tether) or a path
 # (e.g., rbmv_vessels/rbev_sentry_deb_tether).  On no-arg or invalid arg, lists
 # available vessels and dies.  On success, writes resolved path to ZRBFC0_VESSEL_RESOLVED_DIR_FILE.
-zrbfcv_resolve_vessel() {
+rbfcv_resolve_vessel() {
   zrbfc0_sentinel
 
   local -r z_arg="${1:-}"
@@ -89,11 +89,11 @@ zrbfcv_resolve_vessel() {
   buc_die_now "Vessel not found: ${z_arg}"
 }
 
-zrbfcv_load_vessel() {
+rbfcv_load_vessel() {
   zrbfc0_sentinel
 
   local z_vessel_dir="${1:-}"
-  test -n "${z_vessel_dir}" || buc_die_now "zrbfcv_load_vessel: vessel_dir required"
+  test -n "${z_vessel_dir}" || buc_die_now "rbfcv_load_vessel: vessel_dir required"
 
   buc_log_args 'Validate vessel directory exists'
   test -d "${z_vessel_dir}" || buc_die_now "Vessel directory not found: ${z_vessel_dir}"

@@ -2704,7 +2704,7 @@ fn rbtchf_rt_vacant_reliquary_refusal(dir: &Path) -> rbtcee_Verdict {
          zbuz_kindle\n\
          zrbz_kindle\n\
          RBRV_RELIQUARY=''\n\
-         zrbfca_resolve_tool_images\n",
+         rbfca_resolve_tool_images\n",
         moorings = crate::rbtgec_consts::RBTGEC_MOORINGS_DIR,
         tt = RBTCHF_RT_TABTARGET_DIR, //
     );
@@ -2893,11 +2893,11 @@ fn rbtchf_bx_builder_named(dir: &Path) -> rbtcee_Verdict {
          RBRV_CONJURE_DOCKERFILE='Dockerfile'\n\
          RBRV_CONJURE_PLATFORMS='linux/amd64 linux/arm64'\n\
          RBRV_EGRESS_MODE='rbnve_airgap'\n\
-         zrbfca_resolve_tool_images_from \"${{RBRV_RELIQUARY}}\"\n\
+         rbfca_resolve_tool_images_from \"${{RBRV_RELIQUARY}}\"\n\
          printf '%s' 'bx-vessel' > \"${{ZRBFC0_VESSEL_SIGIL_FILE}}\"\n\
          printf '%s' '{{\"commit\":\"0\",\"branch\":\"b\",\"repo\":\"r\"}}' > \"${{ZRBFC0_GIT_INFO_FILE}}\"\n\
          zrbfdb_stitch_build_json \"${{BURD_TEMP_DIR}}/bx-stitch-b.json\" 'h260101000000-r0' 'bx-context:tag'\n\
-         zrbfca_assemble_vouch_steps \"${{BURD_TEMP_DIR}}/bx-steps-v.json\" \"${{BURD_TEMP_DIR}}/bx-v-\"\n\
+         rbfca_assemble_vouch_steps \"${{BURD_TEMP_DIR}}/bx-steps-v.json\" \"${{BURD_TEMP_DIR}}/bx-v-\"\n\
          jq -r '.steps[].script // empty' \"${{BURD_TEMP_DIR}}/bx-stitch-b.json\" > \"${{BURD_TEMP_DIR}}/{stitch}\"\n\
          jq -r '.[].script // empty' \"${{BURD_TEMP_DIR}}/bx-steps-v.json\" > \"${{BURD_TEMP_DIR}}/{steps}\"\n\
          printf '%s' \"${{ZRBFC0_REGISTRY_HOST}}/${{ZRBFC0_REGISTRY_PATH}}/${{RBGL_LODES_ROOT}}/${{RBRV_RELIQUARY}}:${{RBGC_LODE_TAG_SPRUE}}\" > \"${{BURD_TEMP_DIR}}/{stem}\"\n",
@@ -2972,7 +2972,7 @@ const RBTCHF_AB_TABTARGET_DIR: &str = "tt";
 /// nothing in the registry.
 const RBTCHF_AB_TOUCHMARK: &str = "r260101000000";
 /// Words of the refusal. Mirror: rbfca_assembly.sh
-/// `zrbfca_assemble_about_steps` — same literal.
+/// `rbfca_assemble_about_steps` — same literal.
 const RBTCHF_AB_REFUSAL_FRAGMENT: &str = "tool image ref stands empty";
 
 /// The kindle both arms share, then the arm's own lines.
@@ -3021,7 +3021,7 @@ fn rbtchf_ab_script(root: &Path, dir: &Path, arm: &str) -> String {
          zbuz_kindle\n\
          zrbz_kindle\n\
          {arm}\
-         zrbfca_assemble_about_steps \"${{BURD_TEMP_DIR}}/ab-steps.json\" \"${{BURD_TEMP_DIR}}/ab-\"\n",
+         rbfca_assemble_about_steps \"${{BURD_TEMP_DIR}}/ab-steps.json\" \"${{BURD_TEMP_DIR}}/ab-\"\n",
         moorings = crate::rbtgec_consts::RBTGEC_MOORINGS_DIR,
         tt = RBTCHF_AB_TABTARGET_DIR, //
     )
@@ -3070,7 +3070,7 @@ fn rbtchf_ab_unresolved_tools_refusal(dir: &Path) -> rbtcee_Verdict {
     }
 
     let resolve = format!(
-        "zrbfca_resolve_tool_images_from '{}'\n",
+        "rbfca_resolve_tool_images_from '{}'\n",
         RBTCHF_AB_TOUCHMARK, //
     );
     let resolved = rbtchf_ab_script(&root, dir, &resolve);
@@ -3090,7 +3090,7 @@ fn rbtchf_ab_unresolved_tools_refusal(dir: &Path) -> rbtcee_Verdict {
 }
 
 // Git metadata capture. Every caller that records where a build was struck from
-// enters by zrbfcb_ensure_git_metadata, which writes the commit, the branch and
+// enters by rbfcb_ensure_git_metadata, which writes the commit, the branch and
 // a source label derived from the first remote's address. A clone holding no
 // remote must still reach the captures: the label then reads as a recorded
 // absence and the commit and branch are gathered as ever. Each case stages a
@@ -3098,7 +3098,7 @@ fn rbtchf_ab_unresolved_tools_refusal(dir: &Path) -> rbtcee_Verdict {
 // case does without the zipper, and enters the repository for the call alone.
 
 /// Label recorded where the clone holds no remote. Mirror: rbfcb_host.sh
-/// `zrbfcb_ensure_git_metadata` — same literal.
+/// `rbfcb_ensure_git_metadata` — same literal.
 const RBTCHF_GM_NO_REMOTE_LABEL: &str = "(no remote configured)";
 
 /// An https address of an owner and a repository, and the label it derives to.
@@ -3226,7 +3226,7 @@ fn rbtchf_gm_run(
          zrbgc_kindle\n\
          zrbgd_kindle\n\
          zrbfc0_kindle\n\
-         ( cd '{scratch_p}' && zrbfcb_ensure_git_metadata )\n\
+         ( cd '{scratch_p}' && rbfcb_ensure_git_metadata )\n\
          echo \"commit=$(<\"${{ZRBFC0_GIT_COMMIT_FILE}}\")\"\n\
          echo \"branch=$(<\"${{ZRBFC0_GIT_BRANCH_FILE}}\")\"\n\
          echo \"label=$(<\"${{ZRBFC0_GIT_REPO_FILE}}\")\"\n",

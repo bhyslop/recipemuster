@@ -121,13 +121,13 @@ rbfk_kludge_build() {
   bug_require_clean_tree_creed "${RBCC_creed_clean_build}"
 
   # Resolve vessel argument (sigil or path)
-  zrbfcv_resolve_vessel "${BUZ_FOLIO:-}"
+  rbfcv_resolve_vessel "${BUZ_FOLIO:-}"
   local z_vessel_dir
   z_vessel_dir=$(<"${ZRBFC0_VESSEL_RESOLVED_DIR_FILE}") || buc_die_now "Failed to read: ${ZRBFC0_VESSEL_RESOLVED_DIR_FILE}"
   test -n "${z_vessel_dir}" || buc_die_now "Empty resolved vessel path"
 
   # Load vessel configuration
-  zrbfcv_load_vessel "${z_vessel_dir}"
+  rbfcv_load_vessel "${z_vessel_dir}"
 
   # Validate conjure mode (annex and graft don't have local Dockerfiles)
   test "${RBRV_VESSEL_MODE}" = "rbnve_conjure" \

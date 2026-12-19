@@ -54,7 +54,7 @@ ZRBLDD_SOURCED=1
 # temp prefix so files land in the caller's namespace. The packages arrive as
 # one word, space-separated, the form the step's substitution carries.
 # Args: token label temp_prefix packages
-zrbldd_cloud_delete_dispatch() {
+rbldd_cloud_delete_dispatch() {
   zrbfc0_sentinel
 
   local -r zSECRET_token="${1:-}"
@@ -64,7 +64,7 @@ zrbldd_cloud_delete_dispatch() {
   test -n "${zSECRET_token}"       || buc_die_now "Token required"
   test -n "${z_label}"       || buc_die_now "Label required"
   test -n "${z_temp_prefix}" || buc_die_now "Temp prefix required"
-  test -n "${z_packages}"    || buc_die_now "zrbldd_cloud_delete_dispatch: at least one package required"
+  test -n "${z_packages}"    || buc_die_now "rbldd_cloud_delete_dispatch: at least one package required"
 
   buc_log_args "Deriving Director mantle service-account email for the delete build run-as identity"
   local -r z_director_sa="${RBCC_account_mantle_director}@${RBDC_DEPOT_PROJECT_ID}.${RBGC_SA_EMAIL_DOMAIN}"

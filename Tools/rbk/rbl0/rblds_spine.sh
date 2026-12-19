@@ -192,7 +192,7 @@ zrblds_spine_dispatch() {
   # bug_require_clean_tree_creed before composing, so HEAD names committed code by
   # construction. Recipes without the vouch step (the delete builds) carry the key
   # unread — ALLOW_LOOSE automaps it; the coverage check below is refs-need-keys only.
-  zrbfcb_ensure_git_metadata
+  rbfcb_ensure_git_metadata
   local z_git_commit
   z_git_commit=$(<"${ZRBFC0_GIT_COMMIT_FILE}") || buc_die_now "Failed to read: ${ZRBFC0_GIT_COMMIT_FILE}"
   test -n "${z_git_commit}" || buc_die_now "Empty git commit from ${ZRBFC0_GIT_COMMIT_FILE}"
@@ -235,9 +235,9 @@ zrblds_spine_dispatch() {
     z_escaped_file="${z_temp_prefix}${z_id}_escaped.txt"
     z_steps_built="${z_temp_prefix}${z_id}_steps.json"
 
-    zrbfcb_write_script_body "${z_script_path}" "${z_body_file}" \
+    rbfcb_write_script_body "${z_script_path}" "${z_body_file}" \
       || buc_die_now "Failed to read step script: ${z_script_path}"
-    zrbfcb_expand_includes "${z_body_file}" "${ZRBFC0_RBGJS_SNIPPETS_DIR}" \
+    rbfcb_expand_includes "${z_body_file}" "${ZRBFC0_RBGJS_SNIPPETS_DIR}" \
       || buc_die_now "Failed to expand snippet includes in step: ${z_script_path}"
     z_body=$(<"${z_body_file}") || buc_die_now "Failed to read: ${z_body_file}"
     test -n "${z_body}" || buc_die_now "Empty step script body: ${z_script_path}"
@@ -308,14 +308,14 @@ zrblds_spine_dispatch() {
   buc_info "${z_label} Cloud Build submitted: ${z_build_id}"
   buc_link "Open build in Cloud Console: " "${z_console_url}" "${z_console_url}"
 
-  zrbfcb_wait_build_completion "${z_poll_ceiling}" "${z_label}"
+  rbfcb_wait_build_completion "${z_poll_ceiling}" "${z_label}"
 }
 
 # Internal: decode the base64 JSON payload a step wrote to its buildStepOutputs
 # slot into a destination file. The step index is the only generic parameter;
 # what the decoded JSON means (its member-envelope shape) is the body's
 # knowledge, not the spine's. Reads ZRBFC0_BUILD_STATUS_FILE (the terminal build
-# result registered by zrbfcb_wait_build_completion).
+# result registered by rbfcb_wait_build_completion).
 # Args: step_index dest_file
 zrblds_spine_extract() {
   zrbfc0_sentinel

@@ -45,7 +45,7 @@ rbldl_divine() {
 
   buc_step "Enumerating Lodes under ${RBGL_LODES_ROOT}/"
   local z_list_out
-  z_list_out=$(zrbfcg_list_anchors_capture "${zSECRET_token}" "${RBGL_LODES_ROOT}") \
+  z_list_out=$(rbfcg_list_anchors_capture "${zSECRET_token}" "${RBGL_LODES_ROOT}") \
     || buc_die_now "Failed to enumerate Lodes under ${RBGL_LODES_ROOT}/"
 
   if ! test -s "${ZRBFC0_PACKAGE_LIST_FILE}"; then
@@ -157,7 +157,7 @@ rbldl_augur() {
   # that the prefix named a real kind (the decoder is the sole kind channel).
   local z_kind=""
   local z_kind_status=0
-  z_kind=$(zrbldk_decode_touchmark_kind_capture "${z_touchmark}") || z_kind_status=$?
+  z_kind=$(rbldk_decode_touchmark_kind_capture "${z_touchmark}") || z_kind_status=$?
   test "${z_kind_status}" -eq 0 \
     || buc_reject "${RBCG_CHAIN_DENTIL}" "Touchmark '${z_touchmark}' has no recognizable Lode kind prefix (expected <kind><YYMMDDHHMMSS>, e.g. b260602120000)"
 
@@ -215,7 +215,7 @@ rbldl_augur() {
   buc_step "Decoding provenance envelope (:${RBGC_LODE_TAG_VOUCH})"
   local -r z_vouch_dir="${ZRBLD0_AUGUR_PREFIX}vouch"
   rm -rf "${z_vouch_dir}" || buc_die_now "Failed to clear vouch scratch dir: ${z_vouch_dir}"
-  zrbfcg_gar_extract_artifact "${zSECRET_token}" "${z_pkg}" "${RBGC_LODE_TAG_VOUCH}" "${z_vouch_dir}" \
+  rbfcg_gar_extract_artifact "${zSECRET_token}" "${z_pkg}" "${RBGC_LODE_TAG_VOUCH}" "${z_vouch_dir}" \
     "No :${RBGC_LODE_TAG_VOUCH} envelope at ${z_pkg} — not a vouched Lode (capture incomplete or a legacy artifact)"
   local -r z_vouch_json="${z_vouch_dir}/vouch.json"
   test -f "${z_vouch_json}" \
@@ -312,7 +312,7 @@ rbldl_banish() {
   # 404 is the only success signal) — the build's success IS the delete outcome,
   # closing the host trust-200 LRO gap; see rbgjl06.
   buc_step "Dispatching cloud delete for Lode package: ${z_pkg}"
-  zrbldd_cloud_delete_dispatch "${zSECRET_token}" "Banish" "${ZRBLD0_BANISH_PREFIX}" "${z_pkg}"
+  rbldd_cloud_delete_dispatch "${zSECRET_token}" "Banish" "${ZRBLD0_BANISH_PREFIX}" "${z_pkg}"
 
   echo "" || buc_die_now
   buc_success "Lode banished: ${z_touchmark}"

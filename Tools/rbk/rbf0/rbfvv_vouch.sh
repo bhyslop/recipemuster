@@ -53,11 +53,11 @@ rbfvv_vouch() {
     buc_die_now "Vessel directory required"
   fi
 
-  zrbfcv_load_vessel "${z_vessel_dir}"
+  rbfcv_load_vessel "${z_vessel_dir}"
   test -n "${z_hallmark}" || buc_die_now "Hallmark parameter required"
 
   # Resolve tool images from reliquary (vouch steps use tool images)
-  zrbfca_resolve_tool_images
+  rbfca_resolve_tool_images
 
   buc_step "Authenticating as Director"
   local zSECRET_token=""
@@ -188,7 +188,7 @@ zrbfvv_vouch_submit() {
 
   # Assemble vouch steps via shared helper
   local -r z_vouch_steps_accumulator="${ZRBFV0_VOUCH_PREFIX}steps.json"
-  zrbfca_assemble_vouch_steps "${z_vouch_steps_accumulator}" "${ZRBFV0_VOUCH_PREFIX}"
+  rbfca_assemble_vouch_steps "${z_vouch_steps_accumulator}" "${ZRBFV0_VOUCH_PREFIX}"
 
   buc_log_args "Composing vouch Build resource JSON"
   local -r z_vouch_build_file="${ZRBFV0_VOUCH_PREFIX}build.json"
@@ -266,7 +266,7 @@ zrbfvv_vouch_submit() {
   buc_info "Vouch build submitted: ${z_build_id}"
   buc_link "Open build in Cloud Console: " "${z_console_url}" "${z_console_url}"
 
-  zrbfcb_wait_build_completion "${ZRBFC0_BUILD_POLL_CEILING_VOUCH}" "Vouch"
+  rbfcb_wait_build_completion "${ZRBFC0_BUILD_POLL_CEILING_VOUCH}" "Vouch"
 }
 
 # eof

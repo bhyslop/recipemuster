@@ -58,7 +58,7 @@ rbfdg_graft() {
   fi
 
   # Load and validate vessel
-  zrbfcv_load_vessel "${z_vessel_dir}"
+  rbfcv_load_vessel "${z_vessel_dir}"
   test "${RBRV_VESSEL_MODE:-}" = "rbnve_graft" \
     || buc_die_now "Vessel '${RBRV_SIGIL}' is not a ${RBCG_ARK_GRAFT_BASE} vessel (mode: ${RBRV_VESSEL_MODE:-unset})"
 
@@ -66,7 +66,7 @@ rbfdg_graft() {
     || buc_die_now "RBRV_GRAFT_IMAGE not set for ${RBCG_ARK_GRAFT_BASE} vessel '${RBRV_SIGIL}' — ${RBCG_DIRECTOR_ANOINT_BASE} the vessel from a build, or set the slot by hand"
 
   # Resolve tool images from reliquary (graft about+vouch steps use tool images)
-  zrbfca_resolve_tool_images
+  rbfca_resolve_tool_images
 
   local -r z_local_image="${RBRV_GRAFT_IMAGE}"
 

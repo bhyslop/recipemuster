@@ -22,7 +22,7 @@
 # body clusters (rbfcv_ vessel-resolution, rbfca_ step-assembly, rbfcg_ GAR-REST,
 # rbfcp_ plumb). The readonly ZRBFC0_* constants the kindle sets are read globally
 # by the clusters; the mutable z_rbfc_tool_* refs live in the kindle, populated
-# downstream by zrbfca_resolve_tool_images.
+# downstream by rbfca_resolve_tool_images.
 
 set -euo pipefail
 
@@ -106,7 +106,7 @@ zrbfc0_kindle() {
   readonly ZRBFC0_SCRATCH_FILE="${BURD_TEMP_DIR}/rbfc_scratch.txt"
   readonly ZRBFC0_PLUMB_PREFIX="${BURD_TEMP_DIR}/${RBCG_ARK_PLUMB_BASE}"
 
-  buc_log_args 'GAR package enumeration output (zrbfcg_list_packages_capture)'
+  buc_log_args 'GAR package enumeration output (rbfcg_list_packages_capture)'
   readonly ZRBFC0_PACKAGE_LIST_FILE="${BURD_TEMP_DIR}/rbfc_package_list.txt"
 
   buc_log_args 'Step script directories (used by shared about/vouch/preflight assembly)'
@@ -118,11 +118,11 @@ zrbfc0_kindle() {
   readonly ZRBFC0_RBGJR_STEPS_DIR="${z_self_dir}/../rbgjr0"
   test -d "${ZRBFC0_RBGJR_STEPS_DIR}" || buc_die_now "RBGJR steps directory not found: ${ZRBFC0_RBGJR_STEPS_DIR}"
 
-  buc_log_args 'Shared cloud-step snippet library (zrbfcb_expand_includes #@rbgjs_include)'
+  buc_log_args 'Shared cloud-step snippet library (rbfcb_expand_includes #@rbgjs_include)'
   readonly ZRBFC0_RBGJS_SNIPPETS_DIR="${z_self_dir}/../rbgjs0"
   test -d "${ZRBFC0_RBGJS_SNIPPETS_DIR}" || buc_die_now "RBGJS snippets directory not found: ${ZRBFC0_RBGJS_SNIPPETS_DIR}"
 
-  buc_log_args 'Tool image refs — mutable kindle state, populated by zrbfca_resolve_tool_images'
+  buc_log_args 'Tool image refs — mutable kindle state, populated by rbfca_resolve_tool_images'
   z_rbfc_tool_gcloud=""
   z_rbfc_tool_docker=""
   z_rbfc_tool_alpine=""
