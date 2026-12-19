@@ -833,7 +833,7 @@ pub(crate) fn rbvcee_invitation_for(invitations: &rbvcee_Json, full_name: &str) 
 }
 
 /// Bring the identity onto the stand-in where the recreate's hand step invited
-/// it, by GitHub's API from a tab standing on the API's own origin, under the
+/// it, by GitHub's API from a blank tab of its own, under the
 /// identity's own token alone: the token is first proved to be the account the
 /// settings name, then where it cannot read the stand-in the invitation waiting
 /// for it is accepted, and the read is made again. No invitation waiting is a
@@ -857,7 +857,6 @@ fn zrbvcee_admit_in(
     token: &str,
     standin_https: &str,
 ) -> Result<(), String> {
-    browser.zrbvcee_load(session, ZRBVCEE_API_ORIGIN)?;
     let (status, body) = browser.zrbvcee_api_in(session, "GET", "/user", token)?;
     let login = rbvcee_json(&body).ok().and_then(|j| {
         j.rbvcee_get("login")
@@ -1048,19 +1047,22 @@ const ZRBVCEE_HEADING_JS: &str = r##"(() => {
   return JSON.stringify(found);
 })"##;
 
-/// A call to GitHub's API made from a page standing on the API's own origin:
-/// the token rides the request's header alone and the answer is never cached.
-const ZRBVCEE_API_JS: &str = r#"(async (method, path, token) => {
-  const answer = await fetch(path, {
+/// A call to GitHub's API made from a blank tab, to the API's whole address: the
+/// API's own pages forbid every fetch by their content policy, and it answers a
+/// call from another origin. The token rides the request's header alone, no
+/// cookie goes with it, and the answer is never cached.
+const ZRBVCEE_API_JS: &str = r#"(async (method, url, token) => {
+  const answer = await fetch(url, {
     method: method,
     cache: "no-store",
+    credentials: "omit",
     headers: { "Authorization": "Bearer " + token, "Accept": "application/vnd.github+json" }
   });
   return JSON.stringify({ status: answer.status, body: await answer.text() });
 })"#;
 
-/// The page the API calls are made from.
-const ZRBVCEE_API_ORIGIN: &str = "https://api.github.com/";
+/// The address every API call's path is joined onto.
+const ZRBVCEE_API_ORIGIN: &str = "https://api.github.com";
 
 /// A headless browser on its debugging pipe.
 struct zrbvcee_Browser {
@@ -1445,7 +1447,11 @@ impl zrbvcee_Browser {
             "{}({}, {}, {})",
             ZRBVCEE_API_JS,
             rbvcee_quoted(method),
-            rbvcee_quoted(path),
+            rbvcee_quoted(&format!(
+                "{}{}",
+                ZRBVCEE_API_ORIGIN,
+                path, //
+            )),
             rbvcee_quoted(token), //
         );
         let said = self.zrbvcee_evaluate(session, &expression, true)?;
