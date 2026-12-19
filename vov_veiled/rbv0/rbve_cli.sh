@@ -136,6 +136,28 @@ rbve_encamp() {
     "${z_rbve_binary}" encamp "${BUZ_FOLIO:-}" "$@"
 }
 
+# Reads where each link the kit prints comes to rest, in a headless browser with a positive and a negative control on every page; the world is the imprint, the ref the one argument.
+rbve_epopteia() {
+  buc_doc_brief "Reads where each link the kit prints comes to rest, in a headless browser with a positive and a negative control on every page; the world is the imprint, the ref the one argument."
+  buc_doc_shown || return 0
+
+  zrbve_heel
+  buc_step "Reading where the kit's links land"
+  # Handed through env: the dispatch holds these names readonly, so a prefix
+  # assignment in this shell refuses; env sets them for the binary alone.
+  env BURD_STATION_FILE="${BURD_STATION_FILE}" BURD_TEMP_DIR="${BURD_TEMP_DIR}" BURD_OUTPUT_DIR="${BURD_OUTPUT_DIR}" \
+    "${z_rbve_binary}" epopteia "${BUZ_FOLIO:-}" "$@"
+}
+
+# Prints the guide to the machine identity the practice reading signs in as: its account, its own browser profile, its token, and the hand invitation that brings it onto the stand-in.
+rbve_epopteia_guide() {
+  buc_doc_brief "Prints the guide to the machine identity the practice reading signs in as: its account, its own browser profile, its token, and the hand invitation that brings it onto the stand-in."
+  buc_doc_shown || return 0
+
+  zrbve_heel
+  env BURD_STATION_FILE="${BURD_STATION_FILE}" "${z_rbve_binary}" epopteia-guide
+}
+
 rbve_test() {
   buc_doc_brief "Run the hierophant crate tests — the cut's self-proofs (totality, planted-leak sweep)"
   buc_doc_shown || return 0
@@ -155,6 +177,7 @@ zrbve_furnish() {
   buc_doc_env_row "BURD_TOOLS_DIR        " "Project tools root directory (dispatch-provided; the kennel's home)"
   buc_doc_env_row "BURD_TACKROOM         " "The station's shared toolchain and registry store (dispatch-provided)"
   buc_doc_env_row "BURD_STATION_FILE     " "The BURS file the dispatch sourced (dispatch-provided; the practice seat copies from it)"
+  buc_doc_env_row "BURD_OUTPUT_DIR       " "Output directory (dispatch-provided; the landing reading writes its report there)"
   buc_doc_env_done || return 0
 
   source "${BURD_TOOLS_DIR}/bkk/bk0/bkcp_position.sh"

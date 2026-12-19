@@ -63,6 +63,11 @@ pub struct rbvcew_Bundle {
     /// fact, not a runtime input. The kerygma and the promotion target it too.
     pub base_url: &'static str,
 
+    /// The base's address on github.com's web, the repository whose pages the
+    /// landing reading opens: in the real world the address the kit's links
+    /// print, in the practice world the stand-in's that takes its place.
+    pub base_https: &'static str,
+
     /// How the banners name the base repository, so no line printed in the
     /// practice world calls its private stand-in public. Prose only, never an
     /// address: nothing reads it back.
@@ -111,6 +116,7 @@ pub const RBVCEW_AGORA: rbvcew_Bundle = rbvcew_Bundle {
     base_remote: "ENGROSSMENT_UPSTREAM",
     base_push_disabled: "DISABLED-ENGROSSMENT_UPSTREAM-IS-READ-ONLY",
     base_url: "git@github.com:scaleinv/recipebottle.git",
+    base_https: "https://github.com/scaleinv/recipebottle",
     base_noun: "real PUBLIC repository",
     narthex_url: "git@github.com:scaleinv/recipebottle-staging.git",
     narthex_https: "https://github.com/scaleinv/recipebottle-staging",
@@ -127,6 +133,7 @@ pub const RBVCEW_PALAESTRA: rbvcew_Bundle = rbvcew_Bundle {
     base_remote: "PALAESTRA_UPSTREAM",
     base_push_disabled: "DISABLED-PALAESTRA_UPSTREAM-IS-READ-ONLY",
     base_url: "git@github.com:bhyslop/recipebottle-grandstand-practice.git",
+    base_https: "https://github.com/bhyslop/recipebottle-grandstand-practice",
     base_noun: "private practice stand-in",
     narthex_url: "git@github.com:bhyslop/recipebottle-picadero-practice.git",
     narthex_https: "https://github.com/bhyslop/recipebottle-picadero-practice",

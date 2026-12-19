@@ -510,6 +510,11 @@ pub(crate) fn zrbvcce_standin_steps(standin_url: &str, seed_url: &str) -> String
         "Then read the stand-in again and confirm both branches stand at real public main's commit:".to_string(),
         block(&["git", "ls-remote", standin_url]),
         format!(
+            "Then invite the landing reading's machine identity onto it, the recreate having dropped it: on this page choose Add people and name the account the settings file {} holds as RBVI_ACCOUNT; the landing reading's next read accepts the invitation as the identity:",
+            crate::rbvcee_epopteia::RBVCEE_SETTINGS_FILE, //
+        ),
+        rbvcep_repo::rbvcep_github_access_link(standin_url),
+        format!(
             "Discard the fresh clone afterwards with `rm -rf \"${{{}}}\"`; it is never a working directory of the ceremony.",
             fresh, //
         ),

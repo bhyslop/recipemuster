@@ -39,6 +39,7 @@ fn zrbvtew_values(bundle: &rbvcew_Bundle) -> Vec<&'static str> {
         bundle.base_remote,
         bundle.base_push_disabled,
         bundle.base_url,
+        bundle.base_https,
         bundle.narthex_url,
         bundle.narthex_https,
         bundle.regulus_dirname,
