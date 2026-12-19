@@ -1110,8 +1110,7 @@ fn rbtcgo_ordain_conjure_sentry(dir: &Path) -> rbtcee_Verdict {
 fn zrbtcgo_ordain_conjure_sentry_impl(ctx: &mut rbtcei_Context, dir: &Path) -> rbtcee_Verdict {
     let root = ctx.rbtcei_project_root().to_path_buf();
 
-    if let Err(v) =
-        rbtcgo_elect_bole_anchor(ctx, dir, RBTCGO_VESSEL_DIR_SENTRY_TETHER, "elect-deb")
+    if let Err(v) = rbtcgo_elect_bole_anchor(ctx, dir, RBTCGO_VESSEL_DIR_SENTRY_TETHER, "elect-deb")
     {
         return v;
     }
@@ -1255,8 +1254,7 @@ fn rbtcgo_ordain_conjure_jupyter(dir: &Path) -> rbtcee_Verdict {
 fn zrbtcgo_ordain_conjure_jupyter_impl(ctx: &mut rbtcei_Context, dir: &Path) -> rbtcee_Verdict {
     let root = ctx.rbtcei_project_root().to_path_buf();
 
-    if let Err(v) = rbtcgo_elect_bole_anchor(ctx, dir, RBTCGO_VESSEL_DIR_JUPYTER, "elect-jupyter")
-    {
+    if let Err(v) = rbtcgo_elect_bole_anchor(ctx, dir, RBTCGO_VESSEL_DIR_JUPYTER, "elect-jupyter") {
         return v;
     }
 
