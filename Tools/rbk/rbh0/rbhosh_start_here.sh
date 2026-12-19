@@ -119,6 +119,7 @@ rbhosh_start_here() {
   buh_line "      Build your first image in the cloud with verified provenance."
   buh_line "      Steps:"
   buh_line "        * Provision the builder toolchain (Conclave the ${RBYC_RELIQUARY})"
+  buh_line "        * Capture the base image          (${RBCG_LODE_ENSCONCE_BASE_LETTRINE} into the ${RBYC_DEPOT}, ${RBCG_DIRECTOR_FEOFF_BASE_LETTRINE} the ${RBYC_SENTRY})"
   buh_line "        * Run your first tethered build   (${RBYC_CONJURE} a ${RBYC_SENTRY})"
   buh_line "        * Inspect images and SLSA         (${RBYC_TALLY}, ${RBYC_VOUCH}, ${RBYC_PLUMB}, ${RBYC_POUCH})"
   buh_line "        * Pull the image locally          (${RBYC_SUMMON} the ${RBYC_HALLMARK})"

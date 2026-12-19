@@ -98,11 +98,10 @@ rbhoda_director_airgap() {
   buh_section "${RBHO0_TRACK_AIRGAP} — Your Own Supply Chain"
   buh_e
   buh_line "In ${RBHO0_TRACK_FIRST_BUILD} you ${RBYC_ORDAIN}ed a ${RBYC_VESSEL} on the"
-  buh_line "${RBYC_TETHERED} pool — Cloud Build pulled base images from the"
-  buh_line "public internet during the build. The ${RBYC_AIRGAP} pool removes that"
-  buh_line "dependency: every input is pre-staged in your ${RBYC_DEPOT}, and when"
-  buh_line "measured on 261201 none of the addresses outside Google tried from"
-  buh_line "that pool answered."
+  buh_line "${RBYC_TETHERED} pool, which can reach the public internet while it"
+  buh_line "builds. The ${RBYC_AIRGAP} pool cannot: every input is pre-staged in"
+  buh_line "your ${RBYC_DEPOT}, and when measured on 261201 none of the addresses"
+  buh_line "outside Google tried from that pool answered."
   buh_e
   buh_line "This track builds ${z_lk_airgap} — the ${RBYC_BOTTLE} variant that"
   buh_line "matches the ifrit you met in the ${z_lk_tadmor} adversarial suite,"
@@ -180,6 +179,9 @@ rbhoda_director_airgap() {
   buh_line "opening ${RBCG_DIRECTOR_FEOFF_PAST_LETTRINE} ${z_forge_vessel}: RBRV_IMAGE_1_ANCHOR= and the Lode's locator."
   buh_e
   buh_line "Commit the ${RBYC_RBRV} change — ${RBYC_ORDAIN} below refuses on an uncommitted tree."
+  buh_e
+  buh_line "Only a cloud build reads ANCHOR. A local build of ${z_lk_forge}"
+  buh_line "takes its base from ORIGIN as before."
   buh_e
   if test "${z_forge_base_anchored}" = "1"; then
     buh_line "${RBYC_PROBE_YES}${z_lk_forge} base anchor elected"
