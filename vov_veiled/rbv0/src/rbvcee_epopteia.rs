@@ -1258,6 +1258,18 @@ impl zrbvcee_Browser {
             awaited, //
         );
         let result = self.zrbvcee_send("Runtime.evaluate", &params, Some(session))?;
+        if let Some(thrown) = result.rbvcee_get("exceptionDetails") {
+            let said = thrown
+                .rbvcee_get("exception")
+                .and_then(|e| e.rbvcee_get("description"))
+                .and_then(|d| d.rbvcee_text())
+                .or_else(|| thrown.rbvcee_get("text").and_then(|t| t.rbvcee_text()))
+                .unwrap_or("no description");
+            return Err(format!(
+                "the page's script threw: {}",
+                said, //
+            ));
+        }
         Ok(result
             .rbvcee_get("result")
             .and_then(|r| r.rbvcee_get("value"))
