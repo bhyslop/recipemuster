@@ -1,4 +1,4 @@
-<!-- Generated file - do not hand-edit; the next render run overwrites it. Source: the "Acronym Notes" section of `Tools/buk/buai0/buais_buk.md`. -->
+<!-- Generated file - do not hand-edit; the next render run overwrites it. Source of record: the "Acronym Notes" section of `Tools/buk/buai0/buais_buk.md`. -->
 
 ## File Acronym Mappings — BUK (`Tools/buk/buai0/`)
 

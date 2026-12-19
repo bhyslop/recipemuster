@@ -1,4 +1,4 @@
-<!-- Generated file - do not hand-edit; the next render run overwrites it. Source: the "Acronym Notes" section of `Tools/rbk/rbai0/rbais_rbk.md`. -->
+<!-- Generated file - do not hand-edit; the next render run overwrites it. Source of record: the "Acronym Notes" section of `Tools/rbk/rbai0/rbais_rbk.md`. -->
 
 ## File Acronym Mappings — RBK (`Tools/rbk/rbai0/`)
 
