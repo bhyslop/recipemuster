@@ -23,7 +23,7 @@ The dependency-tiered suites:
 | Suite | Tabtarget | Needs | Covers |
 |-------|-----------|-------|--------|
 | `reveille` | `tt/rbw-ts.TestSuite.reveille.sh` | Nothing outside the tree | The credless base: regime and enrollment validation, handbook render, hygiene and conformance checks, the fact-chain band |
-| `picket` | `tt/rbw-ts.TestSuite.picket.sh` | GCP credentials: a live sederunt | reveille, regime-poison, and the cloud fixtures: registry access, hallmark, Lode, reliquary, WSL and podman-machine lifecycles, batch vouch, admission denial, parley and the chained build facts |
+| `picket` | `tt/rbw-ts.TestSuite.picket.sh` | GCP credentials: a live sederunt | reveille, regime-poison, and the cloud fixtures: registry access, hallmark, Lode, reliquary, WSL and podman-machine lifecycles, batch vouch, admission denial, parley and the chained build facts. The hallmark lifecycle and batch vouch each capture busybox's base and elect it as the vessel's anchor before they build, and commit the election, which stays |
 | `bivouac` | `tt/rbw-ts.TestSuite.bivouac.sh` | A container runtime | reveille, regime-poison, and the local crucibles: a fresh tadmor kludge, then tadmor, srjcl and pluml |
 | `echelon` | `tt/rbw-ts.TestSuite.echelon.sh` | Both | picket and bivouac together |
 
@@ -36,8 +36,8 @@ The release and probe suites, told apart by project churn, crucible and network 
 | Suite | Tabtarget | Needs | Covers |
 |-------|-----------|-------|--------|
 | `gauntlet` | `tt/rbw-ts.TestSuite.gauntlet.sh` | A payor install; it levies its own projects | Release qualification from an unconfigured regime: depot lifecycle, freehold establish, credential readiness, the onboarding sequence, the reveille fixtures, hallmark lifecycle, then the tadmor, moriah, srjcl and pluml crucibles |
-| `skirmish` | `tt/rbw-ts.TestSuite.skirmish.sh` | A levied freehold depot and a live sederunt | The gauntlet's build-and-crucible chain on a standing depot, with no project levied or unmade |
-| `dogfight` | `tt/rbw-ts.TestSuite.dogfight.sh` | A levied freehold depot and a live sederunt | Cloud build viability: ordain, summon and run, with no crucible |
+| `skirmish` | `tt/rbw-ts.TestSuite.skirmish.sh` | A levied freehold depot and a live sederunt | The gauntlet's build-and-crucible chain on a standing depot, with no project levied or unmade. Each cloud build of a vessel over an upstream base first captures that base and elects it as the vessel's anchor, and the elections stay committed |
+| `dogfight` | `tt/rbw-ts.TestSuite.dogfight.sh` | A levied freehold depot and a live sederunt | Cloud build viability: capture busybox's base and elect it as the vessel's anchor, then ordain, summon and run, with no crucible; the election stays committed |
 | `siege` | `tt/rbw-ts.TestSuite.siege.sh` | Nothing beyond a container runtime | Fully local: a kludge that takes its base from the origin over a filled anchor, and one refused for a vessel built from another vessel's image; then kludge both tadmor vessels, then the tadmor security cases |
 | `blockade` | `tt/rbw-ts.TestSuite.blockade.sh` | A levied depot, a live sederunt and the moriah hallmark ordained | The moriah airgap crucible, its conjure hallmarks summoned from the depot |
 | `parley` | `tt/rbw-ts.TestSuite.parley.sh` | A levied freehold depot whose subject holds the retriever mantle by `brevet`, and a live sederunt | A positive admission round trip: `unseat` the retriever mantle and `brevet` it back, asserting through rehearse's manor roll that the muniment stands, vanishes and stands again |
