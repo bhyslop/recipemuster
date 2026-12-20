@@ -49,10 +49,9 @@ const RBVM_CMD_OSTEND: &str = "ostend";
 /// ceremony act: it encamps a practice seat.
 const RBVM_CMD_ENCAMP: &str = "encamp";
 
-/// The landing reading's subcommand token, and its guide's: a chore beside the
-/// ceremony, reading where the kit's links come to rest (rbvcee_epopteia).
+/// The landing reading's subcommand token: a chore beside the ceremony,
+/// reading where the kit's links come to rest (rbvcee_epopteia).
 const RBVM_CMD_EPOPTEIA: &str = "epopteia";
-const RBVM_CMD_EPOPTEIA_GUIDE: &str = "epopteia-guide";
 
 /// The world argv[2] elects for `command` — the ceremony's dangerous-seam
 /// input. The library's parser refuses a bare invocation, an unknown word and
@@ -124,10 +123,11 @@ fn zrbvm_answer_exergue() -> ExitCode {
     }
 }
 
-/// The world argv[2] elects and the ref argv[3] names, for the landing reading.
-/// The library's parser refuses a missing or extra argument, an unknown world and
-/// a ref out of shape; each refusal is fatal here.
-fn zrbvm_epopteia(args: &[String]) -> (rbvcew_world::rbvcew_World, String) {
+/// The ref argv[3] names under the world argv[2] elects, for the landing
+/// reading. The library's parser refuses a missing or extra argument, an
+/// unknown world, the palaestra and a ref out of shape; each refusal is fatal
+/// here.
+fn zrbvm_epopteia(args: &[String]) -> String {
     let rest = args.get(2..).unwrap_or(&[]);
     rbv::rbvcee_epopteia::rbvcee_elect(RBVM_CMD_EPOPTEIA, rest).unwrap_or_else(|e| {
         rbv::rbvcel_fatal!(
@@ -149,11 +149,7 @@ fn main() -> ExitCode {
         Some(RBVM_CMD_DOCIMASY) => rbv::rbvccd_docimasy::rbvccd_docimasy_conduct(zrbvm_world(RBVM_CMD_DOCIMASY, &args)),
         Some(RBVM_CMD_OSTEND) => rbv::rbvcco_ostend::rbvcco_ostend_conduct(zrbvm_world(RBVM_CMD_OSTEND, &args)),
         Some(RBVM_CMD_ENCAMP) => rbv::rbvces_seat::rbvces_seat_conduct(zrbvm_encamp_home(&args)),
-        Some(RBVM_CMD_EPOPTEIA) => {
-            let (world, reference) = zrbvm_epopteia(&args);
-            rbv::rbvcee_epopteia::rbvcee_epopteia_conduct(world, &reference)
-        }
-        Some(RBVM_CMD_EPOPTEIA_GUIDE) => rbv::rbvcee_epopteia::rbvcee_guide_conduct(),
+        Some(RBVM_CMD_EPOPTEIA) => rbv::rbvcee_epopteia::rbvcee_epopteia_conduct(&zrbvm_epopteia(&args)),
         Some(other) => rbv::rbvcel_fatal!(
             "{}: unknown verb '{}' — usage: rbv {}|{}|{} {}|{} ({} then <text> <name>), or rbv {} {} <home>",
             rbvgeb_breviary::RBVGEB_HIEROPHANT_BASE, other,

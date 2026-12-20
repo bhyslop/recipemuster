@@ -8,18 +8,17 @@
 // own eyes on every page by two controls: a heading's own generated link, which
 // must land, and a fragment standing nowhere, which must miss. Either control
 // reading wrong halts it with a non-zero exit; the presence of an id is never
-// taken as a landing.
+// taken as a landing. A load whose page shows no heading link of its own is no
+// README, and halts it with an exit of its own, naming the title it came to
+// rest under.
 //
 // The links are the kit's own: every link call beneath Tools/rbk, its page and
 // fragment evaluated by the kit's own bash over a scratch copy of the constants
 // module carrying the name the reading is for, so each address is the one the
-// kit prints. In the practice world they are read on the private stand-in at the
-// ref a practice round left there, the stand-in's address in place of the
-// public one, signed in as the machine identity in its own profile; in the real
-// world at the printed address, the tag, and on public main, in a fresh profile
-// signed in to nothing. Before a practice read the identity accepts the
-// invitation the recreate's hand step made, with its own narrow credential; no
-// credential of the stand-in owner's account is made, kept or read.
+// kit prints. They are read in the real world alone, at the printed address,
+// the tag, and on public main, in a fresh profile signed in to nothing, each
+// load fresh as a click from a terminal makes it, and every load after the
+// run's first paced behind a pause.
 //
 // A target is found by getElementById, by its exact value, never by a selector:
 // an id holding a period reads as a class under a selector.
@@ -54,6 +53,7 @@ use crate::rbvcep_repo;
 use crate::rbvcer_run;
 use crate::rbvcew_world;
 use crate::rbvcex_expede;
+use crate::rbvgeb_breviary;
 
 // ── The kit's links ─────────────────────────────────────────
 
@@ -243,30 +243,13 @@ pub(crate) fn rbvcee_parted(link: &str) -> Result<(String, String), String> {
     }
 }
 
-/// The owner and name of a github.com repository's https address.
-pub(crate) fn rbvcee_owner_and_name(https: &str) -> Result<(String, String), String> {
-    let rest = https.strip_prefix("https://github.com/").ok_or_else(|| {
-        format!(
-            "{} is no github.com address",
-            https, //
-        )
-    })?;
-    match rest.split('/').collect::<Vec<_>>().as_slice() {
-        [owner, name] if !owner.is_empty() && !name.is_empty() => {
-            Ok((owner.to_string(), name.to_string()))
-        }
-        _ => Err(format!(
-            "{} names no owner and repository",
-            https, //
-        )),
-    }
-}
-
 // ── The judgment ────────────────────────────────────────────
 
 /// Where one reading came to rest: the address loaded, its fragment, whether the
 /// load event came, whether an element carries the fragment's id, that element's
-/// top in the viewport, the scroll, and the viewport's height.
+/// top in the viewport, the scroll, and the viewport's height; and what the page
+/// showed of itself, the fragment of its last heading's own link, empty where it
+/// showed none, the prefix it serves its ids beneath, and its title.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub(crate) struct rbvcee_Reading {
     pub(crate) url: String,
@@ -276,6 +259,50 @@ pub(crate) struct rbvcee_Reading {
     pub(crate) top: Option<i64>,
     pub(crate) scroll_y: i64,
     pub(crate) inner_height: i64,
+    pub(crate) heading: String,
+    pub(crate) prefix: String,
+    pub(crate) title: String,
+}
+
+/// The exit a reading gives where a page served is no README: apart from the
+/// halt a wrong control gives and from a missed link's, so a caller tells a page
+/// withheld from this reading from both.
+pub(crate) const RBVCEE_NOT_README_EXIT: u8 = 3;
+
+/// A refusal that ends the reading with an exit of its own.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub(crate) struct rbvcee_Refusal {
+    pub(crate) exit: u8,
+    pub(crate) said: String,
+}
+
+/// A page served is the README where it shows a heading link of its own; a page
+/// that shows none is refused, naming the title it came to rest under, before
+/// any control or link of it is judged. Pure.
+pub(crate) fn rbvcee_readme_judged(reading: &rbvcee_Reading) -> Result<(), rbvcee_Refusal> {
+    if !reading.heading.is_empty() {
+        return Ok(());
+    }
+    Err(rbvcee_Refusal {
+        exit: RBVCEE_NOT_README_EXIT,
+        said: format!(
+            "{} came to rest titled {:?} and shows no heading link of its own: the page served is no README, so nothing on it is read",
+            reading.url,
+            reading.title, //
+        ),
+    })
+}
+
+/// The least pause before every page load save the run's first.
+pub(crate) const RBVCEE_LOAD_PAUSE: Duration = Duration::from_secs(10);
+
+/// How long to wait before a load, given how many loads the run has made: none
+/// before its first, the whole pause before each after it. Pure.
+pub(crate) fn rbvcee_pause_before(loads_made: usize) -> Duration {
+    match loads_made {
+        0 => Duration::ZERO,
+        _ => RBVCEE_LOAD_PAUSE,
+    }
 }
 
 /// How far above the viewport's head a target may stand and still read as come
@@ -348,9 +375,8 @@ pub(crate) fn rbvcee_report_line(reading: &rbvcee_Reading) -> String {
 
 // ── A JSON reader ───────────────────────────────────────────
 
-/// A JSON value, read whole. The debugging pipe and GitHub's API answer in JSON
-/// and this crate carries no parser, so this one reads the grammar and nothing
-/// past it.
+/// A JSON value, read whole. The debugging pipe answers in JSON and this crate
+/// carries no parser, so this one reads the grammar and nothing past it.
 #[derive(Clone, Debug, PartialEq)]
 pub(crate) enum rbvcee_Json {
     Null,
@@ -607,337 +633,77 @@ pub(crate) fn rbvcee_quoted(text: &str) -> String {
 
 // ── The election ────────────────────────────────────────────
 
-/// Elect the world and the ref from the arguments that follow the command:
-/// exactly two, a world and the ref the reading is for. In the practice world
-/// the ref is the public name a practice round tagged on the stand-in, or a
-/// branch of it; in the real world it is the public name just tagged. Pure.
-pub fn rbvcee_elect(
-    command: &str,
-    args: &[String],
-) -> Result<(rbvcew_world::rbvcew_World, String), String> {
-    match args {
-        [word, reference] => {
-            let world = rbvcew_world::rbvcew_elect(command, std::slice::from_ref(word))?;
-            let shaped = !reference.is_empty()
-                && !reference.starts_with('-')
-                && reference
-                    .chars()
-                    .all(|c| c.is_ascii_alphanumeric() || "._-".contains(c));
-            if !shaped {
-                return Err(format!(
-                    "{}: the ref {:?} is out of shape: letters, digits, periods, hyphens and underscores, not opening on a hyphen",
-                    command,
-                    reference, //
-                ));
-            }
-            Ok((world, reference.clone()))
+/// Elect the ref from the arguments that follow the command: exactly two, the
+/// world, which must be the agora, and the ref the reading is for, the public
+/// name just tagged or main. A missing or extra argument, an unknown word, the
+/// palaestra and a ref out of shape each refuse. Pure.
+pub fn rbvcee_elect(command: &str, args: &[String]) -> Result<String, String> {
+    let conductor = rbvgeb_breviary::RBVGEB_HIEROPHANT_BASE;
+    let agora = rbvgeb_breviary::RBVGEB_AGORA_BASE;
+    let [word, reference] = args else {
+        return Err(format!(
+            "{} {}: name a world and a ref, exactly two arguments: the {} and the public name just tagged, or main",
+            conductor,
+            command,
+            agora, //
+        ));
+    };
+    match rbvcew_world::rbvcew_from_word(word) {
+        Some(rbvcew_world::rbvcew_World::Agora) => {}
+        Some(rbvcew_world::rbvcew_World::Palaestra) => {
+            return Err(format!(
+                "{} {}: the {} holds no page this reading reads — this door conducts in the {} alone",
+                conductor,
+                command,
+                word,
+                agora, //
+            ));
         }
-        _ => Err(format!(
-            "{}: name a world and a ref, exactly two arguments: the public name a round tagged, or main",
-            command, //
-        )),
+        None => {
+            return Err(format!(
+                "{} {}: unknown world '{}' — this door conducts in the {} alone",
+                conductor,
+                command,
+                word,
+                agora, //
+            ));
+        }
     }
+    let shaped = !reference.is_empty()
+        && !reference.starts_with('-')
+        && reference
+            .chars()
+            .all(|c| c.is_ascii_alphanumeric() || "._-".contains(c));
+    if !shaped {
+        return Err(format!(
+            "{} {}: the ref {:?} is out of shape: letters, digits, periods, hyphens and underscores, not opening on a hyphen",
+            conductor,
+            command,
+            reference, //
+        ));
+    }
+    Ok(reference.clone())
 }
 
-// ── Settings and credentials ────────────────────────────────
-
-/// The settings file beside the station file, holding the machine identity's
-/// account name and the absolute place of its own browser profile; and the
-/// credential file in the station's secrets directory, holding the identity's
-/// own token and nothing else.
-pub(crate) const RBVCEE_SETTINGS_FILE: &str = "rbvi.env";
-pub(crate) const RBVCEE_CREDENTIAL_FILE: &str = "rbvi_credential.env";
-
-/// Each file is read as bash reads it, sourced, its two values printed one to a
-/// line, as the practice seat reads the station file.
-const ZRBVCEE_SETTINGS_READ: &str =
-    r#"source "$1" && printf '%s\n%s\n' "${RBVI_ACCOUNT:-}" "${RBVI_PROFILE:-}""#;
-const ZRBVCEE_CREDENTIAL_READ: &str = r#"source "$1" && printf '%s\n' "${RBVI_TOKEN:-}""#;
-
-/// Where the repository's settings name the station's secrets directory.
-const ZRBVCEE_REPO_SETTINGS: &str = "rbmm_moorings/rbrr.env";
-const ZRBVCEE_SECRETS_KEY: &str = "RBRR_SECRETS_DIR";
+// ── The dispatch's values ───────────────────────────────────
 
 /// The dispatch values the door hands in.
-pub(crate) const RBVCEE_ENV_STATION_FILE: &str = "BURD_STATION_FILE";
 pub(crate) const RBVCEE_ENV_TEMP_DIR: &str = "BURD_TEMP_DIR";
 pub(crate) const RBVCEE_ENV_OUTPUT_DIR: &str = "BURD_OUTPUT_DIR";
 
-/// The colophons of the landing reading's door and its guide's, by which each
-/// door's file is looked up.
+/// The colophon of the landing reading's door.
 pub(crate) const RBVCEE_READING_COLOPHON: &str = "rbvw-l";
-pub(crate) const RBVCEE_GUIDE_COLOPHON: &str = "rbvw-i";
-
-/// The identity's settings as read.
-#[derive(Clone, Debug, PartialEq, Eq)]
-pub(crate) struct rbvcee_Identity {
-    pub(crate) account: String,
-    pub(crate) profile: PathBuf,
-}
-
-/// Judge the settings' two values: both filled, the account in GitHub's shape
-/// and the profile absolute and outside the repository the tool runs in. Pure.
-pub(crate) fn rbvcee_identity_judged(
-    account: &str,
-    profile: &str,
-    whence: &str,
-    top: &Path,
-) -> Result<rbvcee_Identity, String> {
-    let shaped = !account.is_empty()
-        && !account.starts_with('-')
-        && !account.ends_with('-')
-        && account
-            .chars()
-            .all(|c| c.is_ascii_alphanumeric() || c == '-');
-    if !shaped {
-        return Err(format!(
-            "{}: the account {:?} is no GitHub account name",
-            whence,
-            account, //
-        ));
-    }
-    let profile = PathBuf::from(profile);
-    if !profile.is_absolute() {
-        return Err(format!(
-            "{}: the profile must be an absolute path, and is {:?}",
-            whence,
-            profile.display(), //
-        ));
-    }
-    if profile.starts_with(top) {
-        return Err(format!(
-            "{}: the profile stands inside the repository {}; it stands outside every repository",
-            whence,
-            top.display(), //
-        ));
-    }
-    Ok(rbvcee_Identity {
-        account: account.to_string(),
-        profile,
-    })
-}
-
-/// The station's secrets directory, as the repository's settings name it,
-/// resolved from the repository's top.
-pub(crate) fn rbvcee_secrets_dir(top: &Path) -> Result<PathBuf, String> {
-    let settings = top.join(ZRBVCEE_REPO_SETTINGS);
-    let regime = brp::brprc_catena::brprc_read(&settings)?;
-    let named = regime
-        .brprc_scalar(ZRBVCEE_SECRETS_KEY)
-        .filter(|v| !v.is_empty())
-        .ok_or_else(|| {
-            format!(
-                "{} names no {}",
-                settings.display(),
-                ZRBVCEE_SECRETS_KEY, //
-            )
-        })?;
-    Ok(top.join(named))
-}
-
-/// A door's file beneath the repository's tt directory, looked up by its
-/// colophon and, where the door is imprinted, its world's word.
-pub(crate) fn rbvcee_door(top: &Path, colophon: &str, world: Option<&str>) -> String {
-    let lead = format!(
-        "{}.",
-        colophon, //
-    );
-    let tail = match world {
-        Some(word) => format!(
-            ".{}.sh",
-            word, //
-        ),
-        None => ".sh".to_string(),
-    };
-    let mut names: Vec<String> = std::fs::read_dir(top.join("tt"))
-        .map(|entries| {
-            entries
-                .flatten()
-                .filter_map(|e| e.file_name().to_str().map(|n| n.to_string()))
-                .filter(|n| n.starts_with(&lead) && n.ends_with(&tail))
-                .collect()
-        })
-        .unwrap_or_default();
-    names.sort();
-    match names.first() {
-        Some(name) => format!(
-            "tt/{}",
-            name, //
-        ),
-        None => format!(
-            "the door {} (no file of it stands beneath tt)",
-            colophon, //
-        ),
-    }
-}
-
-/// The values a file holds, as many as its read prints, read as bash reads it,
-/// or why they cannot be had.
-fn zrbvcee_values(
-    script: &str,
-    file: &Path,
-    top: &Path,
-    count: usize,
-) -> Result<Vec<String>, String> {
-    if !file.is_file() {
-        return Err(format!(
-            "{} does not stand; print the guide with {}",
-            file.display(),
-            rbvcee_door(top, RBVCEE_GUIDE_COLOPHON, None), //
-        ));
-    }
-    let path = rbvcep_repo::rbvcep_as_str(file);
-    let got = rbvcer_run::rbvcer_capture("bash", &["-c", script, "bash", &path], top);
-    let values: Vec<String> = got.stdout.lines().map(|l| l.to_string()).collect();
-    match got.code {
-        0 if values.len() == count && values.iter().all(|v| !v.is_empty()) => Ok(values),
-        _ => Err(format!(
-            "{} does not hold every value it owes; print the guide with {}",
-            file.display(),
-            rbvcee_door(top, RBVCEE_GUIDE_COLOPHON, None), //
-        )),
-    }
-}
 
 /// A dispatch value the door hands in, or fatal naming the door.
 pub(crate) fn rbvcee_env(name: &str) -> String {
     match std::env::var(name) {
         Ok(v) if !v.is_empty() => v,
         _ => crate::rbvcel_fatal!(
-            "{} is not set: launch through the withheld doors {} and {}, which hand it in",
+            "{} is not set: launch through the withheld door {}, which hands it in",
             name,
-            RBVCEE_READING_COLOPHON,
-            RBVCEE_GUIDE_COLOPHON, //
+            RBVCEE_READING_COLOPHON, //
         ),
     }
-}
-
-// ── The stand-in's access ───────────────────────────────────
-
-/// The invitation in a list of the identity's invitations that opens the named
-/// repository, by its id. Pure.
-pub(crate) fn rbvcee_invitation_for(invitations: &rbvcee_Json, full_name: &str) -> Option<i64> {
-    match invitations {
-        rbvcee_Json::List(items) => items.iter().find_map(|item| {
-            let named = item
-                .rbvcee_get("repository")
-                .and_then(|r| r.rbvcee_get("full_name"))
-                .and_then(|n| n.rbvcee_text());
-            match named {
-                Some(n) if n == full_name => item.rbvcee_get("id").and_then(|i| i.rbvcee_whole()),
-                _ => None,
-            }
-        }),
-        _ => None,
-    }
-}
-
-/// Bring the identity onto the stand-in where the recreate's hand step invited
-/// it, by GitHub's API from a blank tab of its own, under the
-/// identity's own token alone: the token is first proved to be the account the
-/// settings name, then where it cannot read the stand-in the invitation waiting
-/// for it is accepted, and the read is made again. No invitation waiting is a
-/// refusal naming the page the hand step invites it on.
-fn zrbvcee_admit(
-    browser: &mut zrbvcee_Browser,
-    identity: &rbvcee_Identity,
-    token: &str,
-    standin_https: &str,
-) -> Result<(), String> {
-    let (target, session) = browser.zrbvcee_tab_open()?;
-    let outcome = zrbvcee_admit_in(browser, &session, identity, token, standin_https);
-    browser.zrbvcee_tab_shut(&target);
-    outcome
-}
-
-fn zrbvcee_admit_in(
-    browser: &mut zrbvcee_Browser,
-    session: &str,
-    identity: &rbvcee_Identity,
-    token: &str,
-    standin_https: &str,
-) -> Result<(), String> {
-    let (status, body) = browser.zrbvcee_api_in(session, "GET", "/user", token)?;
-    let login = rbvcee_json(&body).ok().and_then(|j| {
-        j.rbvcee_get("login")
-            .and_then(|l| l.rbvcee_text())
-            .map(|l| l.to_string())
-    });
-    if status != 200 || login.as_deref() != Some(identity.account.as_str()) {
-        return Err(format!(
-            "the identity's token answers {} as {:?}, not as {}: replace it in the credential file",
-            status,
-            login,
-            identity.account, //
-        ));
-    }
-
-    let (owner, name) = rbvcee_owner_and_name(standin_https)?;
-    let full_name = format!(
-        "{}/{}",
-        owner,
-        name, //
-    );
-    let repo_path = format!(
-        "/repos/{}",
-        full_name, //
-    );
-    let (status, _) = browser.zrbvcee_api_in(session, "GET", &repo_path, token)?;
-    if status == 200 {
-        rbvcel_log::rbvcel_line(&format!(
-            "The identity {} reads {} already.",
-            identity.account,
-            full_name, //
-        ));
-        return Ok(());
-    }
-
-    let (status, body) =
-        browser.zrbvcee_api_in(session, "GET", "/user/repository_invitations", token)?;
-    if status != 200 {
-        return Err(format!(
-            "the identity's invitations could not be read: {} {}",
-            status,
-            body.trim(), //
-        ));
-    }
-    let invitations = rbvcee_json(&body)?;
-    let Some(id) = rbvcee_invitation_for(&invitations, &full_name) else {
-        return Err(format!(
-            "the identity {} cannot read {} and no invitation to it waits: invite it by hand at {}/settings/access (Add people), as the stand-in's recreate steps say, then run this again",
-            identity.account,
-            full_name,
-            standin_https, //
-        ));
-    };
-    let accept_path = format!(
-        "/user/repository_invitations/{}",
-        id, //
-    );
-    let (status, body) = browser.zrbvcee_api_in(session, "PATCH", &accept_path, token)?;
-    if status != 204 {
-        return Err(format!(
-            "the identity's acceptance of invitation {} answered {}: {}",
-            id,
-            status,
-            body.trim(), //
-        ));
-    }
-    let (status, _) = browser.zrbvcee_api_in(session, "GET", &repo_path, token)?;
-    if status != 200 {
-        return Err(format!(
-            "the identity {} still cannot read {} after accepting its invitation ({})",
-            identity.account,
-            full_name,
-            status, //
-        ));
-    }
-    rbvcel_log::rbvcel_success(&format!(
-        "The identity {} accepted its invitation to {}.",
-        identity.account,
-        full_name, //
-    ));
-    Ok(())
 }
 
 // ── The browser ─────────────────────────────────────────────
@@ -977,9 +743,8 @@ pub(crate) fn rbvcee_program() -> Result<PathBuf, String> {
     Err("no browser stands: the landing reading knows Linux and macOS alone".to_string())
 }
 
-/// How the profile's sign-in is kept on disk: a store of the browser's own, so a
-/// headless read and the window the identity signed in by read one sign-in
-/// alike, whatever key service the desktop offers.
+/// How the profile keeps what it stores on disk: a store of the browser's own,
+/// so no key service the desktop offers is asked for anything.
 #[cfg(target_os = "macos")]
 pub(crate) const RBVCEE_STORE_SWITCH: &str = "--use-mock-keychain";
 #[cfg(not(target_os = "macos"))]
@@ -989,8 +754,7 @@ pub(crate) const RBVCEE_STORE_SWITCH: &str = "--password-store=basic";
 pub(crate) const RBVCEE_VIEW_WIDTH: i64 = 1280;
 pub(crate) const RBVCEE_VIEW_HEIGHT: i64 = 900;
 
-/// The switches every launch of the profile carries, the window the identity
-/// signs in by and the headless reads alike.
+/// The switches every launch carries beside the fresh profile it reads in.
 pub(crate) fn rbvcee_profile_switches(profile: &Path) -> Vec<String> {
     vec![
         format!(
@@ -1047,23 +811,6 @@ const ZRBVCEE_HEADING_JS: &str = r##"(() => {
   return JSON.stringify(found);
 })"##;
 
-/// A call to GitHub's API made from a blank tab, to the API's whole address: the
-/// API's own pages forbid every fetch by their content policy, and it answers a
-/// call from another origin. The token rides the request's header alone, no
-/// cookie goes with it, and the answer is never cached.
-const ZRBVCEE_API_JS: &str = r#"(async (method, url, token) => {
-  const answer = await fetch(url, {
-    method: method,
-    cache: "no-store",
-    credentials: "omit",
-    headers: { "Authorization": "Bearer " + token, "Accept": "application/vnd.github+json" }
-  });
-  return JSON.stringify({ status: answer.status, body: await answer.text() });
-})"#;
-
-/// The address every API call's path is joined onto.
-const ZRBVCEE_API_ORIGIN: &str = "https://api.github.com";
-
 /// A headless browser on its debugging pipe.
 struct zrbvcee_Browser {
     child: Child,
@@ -1072,6 +819,7 @@ struct zrbvcee_Browser {
     next_id: u64,
     events: Vec<rbvcee_Json>,
     agent: String,
+    loads: usize,
 }
 
 impl zrbvcee_Browser {
@@ -1137,6 +885,7 @@ impl zrbvcee_Browser {
             next_id: 0,
             events: Vec::new(),
             agent: String::new(),
+            loads: 0,
         };
         let version = browser.zrbvcee_send("Browser.getVersion", "{}", None)?;
         browser.agent = version
@@ -1328,8 +1077,11 @@ impl zrbvcee_Browser {
         self.events.clear();
     }
 
-    /// Load an address and wait for its load event.
+    /// Load an address and wait for its load event, after the pause the run's
+    /// loads so far call for.
     fn zrbvcee_load(&mut self, session: &str, url: &str) -> Result<bool, String> {
+        std::thread::sleep(rbvcee_pause_before(self.loads));
+        self.loads += 1;
         self.events.clear();
         let params = format!(
             "{{\"url\":{}}}",
@@ -1379,6 +1131,15 @@ impl zrbvcee_Browser {
         );
         let said = self.zrbvcee_evaluate(session, &expression, false)?;
         let read = rbvcee_json(said.rbvcee_text().unwrap_or("{}"))?;
+        let said = self.zrbvcee_evaluate(session, &format!("{}()", ZRBVCEE_HEADING_JS), false)?;
+        let shown = rbvcee_json(said.rbvcee_text().unwrap_or("{}"))?;
+        let field = |key: &str| {
+            shown
+                .rbvcee_get(key)
+                .and_then(|v| v.rbvcee_text())
+                .unwrap_or_default()
+                .to_string()
+        };
         Ok(rbvcee_Reading {
             url: url.to_string(),
             fragment: fragment.to_string(),
@@ -1393,6 +1154,9 @@ impl zrbvcee_Browser {
                 .rbvcee_get("innerHeight")
                 .and_then(|h| h.rbvcee_whole())
                 .unwrap_or(0),
+            heading: field("fragment"),
+            prefix: field("served"),
+            title: field("title"),
         })
     }
 
@@ -1407,71 +1171,6 @@ impl zrbvcee_Browser {
         let outcome = self.zrbvcee_read_in(&session, url, fragment, served);
         self.zrbvcee_tab_shut(&target);
         outcome
-    }
-
-    fn zrbvcee_heading_in(
-        &mut self,
-        session: &str,
-        page: &str,
-    ) -> Result<(String, String, String), String> {
-        self.zrbvcee_load(session, page)?;
-        self.zrbvcee_settle(session)?;
-        let said = self.zrbvcee_evaluate(session, &format!("{}()", ZRBVCEE_HEADING_JS), false)?;
-        let read = rbvcee_json(said.rbvcee_text().unwrap_or("{}"))?;
-        let field = |key: &str| {
-            read.rbvcee_get(key)
-                .and_then(|v| v.rbvcee_text())
-                .unwrap_or_default()
-                .to_string()
-        };
-        Ok((field("fragment"), field("served"), field("title")))
-    }
-
-    /// The positive control's fragment and the served prefix, on a page loaded
-    /// without a fragment.
-    fn zrbvcee_heading(&mut self, page: &str) -> Result<(String, String, String), String> {
-        let (target, session) = self.zrbvcee_tab_open()?;
-        let outcome = self.zrbvcee_heading_in(&session, page);
-        self.zrbvcee_tab_shut(&target);
-        outcome
-    }
-
-    fn zrbvcee_api_in(
-        &mut self,
-        session: &str,
-        method: &str,
-        path: &str,
-        token: &str,
-    ) -> Result<(u32, String), String> {
-        let expression = format!(
-            "{}({}, {}, {})",
-            ZRBVCEE_API_JS,
-            rbvcee_quoted(method),
-            rbvcee_quoted(&format!(
-                "{}{}",
-                ZRBVCEE_API_ORIGIN,
-                path, //
-            )),
-            rbvcee_quoted(token), //
-        );
-        let said = self.zrbvcee_evaluate(session, &expression, true)?;
-        let read = rbvcee_json(said.rbvcee_text().unwrap_or("{}"))?;
-        let status = read
-            .rbvcee_get("status")
-            .and_then(|v| v.rbvcee_whole())
-            .ok_or_else(|| {
-                format!(
-                    "GitHub's API gave no status for {} {}",
-                    method,
-                    path, //
-                )
-            })?;
-        let body = read
-            .rbvcee_get("body")
-            .and_then(|v| v.rbvcee_text())
-            .unwrap_or_default()
-            .to_string();
-        Ok((status as u32, body))
     }
 
     fn zrbvcee_quit(mut self) {
@@ -1637,13 +1336,40 @@ fn zrbvcee_fresh_dir(parent: &Path, stem: &str) -> Result<PathBuf, String> {
     Ok(dir)
 }
 
+/// Why a page set's reading stopped short: a refusal with an exit of its own, or
+/// any other refusal, which is fatal.
+enum zrbvcee_Halt {
+    Refused(rbvcee_Refusal),
+    Fatal(String),
+}
+
+impl From<String> for zrbvcee_Halt {
+    fn from(said: String) -> zrbvcee_Halt {
+        zrbvcee_Halt::Fatal(said)
+    }
+}
+
+/// Write one reading's line to the log and the report.
+fn zrbvcee_note(report: &mut String, kind: &str, reading: &rbvcee_Reading) {
+    let line = format!(
+        "{}  {}",
+        kind,
+        rbvcee_report_line(reading), //
+    );
+    rbvcel_log::rbvcel_line(&line);
+    report.push_str(&line);
+    report.push('\n');
+}
+
 /// One page set's reading: the controls of each page first, then every link.
-/// Returns how many links missed; a control reading wrong is the refusal.
+/// Every load is judged a README before anything on it is. Returns how many
+/// links missed; a page that is no README, or a control reading wrong, is the
+/// refusal.
 fn zrbvcee_read_set(
     browser: &mut zrbvcee_Browser,
     links: &[String],
     report: &mut String,
-) -> Result<usize, String> {
+) -> Result<usize, zrbvcee_Halt> {
     let mut pages: Vec<(String, String)> = Vec::new();
     for link in links {
         let (page, _) = rbvcee_parted(link)?;
@@ -1656,35 +1382,25 @@ fn zrbvcee_read_set(
             "Controls on {}",
             page, //
         ));
-        let (heading, prefix, title) = browser.zrbvcee_heading(page)?;
-        if heading.is_empty() {
-            return Err(format!(
-                "the positive control found no heading link on {}: the page did not render as a document this reading can see; it came to rest titled {:?}",
-                page,
-                title, //
-            ));
-        }
-        *served = prefix;
+        let shown = browser.zrbvcee_read(page, "", "")?;
+        rbvcee_readme_judged(&shown).map_err(zrbvcee_Halt::Refused)?;
+        *served = shown.prefix.clone();
         let positive_url = format!(
             "{}#{}",
             page,
-            heading, //
+            shown.heading, //
         );
-        let positive = browser.zrbvcee_read(&positive_url, &heading, served)?;
+        let positive = browser.zrbvcee_read(&positive_url, &shown.heading, served)?;
+        rbvcee_readme_judged(&positive).map_err(zrbvcee_Halt::Refused)?;
         let negative_url = format!(
             "{}#{}",
             page,
             RBVCEE_NOWHERE, //
         );
         let negative = browser.zrbvcee_read(&negative_url, RBVCEE_NOWHERE, served)?;
+        rbvcee_readme_judged(&negative).map_err(zrbvcee_Halt::Refused)?;
         for control in [&positive, &negative] {
-            let line = format!(
-                "control  {}",
-                rbvcee_report_line(control), //
-            );
-            rbvcel_log::rbvcel_line(&line);
-            report.push_str(&line);
-            report.push('\n');
+            zrbvcee_note(report, "control", control);
         }
         rbvcee_controls(&positive, &negative)?;
     }
@@ -1697,16 +1413,11 @@ fn zrbvcee_read_set(
             .map(|(_, s)| s.clone())
             .unwrap_or_default();
         let reading = browser.zrbvcee_read(link, &fragment, &served)?;
+        rbvcee_readme_judged(&reading).map_err(zrbvcee_Halt::Refused)?;
         if !rbvcee_landed(&reading) {
             missed += 1;
         }
-        let line = format!(
-            "link     {}",
-            rbvcee_report_line(&reading), //
-        );
-        rbvcel_log::rbvcel_line(&line);
-        report.push_str(&line);
-        report.push('\n');
+        zrbvcee_note(report, "link   ", &reading);
     }
     Ok(missed)
 }
@@ -1725,15 +1436,6 @@ fn zrbvcee_write_report(report: &str) -> PathBuf {
     path
 }
 
-/// The settings file beside the station file the dispatch names.
-pub(crate) fn rbvcee_settings_path() -> PathBuf {
-    let station_file = PathBuf::from(rbvcee_env(RBVCEE_ENV_STATION_FILE));
-    station_file
-        .parent()
-        .unwrap_or_else(|| Path::new("."))
-        .join(RBVCEE_SETTINGS_FILE)
-}
-
 /// Fatal on a refusal, naming it whole.
 fn zrbvcee_or_die<T>(outcome: Result<T, String>) -> T {
     outcome.unwrap_or_else(|e| {
@@ -1744,8 +1446,9 @@ fn zrbvcee_or_die<T>(outcome: Result<T, String>) -> T {
     })
 }
 
-/// The landing reading, in the elected world, for the ref named.
-pub fn rbvcee_epopteia_conduct(world: rbvcew_world::rbvcew_World, reference: &str) -> ExitCode {
+/// The landing reading, in the real world, for the ref named.
+pub fn rbvcee_epopteia_conduct(reference: &str) -> ExitCode {
+    let world = rbvcew_world::rbvcew_World::Agora;
     rbvcel_log::rbvcel_elect(world);
     let bundle = rbvcew_world::rbvcew_bundle(world);
     rbvcel_log::rbvcel_section("Epopteia: where each link the kit prints comes to rest");
@@ -1760,87 +1463,39 @@ pub fn rbvcee_epopteia_conduct(world: rbvcew_world::rbvcew_World, reference: &st
         printed.len(),
         printed_repository, //
     ));
+    if printed_repository != bundle.base_https {
+        crate::rbvcel_fatal!(
+            "the kit prints into {}, not the {} at {}",
+            printed_repository,
+            bundle.base_noun,
+            bundle.base_https, //
+        );
+    }
 
-    let relocated = |repository: &str, read_ref: &str| -> Vec<String> {
-        printed
-            .iter()
-            .map(|link| {
-                zrbvcee_or_die(rbvcee_relocate(
-                    link,
-                    &printed_repository,
-                    reference,
-                    repository,
-                    read_ref,
-                ))
-            })
-            .collect()
-    };
-
-    let (profile, sets, admission) = match world {
-        rbvcew_world::rbvcew_World::Palaestra => {
-            let settings = rbvcee_settings_path();
-            let settled = zrbvcee_or_die(zrbvcee_values(ZRBVCEE_SETTINGS_READ, &settings, &top, 2));
-            let (account, profile) = (&settled[0], &settled[1]);
-            let identity = zrbvcee_or_die(rbvcee_identity_judged(
-                account,
-                profile,
-                &settings.display().to_string(),
-                &top,
-            ));
-            if !identity.profile.is_dir() {
-                crate::rbvcel_fatal!(
-                    "the identity's profile {} does not stand; print the guide with {}",
-                    identity.profile.display(),
-                    rbvcee_door(&top, RBVCEE_GUIDE_COLOPHON, None), //
-                );
-            }
-            let credential = zrbvcee_or_die(rbvcee_secrets_dir(&top)).join(RBVCEE_CREDENTIAL_FILE);
-            let token = zrbvcee_or_die(zrbvcee_values(
-                ZRBVCEE_CREDENTIAL_READ,
-                &credential,
-                &top,
-                1,
-            ))
-            .remove(0);
-            rbvcel_log::rbvcel_step(&format!(
-                "Reading the {} as the identity {}",
-                bundle.base_noun,
-                identity.account, //
-            ));
-            let set = relocated(bundle.base_https, reference);
-            (identity.profile.clone(), vec![set], Some((identity, token)))
-        }
-        rbvcew_world::rbvcew_World::Agora => {
-            if printed_repository != bundle.base_https {
-                crate::rbvcel_fatal!(
-                    "the kit prints into {}, not the {} at {}",
-                    printed_repository,
-                    bundle.base_noun,
-                    bundle.base_https, //
-                );
-            }
-            let profile = zrbvcee_or_die(zrbvcee_fresh_dir(&scratch, "profile"));
-            rbvcel_log::rbvcel_step(
-                "Reading the public pages in a fresh profile signed in to nothing",
-            );
-            let mut sets = vec![printed.clone()];
-            if reference != RBVCEE_MAIN_REF {
-                sets.push(relocated(bundle.base_https, RBVCEE_MAIN_REF));
-            }
-            (profile, sets, None)
-        }
-    };
+    let mut sets = vec![printed.clone()];
+    if reference != RBVCEE_MAIN_REF {
+        sets.push(
+            printed
+                .iter()
+                .map(|link| {
+                    zrbvcee_or_die(rbvcee_relocate(
+                        link,
+                        &printed_repository,
+                        reference,
+                        bundle.base_https,
+                        RBVCEE_MAIN_REF,
+                    ))
+                })
+                .collect(),
+        );
+    }
+    let profile = zrbvcee_or_die(zrbvcee_fresh_dir(&scratch, "profile"));
+    rbvcel_log::rbvcel_step(&format!(
+        "Reading the public pages in a fresh profile signed in to nothing, {} seconds or more between loads",
+        RBVCEE_LOAD_PAUSE.as_secs(), //
+    ));
 
     let mut browser = zrbvcee_or_die(zrbvcee_Browser::zrbvcee_launch(&profile));
-    if let Some((identity, token)) = &admission {
-        if let Err(e) = zrbvcee_admit(&mut browser, identity, token, bundle.base_https) {
-            browser.zrbvcee_quit();
-            crate::rbvcel_fatal!(
-                "{}",
-                e, //
-            );
-        }
-    }
     let mut report = String::new();
     let mut missed = 0usize;
     let mut total = 0usize;
@@ -1850,14 +1505,24 @@ pub fn rbvcee_epopteia_conduct(world: rbvcew_world::rbvcew_World, reference: &st
                 missed += m;
                 total += set.len();
             }
-            Err(e) => {
+            Err(halt) => {
                 browser.zrbvcee_quit();
                 let path = zrbvcee_write_report(&report);
-                crate::rbvcel_fatal!(
-                    "{} (the readings so far: {})",
-                    e,
-                    path.display(), //
-                );
+                match halt {
+                    zrbvcee_Halt::Refused(refusal) => {
+                        rbvcel_log::rbvcel_warn(&format!(
+                            "{} (the readings so far: {})",
+                            refusal.said,
+                            path.display(), //
+                        ));
+                        return ExitCode::from(refusal.exit);
+                    }
+                    zrbvcee_Halt::Fatal(said) => crate::rbvcel_fatal!(
+                        "{} (the readings so far: {})",
+                        said,
+                        path.display(), //
+                    ),
+                }
             }
         }
     }
@@ -1881,126 +1546,4 @@ pub fn rbvcee_epopteia_conduct(world: rbvcew_world::rbvcew_World, reference: &st
         ));
         ExitCode::from(RBVCEE_MISSED_EXIT)
     }
-}
-
-// ── The guide ───────────────────────────────────────────────
-
-/// Print the guide to making the machine identity, its profile and its
-/// credential: once on each computer, by the operator's own hand. It prints and
-/// does nothing more.
-pub fn rbvcee_guide_conduct() -> ExitCode {
-    let top = rbvcep_repo::rbvcep_toplevel();
-    let settings = rbvcee_settings_path();
-    let credential = zrbvcee_or_die(rbvcee_secrets_dir(&top)).join(RBVCEE_CREDENTIAL_FILE);
-    let standin = rbvcew_world::rbvcew_bundle(rbvcew_world::rbvcew_World::Palaestra).base_https;
-    let reading_door = rbvcee_door(
-        &top,
-        RBVCEE_READING_COLOPHON,
-        Some(rbvcew_world::rbvcew_word(
-            rbvcew_world::rbvcew_World::Palaestra,
-        )),
-    );
-    let program = rbvcee_program()
-        .map(|p| p.display().to_string())
-        .unwrap_or_else(|e| e);
-    let profile_word = "«profile»";
-    let mut window: Vec<String> = vec![format!(
-        "\"{}\"",
-        program, //
-    )];
-    for switch in rbvcee_profile_switches(Path::new(profile_word)) {
-        window.push(format!(
-            "\"{}\"",
-            switch, //
-        ));
-    }
-    window.push("https://github.com/login".to_string());
-
-    let lines: Vec<String> = vec![
-        "Machine identity for the landing reading".to_string(),
-        String::new(),
-        "The landing reading reads the private practice stand-in signed in as a GitHub".to_string(),
-        "account of its own, the machine identity, in a Chrome profile of its own: never"
-            .to_string(),
-        "the walks' profile and never your own sign-in. Making the account and signing its"
-            .to_string(),
-        "profile in is done by your hands, once on each computer. This guide changes nothing."
-            .to_string(),
-        String::new(),
-        "1. What this computer needs".to_string(),
-        format!(
-            "   Google Chrome: {}",
-            program, //
-        ),
-        "   A mailbox you control that no GitHub account uses yet, for the identity.".to_string(),
-        String::new(),
-        "2. Make the identity's GitHub account".to_string(),
-        "   In a browser window signed in to no GitHub account, open".to_string(),
-        "   https://github.com/signup and make an account whose name carries the word".to_string(),
-        "   mystagogue, such as «your-name»-mystagogue. Note its name exactly.".to_string(),
-        String::new(),
-        "3. Write the settings file".to_string(),
-        format!(
-            "   Write this file: {}",
-            settings.display(), //
-        ),
-        "   with these two lines, the profile's path absolute and outside every".to_string(),
-        "   repository, in a directory that does not stand yet:".to_string(),
-        "   RBVI_ACCOUNT=«the identity's account name»".to_string(),
-        "   RBVI_PROFILE=«an absolute path for the profile»".to_string(),
-        String::new(),
-        "4. Sign the profile in".to_string(),
-        "   In a terminal, run this line, putting the profile's path in place of".to_string(),
-        format!(
-            "   {} and keeping the double quotes:",
-            profile_word, //
-        ),
-        format!(
-            "   {}",
-            window.join(" "), //
-        ),
-        "   A Chrome window opens on the new profile at GitHub's sign-in page. Sign in as"
-            .to_string(),
-        "   the identity, then quit that Chrome window: its menu, then Exit or Quit.".to_string(),
-        "   Never sign this window in to Chrome itself and never turn on sync.".to_string(),
-        String::new(),
-        "5. Make the identity's token".to_string(),
-        "   Signed in as the identity, open".to_string(),
-        "   https://github.com/settings/tokens/new?scopes=repo&description=epopteia".to_string(),
-        "   choose an expiration, keep the repo scope ticked, and generate the token.".to_string(),
-        String::new(),
-        "6. Write the credential file".to_string(),
-        format!(
-            "   Write this file: {}",
-            credential.display(), //
-        ),
-        "   with this one line, then make it readable by you alone (chmod 600):".to_string(),
-        "   RBVI_TOKEN=«the identity's token»".to_string(),
-        "   The token is never written into a repository, and no token of your own".to_string(),
-        "   account is made for this reading.".to_string(),
-        String::new(),
-        "7. Invite the identity onto the stand-in".to_string(),
-        "   In your own browser, signed in as the stand-in's owner, open".to_string(),
-        format!(
-            "   {}/settings/access",
-            standin, //
-        ),
-        "   choose Add people, name the identity's account, and send the invitation.".to_string(),
-        "   Each recreate of the stand-in drops the identity, and its printed steps".to_string(),
-        "   end on this same invitation.".to_string(),
-        String::new(),
-        "8. Read the stand-in once".to_string(),
-        "   From the tree you run the practice doors from, a practice seat where one".to_string(),
-        "   stands, run".to_string(),
-        format!(
-            "   {} main",
-            reading_door, //
-        ),
-        "   It accepts the waiting invitation as the identity, then reads; both".to_string(),
-        "   controls must read true.".to_string(),
-    ];
-    for line in lines {
-        rbvcel_log::rbvcel_line(&line);
-    }
-    ExitCode::SUCCESS
 }

@@ -3,13 +3,12 @@
 // SPDX-License-Identifier: LicenseRef-Proprietary
 //
 // RBVTEE — the landing reading's pure parts: the controls that halt it, the
-// landing judgment, the kit's link calls and their bash, the relocation onto
-// the ref read, the JSON reader, the election and the identity's settings.
+// landing judgment, the judgment of a page served, the pause between loads, the
+// kit's link calls and their bash, the relocation onto the ref read, the JSON
+// reader and the election.
 
-use std::path::{
-    Path,
-    PathBuf, //
-};
+use std::path::Path;
+use std::time::Duration;
 
 use crate::rbvcee_epopteia::{
     rbvcee_Call,
@@ -17,24 +16,22 @@ use crate::rbvcee_epopteia::{
     rbvcee_Reading,
     rbvcee_calls,
     rbvcee_controls,
-    rbvcee_door,
     rbvcee_elect,
-    rbvcee_identity_judged,
-    rbvcee_invitation_for,
     rbvcee_json,
     rbvcee_landed,
-    rbvcee_owner_and_name,
     rbvcee_parted,
+    rbvcee_pause_before,
     rbvcee_printed,
     rbvcee_quoted,
+    rbvcee_readme_judged,
     rbvcee_relocate,
     rbvcee_repository_of,
     rbvcee_script,
-    RBVCEE_GUIDE_COLOPHON,
-    RBVCEE_NOWHERE,
-    RBVCEE_READING_COLOPHON, //
+    RBVCEE_LOAD_PAUSE,
+    RBVCEE_MISSED_EXIT,
+    RBVCEE_NOT_README_EXIT,
+    RBVCEE_NOWHERE, //
 };
-use crate::rbvcew_world::rbvcew_World;
 
 /// A reading of `fragment` on a loaded page, its target at `top` (or absent),
 /// the page scrolled to `scroll_y`.
@@ -50,6 +47,9 @@ fn zrbvtee_reading(fragment: &str, top: Option<i64>, scroll_y: i64) -> rbvcee_Re
         top,
         scroll_y,
         inner_height: 900,
+        heading: "mark-plain-heading".to_string(),
+        prefix: "user-content-".to_string(),
+        title: "README.md at main".to_string(),
     }
 }
 
@@ -237,14 +237,6 @@ fn rbvtee_relocation_keeps_page_and_fragment() {
         )),
     );
     assert!(rbvcee_parted("https://github.com/o/r/blob/main/README.md").is_err());
-    assert_eq!(
-        rbvcee_owner_and_name("https://github.com/bhyslop/recipebottle-grandstand-practice"),
-        Ok((
-            "bhyslop".to_string(),
-            "recipebottle-grandstand-practice".to_string()
-        )),
-    );
-    assert!(rbvcee_owner_and_name("https://example.com/o/r").is_err());
 }
 
 #[test]
@@ -292,16 +284,6 @@ fn rbvtee_quoting_reads_back_whole() {
     );
 }
 
-#[test]
-fn rbvtee_invitation_is_found_by_its_repository() {
-    let list = rbvcee_json(
-        r#"[{"id":11,"repository":{"full_name":"o/other"}},{"id":12,"repository":{"full_name":"o/stand-in"}}]"#,
-    )
-    .expect("the list must read");
-    assert_eq!(rbvcee_invitation_for(&list, "o/stand-in"), Some(12));
-    assert_eq!(rbvcee_invitation_for(&list, "o/absent"), None);
-}
-
 fn zrbvtee_args(words: &[&str]) -> Vec<String> {
     words.iter().map(|w| w.to_string()).collect()
 }
@@ -311,21 +293,28 @@ fn rbvtee_election_takes_a_world_and_a_ref() {
     let palaestra = crate::rbvgeb_breviary::RBVGEB_PALAESTRA_BASE;
     let agora = crate::rbvgeb_breviary::RBVGEB_AGORA_BASE;
     assert_eq!(
-        rbvcee_elect("epopteia", &zrbvtee_args(&[palaestra, "main"])),
-        Ok((rbvcew_World::Palaestra, "main".to_string())),
+        rbvcee_elect("epopteia", &zrbvtee_args(&[agora, "0.4.0"])),
+        Ok("0.4.0".to_string()),
     );
     assert_eq!(
-        rbvcee_elect("epopteia", &zrbvtee_args(&[agora, "0.4.0"])),
-        Ok((rbvcew_World::Agora, "0.4.0".to_string())),
+        rbvcee_elect("epopteia", &zrbvtee_args(&[agora, "main"])),
+        Ok("main".to_string()),
+    );
+    let refused = rbvcee_elect("epopteia", &zrbvtee_args(&[palaestra, "main"]))
+        .expect_err("the practice world must be refused");
+    assert!(
+        refused.contains(palaestra) && refused.contains("alone"),
+        "{}",
+        refused
     );
     for bad in [
         vec![],
-        vec![palaestra],
-        vec![palaestra, "main", "extra"],
+        vec![agora],
+        vec![agora, "main", "extra"],
         vec!["elsewhere", "main"],
-        vec![palaestra, "-x"],
-        vec![palaestra, "a/b"],
-        vec![palaestra, ""],
+        vec![agora, "-x"],
+        vec![agora, "a/b"],
+        vec![agora, ""],
     ] {
         assert!(
             rbvcee_elect("epopteia", &zrbvtee_args(&bad)).is_err(),
@@ -333,60 +322,6 @@ fn rbvtee_election_takes_a_world_and_a_ref() {
             bad
         );
     }
-}
-
-#[test]
-fn rbvtee_identity_settings_are_judged() {
-    let top = Path::new("/work/rb");
-    let identity = rbvcee_identity_judged(
-        "someone-mystagogue",
-        "/home/someone/rbvi_profile",
-        "rbvi.env",
-        top,
-    )
-    .expect("good settings must take");
-    assert_eq!(identity.account, "someone-mystagogue");
-    assert_eq!(
-        identity.profile,
-        PathBuf::from("/home/someone/rbvi_profile")
-    );
-    for (account, profile) in [
-        ("", "/home/someone/p"),
-        ("-lead", "/home/someone/p"),
-        ("trail-", "/home/someone/p"),
-        ("a_b", "/home/someone/p"),
-        ("someone", "relative/p"),
-        ("someone", "/work/rb/profile"),
-    ] {
-        assert!(
-            rbvcee_identity_judged(account, profile, "rbvi.env", top).is_err(),
-            "must refuse: {:?} {:?}",
-            account,
-            profile, //
-        );
-    }
-}
-
-/// The doors are looked up by colophon and world beneath the repository's tt.
-#[test]
-fn rbvtee_doors_are_found_by_colophon() {
-    let top = Path::new(env!("CARGO_MANIFEST_DIR"))
-        .ancestors()
-        .nth(2)
-        .expect("the crate stands two directories below the repository root")
-        .to_path_buf();
-    let palaestra = crate::rbvgeb_breviary::RBVGEB_PALAESTRA_BASE;
-    let reading = rbvcee_door(&top, RBVCEE_READING_COLOPHON, Some(palaestra));
-    assert!(reading.starts_with("tt/rbvw-l."), "{}", reading);
-    assert!(
-        reading.ends_with(&format!(".{}.sh", palaestra)),
-        "{}",
-        reading
-    );
-    let guide = rbvcee_door(&top, RBVCEE_GUIDE_COLOPHON, None);
-    assert!(guide.starts_with("tt/rbvw-i."), "{}", guide);
-    let absent = rbvcee_door(&top, "rbvw-absent", None);
-    assert!(absent.contains("no file of it stands"), "{}", absent);
 }
 
 /// The kit this repository carries prints its links through its own bash for a
@@ -423,32 +358,40 @@ fn rbvtee_the_kit_prints_its_links_for_a_name() {
     std::fs::remove_dir_all(&scratch).expect("scratch must be removable");
 }
 
-/// The stand-in's recreate steps the essai prints end by inviting the machine
-/// identity at the stand-in's collaborators page, by hand: no tool invites it.
+/// A page that shows no heading link of its own is no README: it is refused
+/// with an exit of its own, apart from a wrong control's and a missed link's,
+/// naming the title it came to rest under; one that shows one goes on.
 #[test]
-fn rbvtee_recreate_steps_invite_the_identity_by_hand() {
-    let standin = "git@github.com:bhyslop/recipebottle-grandstand-practice.git";
-    let steps = crate::rbvcce_essai::zrbvcce_standin_steps(
-        standin,
-        "git@github.com:scaleinv/recipebottle.git",
-    );
-    let invite = steps
-        .find("Then invite the landing reading's machine identity onto it")
-        .expect("the steps must invite the identity");
-    let page = steps
-        .find("https://github.com/bhyslop/recipebottle-grandstand-practice/settings/access")
-        .expect("the steps must name the collaborators page");
-    let reread = steps
-        .find("Then read the stand-in again")
-        .expect("the steps must re-read the stand-in");
+fn rbvtee_a_page_with_no_heading_link_is_refused() {
+    let (positive, _) = zrbvtee_true_controls();
+    assert_eq!(rbvcee_readme_judged(&positive), Ok(()));
+    let mut planted = zrbvtee_reading("rb.depot", None, 0);
+    planted.heading = String::new();
+    planted.prefix = String::new();
+    planted.title = "A page of some other kind".to_string();
+    let refusal =
+        rbvcee_readme_judged(&planted).expect_err("a page with no heading link must be refused");
+    assert_eq!(refusal.exit, RBVCEE_NOT_README_EXIT);
+    assert_ne!(refusal.exit, 1);
+    assert_ne!(refusal.exit, RBVCEE_MISSED_EXIT);
     assert!(
-        reread < invite && invite < page,
-        "the invitation follows the seed and its re-read: {}",
-        steps
-    );
-    assert!(
-        steps.contains(crate::rbvcee_epopteia::RBVCEE_SETTINGS_FILE),
+        refusal.said.contains("\"A page of some other kind\""),
         "{}",
-        steps
+        refusal.said
     );
+}
+
+/// No pause before the run's first load, and ten seconds or more before every
+/// load after it.
+#[test]
+fn rbvtee_loads_are_paced() {
+    assert_eq!(rbvcee_pause_before(0), Duration::ZERO);
+    assert!(RBVCEE_LOAD_PAUSE >= Duration::from_secs(10));
+    for loads_made in [1, 2, 3, 97, 1000] {
+        assert!(
+            rbvcee_pause_before(loads_made) >= Duration::from_secs(10),
+            "after {} load(s)",
+            loads_made
+        );
+    }
 }
