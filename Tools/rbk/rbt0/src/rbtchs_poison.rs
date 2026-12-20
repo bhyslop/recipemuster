@@ -47,13 +47,13 @@ use std::path::Path;
 
 use crate::rbtcee_case;
 use crate::rbtcee_engine::{
-    rbtcee_commit_vessels,
-    rbtcee_config_set_field,
     rbtcee_Case,
     rbtcee_Disposition,
     rbtcee_Fixture,
     rbtcee_Tariff,
     rbtcee_Verdict, //
+    rbtcee_commit_vessels,
+    rbtcee_config_set_field,
 };
 use crate::rbtcei_invocation::{
     rbtcei_find_tabtarget_global,
@@ -126,16 +126,14 @@ fn rbtchs_poison_drive(
         cmd.env(RBTCEI_BURE_TWEAK_NAME_KEY, RBTGEC_TWEAK_REGIME_POISON)
             .env(RBTCEI_BURE_TWEAK_VALUE_KEY, value);
     }
-    let output = cmd
-        .output()
-        .map_err(|e| {
-            rbtcee_Verdict::Fail(format!(
-                "{}: failed to run {}: {}",
-                label,
-                tt.display(),
-                e, //
-            ))
-        })?;
+    let output = cmd.output().map_err(|e| {
+        rbtcee_Verdict::Fail(format!(
+            "{}: failed to run {}: {}",
+            label,
+            tt.display(),
+            e, //
+        ))
+    })?;
     let stdout = String::from_utf8_lossy(&output.stdout).into_owned();
     let stderr = String::from_utf8_lossy(&output.stderr).into_owned();
     let code = output.status.code().unwrap_or(-1);
@@ -766,7 +764,8 @@ fn rbtchs_rbrv_blank_anchor_producer_refused(dir: &Path) -> rbtcee_Verdict {
             ));
         }
     };
-    let prior = match rbtchs_vessel_field(&root, RBTCHS_VESSEL_DIR_AIRGAP_BOTTLE, RBTCHS_ANCHOR_VAR) {
+    let prior = match rbtchs_vessel_field(&root, RBTCHS_VESSEL_DIR_AIRGAP_BOTTLE, RBTCHS_ANCHOR_VAR)
+    {
         Ok(v) => v,
         Err(e) => return rbtcee_Verdict::Fail(format!("{}: {}", label, e)),
     };
