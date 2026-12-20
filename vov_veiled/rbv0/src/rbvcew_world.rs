@@ -63,9 +63,9 @@ pub struct rbvcew_Bundle {
     /// fact, not a runtime input. The kerygma and the promotion target it too.
     pub base_url: &'static str,
 
-    /// The base's address on github.com's web, the repository whose pages the
-    /// landing reading opens: in the real world the address the kit's links
-    /// print, in the practice world the stand-in's that takes its place.
+    /// The base's address on github.com's web. In the real world it is the
+    /// address the kit's links print, whose pages the landing reading opens;
+    /// in the practice world, the stand-in's own.
     pub base_https: &'static str,
 
     /// How the banners name the base repository, so no line printed in the
