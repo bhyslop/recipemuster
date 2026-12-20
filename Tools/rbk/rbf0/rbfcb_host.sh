@@ -57,19 +57,19 @@ zrbfcb_redon_tick() {
   test -n "${z_don_rc}" || buc_die_now "zrbfcb_redon_tick: status required"
 
   if test "${z_don_rc}" -eq 0; then
-    buc_info "${z_label}: Re-donned the director mantle mid-flight (${z_poll_tag})"
+    buc_info "${z_label}: Re-${RBCG_DON_PAST} the director mantle mid-flight (${z_poll_tag})"
     return 0
   fi
 
   test "${z_don_rc}" -ne "${RBCG_ADMISSION_DENTIL}" \
-    || buc_reject "${RBCG_ADMISSION_DENTIL}" "${z_label}: re-don still denied mid-build after bounded mint retries; check director admission and service access. The build was already submitted; inspect its status before running another build"
+    || buc_reject "${RBCG_ADMISSION_DENTIL}" "${z_label}: re-${RBCG_DON_BASE} still denied mid-build after bounded mint retries; check director admission and service access. The build was already submitted; inspect its status before running another build"
 
   if zrbau_sederunt_live_predicate; then
-    buc_warn "${z_label}: mid-flight re-don failed transiently (${z_poll_tag}) — keeping the prior token; retrying next poll"
+    buc_warn "${z_label}: mid-flight re-${RBCG_DON_BASE} failed transiently (${z_poll_tag}) — keeping the prior token; retrying next poll"
     return 0
   fi
 
-  buc_die_now "${z_label}: ${RBCG_SEDERUNT_BASE} lapsed mid-build — the mantle cannot be re-donned; open a fresh ${RBCG_SEDERUNT_BASE} with rbw-aN, then re-run"
+  buc_die_now "${z_label}: ${RBCG_SEDERUNT_BASE} lapsed mid-build — the mantle cannot be re-${RBCG_DON_PAST}; open a fresh ${RBCG_SEDERUNT_BASE} with rbw-aN, then re-run"
 }
 
 # zrbfcb_failure_tail — best-effort view of why a build ended short of SUCCESS:

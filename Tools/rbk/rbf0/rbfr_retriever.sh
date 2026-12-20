@@ -60,7 +60,7 @@ rbfr_summon() {
   local -r z_express="${BUZ_FOLIO:-}"
 
   # Documentation block
-  buc_doc_brief "Summon an ark (pull -image, -about, and -vouch artifacts as a coherent unit)"
+  buc_doc_brief "${RBCG_ARK_SUMMON_BASE_LETTRINE} an ark (pull -image, -about, and -${RBCG_ARK_VOUCH_BASE} artifacts as a coherent unit)"
   buc_doc_param "hallmark" "Full hallmark (e.g., c260305133650-r260305160530); optional — absent, falls back to the hallmark the prior build chained forward"
   buc_doc_shown || return 0
 
@@ -75,7 +75,7 @@ rbfr_summon() {
   local z_hallmark_status=0
   z_hallmark=$(buf_elect_fact_capture "${z_express}" "${RBF_FACT_HALLMARK}") || z_hallmark_status=$?
   test "${z_hallmark_status}" -eq 0 \
-    || buc_reject "${RBCG_CHAIN_DENTIL}" "No hallmark — pass one (use rbw-ft to tally vouched hallmarks) or run a build immediately before summon"
+    || buc_reject "${RBCG_CHAIN_DENTIL}" "No hallmark — pass one (use rbw-ft to ${RBCG_HALLMARK_TALLY_BASE} ${RBCG_ARK_VOUCH_PAST} hallmarks) or run a build immediately before ${RBCG_ARK_SUMMON_BASE}"
 
   buc_step "Authenticating for retrieval"
   local zSECRET_token
@@ -139,17 +139,17 @@ rbfr_summon() {
   rbuh_request "HEAD" "${ZRBFC0_REGISTRY_API_BASE}/${z_vouch_pkg}/manifests/${z_hallmark}" "${zSECRET_token}" \
       "${z_vouch_response_file}" "${z_vouch_status_file}" "${z_vouch_stderr_file}" "" "Accept: ${ZRBFC0_ACCEPT_MANIFEST_MTYPES}" "" \
     || z_curl_status=$?
-  test "${z_curl_status}" -eq 0 || buc_die_now "HEAD request failed for vouch ark (curl exit ${z_curl_status}) — see ${z_vouch_stderr_file}"
+  test "${z_curl_status}" -eq 0 || buc_die_now "HEAD request failed for ${RBCG_ARK_VOUCH_BASE} ark (curl exit ${z_curl_status}) — see ${z_vouch_stderr_file}"
 
   local z_vouch_http_code
   z_vouch_http_code=$(<"${z_vouch_status_file}") || buc_die_now "Failed to read: ${z_vouch_status_file}"
-  test -n "${z_vouch_http_code}" || buc_die_now "HTTP status code is empty for vouch ark"
+  test -n "${z_vouch_http_code}" || buc_die_now "HTTP status code is empty for ${RBCG_ARK_VOUCH_BASE} ark"
 
   local z_vouch_exists=false
   if test "${z_vouch_http_code}" = "200"; then
     z_vouch_exists=true
   elif test "${z_vouch_http_code}" != "404"; then
-    buc_die_now "Unexpected HTTP status ${z_vouch_http_code} when checking vouch ark"
+    buc_die_now "Unexpected HTTP status ${z_vouch_http_code} when checking ${RBCG_ARK_VOUCH_BASE} ark"
   fi
 
   # Evaluate ark state
@@ -194,7 +194,7 @@ rbfr_summon() {
 
   # Pull vouch ark if exists
   if test "${z_vouch_exists}" = "true"; then
-    buc_step "Pulling vouch ark"
+    buc_step "Pulling ${RBCG_ARK_VOUCH_BASE} ark"
 
     local z_vouch_ref="${ZRBFC0_REGISTRY_HOST}/${ZRBFC0_REGISTRY_PATH}/${z_vouch_pkg}:${z_hallmark}"
     docker pull "${z_vouch_ref}" || z_pull_vouch_status=$?
@@ -205,12 +205,12 @@ rbfr_summon() {
   rbgo_docker_logout_predicate "${ZRBFC0_REGISTRY_HOST}" || z_logout_status=$?
   test "${z_pull_image_status}" -eq 0 || buc_die_now "Failed to pull image ark (status ${z_pull_image_status})"
   test "${z_pull_about_status}" -eq 0 || buc_die_now "Failed to pull about ark (status ${z_pull_about_status})"
-  test "${z_pull_vouch_status}" -eq 0 || buc_die_now "Failed to pull vouch ark (status ${z_pull_vouch_status})"
+  test "${z_pull_vouch_status}" -eq 0 || buc_die_now "Failed to pull ${RBCG_ARK_VOUCH_BASE} ark (status ${z_pull_vouch_status})"
   test "${z_logout_status}" -eq 0 || buc_die_now "Docker logout from ${ZRBFC0_REGISTRY_HOST} failed — the credential may still stand in docker's store — see the transcript"
 
   # Display results
   echo "" || buc_die_now
-  buc_success "Hallmark summoned: ${z_hallmark}"
+  buc_success "Hallmark ${RBCG_ARK_SUMMON_PAST}: ${z_hallmark}"
   if test "${z_image_exists}" = "true"; then
     echo "  - ${RBGC_GAR_CATEGORY_HALLMARKS}/${z_hallmark}/${RBGC_ARK_BASENAME_IMAGE} retrieved" || buc_die_now
   fi

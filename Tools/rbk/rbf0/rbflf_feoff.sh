@@ -39,9 +39,9 @@ rbflf_feoff() {
   local -r z_vessel="${BUZ_FOLIO:-}"
   local -r z_express="${1:-}"
 
-  buc_doc_brief "Feoff a conjure vessel — elect its base anchor from a bole Lode touchmark (express-or-chain), rewriting RBRV_IMAGE_n_ANCHOR in the vessel's rbrv.env"
+  buc_doc_brief "${RBCG_DIRECTOR_FEOFF_BASE_LETTRINE} a ${RBCG_ARK_CONJURE_BASE} vessel — elect its base anchor from a bole Lode touchmark (express-or-chain), rewriting RBRV_IMAGE_n_ANCHOR in the vessel's rbrv.env"
   buc_doc_param "vessel"    "Vessel sigil or path to vessel directory"
-  buc_doc_param "touchmark" "Bole Lode touchmark (e.g., b260327172456); optional — absent, falls back to the bole touchmark an ensconce chained forward"
+  buc_doc_param "touchmark" "Bole Lode touchmark (e.g., b260327172456); optional — absent, falls back to the bole touchmark an ${RBCG_LODE_ENSCONCE_BASE} chained forward"
   buc_doc_shown || return 0
 
   # Relay-then-read (RBr_3e7): forward the chain baton before any read or failure point.
@@ -68,7 +68,7 @@ rbflf_feoff() {
   local z_touchmark_status=0
   z_touchmark=$(buf_elect_fact_capture "${z_express}" "${RBF_FACT_LODE_TOUCHMARK}") || z_touchmark_status=$?
   test "${z_touchmark_status}" -eq 0 \
-    || buc_reject "${RBCG_CHAIN_DENTIL}" "No bole touchmark — pass one (param2) or run a bole ensconce immediately before feoff"
+    || buc_reject "${RBCG_CHAIN_DENTIL}" "No bole touchmark — pass one (param2) or run a bole ${RBCG_LODE_ENSCONCE_BASE} immediately before ${RBCG_DIRECTOR_FEOFF_BASE}"
   local z_source="chain"
   test -z "${z_express}" || z_source="express"
 
@@ -84,7 +84,7 @@ rbflf_feoff() {
   test "${z_kind_status}" -eq 0 \
     || buc_reject "${RBCG_CHAIN_DENTIL}" "Touchmark '${z_touchmark}' has no recognizable Lode kind prefix"
   test "${z_kind}" = "${RBGC_LODE_KIND_BOLE}" \
-    || buc_reject "${RBCG_CHAIN_DENTIL}" "Touchmark '${z_touchmark}' is kind '${z_kind}', not a bole — feoff elects a base anchor, which only a bole capture carries"
+    || buc_reject "${RBCG_CHAIN_DENTIL}" "Touchmark '${z_touchmark}' is kind '${z_kind}', not a bole — ${RBCG_DIRECTOR_FEOFF_BASE} elects a base anchor, which only a bole capture carries"
 
   local -r z_locator="${RBGL_LODES_ROOT}/${z_touchmark}:${RBGC_LODE_TAG_BOLE}"
 
@@ -105,7 +105,7 @@ rbflf_feoff() {
   done < "${z_rbrv_file}"
   case "${z_count}" in
     1) ;;
-    0) buc_die_now "Vessel '${z_sigil}' has no populated RBRV_IMAGE_n_ORIGIN slot — nothing to feoff (feoff elects the anchor for a conjure base origin)" ;;
+    0) buc_die_now "Vessel '${z_sigil}' has no populated RBRV_IMAGE_n_ORIGIN slot — nothing to ${RBCG_DIRECTOR_FEOFF_BASE} (${RBCG_DIRECTOR_FEOFF_BASE} elects the anchor for a ${RBCG_ARK_CONJURE_BASE} base origin)" ;;
     *) buc_die_now "Vessel '${z_sigil}' has ${z_count} populated RBRV_IMAGE_n_ORIGIN slots — the touchmark cannot disambiguate which to anchor; pin the anchor manually" ;;
   esac
 
@@ -132,8 +132,8 @@ rbflf_feoff() {
 
   # Loud on success: the elected anchor and its source named prominently, so a
   # wrong election shows at the moment of action rather than only in the git diff.
-  buc_success "Feoffed ${z_sigil}: ${z_anchor_var}=${z_locator} (source: ${z_source})"
-  buc_info "Commit the rbrv.env change with your usual git workflow, then conjure builds FROM this committed anchor."
+  buc_success "${RBCG_DIRECTOR_FEOFF_PAST_LETTRINE} ${z_sigil}: ${z_anchor_var}=${z_locator} (source: ${z_source})"
+  buc_info "Commit the rbrv.env change with your usual git workflow, then ${RBCG_ARK_CONJURE_BASE} builds FROM this committed anchor."
 }
 
 # eof
