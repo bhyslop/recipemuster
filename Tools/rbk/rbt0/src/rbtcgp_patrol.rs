@@ -53,6 +53,7 @@ use crate::rbtcei_invocation::{
     RBTCEI_BURE_TWEAK_VALUE_KEY, //
 };
 use crate::rbtcem_manifest::rbtcem_credential_check_colophon;
+use crate::rbtcgo_onboarding::rbtcgo_elect_bole_anchor;
 use crate::rbtgeb_breviary::{
     RBTGEB_ADMISSION_DENTIL,
     RBTGEB_ENGROSS_DENTIL,
@@ -396,7 +397,8 @@ pub(crate) fn rbtcgp_docker_config_label(
 //
 // Sequence:
 //   1. Audit hallmarks → capture baseline.
-//   2. Ordain rbev_busybox in conjure mode → capture new hallmark.
+//   2. Capture busybox's base, elect it and commit it; ordain rbev_busybox in
+//      conjure mode from that anchor → capture new hallmark.
 //   3. Audit hallmarks → assert baseline ∪ {new_hallmark}.
 //   4. Rekon new_hallmark → assert all five basenames yes.
 //   5. Abjure new_hallmark.
@@ -577,6 +579,12 @@ fn rbtcgp_hallmark_lifecycle(dir: &Path) -> rbtcee_Verdict {
                 }
             };
         let _ = std::fs::write(dir.join("01-baseline-parsed.txt"), baseline.join("\n"));
+
+        // Step 2a: capture busybox's base, elect it and commit it, so the ordain
+        // builds from the depot's own copy. The capture carries no tweak.
+        if let Err(v) = rbtcgo_elect_bole_anchor(ctx, dir, vessel_dir, "02-elect") {
+            return v;
+        }
 
         // Step 2: ordain — under the re-don cadence tweak, so this fixture's
         // real short build also exercises the poll's mid-flight re-don
@@ -3618,9 +3626,9 @@ pub static RBTCGP_CASES_PODVM_LIFECYCLE: &[rbtcee_Case] = &[
 ];
 
 // Batch-vouch fixture — exercises rbfvb_batch_vouch's two-pass pending→vouched
-// transition. Single self-contained lifecycle: ordain conjure, jettison the
-// vouch ark to plant a pending hallmark, tally to confirm pending, batch_vouch
-// to fill the gap, tally to confirm vouched, abjure.
+// transition. Single self-contained lifecycle: capture and elect the base, ordain
+// conjure, jettison the vouch ark to plant a pending hallmark, tally to confirm
+// pending, batch_vouch to fill the gap, tally to confirm vouched, abjure.
 
 /// Locate a hallmark's row in tally stdout and return its health column.
 /// Tally rows have shape `  <hallmark>  <health>  <basenames...>`.
@@ -3642,6 +3650,10 @@ fn rbtcgp_batch_vouch_lifecycle(dir: &Path) -> rbtcee_Verdict {
                 "vessel directory not found: {}",
                 vessel_dir, //
             ));
+        }
+
+        if let Err(v) = rbtcgo_elect_bole_anchor(ctx, dir, vessel_dir, "00-elect") {
+            return v;
         }
 
         let hallmark = match rbtcei_ordain_capture(ctx, dir, vessel_dir, &[], "01-ordain") {
