@@ -226,7 +226,8 @@ fn rbtcgh_drive_feoff_shared(
 
     let output = cmd.output().map_err(|e| {
         format!(
-            "failed to run feoff {}: {}",
+            "failed to run {} {}: {}",
+            crate::rbtgeb_breviary::RBTGEB_DIRECTOR_FEOFF_BASE,
             tt.display(),
             e, //
         )
@@ -257,7 +258,7 @@ fn rbtcgh_drive_feoff(
     express: Option<&str>,
 ) -> Result<(i32, PathBuf, PathBuf), String> {
     let (code, rbrv) =
-        rbtcgh_drive_feoff_shared(dir, "vessel", true, seed_chain, express, "feoff")?;
+        rbtcgh_drive_feoff_shared(dir, "vessel", true, seed_chain, express, crate::rbtgeb_breviary::RBTGEB_DIRECTOR_FEOFF_BASE)?;
     let prev_fact = dir
         .join("burv")
         .join("previous")
@@ -301,7 +302,8 @@ fn rbtcgh_drive_yoke(dir: &Path, express: &str) -> Result<i32, String> {
 
     let output = cmd.output().map_err(|e| {
         format!(
-            "failed to run yoke {}: {}",
+            "failed to run {} {}: {}",
+            crate::rbtgeb_breviary::RBTGEB_DIRECTOR_YOKE_BASE,
             tt.display(),
             e, //
         )
@@ -354,7 +356,8 @@ fn rbtcgh_drive_anoint(dir: &Path) -> Result<i32, String> {
 
     let output = cmd.output().map_err(|e| {
         format!(
-            "failed to run anoint {}: {}",
+            "failed to run {} {}: {}",
+            crate::rbtgeb_breviary::RBTGEB_DIRECTOR_ANOINT_BASE,
             tt.display(),
             e, //
         )
@@ -510,7 +513,10 @@ fn rbtcgh_feoff_wrong_kind(dir: &Path) -> rbtcee_Verdict {
     // An express reliquary touchmark decodes fine but is the wrong kind — feoff
     // elects a base anchor, which only a bole carries.
     match rbtcgh_drive_feoff(dir, None, Some(RBTCGH_RELIQUARY_TOUCHMARK)) {
-        Ok((code, _, _)) => rbtcgh_expect_band(code, "feoff wrong-kind (reliquary express)", dir),
+        Ok((code, _, _)) => rbtcgh_expect_band(code, concat!(
+            crate::rbtgeb_breviary::rbtgeb_director_feoff_base!(),
+            " wrong-kind (reliquary express)", //
+        ), dir),
         Err(e) => rbtcee_Verdict::Fail(e),
     }
 }
@@ -518,7 +524,10 @@ fn rbtcgh_feoff_wrong_kind(dir: &Path) -> rbtcee_Verdict {
 fn rbtcgh_feoff_unknown_prefix(dir: &Path) -> rbtcee_Verdict {
     // A touchmark with no recognizable Lode kind prefix — the decoder rejects.
     match rbtcgh_drive_feoff(dir, None, Some(RBTCGH_UNKNOWN_TOUCHMARK)) {
-        Ok((code, _, _)) => rbtcgh_expect_band(code, "feoff unknown-prefix express", dir),
+        Ok((code, _, _)) => rbtcgh_expect_band(code, concat!(
+            crate::rbtgeb_breviary::rbtgeb_director_feoff_base!(),
+            " unknown-prefix express", //
+        ), dir),
         Err(e) => rbtcee_Verdict::Fail(e),
     }
 }
@@ -529,7 +538,10 @@ fn rbtcgh_feoff_broken_chain(dir: &Path) -> rbtcee_Verdict {
     match rbtcgh_drive_feoff(dir, None, None) {
         Ok((code, _, _)) => rbtcgh_expect_band(
             code,
-            "feoff broken chain (no express, empty previous/)",
+            concat!(
+                crate::rbtgeb_breviary::rbtgeb_director_feoff_base!(),
+                " broken chain (no express, empty previous/)", //
+            ),
             dir,
         ),
         Err(e) => rbtcee_Verdict::Fail(e),
@@ -545,7 +557,8 @@ fn rbtcgh_feoff_good(dir: &Path) -> rbtcee_Verdict {
     };
     if code != 0 {
         return rbtcee_Verdict::Fail(format!(
-            "feoff good (bole express) exited {} — expected 0 (artifacts in {})",
+            "{} good (bole express) exited {} — expected 0 (artifacts in {})",
+            crate::rbtgeb_breviary::RBTGEB_DIRECTOR_FEOFF_BASE,
             code,
             dir.display(), //
         ));
@@ -560,7 +573,8 @@ fn rbtcgh_feoff_good(dir: &Path) -> rbtcee_Verdict {
         rbtcee_Verdict::Pass
     } else {
         rbtcee_Verdict::Fail(format!(
-            "feoff good wrote no ANCHOR bearing '{}'; rbrv.env:\n{}",
+            "{} good wrote no ANCHOR bearing '{}'; rbrv.env:\n{}",
+            crate::rbtgeb_breviary::RBTGEB_DIRECTOR_FEOFF_BASE,
             expected_locator,
             content, //
         ))
@@ -581,8 +595,9 @@ fn rbtcgh_feoff_precedence(dir: &Path) -> rbtcee_Verdict {
     };
     if code != 0 {
         return rbtcee_Verdict::Fail(format!(
-            "feoff precedence (bole express over reliquary chain) exited {} — expected 0 \
+            "{} precedence (bole express over reliquary chain) exited {} — expected 0 \
              (a chain-read would have rejected wrong-kind; artifacts in {})",
+            crate::rbtgeb_breviary::RBTGEB_DIRECTOR_FEOFF_BASE,
             code,
             dir.display(), //
         ));
@@ -597,7 +612,8 @@ fn rbtcgh_feoff_precedence(dir: &Path) -> rbtcee_Verdict {
         rbtcee_Verdict::Pass
     } else {
         rbtcee_Verdict::Fail(format!(
-            "feoff precedence did not elect the express bole over the chained reliquary; rbrv.env:\n{}",
+            "{} precedence did not elect the express bole over the chained reliquary; rbrv.env:\n{}",
+            crate::rbtgeb_breviary::RBTGEB_DIRECTOR_FEOFF_BASE,
             content, //
         ))
     }
@@ -617,7 +633,8 @@ fn rbtcgh_feoff_fact_intact(dir: &Path) -> rbtcee_Verdict {
         };
     if code != RBTGEB_CHAIN_DENTIL {
         return rbtcee_Verdict::Fail(format!(
-            "feoff wrong-kind chain exited {} — expected band {} (artifacts in {})",
+            "{} wrong-kind chain exited {} — expected band {} (artifacts in {})",
+            crate::rbtgeb_breviary::RBTGEB_DIRECTOR_FEOFF_BASE,
             code,
             RBTGEB_CHAIN_DENTIL,
             dir.display(), //
@@ -651,14 +668,20 @@ fn rbtcgh_yoke_wrong_kind(dir: &Path) -> rbtcee_Verdict {
     // An express bole touchmark decodes fine but is the wrong kind — yoke
     // requires a reliquary. Rejects before auth and the fan-out write.
     match rbtcgh_drive_yoke(dir, RBTCGH_BOLE_TOUCHMARK) {
-        Ok(code) => rbtcgh_expect_band(code, "yoke wrong-kind (bole express)", dir),
+        Ok(code) => rbtcgh_expect_band(code, concat!(
+            crate::rbtgeb_breviary::rbtgeb_director_yoke_base!(),
+            " wrong-kind (bole express)", //
+        ), dir),
         Err(e) => rbtcee_Verdict::Fail(e),
     }
 }
 
 fn rbtcgh_yoke_unknown_prefix(dir: &Path) -> rbtcee_Verdict {
     match rbtcgh_drive_yoke(dir, RBTCGH_UNKNOWN_TOUCHMARK) {
-        Ok(code) => rbtcgh_expect_band(code, "yoke unknown-prefix express", dir),
+        Ok(code) => rbtcgh_expect_band(code, concat!(
+            crate::rbtgeb_breviary::rbtgeb_director_yoke_base!(),
+            " unknown-prefix express", //
+        ), dir),
         Err(e) => rbtcee_Verdict::Fail(e),
     }
 }
@@ -692,7 +715,8 @@ fn rbtcgh_anoint_broken_chain(dir: &Path) -> rbtcee_Verdict {
     };
     if code != RBTGEB_CHAIN_DENTIL {
         return rbtcee_Verdict::Fail(format!(
-            "anoint broken chain (empty BURV root) exited {} — expected band {} (artifacts in {})",
+            "{} broken chain (empty BURV root) exited {} — expected band {} (artifacts in {})",
+            crate::rbtgeb_breviary::RBTGEB_DIRECTOR_ANOINT_BASE,
             code,
             RBTGEB_CHAIN_DENTIL,
             dir.display(), //
@@ -704,8 +728,9 @@ fn rbtcgh_anoint_broken_chain(dir: &Path) -> rbtcee_Verdict {
     let after = std::fs::read_to_string(&rbrv).unwrap_or_default();
     if after != before {
         return rbtcee_Verdict::Fail(format!(
-            "the tracked graft vessel rbrv.env was mutated under a band reject \
+            "the tracked {} vessel rbrv.env was mutated under a band reject \
              (rejection must precede any write); after:\n{}",
+            crate::rbtgeb_breviary::RBTGEB_ARK_GRAFT_BASE,
             after, //
         ));
     }
@@ -773,22 +798,31 @@ fn rbtcgh_mitre_broken_chain(dir: &Path) -> rbtcee_Verdict {
 // net for that.
 
 fn rbtcgh_summon_no_folio(dir: &Path) -> rbtcee_Verdict {
-    match rbtcgh_drive_readside(dir, RBTGEC_SUMMON_HALLMARK, "summon", None) {
-        Ok(code) => rbtcgh_expect_band(code, "summon no-folio (broken chain)", dir),
+    match rbtcgh_drive_readside(dir, RBTGEC_SUMMON_HALLMARK, crate::rbtgeb_breviary::RBTGEB_ARK_SUMMON_BASE, None) {
+        Ok(code) => rbtcgh_expect_band(code, concat!(
+            crate::rbtgeb_breviary::rbtgeb_ark_summon_base!(),
+            " no-folio (broken chain)", //
+        ), dir),
         Err(e) => rbtcee_Verdict::Fail(e),
     }
 }
 
 fn rbtcgh_plumb_no_folio(dir: &Path) -> rbtcee_Verdict {
-    match rbtcgh_drive_readside(dir, RBTGEC_PLUMB_FULL, "plumb", None) {
-        Ok(code) => rbtcgh_expect_band(code, "plumb no-folio (broken chain)", dir),
+    match rbtcgh_drive_readside(dir, RBTGEC_PLUMB_FULL, crate::rbtgeb_breviary::RBTGEB_ARK_PLUMB_BASE, None) {
+        Ok(code) => rbtcgh_expect_band(code, concat!(
+            crate::rbtgeb_breviary::rbtgeb_ark_plumb_base!(),
+            " no-folio (broken chain)", //
+        ), dir),
         Err(e) => rbtcee_Verdict::Fail(e),
     }
 }
 
 fn rbtcgh_augur_no_folio(dir: &Path) -> rbtcee_Verdict {
-    match rbtcgh_drive_readside(dir, RBTGEC_AUGUR_LODE, "augur", None) {
-        Ok(code) => rbtcgh_expect_band(code, "augur no-folio (broken chain)", dir),
+    match rbtcgh_drive_readside(dir, RBTGEC_AUGUR_LODE, crate::rbtgeb_breviary::RBTGEB_LODE_AUGUR_BASE, None) {
+        Ok(code) => rbtcgh_expect_band(code, concat!(
+            crate::rbtgeb_breviary::rbtgeb_lode_augur_base!(),
+            " no-folio (broken chain)", //
+        ), dir),
         Err(e) => rbtcee_Verdict::Fail(e),
     }
 }
@@ -799,17 +833,26 @@ fn rbtcgh_augur_unknown_prefix(dir: &Path) -> rbtcee_Verdict {
     match rbtcgh_drive_readside(
         dir,
         RBTGEC_AUGUR_LODE,
-        "augur-badkind",
+        concat!(
+            crate::rbtgeb_breviary::rbtgeb_lode_augur_base!(),
+            "-badkind", //
+        ),
         Some(RBTCGH_UNKNOWN_TOUCHMARK),
     ) {
-        Ok(code) => rbtcgh_expect_band(code, "augur unknown-prefix express", dir),
+        Ok(code) => rbtcgh_expect_band(code, concat!(
+            crate::rbtgeb_breviary::rbtgeb_lode_augur_base!(),
+            " unknown-prefix express", //
+        ), dir),
         Err(e) => rbtcee_Verdict::Fail(e),
     }
 }
 
 fn rbtcgh_rekon_no_folio(dir: &Path) -> rbtcee_Verdict {
-    match rbtcgh_drive_readside(dir, RBTGEC_REKON_HALLMARK, "rekon", None) {
-        Ok(code) => rbtcgh_expect_band(code, "rekon no-folio (broken chain)", dir),
+    match rbtcgh_drive_readside(dir, RBTGEC_REKON_HALLMARK, crate::rbtgeb_breviary::RBTGEB_IMAGE_REKON_BASE, None) {
+        Ok(code) => rbtcgh_expect_band(code, concat!(
+            crate::rbtgeb_breviary::rbtgeb_image_rekon_base!(),
+            " no-folio (broken chain)", //
+        ), dir),
         Err(e) => rbtcee_Verdict::Fail(e),
     }
 }
@@ -877,27 +920,35 @@ fn rbtcgh_multi_consumer(dir: &Path) -> rbtcee_Verdict {
         true,
         Some(RBTCGH_BOLE_TOUCHMARK),
         None,
-        "feoff-a",
+        concat!(
+            crate::rbtgeb_breviary::rbtgeb_director_feoff_base!(),
+            "-a", //
+        ),
     ) {
         Ok(t) => t,
         Err(e) => return rbtcee_Verdict::Fail(e),
     };
     if code_a != 0 {
         return rbtcee_Verdict::Fail(format!(
-            "first consumer (feoff A, chained bole) exited {} — expected 0 (artifacts in {})",
+            "first consumer ({} A, chained bole) exited {} — expected 0 (artifacts in {})",
+            crate::rbtgeb_breviary::RBTGEB_DIRECTOR_FEOFF_BASE,
             code_a,
             dir.display(), //
         ));
     }
     let (code_b, rbrv_b) =
-        match rbtcgh_drive_feoff_shared(dir, "vessel-b", true, None, None, "feoff-b") {
+        match rbtcgh_drive_feoff_shared(dir, "vessel-b", true, None, None, concat!(
+            crate::rbtgeb_breviary::rbtgeb_director_feoff_base!(),
+            "-b", //
+        )) {
             Ok(t) => t,
             Err(e) => return rbtcee_Verdict::Fail(e),
         };
     if code_b != 0 {
         return rbtcee_Verdict::Fail(format!(
-            "second consumer (feoff B, relay-carried bole) exited {} — expected 0: \
+            "second consumer ({} B, relay-carried bole) exited {} — expected 0: \
              the first consumer's relay must keep the fact alive (artifacts in {})",
+            crate::rbtgeb_breviary::RBTGEB_DIRECTOR_FEOFF_BASE,
             code_b,
             dir.display(), //
         ));
@@ -931,19 +982,26 @@ fn rbtcgh_retry_after_failure(dir: &Path) -> rbtcee_Verdict {
         false,
         Some(RBTCGH_BOLE_TOUCHMARK),
         None,
-        "feoff-fail",
+        concat!(
+            crate::rbtgeb_breviary::rbtgeb_director_feoff_base!(),
+            "-fail", //
+        ),
     ) {
         Ok(t) => t,
         Err(e) => return rbtcee_Verdict::Fail(e),
     };
     if code_fail == 0 {
         return rbtcee_Verdict::Fail(format!(
-            "feoff against a missing vessel exited 0 — expected a failure (artifacts in {})",
+            "{} against a missing vessel exited 0 — expected a failure (artifacts in {})",
+            crate::rbtgeb_breviary::RBTGEB_DIRECTOR_FEOFF_BASE,
             dir.display(), //
         ));
     }
     let (code_retry, rbrv) =
-        match rbtcgh_drive_feoff_shared(dir, "vessel-retry", true, None, None, "feoff-retry") {
+        match rbtcgh_drive_feoff_shared(dir, "vessel-retry", true, None, None, concat!(
+            crate::rbtgeb_breviary::rbtgeb_director_feoff_base!(),
+            "-retry", //
+        )) {
             Ok(t) => t,
             Err(e) => return rbtcee_Verdict::Fail(e),
         };
@@ -1011,14 +1069,18 @@ fn rbtcgh_dies_at_non_chain_dispatch(dir: &Path) -> rbtcee_Verdict {
     }
 
     let (code, rbrv) =
-        match rbtcgh_drive_feoff_shared(dir, "vessel-stale", true, None, None, "feoff-stale") {
+        match rbtcgh_drive_feoff_shared(dir, "vessel-stale", true, None, None, concat!(
+            crate::rbtgeb_breviary::rbtgeb_director_feoff_base!(),
+            "-stale", //
+        )) {
             Ok(t) => t,
             Err(e) => return rbtcee_Verdict::Fail(e),
         };
     if code != RBTGEB_CHAIN_DENTIL {
         return rbtcee_Verdict::Fail(format!(
-            "feoff after an intervening non-chain dispatch exited {} — expected chain-rejection \
+            "{} after an intervening non-chain dispatch exited {} — expected chain-rejection \
              band {}: the fact must die at the first non-chain dispatch (artifacts in {})",
+            crate::rbtgeb_breviary::RBTGEB_DIRECTOR_FEOFF_BASE,
             code,
             RBTGEB_CHAIN_DENTIL,
             dir.display(), //
