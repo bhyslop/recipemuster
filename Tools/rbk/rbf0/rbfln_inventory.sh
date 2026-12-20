@@ -34,7 +34,7 @@ source "${BASH_SOURCE[0]%/*}/../rbc0/rbcg_breviary.sh" || buc_die_now "Failed to
 rbfln_tally() {
   zrbfl0_sentinel
 
-  buc_doc_brief "Tally hallmarks with health status (vouched / pending / incomplete)"
+  buc_doc_brief "${RBCG_HALLMARK_TALLY_BASE_LETTRINE} hallmarks with health status (${RBCG_ARK_VOUCH_PAST} / pending / incomplete)"
   buc_doc_shown || return 0
 
   buc_step "Authenticating as Retriever"
@@ -49,7 +49,7 @@ rbfln_tally() {
 
   if ! test -s "${ZRBFC0_PACKAGE_LIST_FILE}"; then
     buc_info "No hallmarks found under ${RBGL_HALLMARKS_ROOT}/"
-    buc_success "Tally complete — 0 hallmarks"
+    buc_success "${RBCG_HALLMARK_TALLY_BASE_LETTRINE} complete — 0 hallmarks"
     return 0
   fi
 
@@ -89,7 +89,7 @@ rbfln_tally() {
         if test "${z_prev_img}" = "1" \
           && test "${z_prev_abt}" = "1" \
           && test "${z_prev_vch}" = "1"; then
-          z_health="vouched"
+          z_health="${RBCG_ARK_VOUCH_PAST}"
           z_vouched_n=$(( z_vouched_n + 1 ))
         elif test "${z_prev_img}" = "1" \
           && test "${z_prev_abt}" = "1"; then
@@ -123,23 +123,23 @@ rbfln_tally() {
   done
 
   echo "" || buc_die_now
-  buc_info "Total hallmarks: ${z_count}  (vouched: ${z_vouched_n}, pending: ${z_pending_n}, incomplete: ${z_incomplete_n})"
+  buc_info "Total hallmarks: ${z_count}  (${RBCG_ARK_VOUCH_PAST}: ${z_vouched_n}, pending: ${z_pending_n}, incomplete: ${z_incomplete_n})"
 
   case "${z_pending_n}" in
     0) ;;
-    *) buc_info "To vouch pending hallmarks:"
+    *) buc_info "To ${RBCG_ARK_VOUCH_BASE} pending hallmarks:"
        buc_tabtarget "rbw-fV"
        ;;
   esac
 
   case "${z_incomplete_n}" in
     0) ;;
-    *) buc_info "To abjure incomplete hallmarks:"
+    *) buc_info "To ${RBCG_ARK_ABJURE_BASE} incomplete hallmarks:"
        buc_tabtarget "rbw-fA"
        ;;
   esac
 
-  buc_success "Tally complete"
+  buc_success "${RBCG_HALLMARK_TALLY_BASE_LETTRINE} complete"
 }
 
 rbfln_rekon_hallmark() {
@@ -162,7 +162,7 @@ rbfln_rekon_hallmark() {
   local z_hallmark_status=0
   z_hallmark=$(buf_elect_fact_capture "${z_express}" "${RBF_FACT_HALLMARK}") || z_hallmark_status=$?
   test "${z_hallmark_status}" -eq 0 \
-    || buc_reject "${RBCG_CHAIN_DENTIL}" "No hallmark — pass one (rbw-irh <hallmark>) or run a build immediately before rekon"
+    || buc_reject "${RBCG_CHAIN_DENTIL}" "No hallmark — pass one (rbw-irh <hallmark>) or run a build immediately before ${RBCG_IMAGE_REKON_BASE}"
 
   buc_step "Authenticating as Director"
   local zSECRET_token=""
@@ -217,7 +217,7 @@ rbfln_rekon_hallmark() {
   done
 
   echo "" || buc_die_now
-  buc_success "Rekon complete for ${z_hallmark}"
+  buc_success "${RBCG_IMAGE_REKON_BASE_LETTRINE} complete for ${z_hallmark}"
 }
 
 rbfln_audit_hallmarks() {
