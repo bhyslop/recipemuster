@@ -24,6 +24,10 @@ set -euo pipefail
 test -z "${ZRBHPF_SOURCED:-}" || return 0
 ZRBHPF_SOURCED=1
 
+# The surface forms of the governed words this module speaks. The sourced file
+# carries its own inclusion guard, so a sibling sourcing it costs nothing.
+source "${BASH_SOURCE[0]%/*}/../rbc0/rbcg_breviary.sh" || buc_die_now "Failed to source rbcg_breviary.sh"
+
 rbhpf_federation_entra() {
   zrbhp0_sentinel
 
@@ -54,7 +58,7 @@ rbhpf_federation_entra() {
   buh_line     "   Skip to step 2 if you already administer a tenant."
   buh_line     "   A bare personal Microsoft account cannot register applications, and the"
   buh_line     "   M365 Developer Program requires a qualifying subscription."
-  buh_line     "   The working solo path is a free Azure signup — card required, \$0 charge —"
+  buh_line     "   The working solo path is a free Azure signup — card required, \$0 ${RBCG_CHARGE_BASE} —"
   buh_line     "   which provisions a real default tenant (one-time, roughly 15 minutes):"
   buym_href_yawp "https://azure.microsoft.com/free" "https://azure.microsoft.com/free"; local -r z_href_azure_free="${z_buym_yelp}"
   buh_line     "   1. Sign up at: ${z_href_azure_free}"
@@ -101,7 +105,7 @@ rbhpf_federation_entra() {
   buh_line     "   If the console reads otherwise, the same setting is ${z_cmd_fallback_public}"
   buh_line     "   in the registration's ${z_ui_manifest}; set it there and save."
   buh_line     "   This is the whole credential story: no client secret, no certificate, nothing"
-  buh_line     "   to leak — each sederunt is opened by a live human sign-in and nothing else."
+  buh_line     "   to leak — each ${RBCG_SEDERUNT_BASE} is opened by a live human sign-in and nothing else."
   buh_e
   buh_section  "4. Record the Identity Values:"
   buym_ui_yawp "Overview"; local -r z_ui_overview="${z_buym_yelp}"
@@ -145,7 +149,7 @@ rbhpf_federation_entra() {
   buym_cmd_yawp "RBRF_IDP_SCOPE=\"openid profile email\""; local -r z_cmd_field_scope="${z_buym_yelp}"
   buh_line     "   ${z_cmd_field_scope}"
   buh_line     "      (must request openid; must NOT request offline_access — a refresh token"
-  buh_line     "      would let a run begin outside a live sederunt, and the validator refuses it)"
+  buh_line     "      would let a run begin outside a live ${RBCG_SEDERUNT_BASE}, and the validator refuses it)"
   buym_cmd_yawp "RBRF_ATTRIBUTE_MAPPING=\"google.subject=assertion.oid\""; local -r z_cmd_field_mapping="${z_buym_yelp}"
   buh_line     "   ${z_cmd_field_mapping}"
   buh_line     "      (oid is the Entra user's immutable object id — stable across rename and"
@@ -163,7 +167,7 @@ rbhpf_federation_entra() {
   buh_e
   buh_section  "8. Citizen Sign-In Identities (admission subjects):"
   buh_line     "   Each human who will authenticate needs a user in this tenant, and admission"
-  buh_line     "   (gird, brevet) takes that user's object id as its subject argument:"
+  buh_line     "   (${RBCG_GOVERNOR_GIRD_BASE}, ${RBCG_CITIZEN_BREVET_BASE}) takes that user's object id as its subject argument:"
   buym_ui_yawp "Users"; local -r z_ui_users="${z_buym_yelp}"
   buh_line     "   1. Browse to ${z_ui_entra_id} then ${z_ui_users}; create the user if absent"
   buym_ui_yawp "Object ID"; local -r z_ui_object_id="${z_buym_yelp}"
@@ -179,7 +183,7 @@ rbhpf_federation_entra() {
   buh_line     "   consent once from the registration's ${z_ui_api_permissions} page."
   buh_e
   buh_section  "9. Found the Google Side:"
-  buh_line     "   With the foedus values committed, affiance seats the provider under the"
+  buh_line     "   With the foedus values committed, ${RBCG_MANOR_AFFIANCE_BASE} seats the provider under the"
   buh_line     "   manor's workforce pool (payor work, autonomous from here), naming the"
   buh_line     "   foedus directory from step 6:"
   buh_tt       "      " "${RBZ_AFFIANCE_MANOR}" "" " rbef_entrada"
