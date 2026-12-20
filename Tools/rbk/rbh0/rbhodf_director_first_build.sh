@@ -24,6 +24,11 @@ set -euo pipefail
 test -z "${ZRBHODF_SOURCED:-}" || return 0
 ZRBHODF_SOURCED=1
 
+# The verb words this module prints, from rb's generated constants. The
+# sourced file carries its own inclusion guard, so a sibling sourcing it costs
+# nothing.
+source "${BASH_SOURCE[0]%/*}/../rbc0/rbcg_breviary.sh" || buc_die_now "Failed to source rbcg_breviary.sh"
+
 rbhodf_director_first_build() {
   zrbho0_sentinel
 
@@ -31,6 +36,7 @@ rbhodf_director_first_build() {
   buc_doc_shown || return 0
 
   local -r z_vessel="rbev_sentry_deb_tether"
+  local -r z_vessel_rbrv="${RBRR_VESSEL_DIR}/${z_vessel}/${RBCC_rbrv_file}"
 
   local z_has_depot=0
   if test -f "${RBCC_rbrd_file}"; then
@@ -38,6 +44,15 @@ rbhodf_director_first_build() {
     while IFS= read -r z_line || test -n "${z_line}"; do
       case "${z_line}" in RBRD_DEPOT_MONIKER=?*) z_has_depot=1; break ;; esac
     done < "${RBCC_rbrd_file}"
+  fi
+
+  local z_base_anchored=0
+  if test -f "${z_vessel_rbrv}"; then
+    local z_anchor=""
+    local z_anchor_status=0
+    z_anchor=$(zrbho0_po_extract_capture "${z_vessel_rbrv}" "RBRV_IMAGE_1_ANCHOR") || z_anchor_status=$?
+    test "${z_anchor_status}" -eq 0 || z_anchor=""
+    test -z "${z_anchor}" || z_base_anchored=1
   fi
 
   local z_conjure_summoned=0
@@ -80,8 +95,9 @@ rbhodf_director_first_build() {
   buh_section "${RBHO0_TRACK_FIRST_BUILD}"
   buh_e
   buh_line "This track walks you through the complete ${RBYC_CONJURE} lifecycle:"
-  buh_line "provision the builder toolchain, ${RBYC_ORDAIN} your first ${RBYC_VESSEL} via"
-  buh_line "Cloud Build, inspect the result, pull it locally, and clean up."
+  buh_line "provision the builder toolchain, capture your ${RBYC_VESSEL}'s base image,"
+  buh_line "${RBYC_ORDAIN} your first ${RBYC_VESSEL} via Cloud Build, inspect the result,"
+  buh_line "pull it locally, and clean up."
   buh_e
   buh_line "You will build ${z_lk_vessel_name} — the same ${RBYC_SENTRY} you"
   buh_line "already know from the ${RBYC_CRUCIBLE} track, but this time built by"
@@ -169,6 +185,50 @@ rbhodf_director_first_build() {
   buh_line "versions until you rebuild them via ${RBYC_ORDAIN}."
   buh_e
 
+  buh_step1 "${RBCG_LODE_ENSCONCE_BASE_LETTRINE} the ${RBYC_SENTRY}'s base, then ${RBCG_DIRECTOR_FEOFF_BASE} it into ${z_lk_vessel_name}"
+  buh_e
+  buh_line "The ${z_lk_vessel_name} ${RBYC_VESSEL} declares its upstream base in"
+  buh_line "its ${RBYC_RBRV} file:"
+  buh_e
+  buh_code "   RBRV_IMAGE_1_ORIGIN=debian:bookworm-slim"
+  buh_code "   RBRV_IMAGE_1_ANCHOR="
+  buh_e
+  buh_line "ORIGIN names where the image comes from. ANCHOR names your own copy of"
+  buh_line "it in your ${RBYC_DEPOT}, and stands blank until you ${RBCG_DIRECTOR_FEOFF_BASE} it below."
+  buh_line "Capture the base before you build, so the cloud build takes it from your"
+  buh_line "${RBYC_DEPOT} rather than from the public registry."
+  buh_e
+  buh_line "${RBCG_LODE_ENSCONCE_BASE_LETTRINE} captures an upstream image into a bole Lode in your"
+  buh_line "${RBYC_DEPOT}, recording the digest it captured, and names the Lode by a"
+  buh_line "touchmark: a stamp of the capture's time, such as b261201070619."
+  buh_line "${RBCG_LODE_ENSCONCE_BASE_LETTRINE} refuses on a dirty working tree, so commit the ${RBCG_DIRECTOR_YOKE_BASE}"
+  buh_line "above first. Then ${RBCG_LODE_ENSCONCE_BASE} the ${RBYC_SENTRY}'s base:"
+  buh_e
+  buh_tt "   " "${RBZ_ENSCONCE_BOLE}" "" " ${RBYC_HANDBOOK_VESSEL_REF}"
+  buh_e
+  buh_line "${RBCG_LODE_ENSCONCE_BASE_LETTRINE} writes no ${RBYC_RBRV}. ${RBCG_DIRECTOR_FEOFF_BASE_LETTRINE} is the act that elects the"
+  buh_line "captured touchmark into the ${RBYC_VESSEL}'s ANCHOR. Run it straight after the"
+  buh_line "${RBCG_LODE_ENSCONCE_BASE}, before anything else from tt/, and it reads the touchmark the"
+  buh_line "${RBCG_LODE_ENSCONCE_BASE} handed forward:"
+  buh_e
+  buh_tt "   " "${RBZ_FEOFF_BOLE}" "" " ${RBYC_HANDBOOK_VESSEL_REF}"
+  buh_e
+  buh_line "If you ran anything else in between, give it the touchmark the"
+  buh_line "${RBCG_LODE_ENSCONCE_BASE} printed as a second argument instead. Success is a line"
+  buh_line "opening ${RBCG_DIRECTOR_FEOFF_PAST_LETTRINE} ${z_vessel}: RBRV_IMAGE_1_ANCHOR= and the Lode's locator."
+  buh_e
+  buh_line "Commit the ${RBYC_RBRV} change — ${RBYC_ORDAIN} below refuses on an uncommitted tree."
+  buh_e
+  buh_line "Only a cloud build reads ANCHOR. A local build of this ${RBYC_VESSEL}, such as"
+  buh_line "the ${RBYC_KLUDGE} in the ${RBYC_CRUCIBLE} track, takes its base from ORIGIN as before."
+  buh_e
+  if test "${z_base_anchored}" = "1"; then
+    buh_line "${RBYC_PROBE_YES}${z_lk_vessel_name} base anchor elected"
+  else
+    buh_line "${RBYC_PROBE_NO}${z_lk_vessel_name} base anchor blank — ${RBCG_LODE_ENSCONCE_BASE} and ${RBCG_DIRECTOR_FEOFF_BASE} above, then commit"
+  fi
+  buh_e
+
   buh_step1 "${RBYC_CONJURE} the ${RBYC_SENTRY}"
   buh_e
   buh_line "${RBYC_CONJURE} is the build mode where Cloud Build constructs a"
@@ -185,10 +245,9 @@ rbhodf_director_first_build() {
   buh_e
   buh_tt "   " "${RBZ_ORDAIN_HALLMARK}" "" " ${RBYC_HANDBOOK_VESSEL_REF}"
   buh_e
-  buh_line "This builds on the ${RBYC_TETHERED} pool — Cloud Build has"
-  buh_line "public internet access and pulls base images from upstream"
-  buh_line "registries during the build. (The ${RBYC_AIRGAP} track removes"
-  buh_line "that dependency.)"
+  buh_line "This builds on the ${RBYC_TETHERED} pool, which can reach the public"
+  buh_line "internet while it builds. Its base comes from the Lode you elected"
+  buh_line "above. (The ${RBYC_AIRGAP} track builds on a pool with no public egress.)"
   buh_e
   buh_line "The pipeline:"
   buh_e
