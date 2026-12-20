@@ -24,6 +24,10 @@ set -euo pipefail
 test -z "${ZRBHOCT_SOURCED:-}" || return 0
 ZRBHOCT_SOURCED=1
 
+# The surface forms of the governed words this module speaks. The sourced file
+# carries its own inclusion guard, so a sibling sourcing it costs nothing.
+source "${BASH_SOURCE[0]%/*}/../rbc0/rbcg_breviary.sh" || exit 1
+
 # Voice-neutral kludge/commit/charge choreography shared by the first
 # crucible explorer (rbhofc) and the tadmor security evaluator (rbhots).
 # Intimate voice lives in caller top/tail — the trunk stays mechanical.
@@ -95,7 +99,7 @@ rbhoct_crucible_trunk() {
   local -r z_ct_ps_err="${ZRBHO0_DOCKER_STDERR_PREFIX}ct2_ps.txt"
   if docker ps --format "{{.Names}}" > "${z_ct_ps_out}" 2>"${z_ct_ps_err}"; then
     while IFS= read -r z_line || test -n "${z_line}"; do
-      case "${z_line}" in "${RBRR_RUNTIME_PREFIX}${z_moniker}-bottle") z_crucible_charged=1; break ;; esac
+      case "${z_line}" in "${RBRR_RUNTIME_PREFIX}${z_moniker}-${RBCG_BOTTLE_BASE}") z_crucible_charged=1; break ;; esac
     done < "${z_ct_ps_out}"
   fi
 
@@ -118,7 +122,7 @@ rbhoct_crucible_trunk() {
   buh_e
   buh_code "   ${z_nameplate_file}"
   buh_e
-  buh_line "Each ${RBYC_KLUDGE} below builds a ${RBYC_VESSEL} AND mitres the resulting"
+  buh_line "Each ${RBYC_KLUDGE} below builds a ${RBYC_VESSEL} AND ${RBCG_NAMEPLATE_MITRE_THIRD_SINGULAR} the resulting"
   buh_line "${RBYC_HALLMARK} into the ${z_moniker} ${RBYC_NAMEPLATE} — no copy/paste."
   buh_e
   buh_warn "${RBYC_KLUDGE} requires a clean git tree."
@@ -133,7 +137,7 @@ rbhoct_crucible_trunk() {
   buh_line "and dnsmasq to enforce network policy — only domains on the"
   buh_line "${RBYC_NAMEPLATE}'s allowlist are reachable from inside."
   buh_e
-  buh_line "Build it and mitre the ${RBYC_HALLMARK} into the ${RBYC_NAMEPLATE}:"
+  buh_line "Build it and ${RBCG_NAMEPLATE_MITRE_BASE} the ${RBYC_HALLMARK} into the ${RBYC_NAMEPLATE}:"
   buh_e
   buh_tt  "   " "${RBZ_CRUCIBLE_KLUDGE_SENTRY}" "" " ${RBYC_HANDBOOK_NAMEPLATE_REF}"
   buh_e
@@ -157,13 +161,13 @@ rbhoct_crucible_trunk() {
   buh_line "tree, so commit before proceeding:"
   buh_e
   buh_code "   git add ${z_nameplate_file}"
-  buh_code "   git commit -m \"Kludge sentry hallmark into ${RBYC_HANDBOOK_NAMEPLATE_REF} nameplate\""
+  buh_code "   git commit -m \"${RBCG_ARK_KLUDGE_BASE_LETTRINE} ${RBCG_SENTRY_BASE} hallmark into ${RBYC_HANDBOOK_NAMEPLATE_REF} nameplate\""
   buh_e
 
   buh_step2 "${RBYC_KLUDGE} the ${RBYC_BOTTLE}"
   buh_e
   buh_line "The ${RBYC_BOTTLE} is the workload container — the unprivileged target"
-  buh_line "the ${RBYC_SENTRY} protects. Build it and mitre the ${RBYC_HALLMARK}"
+  buh_line "the ${RBYC_SENTRY} protects. Build it and ${RBCG_NAMEPLATE_MITRE_BASE} the ${RBYC_HALLMARK}"
   buh_line "into the ${RBYC_NAMEPLATE}:"
   buh_e
   buh_tt  "   " "${RBZ_CRUCIBLE_KLUDGE_BOTTLE}" "" " ${RBYC_HANDBOOK_NAMEPLATE_REF}"
@@ -187,7 +191,7 @@ rbhoct_crucible_trunk() {
   buh_line "${RBYC_CHARGE} requires a clean ${RBYC_NAMEPLATE} before starting.  Commit:"
   buh_e
   buh_code "   git add ${z_nameplate_file}"
-  buh_code "   git commit -m \"Kludge bottle hallmark into ${RBYC_HANDBOOK_NAMEPLATE_REF} nameplate\""
+  buh_code "   git commit -m \"${RBCG_ARK_KLUDGE_BASE_LETTRINE} ${RBCG_BOTTLE_BASE} hallmark into ${RBYC_HANDBOOK_NAMEPLATE_REF} nameplate\""
   buh_e
 
   buh_step1 "${RBYC_CHARGE} the ${RBYC_CRUCIBLE}"
@@ -210,9 +214,9 @@ rbhoct_crucible_trunk() {
   buh_e
 
   if test "${z_crucible_charged}" = "1"; then
-    buh_line "${RBYC_PROBE_YES}${RBYC_CRUCIBLE} ${z_moniker} is charged (${RBYC_BOTTLE} container running)"
+    buh_line "${RBYC_PROBE_YES}${RBYC_CRUCIBLE} ${z_moniker} is ${RBCG_CHARGE_PAST} (${RBYC_BOTTLE} container running)"
   else
-    buh_line "${RBYC_PROBE_NO}${RBYC_CRUCIBLE} ${z_moniker} is not charged"
+    buh_line "${RBYC_PROBE_NO}${RBYC_CRUCIBLE} ${z_moniker} is not ${RBCG_CHARGE_PAST}"
   fi
   buh_e
 }
