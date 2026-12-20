@@ -91,7 +91,7 @@ zrbfk_image_present_predicate() {
 rbfk_kludge() {
   zrbfk_sentinel
 
-  buc_doc_brief "Kludge a vessel image locally for development (no Cloud Build, no GAR push)"
+  buc_doc_brief "${RBCG_ARK_KLUDGE_BASE_LETTRINE} a vessel image locally for development (no Cloud Build, no GAR push)"
   buc_doc_param "vessel" "Vessel sigil or path to vessel directory"
   buc_doc_shown || return 0
 
@@ -131,7 +131,7 @@ rbfk_kludge_build() {
 
   # Validate conjure mode (annex and graft don't have local Dockerfiles)
   test "${RBRV_VESSEL_MODE}" = "rbnve_conjure" \
-    || buc_die_now "Kludge only supports conjure vessels (got: ${RBRV_VESSEL_MODE})"
+    || buc_die_now "${RBCG_ARK_KLUDGE_BASE_LETTRINE} only supports ${RBCG_ARK_CONJURE_BASE} vessels (got: ${RBRV_VESSEL_MODE})"
   test -n "${RBRV_CONJURE_DOCKERFILE:-}" \
     || buc_die_now "Vessel '${RBRV_SIGIL}' has no RBRV_CONJURE_DOCKERFILE"
   test -n "${RBRV_CONJURE_BLDCONTEXT:-}" \
@@ -222,7 +222,7 @@ rbfk_kludge_build() {
   # stand as a path segment in an image reference where only lowercase is legal.
   # The dirty-tree gate above makes the sha name the built tree exactly.
   git rev-parse --short HEAD > "${ZRBFK_HEAD_SHA_FILE}" \
-    || buc_die_now "Failed to read short HEAD sha for kludge hallmark"
+    || buc_die_now "Failed to read short HEAD sha for ${RBCG_ARK_KLUDGE_BASE} hallmark"
   local z_short_sha
   z_short_sha=$(<"${ZRBFK_HEAD_SHA_FILE}") || buc_die_now "Failed to read: ${ZRBFK_HEAD_SHA_FILE}"
   test -n "${z_short_sha}" || buc_die_now "Empty short HEAD sha from ${ZRBFK_HEAD_SHA_FILE}"
@@ -235,7 +235,7 @@ rbfk_kludge_build() {
   local -r z_image_ref="${RBGC_KLUDGE_REGISTRY_ROOT}/${RBGL_HALLMARKS_ROOT}/${z_hallmark}/${RBGC_ARK_BASENAME_IMAGE}:${z_hallmark}"
   local -r z_vouch_ref="${RBGC_KLUDGE_REGISTRY_ROOT}/${RBGL_HALLMARKS_ROOT}/${z_hallmark}/${RBGC_ARK_BASENAME_VOUCH}:${z_hallmark}"
 
-  buc_step "Kludge build: ${RBRV_SIGIL}"
+  buc_step "${RBCG_ARK_KLUDGE_BASE_LETTRINE} build: ${RBRV_SIGIL}"
   buc_info "Hallmark: ${z_hallmark}"
   buc_info "Image tag: ${z_image_ref}"
 
@@ -247,10 +247,10 @@ rbfk_kludge_build() {
   # a path is already relative or native, and off Cygwin).
   local z_norm_dockerfile=""
   z_norm_dockerfile=$(buc_native_path_capture "${RBRV_CONJURE_DOCKERFILE}") \
-    || buc_die_now "Cannot normalize conjure Dockerfile path for docker: ${RBRV_CONJURE_DOCKERFILE}"
+    || buc_die_now "Cannot normalize ${RBCG_ARK_CONJURE_BASE} Dockerfile path for docker: ${RBRV_CONJURE_DOCKERFILE}"
   local z_norm_context=""
   z_norm_context=$(buc_native_path_capture "${RBRV_CONJURE_BLDCONTEXT}") \
-    || buc_die_now "Cannot normalize conjure build-context path for docker: ${RBRV_CONJURE_BLDCONTEXT}"
+    || buc_die_now "Cannot normalize ${RBCG_ARK_CONJURE_BASE} build-context path for docker: ${RBRV_CONJURE_BLDCONTEXT}"
   # The base image arrives as a build argument, so buildx's check that a FROM
   # names an image by default cannot see it; the check is skipped by name.
   docker build \
@@ -262,9 +262,9 @@ rbfk_kludge_build() {
     || buc_die_now "Local build failed for ${RBRV_SIGIL}"
 
   # Create fake vouch tag (same image, aliased — satisfies rbob_charge vouch gate)
-  buc_step "Creating vouch tag"
+  buc_step "Creating ${RBCG_ARK_VOUCH_BASE} tag"
   docker tag "${z_image_ref}" "${z_vouch_ref}" \
-    || buc_die_now "Failed to create vouch tag"
+    || buc_die_now "Failed to create ${RBCG_ARK_VOUCH_BASE} tag"
 
   # Persist facts — mirror conjure/annex/graft so downstream consumers (theurge)
   # can build full refs uniformly regardless of mode.
@@ -272,11 +272,11 @@ rbfk_kludge_build() {
   buf_write_fact_single "${RBF_FACT_GAR_ROOT}" "${RBGC_KLUDGE_REGISTRY_ROOT}"
   buf_write_fact_single "${RBF_FACT_ARK_STEM}" "${RBGL_HALLMARKS_ROOT}/${z_hallmark}"
 
-  buc_success "Kludge build complete: ${RBRV_SIGIL}"
+  buc_success "${RBCG_ARK_KLUDGE_BASE_LETTRINE} build complete: ${RBRV_SIGIL}"
   buc_bare ""
   buc_bare "  Hallmark: ${z_hallmark}"
   buc_bare "  Image:        ${z_image_ref}"
-  buc_bare "  Vouch:        ${z_vouch_ref}"
+  buc_bare "  ${RBCG_ARK_VOUCH_BASE_LETTRINE}:        ${z_vouch_ref}"
 }
 
 # eof
