@@ -1301,14 +1301,19 @@ fn zrbtcgo_ordain_conjure_jupyter_impl(ctx: &mut rbtcei_Context, dir: &Path) -> 
         return v;
     }
 
-    let hallmark =
-        match rbtcei_ordain_capture(ctx, dir, RBTCGO_VESSEL_DIR_JUPYTER, &[], concat!(
+    let hallmark = match rbtcei_ordain_capture(
+        ctx,
+        dir,
+        RBTCGO_VESSEL_DIR_JUPYTER,
+        &[],
+        concat!(
             crate::rbtgeb_breviary::rbtgeb_ark_ordain_base!(),
             "-jupyter", //
-        )) {
-            Ok(h) => h,
-            Err(v) => return v,
-        };
+        ),
+    ) {
+        Ok(h) => h,
+        Err(v) => return v,
+    };
 
     for nameplate in RBTCGO_CONSUMERS_JUPYTER_BOTTLE {
         if let Err(v) =
@@ -1468,15 +1473,20 @@ fn rbtcgo_ordain_annex_plantuml(dir: &Path) -> rbtcee_Verdict {
 fn zrbtcgo_ordain_annex_plantuml_impl(ctx: &mut rbtcei_Context, dir: &Path) -> rbtcee_Verdict {
     let root = ctx.rbtcei_project_root().to_path_buf();
 
-    let hallmark =
-        match rbtcei_ordain_capture(ctx, dir, RBTCGO_VESSEL_DIR_PLANTUML, &[], concat!(
+    let hallmark = match rbtcei_ordain_capture(
+        ctx,
+        dir,
+        RBTCGO_VESSEL_DIR_PLANTUML,
+        &[],
+        concat!(
             crate::rbtgeb_breviary::rbtgeb_ark_ordain_base!(),
             "-",
             crate::rbtgeb_breviary::rbtgeb_vessel_mode_annex_base!(), //
-        )) {
-            Ok(h) => h,
-            Err(v) => return v,
-        };
+        ),
+    ) {
+        Ok(h) => h,
+        Err(v) => return v,
+    };
 
     // Verification tail: wrest, plumb_compact, surgical pouch jettison.
     // Pouch jettison + post-rekon proves selective ark deletion preserves
@@ -1536,7 +1546,8 @@ fn zrbtcgo_ordain_annex_plantuml_impl(ctx: &mut rbtcei_Context, dir: &Path) -> r
                 "plumb_compact: expected 'HALLMARK ",
                 crate::rbtgeb_breviary::rbtgeb_ark_plumb_base_versal!(),
                 ":' marker in stdout", //
-            ).to_string(),
+            )
+            .to_string(),
         );
     }
 
@@ -1633,12 +1644,11 @@ fn rbtcgo_ordain_graft_demo(dir: &Path) -> rbtcee_Verdict {
             crate::rbtgeb_breviary::rbtgeb_director_anoint_past!(), //
         ),
         check: rbtcgo_probe_graft_anointed,
-        remediation:
-            concat!(
-                "rerun rbtcgo_kludge_ccyolo (its ",
-                crate::rbtgeb_breviary::rbtgeb_director_anoint_base!(),
-                " chain writes RBRV_GRAFT_IMAGE) before this case", //
-            ),
+        remediation: concat!(
+            "rerun rbtcgo_kludge_ccyolo (its ",
+            crate::rbtgeb_breviary::rbtgeb_director_anoint_base!(),
+            " chain writes RBRV_GRAFT_IMAGE) before this case", //
+        ),
     };
     if let Err(v) = rbtccp_assert(&probe) {
         return v;
@@ -1680,15 +1690,20 @@ fn zrbtcgo_ordain_graft_demo_impl(ctx: &mut rbtcei_Context, dir: &Path) -> rbtce
     };
     let _ = std::fs::write(dir.join("source-layers.txt"), &source_layers);
 
-    let (hallmark, gar_root, ark_stem) =
-        match rbtcei_ordain_capture_full(ctx, dir, RBTCGO_VESSEL_DIR_GRAFT, &[], concat!(
+    let (hallmark, gar_root, ark_stem) = match rbtcei_ordain_capture_full(
+        ctx,
+        dir,
+        RBTCGO_VESSEL_DIR_GRAFT,
+        &[],
+        concat!(
             crate::rbtgeb_breviary::rbtgeb_ark_ordain_base!(),
             "-",
             crate::rbtgeb_breviary::rbtgeb_ark_graft_base!(), //
-        )) {
-            Ok(facts) => facts,
-            Err(v) => return v,
-        };
+        ),
+    ) {
+        Ok(facts) => facts,
+        Err(v) => return v,
+    };
 
     // Verification tail: wrest, layer-DiffID round-trip, abjure. graft-demo
     // is terminal (no consumers), so abjure is safe.

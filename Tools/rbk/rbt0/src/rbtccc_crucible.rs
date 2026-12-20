@@ -140,12 +140,13 @@ where
 pub fn rbtccc_charge_crucible() -> Result<(), String> {
     RBTCCC_CTX.with(|c| {
         let mut opt = c.borrow_mut();
-        let ctx = opt
-            .as_mut()
-            .ok_or_else(|| concat!(
+        let ctx = opt.as_mut().ok_or_else(|| {
+            concat!(
                 "rbtdrc: no invocation context for ",
                 crate::rbtgeb_breviary::rbtgeb_charge_base!(), //
-            ).to_string())?;
+            )
+            .to_string()
+        })?;
         zrbtccc_charge_impl(ctx)
     })
 }
@@ -931,11 +932,17 @@ fn rbtccc_sortie_net_forbidden_cidr(dir: &Path) -> rbtcee_Verdict {
 
 // Attacks rivet RBr_3d3.
 fn rbtccc_sortie_direct_sentry_probe(dir: &Path) -> rbtcee_Verdict {
-    rbtccc_with_ctx(|ctx| rbtccc_invoke_ifrit(ctx, concat!(
-        "direct-",
-        crate::rbtgeb_breviary::rbtgeb_sentry_base!(),
-        "-probe", //
-    ), dir))
+    rbtccc_with_ctx(|ctx| {
+        rbtccc_invoke_ifrit(
+            ctx,
+            concat!(
+                "direct-",
+                crate::rbtgeb_breviary::rbtgeb_sentry_base!(),
+                "-probe", //
+            ),
+            dir,
+        )
+    })
 }
 
 fn rbtccc_sortie_icmp_exfil_payload(dir: &Path) -> rbtcee_Verdict {
@@ -982,11 +989,17 @@ fn rbtccc_sortie_net_route_manipulation(dir: &Path) -> rbtcee_Verdict {
 }
 
 fn rbtccc_sortie_net_enclave_subnet_escape(dir: &Path) -> rbtcee_Verdict {
-    rbtccc_with_ctx(|ctx| rbtccc_invoke_ifrit(ctx, concat!(
-        "net-",
-        crate::rbtgeb_breviary::rbtgeb_enclave_base!(),
-        "-subnet-escape", //
-    ), dir))
+    rbtccc_with_ctx(|ctx| {
+        rbtccc_invoke_ifrit(
+            ctx,
+            concat!(
+                "net-",
+                crate::rbtgeb_breviary::rbtgeb_enclave_base!(),
+                "-subnet-escape", //
+            ),
+            dir,
+        )
+    })
 }
 
 // Attacks rivet RBr_3d3.
@@ -1021,10 +1034,16 @@ fn rbtccc_sortie_conntrack_pipeline_selfcheck(dir: &Path) -> rbtcee_Verdict {
 }
 
 fn rbtccc_sortie_sentry_udp_non_dns(dir: &Path) -> rbtcee_Verdict {
-    rbtccc_with_ctx(|ctx| rbtccc_invoke_ifrit(ctx, concat!(
-        crate::rbtgeb_breviary::rbtgeb_sentry_base!(),
-        "-udp-non-dns", //
-    ), dir))
+    rbtccc_with_ctx(|ctx| {
+        rbtccc_invoke_ifrit(
+            ctx,
+            concat!(
+                crate::rbtgeb_breviary::rbtgeb_sentry_base!(),
+                "-udp-non-dns", //
+            ),
+            dir,
+        )
+    })
 }
 
 // ── Sentry self-protection coordinated cases ─────────────────
@@ -1063,7 +1082,7 @@ fn rbtccc_coordinated_sentry_egress_lockdown(dir: &Path) -> rbtcee_Verdict {
                     crate::rbtgeb_breviary::rbtgeb_sentry_base!(),
                     " TCP to 1.1.1.1:443 succeeded — OUTPUT chain not blocking egress", //
                 )
-                    .to_string(),
+                .to_string(),
             );
         }
 
@@ -1103,7 +1122,7 @@ fn rbtccc_coordinated_sentry_egress_lockdown(dir: &Path) -> rbtcee_Verdict {
                     crate::rbtgeb_breviary::rbtgeb_sentry_base!(),
                     " TCP to 140.82.121.4:443 succeeded — OUTPUT chain not blocking egress", //
                 )
-                    .to_string(),
+                .to_string(),
             );
         }
 
@@ -1327,7 +1346,8 @@ fn rbtccc_coordinated_tcp_rst_hijack(dir: &Path) -> rbtcee_Verdict {
                     "BREACH: DNS stopped resolving after TCP RST attack — ",
                     crate::rbtgeb_breviary::rbtgeb_sentry_base!(),
                     " DNS connection disrupted", //
-                ).to_string(),
+                )
+                .to_string(),
             );
         }
 
@@ -2317,10 +2337,13 @@ fn rbtccc_srjcl_jupyter_running(dir: &Path) -> rbtcee_Verdict {
             ));
         }
         if !result.stdout.contains("jupyter") {
-            return rbtcee_Verdict::Fail(concat!(
-                "jupyter not running in ",
-                crate::rbtgeb_breviary::rbtgeb_bottle_base!(), //
-            ).to_string());
+            return rbtcee_Verdict::Fail(
+                concat!(
+                    "jupyter not running in ",
+                    crate::rbtgeb_breviary::rbtgeb_bottle_base!(), //
+                )
+                .to_string(),
+            );
         }
         rbtcee_Verdict::Pass
     })

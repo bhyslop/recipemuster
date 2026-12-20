@@ -2257,7 +2257,7 @@ fn rbtchf_rt_lapse_advisory(dir: &Path) -> rbtcee_Verdict {
                         crate::rbtgeb_breviary::rbtgeb_sederunt_base!(),
                         ", got exit 0", //
                     )
-                        .to_string(),
+                    .to_string(),
                 );
             }
             if !stdout.contains(RBTCHF_RT_LAPSE_FRAGMENT)
