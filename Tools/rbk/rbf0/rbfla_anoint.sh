@@ -36,7 +36,7 @@ rbfla_anoint() {
 
   local -r z_vessel="${BUZ_FOLIO:-}"
 
-  buc_doc_brief "Anoint a graft vessel with the previous build's hallmark — read the chained build facts and rewrite RBRV_GRAFT_IMAGE in the vessel's rbrv.env"
+  buc_doc_brief "${RBCG_DIRECTOR_ANOINT_BASE_LETTRINE} a ${RBCG_ARK_GRAFT_BASE} vessel with the previous build's hallmark — read the chained build facts and rewrite RBRV_GRAFT_IMAGE in the vessel's rbrv.env"
   buc_doc_param "vessel" "Vessel sigil or path to vessel directory"
   buc_doc_shown || return 0
 
@@ -52,7 +52,7 @@ rbfla_anoint() {
   test -n "${z_vessel_dir}" || buc_die_now "Empty resolved vessel path"
   rbfcv_load_vessel "${z_vessel_dir}"
   test "${RBRV_VESSEL_MODE:-}" = "rbnve_graft" \
-    || buc_die_now "Vessel '${RBRV_SIGIL}' is not a graft vessel (mode: ${RBRV_VESSEL_MODE:-unset})"
+    || buc_die_now "Vessel '${RBRV_SIGIL}' is not a ${RBCG_ARK_GRAFT_BASE} vessel (mode: ${RBRV_VESSEL_MODE:-unset})"
 
   # Read the chained build facts through the shared express-or-chain resolver —
   # anoint carries no express path, so an empty express makes each resolve a pure
@@ -63,7 +63,7 @@ rbfla_anoint() {
   local z_hallmark_status=0
   z_hallmark=$(buf_elect_fact_capture "" "${RBF_FACT_HALLMARK}") || z_hallmark_status=$?
   test "${z_hallmark_status}" -eq 0 \
-    || buc_reject "${RBCG_CHAIN_DENTIL}" "No hallmark fact from the previous dispatch — run a build (kludge or ordain) immediately before anoint"
+    || buc_reject "${RBCG_CHAIN_DENTIL}" "No hallmark fact from the previous dispatch — run a build (${RBCG_ARK_KLUDGE_BASE} or ${RBCG_ARK_ORDAIN_BASE}) immediately before ${RBCG_DIRECTOR_ANOINT_BASE}"
   local z_gar_root=""
   local z_gar_root_status=0
   z_gar_root=$(buf_elect_fact_capture "" "${RBF_FACT_GAR_ROOT}") || z_gar_root_status=$?
@@ -84,9 +84,9 @@ rbfla_anoint() {
   local -r z_inspect_stderr="${ZRBFL0_INSPECT_PREFIX}anoint_stderr.txt"
   # Non-fatal by grant: graft is the gate and this inspect only forewarns
   docker image inspect "${z_image_ref}" > "${ZRBFL0_INSPECT_PREFIX}anoint_stdout.json" 2>"${z_inspect_stderr}" \
-    || buc_warn "Image not in the local docker cache — graft will refuse until it is present locally — see ${z_inspect_stderr}"
+    || buc_warn "Image not in the local docker cache — ${RBCG_ARK_GRAFT_BASE} will refuse until it is present locally — see ${z_inspect_stderr}"
 
-  buc_step "Anointing ${RBRV_SIGIL}"
+  buc_step "${RBCG_DIRECTOR_ANOINT_PROGRESSIVE_LETTRINE} ${RBRV_SIGIL}"
 
   local -r z_rbrv_file="${z_vessel_dir%/}/${RBCC_rbrv_file}"
   test -f "${z_rbrv_file}" || buc_die_now "Vessel regime file not found: ${z_rbrv_file}"
@@ -128,7 +128,7 @@ rbfla_anoint() {
   # Loud on success: name the written value and its source so a wrong anoint shows
   # at the moment of action, not only in the eventual git diff. Anoint reads the
   # build facts from the chain (no express path), so the source is always chain.
-  buc_success "Anointed ${RBRV_SIGIL}: RBRV_GRAFT_IMAGE=${z_image_ref} (source: chain)"
+  buc_success "${RBCG_DIRECTOR_ANOINT_PAST_LETTRINE} ${RBRV_SIGIL}: RBRV_GRAFT_IMAGE=${z_image_ref} (source: chain)"
   buc_info "Commit the rbrv.env change with your usual git workflow."
 }
 
