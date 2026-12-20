@@ -24,13 +24,17 @@ set -euo pipefail
 test -z "${ZRBHOFC_SOURCED:-}" || return 0
 ZRBHOFC_SOURCED=1
 
+# The surface forms of the governed words this module speaks. The sourced file
+# carries its own inclusion guard, so a sibling sourcing it costs nothing.
+source "${BASH_SOURCE[0]%/*}/../rbc0/rbcg_breviary.sh" || exit 1
+
 # Explorer-intimate top/tail; mechanical middle delegates to
 # rbhoct_crucible_trunk + rbhocq_crucible_quench.
 
 rbhofc_first_crucible() {
   zrbho0_sentinel
 
-  buc_doc_brief "Start a Crucible using local builds — kludge, charge, SSH, verify containment"
+  buc_doc_brief "Start a Crucible using local builds — ${RBCG_ARK_KLUDGE_BASE}, ${RBCG_CHARGE_BASE}, SSH, verify containment"
   buc_doc_shown || return 0
 
   local -r z_moniker="ccyolo"
@@ -67,7 +71,7 @@ rbhofc_first_crucible() {
   buh_e
   buh_code "   export ${RBYC_HANDBOOK_NAMEPLATE_NAME}=${z_moniker}"
   buh_e
-  buh_line "The kludge and commit commands below reference this ${RBYC_NAMEPLATE}"
+  buh_line "The ${RBCG_ARK_KLUDGE_BASE} and commit commands below reference this ${RBYC_NAMEPLATE}"
   buh_line "by name. Export once and paste freely."
   buh_e
 
