@@ -310,7 +310,9 @@ pub static RBTCEA_SUITES: &[rbtcee_Suite] = &[
     // unmake) where the gauntlet's depot-lifecycle/freehold-establish each levy a
     // fresh project; the lifecycle fixture is dropped entirely. onboarding-sequence
     // builds the crucible images (local kludge + cloud ordain into the standing
-    // depot) and the four crucibles charge+run. OPERATOR PRECONDITION: a freehold
+    // depot, each ordain over an upstream base first capturing that base and
+    // electing it as the vessel's anchor, the elections left committed) and the
+    // four crucibles charge+run. OPERATOR PRECONDITION: a freehold
     // depot already levied (install freehold prefixes and run rbw-dL by hand) AND
     // federation credentials ready — a live sederunt with the depot's mantles
     // donnable; the credential-readiness leader proves that precondition in
@@ -354,7 +356,8 @@ pub static RBTCEA_SUITES: &[rbtcee_Suite] = &[
     // Dogfight — standing-depot cloud-build viability probe. Sibling to skirmish
     // in the operator-precondition family (reuses a hand-levied depot, no levy,
     // no unmake) but charges NO crucible: it proves only the cloud-build →
-    // summon → run path yields a runnable artifact; the fixture stays
+    // summon → run path yields a runnable artifact, the build taking its base
+    // from a capture the fixture elects and leaves committed; the fixture stays
     // crucible-free. OPERATOR PRECONDITION: a freehold depot already levied AND
     // federation credentials ready (a live sederunt, the depot's mantles donnable),
     // exactly as skirmish assumes; the credential-readiness leader proves it up
