@@ -369,7 +369,8 @@ fn rbvtee_a_page_with_no_heading_link_is_refused() {
     planted.heading = String::new();
     planted.prefix = String::new();
     planted.title = "A page of some other kind".to_string();
-    let refusal = rbvcee_readme_judged(&planted).expect_err("a page with no heading link must be refused");
+    let refusal =
+        rbvcee_readme_judged(&planted).expect_err("a page with no heading link must be refused");
     assert_eq!(refusal.exit, RBVCEE_NOT_README_EXIT);
     assert_ne!(refusal.exit, 1);
     assert_ne!(refusal.exit, RBVCEE_MISSED_EXIT);
