@@ -38,7 +38,7 @@ source "${BASH_SOURCE[0]%/*}/../rbc0/rbcg_breviary.sh" || buc_die_now "Failed to
 rbhoda_director_airgap() {
   zrbho0_sentinel
 
-  buc_doc_brief "${RBHO0_TRACK_AIRGAP} — ${RBCG_LODE_ENSCONCE_BASE} and ${RBCG_DIRECTOR_FEOFF_BASE}, conjure base, conjure airgap, charge moriah, compare plumb"
+  buc_doc_brief "${RBHO0_TRACK_AIRGAP} — ${RBCG_LODE_ENSCONCE_BASE} and ${RBCG_DIRECTOR_FEOFF_BASE}, ${RBCG_ARK_CONJURE_BASE} base, ${RBCG_ARK_CONJURE_BASE} airgap, ${RBCG_CHARGE_BASE} moriah, compare ${RBCG_ARK_PLUMB_BASE}"
   buc_doc_shown || return 0
 
   local -r z_moniker="moriah"
@@ -127,7 +127,7 @@ rbhoda_director_airgap() {
   fi
   buh_e
   buh_line "This track assumes you have completed ${RBHO0_TRACK_FIRST_BUILD} —"
-  buh_line "the ${RBYC_RELIQUARY} is conclaved and you have ${RBYC_ORDAIN}ed at least"
+  buh_line "the ${RBYC_RELIQUARY} is ${RBCG_LODE_CONCLAVE_PAST} and you have ${RBYC_ORDAIN}ed at least"
   buh_line "one ${RBYC_VESSEL} on the ${RBYC_TETHERED} pool."
   buh_e
 
@@ -163,7 +163,7 @@ rbhoda_director_airgap() {
   buh_tt "   " "${RBZ_ENSCONCE_BOLE}" "" " ${z_forge_vessel}"
   buh_e
   buh_line "${RBCG_LODE_ENSCONCE_BASE_LETTRINE} inspects the current upstream image and captures it into"
-  buh_line "a bole Lode in your ${RBYC_DEPOT}. Re-ensconcing captures current"
+  buh_line "a bole Lode in your ${RBYC_DEPOT}. Re-${RBCG_LODE_ENSCONCE_PROGRESSIVE} captures current"
   buh_line "upstream — if upstream rotates, the next capture records a different"
   buh_line "digest under a new touchmark, and that is the operation surfacing the change."
   buh_e
@@ -205,7 +205,7 @@ rbhoda_director_airgap() {
   buh_tt "   " "${RBZ_ORDAIN_HALLMARK}" "" " ${z_forge_vessel}"
   buh_e
   buh_line "Wall-clock: about 5-10 minutes across the declared platforms, the"
-  buh_line "${RBYC_VOUCH} at its end included. This ${RBYC_VESSEL} is toolchain plumbing"
+  buh_line "${RBYC_VOUCH} at its end included. This ${RBYC_VESSEL} is toolchain ${RBCG_ARK_PLUMB_PROGRESSIVE}"
   buh_line "that your customer code will be built against — it is not itself"
   buh_line "customer code, which is why ${RBYC_TETHERED} build is acceptable at this layer."
   buh_e
@@ -230,11 +230,11 @@ rbhoda_director_airgap() {
   buh_line "Substitute the captured hallmark into the locator, and commit the"
   buh_line "change — the airgap ${RBYC_ORDAIN} below refuses on an uncommitted tree."
   buh_e
-  buh_line "Ensconce is not invoked on the airgap ${RBYC_VESSEL} — its"
+  buh_line "${RBCG_LODE_ENSCONCE_BASE_LETTRINE} is not invoked on the airgap ${RBYC_VESSEL} — its"
   buh_line "${RBYC_RBRV}'s ANCHOR points at ${z_lk_forge}'s ${RBYC_HALLMARK}"
   buh_line "subtree, and the hallmark's existence in your ${RBYC_DEPOT} is"
-  buh_line "established by ${z_lk_forge}'s ${RBYC_ORDAIN} success above. Conjure"
-  buh_line "resolves the locator at airgap-bottle build time."
+  buh_line "established by ${z_lk_forge}'s ${RBYC_ORDAIN} success above. ${RBCG_ARK_CONJURE_BASE_LETTRINE}"
+  buh_line "resolves the locator at airgap-${RBCG_BOTTLE_BASE} build time."
   buh_e
   if test "${z_airgap_base_anchored}" = "1"; then
     buh_line "${RBYC_PROBE_YES}Airgap base anchor populated — base ${RBYC_HALLMARK} ready"
@@ -321,7 +321,7 @@ rbhoda_director_airgap() {
   fi
   buh_e
   buh_line "Run the security suite — the same suite you ran"
-  buh_line "against ${z_lk_tadmor} with kludged ${RBYC_HALLMARKS}:"
+  buh_line "against ${z_lk_tadmor} with ${RBCG_ARK_KLUDGE_PAST} ${RBYC_HALLMARKS}:"
   buh_e
   buh_tt "   " "rbw-tf" "" " ${z_moniker}"
   buh_e
