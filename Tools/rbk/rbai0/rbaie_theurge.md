@@ -28,6 +28,7 @@ The dependency-tiered suites:
 | `echelon` | `tt/rbw-ts.TestSuite.echelon.sh` | Both | picket and bivouac together |
 
 `regime-poison` is the negative half of regime validation: real validate verbs against real regimes, one field corrupted through the regime-poison tweak, each case asserting the refusal code it expects.
+Two of its cases drive ordain over a blank base anchor instead, with no tweak: one a vessel over an upstream base that the tree holds blank, one the airgap bottle, built from another vessel's image, whose anchor the case blanks and puts back with a commit each, so every run leaves those two commits. Each asserts that the build refuses, naming the acts that fill the anchor, before the director signs in.
 It rides above reveille, which keeps the tweak slot for the credless guard, so a regime or validation change runs reveille for the positives and `tt/rbw-tf.FixtureRun.sh regime-poison` for the negatives.
 Its station-local cases skip themselves where the regime is not configured on the machine.
 

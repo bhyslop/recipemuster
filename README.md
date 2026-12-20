@@ -88,7 +88,7 @@ Three vessel modes determine how images enter the [depot](#rb.depot): conjure (b
 Peer to [crucible](#rb.crucible), which handles local runtime containment.
 
 The [foundry](#rb.foundry) orchestrates Google Cloud Build to produce container images with [SLSA](#rb.provenance) attestation, software bills of material, multi-architecture builds, and digest-pinned toolchains, so every image has a verifiable origin story.
-Builds can run on the [airgap](#rb.airgap) pool (see [build isolation](#rb.buildisolation)), and a build there draws every base image from a copy captured into the project-owned [depot](#rb.depot) registry, the preflight refusing a base the registry holds no copy of.
+Every build draws each base image from a copy captured into the project-owned [depot](#rb.depot) registry, on either pool, the preflight refusing a base the registry holds no copy of; builds can also run on the [airgap](#rb.airgap) pool (see [build isolation](#rb.buildisolation)).
 
 ### Depot
 
@@ -103,7 +103,7 @@ Each [depot](#rb.depot) supports two build egress profiles:
 
 The build worker pool of a [depot](#rb.depot) whose configuration carries no egress option, and the build egress mode a [vessel](#rb.vessel) names to build there.
 Google states that a private pool configured without that option has public egress enabled ([Cloud Build: private pool config file schema](https://docs.cloud.google.com/build/docs/private-pools/private-pool-config-file-schema)).
-A build there can fetch from the internet as well as from the depot's registry: a base image comes from a [lode](#rb.lode) where its [vessel](#rb.vessel) anchors one, and from its upstream registry at build time where the anchor stands empty.
+A build there can fetch from the internet as well as from the depot's registry, and still takes its base image from the depot's registry: the [lode](#rb.lode) or [hallmark](#rb.hallmark) its [vessel](#rb.vessel) anchors.
 Every capture of a [lode](#rb.lode) runs here.
 What a build on this pool can reach has not been measured.
 
@@ -188,7 +188,7 @@ The [payor](#rb.payor) begins by [establishing](#rb.establish) a GCP project and
 With [payor](#rb.payor) credentials in place, the [payor](#rb.payor) [instaurates](#rb.instaurate) the [manor's](#rb.manor) identity substrate, [affiances](#rb.affiance) an external identity provider as a [foedus](#rb.foedus), then [levies](#rb.levy) a [depot](#rb.depot) and raises its three [mantle](#rb.mantle) service accounts.
 The [payor's](#rb.payor) last founding act is to [gird](#rb.gird) the first [governor](#rb.governor), seating a federated [citizen](#rb.citizen) in the governor mantle.
 
-Before the first build can run, the [depot](#rb.depot) needs its supply-chain infrastructure in place: the cohort of builder tool images must be [captured](#rb.capture) into the registry as a [lode](#rb.lode), and an upstream base image must be [captured](#rb.capture) too before a build on the [airgap](#rb.airgap) pool can take it.
+Before the first build can run, the [depot](#rb.depot) needs its supply-chain infrastructure in place: upstream base images and the cohort of builder tool images must be [captured](#rb.capture) into the registry as [lodes](#rb.lode).
 
 #### Admission and Access
 
@@ -212,7 +212,7 @@ The [retriever](#rb.retriever) [summons](#rb.summon) a [hallmark's](#rb.hallmark
 - [SLSA provenance](#rb.provenance) attestation and verification
 - [Software Bills of Material (SBOM)](#rb.sbom) for every build
 - Build metadata (the [SBOM](#rb.sbom), the build info and the build recipe) kept in an [about](#rb.about) artifact beside the image
-- Upstream base images [captured](#rb.capture) into the [depot's](#rb.depot) registry as [lodes](#rb.lode), so a build whose [vessel](#rb.vessel) anchors one does not depend on a third-party registry for its base
+- Upstream base images [captured](#rb.capture) into the [depot's](#rb.depot) registry as [lodes](#rb.lode), so builds do not depend on a third-party registry for their base
 - `gcloud` never runs on the [station](#rb.station): REST calls via `curl` and `jq` drive all remote operations, and the Google-supplied `gcloud` binary is confined to Cloud Build step containers on the server side
 
 Each build's source context is packaged as a [pouch](#rb.pouch), the security boundary between the [station](#rb.station) and build infrastructure.
@@ -522,7 +522,7 @@ The annotated tree below maps its files to the concepts defined above.
 | `        │   ├── Dockerfile` | debian-slim + iptables + dnsmasq |
 | `        │   ├── rbjs_sentry.sh` | [Sentry](#rb.sentry) runtime: policy engine |
 | `        │   └── rbjp_pentacle.sh` | [Pentacle](#rb.pentacle) runtime: namespace setup |
-| `        ├── rbev_sentry_deb_tether/` | [Conjure](#rb.conjure): [sentry](#rb.sentry) (tethered, upstream pull) |
+| `        ├── rbev_sentry_deb_tether/` | [Conjure](#rb.conjure): [sentry](#rb.sentry) (tethered) |
 | `        │   └── rbrv.env` | [RBRV](#rb.rbrv): [conjure](#rb.conjure) mode, tether egress |
 | `        ├── rbev_bottle_ccyolo/` | [Conjure](#rb.conjure): [ccyolo](#rb.ccyolo) Claude Code sandbox |
 | `        │   ├── build-context/` | Dockerfile + entrypoint: Claude Code + SSH entry |

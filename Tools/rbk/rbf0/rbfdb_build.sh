@@ -23,7 +23,7 @@
 # preflight, the builds.create JSON stitcher, and the pouch (build-context)
 # push. Reads the entry's ZRBFD0_STITCH_PREFIX / ZRBFD0_CONTEXT_PREFIX /
 # ZRBFD0_RBGJB_STEPS_DIR kindle constants and the RBFD0_hallmark_echo_step_id
-# tinder; the registry preflight it calls lives in rbfdp_preflight.sh.
+# tinder; the anchor and registry preflights it calls live in rbfdp_preflight.sh.
 
 set -euo pipefail
 
@@ -126,18 +126,19 @@ zrbfdb_stitch_build_json() {
   local -r z_dockerfile_name="${RBRV_CONJURE_DOCKERFILE##*/}"
   local -r z_platforms="${RBRV_CONJURE_PLATFORMS// /,}"
 
-  # Resolve base images: ANCHOR (locator) → full GAR reference, or pass ORIGIN through.
+  # Resolve base images: ANCHOR (locator) → full GAR reference, on either pool.
   # The locator carries its own namespace path (e.g. rbi_ld/<touchmark>:rbi_bole);
   # paths within a GAR repo are prefix-free, so the locator is used as-is.
   # Locator captures (z_image_locator_n) feed _RBGR_BASE_LOCATOR_n substitutions
-  # for the in-pool preflight step — anchored slots get HEAD-checked, pass-through
-  # slots stay empty (the preflight checks only what the depot's registry holds).
+  # for the in-pool preflight step, which HEAD-checks every populated slot.
   local -r z_gar_repo_base="${RBGD_GAR_LOCATION}${RBGC_GAR_HOST_SUFFIX}/${RBGD_GAR_PROJECT_ID}/${RBDC_GAR_REPOSITORY}"
   local z_image_ref_1="" z_image_ref_2="" z_image_ref_3=""
   local z_image_locator_1="" z_image_locator_2="" z_image_locator_3=""
   local z_ri_n="" z_ri_origin_var="" z_ri_anchor_var="" z_ri_origin="" z_ri_anchor=""
   local z_ri_pkg_path=""
   local z_ri_tag=""
+  local z_ri_ref=""
+  local z_ri_locator=""
   local -r z_name_lead="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz_"
   for z_ri_n in 1 2 3; do
     z_ri_origin_var="RBRV_IMAGE_${z_ri_n}_ORIGIN"
@@ -149,24 +150,19 @@ zrbfdb_stitch_build_json() {
     z_ri_origin="${!z_ri_origin_var:-}"
     z_ri_anchor="${!z_ri_anchor_var:-}"
     test -n "${z_ri_origin}" || continue
-    local z_ri_ref=""
-    local z_ri_locator=""
-    if test -n "${z_ri_anchor}"; then
-      case "${z_ri_anchor}" in
-        *:*) : ;;
-        *)   buc_die_now "Invalid ${z_ri_anchor_var} locator format (expected package-path:tag): ${z_ri_anchor}" ;;
-      esac
-      z_ri_pkg_path="${z_ri_anchor%:*}"
-      z_ri_tag="${z_ri_anchor##*:}"
-      test -n "${z_ri_pkg_path}" || buc_die_now "Package path is empty in ${z_ri_anchor_var}: ${z_ri_anchor}"
-      test -n "${z_ri_tag}"      || buc_die_now "Tag is empty in ${z_ri_anchor_var}: ${z_ri_anchor}"
-      z_ri_ref="${z_gar_repo_base}/${z_ri_pkg_path}:${z_ri_tag}"
-      z_ri_locator="${z_ri_anchor}"
-      buc_log_args "Image slot ${z_ri_n} (anchored): ${z_ri_ref}"
-    else
-      z_ri_ref="${z_ri_origin}"
-      buc_log_args "Image slot ${z_ri_n} (pass-through): ${z_ri_ref}"
-    fi
+    test -n "${z_ri_anchor}" \
+      || buc_die_now "zrbfdb_stitch_build_json: ${z_ri_anchor_var} stands blank — zrbfdp_anchor_preflight must run first"
+    case "${z_ri_anchor}" in
+      *:*) : ;;
+      *)   buc_die_now "Invalid ${z_ri_anchor_var} locator format (expected package-path:tag): ${z_ri_anchor}" ;;
+    esac
+    z_ri_pkg_path="${z_ri_anchor%:*}"
+    z_ri_tag="${z_ri_anchor##*:}"
+    test -n "${z_ri_pkg_path}" || buc_die_now "Package path is empty in ${z_ri_anchor_var}: ${z_ri_anchor}"
+    test -n "${z_ri_tag}"      || buc_die_now "Tag is empty in ${z_ri_anchor_var}: ${z_ri_anchor}"
+    z_ri_ref="${z_gar_repo_base}/${z_ri_pkg_path}:${z_ri_tag}"
+    z_ri_locator="${z_ri_anchor}"
+    buc_log_args "Image slot ${z_ri_n} (anchored): ${z_ri_ref}"
     case "${z_ri_n}" in
       1) z_image_ref_1="${z_ri_ref}"; z_image_locator_1="${z_ri_locator}" ;;
       2) z_image_ref_2="${z_ri_ref}"; z_image_locator_2="${z_ri_locator}" ;;
@@ -658,6 +654,9 @@ rbfdb_build() {
 
   # Resolve tool images from reliquary (required for step image references)
   rbfca_resolve_tool_images
+
+  # Anchor preflight -- every populated base slot carries an anchor, on either pool
+  zrbfdp_anchor_preflight "${z_vessel_dir}"
 
   # Authenticate as Director
   buc_step "Authenticating as Director"

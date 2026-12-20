@@ -29,6 +29,11 @@
 //                             (buv_vet type/format/enum/range/presence, or
 //                              buv_scope_sentinel on an unexpected variable)
 //
+// Two cases drive ordain in place of a validate verb and carry no poison: each
+// meets a conjure vessel's blank base anchor, one over an upstream base and one
+// over another vessel's image, and asserts the refusal's directive and that it
+// lands before the director signs in (see their section for why no poison).
+//
 // Asserting the band — not bare nonzero — closes the wrong-layer hole: a
 // harness breakage (unbound variable, missing file, refactor typo) exits with
 // some other code and fails the case loud, where a bare-nonzero assertion would
@@ -47,6 +52,8 @@ use crate::rbtcee_engine::{
     rbtcee_Fixture,
     rbtcee_Tariff,
     rbtcee_Verdict, //
+    rbtcee_commit_vessels,
+    rbtcee_config_set_field,
 };
 use crate::rbtcei_invocation::{
     rbtcei_find_tabtarget_global,
@@ -62,6 +69,10 @@ use crate::rbtgeb_breviary::{
 use crate::rbtgec_consts::{
     BUWGC_RC_VALIDATE,
     BUWGC_RS_VALIDATE,
+    RBTGEC_ENSCONCE_BOLE,
+    RBTGEC_FEOFF_BOLE,
+    RBTGEC_ORDAIN_HALLMARK,
+    RBTGEC_RBRV_FILE,
     RBTGEC_TWEAK_REGIME_POISON,
     RBTGEC_VALIDATE_DEPOT,
     RBTGEC_VALIDATE_NAMEPLATE,
@@ -86,57 +97,43 @@ const RBTCHS_VESSEL_PLANTUML: &str = "rbev_bottle_plantuml";
 
 // ── Poison harness ──────────────────────────────────────────
 
-/// Drive a validate tabtarget under the regime-poison tweak, asserting the exit
-/// equals `expected_band`. `folio` is the verb's positional args (empty for
-/// repo/depot/payor; the nameplate/vessel moniker otherwise). `poison` is the
-/// BURE_TWEAK_VALUE: "VAR=value" to corrupt a field, bare "VAR" to unset a
-/// required one. The corrupted VAR must carry the regime's enroll scope prefix,
-/// or the seam rides inert (zbuv_poison_apply's scope guard). The poison rides
-/// BURE_TWEAK_NAME + BURE_TWEAK_VALUE as extra env on the one tabtarget-launch
-/// constructor; this fixture is not credless, so the slot is free (the
-/// rbtcei_invoke conflict gate fires only under the credless guard).
-fn rbtchs_poison(
+/// Launch `colophon` with `folio`, under the regime-poison tweak where `poison`
+/// is given, writing its stdout and stderr into the case directory under
+/// `label`. `poison` is the BURE_TWEAK_VALUE: "VAR=value" to corrupt a field,
+/// bare "VAR" to unset a required one. The corrupted VAR must carry the regime's
+/// enroll scope prefix, or the seam rides inert (zbuv_poison_apply's scope
+/// guard). The poison rides BURE_TWEAK_NAME + BURE_TWEAK_VALUE as extra env on
+/// the one tabtarget-launch constructor; this fixture is not credless, so the
+/// slot is free (the rbtcei_invoke conflict gate fires only under the credless
+/// guard). Returns the exit code, stdout and stderr, or the failing verdict.
+fn rbtchs_poison_drive(
     dir: &Path,
-    validate_colophon: &str,
+    colophon: &str,
     folio: &[&str],
-    poison: &str,
-    expected_band: i32,
+    poison: Option<&str>,
     label: &str,
-) -> rbtcee_Verdict {
-    let root = match std::env::current_dir() {
-        Ok(r) => r,
-        Err(e) => {
-            return rbtcee_Verdict::Fail(format!(
-                "cannot get cwd: {}",
-                e, //
-            ));
-        }
-    };
-    let tt = match rbtcei_find_tabtarget_global(&root, validate_colophon) {
-        Ok(p) => p,
-        Err(e) => return rbtcee_Verdict::Fail(e),
-    };
-    let mut cmd = match rbtcei_rooted_tabtarget_command(&tt, dir) {
-        Ok(c) => c,
-        Err(e) => return rbtcee_Verdict::Fail(e),
-    };
-    let output = match cmd
-        .args(folio)
-        .env(RBTCEI_BURE_TWEAK_NAME_KEY, RBTGEC_TWEAK_REGIME_POISON)
-        .env(RBTCEI_BURE_TWEAK_VALUE_KEY, poison)
-        .current_dir(&root)
-        .output()
-    {
-        Ok(o) => o,
-        Err(e) => {
-            return rbtcee_Verdict::Fail(format!(
-                "{}: failed to run {}: {}",
-                label,
-                tt.display(),
-                e, //
-            ));
-        }
-    };
+) -> Result<(i32, String, String), rbtcee_Verdict> {
+    let root = std::env::current_dir().map_err(|e| {
+        rbtcee_Verdict::Fail(format!(
+            "cannot get cwd: {}",
+            e, //
+        ))
+    })?;
+    let tt = rbtcei_find_tabtarget_global(&root, colophon).map_err(rbtcee_Verdict::Fail)?;
+    let mut cmd = rbtcei_rooted_tabtarget_command(&tt, dir).map_err(rbtcee_Verdict::Fail)?;
+    cmd.args(folio).current_dir(&root);
+    if let Some(value) = poison {
+        cmd.env(RBTCEI_BURE_TWEAK_NAME_KEY, RBTGEC_TWEAK_REGIME_POISON)
+            .env(RBTCEI_BURE_TWEAK_VALUE_KEY, value);
+    }
+    let output = cmd.output().map_err(|e| {
+        rbtcee_Verdict::Fail(format!(
+            "{}: failed to run {}: {}",
+            label,
+            tt.display(),
+            e, //
+        ))
+    })?;
     let stdout = String::from_utf8_lossy(&output.stdout).into_owned();
     let stderr = String::from_utf8_lossy(&output.stderr).into_owned();
     let code = output.status.code().unwrap_or(-1);
@@ -154,6 +151,25 @@ fn rbtchs_poison(
         )),
         &stderr,
     );
+    Ok((code, stdout, stderr))
+}
+
+/// Drive a validate tabtarget under the regime-poison tweak, asserting the exit
+/// equals `expected_band`. `folio` is the verb's positional args (empty for
+/// repo/depot/payor; the nameplate/vessel moniker otherwise).
+fn rbtchs_poison(
+    dir: &Path,
+    validate_colophon: &str,
+    folio: &[&str],
+    poison: &str,
+    expected_band: i32,
+    label: &str,
+) -> rbtcee_Verdict {
+    let (code, stdout, stderr) =
+        match rbtchs_poison_drive(dir, validate_colophon, folio, Some(poison), label) {
+            Ok(r) => r,
+            Err(v) => return v,
+        };
     if code != expected_band {
         return rbtcee_Verdict::Fail(format!(
             "{}: {} under poison '{}' exited {} — expected band {}\nstdout:\n{}\n\nstderr:\n{}",
@@ -567,6 +583,236 @@ fn rbtchs_rbrv_annex_image_tag_only(dir: &Path) -> rbtcee_Verdict {
     )
 }
 
+// ── Blank base anchor — ordain refuses on either pool ──
+//
+// A cloud build takes every base from the depot, on either pool: an ordain of a
+// conjure vessel whose populated base slot stands without an anchor refuses
+// before the director signs in. The regime-poison tweak cannot carry the blank:
+// ordain's vessel load sources the vessel's settings and kindles no regime, so
+// the tweak never reaches it. The tether case drives a vessel the tree already
+// holds blank, changing nothing. No airgap vessel stands blank, so the airgap
+// case blanks the airgap bottle's anchor and commits, drives, then puts the
+// prior anchor back and commits again: two commits each run.
+
+/// A tether vessel over an upstream base whose anchor the tree holds blank, and
+/// the airgap bottle whose base is the forge vessel's image; ordain takes each
+/// by its directory.
+const RBTCHS_VESSEL_DIR_CCYOLO: &str = concat!(
+    crate::rbtcee_vessels_dir!(),
+    "/rbev_bottle_ccyolo", //
+);
+const RBTCHS_VESSEL_DIR_AIRGAP_BOTTLE: &str = concat!(
+    crate::rbtcee_vessels_dir!(),
+    "/rbev_bottle_ifrit_airgap", //
+);
+const RBTCHS_VESSEL_DIR_AIRGAP_FORGE: &str = concat!(
+    crate::rbtcee_vessels_dir!(),
+    "/rbev_bottle_ifrit_forge", //
+);
+
+/// The slot-1 anchor field the airgap case blanks and puts back.
+const RBTCHS_ANCHOR_VAR: &str = "RBRV_IMAGE_1_ANCHOR";
+
+/// The director's sign-in step as rbfdb_build announces it; a refusal ahead of
+/// authentication leaves it out of the capture.
+const RBTCHS_DIRECTOR_AUTH_STEP: &str = "Authenticating as Director";
+
+/// Whether the capture holds a directive line naming `colophon`'s tabtarget
+/// with `folio` as its argument, as buc_tabtarget prints one.
+fn rbtchs_directive_named(capture: &str, colophon: &str, folio: &str) -> bool {
+    let tabtarget = format!(
+        "/{}.",
+        colophon, //
+    );
+    let argument = format!(
+        " {}",
+        folio, //
+    );
+    capture
+        .lines()
+        .any(|line| line.contains(&tabtarget) && line.trim_end().ends_with(&argument))
+}
+
+/// Judge an ordain of `vessel_dir` that met a blank anchor: a nonzero exit,
+/// each `(colophon, folio)` directive line in the capture, and no director
+/// sign-in step.
+fn rbtchs_blank_anchor_judged(
+    vessel_dir: &str,
+    directives: &[(&str, &str)],
+    label: &str,
+    code: i32,
+    capture: &str,
+) -> rbtcee_Verdict {
+    if code == 0 {
+        return rbtcee_Verdict::Fail(format!(
+            "{}: {} {} over a blank anchor exit 0, expected a refusal:\n{}",
+            label,
+            RBTGEC_ORDAIN_HALLMARK,
+            vessel_dir,
+            capture, //
+        ));
+    }
+    for (colophon, folio) in directives {
+        if !rbtchs_directive_named(capture, colophon, folio) {
+            return rbtcee_Verdict::Fail(format!(
+                "{}: exit {} without the directive line '{} {}':\n{}",
+                label,
+                code,
+                colophon,
+                folio,
+                capture, //
+            ));
+        }
+    }
+    if capture.contains(RBTCHS_DIRECTOR_AUTH_STEP) {
+        return rbtcee_Verdict::Fail(format!(
+            "{}: the refusal came after '{}' stood in the capture:\n{}",
+            label,
+            RBTCHS_DIRECTOR_AUTH_STEP,
+            capture, //
+        ));
+    }
+    rbtcee_Verdict::Pass
+}
+
+/// Read one field's value from a vessel's rbrv.env; a field the file does not
+/// carry reads as an error.
+fn rbtchs_vessel_field(root: &Path, vessel_dir: &str, field: &str) -> Result<String, String> {
+    let path = root.join(vessel_dir).join(RBTGEC_RBRV_FILE);
+    let body = std::fs::read_to_string(&path).map_err(|e| {
+        format!(
+            "read {}: {}",
+            path.display(),
+            e, //
+        )
+    })?;
+    let lead = format!(
+        "{}=",
+        field, //
+    );
+    body.lines()
+        .find_map(|line| line.strip_prefix(&lead))
+        .map(|v| v.to_string())
+        .ok_or_else(|| {
+            format!(
+                "{} carries no {}",
+                path.display(),
+                field, //
+            )
+        })
+}
+
+/// Set the airgap bottle's slot-1 anchor to `value` and commit it.
+fn rbtchs_airgap_anchor_commit(root: &Path, value: &str, why: &str) -> Result<(), String> {
+    let rbrv = root
+        .join(RBTCHS_VESSEL_DIR_AIRGAP_BOTTLE)
+        .join(RBTGEC_RBRV_FILE);
+    rbtcee_config_set_field(&rbrv, RBTCHS_ANCHOR_VAR, value)?;
+    rbtcee_commit_vessels(
+        root,
+        &[RBTCHS_VESSEL_DIR_AIRGAP_BOTTLE],
+        &format!(
+            "{}: {} {}",
+            RBTCEM_FIXTURE_REGIME_POISON,
+            why,
+            RBTCHS_ANCHOR_VAR, //
+        ),
+    )
+}
+
+fn rbtchs_rbrv_blank_anchor_upstream_refused(dir: &Path) -> rbtcee_Verdict {
+    // Tether vessel held blank in the tree, upstream origin: the directive names
+    // ensconce, then feoff. Nothing is edited or committed.
+    let label = "rbrv-blank-anchor-upstream-refused";
+    let (code, stdout, stderr) = match rbtchs_poison_drive(
+        dir,
+        RBTGEC_ORDAIN_HALLMARK,
+        &[RBTCHS_VESSEL_DIR_CCYOLO],
+        None,
+        label,
+    ) {
+        Ok(r) => r,
+        Err(v) => return v,
+    };
+    rbtchs_blank_anchor_judged(
+        RBTCHS_VESSEL_DIR_CCYOLO,
+        &[
+            (RBTGEC_ENSCONCE_BOLE, RBTCHS_VESSEL_DIR_CCYOLO),
+            (RBTGEC_FEOFF_BOLE, RBTCHS_VESSEL_DIR_CCYOLO), //
+        ],
+        label,
+        code,
+        &format!(
+            "{}{}",
+            stdout,
+            stderr, //
+        ),
+    )
+}
+
+fn rbtchs_rbrv_blank_anchor_producer_refused(dir: &Path) -> rbtcee_Verdict {
+    // Airgap bottle, producer-vessel origin: blank its anchor and commit, drive,
+    // then put the prior anchor back and commit whatever the drive returned. The
+    // directive names the forge's ordain.
+    let label = "rbrv-blank-anchor-producer-refused";
+    let root = match std::env::current_dir() {
+        Ok(r) => r,
+        Err(e) => {
+            return rbtcee_Verdict::Fail(format!(
+                "cannot get cwd: {}",
+                e, //
+            ));
+        }
+    };
+    let prior = match rbtchs_vessel_field(&root, RBTCHS_VESSEL_DIR_AIRGAP_BOTTLE, RBTCHS_ANCHOR_VAR)
+    {
+        Ok(v) => v,
+        Err(e) => return rbtcee_Verdict::Fail(format!("{}: {}", label, e)),
+    };
+    if let Err(e) = rbtchs_airgap_anchor_commit(&root, "", "blank") {
+        let restored = rbtchs_airgap_anchor_commit(&root, &prior, "restore");
+        return rbtcee_Verdict::Fail(format!(
+            "{}: blank {}: {} (restore: {:?})",
+            label,
+            RBTCHS_ANCHOR_VAR,
+            e,
+            restored, //
+        ));
+    }
+    let drive = rbtchs_poison_drive(
+        dir,
+        RBTGEC_ORDAIN_HALLMARK,
+        &[RBTCHS_VESSEL_DIR_AIRGAP_BOTTLE],
+        None,
+        label,
+    );
+    let restored = rbtchs_airgap_anchor_commit(&root, &prior, "restore");
+    let (code, stdout, stderr) = match drive {
+        Ok(r) => r,
+        Err(v) => return v,
+    };
+    if let Err(e) = restored {
+        return rbtcee_Verdict::Fail(format!(
+            "{}: restore {} to '{}': {}",
+            label,
+            RBTCHS_ANCHOR_VAR,
+            prior,
+            e, //
+        ));
+    }
+    rbtchs_blank_anchor_judged(
+        RBTCHS_VESSEL_DIR_AIRGAP_BOTTLE,
+        &[(RBTGEC_ORDAIN_HALLMARK, RBTCHS_VESSEL_DIR_AIRGAP_FORGE)],
+        label,
+        code,
+        &format!(
+            "{}{}",
+            stdout,
+            stderr, //
+        ),
+    )
+}
+
 // ── Operator-local regimes — station, oauth, auth ──
 //
 // These regimes have no in-tree baseline: their files live in the operator's
@@ -697,6 +943,8 @@ pub static RBTCHS_CASES_REGIME_POISON: &[rbtcee_Case] = &[
     rbtcee_case!(rbtchs_rbrv_partial_conjure),
     rbtcee_case!(rbtchs_rbrv_no_annex_image),
     rbtcee_case!(rbtchs_rbrv_annex_image_tag_only),
+    rbtcee_case!(rbtchs_rbrv_blank_anchor_upstream_refused),
+    rbtcee_case!(rbtchs_rbrv_blank_anchor_producer_refused),
     rbtcee_case!(rbtchs_rbro_missing_refresh_token),
     rbtcee_case!(rbtchs_burs_bad_tincture), //
 ];
