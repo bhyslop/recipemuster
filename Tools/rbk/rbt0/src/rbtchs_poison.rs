@@ -29,10 +29,10 @@
 //                             (buv_vet type/format/enum/range/presence, or
 //                              buv_scope_sentinel on an unexpected variable)
 //
-// Two cases drive ordain in place of a validate verb, the poison blanking a
-// conjure vessel's base anchor, one over an upstream base and one over another
-// vessel's image; each asserts the refusal's directive and that it lands before
-// the director signs in.
+// Two cases drive ordain in place of a validate verb and carry no poison: each
+// meets a conjure vessel's blank base anchor, one over an upstream base and one
+// over another vessel's image, and asserts the refusal's directive and that it
+// lands before the director signs in (see their section for why no poison).
 //
 // Asserting the band — not bare nonzero — closes the wrong-layer hole: a
 // harness breakage (unbound variable, missing file, refactor typo) exits with
@@ -47,6 +47,8 @@ use std::path::Path;
 
 use crate::rbtcee_case;
 use crate::rbtcee_engine::{
+    rbtcee_commit_vessels,
+    rbtcee_config_set_field,
     rbtcee_Case,
     rbtcee_Disposition,
     rbtcee_Fixture,
@@ -70,6 +72,7 @@ use crate::rbtgec_consts::{
     RBTGEC_ENSCONCE_BOLE,
     RBTGEC_FEOFF_BOLE,
     RBTGEC_ORDAIN_HALLMARK,
+    RBTGEC_RBRV_FILE,
     RBTGEC_TWEAK_REGIME_POISON,
     RBTGEC_VALIDATE_DEPOT,
     RBTGEC_VALIDATE_NAMEPLATE,
@@ -94,8 +97,8 @@ const RBTCHS_VESSEL_PLANTUML: &str = "rbev_bottle_plantuml";
 
 // ── Poison harness ──────────────────────────────────────────
 
-/// Launch `colophon` with `folio` under the regime-poison tweak carrying
-/// `poison`, writing its stdout and stderr into the case directory under
+/// Launch `colophon` with `folio`, under the regime-poison tweak where `poison`
+/// is given, writing its stdout and stderr into the case directory under
 /// `label`. `poison` is the BURE_TWEAK_VALUE: "VAR=value" to corrupt a field,
 /// bare "VAR" to unset a required one. The corrupted VAR must carry the regime's
 /// enroll scope prefix, or the seam rides inert (zbuv_poison_apply's scope
@@ -107,7 +110,7 @@ fn rbtchs_poison_drive(
     dir: &Path,
     colophon: &str,
     folio: &[&str],
-    poison: &str,
+    poison: Option<&str>,
     label: &str,
 ) -> Result<(i32, String, String), rbtcee_Verdict> {
     let root = std::env::current_dir().map_err(|e| {
@@ -118,11 +121,12 @@ fn rbtchs_poison_drive(
     })?;
     let tt = rbtcei_find_tabtarget_global(&root, colophon).map_err(rbtcee_Verdict::Fail)?;
     let mut cmd = rbtcei_rooted_tabtarget_command(&tt, dir).map_err(rbtcee_Verdict::Fail)?;
+    cmd.args(folio).current_dir(&root);
+    if let Some(value) = poison {
+        cmd.env(RBTCEI_BURE_TWEAK_NAME_KEY, RBTGEC_TWEAK_REGIME_POISON)
+            .env(RBTCEI_BURE_TWEAK_VALUE_KEY, value);
+    }
     let output = cmd
-        .args(folio)
-        .env(RBTCEI_BURE_TWEAK_NAME_KEY, RBTGEC_TWEAK_REGIME_POISON)
-        .env(RBTCEI_BURE_TWEAK_VALUE_KEY, poison)
-        .current_dir(&root)
         .output()
         .map_err(|e| {
             rbtcee_Verdict::Fail(format!(
@@ -164,7 +168,7 @@ fn rbtchs_poison(
     label: &str,
 ) -> rbtcee_Verdict {
     let (code, stdout, stderr) =
-        match rbtchs_poison_drive(dir, validate_colophon, folio, poison, label) {
+        match rbtchs_poison_drive(dir, validate_colophon, folio, Some(poison), label) {
             Ok(r) => r,
             Err(v) => return v,
         };
@@ -585,18 +589,19 @@ fn rbtchs_rbrv_annex_image_tag_only(dir: &Path) -> rbtcee_Verdict {
 //
 // A cloud build takes every base from the depot, on either pool: an ordain of a
 // conjure vessel whose populated base slot stands without an anchor refuses
-// before the director signs in. The poison blanks the slot-1 anchor at the
-// vessel's regime load, and the refusal reads the loaded vessel alone, so the
-// cases need no credential and change no file.
+// before the director signs in. The regime-poison tweak cannot carry the blank:
+// ordain's vessel load sources the vessel's settings and kindles no regime, so
+// the tweak never reaches it. The tether case drives a vessel the tree already
+// holds blank, changing nothing. No airgap vessel stands blank, so the airgap
+// case blanks the airgap bottle's anchor and commits, drives, then puts the
+// prior anchor back and commits again: two commits each run.
 
-/// The poison that blanks the slot-1 anchor at the vessel's regime load.
-const RBTCHS_POISON_BLANK_ANCHOR: &str = "RBRV_IMAGE_1_ANCHOR=";
-
-/// The tether vessel over an upstream base, and the airgap bottle whose base is
-/// the forge vessel's image; ordain takes each by its directory.
-const RBTCHS_VESSEL_DIR_BUSYBOX: &str = concat!(
+/// A tether vessel over an upstream base whose anchor the tree holds blank, and
+/// the airgap bottle whose base is the forge vessel's image; ordain takes each
+/// by its directory.
+const RBTCHS_VESSEL_DIR_CCYOLO: &str = concat!(
     crate::rbtcee_vessels_dir!(),
-    "/rbev_busybox", //
+    "/rbev_bottle_ccyolo", //
 );
 const RBTCHS_VESSEL_DIR_AIRGAP_BOTTLE: &str = concat!(
     crate::rbtcee_vessels_dir!(),
@@ -606,6 +611,9 @@ const RBTCHS_VESSEL_DIR_AIRGAP_FORGE: &str = concat!(
     crate::rbtcee_vessels_dir!(),
     "/rbev_bottle_ifrit_forge", //
 );
+
+/// The slot-1 anchor field the airgap case blanks and puts back.
+const RBTCHS_ANCHOR_VAR: &str = "RBRV_IMAGE_1_ANCHOR";
 
 /// The director's sign-in step as rbfdb_build announces it; a refusal ahead of
 /// authentication leaves it out of the capture.
@@ -627,42 +635,27 @@ fn rbtchs_directive_named(capture: &str, colophon: &str, folio: &str) -> bool {
         .any(|line| line.contains(&tabtarget) && line.trim_end().ends_with(&argument))
 }
 
-/// Drive ordain of `vessel_dir` with its slot-1 anchor blanked, asserting a
-/// nonzero exit, each `(colophon, folio)` directive line in the capture, and no
-/// director sign-in step.
-fn rbtchs_blank_anchor(
-    dir: &Path,
+/// Judge an ordain of `vessel_dir` that met a blank anchor: a nonzero exit,
+/// each `(colophon, folio)` directive line in the capture, and no director
+/// sign-in step.
+fn rbtchs_blank_anchor_judged(
     vessel_dir: &str,
     directives: &[(&str, &str)],
     label: &str,
+    code: i32,
+    capture: &str,
 ) -> rbtcee_Verdict {
-    let (code, stdout, stderr) = match rbtchs_poison_drive(
-        dir,
-        RBTGEC_ORDAIN_HALLMARK,
-        &[vessel_dir],
-        RBTCHS_POISON_BLANK_ANCHOR,
-        label,
-    ) {
-        Ok(r) => r,
-        Err(v) => return v,
-    };
-    let capture = format!(
-        "{}{}",
-        stdout,
-        stderr, //
-    );
     if code == 0 {
         return rbtcee_Verdict::Fail(format!(
-            "{}: {} {} under poison '{}' exit 0, expected a refusal:\n{}",
+            "{}: {} {} over a blank anchor exit 0, expected a refusal:\n{}",
             label,
             RBTGEC_ORDAIN_HALLMARK,
             vessel_dir,
-            RBTCHS_POISON_BLANK_ANCHOR,
             capture, //
         ));
     }
     for (colophon, folio) in directives {
-        if !rbtchs_directive_named(&capture, colophon, folio) {
+        if !rbtchs_directive_named(capture, colophon, folio) {
             return rbtcee_Verdict::Fail(format!(
                 "{}: exit {} without the directive line '{} {}':\n{}",
                 label,
@@ -684,26 +677,140 @@ fn rbtchs_blank_anchor(
     rbtcee_Verdict::Pass
 }
 
+/// Read one field's value from a vessel's rbrv.env; a field the file does not
+/// carry reads as an error.
+fn rbtchs_vessel_field(root: &Path, vessel_dir: &str, field: &str) -> Result<String, String> {
+    let path = root.join(vessel_dir).join(RBTGEC_RBRV_FILE);
+    let body = std::fs::read_to_string(&path).map_err(|e| {
+        format!(
+            "read {}: {}",
+            path.display(),
+            e, //
+        )
+    })?;
+    let lead = format!(
+        "{}=",
+        field, //
+    );
+    body.lines()
+        .find_map(|line| line.strip_prefix(&lead))
+        .map(|v| v.to_string())
+        .ok_or_else(|| {
+            format!(
+                "{} carries no {}",
+                path.display(),
+                field, //
+            )
+        })
+}
+
+/// Set the airgap bottle's slot-1 anchor to `value` and commit it.
+fn rbtchs_airgap_anchor_commit(root: &Path, value: &str, why: &str) -> Result<(), String> {
+    let rbrv = root
+        .join(RBTCHS_VESSEL_DIR_AIRGAP_BOTTLE)
+        .join(RBTGEC_RBRV_FILE);
+    rbtcee_config_set_field(&rbrv, RBTCHS_ANCHOR_VAR, value)?;
+    rbtcee_commit_vessels(
+        root,
+        &[RBTCHS_VESSEL_DIR_AIRGAP_BOTTLE],
+        &format!(
+            "{}: {} {}",
+            RBTCEM_FIXTURE_REGIME_POISON,
+            why,
+            RBTCHS_ANCHOR_VAR, //
+        ),
+    )
+}
+
 fn rbtchs_rbrv_blank_anchor_upstream_refused(dir: &Path) -> rbtcee_Verdict {
-    // Tether vessel, upstream origin: the directive names ensconce, then feoff.
-    rbtchs_blank_anchor(
+    // Tether vessel held blank in the tree, upstream origin: the directive names
+    // ensconce, then feoff. Nothing is edited or committed.
+    let label = "rbrv-blank-anchor-upstream-refused";
+    let (code, stdout, stderr) = match rbtchs_poison_drive(
         dir,
-        RBTCHS_VESSEL_DIR_BUSYBOX,
+        RBTGEC_ORDAIN_HALLMARK,
+        &[RBTCHS_VESSEL_DIR_CCYOLO],
+        None,
+        label,
+    ) {
+        Ok(r) => r,
+        Err(v) => return v,
+    };
+    rbtchs_blank_anchor_judged(
+        RBTCHS_VESSEL_DIR_CCYOLO,
         &[
-            (RBTGEC_ENSCONCE_BOLE, RBTCHS_VESSEL_DIR_BUSYBOX),
-            (RBTGEC_FEOFF_BOLE, RBTCHS_VESSEL_DIR_BUSYBOX), //
+            (RBTGEC_ENSCONCE_BOLE, RBTCHS_VESSEL_DIR_CCYOLO),
+            (RBTGEC_FEOFF_BOLE, RBTCHS_VESSEL_DIR_CCYOLO), //
         ],
-        "rbrv-blank-anchor-upstream-refused",
+        label,
+        code,
+        &format!(
+            "{}{}",
+            stdout,
+            stderr, //
+        ),
     )
 }
 
 fn rbtchs_rbrv_blank_anchor_producer_refused(dir: &Path) -> rbtcee_Verdict {
-    // Airgap bottle, producer-vessel origin: the directive names the forge's ordain.
-    rbtchs_blank_anchor(
+    // Airgap bottle, producer-vessel origin: blank its anchor and commit, drive,
+    // then put the prior anchor back and commit whatever the drive returned. The
+    // directive names the forge's ordain.
+    let label = "rbrv-blank-anchor-producer-refused";
+    let root = match std::env::current_dir() {
+        Ok(r) => r,
+        Err(e) => {
+            return rbtcee_Verdict::Fail(format!(
+                "cannot get cwd: {}",
+                e, //
+            ));
+        }
+    };
+    let prior = match rbtchs_vessel_field(&root, RBTCHS_VESSEL_DIR_AIRGAP_BOTTLE, RBTCHS_ANCHOR_VAR) {
+        Ok(v) => v,
+        Err(e) => return rbtcee_Verdict::Fail(format!("{}: {}", label, e)),
+    };
+    if let Err(e) = rbtchs_airgap_anchor_commit(&root, "", "blank") {
+        let restored = rbtchs_airgap_anchor_commit(&root, &prior, "restore");
+        return rbtcee_Verdict::Fail(format!(
+            "{}: blank {}: {} (restore: {:?})",
+            label,
+            RBTCHS_ANCHOR_VAR,
+            e,
+            restored, //
+        ));
+    }
+    let drive = rbtchs_poison_drive(
         dir,
+        RBTGEC_ORDAIN_HALLMARK,
+        &[RBTCHS_VESSEL_DIR_AIRGAP_BOTTLE],
+        None,
+        label,
+    );
+    let restored = rbtchs_airgap_anchor_commit(&root, &prior, "restore");
+    let (code, stdout, stderr) = match drive {
+        Ok(r) => r,
+        Err(v) => return v,
+    };
+    if let Err(e) = restored {
+        return rbtcee_Verdict::Fail(format!(
+            "{}: restore {} to '{}': {}",
+            label,
+            RBTCHS_ANCHOR_VAR,
+            prior,
+            e, //
+        ));
+    }
+    rbtchs_blank_anchor_judged(
         RBTCHS_VESSEL_DIR_AIRGAP_BOTTLE,
         &[(RBTGEC_ORDAIN_HALLMARK, RBTCHS_VESSEL_DIR_AIRGAP_FORGE)],
-        "rbrv-blank-anchor-producer-refused",
+        label,
+        code,
+        &format!(
+            "{}{}",
+            stdout,
+            stderr, //
+        ),
     )
 }
 
