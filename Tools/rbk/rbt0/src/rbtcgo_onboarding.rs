@@ -55,8 +55,7 @@ use crate::rbtcee_engine::{
     rbtcee_commit_nameplates,
     rbtcee_commit_vessels,
     rbtcee_commit_vessels_all,
-    rbtcee_config_set_field,
-    rbtcee_config_zero, //
+    rbtcee_config_set_field, //
 };
 use crate::rbtcei_invocation::{
     rbtcei_Context,
@@ -186,16 +185,16 @@ const RBTCGO_AIRGAP_BASE_ANCHOR_VAR: &str = "RBRV_IMAGE_1_ANCHOR";
 
 // ── Bole feoff election witness ───────────────────────
 //
-// The forge vessel is conjure mode with exactly one populated ORIGIN slot
-// (RBRV_IMAGE_1_ORIGIN), so the ensconce->feoff chain's election rewrites
-// RBRV_IMAGE_1_ANCHOR to the captured Lode locator. These mirror
-// rbgc_constants.sh (RBGC_GAR_CATEGORY_LODES / RBGC_LODE_TAG_BOLE) and
+// Every vessel a fixture builds in the cloud is conjure mode with exactly one
+// populated ORIGIN slot (RBRV_IMAGE_1_ORIGIN), so the ensconce->feoff chain's
+// election rewrites RBRV_IMAGE_1_ANCHOR to the captured Lode locator. These
+// mirror rbgc_constants.sh (RBGC_GAR_CATEGORY_LODES / RBGC_LODE_TAG_BOLE) and
 // rbflf_feoff.sh's `${RBGL_LODES_ROOT}/${touchmark}:${tag}`
 // locator shape, so the fixture can assert feoff fired against a fresh
 // touchmark rather than leaving the prior committed anchor in place.
 
-/// Forge-vessel slot feoff rewrites (its single ORIGIN slot).
-const RBTCGO_FORGE_BASE_ANCHOR_VAR: &str = "RBRV_IMAGE_1_ANCHOR";
+/// Slot feoff rewrites in an elected vessel (its single ORIGIN slot).
+const RBTCGO_ELECT_ANCHOR_VAR: &str = "RBRV_IMAGE_1_ANCHOR";
 
 /// Bole touchmark chaining fact ensconce writes to current/. Mirrors
 /// rbgc_constants.sh RBF_FACT_LODE_TOUCHMARK.
@@ -415,6 +414,97 @@ fn rbtcgo_feoff(
         label,
     )?;
     Ok(())
+}
+
+/// Capture one conjure vessel's base, elect it as the vessel's anchor and commit
+/// the election, ahead of that vessel's cloud build, so the build takes its base
+/// from the depot's own copy. Ensconce, then feoff chained off it, then a read-back
+/// witness that the anchor names the Lode just captured (a broken chain leaves the
+/// prior committed anchor, a different touchmark), then the commit. Returns the
+/// elected locator. The ordain that follows is a pure head and is never chained.
+/// Every fixture that ordains a conjure vessel over an upstream base calls this.
+pub(crate) fn rbtcgo_elect_bole_anchor(
+    ctx: &mut rbtcei_Context,
+    dir: &Path,
+    vessel_dir: &str,
+    label: &str,
+) -> Result<String, rbtcee_Verdict> {
+    let root = ctx.rbtcei_project_root().to_path_buf();
+    let sigil = vessel_dir.rsplit('/').next().unwrap_or(vessel_dir);
+
+    let touchmark = rbtcgo_ensconce(
+        ctx,
+        dir,
+        sigil,
+        &format!(
+            "{}-ensconce",
+            label, //
+        ),
+    )?;
+
+    // Theurge isolates each invoke in its own BURV root; chaining makes feoff
+    // reuse the ensconce's root, so the touchmark fact lands in feoff's previous/.
+    ctx.rbtcei_chain_next_invoke();
+    rbtcgo_feoff(
+        ctx,
+        dir,
+        sigil,
+        &format!(
+            "{}-feoff",
+            label, //
+        ),
+    )?;
+
+    let expected_anchor = format!(
+        "{}/{}:{}",
+        RBTCGO_LODE_ROOT,
+        touchmark,
+        RBTCGO_LODE_TAG_BOLE, //
+    );
+    match rbtcgo_read_vessel_env(&root, vessel_dir, RBTCGO_ELECT_ANCHOR_VAR) {
+        Ok(actual) if actual == expected_anchor => {
+            let _ = std::fs::write(
+                dir.join(format!(
+                    "{}-elected-anchor.txt",
+                    label, //
+                )),
+                &actual,
+            );
+        }
+        Ok(actual) => {
+            return Err(rbtcee_Verdict::Fail(format!(
+                "feoff did not fire: {} {} is '{}', expected '{}' \
+                 (the ensconce->feoff chain did not carry the touchmark to feoff)",
+                sigil,
+                RBTCGO_ELECT_ANCHOR_VAR,
+                actual,
+                expected_anchor, //
+            )));
+        }
+        Err(e) => {
+            return Err(rbtcee_Verdict::Fail(format!(
+                "read {} base anchor: {}",
+                sigil,
+                e, //
+            )));
+        }
+    }
+
+    // Feoff is operator-committed, and ordain gates on a clean tree.
+    rbtcee_commit_vessels(
+        &root,
+        &[vessel_dir],
+        &format!(
+            "{}: feoff bole {} into {} {}",
+            label,
+            touchmark,
+            sigil,
+            RBTCGO_ELECT_ANCHOR_VAR, //
+        ),
+    )
+    .map_err(rbtcee_Verdict::Fail)?;
+
+    Ok(expected_anchor)
 }
 
 /// Write a value into a vessel's rbrv.env. Delegates to the engine's validated
@@ -687,7 +777,7 @@ pub static RBTCGO_FIXTURE_KLUDGE_TADMOR: rbtcee_Fixture = rbtcee_Fixture {
 // origin names another vessel has no local build. One case holds the pass over
 // a filled anchor, one the refusal.
 
-/// Slot-1 anchor field the pass case fills and restores.
+/// Slot-1 anchor field the pass case fills and restores to the value it held.
 const RBTCGO_KLUDGE_ORIGIN_ANCHOR_VAR: &str = "RBRV_IMAGE_1_ANCHOR";
 
 /// A well-formed bole locator naming an image captured nowhere: the touchmark
@@ -734,17 +824,20 @@ fn zrbtcgo_kludge_origin_keep(
     );
 }
 
-/// Zero the busybox slot-1 anchor and commit; a no-op where it already reads blank.
-fn zrbtcgo_kludge_origin_restore(root: &Path) -> Result<(), String> {
+/// Put back the busybox slot-1 anchor the fill displaced and commit; a no-op where
+/// it already reads that value. The value is put back and never zeroed: a cloud
+/// fixture keeps busybox's elected anchor committed, and a blank would discard it.
+fn zrbtcgo_kludge_origin_restore(root: &Path, prior: &str) -> Result<(), String> {
     let rbrv = root.join(RBTCGO_VESSEL_DIR_BUSYBOX).join(RBTGEC_RBRV_FILE);
-    rbtcee_config_zero(&rbrv, RBTCGO_KLUDGE_ORIGIN_ANCHOR_VAR)?;
+    rbtcee_config_set_field(&rbrv, RBTCGO_KLUDGE_ORIGIN_ANCHOR_VAR, prior)?;
     rbtcee_commit_vessels(
         root,
         &[RBTCGO_VESSEL_DIR_BUSYBOX],
         &format!(
-            "{}: restore {} blank",
+            "{}: restore {} to '{}'",
             RBTCEM_FIXTURE_KLUDGE_ORIGIN,
-            RBTCGO_KLUDGE_ORIGIN_ANCHOR_VAR, //
+            RBTCGO_KLUDGE_ORIGIN_ANCHOR_VAR,
+            prior, //
         ),
     )
 }
@@ -752,7 +845,8 @@ fn zrbtcgo_kludge_origin_restore(root: &Path) -> Result<(), String> {
 /// Fill busybox's slot-1 anchor with a locator naming an image captured
 /// nowhere, commit it, and drive the local build of busybox: it passes, taking
 /// its base from the public origin, and says the anchor is the cloud build's.
-/// The anchor is zeroed and committed again whatever the drive returned.
+/// The anchor is put back as it stood and committed again whatever the drive
+/// returned.
 fn rbtcgo_kludge_origin_over_anchor(dir: &Path) -> rbtcee_Verdict {
     rbtccc_with_ctx(|ctx| zrbtcgo_kludge_origin_over_anchor_impl(ctx, dir))
 }
@@ -760,6 +854,21 @@ fn rbtcgo_kludge_origin_over_anchor(dir: &Path) -> rbtcee_Verdict {
 fn zrbtcgo_kludge_origin_over_anchor_impl(ctx: &mut rbtcei_Context, dir: &Path) -> rbtcee_Verdict {
     let root = ctx.rbtcei_project_root().to_path_buf();
     let rbrv = root.join(RBTCGO_VESSEL_DIR_BUSYBOX).join(RBTGEC_RBRV_FILE);
+
+    let prior = match rbtcgo_read_vessel_env(
+        &root,
+        RBTCGO_VESSEL_DIR_BUSYBOX,
+        RBTCGO_KLUDGE_ORIGIN_ANCHOR_VAR,
+    ) {
+        Ok(v) => v,
+        Err(e) => {
+            return rbtcee_Verdict::Fail(format!(
+                "read {} before the fill: {}",
+                RBTCGO_KLUDGE_ORIGIN_ANCHOR_VAR,
+                e, //
+            ));
+        }
+    };
 
     let filled = rbtcee_config_set_field(
         &rbrv,
@@ -778,7 +887,7 @@ fn zrbtcgo_kludge_origin_over_anchor_impl(ctx: &mut rbtcei_Context, dir: &Path) 
         )
     });
     if let Err(e) = filled {
-        let restored = zrbtcgo_kludge_origin_restore(&root);
+        let restored = zrbtcgo_kludge_origin_restore(&root, &prior);
         return rbtcee_Verdict::Fail(format!(
             "fill {}: {} (restore: {:?})",
             RBTCGO_KLUDGE_ORIGIN_ANCHOR_VAR,
@@ -793,7 +902,7 @@ fn zrbtcgo_kludge_origin_over_anchor_impl(ctx: &mut rbtcei_Context, dir: &Path) 
         &[RBTCGO_VESSEL_DIR_BUSYBOX],
         &[], //
     );
-    let restored = zrbtcgo_kludge_origin_restore(&root);
+    let restored = zrbtcgo_kludge_origin_restore(&root, &prior);
 
     let result = match drive {
         Ok(r) => r,
@@ -987,9 +1096,10 @@ fn zrbtcgo_kludge_ccyolo_impl(ctx: &mut rbtcei_Context, dir: &Path) -> rbtcee_Ve
     rbtcee_Verdict::Pass
 }
 
-/// Ordain rbev_sentry_deb_tether (conjure mode). Case 1 yoked the reliquary
-/// touchmark into the vessel. Propagates the resulting hallmark to all sentry-tether
-/// consumers (moriah, srjcl, pluml) via RBRN_SENTRY_HALLMARK.
+/// Ordain rbev_sentry_deb_tether (conjure mode) from the base it first captures,
+/// elects and commits. Case 1 yoked the reliquary touchmark into the vessel.
+/// Propagates the resulting hallmark to all sentry-tether consumers (moriah,
+/// srjcl, pluml) via RBRN_SENTRY_HALLMARK.
 fn rbtcgo_ordain_conjure_sentry(dir: &Path) -> rbtcee_Verdict {
     if let Err(v) = rbtcgo_assert_reliquary_touchmark() {
         return v;
@@ -999,6 +1109,11 @@ fn rbtcgo_ordain_conjure_sentry(dir: &Path) -> rbtcee_Verdict {
 
 fn zrbtcgo_ordain_conjure_sentry_impl(ctx: &mut rbtcei_Context, dir: &Path) -> rbtcee_Verdict {
     let root = ctx.rbtcei_project_root().to_path_buf();
+
+    if let Err(v) = rbtcgo_elect_bole_anchor(ctx, dir, RBTCGO_VESSEL_DIR_SENTRY_TETHER, "elect-deb")
+    {
+        return v;
+    }
 
     let (hallmark, gar_root, ark_stem) = match rbtcei_ordain_capture_full(
         ctx,
@@ -1126,8 +1241,9 @@ fn zrbtcgo_ordain_conjure_sentry_impl(ctx: &mut rbtcei_Context, dir: &Path) -> r
     rbtcee_Verdict::Pass
 }
 
-/// Ordain rbev_bottle_anthropic_jupyter (conjure mode). Propagates the
-/// resulting hallmark to srjcl via RBRN_BOTTLE_HALLMARK.
+/// Ordain rbev_bottle_anthropic_jupyter (conjure mode) from the base it first
+/// captures, elects and commits. Propagates the resulting hallmark to srjcl via
+/// RBRN_BOTTLE_HALLMARK.
 fn rbtcgo_ordain_conjure_jupyter(dir: &Path) -> rbtcee_Verdict {
     if let Err(v) = rbtcgo_assert_reliquary_touchmark() {
         return v;
@@ -1137,6 +1253,10 @@ fn rbtcgo_ordain_conjure_jupyter(dir: &Path) -> rbtcee_Verdict {
 
 fn zrbtcgo_ordain_conjure_jupyter_impl(ctx: &mut rbtcei_Context, dir: &Path) -> rbtcee_Verdict {
     let root = ctx.rbtcei_project_root().to_path_buf();
+
+    if let Err(v) = rbtcgo_elect_bole_anchor(ctx, dir, RBTCGO_VESSEL_DIR_JUPYTER, "elect-jupyter") {
+        return v;
+    }
 
     let hallmark =
         match rbtcei_ordain_capture(ctx, dir, RBTCGO_VESSEL_DIR_JUPYTER, &[], "ordain-jupyter") {
@@ -1179,82 +1299,11 @@ fn rbtcgo_ordain_airgap_chain(dir: &Path) -> rbtcee_Verdict {
 fn zrbtcgo_ordain_airgap_chain_impl(ctx: &mut rbtcei_Context, dir: &Path) -> rbtcee_Verdict {
     let root = ctx.rbtcei_project_root().to_path_buf();
 
-    let forge_sigil = RBTCGO_VESSEL_DIR_AIRGAP_FORGE
-        .rsplit('/')
-        .next()
-        .unwrap_or(RBTCGO_VESSEL_DIR_AIRGAP_FORGE);
-
-    // Ensconce the forge vessel's upstream rust base into a bole Lode. Capture is
-    // pure — it emits the touchmark chaining fact but writes no vessel config, so
-    // there is nothing to commit yet, and ensconce must immediately precede feoff
-    // so the depth-1 chain carries the touchmark forward. Capture the fresh
-    // touchmark now; feoff below must rewrite the forge anchor to it (a stale
-    // committed anchor proves feoff never fired).
-    let touchmark = match rbtcgo_ensconce(ctx, dir, forge_sigil, "ensconce-upstream") {
-        Ok(t) => t,
-        Err(v) => return v,
-    };
-
-    // Chain feoff off the ensconce above: theurge isolates each invoke in its own
-    // BURV root, so without this the touchmark fact never lands in feoff's
-    // previous/ and the express-or-chain resolve dies on the broken chain. This
-    // makes feoff reuse the ensconce's root, so bud promotes the touchmark into
-    // feoff's previous/ — the operator's shared ../output-buk flow, restored for
-    // just this pair. (Ordain below is NOT chained — conjure reads no fact.)
-    ctx.rbtcei_chain_next_invoke();
-
-    // Feoff the forge vessel — the chain LINK extracted out of conjure reads the
-    // touchmark the ensconce handed forward and writes RBRV_IMAGE_n_ANCHOR. The
-    // ceremony is ensconce -> feoff -> commit -> ordain; conjure then builds from
+    // Capture the forge vessel's upstream rust base, elect it and commit it; the
+    // ceremony is ensconce -> feoff -> commit -> ordain, conjure then building from
     // the committed anchor as a pure head.
-    if let Err(v) = rbtcgo_feoff(ctx, dir, forge_sigil, "feoff-forge") {
+    if let Err(v) = rbtcgo_elect_bole_anchor(ctx, dir, RBTCGO_VESSEL_DIR_AIRGAP_FORGE, "forge") {
         return v;
-    }
-
-    // Assert feoff fired: the forge anchor must now be the Lode locator for the
-    // touchmark the ensconce just minted. A broken chain or a no-op (the bug this
-    // case guards) leaves the prior committed anchor — a different, older
-    // touchmark — so this comparison fails, turning the false green red.
-    let expected_anchor = format!(
-        "{}/{}:{}",
-        RBTCGO_LODE_ROOT,
-        touchmark,
-        RBTCGO_LODE_TAG_BOLE, //
-    );
-    match rbtcgo_read_vessel_env(
-        &root,
-        RBTCGO_VESSEL_DIR_AIRGAP_FORGE,
-        RBTCGO_FORGE_BASE_ANCHOR_VAR,
-    ) {
-        Ok(actual) if actual == expected_anchor => {
-            let _ = std::fs::write(dir.join("forge-elected-anchor.txt"), &actual);
-        }
-        Ok(actual) => {
-            return rbtcee_Verdict::Fail(format!(
-                "feoff did not fire: forge {} is '{}', expected '{}' \
-                 (the ensconce->feoff chain did not carry the touchmark to feoff)",
-                RBTCGO_FORGE_BASE_ANCHOR_VAR,
-                actual,
-                expected_anchor, //
-            ));
-        }
-        Err(e) => {
-            return rbtcee_Verdict::Fail(format!(
-                "read forge base anchor: {}",
-                e, //
-            ));
-        }
-    }
-
-    // Commit the elected ANCHOR that feoff wrote into the forge vessel — feoff is
-    // operator-committed, and a clean tree is needed before ordain-forge (which
-    // gates on a clean tree) and the airgap-bottle anchor write below.
-    if let Err(e) = rbtcee_commit_vessels(
-        &root,
-        &[RBTCGO_VESSEL_DIR_AIRGAP_FORGE],
-        "ordain-airgap: feoff bole touchmark into forge vessel base anchor",
-    ) {
-        return rbtcee_Verdict::Fail(e);
     }
 
     // Ordain the forge vessel — now a pure head: it reads no chain and builds from

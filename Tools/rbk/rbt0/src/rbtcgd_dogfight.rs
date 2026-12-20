@@ -26,16 +26,18 @@
 // build → summon → run viability, not containment (the crucible's orthogonal
 // concern).
 //
-// Single case, ordain → summon → resolved-base check → run → abjure, threaded
-// through one body. The busybox vessel is consumerless — no nameplate holds its
-// hallmark, so there is no committed regime file to carry the ephemeral hallmark
-// across a case boundary. The hallmark therefore lives as a local across the
+// Single case, elect → ordain → summon → resolved-base check → run → abjure,
+// threaded through one body. The election captures busybox's base, elects it as
+// the vessel's anchor and commits it, so the build takes the depot's own copy.
+// The busybox vessel is consumerless — no nameplate holds its hallmark, so there
+// is no committed regime file to carry the ephemeral hallmark across a case
+// boundary. The hallmark therefore lives as a local across the
 // steps, the same structural choice rbtcgp_hallmark_lifecycle makes for the same
 // reason. This fixture IS hallmark_lifecycle with the registry-inventory
 // middle (audit/rekon) swapped for summon + a bare container-runtime run.
 //
 // The resolved-base check reads the rbi_resolved_base_1 label off the summoned
-// image and fails loud if it diverges from the vessel's committed base — the
+// image and fails loud if it diverges from the vessel's committed anchor — the
 // regression guard for the conjure resolved-base provenance feature
 // (RBr_b4e). It reuses this fixture's existing ordain rather than spending a
 // second cloud build on a separate case.
@@ -60,6 +62,7 @@ use crate::rbtcei_invocation::{
     RBTCEI_BURE_CONFIRM_KEY,
     RBTCEI_BURE_CONFIRM_SKIP, //
 };
+use crate::rbtcgo_onboarding::rbtcgo_elect_bole_anchor;
 use crate::rbtcgp_patrol::{
     rbtcgp_docker_config_label,
     rbtcgp_docker_inspect,
@@ -165,6 +168,10 @@ fn zrbtcgd_build_run_lifecycle_impl(ctx: &mut rbtcei_Context, dir: &Path) -> rbt
         ));
     }
 
+    if let Err(v) = rbtcgo_elect_bole_anchor(ctx, dir, vessel_dir, "00-elect") {
+        return v;
+    }
+
     // Ordain (conjure-mode): build busybox into the standing depot, capturing
     // the hallmark plus the gar_root/ark_stem facts needed to name the
     // locally-pulled image after summon.
@@ -217,8 +224,8 @@ fn zrbtcgd_build_run_lifecycle_impl(ctx: &mut rbtcei_Context, dir: &Path) -> rbt
     }
 
     // Resolved-base provenance regression: the summoned image must carry the
-    // rbi_resolved_base_1 label naming the vessel's committed base (busybox is a
-    // pass-through, slot-1 vessel), pinned by a well-formed sha256. The label
+    // rbi_resolved_base_1 label naming the vessel's committed base (busybox is an
+    // anchored, slot-1 vessel), pinned by a well-formed sha256. The label
     // rides the consumer image config byte-identically into the signed attest
     // image (RBr_b4e), so reading it off the locally summoned consumer image is
     // the same value without a registry round-trip.
@@ -261,10 +268,12 @@ fn zrbtcgd_build_run_lifecycle_impl(ctx: &mut rbtcei_Context, dir: &Path) -> rbt
             label, //
         ));
     }
-    // The ref-portion must equal the committed RBRV_IMAGE_1_ORIGIN with its tag
-    // stripped — the exact transform rbgjb03 applies (${origin%:*}). A mismatch is
-    // a provenance lie: the label names a base the vessel never committed.
-    let committed_origin = match rbtcgd_vessel_field(ctx, vessel_dir, "RBRV_IMAGE_1_ORIGIN") {
+    // The ref-portion must equal the committed RBRV_IMAGE_1_ANCHOR's package path
+    // under the build's registry root, the reference the build resolves an anchored
+    // slot to (<gar_root>/<package-path>:<tag>), with its tag stripped as rbgjb03
+    // strips it (${ref%:*}). A mismatch is a provenance lie: the label names a base
+    // the vessel never committed, the public origin among them.
+    let committed_anchor = match rbtcgd_vessel_field(ctx, vessel_dir, "RBRV_IMAGE_1_ANCHOR") {
         Ok(v) => v,
         Err(e) => {
             return rbtcee_Verdict::Fail(format!(
@@ -273,14 +282,24 @@ fn zrbtcgd_build_run_lifecycle_impl(ctx: &mut rbtcei_Context, dir: &Path) -> rbt
             ));
         }
     };
-    let expected_ref = committed_origin
-        .rsplit_once(':')
-        .map(|(base, _)| base)
-        .unwrap_or(committed_origin.as_str());
+    let package_path = match committed_anchor.rsplit_once(':') {
+        Some((path, _)) if !path.is_empty() => path,
+        _ => {
+            return rbtcee_Verdict::Fail(format!(
+                "resolved-base: committed RBRV_IMAGE_1_ANCHOR is no package-path:tag locator: '{}'",
+                committed_anchor, //
+            ));
+        }
+    };
+    let expected_ref = format!(
+        "{}/{}",
+        gar_root,
+        package_path, //
+    );
     if ref_portion != expected_ref {
         return rbtcee_Verdict::Fail(format!(
-            "resolved-base DIVERGENCE: label base '{}' != committed '{}' (RBRV_IMAGE_1_ORIGIN='{}')",
-            ref_portion, expected_ref, committed_origin, //
+            "resolved-base DIVERGENCE: label base '{}' != committed '{}' (RBRV_IMAGE_1_ANCHOR='{}')",
+            ref_portion, expected_ref, committed_anchor, //
         ));
     }
 
