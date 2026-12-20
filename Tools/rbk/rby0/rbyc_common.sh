@@ -82,14 +82,14 @@ zrbyc_kindle() {
   buym_link_yawp "${RBYC_DOCS_BASE}/${RBCG_RBRV_VESSEL_MODE_ANNEX_PROSOPON_PAGE}" "${RBCG_RBRV_VESSEL_MODE_ANNEX_PROSOPON_FRAGMENT}" "${RBCG_RBRV_VESSEL_MODE_ANNEX_PROSOPON}"; local -r z_annex="${z_buym_yelp}"; readonly RBYC_ANNEX="${z_annex}"
   buym_link_yawp "${RBYC_DOCS_BASE}/${RBCG_RBRV_VESSEL_MODE_GRAFT_PROSOPON_PAGE}" "${RBCG_RBRV_VESSEL_MODE_GRAFT_PROSOPON_FRAGMENT}" "${RBCG_RBRV_VESSEL_MODE_GRAFT_PROSOPON}"; local -r z_graft="${z_buym_yelp}"; readonly RBYC_GRAFT="${z_graft}"
   buym_link_yawp "${RBYC_DOCS_BASE}/${RBCG_RBSGO_ARK_KLUDGE_PROSOPON_PAGE}" "${RBCG_RBSGO_ARK_KLUDGE_PROSOPON_FRAGMENT}" "${RBCG_RBSGO_ARK_KLUDGE_PROSOPON}"; local -r z_kludge="${z_buym_yelp}"; readonly RBYC_KLUDGE="${z_kludge}"
-  buym_link_yawp "${RBYC_DOCS_BASE}/${RBCG_RBSGO_ARK_KLUDGE_PROSOPON_PAGE}" "${RBCG_RBSGO_ARK_KLUDGE_PROSOPON_FRAGMENT}" "Kludged"; local -r z_kludge_d="${z_buym_yelp}"; readonly RBYC_KLUDGE_D="${z_kludge_d}"
+  buym_link_yawp "${RBYC_DOCS_BASE}/${RBCG_RBSGO_ARK_KLUDGE_PROSOPON_PAGE}" "${RBCG_RBSGO_ARK_KLUDGE_PROSOPON_FRAGMENT}" "${RBCG_ARK_KLUDGE_PAST_LETTRINE}"; local -r z_kludge_d="${z_buym_yelp}"; readonly RBYC_KLUDGE_D="${z_kludge_d}"
   buym_link_yawp "${RBYC_DOCS_BASE}/${RBCG_RBSGO_ARK_SUMMON_PROSOPON_PAGE}" "${RBCG_RBSGO_ARK_SUMMON_PROSOPON_FRAGMENT}" "${RBCG_RBSGO_ARK_SUMMON_PROSOPON}"; local -r z_summon="${z_buym_yelp}"; readonly RBYC_SUMMON="${z_summon}"
   buym_link_yawp "${RBYC_DOCS_BASE}/${RBCG_RBSGO_ARK_PLUMB_PROSOPON_PAGE}" "${RBCG_RBSGO_ARK_PLUMB_PROSOPON_FRAGMENT}" "${RBCG_RBSGO_ARK_PLUMB_PROSOPON}"; local -r z_plumb="${z_buym_yelp}"; readonly RBYC_PLUMB="${z_plumb}"
   buym_link_yawp "${RBYC_DOCS_BASE}/${RBCG_RBSGO_HALLMARK_TALLY_PROSOPON_PAGE}" "${RBCG_RBSGO_HALLMARK_TALLY_PROSOPON_FRAGMENT}" "${RBCG_RBSGO_HALLMARK_TALLY_PROSOPON}"; local -r z_tally="${z_buym_yelp}"; readonly RBYC_TALLY="${z_tally}"
   buym_link_yawp "${RBYC_DOCS_BASE}/${RBCG_RBSGO_ARK_VOUCH_PROSOPON_PAGE}" "${RBCG_RBSGO_ARK_VOUCH_PROSOPON_FRAGMENT}" "${RBCG_RBSGO_ARK_VOUCH_PROSOPON}"; local -r z_vouch="${z_buym_yelp}"; readonly RBYC_VOUCH="${z_vouch}"
   buym_link_yawp "${RBYC_DOCS_BASE}/${RBCG_RBSGO_DEPOT_LEVY_PROSOPON_PAGE}" "${RBCG_RBSGO_DEPOT_LEVY_PROSOPON_FRAGMENT}" "${RBCG_RBSGO_DEPOT_LEVY_PROSOPON}"; local -r z_levy="${z_buym_yelp}"; readonly RBYC_LEVY="${z_levy}"
   buym_link_yawp "${RBYC_DOCS_BASE}/${RBCG_RBSCC_CHARGE_PROSOPON_PAGE}" "${RBCG_RBSCC_CHARGE_PROSOPON_FRAGMENT}" "${RBCG_RBSCC_CHARGE_PROSOPON}"; local -r z_charge="${z_buym_yelp}"; readonly RBYC_CHARGE="${z_charge}"
-  buym_link_yawp "${RBYC_DOCS_BASE}/${RBCG_RBSCC_CHARGE_PROSOPON_PAGE}" "${RBCG_RBSCC_CHARGE_PROSOPON_FRAGMENT}" "Charged"; local -r z_charge_d="${z_buym_yelp}"; readonly RBYC_CHARGE_D="${z_charge_d}"
+  buym_link_yawp "${RBYC_DOCS_BASE}/${RBCG_RBSCC_CHARGE_PROSOPON_PAGE}" "${RBCG_RBSCC_CHARGE_PROSOPON_FRAGMENT}" "${RBCG_CHARGE_PAST_LETTRINE}"; local -r z_charge_d="${z_buym_yelp}"; readonly RBYC_CHARGE_D="${z_charge_d}"
   buym_link_yawp "${RBYC_DOCS_BASE}/${RBCG_RBSCC_QUENCH_PROSOPON_PAGE}" "${RBCG_RBSCC_QUENCH_PROSOPON_FRAGMENT}" "${RBCG_RBSCC_QUENCH_PROSOPON}"; local -r z_quench="${z_buym_yelp}"; readonly RBYC_QUENCH="${z_quench}"
 
   # Artifacts and infrastructure
@@ -108,8 +108,8 @@ zrbyc_kindle() {
   buym_link_yawp "${RBYC_DOCS_BASE}/${RBCG_RBSCC_CRUCIBLE_PROSOPON_PAGE}" "${RBCG_RBSCC_CRUCIBLE_PROSOPON_FRAGMENT}" "${RBCG_RBSCC_CRUCIBLE_PROSOPON}"; local -r z_crucible="${z_buym_yelp}"; readonly RBYC_CRUCIBLE="${z_crucible}"
   buym_link_yawp "${RBYC_DOCS_BASE}/${RBCG_RBSAT_ENCLAVE_NETWORK_PROSOPON_PAGE}" "${RBCG_RBSAT_ENCLAVE_NETWORK_PROSOPON_FRAGMENT}" "${RBCG_RBSAT_ENCLAVE_NETWORK_PROSOPON}"; local -r z_enclave="${z_buym_yelp}"; readonly RBYC_ENCLAVE="${z_enclave}"
   buym_link_yawp "${RBYC_DOCS_BASE}/${RBCG_RBSAT_SENTRY_CONTAINER_PROSOPON_PAGE}" "${RBCG_RBSAT_SENTRY_CONTAINER_PROSOPON_FRAGMENT}" "${RBCG_RBSAT_SENTRY_CONTAINER_PROSOPON}"; local -r z_sentry="${z_buym_yelp}"; readonly RBYC_SENTRY="${z_sentry}"
-  buym_link_yawp "${RBYC_DOCS_BASE}/${RBCG_RBSAT_SENTRY_CONTAINER_PROSOPON_PAGE}" "${RBCG_RBSAT_SENTRY_CONTAINER_PROSOPON_FRAGMENT}" "Sentries"; local -r z_sentry_s="${z_buym_yelp}"; readonly RBYC_SENTRY_S="${z_sentry_s}"
-  buym_link_yawp "${RBYC_DOCS_BASE}/${RBCG_RBSAT_SENTRY_CONTAINER_PROSOPON_PAGE}" "${RBCG_RBSAT_SENTRY_CONTAINER_PROSOPON_FRAGMENT}" "Sentry's"; local -r z_sentry_p="${z_buym_yelp}"; readonly RBYC_SENTRY_P="${z_sentry_p}"
+  buym_link_yawp "${RBYC_DOCS_BASE}/${RBCG_RBSAT_SENTRY_CONTAINER_PROSOPON_PAGE}" "${RBCG_RBSAT_SENTRY_CONTAINER_PROSOPON_FRAGMENT}" "${RBCG_SENTRY_PLURAL_LETTRINE}"; local -r z_sentry_s="${z_buym_yelp}"; readonly RBYC_SENTRY_S="${z_sentry_s}"
+  buym_link_yawp "${RBYC_DOCS_BASE}/${RBCG_RBSAT_SENTRY_CONTAINER_PROSOPON_PAGE}" "${RBCG_RBSAT_SENTRY_CONTAINER_PROSOPON_FRAGMENT}" "${RBCG_SENTRY_POSSESSIVE_LETTRINE}"; local -r z_sentry_p="${z_buym_yelp}"; readonly RBYC_SENTRY_P="${z_sentry_p}"
   buym_link_yawp "${RBYC_DOCS_BASE}/${RBCG_RBSAT_PENTACLE_CONTAINER_PROSOPON_PAGE}" "${RBCG_RBSAT_PENTACLE_CONTAINER_PROSOPON_FRAGMENT}" "${RBCG_RBSAT_PENTACLE_CONTAINER_PROSOPON}"; local -r z_pentacle="${z_buym_yelp}"; readonly RBYC_PENTACLE="${z_pentacle}"
   buym_link_yawp "${RBYC_DOCS_BASE}/${RBCG_RBSAT_BOTTLE_CONTAINER_PROSOPON_PAGE}" "${RBCG_RBSAT_BOTTLE_CONTAINER_PROSOPON_FRAGMENT}" "${RBCG_RBSAT_BOTTLE_CONTAINER_PROSOPON}"; local -r z_bottle="${z_buym_yelp}"; readonly RBYC_BOTTLE="${z_bottle}"
 
@@ -135,7 +135,7 @@ zrbyc_kindle() {
 
   # --- Additional anchors used in handbooks ---
 
-  buym_link_yawp "${RBYC_DOCS_BASE}/${RBCG_RBSOR_README_PROSOPON_PAGE}" "${RBCG_RBSOR_README_PROSOPON_FRAGMENT}" "Recipe Bottle"; local -r z_recipe_bottle="${z_buym_yelp}"; readonly RBYC_RECIPE_BOTTLE="${z_recipe_bottle}"
+  buym_link_yawp "${RBYC_DOCS_BASE}/${RBCG_RBSOR_README_PROSOPON_PAGE}" "${RBCG_RBSOR_README_PROSOPON_FRAGMENT}" "Recipe ${RBCG_BOTTLE_BASE_LETTRINE}"; local -r z_recipe_bottle="${z_buym_yelp}"; readonly RBYC_RECIPE_BOTTLE="${z_recipe_bottle}"
 
   buym_link_yawp "${RBYC_DOCS_BASE}/${RBCG_RBSCC_RACK_PROSOPON_PAGE}" "${RBCG_RBSCC_RACK_PROSOPON_FRAGMENT}" "${RBCG_RBSCC_RACK_PROSOPON}"; local -r z_rack="${z_buym_yelp}"; readonly RBYC_RACK="${z_rack}"
   buym_link_yawp "${RBYC_DOCS_BASE}/${RBCG_RBSGI_MANOR_PROSOPON_PAGE}" "${RBCG_RBSGI_MANOR_PROSOPON_FRAGMENT}" "${RBCG_RBSGI_MANOR_PROSOPON}"; local -r z_manor="${z_buym_yelp}"; readonly RBYC_MANOR="${z_manor}"
@@ -163,8 +163,8 @@ zrbyc_kindle() {
   buym_link_yawp "${RBYC_DOCS_BASE}/${RBCG_RBSOR_LOG_PROSOPON_PAGE}" "${RBCG_RBSOR_LOG_PROSOPON_FRAGMENT}" "Logs"; local -r z_logs="${z_buym_yelp}"; readonly RBYC_LOGS="${z_logs}"
   buym_link_yawp "${RBYC_DOCS_BASE}/${RBCG_RBSGI_MANOR_PROSOPON_PAGE}" "${RBCG_RBSGI_MANOR_PROSOPON_FRAGMENT}" "Manor's"; local -r z_manors="${z_buym_yelp}"; readonly RBYC_MANORS="${z_manors}"
   buym_link_yawp "${RBYC_DOCS_BASE}/${RBCG_RBSFR_PAYOR_PROSOPON_PAGE}" "${RBCG_RBSFR_PAYOR_PROSOPON_FRAGMENT}" "Payor's"; local -r z_payors="${z_buym_yelp}"; readonly RBYC_PAYORS="${z_payors}"
-  buym_link_yawp "${RBYC_DOCS_BASE}/${RBCG_RBRV_VESSEL_MODE_CONJURE_PROSOPON_PAGE}" "${RBCG_RBRV_VESSEL_MODE_CONJURE_PROSOPON_FRAGMENT}" "Conjured"; local -r z_conjured="${z_buym_yelp}"; readonly RBYC_CONJURED="${z_conjured}"
-  buym_link_yawp "${RBYC_DOCS_BASE}/${RBCG_RBSGO_ARK_VOUCH_PROSOPON_PAGE}" "${RBCG_RBSGO_ARK_VOUCH_PROSOPON_FRAGMENT}" "Vouched"; local -r z_vouched="${z_buym_yelp}"; readonly RBYC_VOUCHED="${z_vouched}"
+  buym_link_yawp "${RBYC_DOCS_BASE}/${RBCG_RBRV_VESSEL_MODE_CONJURE_PROSOPON_PAGE}" "${RBCG_RBRV_VESSEL_MODE_CONJURE_PROSOPON_FRAGMENT}" "${RBCG_ARK_CONJURE_PAST_LETTRINE}"; local -r z_conjured="${z_buym_yelp}"; readonly RBYC_CONJURED="${z_conjured}"
+  buym_link_yawp "${RBYC_DOCS_BASE}/${RBCG_RBSGO_ARK_VOUCH_PROSOPON_PAGE}" "${RBCG_RBSGO_ARK_VOUCH_PROSOPON_FRAGMENT}" "${RBCG_ARK_VOUCH_PAST_LETTRINE}"; local -r z_vouched="${z_buym_yelp}"; readonly RBYC_VOUCHED="${z_vouched}"
 
   # --- Probe markers (pass/warn for handbook status probes) ---
 
