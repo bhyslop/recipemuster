@@ -44,7 +44,7 @@ ZRBLDD_SOURCED=1
 ######################################################################
 # Cloud delete dispatch (zrbldd_*)
 
-# Internal: dispatch a Director-run cloud build that deletes a list of GAR
+# Dispatch a Director-run cloud build that deletes a list of GAR
 # packages, blocking until terminal. The build runs the rbgjl06 step, which
 # loops the package list in-pool — one build per call, never one build per
 # package (so an N-package abjure is a single build). The Director SA email (the
@@ -54,8 +54,15 @@ ZRBLDD_SOURCED=1
 # temp prefix so files land in the caller's namespace. The packages arrive as
 # one word, space-separated, the form the step's substitution carries.
 # Args: token label temp_prefix packages
-zrbldd_cloud_delete_dispatch() {
+rbldd_cloud_delete_dispatch() {
   zrbfc0_sentinel
+
+  buc_doc_brief "Dispatch the Cloud Build that deletes a set of registry packages"
+  buc_doc_param "token" "Bearer token for the registry"
+  buc_doc_param "label" "Label naming the delete in messages"
+  buc_doc_param "temp_prefix" "Prefix for the forensic files the dispatch writes"
+  buc_doc_param "packages" "Space-separated package names to delete"
+  buc_doc_shown || return 0
 
   local -r zSECRET_token="${1:-}"
   local -r z_label="${2:-}"
@@ -64,7 +71,7 @@ zrbldd_cloud_delete_dispatch() {
   test -n "${zSECRET_token}"       || buc_die_now "Token required"
   test -n "${z_label}"       || buc_die_now "Label required"
   test -n "${z_temp_prefix}" || buc_die_now "Temp prefix required"
-  test -n "${z_packages}"    || buc_die_now "zrbldd_cloud_delete_dispatch: at least one package required"
+  test -n "${z_packages}"    || buc_die_now "rbldd_cloud_delete_dispatch: at least one package required"
 
   buc_log_args "Deriving Director mantle service-account email for the delete build run-as identity"
   local -r z_director_sa="${RBCC_account_mantle_director}@${RBDC_DEPOT_PROJECT_ID}.${RBGC_SA_EMAIL_DOMAIN}"

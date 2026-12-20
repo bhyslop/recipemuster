@@ -225,6 +225,7 @@ zrbob_furnish() {
   # Kludge commands need the uncredentialed foundry-kludge module.
   case "${z_command}" in
     rbob_kludge_bottle|rbob_kludge_sentry)
+      zrbfc0_kindle
       zrbfk_kindle
       ;;
   esac

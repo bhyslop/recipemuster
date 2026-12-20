@@ -59,7 +59,7 @@ rbfh_check_vessel() {
   buc_doc_shown || return 0
 
   # Resolve vessel argument (sigil or path) — lists-and-dies on missing/invalid
-  zrbfcv_resolve_vessel "${BUZ_FOLIO:-}"
+  rbfcv_resolve_vessel "${BUZ_FOLIO:-}"
   local z_vessel_dir
   z_vessel_dir=$(<"${ZRBFC0_VESSEL_RESOLVED_DIR_FILE}") || buc_die_now "Failed to read: ${ZRBFC0_VESSEL_RESOLVED_DIR_FILE}"
   test -n "${z_vessel_dir}" || buc_die_now "Empty resolved vessel path"

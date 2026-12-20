@@ -96,7 +96,7 @@ zrbldv_immure_resolve_family() {
 # anti-hollow-mirror guard. podvm is vessel-less (no RBRV_RELIQUARY), so all three
 # builders resolve from the pinned repo-elected substrate-reliquary cohort
 # (z_rbfc_tool_*), never a floating bootstrap — bole's pattern (RBr_p7c). The caller
-# resolves the tools (zrbfca_resolve_tool_images_from) before this runs.
+# resolves the tools (rbfca_resolve_tool_images_from) before this runs.
 # Args: token brand quay_family version selection stamp preserved
 #   preserved — compact JSON array of already-captured members (refresh add-only);
 #               "[]" for a fresh capture. Passed through as _RBGL_PODVM_PRESERVED so
@@ -259,7 +259,7 @@ rbldv_immure() {
   local -r z_substrate_reliquary="${RBRR_SUBSTRATE_RELIQUARY:-}"
   test -n "${z_substrate_reliquary}" \
     || buc_reject "${RBCG_UNSEISED_DENTIL}" "RBRR_SUBSTRATE_RELIQUARY is unseised — capture a reliquary conclave and seise it (rbw-rrs) before an immure substrate capture"
-  zrbfca_resolve_tool_images_from "${z_substrate_reliquary}"
+  rbfca_resolve_tool_images_from "${z_substrate_reliquary}"
 
   buc_step "Authenticating as Director"
   local zSECRET_token=""
@@ -283,7 +283,7 @@ rbldv_immure() {
     local -r z_vouch_dir="${ZRBLD0_IMMURE_PREFIX}refresh_vouch"
     rm -rf "${z_vouch_dir}" || buc_die_now "Failed to clear refresh vouch scratch dir"
     local -r z_pkg="${RBGL_LODES_ROOT}/${z_stamp}"
-    zrbfcg_gar_extract_artifact "${zSECRET_token}" "${z_pkg}" "${RBGC_LODE_TAG_VOUCH}" "${z_vouch_dir}" \
+    rbfcg_gar_extract_artifact "${zSECRET_token}" "${z_pkg}" "${RBGC_LODE_TAG_VOUCH}" "${z_vouch_dir}" \
       "No :${RBGC_LODE_TAG_VOUCH} at ${z_pkg} — touchmark not present or not yet vouched"
     local -r z_vouch_json="${z_vouch_dir}/vouch.json"
     test -f "${z_vouch_json}" || buc_die_now "vouch.json missing in :${RBGC_LODE_TAG_VOUCH} artifact for ${z_stamp}"

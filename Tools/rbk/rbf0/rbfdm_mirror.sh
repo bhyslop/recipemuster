@@ -59,14 +59,14 @@ rbfdm_mirror() {
   fi
 
   # Load and validate vessel
-  zrbfcv_load_vessel "${z_vessel_dir}"
+  rbfcv_load_vessel "${z_vessel_dir}"
   test "${RBRV_VESSEL_MODE:-}" = "rbnve_annex" \
     || buc_die_now "Vessel '${RBRV_SIGIL}' is not an ${RBCG_VESSEL_MODE_ANNEX_BASE} vessel (mode: ${RBRV_VESSEL_MODE:-unset})"
   test -n "${RBRV_ANNEX_IMAGE:-}" \
     || buc_die_now "RBRV_ANNEX_IMAGE not set for ${RBCG_VESSEL_MODE_ANNEX_BASE} vessel '${RBRV_SIGIL}'"
 
   # Resolve tool images from reliquary (mirror uses gcrane + about steps from reliquary)
-  zrbfca_resolve_tool_images
+  rbfca_resolve_tool_images
 
   # Dirty-tree guard — mirror stamps HEAD into the about metadata and composes
   # its cloud step bodies from the working tree; both must match a commit.
@@ -150,7 +150,7 @@ zrbfdm_mirror_submit() {
   local -r z_mirror_step_built="${ZRBFD0_MIRROR_PREFIX}mirror_step_built.json"
 
   buc_log_args "Reading mirror step script (skip shebang)"
-  zrbfcb_write_script_body "${z_mscript_path}" "${z_mbody_file}" \
+  rbfcb_write_script_body "${z_mscript_path}" "${z_mbody_file}" \
     || buc_die_now "Failed to read mirror step script"
   local z_mbody
   z_mbody=$(<"${z_mbody_file}") || buc_die_now "Failed to read: ${z_mbody_file}"
@@ -172,11 +172,11 @@ zrbfdm_mirror_submit() {
 
   # Steps 1-4: About (shared with standalone about pipeline)
   local -r z_about_steps_file="${ZRBFD0_MIRROR_PREFIX}about_steps.json"
-  zrbfca_assemble_about_steps "${z_about_steps_file}" "${ZRBFD0_MIRROR_PREFIX}about_"
+  rbfca_assemble_about_steps "${z_about_steps_file}" "${ZRBFD0_MIRROR_PREFIX}about_"
 
   # Step 0: in-pool reliquary preflight (defense-in-depth)
   local -r z_preflight_step_file="${ZRBFD0_MIRROR_PREFIX}preflight_step.json"
-  zrbfca_assemble_preflight_step "${z_preflight_step_file}" "${ZRBFD0_MIRROR_PREFIX}"
+  rbfca_assemble_preflight_step "${z_preflight_step_file}" "${ZRBFD0_MIRROR_PREFIX}"
 
   # Combine: preflight step + mirror step + about steps
   local -r z_combined_steps="${ZRBFD0_MIRROR_PREFIX}combined_steps.json"
@@ -184,7 +184,7 @@ zrbfdm_mirror_submit() {
     > "${z_combined_steps}" || buc_die_now "Failed to combine preflight, mirror, and about steps"
 
   # Git metadata (shared temp files, idempotent)
-  zrbfcb_ensure_git_metadata
+  rbfcb_ensure_git_metadata
   local z_git_commit=""
   z_git_commit=$(<"${ZRBFC0_GIT_COMMIT_FILE}") || buc_die_now "Failed to read: ${ZRBFC0_GIT_COMMIT_FILE}"
   local z_git_branch=""
@@ -302,7 +302,7 @@ zrbfdm_mirror_submit() {
   buc_info "Mirror build submitted: ${z_build_id}"
   buc_link "Open build in Cloud Console: " "${z_console_url}" "${z_console_url}"
 
-  zrbfcb_wait_build_completion "${ZRBFC0_BUILD_POLL_CEILING_MIRROR}" "Mirror"
+  rbfcb_wait_build_completion "${ZRBFC0_BUILD_POLL_CEILING_MIRROR}" "Mirror"
 }
 
 # eof

@@ -26,7 +26,7 @@ set -euo pipefail
 ######################################################################
 # Step Assembly (zrbfca_*)
 
-# Internal: Resolve tool image references from a named reliquary-kind (conclave)
+# Resolve tool image references from a named reliquary-kind (conclave)
 # Lode touchmark. Sets module-level z_rbfc_tool_* mutable kindle state for
 # downstream step assembly. Idempotent — safe to call multiple times.
 #
@@ -36,8 +36,12 @@ set -euo pipefail
 #
 # Args: touchmark — a reliquary Lode touchmark (already validated non-empty by
 #       the caller, which supplies the caller-specific empty-reject message).
-zrbfca_resolve_tool_images_from() {
+rbfca_resolve_tool_images_from() {
   zrbfc0_sentinel
+
+  buc_doc_brief "Resolve the tool image refs from one reliquary touchmark"
+  buc_doc_param "touchmark" "Reliquary Lode touchmark"
+  buc_doc_shown || return 0
 
   local -r z_reliquary="${1:?Reliquary touchmark required}"
 
@@ -52,10 +56,13 @@ zrbfca_resolve_tool_images_from() {
   buc_log_args "Tool images resolved from reliquary Lode: ${RBGL_LODES_ROOT}/${z_reliquary}"
 }
 
-# Internal: Resolve tool images from the loaded vessel's RBRV_RELIQUARY (the
+# Resolve tool images from the loaded vessel's RBRV_RELIQUARY (the
 # made side and bole). Must be called after vessel load.
-zrbfca_resolve_tool_images() {
+rbfca_resolve_tool_images() {
   zrbfc0_sentinel
+
+  buc_doc_brief "Resolve the tool image refs from the loaded vessel's reliquary"
+  buc_doc_shown || return 0
 
   local -r z_reliquary="${RBRV_RELIQUARY:-}"
   if test -z "${z_reliquary}"; then
@@ -66,27 +73,32 @@ zrbfca_resolve_tool_images() {
     buc_die_now "RBRV_RELIQUARY is vacant — ${RBCG_LODE_CONCLAVE_BASE}, then ${RBCG_DIRECTOR_YOKE_BASE}"
   fi
 
-  zrbfca_resolve_tool_images_from "${z_reliquary}"
+  rbfca_resolve_tool_images_from "${z_reliquary}"
 }
 
-# Internal: assemble about step scripts into JSON array file
+# Assemble about step scripts into JSON array file
 # Args: output_file temp_prefix
 # Reads ZRBFC0_RBGJA_STEPS_DIR and z_rbfc_tool_* image refs from module state
-zrbfca_assemble_about_steps() {
+rbfca_assemble_about_steps() {
   zrbfc0_sentinel
+
+  buc_doc_brief "Assemble the about step scripts into a JSON array file"
+  buc_doc_param "output_file" "File the steps JSON array is written to"
+  buc_doc_param "temp_prefix" "Prefix for the working files the assembly writes"
+  buc_doc_shown || return 0
 
   local -r z_output_file="${1:-}"
   local -r z_temp_prefix="${2:-}"
-  test -n "${z_output_file}" || buc_die_now "zrbfca_assemble_about_steps: output_file required"
-  test -n "${z_temp_prefix}" || buc_die_now "zrbfca_assemble_about_steps: temp_prefix required"
+  test -n "${z_output_file}" || buc_die_now "rbfca_assemble_about_steps: output_file required"
+  test -n "${z_temp_prefix}" || buc_die_now "rbfca_assemble_about_steps: temp_prefix required"
 
   # Every tool ref this assembly bakes must be resolved: an empty one would
   # hand a step no image.
   local -r z_about_unresolved="tool image ref stands empty — resolve the reliquary's tool images before assembling about steps"
-  test -n "${z_rbfc_tool_gcloud}"   || buc_die_now "zrbfca_assemble_about_steps: the gcloud ${z_about_unresolved}"
-  test -n "${z_rbfc_tool_docker}"   || buc_die_now "zrbfca_assemble_about_steps: the docker ${z_about_unresolved}"
-  test -n "${z_rbfc_tool_syft}"     || buc_die_now "zrbfca_assemble_about_steps: the syft ${z_about_unresolved}"
-  test -n "${z_rbfc_tool_buildkit}" || buc_die_now "zrbfca_assemble_about_steps: the buildkit ${z_about_unresolved}"
+  test -n "${z_rbfc_tool_gcloud}"   || buc_die_now "rbfca_assemble_about_steps: the gcloud ${z_about_unresolved}"
+  test -n "${z_rbfc_tool_docker}"   || buc_die_now "rbfca_assemble_about_steps: the docker ${z_about_unresolved}"
+  test -n "${z_rbfc_tool_syft}"     || buc_die_now "rbfca_assemble_about_steps: the syft ${z_about_unresolved}"
+  test -n "${z_rbfc_tool_buildkit}" || buc_die_now "rbfca_assemble_about_steps: the buildkit ${z_about_unresolved}"
 
   # Step definitions: script|builder|entrypoint|id
   # Delimiter is | because image refs contain colons (sha256 digests)
@@ -125,7 +137,7 @@ zrbfca_assemble_about_steps() {
     test -f "${z_ascript_path}" || buc_die_now "About step script not found: ${z_ascript_path}"
 
     buc_log_args "Reading script body for ${z_aid} (skip shebang)"
-    zrbfcb_write_script_body "${z_ascript_path}" "${z_abody_file}" \
+    rbfcb_write_script_body "${z_ascript_path}" "${z_abody_file}" \
       || buc_die_now "Failed to read about step script: ${z_ascript_path}"
     z_abody=$(<"${z_abody_file}") || buc_die_now "Failed to read: ${z_abody_file}"
     test -n "${z_abody}" || buc_die_now "Empty about script body: ${z_ascript_path}"
@@ -156,16 +168,21 @@ zrbfca_assemble_about_steps() {
   done
 }
 
-# Internal: assemble vouch step scripts into JSON array file
+# Assemble vouch step scripts into JSON array file
 # Args: output_file temp_prefix
 # Reads ZRBFC0_RBGJV_STEPS_DIR and z_rbfc_tool_* image refs from module state
-zrbfca_assemble_vouch_steps() {
+rbfca_assemble_vouch_steps() {
   zrbfc0_sentinel
+
+  buc_doc_brief "Assemble the verification step scripts into a JSON array file"
+  buc_doc_param "output_file" "File the steps JSON array is written to"
+  buc_doc_param "temp_prefix" "Prefix for the working files the assembly writes"
+  buc_doc_shown || return 0
 
   local -r z_output_file="${1:-}"
   local -r z_temp_prefix="${2:-}"
-  test -n "${z_output_file}" || buc_die_now "zrbfca_assemble_vouch_steps: output_file required"
-  test -n "${z_temp_prefix}" || buc_die_now "zrbfca_assemble_vouch_steps: temp_prefix required"
+  test -n "${z_output_file}" || buc_die_now "rbfca_assemble_vouch_steps: output_file required"
+  test -n "${z_temp_prefix}" || buc_die_now "rbfca_assemble_vouch_steps: temp_prefix required"
 
   # Step definitions: script|builder|entrypoint|id
   # Delimiter is | because image refs contain colons (sha256 digests)
@@ -202,9 +219,9 @@ zrbfca_assemble_vouch_steps() {
     test -f "${z_vscript_path}" || buc_die_now "Vouch step script not found: ${z_vscript_path}"
 
     buc_log_args "Reading script body for ${z_vid} (skip shebang)"
-    zrbfcb_write_script_body "${z_vscript_path}" "${z_vbody_file}" \
+    rbfcb_write_script_body "${z_vscript_path}" "${z_vbody_file}" \
       || buc_die_now "Failed to read vouch step script: ${z_vscript_path}"
-    zrbfcb_expand_includes "${z_vbody_file}" "${ZRBFC0_RBGJS_SNIPPETS_DIR}" \
+    rbfcb_expand_includes "${z_vbody_file}" "${ZRBFC0_RBGJS_SNIPPETS_DIR}" \
       || buc_die_now "Failed to expand snippet includes in vouch step: ${z_vscript_path}"
     z_vbody=$(<"${z_vbody_file}") || buc_die_now "Failed to read: ${z_vbody_file}"
     test -n "${z_vbody}" || buc_die_now "Empty vouch script body: ${z_vscript_path}"
@@ -234,19 +251,24 @@ zrbfca_assemble_vouch_steps() {
   done
 }
 
-# Internal: assemble single-step preflight JSON array file
+# Assemble single-step preflight JSON array file
 # Args: output_file temp_prefix
 # Reads ZRBFC0_RBGJR_STEPS_DIR and z_rbfc_tool_alpine from module state.
 # Single step prepends to every ordain-path Cloud Build job (conjure, annex,
 # graft) as defense-in-depth: validates reliquary GAR-presence from
 # the worker pool's vantage before expensive work runs.
-zrbfca_assemble_preflight_step() {
+rbfca_assemble_preflight_step() {
   zrbfc0_sentinel
+
+  buc_doc_brief "Assemble the single reliquary preflight step into a JSON array file"
+  buc_doc_param "output_file" "File the steps JSON array is written to"
+  buc_doc_param "temp_prefix" "Prefix for the working files the assembly writes"
+  buc_doc_shown || return 0
 
   local -r z_output_file="${1:-}"
   local -r z_temp_prefix="${2:-}"
-  test -n "${z_output_file}" || buc_die_now "zrbfca_assemble_preflight_step: output_file required"
-  test -n "${z_temp_prefix}" || buc_die_now "zrbfca_assemble_preflight_step: temp_prefix required"
+  test -n "${z_output_file}" || buc_die_now "rbfca_assemble_preflight_step: output_file required"
+  test -n "${z_temp_prefix}" || buc_die_now "rbfca_assemble_preflight_step: temp_prefix required"
 
   local -r z_pscript_path="${ZRBFC0_RBGJR_STEPS_DIR}/rbgjr01-reliquary-preflight.sh"
   local -r z_pbody_file="${z_temp_prefix}preflight_body.txt"
@@ -256,7 +278,7 @@ zrbfca_assemble_preflight_step() {
   test -f "${z_pscript_path}" || buc_die_now "Preflight step script not found: ${z_pscript_path}"
 
   buc_log_args "Reading preflight step script (skip shebang)"
-  zrbfcb_write_script_body "${z_pscript_path}" "${z_pbody_file}" \
+  rbfcb_write_script_body "${z_pscript_path}" "${z_pbody_file}" \
     || buc_die_now "Failed to read preflight step script: ${z_pscript_path}"
   local z_pbody=""
   z_pbody=$(<"${z_pbody_file}") || buc_die_now "Failed to read: ${z_pbody_file}"

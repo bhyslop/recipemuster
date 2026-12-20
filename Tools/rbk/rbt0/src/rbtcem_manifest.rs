@@ -283,7 +283,11 @@ pub fn rbtcem_required_colophons(fixture: &str) -> Option<&'static [&'static str
             RBTGEC_CRUCIBLE_QUENCH,
             RBTGEC_CRUCIBLE_ACTIVE,
         ]),
+        // hallmark-lifecycle, batch-vouch and dogfight each capture busybox's base
+        // and elect it (ensconce, feoff) ahead of their ordain.
         RBTCEM_FIXTURE_HALLMARK_LIFECYCLE => Some(&[
+            RBTGEC_ENSCONCE_BOLE,
+            RBTGEC_FEOFF_BOLE,
             RBTGEC_ORDAIN_HALLMARK,
             RBTGEC_ABJURE_HALLMARK,
             RBTGEC_REKON_HALLMARK,
@@ -347,6 +351,8 @@ pub fn rbtcem_required_colophons(fixture: &str) -> Option<&'static [&'static str
             RBTGEC_REHEARSE_POLITY,
         ]),
         RBTCEM_FIXTURE_BATCH_VOUCH => Some(&[
+            RBTGEC_ENSCONCE_BOLE,
+            RBTGEC_FEOFF_BOLE,
             RBTGEC_ORDAIN_HALLMARK,
             RBTGEC_ABJURE_HALLMARK,
             RBTGEC_JETTISON_HALLMARK_IMAGE,
@@ -431,9 +437,12 @@ pub fn rbtcem_required_colophons(fixture: &str) -> Option<&'static [&'static str
         }
         // kludge-origin drives the local build door alone, once per case.
         RBTCEM_FIXTURE_KLUDGE_ORIGIN => Some(&[RBTGEC_KLUDGE_VESSEL]),
-        // dogfight ordains/summons/abjures a single conjure-mode hallmark; the
-        // bare container-runtime run is shelled directly, not via a colophon.
+        // dogfight captures and elects busybox's base, then ordains/summons/
+        // abjures a single conjure-mode hallmark; the bare container-runtime run
+        // is shelled directly, not via a colophon.
         RBTCEM_FIXTURE_DOGFIGHT => Some(&[
+            RBTGEC_ENSCONCE_BOLE,
+            RBTGEC_FEOFF_BOLE,
             RBTGEC_ORDAIN_HALLMARK,
             RBTGEC_SUMMON_HALLMARK,
             RBTGEC_ABJURE_HALLMARK,

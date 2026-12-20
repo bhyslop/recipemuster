@@ -84,6 +84,7 @@ zrbfk_furnish() {
   zrbge_kindle
   zrbau_kindle
   zrbfh_kindle
+  zrbfc0_kindle
   zrbfk_kindle
 
   zbuz_kindle

@@ -116,7 +116,7 @@ zrbfdb_stitch_build_json() {
   buc_log_args "Stitching builds.create JSON to ${z_output_path}"
 
   # Preconditions: vessel loaded and git state captured
-  test -s "${ZRBFC0_VESSEL_SIGIL_FILE}" || buc_die_now "Vessel not loaded — call zrbfcv_load_vessel first"
+  test -s "${ZRBFC0_VESSEL_SIGIL_FILE}" || buc_die_now "Vessel not loaded — call rbfcv_load_vessel first"
   test -s "${ZRBFC0_GIT_INFO_FILE}"     || buc_die_now "Git info not captured — ensure git metadata is captured before stitch"
 
   buc_log_args 'Read vessel state for substitutions'
@@ -301,7 +301,7 @@ zrbfdb_stitch_build_json() {
     test -f "${z_script_path}" || buc_die_now "Step script not found: ${z_script_path}"
 
     buc_log_args "Reading script body for ${z_id} (skip shebang, comments pass through)"
-    zrbfcb_write_script_body "${z_script_path}" "${z_body_file}" || buc_die_now "Failed to read step script: ${z_script_path}"
+    rbfcb_write_script_body "${z_script_path}" "${z_body_file}" || buc_die_now "Failed to read step script: ${z_script_path}"
     z_body=$(<"${z_body_file}") || buc_die_now "Failed to read: ${z_body_file}"
     test -n "${z_body}" || buc_die_now "Empty script body: ${z_script_path}"
 
@@ -339,7 +339,7 @@ zrbfdb_stitch_build_json() {
 
   buc_log_args "Assembling about steps for combined conjure"
   local -r z_about_steps_file="${ZRBFD0_STITCH_PREFIX}about_steps.json"
-  zrbfca_assemble_about_steps "${z_about_steps_file}" "${ZRBFD0_STITCH_PREFIX}about_"
+  rbfca_assemble_about_steps "${z_about_steps_file}" "${ZRBFD0_STITCH_PREFIX}about_"
 
   # About steps run in vessel dir so .hallmark from rbgjb01 is accessible
   buc_log_args "Adding dir field to about steps for vessel directory ${z_sigil}"
@@ -400,7 +400,7 @@ zrbfdb_stitch_build_json() {
 
   # Step 0: in-pool reliquary preflight (defense-in-depth)
   local -r z_preflight_step_file="${ZRBFD0_STITCH_PREFIX}preflight_step.json"
-  zrbfca_assemble_preflight_step "${z_preflight_step_file}" "${ZRBFD0_STITCH_PREFIX}"
+  rbfca_assemble_preflight_step "${z_preflight_step_file}" "${ZRBFD0_STITCH_PREFIX}"
 
   # Combine: [preflight] + [extract-context] + image steps + about steps
   local -r z_all_steps_file="${ZRBFD0_STITCH_PREFIX}all_steps.json"
@@ -641,7 +641,7 @@ rbfdb_build() {
   bug_require_clean_tree_creed "${RBCC_creed_clean_build}"
 
   # Load and validate vessel
-  zrbfcv_load_vessel "${z_vessel_dir}"
+  rbfcv_load_vessel "${z_vessel_dir}"
 
   buc_log_args "Verify vessel has conjuring configuration"
   test -n "${RBRV_CONJURE_DOCKERFILE:-}" || buc_die_now "Vessel '${RBRV_SIGIL}' is not configured for conjuring (no RBRV_CONJURE_DOCKERFILE)"
@@ -657,7 +657,7 @@ rbfdb_build() {
   buc_info "Building vessel image: ${RBRV_SIGIL}"
 
   # Resolve tool images from reliquary (required for step image references)
-  zrbfca_resolve_tool_images
+  rbfca_resolve_tool_images
 
   # Authenticate as Director
   buc_step "Authenticating as Director"
@@ -673,7 +673,7 @@ rbfdb_build() {
 
   # Capture git metadata (stitch needs ZRBFC0_GIT_INFO_FILE)
   buc_step "Capturing git metadata"
-  zrbfcb_ensure_git_metadata
+  rbfcb_ensure_git_metadata
   local z_git_commit=""
   z_git_commit=$(<"${ZRBFC0_GIT_COMMIT_FILE}") || buc_die_now "Failed to read: ${ZRBFC0_GIT_COMMIT_FILE}"
   local z_git_branch=""
@@ -731,7 +731,7 @@ rbfdb_build() {
   buc_info "Build dispatched: ${z_build_id}"
   buc_link "Open build in Cloud Console: " "${z_console_url}" "${z_console_url}"
 
-  zrbfcb_wait_build_completion "${ZRBFC0_BUILD_POLL_CEILING_CONJURE}" "Conjure"
+  rbfcb_wait_build_completion "${ZRBFC0_BUILD_POLL_CEILING_CONJURE}" "Conjure"
 
   # Consistency assert: verify Cloud Build echoed back the same hallmark we
   # minted. buildStepOutputs is index-aligned with the steps array — a step

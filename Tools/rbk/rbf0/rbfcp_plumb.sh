@@ -76,7 +76,7 @@ zrbfcp_plumb_core() {
 
   # Load vessel config (sets RBRV_VESSEL_MODE, RBRV_ANNEX_IMAGE, etc.)
   local -r z_vessel_dir="${RBRR_VESSEL_DIR}/${z_vessel}"
-  zrbfcv_load_vessel "${z_vessel_dir}"
+  rbfcv_load_vessel "${z_vessel_dir}"
 
   local -r z_extract="${ZRBFC0_PLUMB_PREFIX}"
   mkdir -p "${z_extract}" || buc_die_now "Failed to create extraction directory"
@@ -91,7 +91,7 @@ zrbfcp_plumb_core() {
   local z_about_code
   z_about_code=$(<"${ZRBFC0_PLUMB_PREFIX}_about_head_code.txt") || buc_die_now "Failed to read: ${ZRBFC0_PLUMB_PREFIX}_about_head_code.txt"
   if test "${z_about_code}" = "200"; then
-    zrbfcg_gar_extract_artifact "${zSECRET_token}" "${z_about_pkg}" "${z_hallmark}" "${z_about_dir}"
+    rbfcg_gar_extract_artifact "${zSECRET_token}" "${z_about_pkg}" "${z_hallmark}" "${z_about_dir}"
     z_has_about=true
     # Non-fatal by grant: the ark may hold no files, and the plumb display shows what it finds
     cp "${z_about_dir}"/* "${z_extract}/" 2>"${ZRBFC0_PLUMB_PREFIX}_about_cp_stderr.txt" \
@@ -102,7 +102,7 @@ zrbfcp_plumb_core() {
   buc_step "Fetching vouch ark from GAR"
   local -r z_vouch_dir="${ZRBFC0_PLUMB_PREFIX}_vouch"
   if test "${z_vouch_code}" = "200"; then
-    zrbfcg_gar_extract_artifact "${zSECRET_token}" "${z_vouch_pkg}" "${z_hallmark}" "${z_vouch_dir}"
+    rbfcg_gar_extract_artifact "${zSECRET_token}" "${z_vouch_pkg}" "${z_hallmark}" "${z_vouch_dir}"
     z_has_vouch=true
     # Non-fatal by grant: the ark may hold no files, and the plumb display shows what it finds
     cp "${z_vouch_dir}"/* "${z_extract}/" 2>"${ZRBFC0_PLUMB_PREFIX}_vouch_cp_stderr.txt" \

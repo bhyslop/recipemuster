@@ -42,13 +42,13 @@ rbfdo_ordain() {
   buc_doc_shown || return 0
 
   # Resolve vessel argument (sigil or path)
-  zrbfcv_resolve_vessel "${BUZ_FOLIO:-}"
+  rbfcv_resolve_vessel "${BUZ_FOLIO:-}"
   local z_vessel_dir
   z_vessel_dir=$(<"${ZRBFC0_VESSEL_RESOLVED_DIR_FILE}") || buc_die_now "Failed to read: ${ZRBFC0_VESSEL_RESOLVED_DIR_FILE}"
   test -n "${z_vessel_dir}" || buc_die_now "Empty resolved vessel path"
 
   # Peek at vessel mode without sourcing (sourcing makes vars readonly,
-  # and the downstream function will source again via zrbfcv_load_vessel)
+  # and the downstream function will source again via rbfcv_load_vessel)
   local -r z_rbrv_file="${z_vessel_dir}/${RBCC_rbrv_file}"
   local z_mode=""
   local z_mode_line=""
@@ -83,7 +83,7 @@ rbfdo_ordain() {
       rbfvv_vouch "${z_vessel_dir}" "${z_hallmark}"
       ;;
     rbnve_graft)
-      zrbfvm_graft_metadata_submit "${z_vessel_dir}" "${z_hallmark}"
+      rbfvm_graft_metadata_submit "${z_vessel_dir}" "${z_hallmark}"
       ;;
     rbnve_annex)
       buc_info "About produced by combined ${RBCG_VESSEL_MODE_ANNEX_BASE} job — proceeding to ${RBCG_ARK_VOUCH_BASE}"

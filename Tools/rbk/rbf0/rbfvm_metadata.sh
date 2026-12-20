@@ -18,7 +18,7 @@
 # Author: Brad Hyslop <bhyslop@scaleinvariant.org>
 #
 # Recipe Bottle Foundry Verify - graft metadata body (guard-free cluster,
-# sourced by rbfv0_verify): zrbfvm_graft_metadata_submit — the combined
+# sourced by rbfv0_verify): rbfvm_graft_metadata_submit — the combined
 # about+vouch Cloud Build submission graft mode takes, closing the orphan gap
 # a standalone about followed by a standalone vouch would leave. Nothing
 # inside rbfv calls it: its one caller is rbfd's ordain, reaching across the
@@ -29,19 +29,24 @@ set -euo pipefail
 ######################################################################
 # Internal Functions (zrbfvm_*)
 
-# Internal: submit combined about+vouch Cloud Build job for graft mode.
+# Submit combined about+vouch Cloud Build job for graft mode.
 # Eliminates the orphan gap between standalone about and vouch by running
 # both step sets in a single GCB submission.
 # Args: vessel_dir hallmark
-zrbfvm_graft_metadata_submit() {
+rbfvm_graft_metadata_submit() {
   zrbfv0_sentinel
+
+  buc_doc_brief "Submit the one Cloud Build that writes a hallmark's about and verification artifacts together"
+  buc_doc_param "vessel_dir" "Directory holding the vessel's configuration file"
+  buc_doc_param "hallmark" "Hallmark the build writes for"
+  buc_doc_shown || return 0
 
   local -r z_vessel_dir="${1:-}"
   local -r z_hallmark="${2:-}"
-  test -n "${z_vessel_dir}" || buc_die_now "zrbfvm_graft_metadata_submit: vessel_dir required"
+  test -n "${z_vessel_dir}" || buc_die_now "rbfvm_graft_metadata_submit: vessel_dir required"
 
   # Load vessel (follows reload pattern used by rbfva_about/rbfvv_vouch)
-  zrbfcv_load_vessel "${z_vessel_dir}"
+  rbfcv_load_vessel "${z_vessel_dir}"
   test -n "${z_hallmark}" || buc_die_now "Hallmark parameter required"
 
   buc_step "Authenticating as Director"
@@ -77,7 +82,7 @@ zrbfvm_graft_metadata_submit() {
   buc_info "Image artifact confirmed: ${z_hallmark_subtree}/${RBGC_ARK_BASENAME_IMAGE}:${z_hallmark}"
 
   # Git metadata (shared temp files, idempotent)
-  zrbfcb_ensure_git_metadata
+  rbfcb_ensure_git_metadata
   local z_git_commit=""
   z_git_commit=$(<"${ZRBFC0_GIT_COMMIT_FILE}") || buc_die_now "Failed to read: ${ZRBFC0_GIT_COMMIT_FILE}"
   local z_git_branch=""
@@ -99,7 +104,7 @@ zrbfvm_graft_metadata_submit() {
 
   # === Assemble about steps ===
   local -r z_about_steps_file="${ZRBFV0_GRAFT_META_PREFIX}about_steps.json"
-  zrbfca_assemble_about_steps "${z_about_steps_file}" "${ZRBFV0_GRAFT_META_PREFIX}about_"
+  rbfca_assemble_about_steps "${z_about_steps_file}" "${ZRBFV0_GRAFT_META_PREFIX}about_"
 
   # === Resolve base image provenance (for vouch summary) ===
   # ANCHOR carries a locator (package-path:tag); cloud prefix applied at use-site.
@@ -145,11 +150,11 @@ zrbfvm_graft_metadata_submit() {
 
   # === Assemble vouch steps ===
   local -r z_vouch_steps_file="${ZRBFV0_GRAFT_META_PREFIX}vouch_steps.json"
-  zrbfca_assemble_vouch_steps "${z_vouch_steps_file}" "${ZRBFV0_GRAFT_META_PREFIX}vouch_"
+  rbfca_assemble_vouch_steps "${z_vouch_steps_file}" "${ZRBFV0_GRAFT_META_PREFIX}vouch_"
 
   # === Step 0: in-pool reliquary preflight (defense-in-depth) ===
   local -r z_preflight_step_file="${ZRBFV0_GRAFT_META_PREFIX}preflight_step.json"
-  zrbfca_assemble_preflight_step "${z_preflight_step_file}" "${ZRBFV0_GRAFT_META_PREFIX}"
+  rbfca_assemble_preflight_step "${z_preflight_step_file}" "${ZRBFV0_GRAFT_META_PREFIX}"
 
   # === Combine: preflight + about steps + vouch steps ===
   local -r z_combined_steps="${ZRBFV0_GRAFT_META_PREFIX}combined_steps.json"
@@ -265,7 +270,7 @@ zrbfvm_graft_metadata_submit() {
   buc_info "Combined about+vouch build submitted: ${z_build_id}"
   buc_link "Open build in Cloud Console: " "${z_console_url}" "${z_console_url}"
 
-  zrbfcb_wait_build_completion "${ZRBFC0_BUILD_POLL_CEILING_ABOUT_VOUCH}" "About+Vouch"
+  rbfcb_wait_build_completion "${ZRBFC0_BUILD_POLL_CEILING_ABOUT_VOUCH}" "About+Vouch"
 
   buc_success "About+Vouch complete: ${z_hallmark}"
   buc_info "About artifact: ${RBGL_HALLMARKS_ROOT}/${z_hallmark}/${RBGC_ARK_BASENAME_ABOUT}:${z_hallmark}"
