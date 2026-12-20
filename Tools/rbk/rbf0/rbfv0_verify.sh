@@ -23,7 +23,7 @@
 # rbfvb_ batch vouch). The readonly ZRBFV0_* constants the kindle sets are read
 # globally by the clusters. Two entries source this file — rbfv0_cli, and
 # rbfd0_director for the cross-module calls ordain makes into rbfvv_vouch and
-# zrbfvm_graft_metadata_submit — so the guard stands here and nowhere else in
+# rbfvm_graft_metadata_submit — so the guard stands here and nowhere else in
 # the family, and no cluster needs one.
 
 set -euo pipefail

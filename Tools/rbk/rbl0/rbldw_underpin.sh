@@ -61,7 +61,7 @@ source "${BASH_SOURCE[0]%/*}/../rbc0/rbcg_breviary.sh" || buc_die_now "Failed to
 # builder. wsl is vessel-less — it carries no RBRV_RELIQUARY — but resolves the pinned
 # cohort from the repo-elected RBRR_SUBSTRATE_RELIQUARY, so every builder is a content-
 # pinned reliquary member, zero unpinned aspects (RBr_p7c), same as bole. The caller
-# resolves the tools (zrbfca_resolve_tool_images_from) before this runs. The heavy
+# resolves the tools (rbfca_resolve_tool_images_from) before this runs. The heavy
 # capture poll ceiling gives headroom for the in-step apt-get(gnupg) + keyserver fetch
 # + gcrane append.
 # Args: token url stamp
@@ -166,7 +166,7 @@ rbldw_underpin() {
   local -r z_substrate_reliquary="${RBRR_SUBSTRATE_RELIQUARY:-}"
   test -n "${z_substrate_reliquary}" \
     || buc_reject "${RBCG_UNSEISED_DENTIL}" "RBRR_SUBSTRATE_RELIQUARY is unseised — capture a reliquary conclave and seise it (rbw-rrs) before an underpin substrate capture"
-  zrbfca_resolve_tool_images_from "${z_substrate_reliquary}"
+  rbfca_resolve_tool_images_from "${z_substrate_reliquary}"
 
   buc_step "Authenticating as Director"
   local zSECRET_token=""

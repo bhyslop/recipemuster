@@ -160,11 +160,11 @@ rbldb_ensconce() {
   bug_require_clean_tree_creed "${RBCC_creed_clean_capture}"
 
   # Resolve vessel argument (sigil or path) and load.
-  zrbfcv_resolve_vessel "${BUZ_FOLIO:-}"
+  rbfcv_resolve_vessel "${BUZ_FOLIO:-}"
   local z_vessel_dir
   z_vessel_dir=$(<"${ZRBFC0_VESSEL_RESOLVED_DIR_FILE}") || buc_die_now "Failed to read: ${ZRBFC0_VESSEL_RESOLVED_DIR_FILE}"
   test -n "${z_vessel_dir}" || buc_die_now "Empty resolved vessel path"
-  zrbfcv_load_vessel "${z_vessel_dir}"
+  rbfcv_load_vessel "${z_vessel_dir}"
 
   # Resolve the single base ORIGIN. Base-kind ensconce captures one base per
   # Lode per invocation; multi-base vessels are dispatched per base. Every real
@@ -201,7 +201,7 @@ rbldb_ensconce() {
   # both steps ride the pinned reliquary gcrane (z_rbfc_tool_gcrane) (RBr_p7c). The
   # vessel supplies RBRV_RELIQUARY; gcrane auths GAR ambiently whether pulled from
   # gcr.io or our AR.
-  zrbfca_resolve_tool_images
+  rbfca_resolve_tool_images
 
   buc_step "Authenticating as Director"
   local zSECRET_token=""

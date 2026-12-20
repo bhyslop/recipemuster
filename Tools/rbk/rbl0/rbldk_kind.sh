@@ -54,7 +54,7 @@ ZRBLDK_SOURCED=1
 #
 # _capture shape: stdout once or return 1; the caller guards with || buc_die_now.
 # Args: <touchmark>
-zrbldk_decode_touchmark_kind_capture() {
+rbldk_decode_touchmark_kind_capture() {
   zrbfc0_sentinel
 
   local -r z_touchmark="${1:-}"

@@ -51,11 +51,11 @@ rbfva_about() {
   buc_doc_shown || return 0
 
   # Resolve vessel argument (sigil or path) and load
-  zrbfcv_resolve_vessel "${1:-}"
+  rbfcv_resolve_vessel "${1:-}"
   local z_vessel_dir
   z_vessel_dir=$(<"${ZRBFC0_VESSEL_RESOLVED_DIR_FILE}") || buc_die_now "Failed to read: ${ZRBFC0_VESSEL_RESOLVED_DIR_FILE}"
   test -n "${z_vessel_dir}" || buc_die_now "Empty resolved vessel path"
-  zrbfcv_load_vessel "${z_vessel_dir}"
+  rbfcv_load_vessel "${z_vessel_dir}"
   test -n "${z_hallmark}" || buc_die_now "Hallmark parameter required"
 
   buc_step "Authenticating as Director"
@@ -178,7 +178,7 @@ zrbfva_about_submit() {
   esac
 
   # Git metadata (shared temp files, idempotent)
-  zrbfcb_ensure_git_metadata
+  rbfcb_ensure_git_metadata
   local z_git_commit=""
   z_git_commit=$(<"${ZRBFC0_GIT_COMMIT_FILE}") || buc_die_now "Failed to read: ${ZRBFC0_GIT_COMMIT_FILE}"
   local z_git_branch=""
@@ -188,7 +188,7 @@ zrbfva_about_submit() {
 
   # Assemble about steps via shared helper
   local -r z_about_steps_accumulator="${ZRBFV0_ABOUT_PREFIX}steps.json"
-  zrbfca_assemble_about_steps "${z_about_steps_accumulator}" "${ZRBFV0_ABOUT_PREFIX}"
+  rbfca_assemble_about_steps "${z_about_steps_accumulator}" "${ZRBFV0_ABOUT_PREFIX}"
 
   buc_log_args "Composing about Build resource JSON"
   local -r z_about_build_file="${ZRBFV0_ABOUT_PREFIX}build.json"
@@ -260,7 +260,7 @@ zrbfva_about_submit() {
   buc_info "About build submitted: ${z_build_id}"
   buc_link "Open build in Cloud Console: " "${z_console_url}" "${z_console_url}"
 
-  zrbfcb_wait_build_completion "${ZRBFC0_BUILD_POLL_CEILING_ABOUT}" "About"
+  rbfcb_wait_build_completion "${ZRBFC0_BUILD_POLL_CEILING_ABOUT}" "About"
 }
 
 # eof

@@ -52,7 +52,7 @@ rbflf_feoff() {
   # Resolve the vessel directory (sigil or path). feoff rewrites the rbrv.env
   # text directly — like the election it replaces, it never loads the vessel
   # (loading makes RBRV_* readonly, and feoff only touches one ANCHOR line).
-  zrbfcv_resolve_vessel "${z_vessel}"
+  rbfcv_resolve_vessel "${z_vessel}"
   local z_vessel_dir
   z_vessel_dir=$(<"${ZRBFC0_VESSEL_RESOLVED_DIR_FILE}") || buc_die_now "Failed to read: ${ZRBFC0_VESSEL_RESOLVED_DIR_FILE}"
   test -n "${z_vessel_dir}" || buc_die_now "Empty resolved vessel path"
@@ -80,7 +80,7 @@ rbflf_feoff() {
   # no separate kind-brand fact.
   local z_kind=""
   local z_kind_status=0
-  z_kind=$(zrbldk_decode_touchmark_kind_capture "${z_touchmark}") || z_kind_status=$?
+  z_kind=$(rbldk_decode_touchmark_kind_capture "${z_touchmark}") || z_kind_status=$?
   test "${z_kind_status}" -eq 0 \
     || buc_reject "${RBCG_CHAIN_DENTIL}" "Touchmark '${z_touchmark}' has no recognizable Lode kind prefix"
   test "${z_kind}" = "${RBGC_LODE_KIND_BOLE}" \

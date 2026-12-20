@@ -44,7 +44,7 @@ rbfln_tally() {
 
   buc_step "Enumerating hallmarks under ${RBGL_HALLMARKS_ROOT}/"
   local z_list_out
-  z_list_out=$(zrbfcg_list_packages_capture "${zSECRET_token}" "${RBGL_HALLMARKS_ROOT}") \
+  z_list_out=$(rbfcg_list_packages_capture "${zSECRET_token}" "${RBGL_HALLMARKS_ROOT}") \
     || buc_die_now "Failed to enumerate hallmarks under ${RBGL_HALLMARKS_ROOT}/"
 
   if ! test -s "${ZRBFC0_PACKAGE_LIST_FILE}"; then
@@ -171,7 +171,7 @@ rbfln_rekon_hallmark() {
 
   buc_step "Enumerating arks under ${RBGL_HALLMARKS_ROOT}/${z_hallmark}/"
   local z_list_out
-  z_list_out=$(zrbfcg_list_packages_capture "${zSECRET_token}" "${RBGL_HALLMARKS_ROOT}") \
+  z_list_out=$(rbfcg_list_packages_capture "${zSECRET_token}" "${RBGL_HALLMARKS_ROOT}") \
     || buc_die_now "Failed to enumerate hallmarks under ${RBGL_HALLMARKS_ROOT}/"
 
   # Filter the full hallmark enumeration to rows for this hallmark.
@@ -233,7 +233,7 @@ rbfln_audit_hallmarks() {
 
   buc_step "Enumerating hallmarks under ${RBGL_HALLMARKS_ROOT}/"
   local z_list_out
-  z_list_out=$(zrbfcg_list_packages_capture "${zSECRET_token}" "${RBGL_HALLMARKS_ROOT}") \
+  z_list_out=$(rbfcg_list_packages_capture "${zSECRET_token}" "${RBGL_HALLMARKS_ROOT}") \
     || buc_die_now "Failed to enumerate hallmarks under ${RBGL_HALLMARKS_ROOT}/"
 
   if ! test -s "${ZRBFC0_PACKAGE_LIST_FILE}"; then

@@ -59,7 +59,7 @@ rbfly_yoke() {
   # channel's own brand fact that the conjure election reads.
   local z_kind=""
   local z_kind_status=0
-  z_kind=$(zrbldk_decode_touchmark_kind_capture "${z_stamp}") || z_kind_status=$?
+  z_kind=$(rbldk_decode_touchmark_kind_capture "${z_stamp}") || z_kind_status=$?
   test "${z_kind_status}" -eq 0 \
     || buc_reject "${RBCG_CHAIN_DENTIL}" "Touchmark '${z_stamp}' has no recognizable Lode kind prefix"
   test "${z_kind}" = "${RBGC_LODE_KIND_RELIQUARY}" \
