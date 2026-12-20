@@ -363,7 +363,7 @@ fn rbtcgo_ensconce(
 ) -> Result<String, rbtcee_Verdict> {
     let result = rbtcei_invoke_or_fail(
         ctx,
-        "ensconce",
+        crate::rbtgeb_breviary::RBTGEB_LODE_ENSCONCE_BASE,
         vessel_sigil,
         RBTGEC_ENSCONCE_BOLE,
         &[vessel_sigil],
@@ -377,7 +377,8 @@ fn rbtcgo_ensconce(
     // fact), moving it out of current/ where this read looks.
     let touchmark = rbtcei_read_burv_fact(&result, RBTCGO_FACT_LODE_TOUCHMARK).map_err(|e| {
         rbtcee_Verdict::Fail(format!(
-            "read touchmark fact after ensconce {}: {}",
+            "read touchmark fact after {} {}: {}",
+            crate::rbtgeb_breviary::RBTGEB_LODE_ENSCONCE_BASE,
             vessel_sigil,
             e, //
         ))
@@ -405,7 +406,7 @@ fn rbtcgo_feoff(
 ) -> Result<(), rbtcee_Verdict> {
     rbtcei_invoke_or_fail(
         ctx,
-        "feoff",
+        crate::rbtgeb_breviary::RBTGEB_DIRECTOR_FEOFF_BASE,
         vessel_sigil,
         RBTGEC_FEOFF_BOLE,
         &[vessel_sigil],
@@ -437,8 +438,9 @@ pub(crate) fn rbtcgo_elect_bole_anchor(
         dir,
         sigil,
         &format!(
-            "{}-ensconce",
-            label, //
+            "{}-{}",
+            label,
+            crate::rbtgeb_breviary::RBTGEB_LODE_ENSCONCE_BASE, //
         ),
     )?;
 
@@ -450,8 +452,9 @@ pub(crate) fn rbtcgo_elect_bole_anchor(
         dir,
         sigil,
         &format!(
-            "{}-feoff",
-            label, //
+            "{}-{}",
+            label,
+            crate::rbtgeb_breviary::RBTGEB_DIRECTOR_FEOFF_BASE, //
         ),
     )?;
 
@@ -473,12 +476,16 @@ pub(crate) fn rbtcgo_elect_bole_anchor(
         }
         Ok(actual) => {
             return Err(rbtcee_Verdict::Fail(format!(
-                "feoff did not fire: {} {} is '{}', expected '{}' \
-                 (the ensconce->feoff chain did not carry the touchmark to feoff)",
+                "{} did not fire: {} {} is '{}', expected '{}' \
+                 (the {}->{} chain did not carry the touchmark to {})",
+                crate::rbtgeb_breviary::RBTGEB_DIRECTOR_FEOFF_BASE,
                 sigil,
                 RBTCGO_ELECT_ANCHOR_VAR,
                 actual,
-                expected_anchor, //
+                expected_anchor,
+                crate::rbtgeb_breviary::RBTGEB_LODE_ENSCONCE_BASE,
+                crate::rbtgeb_breviary::RBTGEB_DIRECTOR_FEOFF_BASE,
+                crate::rbtgeb_breviary::RBTGEB_DIRECTOR_FEOFF_BASE, //
             )));
         }
         Err(e) => {
@@ -495,8 +502,9 @@ pub(crate) fn rbtcgo_elect_bole_anchor(
         &root,
         &[vessel_dir],
         &format!(
-            "{}: feoff bole {} into {} {}",
+            "{}: {} bole {} into {} {}",
             label,
+            crate::rbtgeb_breviary::RBTGEB_DIRECTOR_FEOFF_BASE,
             touchmark,
             sigil,
             RBTCGO_ELECT_ANCHOR_VAR, //
@@ -682,13 +690,13 @@ fn zrbtcgo_conclave_reliquary_impl(ctx: &mut rbtcei_Context, dir: &Path) -> rbtc
     let root = ctx.rbtcei_project_root().to_path_buf();
     let result = match rbtcei_invoke_or_fail(
         ctx,
-        "conclave",
+        crate::rbtgeb_breviary::RBTGEB_LODE_CONCLAVE_BASE,
         "",
         RBTGEC_CONCLAVE_RELIQUARY,
         &[],
         &[],
         dir,
-        "conclave",
+        crate::rbtgeb_breviary::RBTGEB_LODE_CONCLAVE_BASE,
     ) {
         Ok(r) => r,
         Err(v) => return v,
@@ -717,7 +725,8 @@ fn zrbtcgo_conclave_reliquary_impl(ctx: &mut rbtcei_Context, dir: &Path) -> rbtc
     if let Err(e) = rbtcee_commit_vessels_all(
         &root,
         &format!(
-            "conclave-reliquary: {} touchmark across all vessels",
+            "{}-reliquary: {} touchmark across all vessels",
+            crate::rbtgeb_breviary::RBTGEB_LODE_CONCLAVE_BASE,
             RBTGEC_VERB_YOKE, //
         ),
     ) {
@@ -1074,7 +1083,12 @@ fn zrbtcgo_kludge_ccyolo_impl(ctx: &mut rbtcei_Context, dir: &Path) -> rbtcee_Ve
         &[RBTCGO_VESSEL_DIR_GRAFT],
         &[],
         dir,
-        "anoint-graft-demo",
+        concat!(
+            crate::rbtgeb_breviary::rbtgeb_director_anoint_base!(),
+            "-",
+            crate::rbtgeb_breviary::rbtgeb_ark_graft_base!(),
+            "-demo", //
+        ),
     ) {
         return v;
     }
@@ -1085,8 +1099,9 @@ fn zrbtcgo_kludge_ccyolo_impl(ctx: &mut rbtcei_Context, dir: &Path) -> rbtcee_Ve
         &root,
         &[RBTCGO_VESSEL_DIR_GRAFT],
         &format!(
-            "{}: graft-demo image from ccyolo {}",
+            "{}: {}-demo image from ccyolo {}",
             RBTGEC_VERB_ANOINT,
+            crate::rbtgeb_breviary::RBTGEB_ARK_GRAFT_BASE,
             RBTGEC_VERB_KLUDGE, //
         ),
     ) {
@@ -1120,7 +1135,11 @@ fn zrbtcgo_ordain_conjure_sentry_impl(ctx: &mut rbtcei_Context, dir: &Path) -> r
         dir,
         RBTCGO_VESSEL_DIR_SENTRY_TETHER,
         &[],
-        "ordain-conjure",
+        concat!(
+            crate::rbtgeb_breviary::rbtgeb_ark_ordain_base!(),
+            "-",
+            crate::rbtgeb_breviary::rbtgeb_ark_conjure_base!(), //
+        ),
     ) {
         Ok(facts) => facts,
         Err(v) => return v,
@@ -1142,7 +1161,10 @@ fn zrbtcgo_ordain_conjure_sentry_impl(ctx: &mut rbtcei_Context, dir: &Path) -> r
         &[&wrest_locator],
         &[],
         dir,
-        "wrest-conjure",
+        concat!(
+            "wrest-",
+            crate::rbtgeb_breviary::rbtgeb_ark_conjure_base!(), //
+        ),
     ) {
         return v;
     }
@@ -1153,20 +1175,25 @@ fn zrbtcgo_ordain_conjure_sentry_impl(ctx: &mut rbtcei_Context, dir: &Path) -> r
 
     if let Err(v) = rbtcei_invoke_or_fail(
         ctx,
-        "summon",
+        crate::rbtgeb_breviary::RBTGEB_ARK_SUMMON_BASE,
         &hallmark,
         RBTGEC_SUMMON_HALLMARK,
         &[&hallmark],
         &[],
         dir,
-        "summon-conjure",
+        concat!(
+            crate::rbtgeb_breviary::rbtgeb_ark_summon_base!(),
+            "-",
+            crate::rbtgeb_breviary::rbtgeb_ark_conjure_base!(), //
+        ),
     ) {
         return v;
     }
     for ark_ref in [&image_ref, &about_ref, &vouch_ref] {
         if !rbtcgp_docker_inspect(ark_ref) {
             return rbtcee_Verdict::Fail(format!(
-                "summon: ark not local after pull: {}",
+                "{}: ark not local after pull: {}",
+                crate::rbtgeb_breviary::RBTGEB_ARK_SUMMON_BASE,
                 ark_ref, //
             ));
         }
@@ -1180,7 +1207,11 @@ fn zrbtcgo_ordain_conjure_sentry_impl(ctx: &mut rbtcei_Context, dir: &Path) -> r
         &[&hallmark],
         &[],
         dir,
-        "plumb-full-conjure",
+        concat!(
+            crate::rbtgeb_breviary::rbtgeb_ark_plumb_base!(),
+            "-full-",
+            crate::rbtgeb_breviary::rbtgeb_ark_conjure_base!(), //
+        ),
     ) {
         Ok(r) => r,
         Err(v) => return v,
@@ -1196,13 +1227,17 @@ fn zrbtcgo_ordain_conjure_sentry_impl(ctx: &mut rbtcei_Context, dir: &Path) -> r
 
     let rekon = match rbtcei_invoke_or_fail(
         ctx,
-        "rekon",
+        crate::rbtgeb_breviary::RBTGEB_IMAGE_REKON_BASE,
         &hallmark,
         RBTGEC_REKON_HALLMARK,
         &[&hallmark],
         &[],
         dir,
-        "rekon-conjure",
+        concat!(
+            crate::rbtgeb_breviary::rbtgeb_image_rekon_base!(),
+            "-",
+            crate::rbtgeb_breviary::rbtgeb_ark_conjure_base!(), //
+        ),
     ) {
         Ok(r) => r,
         Err(v) => return v,
@@ -1215,7 +1250,8 @@ fn zrbtcgo_ordain_conjure_sentry_impl(ctx: &mut rbtcei_Context, dir: &Path) -> r
     ] {
         if !rbtcgp_rekon_basename_yes(&rekon.stdout, basename) {
             return rbtcee_Verdict::Fail(format!(
-                "rekon: basename '{}' not marked yes\nstdout:\n{}",
+                "{}: basename '{}' not marked yes\nstdout:\n{}",
+                crate::rbtgeb_breviary::RBTGEB_IMAGE_REKON_BASE,
                 basename,
                 rekon.stdout, //
             ));
@@ -1233,7 +1269,14 @@ fn zrbtcgo_ordain_conjure_sentry_impl(ctx: &mut rbtcei_Context, dir: &Path) -> r
     if let Err(e) = rbtcee_commit_nameplates(
         &root,
         RBTCGO_CONSUMERS_SENTRY_TETHER,
-        "ordain-conjure: sentry-tether hallmark + propagate to consumers",
+        concat!(
+            crate::rbtgeb_breviary::rbtgeb_ark_ordain_base!(),
+            "-",
+            crate::rbtgeb_breviary::rbtgeb_ark_conjure_base!(),
+            ": ",
+            crate::rbtgeb_breviary::rbtgeb_sentry_base!(),
+            "-tether hallmark + propagate to consumers", //
+        ),
     ) {
         return rbtcee_Verdict::Fail(e);
     }
@@ -1258,11 +1301,19 @@ fn zrbtcgo_ordain_conjure_jupyter_impl(ctx: &mut rbtcei_Context, dir: &Path) -> 
         return v;
     }
 
-    let hallmark =
-        match rbtcei_ordain_capture(ctx, dir, RBTCGO_VESSEL_DIR_JUPYTER, &[], "ordain-jupyter") {
-            Ok(h) => h,
-            Err(v) => return v,
-        };
+    let hallmark = match rbtcei_ordain_capture(
+        ctx,
+        dir,
+        RBTCGO_VESSEL_DIR_JUPYTER,
+        &[],
+        concat!(
+            crate::rbtgeb_breviary::rbtgeb_ark_ordain_base!(),
+            "-jupyter", //
+        ),
+    ) {
+        Ok(h) => h,
+        Err(v) => return v,
+    };
 
     for nameplate in RBTCGO_CONSUMERS_JUPYTER_BOTTLE {
         if let Err(v) =
@@ -1275,7 +1326,12 @@ fn zrbtcgo_ordain_conjure_jupyter_impl(ctx: &mut rbtcei_Context, dir: &Path) -> 
     if let Err(e) = rbtcee_commit_nameplates(
         &root,
         RBTCGO_CONSUMERS_JUPYTER_BOTTLE,
-        "conjure-srjcl: jupyter-bottle hallmark + propagate to srjcl",
+        concat!(
+            crate::rbtgeb_breviary::rbtgeb_ark_conjure_base!(),
+            "-srjcl: jupyter-",
+            crate::rbtgeb_breviary::rbtgeb_bottle_base!(),
+            " hallmark + propagate to srjcl", //
+        ),
     ) {
         return rbtcee_Verdict::Fail(e);
     }
@@ -1314,7 +1370,10 @@ fn zrbtcgo_ordain_airgap_chain_impl(ctx: &mut rbtcei_Context, dir: &Path) -> rbt
         dir,
         RBTCGO_VESSEL_DIR_AIRGAP_FORGE,
         &[],
-        "ordain-forge",
+        concat!(
+            crate::rbtgeb_breviary::rbtgeb_ark_ordain_base!(),
+            "-forge", //
+        ),
     ) {
         Ok(h) => h,
         Err(v) => return v,
@@ -1335,7 +1394,8 @@ fn zrbtcgo_ordain_airgap_chain_impl(ctx: &mut rbtcei_Context, dir: &Path) -> rbt
         &airgap_anchor,
     ) {
         return rbtcee_Verdict::Fail(format!(
-            "write airgap-bottle anchor: {}",
+            "write airgap-{} anchor: {}",
+            crate::rbtgeb_breviary::RBTGEB_BOTTLE_BASE,
             e, //
         ));
     }
@@ -1347,7 +1407,12 @@ fn zrbtcgo_ordain_airgap_chain_impl(ctx: &mut rbtcei_Context, dir: &Path) -> rbt
     if let Err(e) = rbtcee_commit_vessels(
         &root,
         &[RBTCGO_VESSEL_DIR_AIRGAP_BOTTLE],
-        "ordain-airgap: write forge-hallmark locator into airgap-bottle base anchor",
+        concat!(
+            crate::rbtgeb_breviary::rbtgeb_ark_ordain_base!(),
+            "-airgap: write forge-hallmark locator into airgap-",
+            crate::rbtgeb_breviary::rbtgeb_bottle_base!(),
+            " base anchor", //
+        ),
     ) {
         return rbtcee_Verdict::Fail(e);
     }
@@ -1357,7 +1422,10 @@ fn zrbtcgo_ordain_airgap_chain_impl(ctx: &mut rbtcei_Context, dir: &Path) -> rbt
         dir,
         RBTCGO_VESSEL_DIR_AIRGAP_BOTTLE,
         &[],
-        "ordain-airgap",
+        concat!(
+            crate::rbtgeb_breviary::rbtgeb_ark_ordain_base!(),
+            "-airgap", //
+        ),
     ) {
         Ok(h) => h,
         Err(v) => return v,
@@ -1378,7 +1446,12 @@ fn zrbtcgo_ordain_airgap_chain_impl(ctx: &mut rbtcei_Context, dir: &Path) -> rbt
     if let Err(e) = rbtcee_commit_nameplates(
         &root,
         RBTCGO_CONSUMERS_AIRGAP_BOTTLE,
-        "ordain-airgap: airgap-bottle hallmark + propagate to moriah",
+        concat!(
+            crate::rbtgeb_breviary::rbtgeb_ark_ordain_base!(),
+            "-airgap: airgap-",
+            crate::rbtgeb_breviary::rbtgeb_bottle_base!(),
+            " hallmark + propagate to moriah", //
+        ),
     ) {
         return rbtcee_Verdict::Fail(e);
     }
@@ -1400,11 +1473,20 @@ fn rbtcgo_ordain_annex_plantuml(dir: &Path) -> rbtcee_Verdict {
 fn zrbtcgo_ordain_annex_plantuml_impl(ctx: &mut rbtcei_Context, dir: &Path) -> rbtcee_Verdict {
     let root = ctx.rbtcei_project_root().to_path_buf();
 
-    let hallmark =
-        match rbtcei_ordain_capture(ctx, dir, RBTCGO_VESSEL_DIR_PLANTUML, &[], "ordain-annex") {
-            Ok(h) => h,
-            Err(v) => return v,
-        };
+    let hallmark = match rbtcei_ordain_capture(
+        ctx,
+        dir,
+        RBTCGO_VESSEL_DIR_PLANTUML,
+        &[],
+        concat!(
+            crate::rbtgeb_breviary::rbtgeb_ark_ordain_base!(),
+            "-",
+            crate::rbtgeb_breviary::rbtgeb_vessel_mode_annex_base!(), //
+        ),
+    ) {
+        Ok(h) => h,
+        Err(v) => return v,
+    };
 
     // Verification tail: wrest, plumb_compact, surgical pouch jettison.
     // Pouch jettison + post-rekon proves selective ark deletion preserves
@@ -1423,7 +1505,10 @@ fn zrbtcgo_ordain_annex_plantuml_impl(ctx: &mut rbtcei_Context, dir: &Path) -> r
         &[&wrest_locator],
         &[],
         dir,
-        "wrest-annex",
+        concat!(
+            "wrest-",
+            crate::rbtgeb_breviary::rbtgeb_vessel_mode_annex_base!(), //
+        ),
     ) {
         return v;
     }
@@ -1436,7 +1521,11 @@ fn zrbtcgo_ordain_annex_plantuml_impl(ctx: &mut rbtcei_Context, dir: &Path) -> r
         &[&hallmark],
         &[],
         dir,
-        "plumb-compact-annex",
+        concat!(
+            crate::rbtgeb_breviary::rbtgeb_ark_plumb_base!(),
+            "-compact-",
+            crate::rbtgeb_breviary::rbtgeb_vessel_mode_annex_base!(), //
+        ),
     ) {
         Ok(r) => r,
         Err(v) => return v,
@@ -1447,9 +1536,18 @@ fn zrbtcgo_ordain_annex_plantuml_impl(ctx: &mut rbtcei_Context, dir: &Path) -> r
             hallmark, //
         ));
     }
-    if !plumb_compact.stdout.contains("HALLMARK PLUMB:") {
+    if !plumb_compact.stdout.contains(concat!(
+        "HALLMARK ",
+        crate::rbtgeb_breviary::rbtgeb_ark_plumb_base_versal!(),
+        ":", //
+    )) {
         return rbtcee_Verdict::Fail(
-            "plumb_compact: expected 'HALLMARK PLUMB:' marker in stdout".to_string(),
+            concat!(
+                "plumb_compact: expected 'HALLMARK ",
+                crate::rbtgeb_breviary::rbtgeb_ark_plumb_base_versal!(),
+                ":' marker in stdout", //
+            )
+            .to_string(),
         );
     }
 
@@ -1466,33 +1564,42 @@ fn zrbtcgo_ordain_annex_plantuml_impl(ctx: &mut rbtcei_Context, dir: &Path) -> r
         &[&jettison_locator],
         &[(RBTCEI_BURE_CONFIRM_KEY, RBTCEI_BURE_CONFIRM_SKIP)],
         dir,
-        "jettison-pouch-annex",
+        concat!(
+            "jettison-pouch-",
+            crate::rbtgeb_breviary::rbtgeb_vessel_mode_annex_base!(), //
+        ),
     ) {
         return v;
     }
 
     let rekon_after = match rbtcei_invoke_or_fail(
         ctx,
-        "rekon",
+        crate::rbtgeb_breviary::RBTGEB_IMAGE_REKON_BASE,
         &hallmark,
         RBTGEC_REKON_HALLMARK,
         &[&hallmark],
         &[],
         dir,
-        "rekon-after-jettison-annex",
+        concat!(
+            crate::rbtgeb_breviary::rbtgeb_image_rekon_base!(),
+            "-after-jettison-",
+            crate::rbtgeb_breviary::rbtgeb_vessel_mode_annex_base!(), //
+        ),
     ) {
         Ok(r) => r,
         Err(v) => return v,
     };
     if rbtcgp_rekon_basename_yes(&rekon_after.stdout, RBTCGP_ARK_BASENAME_POUCH) {
         return rbtcee_Verdict::Fail(format!(
-            "rekon: pouch still present after jettison\nstdout:\n{}",
+            "{}: pouch still present after jettison\nstdout:\n{}",
+            crate::rbtgeb_breviary::RBTGEB_IMAGE_REKON_BASE,
             rekon_after.stdout, //
         ));
     }
     if !rbtcgp_rekon_basename_yes(&rekon_after.stdout, RBTCGP_ARK_BASENAME_IMAGE) {
         return rbtcee_Verdict::Fail(format!(
-            "rekon: image disappeared after pouch jettison (collateral damage)\nstdout:\n{}",
+            "{}: image disappeared after pouch jettison (collateral damage)\nstdout:\n{}",
+            crate::rbtgeb_breviary::RBTGEB_IMAGE_REKON_BASE,
             rekon_after.stdout, //
         ));
     }
@@ -1508,7 +1615,14 @@ fn zrbtcgo_ordain_annex_plantuml_impl(ctx: &mut rbtcei_Context, dir: &Path) -> r
     if let Err(e) = rbtcee_commit_nameplates(
         &root,
         RBTCGO_CONSUMERS_PLANTUML_BOTTLE,
-        "ordain-annex: plantuml-bottle hallmark + propagate to pluml",
+        concat!(
+            crate::rbtgeb_breviary::rbtgeb_ark_ordain_base!(),
+            "-",
+            crate::rbtgeb_breviary::rbtgeb_vessel_mode_annex_base!(),
+            ": plantuml-",
+            crate::rbtgeb_breviary::rbtgeb_bottle_base!(),
+            " hallmark + propagate to pluml", //
+        ),
     ) {
         return rbtcee_Verdict::Fail(e);
     }
@@ -1524,10 +1638,17 @@ fn rbtcgo_ordain_graft_demo(dir: &Path) -> rbtcee_Verdict {
         return v;
     }
     let probe = rbtccp_Probe {
-        name: "graft-demo anointed",
+        name: concat!(
+            crate::rbtgeb_breviary::rbtgeb_ark_graft_base!(),
+            "-demo ",
+            crate::rbtgeb_breviary::rbtgeb_director_anoint_past!(), //
+        ),
         check: rbtcgo_probe_graft_anointed,
-        remediation:
-            "rerun rbtcgo_kludge_ccyolo (its anoint chain writes RBRV_GRAFT_IMAGE) before this case",
+        remediation: concat!(
+            "rerun rbtcgo_kludge_ccyolo (its ",
+            crate::rbtgeb_breviary::rbtgeb_director_anoint_base!(),
+            " chain writes RBRV_GRAFT_IMAGE) before this case", //
+        ),
     };
     if let Err(v) = rbtccp_assert(&probe) {
         return v;
@@ -1560,7 +1681,8 @@ fn zrbtcgo_ordain_graft_demo_impl(ctx: &mut rbtcei_Context, dir: &Path) -> rbtce
         Ok(v) => v,
         Err(e) => {
             return rbtcee_Verdict::Fail(format!(
-                "anointed image {} inspect: {}",
+                "{} image {} inspect: {}",
+                crate::rbtgeb_breviary::RBTGEB_DIRECTOR_ANOINT_PAST,
                 graft_image,
                 e, //
             ));
@@ -1568,11 +1690,20 @@ fn zrbtcgo_ordain_graft_demo_impl(ctx: &mut rbtcei_Context, dir: &Path) -> rbtce
     };
     let _ = std::fs::write(dir.join("source-layers.txt"), &source_layers);
 
-    let (hallmark, gar_root, ark_stem) =
-        match rbtcei_ordain_capture_full(ctx, dir, RBTCGO_VESSEL_DIR_GRAFT, &[], "ordain-graft") {
-            Ok(facts) => facts,
-            Err(v) => return v,
-        };
+    let (hallmark, gar_root, ark_stem) = match rbtcei_ordain_capture_full(
+        ctx,
+        dir,
+        RBTCGO_VESSEL_DIR_GRAFT,
+        &[],
+        concat!(
+            crate::rbtgeb_breviary::rbtgeb_ark_ordain_base!(),
+            "-",
+            crate::rbtgeb_breviary::rbtgeb_ark_graft_base!(), //
+        ),
+    ) {
+        Ok(facts) => facts,
+        Err(v) => return v,
+    };
 
     // Verification tail: wrest, layer-DiffID round-trip, abjure. graft-demo
     // is terminal (no consumers), so abjure is safe.
@@ -1589,7 +1720,10 @@ fn zrbtcgo_ordain_graft_demo_impl(ctx: &mut rbtcei_Context, dir: &Path) -> rbtce
         &[&wrest_locator],
         &[],
         dir,
-        "wrest-graft",
+        concat!(
+            "wrest-",
+            crate::rbtgeb_breviary::rbtgeb_ark_graft_base!(), //
+        ),
     ) {
         return v;
     }
@@ -1607,7 +1741,8 @@ fn zrbtcgo_ordain_graft_demo_impl(ctx: &mut rbtcei_Context, dir: &Path) -> rbtce
     let _ = std::fs::write(dir.join("wrested-layers.txt"), &wrested_layers);
     if source_layers != wrested_layers {
         return rbtcee_Verdict::Fail(format!(
-            "graft round-trip layer mismatch:\n  source:  {}\n  wrested: {}",
+            "{} round-trip layer mismatch:\n  source:  {}\n  wrested: {}",
+            crate::rbtgeb_breviary::RBTGEB_ARK_GRAFT_BASE,
             source_layers,
             wrested_layers, //
         ));
@@ -1622,13 +1757,17 @@ fn zrbtcgo_ordain_graft_demo_impl(ctx: &mut rbtcei_Context, dir: &Path) -> rbtce
 
     if let Err(v) = rbtcei_invoke_or_fail(
         ctx,
-        "abjure",
+        crate::rbtgeb_breviary::RBTGEB_ARK_ABJURE_BASE,
         &hallmark,
         RBTGEC_ABJURE_HALLMARK,
         &[&hallmark],
         &[(RBTCEI_BURE_CONFIRM_KEY, RBTCEI_BURE_CONFIRM_SKIP)],
         dir,
-        "abjure-graft",
+        concat!(
+            crate::rbtgeb_breviary::rbtgeb_ark_abjure_base!(),
+            "-",
+            crate::rbtgeb_breviary::rbtgeb_ark_graft_base!(), //
+        ),
     ) {
         return v;
     }
