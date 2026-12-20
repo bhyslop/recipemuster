@@ -2178,7 +2178,10 @@ fn rbtchf_np_bare_absolute_unsurveyed(dir: &Path) -> rbtcee_Verdict {
 
 /// Lapse-advisory fragment asserted on the tick's death. Mirror:
 /// rbfcb_host.sh `zrbfcb_redon_tick` buc_die_now line — same literal.
-const RBTCHF_RT_LAPSE_FRAGMENT: &str = "sederunt lapsed mid-build";
+const RBTCHF_RT_LAPSE_FRAGMENT: &str = concat!(
+    crate::rbtgeb_breviary::rbtgeb_sederunt_base!(),
+    " lapsed mid-build", //
+);
 
 fn rbtchf_rt_lapse_advisory(dir: &Path) -> rbtcee_Verdict {
     let root = match std::env::current_dir() {
@@ -2221,7 +2224,7 @@ fn rbtchf_rt_lapse_advisory(dir: &Path) -> rbtcee_Verdict {
          zbuv_kindle\n\
          zburd_kindle\n\
          source \"${{PWD}}/{moorings}/rbrr.env\"\n\
-         RBRR_SECRETS_DIR='{dir_p}/secrets-no-sederunt'\n\
+         RBRR_SECRETS_DIR='{dir_p}/secrets-no-{}'\n\
          mkdir -p \"${{RBRR_SECRETS_DIR}}\"\n\
          source \"${{PWD}}/{moorings}/rbrd.env\"\n\
          zrbrr_kindle\n\
@@ -2241,6 +2244,7 @@ fn rbtchf_rt_lapse_advisory(dir: &Path) -> rbtcee_Verdict {
          z_don_rc=0\n\
          zSECRET_probe=$(rbau_don_capture \"${{RBCC_mantle_director}}\") || z_don_rc=$?\n\
          zrbfcb_redon_tick 'LapseProbe' 'poll 1' \"${{z_don_rc}}\"\n",
+        crate::rbtgeb_breviary::RBTGEB_SEDERUNT_BASE,
         moorings = crate::rbtgec_consts::RBTGEC_MOORINGS_DIR, //
     );
 
@@ -2248,7 +2252,11 @@ fn rbtchf_rt_lapse_advisory(dir: &Path) -> rbtcee_Verdict {
         Ok((code, stdout, stderr)) => {
             if code == 0 {
                 return rbtcee_Verdict::Fail(
-                    "rt-lapse-advisory: expected the tick to die on a lapsed sederunt, got exit 0"
+                    concat!(
+                        "rt-lapse-advisory: expected the tick to die on a lapsed ",
+                        crate::rbtgeb_breviary::rbtgeb_sederunt_base!(),
+                        ", got exit 0", //
+                    )
                         .to_string(),
                 );
             }
