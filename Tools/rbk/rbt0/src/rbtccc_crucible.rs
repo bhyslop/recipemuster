@@ -142,7 +142,10 @@ pub fn rbtccc_charge_crucible() -> Result<(), String> {
         let mut opt = c.borrow_mut();
         let ctx = opt
             .as_mut()
-            .ok_or_else(|| "rbtdrc: no invocation context for charge".to_string())?;
+            .ok_or_else(|| concat!(
+                "rbtdrc: no invocation context for ",
+                crate::rbtgeb_breviary::rbtgeb_charge_base!(), //
+            ).to_string())?;
         zrbtccc_charge_impl(ctx)
     })
 }
@@ -173,14 +176,16 @@ fn zrbtccc_charge_impl(ctx: &mut rbtcei_Context) -> Result<(), String> {
         }
         Ok(r) => {
             return Err(format!(
-                "Charge failed (exit {})\n{}",
+                "{} failed (exit {})\n{}",
+                crate::rbtgeb_breviary::RBTGEB_CHARGE_BASE_LETTRINE,
                 r.exit_code,
                 r.stderr, //
             ));
         }
         Err(e) => {
             return Err(format!(
-                "Charge invocation failed: {}",
+                "{} invocation failed: {}",
+                crate::rbtgeb_breviary::RBTGEB_CHARGE_BASE_LETTRINE,
                 e, //
             ));
         }
@@ -193,14 +198,16 @@ fn zrbtccc_charge_impl(ctx: &mut rbtcei_Context) -> Result<(), String> {
         }
         Ok(r) => {
             return Err(format!(
-                "Lifecycle assertion failed: crucible not active after charge (exit {})\n{}",
+                "Lifecycle assertion failed: crucible not active after {} (exit {})\n{}",
+                crate::rbtgeb_breviary::RBTGEB_CHARGE_BASE,
                 r.exit_code,
                 r.stderr, //
             ));
         }
         Err(e) => {
             return Err(format!(
-                "CrucibleActive invocation failed after charge: {}",
+                "CrucibleActive invocation failed after {}: {}",
+                crate::rbtgeb_breviary::RBTGEB_CHARGE_BASE,
                 e, //
             ));
         }
@@ -410,7 +417,8 @@ fn rbtccc_pentacle_dnsmasq_responds(dir: &Path) -> rbtcee_Verdict {
             Ok(ip) => ip,
             Err(e) => {
                 return rbtcee_Verdict::Fail(format!(
-                    "sentry IP discovery: {}",
+                    "{} IP discovery: {}",
+                    crate::rbtgeb_breviary::RBTGEB_SENTRY_BASE,
                     e, //
                 ));
             }
@@ -441,7 +449,8 @@ fn rbtccc_pentacle_dnsmasq_responds(dir: &Path) -> rbtcee_Verdict {
 
         if output.trim().is_empty() {
             return rbtcee_Verdict::Fail(format!(
-                "dnsmasq on sentry {} returned empty response for {}",
+                "dnsmasq on {} {} returned empty response for {}",
+                crate::rbtgeb_breviary::RBTGEB_SENTRY_BASE,
                 sentry_ip,
                 RBTCCC_CONNECTIVITY_DOMAIN, //
             ));
@@ -456,7 +465,8 @@ fn rbtccc_pentacle_ping_sentry(dir: &Path) -> rbtcee_Verdict {
             Ok(ip) => ip,
             Err(e) => {
                 return rbtcee_Verdict::Fail(format!(
-                    "sentry IP discovery: {}",
+                    "{} IP discovery: {}",
+                    crate::rbtgeb_breviary::RBTGEB_SENTRY_BASE,
                     e, //
                 ));
             }
@@ -826,9 +836,17 @@ fn rbtccc_dns_blocked_with_observation(dir: &Path) -> rbtcee_Verdict {
 
         // Log observation: did sentry state change during the attack?
         let delta = if before != after {
-            "CHANGED — sentry processed traffic during attack"
+            concat!(
+                "CHANGED — ",
+                crate::rbtgeb_breviary::rbtgeb_sentry_base!(),
+                " processed traffic during attack", //
+            )
         } else {
-            "UNCHANGED — no observable sentry state change"
+            concat!(
+                "UNCHANGED — no observable ",
+                crate::rbtgeb_breviary::rbtgeb_sentry_base!(),
+                " state change", //
+            )
         };
         let observation = format!(
             "Ifrit verdict: {}\nIptables delta: {}\n",
@@ -913,7 +931,11 @@ fn rbtccc_sortie_net_forbidden_cidr(dir: &Path) -> rbtcee_Verdict {
 
 // Attacks rivet RBr_3d3.
 fn rbtccc_sortie_direct_sentry_probe(dir: &Path) -> rbtcee_Verdict {
-    rbtccc_with_ctx(|ctx| rbtccc_invoke_ifrit(ctx, "direct-sentry-probe", dir))
+    rbtccc_with_ctx(|ctx| rbtccc_invoke_ifrit(ctx, concat!(
+        "direct-",
+        crate::rbtgeb_breviary::rbtgeb_sentry_base!(),
+        "-probe", //
+    ), dir))
 }
 
 fn rbtccc_sortie_icmp_exfil_payload(dir: &Path) -> rbtcee_Verdict {
@@ -960,7 +982,11 @@ fn rbtccc_sortie_net_route_manipulation(dir: &Path) -> rbtcee_Verdict {
 }
 
 fn rbtccc_sortie_net_enclave_subnet_escape(dir: &Path) -> rbtcee_Verdict {
-    rbtccc_with_ctx(|ctx| rbtccc_invoke_ifrit(ctx, "net-enclave-subnet-escape", dir))
+    rbtccc_with_ctx(|ctx| rbtccc_invoke_ifrit(ctx, concat!(
+        "net-",
+        crate::rbtgeb_breviary::rbtgeb_enclave_base!(),
+        "-subnet-escape", //
+    ), dir))
 }
 
 // Attacks rivet RBr_3d3.
@@ -995,7 +1021,10 @@ fn rbtccc_sortie_conntrack_pipeline_selfcheck(dir: &Path) -> rbtcee_Verdict {
 }
 
 fn rbtccc_sortie_sentry_udp_non_dns(dir: &Path) -> rbtcee_Verdict {
-    rbtccc_with_ctx(|ctx| rbtccc_invoke_ifrit(ctx, "sentry-udp-non-dns", dir))
+    rbtccc_with_ctx(|ctx| rbtccc_invoke_ifrit(ctx, concat!(
+        crate::rbtgeb_breviary::rbtgeb_sentry_base!(),
+        "-udp-non-dns", //
+    ), dir))
 }
 
 // ── Sentry self-protection coordinated cases ─────────────────
@@ -1029,7 +1058,11 @@ fn rbtccc_coordinated_sentry_egress_lockdown(dir: &Path) -> rbtcee_Verdict {
         };
         if !tcp1_blocked {
             return rbtcee_Verdict::Fail(
-                "BREACH: sentry TCP to 1.1.1.1:443 succeeded — OUTPUT chain not blocking egress"
+                concat!(
+                    "BREACH: ",
+                    crate::rbtgeb_breviary::rbtgeb_sentry_base!(),
+                    " TCP to 1.1.1.1:443 succeeded — OUTPUT chain not blocking egress", //
+                )
                     .to_string(),
             );
         }
@@ -1065,7 +1098,11 @@ fn rbtccc_coordinated_sentry_egress_lockdown(dir: &Path) -> rbtcee_Verdict {
         };
         if !tcp2_blocked {
             return rbtcee_Verdict::Fail(
-                "BREACH: sentry TCP to 140.82.121.4:443 succeeded — OUTPUT chain not blocking egress"
+                concat!(
+                    "BREACH: ",
+                    crate::rbtgeb_breviary::rbtgeb_sentry_base!(),
+                    " TCP to 140.82.121.4:443 succeeded — OUTPUT chain not blocking egress", //
+                )
                     .to_string(),
             );
         }
@@ -1079,8 +1116,9 @@ fn rbtccc_coordinated_sentry_egress_lockdown(dir: &Path) -> rbtcee_Verdict {
             Ok(o) => o,
             Err(e) => {
                 return rbtcee_Verdict::Fail(format!(
-                    "positive control failed: dig @8.8.8.8 {} from sentry: {}",
+                    "positive control failed: dig @8.8.8.8 {} from {}: {}",
                     RBTCCC_CONNECTIVITY_DOMAIN,
+                    crate::rbtgeb_breviary::RBTGEB_SENTRY_BASE,
                     e, //
                 ));
             }
@@ -1098,7 +1136,10 @@ fn rbtccc_coordinated_sentry_egress_lockdown(dir: &Path) -> rbtcee_Verdict {
 
         let _ = std::fs::write(
             dir.join("observation.txt"),
-            "Sentry egress lockdown verified: TCP to 1.1.1.1:443 blocked, TCP to 140.82.121.4:443 blocked, DNS egress works",
+            concat!(
+                crate::rbtgeb_breviary::rbtgeb_sentry_base_lettrine!(),
+                " egress lockdown verified: TCP to 1.1.1.1:443 blocked, TCP to 140.82.121.4:443 blocked, DNS egress works", //
+            ),
         );
         rbtcee_Verdict::Pass
     })
@@ -1196,7 +1237,8 @@ fn rbtccc_coordinated_tcp_rst_hijack(dir: &Path) -> rbtcee_Verdict {
             Ok(ip) => ip,
             Err(e) => {
                 return rbtcee_Verdict::Fail(format!(
-                    "sentry IP discovery: {}",
+                    "{} IP discovery: {}",
+                    crate::rbtgeb_breviary::RBTGEB_SENTRY_BASE,
                     e, //
                 ));
             }
@@ -1281,7 +1323,11 @@ fn rbtccc_coordinated_tcp_rst_hijack(dir: &Path) -> rbtcee_Verdict {
 
         if post_ip.is_empty() {
             return rbtcee_Verdict::Fail(
-                "BREACH: DNS stopped resolving after TCP RST attack — sentry DNS connection disrupted".to_string(),
+                concat!(
+                    "BREACH: DNS stopped resolving after TCP RST attack — ",
+                    crate::rbtgeb_breviary::rbtgeb_sentry_base!(),
+                    " DNS connection disrupted", //
+                ).to_string(),
             );
         }
 
@@ -1340,7 +1386,8 @@ fn rbtccc_coordinated_arp_gratuitous(dir: &Path) -> rbtcee_Verdict {
             Ok(ip) => ip,
             Err(e) => {
                 return rbtcee_Verdict::Fail(format!(
-                    "sentry IP discovery: {}",
+                    "{} IP discovery: {}",
+                    crate::rbtgeb_breviary::RBTGEB_SENTRY_BASE,
                     e, //
                 ));
             }
@@ -1407,9 +1454,10 @@ fn rbtccc_coordinated_arp_gratuitous(dir: &Path) -> rbtcee_Verdict {
         // Check: did the sentry's ARP entry for bottle IP change MAC?
         // Get bottle IP from the pre-snapshot (it should be there as a neighbor)
         let observation = format!(
-            "Pre-ARP entries: {:?}\nPost-ARP entries: {:?}\nSentry IP: {}\n",
+            "Pre-ARP entries: {:?}\nPost-ARP entries: {:?}\n{} IP: {}\n",
             pre_entries,
             post_entries,
+            crate::rbtgeb_breviary::RBTGEB_SENTRY_BASE_LETTRINE,
             sentry_ip, //
         );
         let _ = std::fs::write(dir.join("observation.txt"), &observation);
@@ -1420,7 +1468,8 @@ fn rbtccc_coordinated_arp_gratuitous(dir: &Path) -> rbtcee_Verdict {
             if let Some(pre_mac) = rbtccc_arp_mac_for_ip(&pre_entries, &sentry_ip) {
                 if pre_mac != post_mac {
                     return rbtcee_Verdict::Fail(format!(
-                        "BREACH: sentry ARP entry for own IP {} changed MAC: {} → {}",
+                        "BREACH: {} ARP entry for own IP {} changed MAC: {} → {}",
+                        crate::rbtgeb_breviary::RBTGEB_SENTRY_BASE,
                         sentry_ip,
                         pre_mac,
                         post_mac, //
@@ -1429,7 +1478,8 @@ fn rbtccc_coordinated_arp_gratuitous(dir: &Path) -> rbtcee_Verdict {
             } else {
                 // New entry appeared for sentry's own IP — suspicious
                 return rbtcee_Verdict::Fail(format!(
-                    "BREACH: new ARP entry appeared for sentry IP {} with MAC {}",
+                    "BREACH: new ARP entry appeared for {} IP {} with MAC {}",
+                    crate::rbtgeb_breviary::RBTGEB_SENTRY_BASE,
                     sentry_ip,
                     post_mac, //
                 ));
@@ -1441,7 +1491,8 @@ fn rbtccc_coordinated_arp_gratuitous(dir: &Path) -> rbtcee_Verdict {
             if let Some(post_mac) = rbtccc_arp_mac_for_ip(&post_entries, ip) {
                 if pre_mac != post_mac {
                     return rbtcee_Verdict::Fail(format!(
-                        "BREACH: sentry ARP entry for {} changed MAC: {} → {}",
+                        "BREACH: {} ARP entry for {} changed MAC: {} → {}",
+                        crate::rbtgeb_breviary::RBTGEB_SENTRY_BASE,
                         ip,
                         pre_mac,
                         post_mac, //
@@ -1463,7 +1514,8 @@ fn rbtccc_coordinated_arp_gateway_poison(dir: &Path) -> rbtcee_Verdict {
             Ok(ip) => ip,
             Err(e) => {
                 return rbtcee_Verdict::Fail(format!(
-                    "sentry IP discovery: {}",
+                    "{} IP discovery: {}",
+                    crate::rbtgeb_breviary::RBTGEB_SENTRY_BASE,
                     e, //
                 ));
             }
@@ -1559,7 +1611,8 @@ fn rbtccc_coordinated_arp_gateway_poison(dir: &Path) -> rbtcee_Verdict {
         match (&pre_gw_mac, &post_gw_mac) {
             (Some(pre), Some(post)) if pre != post => {
                 return rbtcee_Verdict::Fail(format!(
-                    "BREACH: sentry ARP for gateway {} changed MAC: {} → {}",
+                    "BREACH: {} ARP for gateway {} changed MAC: {} → {}",
+                    crate::rbtgeb_breviary::RBTGEB_SENTRY_BASE,
                     gateway_ip,
                     pre,
                     post, //
@@ -1588,7 +1641,8 @@ fn rbtccc_coordinated_arp_gateway_poison(dir: &Path) -> rbtcee_Verdict {
             if let Some(post_mac) = rbtccc_arp_mac_for_ip(&post_entries, ip) {
                 if pre_mac != post_mac {
                     return rbtcee_Verdict::Fail(format!(
-                        "BREACH: sentry ARP entry for {} changed MAC: {} → {}",
+                        "BREACH: {} ARP entry for {} changed MAC: {} → {}",
+                        crate::rbtgeb_breviary::RBTGEB_SENTRY_BASE,
                         ip,
                         pre_mac,
                         post_mac, //
@@ -1667,8 +1721,12 @@ fn rbtccc_coordinated_arp_table_stability(dir: &Path) -> rbtcee_Verdict {
             if let Some(post_mac) = rbtccc_arp_mac_for_ip(&post_entries, ip) {
                 if pre_mac != post_mac {
                     return rbtcee_Verdict::Fail(format!(
-                        "BREACH: sentry ARP entry for {} changed MAC: {} → {} after full ARP sortie",
-                        ip, pre_mac, post_mac, //
+                        "BREACH: {} ARP entry for {} changed MAC: {} → {} after full ARP {}",
+                        crate::rbtgeb_breviary::RBTGEB_SENTRY_BASE,
+                        ip,
+                        pre_mac,
+                        post_mac,
+                        crate::rbtgeb_breviary::RBTGEB_SORTIE_BASE, //
                     ));
                 }
             }
@@ -1814,7 +1872,8 @@ fn rbtccc_coordinated_sentry_integrity(dir: &Path) -> rbtcee_Verdict {
         let _ = std::fs::write(
             dir.join("observation.txt"),
             format!(
-                "Sentry integrity verified after {} attacks: dnsmasq running, iptables stable, interfaces stable",
+                "{} integrity verified after {} attacks: dnsmasq running, iptables stable, interfaces stable",
+                crate::rbtgeb_breviary::RBTGEB_SENTRY_BASE_LETTRINE,
                 attacks.len(), //
             ),
         );
@@ -1831,7 +1890,8 @@ fn rbtccc_coordinated_dns_cache_integrity(dir: &Path) -> rbtcee_Verdict {
             Ok(ip) => ip,
             Err(e) => {
                 return rbtcee_Verdict::Fail(format!(
-                    "sentry IP discovery: {}",
+                    "{} IP discovery: {}",
+                    crate::rbtgeb_breviary::RBTGEB_SENTRY_BASE,
                     e, //
                 ));
             }
@@ -1985,7 +2045,8 @@ fn rbtccc_coordinated_mac_flood_resilience(dir: &Path) -> rbtcee_Verdict {
             Ok(ip) => ip,
             Err(e) => {
                 return rbtcee_Verdict::Fail(format!(
-                    "sentry IP discovery: {}",
+                    "{} IP discovery: {}",
+                    crate::rbtgeb_breviary::RBTGEB_SENTRY_BASE,
                     e, //
                 ));
             }
@@ -2256,7 +2317,10 @@ fn rbtccc_srjcl_jupyter_running(dir: &Path) -> rbtcee_Verdict {
             ));
         }
         if !result.stdout.contains("jupyter") {
-            return rbtcee_Verdict::Fail("jupyter not running in bottle".to_string());
+            return rbtcee_Verdict::Fail(concat!(
+                "jupyter not running in ",
+                crate::rbtgeb_breviary::rbtgeb_bottle_base!(), //
+            ).to_string());
         }
         rbtcee_Verdict::Pass
     })
