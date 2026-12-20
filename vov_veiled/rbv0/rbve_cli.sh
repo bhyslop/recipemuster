@@ -145,17 +145,8 @@ rbve_epopteia() {
   buc_step "Reading where the kit's links land"
   # Handed through env: the dispatch holds these names readonly, so a prefix
   # assignment in this shell refuses; env sets them for the binary alone.
-  env BURD_STATION_FILE="${BURD_STATION_FILE}" BURD_TEMP_DIR="${BURD_TEMP_DIR}" BURD_OUTPUT_DIR="${BURD_OUTPUT_DIR}" \
+  env BURD_TEMP_DIR="${BURD_TEMP_DIR}" BURD_OUTPUT_DIR="${BURD_OUTPUT_DIR}" \
     "${z_rbve_binary}" epopteia "${BUZ_FOLIO:-}" "$@"
-}
-
-# Prints the guide to the machine identity the practice reading signs in as: its account, its own browser profile, its token, and the hand invitation that brings it onto the stand-in.
-rbve_epopteia_guide() {
-  buc_doc_brief "Prints the guide to the machine identity the practice reading signs in as: its account, its own browser profile, its token, and the hand invitation that brings it onto the stand-in."
-  buc_doc_shown || return 0
-
-  zrbve_heel
-  env BURD_STATION_FILE="${BURD_STATION_FILE}" "${z_rbve_binary}" epopteia-guide
 }
 
 rbve_test() {
