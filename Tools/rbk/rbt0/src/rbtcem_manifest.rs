@@ -502,7 +502,10 @@ pub fn rbtcem_required_colophons(fixture: &str) -> Option<&'static [&'static str
         // neither can ever go unused. On a station where those regimes are
         // absent the case skips, and a skipped case suppresses the negative
         // check outright — so requiring them cannot false-fail there either.
+        // The two blank-anchor cases launch ordain, which refuses before the
+        // director signs in.
         RBTCEM_FIXTURE_REGIME_POISON => Some(&[
+            RBTGEC_ORDAIN_HALLMARK,
             RBTGEC_VALIDATE_REPO,
             RBTGEC_VALIDATE_DEPOT,
             RBTGEC_VALIDATE_PAYOR,

@@ -1,4 +1,4 @@
-# Base image resolved by Foundry (anchored GAR ref or upstream pass-through)
+# Base image resolved by Foundry (the anchored GAR ref in a cloud build, the origin in a local build)
 ARG RBF_IMAGE_1
 FROM ${RBF_IMAGE_1}
 

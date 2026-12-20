@@ -24,9 +24,8 @@
 # workspace file .resolved_base_n, consumed by the buildx step (rbgjb04).
 #
 # gcrane authenticates GAR ambiently via its google.Keychain (Mason SA, GCE
-# metadata server); a public upstream base needs no auth. The resolve runs on the
-# same worker pool as the build, so an airgap vessel resolves its anchored GAR
-# base in-pool and a tether vessel resolves its pass-through upstream over egress.
+# metadata server). Every populated slot names its anchored GAR base, so the
+# resolve reaches the depot's registry in-pool on either pool.
 # A scratch / unpopulated slot produces no file (and gets no build-arg, no label).
 
 set -eu
@@ -36,15 +35,6 @@ zrbgjb_resolve_slot() {
   z_ref="$1"
   z_n="$2"
   test -n "${z_ref}" || return 0
-
-  # Already digest-pinned (an origin pinned upstream) — pass through unchanged.
-  case "${z_ref}" in
-    *@sha256:*)
-      printf '%s' "${z_ref}" > ".resolved_base_${z_n}"
-      echo "Base slot ${z_n} already pinned: ${z_ref}"
-      return 0
-      ;;
-  esac
 
   z_manifest="/tmp/resolve-manifest-${z_n}"
   gcrane manifest "${z_ref}" > "${z_manifest}" \

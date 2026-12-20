@@ -22,6 +22,8 @@
 # the one support shared across operations — build, mirror and graft each call
 # zrbfdp_registry_preflight after vessel load and authentication, and beneath it
 # zrbfdp_preflight_reliquary verifies the reliquary tool cohort against GAR.
+# Ahead of both, zrbfdp_anchor_preflight refuses a base slot standing without an
+# anchor, reading the loaded vessel alone; build calls it before authentication.
 # Owns no build-submission or step-composition machinery; reads the entry's
 # ZRBFD0_PREFLIGHT_PREFIX kindle constant for its probe files.
 
@@ -113,9 +115,70 @@ zrbfdp_preflight_reliquary() {
 }
 
 
+# Internal: refuse a base slot whose origin is populated and whose anchor stands
+# blank, on either pool (RBr_p7c). Reads the loaded vessel alone, so it runs
+# before any authentication.
+# Args: vessel_dir
+zrbfdp_anchor_preflight() {
+  zrbfd0_sentinel
+
+  local -r z_vessel_dir="${1:-}"
+  test -n "${z_vessel_dir}" || buc_die_now "zrbfdp_anchor_preflight: vessel_dir required"
+
+  local z_n=""
+  local z_origin_var=""
+  local z_anchor_var=""
+  local z_origin=""
+  local z_anchor=""
+
+  local -r z_name_lead="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz_"
+  for z_n in 1 2 3; do
+    z_origin_var="RBRV_IMAGE_${z_n}_ORIGIN"
+    z_anchor_var="RBRV_IMAGE_${z_n}_ANCHOR"
+    [[ "${z_origin_var}" =~ ^[${z_name_lead}][${z_name_lead}0123456789]*$ ]] \
+      || buc_die_now "Invalid variable name: ${z_origin_var}"
+    [[ "${z_anchor_var}" =~ ^[${z_name_lead}][${z_name_lead}0123456789]*$ ]] \
+      || buc_die_now "Invalid variable name: ${z_anchor_var}"
+    z_origin="${!z_origin_var:-}"
+    z_anchor="${!z_anchor_var:-}"
+
+    test -n "${z_origin}" || continue
+    test -z "${z_anchor}" || continue
+
+    # Bole vs hallmark-pin discrimination.
+    if test -d "${RBRR_VESSEL_DIR}/${z_origin}"; then
+      buc_warn "Vessel ${RBRV_SIGIL} has empty ${z_anchor_var}; origin ${z_origin} names a producer vessel"
+      buc_bare "  ${z_anchor_var} is a hallmark-pin, not a bole locator — ensconce is not invoked on this vessel."
+      buc_bare "  Ordain the producer vessel first, then write its hallmark into ${z_anchor_var}."
+      buc_bare "  Canonical handbook path:"
+      buc_tabtarget "${RBZ_ONBOARD_DIR_AIRGAP}"
+      buc_bare "  Minimal manual sequence:"
+      buc_tabtarget "${RBZ_ORDAIN_HALLMARK}" "${RBRR_VESSEL_DIR}/${z_origin}"
+      buc_bare "    export PRODUCER_HALLMARK=\$(cat \${BURD_OUTPUT_DIR}/${RBF_FACT_HALLMARK})"
+      buc_bare "    # set ${z_anchor_var}=rbi_hm/\${PRODUCER_HALLMARK}/image:\${PRODUCER_HALLMARK}"
+      buc_bare "    # in ${z_vessel_dir}/rbrv.env, then:"
+      buc_tabtarget "${RBZ_ORDAIN_HALLMARK}" "${z_vessel_dir}"
+      buc_die_now "Anchor preflight failed — vessel missing hallmark-pin anchor"
+    fi
+
+    buc_warn "Vessel ${RBRV_SIGIL} has empty ${z_anchor_var} but non-empty ${z_origin_var}=${z_origin}"
+    buc_bare "  A cloud build takes every base from the registry of your depot, on either"
+    buc_bare "  pool, and never asks an upstream registry for one: capture the base first."
+    buc_bare "  The anchor locator points at the captured base Lode inside GAR."
+    buc_bare "  ${RBCG_LODE_ENSCONCE_BASE_LETTRINE} the base, then ${RBCG_DIRECTOR_FEOFF_BASE} its touchmark into ${z_anchor_var} straight after,"
+    buc_bare "  before you run anything else from tt/; commit the ${RBCC_rbrv_file} change, then ${RBCG_ARK_ORDAIN_BASE} again:"
+    buc_tabtarget "${RBZ_ENSCONCE_BOLE}" "${z_vessel_dir}"
+    buc_tabtarget "${RBZ_FEOFF_BOLE}" "${z_vessel_dir}"
+    buc_bare "    # commit ${z_vessel_dir}/${RBCC_rbrv_file}, then:"
+    buc_tabtarget "${RBZ_ORDAIN_HALLMARK}" "${z_vessel_dir}"
+    buc_die_now "Anchor preflight failed — vessel missing required anchor"
+  done
+}
+
 # Internal: the host-side registry preflight (reliquary layer, then base-image layer).
-# Must be called after vessel load (reads RBRV_RELIQUARY, RBRV_IMAGE_*_ANCHOR)
-# and authentication (needs token for registry API).
+# Must be called after vessel load (reads RBRV_RELIQUARY, RBRV_IMAGE_*_ANCHOR),
+# after zrbfdp_anchor_preflight, and after authentication (needs token for
+# registry API).
 zrbfdp_registry_preflight() {
   zrbfd0_sentinel
 
@@ -158,40 +221,9 @@ zrbfdp_registry_preflight() {
     # Skip slots without an origin (no base image to capture).
     test -n "${z_origin}" || continue
 
-    # Egress-mode anchor rule.
-    if test -z "${z_anchor}"; then
-      if test "${RBRV_EGRESS_MODE:-}" = "rbnve_airgap"; then
-        # Bole vs hallmark-pin discrimination.
-        if test -d "${RBRR_VESSEL_DIR}/${z_origin}"; then
-          buc_warn "Airgap vessel ${RBRV_SIGIL} has empty ${z_anchor_var}; origin ${z_origin} names a producer vessel"
-          buc_bare "  ${z_anchor_var} is a hallmark-pin, not a bole locator — ensconce is not invoked on this vessel."
-          buc_bare "  Ordain the producer vessel first, then write its hallmark into ${z_anchor_var}."
-          buc_bare "  Canonical handbook path:"
-          buc_tabtarget "${RBZ_ONBOARD_DIR_AIRGAP}"
-          buc_bare "  Minimal manual sequence:"
-          buc_tabtarget "${RBZ_ORDAIN_HALLMARK}" "${RBRR_VESSEL_DIR}/${z_origin}"
-          buc_bare "    export PRODUCER_HALLMARK=\$(cat \${BURD_OUTPUT_DIR}/${RBF_FACT_HALLMARK})"
-          buc_bare "    # set ${z_anchor_var}=rbi_hm/\${PRODUCER_HALLMARK}/image:\${PRODUCER_HALLMARK}"
-          buc_bare "    # in ${z_vessel_dir}/rbrv.env, then:"
-          buc_tabtarget "${RBZ_ORDAIN_HALLMARK}" "${z_vessel_dir}"
-          buc_die_now "Registry preflight failed — airgap vessel missing hallmark-pin anchor"
-        else
-          buc_warn "Airgap vessel ${RBRV_SIGIL} has empty ${z_anchor_var} but non-empty ${z_origin_var}=${z_origin}"
-          buc_bare "  An airgap conjure asks for an unanchored base of its upstream registry, and"
-          buc_bare "  Docker Hub gave no answer from the airgap worker pool when measured:"
-          buc_bare "  capture the base first. The anchor locator points at the captured"
-          buc_bare "  base Lode inside GAR."
-          buc_bare "  ${RBCG_LODE_ENSCONCE_BASE_LETTRINE} the base, then ${RBCG_DIRECTOR_FEOFF_BASE} its touchmark into ${z_anchor_var} straight after,"
-          buc_bare "  before you run anything else from tt/; commit the ${RBCC_rbrv_file} change, then ${RBCG_ARK_ORDAIN_BASE} again:"
-          buc_tabtarget "${RBZ_ENSCONCE_BOLE}" "${z_vessel_dir}"
-          buc_tabtarget "${RBZ_FEOFF_BOLE}" "${z_vessel_dir}"
-          buc_bare "    # commit ${z_vessel_dir}/${RBCC_rbrv_file}, then:"
-          buc_tabtarget "${RBZ_ORDAIN_HALLMARK}" "${z_vessel_dir}"
-          buc_die_now "Registry preflight failed — airgap vessel missing required anchor"
-        fi
-      fi
-      continue
-    fi
+    # The anchor preflight refused every blank anchor before authentication.
+    test -n "${z_anchor}" \
+      || buc_die_now "zrbfdp_registry_preflight: ${z_anchor_var} stands blank — zrbfdp_anchor_preflight must run first"
 
     case "${z_anchor}" in
       *:*) : ;;
