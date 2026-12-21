@@ -117,7 +117,7 @@ fn butd_the_die_path_speaks_with_no_transcript_standing() {
          {sources}\
          buc_context \"bujd\"\n\
          buc_die_now{payload}\n",
-        sources = buts_source(&["buym_yelp.sh", "buc_command.sh"]),
+        sources = buts_source(&["buy0/buym_yelp.sh", "buc0/buc_command.sh"]),
         payload = payload, //
     ));
 

@@ -18,9 +18,8 @@
 //! The bytes are taken by `include_str!` from the same files the engine
 //! embeds, so they are the bytes cargo embeds from this checkout.
 
-const BPET_BURC: &str = include_str!("../../../bpk/bpt_burc.env");
-const BPET_LAUNCHER: &str = include_str!("../../../bpk/bpt_launcher.sh");
-const BPET_STATION: &str = include_str!("../../../bpk/bpt_station.sh");
+const BPET_BURC: &str = include_str!("../../../bpk/bpt0/bpt_burc.env");
+const BPET_STATION: &str = include_str!("../../../bpk/bpt0/bpt_station.sh");
 
 fn bpet_is_lf_text(text: &str) -> bool {
     !text.is_empty() && text.contains('\n') && !text.contains('\r')
@@ -35,11 +34,6 @@ fn bpet_control_carriage_return_fails_predicate() {
 #[test]
 fn bpet_burc_template_is_lf_text() {
     assert!(bpet_is_lf_text(BPET_BURC));
-}
-
-#[test]
-fn bpet_launcher_template_is_lf_text() {
-    assert!(bpet_is_lf_text(BPET_LAUNCHER));
 }
 
 #[test]

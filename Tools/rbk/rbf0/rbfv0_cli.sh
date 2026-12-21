@@ -20,8 +20,8 @@
 
 set -euo pipefail
 
-source "${BURD_BUK_DIR}/buc_command.sh" || exit 1
-source "${BURD_BUK_DIR}/buym_yelp.sh" || exit 1
+source "${BURD_BUK_DIR}/buc0/buc_command.sh" || exit 1
+source "${BURD_BUK_DIR}/buy0/buym_yelp.sh" || exit 1
 
 zrbfv0_furnish() {
   buc_doc_env_row "BURD_BUK_DIR          " "BUK module directory (dispatch-provided)"
@@ -30,7 +30,7 @@ zrbfv0_furnish() {
   buc_doc_env_done || return 0
 
   local z_rbk_kit_dir="${BASH_SOURCE[0]%/*/*}"
-  source "${BURD_BUK_DIR}/buf_fact.sh" || buc_die_now "Failed to source buf_fact.sh"
+  source "${BURD_BUK_DIR}/buf0/buf_fact.sh" || buc_die_now "Failed to source buf_fact.sh"
   source "${z_rbk_kit_dir}/rbc0/rbcc_constants.sh" || buc_die_now "Failed to source rbcc_constants.sh"
   source "${z_rbk_kit_dir}/rbg0/rbgc_constants.sh" || buc_die_now "Failed to source rbgc_constants.sh"
   source "${z_rbk_kit_dir}/rbg0/rbgl_layout.sh" || buc_die_now "Failed to source rbgl_layout.sh"
@@ -50,7 +50,7 @@ zrbfv0_furnish() {
   source "${z_rbk_kit_dir}/rba0/rbau_auth.sh" || buc_die_now "Failed to source rbau_auth.sh"
   source "${z_rbk_kit_dir}/rbf0/rbfv0_verify.sh" || buc_die_now "Failed to source rbfv0_verify.sh"
   source "${z_rbk_kit_dir}/rbn0/rbndb_base.sh" || buc_die_now "Failed to source rbndb_base.sh"
-  source "${BURD_BUK_DIR}/buz_zipper.sh" || buc_die_now "Failed to source buz_zipper.sh"
+  source "${BURD_BUK_DIR}/buz0/buz_zipper.sh" || buc_die_now "Failed to source buz_zipper.sh"
   source "${z_rbk_kit_dir}/rbz0/rbz_zipper.sh" || buc_die_now "Failed to source rbz_zipper.sh"
 
 

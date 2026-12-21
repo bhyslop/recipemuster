@@ -22,8 +22,8 @@
 
 set -euo pipefail
 
-source "${BURD_BUK_DIR}/buc_command.sh" || exit 1
-source "${BURD_BUK_DIR}/buym_yelp.sh" || exit 1
+source "${BURD_BUK_DIR}/buc0/buc_command.sh" || exit 1
+source "${BURD_BUK_DIR}/buy0/buym_yelp.sh" || exit 1
 
 # Command: zero - Zero regime to blank template for release
 
@@ -479,7 +479,7 @@ rblm_voorloper_prepare() {
 
   buc_step "Validating the ${BUBG_STATION_BASE}"
   local z_validate_status=0
-  "${BURD_BUK_DIR}/burs_cli.sh" burs_validate || z_validate_status=$?
+  "${BURD_BUK_DIR}/bur0/burs_cli.sh" burs_validate || z_validate_status=$?
   if test "${z_validate_status}" -ne 0; then
     buc_warn "The ${BUBG_STATION_BASE} file this door wrote does not validate: ${z_station}"
     return "${z_validate_status}"
@@ -562,8 +562,8 @@ zrblm_furnish() {
   source "${z_rbk_kit_dir}/rbc0/rbcc_constants.sh"      || buc_die_now "Failed to source rbcc_constants.sh"
   source "${z_rbk_kit_dir}/rbl0/rblm_proscription.sh"       || buc_die_now "Failed to source rblm_proscription.sh"
 
-  source "${BURD_BUK_DIR}/buh_handbook.sh"      || buc_die_now "Failed to source buh_handbook.sh"
-  source "${BURD_BUK_DIR}/buz_zipper.sh"     || buc_die_now "Failed to source buz_zipper.sh"
+  source "${BURD_BUK_DIR}/buh0/buh_handbook.sh"      || buc_die_now "Failed to source buh_handbook.sh"
+  source "${BURD_BUK_DIR}/buz0/buz_zipper.sh"     || buc_die_now "Failed to source buz_zipper.sh"
   source "${z_rbk_kit_dir}/rbz0/rbz_zipper.sh"    || buc_die_now "Failed to source rbz_zipper.sh"
   zbuz_kindle
   zrbz_kindle

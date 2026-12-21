@@ -9,7 +9,8 @@ The road from an installed parcel to a whistle that answers is the kit's handboo
 
 ## What the kennel holds to
 
-<a id="bksk_platform_blind"></a>**Platform-Blind Premise**
+<a id="bksk_platform_blind"></a>
+**Platform-Blind Premise**
 
 The kennel carries no platform-specific aspect: no platform name enters its source, its collars, its config regime files, or its hurdles, and no door branches on what the host is.
 What differs between hosts is met by a tool's presence or by a declared fact: a step only one platform's tooling can perform is guarded on the tool standing or declared on the collar, and any key a residence ever carries is opaque text the kennel joins and never reads.
@@ -19,6 +20,7 @@ What differs between hosts is met by a tool's presence or by a declared fact: a 
 **Currency is git position.** An artifact carries the source position it was struck from, and a door compares positions rather than timestamps.
 
 **A door is bounded by the repository it entered.** It proves what that one repository can prove about itself, and reads no other.
+Beside it, a door reads one file and only compares it: at a main checkout with a `vvp_parcels` directory standing beside the repository, the copy of the repository's `burc.env` at `vvp_parcels/vvp_jetty/<BURC_ENDONYM>/burc.env`.
 
 ## The doors
 
@@ -84,7 +86,8 @@ The first reads the collar and reports; the second runs it.
 This is the whole contract a collar is declared to.
 It is read off the kennel's own collar reader, which is the authority: where this text and a finding disagree, the finding is right and this text is the defect.
 
-<a id="bkscl_collar"></a>**Collar**
+<a id="bkscl_collar"></a>
+**Collar**
 
 The kennel's declaration config regime at launchable grain: one instance per launchable, proclaiming to the system what may be launched and on what terms.
 The genus across every language tenant — a rust crate's binary, a python venv's entry point, a typescript package's runner all wear one — so a door reads one shape whatever produced the thing it names.
@@ -386,7 +389,7 @@ Given an archive and a folder, it unpacks the archive into that folder, which mu
 ## Refusals you will meet
 
 Every kennel refusal names what it found and the act that answers it.
-Four are worth knowing before you meet them:
+Six are worth knowing before you meet them:
 
 **The repository carries uncommitted changes.** Commit, then drive the door again.
 This is the house rule that no test runs without a commit, so every test run maps to a position.
@@ -395,10 +398,21 @@ This is the house rule that no test runs without a commit, so every test run map
 Declare the tackroom in your station file, as the handbook's first act says.
 The kennel will not fall back to a per-clone copy of the toolchain.
 
+**No `rustup` on this shell's path, or no `cargo` beside it.** Every door that builds finds `rustup` on the path of the shell that ran it and runs the `cargo` standing beside it, refusing where either is missing and naming the handbook, `Tools/bkk/HANDBOOK.md`, and its section "What the kennel asks of the station".
+Lay rustup as that section says, then start a new shell; the kennel installs neither.
+
 **The weaned copy differs from its brood.** Take the kit's declaration with the `cp` the refusal prints; where the kit's declaration is what is wrong, the repair is the kit's.
 
 **The pinned toolchain does not answer in the tackroom.** Absent, gutted on disk, or answering another release: the refusal names `tt/bkw-r.Rebed.sh`, which re-lays it.
 Run it deliberately; the kennel never downloads a toolchain on your behalf.
+
+**The shared copy of `burc.env` is missing or differs.** At a main checkout with `vvp_parcels` beside it, every door refuses until `vvp_parcels/vvp_jetty/<BURC_ENDONYM>/burc.env` matches your `burc.env` byte for byte, so the station's other accounts read the declaration the checkout holds.
+Where `vvp_jetty` stands, the refusal prints one command line, which copies the file: run it, then drive the door again; no door writes the copy for you.
+Where `vvp_jetty` itself does not stand, the refusal says so and prints two lines.
+The first is for the station's operator, who lays that directory once, at the station's setup, at mode `1777`: `mkdir -m 1777 '<parent>/vvp_parcels/vvp_jetty'`, the refusal spelling `<parent>`, the directory your repository stands in, whole.
+The second copies the file once that directory stands.
+Every line the refusal prints either succeeds as printed or says what must stand first: the copying line, run before `vvp_jetty` stands, says so, exits non-zero and lays nothing.
+A linked worktree is never checked.
 
 ## Where the rest is written
 
@@ -407,34 +421,42 @@ Everything else about the kennel's design lives with its authors, and declaring 
 
 ## Glossary
 
-<a id="bksnc_leash"></a>**Leash**
+<a id="bksnc_leash"></a>
+**Leash**
 
 The chokepoint every toolchain call the kennel makes passes through: the pin stated, the lock flag on every call, the tackroom fence.
 
-<a id="bksnc_hurdle"></a>**Hurdle**
+<a id="bksnc_hurdle"></a>
+**Hurdle**
 
 One test case, a launch carrying an expectation.
 
-<a id="bksnc_course"></a>**Course**
+<a id="bksnc_course"></a>
+**Course**
 
 A suite: the set of hurdles one collar launches as one unit.
 
-<a id="bkslr_lure"></a>**Lure**
+<a id="bkslr_lure"></a>
+**Lure**
 
 A seat composed for one of the kennel's own hurdles, which the kennel is driven over as over a real one.
 
-<a id="bkscl_tamed"></a>**Tamed**
+<a id="bkscl_tamed"></a>
+**Tamed**
 
 A crate whose build reaches nothing past the repository, the tackroom and cargo's registry cache, so nothing is fetched on the way.
 
-<a id="bkscl_feral"></a>**Feral**
+<a id="bkscl_feral"></a>
+**Feral**
 
 A crate whose build fetches during compilation; the kennel refuses it and never provisions for it.
 
-<a id="bksnc_unhitched"></a>**Unhitched**
+<a id="bksnc_unhitched"></a>
+**Unhitched**
 
 A course whose project declares the platforms its lock covers, on a station outside them: neither red nor skipped, and named in the verdict.
 
-<a id="bkspy_loosebox"></a>**Loosebox**
+<a id="bkspy_loosebox"></a>
+**Loosebox**
 
 The place a worktree's environments and other rebuildable build products stand, beside the worktree and outside every source tree, each path beneath it opening on the worktree's own directory name.

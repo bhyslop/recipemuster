@@ -89,12 +89,12 @@ const BUTQ_COORDINATOR: &str = "#!/bin/bash\n\
      printf '%s\\n' \"${z_listing}\" > \"${z_root}/exported-${z_level}.txt\"\n\
      printf '%s\\n' \"${BURD_BURD_FILE}\" > \"${z_root}/pointer-${z_level}.txt\"\n\
      printf '%s\\n' \"${BURD_BUK_DIR}\" > \"${z_root}/kit-${z_level}.txt\"\n\
-     source \"${BURD_BUK_DIR}/buc_command.sh\"\n\
+     source \"${BURD_BUK_DIR}/buc0/buc_command.sh\"\n\
      buv_export_sentinel \"${BURD_TARGET}\"\n\
      z_cli=\"${BURD_TEMP_DIR}/butq_cli.sh\"\n\
      cat > \"${z_cli}\" <<'BUTQ_CLI'\n\
      #!/bin/bash\n\
-     source \"${BURD_BUK_DIR}/buc_command.sh\" || exit 1\n\
+     source \"${BURD_BUK_DIR}/buc0/buc_command.sh\" || exit 1\n\
      butq_record() {\n\
      \x20 z_listing=\"\"\n\
      \x20 z_status=0\n\
@@ -111,11 +111,6 @@ const BUTQ_COORDINATOR: &str = "#!/bin/bash\n\
      if test \"${z_level}\" = outer; then\n\
      \x20 env BURD_BUK_DIR=/quobq-decoy/buk \"${z_root}/tt/butq-i.Inner.sh\"\n\
      fi\n";
-
-/// A stub of the seat's own launcher, the z-launcher family's exec line beneath.
-const BUTQ_STUB: &str = "#!/bin/bash\n\
-     set -- 'launcher.lure_workbench.sh' \"$@\"\n\
-     exec \"${BASH_SOURCE[0]%/*}/z-launcher.sh\" \"${0##*/}\" \"${@}\"\n";
 
 /// The families a name of the kit or the census wears across an exec.
 const BUTQ_CENSUS_FAMILIES: &[&str] = &[
@@ -202,15 +197,18 @@ fn zbutq_said(out: &std::process::Output) -> String {
 /// coordinator holds the pointer, the kit directory and the environment value,
 /// passes its head's rule, and hands its CLI the folio as the zipper does; the
 /// CLI holds the same and reads the folio no longer exported. The override is
-/// admitted at the outer launcher, which is why the chain runs, and absent below
-/// it. The inner launcher replaces the inherited pointer and the decoy kit
+/// admitted at the outer gate, which is why the chain runs, and absent below
+/// it. The inner gate replaces the inherited pointer and the decoy kit
 /// directory with its own run's.
 #[test]
 fn butq_every_level_of_a_nested_chain_holds_its_hand_offs_alone() {
     let lure = bktu_Lure::bktu_compose("substrate-environment-census");
-    lure.bktu_substrate_seat(BUTQ_COORDINATOR);
+    // Each door is the seat's own, its configuration naming the seat's
+    // coordinator by the word the seat composed.
+    let seat_door = lure.bktu_substrate_seat(BUTQ_COORDINATOR);
+    let stub = std::fs::read_to_string(&seat_door).expect("the seat's door reads");
     for door in [BUTQ_OUTER, BUTQ_INNER] {
-        brprs_program_write(&lure.bktu_root().join(door), BUTQ_STUB).unwrap_or_else(|err| {
+        brprs_program_write(&lure.bktu_root().join(door), &stub).unwrap_or_else(|err| {
             panic!(
                 "{}",
                 err, //
@@ -419,10 +417,10 @@ fn butq_a_regime_name_arriving_exported_is_refused_at_a_coordinators_entry() {
          test \"$#\" -eq 0 || shift\n\
          source \"${{BURD_BURD_FILE}}\"\n\
          z_probe=\"${{BURD_TEMP_DIR}}/butq-probe.sh\"\n\
-         printf '%s\\n' '#!/bin/bash' 'source \"${{BURD_BUK_DIR}}/buc_command.sh\"' 'buv_export_sentinel \"${{BURD_TARGET}}\"' 'echo butq-reached' > \"${{z_probe}}\"\n\
+         printf '%s\\n' '#!/bin/bash' 'source \"${{BURD_BUK_DIR}}/buc0/buc_command.sh\"' 'buv_export_sentinel \"${{BURD_TARGET}}\"' 'echo butq-reached' > \"${{z_probe}}\"\n\
          chmod +x \"${{z_probe}}\"\n\
          z_status=0\n\
-         env \"$@\" bash \"${{BURD_BUK_DIR}}/bud_dispatch.sh\" \"${{z_probe}}\" 'launcher.lure_workbench.sh buuc_nolog' \"${{PWD}}\" \"${{BURD_CONFIG_DIR}}\" '{direct}' || z_status=$?\n\
+         env \"$@\" bash \"${{BURD_BUK_DIR}}/bud0/bud_dispatch.sh\" \"${{z_probe}}\" 'lurek/lure_workbench.sh buuc_nolog' \"${{PWD}}\" \"${{BURD_CONFIG_DIR}}\" '{direct}' || z_status=$?\n\
          printf 'butq-status=%s\\n' \"${{z_status}}\"\n",
         direct = BUTQ_DIRECT, //
     ));
@@ -479,9 +477,9 @@ fn zbutq_kindle(regime: &str, body: &str) -> (Option<i32>, String) {
         .arg("-c")
         .arg(format!(
             "set -euo pipefail\n\
-             source \"$1/buc_command.sh\"\n\
-             source \"$1/buv_validation.sh\"\n\
-             source \"$1/bubc_constants.sh\"\n\
+             source \"$1/buc0/buc_command.sh\"\n\
+             source \"$1/buv0/buv_validation.sh\"\n\
+             source \"$1/bub0/bubc_constants.sh\"\n\
              source \"$1/{regime}\"\n\
              zbuv_kindle\n\
              {body}\n\
@@ -503,21 +501,21 @@ fn zbutq_kindle(regime: &str, body: &str) -> (Option<i32>, String) {
 fn butq_each_regime_kindle_refuses_an_exported_name_of_its_scope() {
     let cases = [
         (
-            "burc_regime.sh",
+            "bur0/burc_regime.sh",
             "BURC",
             "BURC_TOOLS_DIR=Tools",
             "BURC_TOOLS_DIR",
             "zburc_kindle",
         ),
         (
-            "burs_regime.sh",
+            "bur0/burs_regime.sh",
             "BURS",
             "BURD_MOORINGS_DIR=quobmm\nBURS_USER=kennel",
             "BURS_USER",
             "zburs_kindle",
         ),
         (
-            "burd_regime.sh",
+            "bur0/burd_regime.sh",
             "BURD",
             "BURD_MOORINGS_DIR=quobmm\nBURD_TEMP_DIR=/quobq-temp",
             "BURD_TEMP_DIR",
@@ -588,7 +586,7 @@ fn butq_each_regime_kindle_refuses_an_exported_name_of_its_scope() {
     }
 
     let (code, said) = zbutq_kindle(
-        "burd_regime.sh",
+        "bur0/burd_regime.sh",
         "BURD_MOORINGS_DIR=quobmm\nexport BURD_BURD_FILE=/quobq-burd.env BURD_BUK_DIR=/quobq-kit\nzburd_kindle",
     );
     assert_eq!(
@@ -599,7 +597,7 @@ fn butq_each_regime_kindle_refuses_an_exported_name_of_its_scope() {
     );
 
     let (code, said) = zbutq_kindle(
-        "bure_regime.sh",
+        "bur0/bure_regime.sh",
         "export BURE_LABEL=quobq-label\nzbure_kindle",
     );
     assert_eq!(
@@ -979,12 +977,10 @@ fn zbutq_files(under: &std::path::Path, dir: &std::path::Path, into: &mut Vec<st
     }
 }
 
-/// A python lure converged and committed, OFFLINE: the hello exemplar planted
-/// whole, its lock the repository's own, and every uv step this lure drives
-/// stated sealed — so a lure that stands is itself the proof that its course
-/// reaches no index. The case is written where the exemplar's own runner
-/// configuration collects it.
-fn zbutq_pythoned(named: &str, case: &str) -> bktu_Lure {
+/// A python lure with the hello exemplar planted whole and the case written
+/// where the exemplar's own runner configuration collects it, nothing synced
+/// and nothing committed.
+fn zbutq_exemplared(named: &str, case: &str) -> bktu_Lure {
     let lure = bktu_Lure::bktu_compose(named);
     lure.bktu_project(
         "project",
@@ -1011,7 +1007,18 @@ fn zbutq_pythoned(named: &str, case: &str) -> bktu_Lure {
     }
     lure.bktu_write("project/bkep0/bkept_quiet.py", case);
     lure.bktu_stationed().bktu_uv_seat(&lure);
+    lure
+}
 
+/// The lure's project synced SEALED — offline, no interpreter fetched — into
+/// the lure's own seat, or why it did not stand.
+///
+/// UV'S OWN ACCOUNT RIDES THE REASON. The sync's stderr is taken rather than
+/// handed on, so the reason a sealed sync failed — an interpreter the store
+/// does not hold, a package the cache does not — stands in the run's record
+/// beside the command, where a hurdle reading only the command would leave a
+/// reader the spelling and nothing about why.
+fn zbutq_sealed(lure: &bktu_Lure) -> Result<(), String> {
     let dispatch = bkk::bkcr_resolve::bkcr_Dispatch::bkcr_read(&lure.bktu_dispatch_file())
         .expect("the lure's dispatch file reads");
     let collar = bkk::bkcx_python::bkcx_resolve(lure.bktu_root(), &dispatch, BUTQ_PY_COLLAR)
@@ -1023,7 +1030,7 @@ fn zbutq_pythoned(named: &str, case: &str) -> bktu_Lure {
     let project = lure.bktu_root().join(collar.bkcx_project());
 
     let stated = bkk::bkcx_python::bkcx_stated(&seat, bkk::bkcx_python::bkcx_Posture::Sealed);
-    let run = bkk::bkcl_leash::bkcl_uv(
+    let recall = bkk::bkcl_leash::bkcl_uv_recall(
         lure.bktu_root(),
         &dispatch,
         &project,
@@ -1036,14 +1043,69 @@ fn zbutq_pythoned(named: &str, case: &str) -> bktu_Lure {
         &bkk::bkcx_python::bkcx_borne(&stated),
     )
     .expect("uv is reached");
-    assert!(
-        run.bkcl_landed(),
-        "the python lure did not stand sealed: {}",
-        run.spelling, //
-    );
+
+    if recall.run.bkcl_landed() {
+        return Ok(());
+    }
+
+    Err(format!(
+        "the python lure did not stand sealed: {}\nuv said:\n{}",
+        recall.run.spelling,
+        recall.grievance, //
+    ))
+}
+
+/// A python lure converged and committed, OFFLINE: the hello exemplar planted
+/// whole, its lock the repository's own, and every uv step this lure drives
+/// stated sealed — so a lure that stands is itself the proof that its course
+/// reaches no index. The case is written where the exemplar's own runner
+/// configuration collects it.
+fn zbutq_pythoned(named: &str, case: &str) -> bktu_Lure {
+    let lure = zbutq_exemplared(named, case);
+
+    if let Err(why) = zbutq_sealed(&lure) {
+        panic!("{}", why);
+    }
 
     lure.bktu_commit("the converged python lure");
     lure
+}
+
+/// A SEALED SYNC THAT FAILS SAYS UV'S OWN REASON, beside the command. The pin is
+/// moved to a patch no store holds, which poses the station lacking the
+/// interpreter without touching the store; the reason is uv's, and uv names the
+/// version it could not find, which the command never spells.
+#[test]
+fn butq_a_sealed_sync_that_fails_carries_the_command_and_uvs_own_account() {
+    let lure = zbutq_exemplared("quiet-python-unplaced", "def bkept_nothing():\n    pass\n");
+    lure.bktu_write(
+        "project/.python-version",
+        &format!(
+            "{}\n",
+            bkk::bktu_lure::BKTU_PIN_UNPLACED, //
+        ),
+    );
+
+    let why = zbutq_sealed(&lure).expect_err("a pin no store holds does not sync sealed");
+
+    assert!(
+        why.contains("sync --locked --project"),
+        "the reason names the command: {}",
+        why, //
+    );
+    let (command, said) = why
+        .split_once("uv said:")
+        .expect("the reason carries uv's own account");
+    assert!(
+        !command.contains(bkk::bktu_lure::BKTU_PIN_UNPLACED),
+        "the control: the command alone never spells the pin: {}",
+        command, //
+    );
+    assert!(
+        said.contains(bkk::bktu_lure::BKTU_PIN_UNPLACED),
+        "uv's own account names the interpreter it could not find: {}",
+        why, //
+    );
 }
 
 /// A PYTHON COURSE IS HANDED THE POINTER AND NOTHING ELSE OF THE KIT, the

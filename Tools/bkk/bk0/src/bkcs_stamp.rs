@@ -23,7 +23,7 @@
 //! ONE POSITION, NOT TWO, AND IT IS THE SEAT'S. A seat-built binary has exactly
 //! one consumer — the whistle that built it — asking exactly one question: is
 //! what stands current with what this seat holds. The trunk-counterpart stamp
-//! `Tools/buk/bue_exergue.sh` strikes cannot answer it, and not by accident: that
+//! `Tools/buk/bue0/bue_exergue.sh` strikes cannot answer it, and not by accident: that
 //! module reads LANDINGS and never HEAD, deliberately, so a commit made at a
 //! linked worktree never enters its walk. A whistle comparing landed stamps would sit
 //! still while the source moved. The landed reading is what a DELIVERED binary

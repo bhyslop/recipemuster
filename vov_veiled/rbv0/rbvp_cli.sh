@@ -15,8 +15,8 @@
 
 set -euo pipefail
 
-source "${BURD_BUK_DIR}/buc_command.sh"
-source "${BURD_BUK_DIR}/buym_yelp.sh"
+source "${BURD_BUK_DIR}/buc0/buc_command.sh"
+source "${BURD_BUK_DIR}/buy0/buym_yelp.sh"
 
 ######################################################################
 # Command Functions
@@ -453,7 +453,7 @@ zrbvp_furnish() {
 
   local -r z_dir="${BASH_SOURCE[0]%/*}"
 
-  source "${BURD_BUK_DIR}/buh_handbook.sh" || buc_die_now "Failed to source buh_handbook.sh"
+  source "${BURD_BUK_DIR}/buh0/buh_handbook.sh" || buc_die_now "Failed to source buh_handbook.sh"
   source "${z_dir}/rbvp_mystagogue.sh" || buc_die_now "Failed to source the profile's name"
 
   zburd_enforce

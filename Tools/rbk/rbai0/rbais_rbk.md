@@ -94,5 +94,5 @@ The directory names of the consumer configuration tree, `rbmm_moorings/`, apart 
 - **`rbmf_`** → foedera: one `rbef_<foedus>/rbrf.env` per standing foedus (`rbmf_foedera/rbef_entrada/rbrf.env`), the active one named by `RBRR_ACTIVE_FOEDUS`. The federation regime is stored once here with no copied active file; `rbcc_rbrf_file_flint_capture` resolves the active foedus's `rbrf.env`.
 
 Nameplates stand beside them, one `rben_<moniker>/` directory each.
-Tabtargets dispatch through `tt/z-launcher.sh`, naming their launcher in the `BURD_LAUNCHER` config line as a bare `launcher.<id>_workbench.sh` basename that the trampoline resolves directly under `rbmm_moorings/buml_launchers/`.
-That directory is BUK's, not a branch of `rbm`: the kit owns the launchers subdirectory (`BUBC_launchers_subdir`) and reads it under every consumer's moorings.
+Tabtargets dispatch through `tt/z-coachman.sh`, each naming its workbench on its configuration line by a path relative to the tools directory, as `set -- 'rbk/rbw0/rbw_workbench.sh' "$@"`.
+The trampoline is the one place that holds the moorings directory's name; it reads the tools directory from `rbmm_moorings/burc.env` and execs BUK's shared gate, so no file of the dispatch road stands in the moorings.

@@ -1,3 +1,3 @@
 #!/bin/bash
-set -- 'launcher.buw_workbench.sh buuc_nolog' "$@"
-exec "${BASH_SOURCE[0]%/*}/z-launcher.sh" "${0##*/}" "${@}"
+set -- 'buk/buw0/buw_workbench.sh buuc_nolog' "$@"
+exec "${BASH_SOURCE[0]%/*}/z-coachman.sh" "${0##*/}" "${@}"

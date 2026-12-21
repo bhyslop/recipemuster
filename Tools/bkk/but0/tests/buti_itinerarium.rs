@@ -29,9 +29,9 @@ use but::buth_hurdle::BUTH_DIASTEMA;
 /// The modules a track renders through: the yelp module the handbook resolves
 /// through, the command module its refusals die through, and the handbook itself.
 const BUTI_MODULES: &[&str] = &[
-    "buym_yelp.sh",
-    "buc_command.sh",
-    "buh_handbook.sh", //
+    "buy0/buym_yelp.sh",
+    "buc0/buc_command.sh",
+    "buh0/buh_handbook.sh", //
 ];
 
 /// Render one control and hold the line to its label.

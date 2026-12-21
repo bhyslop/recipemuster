@@ -64,14 +64,14 @@ test -n "${BURD_BUK_DIR:-}"   || { echo "rblm_sterilize: BURD_BUK_DIR not set"  
 test "${BURD_BUK_DIR}" -ef "${ZRBLM_STERILIZE_BUK_DIR}" \
   || { echo "rblm_sterilize: BURD_BUK_DIR (${BURD_BUK_DIR}) is not this tree's own kit (${ZRBLM_STERILIZE_BUK_DIR})" >&2 || exit 1; exit 1; }
 
-source "${ZRBLM_STERILIZE_BUK_DIR}/buc_command.sh" || { echo "rblm_sterilize: failed to source buc_command.sh" >&2 || exit 1; exit 1; }
+source "${ZRBLM_STERILIZE_BUK_DIR}/buc0/buc_command.sh" || { echo "rblm_sterilize: failed to source buc_command.sh" >&2 || exit 1; exit 1; }
 test "${BURD_BUK_DIR}" -ef "${ZRBLM_STERILIZE_BUK_DIR}" \
   || buc_die_now "The dispatch file's BURD_BUK_DIR (${BURD_BUK_DIR}) is not this tree's own kit (${ZRBLM_STERILIZE_BUK_DIR})"
 test -n "${BURD_TEMP_DIR:-}" || buc_die_now "The dispatch file names no temp dir: ${BURD_BURD_FILE}"
-source "${ZRBLM_STERILIZE_BUK_DIR}/buym_yelp.sh" || buc_die_now "Failed to source buym_yelp.sh"
-source "${ZRBLM_STERILIZE_BUK_DIR}/buh_handbook.sh" || buc_die_now "Failed to source buh_handbook.sh"
-source "${ZRBLM_STERILIZE_BUK_DIR}/buz_zipper.sh" || buc_die_now "Failed to source buz_zipper.sh"
-source "${ZRBLM_STERILIZE_BUK_DIR}/buwz_zipper.sh" || buc_die_now "Failed to source buwz_zipper.sh"
+source "${ZRBLM_STERILIZE_BUK_DIR}/buy0/buym_yelp.sh" || buc_die_now "Failed to source buym_yelp.sh"
+source "${ZRBLM_STERILIZE_BUK_DIR}/buh0/buh_handbook.sh" || buc_die_now "Failed to source buh_handbook.sh"
+source "${ZRBLM_STERILIZE_BUK_DIR}/buz0/buz_zipper.sh" || buc_die_now "Failed to source buz_zipper.sh"
+source "${ZRBLM_STERILIZE_BUK_DIR}/buw0/buwz_zipper.sh" || buc_die_now "Failed to source buwz_zipper.sh"
 
 # Only the cut's clone may be lustrated, and the cut severs it from its origin
 # before it sterilizes: a tree still naming a remote is some other tree.

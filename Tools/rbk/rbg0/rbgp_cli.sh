@@ -21,8 +21,8 @@
 
 set -euo pipefail
 
-source "${BURD_BUK_DIR}/buc_command.sh" || exit 1
-source "${BURD_BUK_DIR}/buym_yelp.sh" || buc_die_now "Failed to source buym_yelp.sh"
+source "${BURD_BUK_DIR}/buc0/buc_command.sh" || exit 1
+source "${BURD_BUK_DIR}/buy0/buym_yelp.sh" || buc_die_now "Failed to source buym_yelp.sh"
 
 zrbgp_furnish() {
   buc_doc_env_row "BURD_BUK_DIR          " "BUK module directory (dispatch-provided)"
@@ -31,9 +31,9 @@ zrbgp_furnish() {
   local -r z_command="${1:-}"
 
   local -r z_rbk_kit_dir="${BASH_SOURCE[0]%/*/*}"
-  source "${BURD_BUK_DIR}/bug_git.sh" || buc_die_now "Failed to source bug_git.sh"
-  source "${BURD_BUK_DIR}/buh_handbook.sh" || buc_die_now "Failed to source buh_handbook.sh"
-  source "${BURD_BUK_DIR}/buf_fact.sh" || buc_die_now "Failed to source buf_fact.sh"
+  source "${BURD_BUK_DIR}/bug0/bug_git.sh" || buc_die_now "Failed to source bug_git.sh"
+  source "${BURD_BUK_DIR}/buh0/buh_handbook.sh" || buc_die_now "Failed to source buh_handbook.sh"
+  source "${BURD_BUK_DIR}/buf0/buf_fact.sh" || buc_die_now "Failed to source buf_fact.sh"
   source "${z_rbk_kit_dir}/rbg0/rbgc_constants.sh" || buc_die_now "Failed to source rbgc_constants.sh"
   source "${z_rbk_kit_dir}/rbc0/rbcc_constants.sh" || buc_die_now "Failed to source rbcc_constants.sh"
   source "${z_rbk_kit_dir}/rbp0/rbpc_constants.sh" || buc_die_now "Failed to source rbpc_constants.sh"
@@ -81,7 +81,7 @@ zrbgp_furnish() {
   source "${z_rbk_kit_dir}/rbr0/rbrp_regime.sh" || buc_die_now "Failed to source rbrp_regime.sh"
   source "${z_rbk_kit_dir}/rbg0/rbgp_payor.sh" || buc_die_now "Failed to source rbgp_payor.sh"
   source "${z_rbk_kit_dir}/rbn0/rbndb_base.sh" || buc_die_now "Failed to source rbndb_base.sh"
-  source "${BURD_BUK_DIR}/buz_zipper.sh" || buc_die_now "Failed to source buz_zipper.sh"
+  source "${BURD_BUK_DIR}/buz0/buz_zipper.sh" || buc_die_now "Failed to source buz_zipper.sh"
   source "${z_rbk_kit_dir}/rbz0/rbz_zipper.sh" || buc_die_now "Failed to source rbz_zipper.sh"
 
   buc_log_args 'Initialize modules'

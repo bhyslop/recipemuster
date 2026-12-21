@@ -50,11 +50,13 @@ use crate::bkcl_leash::{
     BKCL_RUSTUP_DIR, //
 };
 use crate::bkco_output::BKCO_COLOPHON_REBED;
+use crate::bkg_breviary::bkg_bus_station_base;
 use crate::bktu_lure::{
     bktu_Lure,
     bktu_answering,
     bktu_answering_its_channel,
     bktu_answering_marked,
+    bktu_path_rustupless,
     bktu_toolchain_gutted,
     bktu_toolchain_laid,
     BKTU_PLANTED_HOST,
@@ -62,10 +64,13 @@ use crate::bktu_lure::{
 };
 
 /// The two directory names a kit file's source line may name: this kit's own,
-/// and the substrate's, which every parcel carries beside it.
+/// and the substrate's, which every parcel carries beside it; and the variable
+/// the dispatch hands naming the substrate's directory, beneath which a line
+/// names the substrate's own folders.
 const BKTW_ADMITTED: &[&str] = &[
     "bkk",
-    "buk", //
+    "buk",
+    "BURD_BUK_DIR", //
 ];
 
 /// The kit's own directory, which is this crate's manifest directory.
@@ -150,7 +155,7 @@ fn zbktw_reaches(line: &str) -> Option<String> {
 #[test]
 fn bktw_the_reading_stops_at_the_guard() {
     assert_eq!(
-        zbktw_reaches(r#"source "${BURD_BUK_DIR}/buc_command.sh" || exit 1"#),
+        zbktw_reaches(r#"source "${BURD_BUK_DIR}/buc0/buc_command.sh" || exit 1"#),
         None,
         "a guarded line inside the substrate reaches nothing", //
     );
@@ -323,8 +328,8 @@ const ZBKTW_RUSTUP_AUTO_INSTALL: (&str, &str) = ("RUSTUP_AUTO_INSTALL", "0");
 /// of the dispatch a pointerless child still holds.
 const ZBKTW_COORDINATOR_HEAD: &str = "#!/bin/bash\n\
      set -euo pipefail\n\
-     source \"${BURD_BUK_DIR}/buc_command.sh\"\n\
-     source \"${BURD_BUK_DIR}/buym_yelp.sh\"\n\
+     source \"${BURD_BUK_DIR}/buc0/buc_command.sh\"\n\
+     source \"${BURD_BUK_DIR}/buy0/buym_yelp.sh\"\n\
      source \"${BURD_BUK_DIR}/../bkk/bk0/bkcp_position.sh\"\n\
      source \"${BURD_BUK_DIR}/../bkk/bk0/bkcb_tackroom.sh\"\n\
      source \"${BURD_BUK_DIR}/../bkk/bk0/bkcw_whistle.sh\"\n\
@@ -475,8 +480,27 @@ const ZBKTW_POSED_SECOND: &str = "7.7.9";
 const ZBKTW_POSED_DECLARATION: &str =
     "pub const BKTU_REQUIRED_TOOLCHAINS: &[&str] = &[\"7.7.7\", \"7.7.9\"];\n";
 
-/// The coordinator body driving the door's toolchain half over a posed kit pin
-/// — the half that stands in bash, the rest being the binary's.
+/// The two bash halves a door seat drives: rebed's toolchain half, and the
+/// converge every door of the whistle takes.
+#[derive(Clone, Copy)]
+enum zbktw_Half {
+    Rebed,
+    Converge,
+}
+
+impl zbktw_Half {
+    /// The bash function the half is, called by name in the seat's child.
+    fn zbktw_call(self) -> &'static str {
+        match self {
+            zbktw_Half::Rebed => "zbkcw_rebed_toolchains",
+            zbktw_Half::Converge => "zbkcw_converge",
+        }
+    }
+}
+
+/// The coordinator body driving one of the door's bash halves over a posed kit
+/// pin — `half`, the toolchain half of rebed or the converge every door takes,
+/// the rest being the binary's.
 ///
 /// THE HALF RUNS IN A CHILD OF THE COORDINATOR, whose opening is the coordinator's
 /// own with the dispatch pointer withdrawn, so nothing is kindled there from a
@@ -484,7 +508,7 @@ const ZBKTW_POSED_DECLARATION: &str =
 /// functions alone, so what it reads it assigns in its own script: the tackroom
 /// and the temp directory the coordinator hands it by argument, and the posed
 /// tools directory, never assigned over the locked config regime.
-fn zbktw_door_body() -> String {
+fn zbktw_door_body(half: zbktw_Half) -> String {
     format!(
         "z_child=\"${{BURD_TEMP_DIR}}/bktw-rebed.sh\"\n\
          cat > \"${{z_child}}\" <<'BKTW_CHILD'\n\
@@ -494,22 +518,25 @@ fn zbktw_door_body() -> String {
          BURC_TOOLS_DIR={posed}\n\
          {head}\
          zbkcw_kindle\n\
-         zbkcw_rebed_toolchains\n\
+         {call}\n\
          BKTW_CHILD\n\
          exec env -u BURD_BURD_FILE bash \"${{z_child}}\" \"${{BURD_TACKROOM}}\" \"${{BURD_TEMP_DIR}}\"\n",
         head = ZBKTW_COORDINATOR_HEAD.trim_start_matches("#!/bin/bash\n"),
-        posed = ZBKTW_POSED_TOOLS, //
+        posed = ZBKTW_POSED_TOOLS,
+        call = half.zbktw_call(), //
     )
 }
 
-/// Lay a door seat: the posed tackroom holding a gutted toolchain for the
-/// pin's channel, a posed kit pin naming it, the hurdles' posed declaration
-/// where `declared` asks for one, and a rustup of the hurdle's own ahead on the
-/// path whose install lays a toolchain whose compiler runs `compiler`.
+/// Lay a door seat driving `half`: the posed tackroom holding a gutted
+/// toolchain for the pin's channel, a posed kit pin naming it, the hurdles'
+/// posed declaration where `declared` asks for one, and a rustup of the
+/// hurdle's own ahead on the path whose install lays a toolchain whose compiler
+/// runs `compiler`.
 fn zbktw_door_seat(
     name: &str,
     declared: bool,
     compiler: &str,
+    half: zbktw_Half,
 ) -> (bktu_Lure, PathBuf, PathBuf, std::ffi::OsString, PathBuf) {
     let lure = bktu_Lure::bktu_compose(name);
     lure.bktu_write(
@@ -531,7 +558,7 @@ fn zbktw_door_seat(
             ZBKTW_POSED_DECLARATION,
         );
     }
-    let (tabtarget, tackroom) = zbktw_seat(&lure, name, &zbktw_door_body());
+    let (tabtarget, tackroom) = zbktw_seat(&lure, name, &zbktw_door_body(half));
     bktu_toolchain_laid(&tackroom, ZBKTW_POSED_TOOLCHAIN, None);
     let (path, record) = lure.bktu_rustup_shimmed(name, compiler);
     (lure, tabtarget, tackroom, path, record)
@@ -572,8 +599,12 @@ fn zbktw_asked(record: &Path) -> Vec<(PathBuf, String)> {
 /// compiler answering as itself, its success said by channel.
 #[test]
 fn bktw_rebed_lays_the_pin_and_every_channel_the_hurdles_demand() {
-    let (lure, tabtarget, tackroom, path, record) =
-        zbktw_door_seat("rebed-sequence", true, &bktu_answering_its_channel());
+    let (lure, tabtarget, tackroom, path, record) = zbktw_door_seat(
+        "rebed-sequence",
+        true,
+        &bktu_answering_its_channel(),
+        zbktw_Half::Rebed,
+    );
 
     let out = lure.bktu_dispatch_stating(
         &tabtarget,
@@ -650,6 +681,7 @@ fn bktw_rebed_relays_only_the_channel_that_does_not_answer() {
         "rebed-only-unanswering",
         true,
         &bktu_answering_its_channel(),
+        zbktw_Half::Rebed,
     );
     bktu_toolchain_laid(
         &tackroom,
@@ -717,8 +749,12 @@ fn bktw_rebed_relays_only_the_channel_that_does_not_answer() {
 /// install, and before the second channel is touched.
 #[test]
 fn bktw_rebed_refuses_where_the_laid_compiler_answers_another_release() {
-    let (lure, tabtarget, _tackroom, path, record) =
-        zbktw_door_seat("rebed-other-release", true, &bktu_answering("7.7.8"));
+    let (lure, tabtarget, _tackroom, path, record) = zbktw_door_seat(
+        "rebed-other-release",
+        true,
+        &bktu_answering("7.7.8"),
+        zbktw_Half::Rebed,
+    );
 
     let out = lure.bktu_dispatch_stating(
         &tabtarget,
@@ -752,8 +788,12 @@ fn bktw_rebed_refuses_where_the_laid_compiler_answers_another_release() {
 /// and names the declaration it could not read.
 #[test]
 fn bktw_rebed_refuses_an_unread_demand_before_it_uninstalls_anything() {
-    let (lure, tabtarget, _tackroom, path, record) =
-        zbktw_door_seat("rebed-undeclared", false, &bktu_answering_its_channel());
+    let (lure, tabtarget, _tackroom, path, record) = zbktw_door_seat(
+        "rebed-undeclared",
+        false,
+        &bktu_answering_its_channel(),
+        zbktw_Half::Rebed,
+    );
 
     let out = lure.bktu_dispatch_stating(
         &tabtarget,
@@ -777,6 +817,249 @@ fn bktw_rebed_refuses_an_unread_demand_before_it_uninstalls_anything() {
         zbktw_asked(&record).is_empty(),
         "rustup was asked nothing: {}",
         said, //
+    );
+}
+
+/// What a finder seat's coordinator says once the finder has answered and the
+/// cargo it found has run.
+const ZBKTW_FOUND: &str = "the finder answered and the coordinator went on";
+
+/// What every refusal of the finder carries: the tail of the handbook's path
+/// as the refusal composes it beneath the tools directory, and the heading of
+/// the section that says what to lay.
+const ZBKTW_HANDBOOK_TAIL: &str = "bkk/HANDBOOK.md";
+const ZBKTW_HANDBOOK_SECTION: &str = concat!(
+    "What the kennel asks of the ",
+    bkg_bus_station_base!(), //
+);
+
+/// What no refusal of the finder may carry on either stream: a shell's own
+/// words for a program it could not find.
+const ZBKTW_RAW_ERRORS: &[&str] = &["command not found", "No such file or directory"];
+
+/// The coordinator body driving the finder as a door does: refuse where it
+/// finds nothing, then take the cargo it found and run it.
+fn zbktw_finder_body() -> String {
+    format!(
+        "bkcb_rustup_or_die\n\
+         z_cargo=$(bkcb_cargo_capture) || buc_die_now \"the finder answered and its capture did not\"\n\
+         \"${{z_cargo}}\" --version\n\
+         echo \"{}\"\n",
+        ZBKTW_FOUND, //
+    )
+}
+
+/// A program body that leaves `mark` when spawned and answers nothing.
+fn zbktw_marked(mark: &Path) -> String {
+    format!(
+        "#!/bin/sh\n: > '{}'\nexit 0\n",
+        mark.display(), //
+    )
+}
+
+/// A path composed of `ahead`, in order, then this station's own path with
+/// every directory holding a rustup dropped.
+fn zbktw_path(ahead: &[&Path]) -> std::ffi::OsString {
+    let mut elements: Vec<PathBuf> = ahead.iter().map(|dir| dir.to_path_buf()).collect();
+    elements.extend(bktu_path_rustupless());
+    std::env::join_paths(elements).expect("a composed path element carries no separator")
+}
+
+/// The finder's refusal, as every arm reads it: non-zero, naming the handbook's
+/// path and section on one of its streams, and carrying no raw shell error on
+/// either.
+fn zbktw_refused_by_name(out: &std::process::Output) {
+    let said = String::from_utf8_lossy(&out.stdout);
+    let told = String::from_utf8_lossy(&out.stderr);
+    assert_ne!(
+        out.status.code(),
+        Some(0),
+        "the finder refused: {}\n{}",
+        said,
+        told, //
+    );
+    assert!(
+        (said.contains(ZBKTW_HANDBOOK_TAIL) && said.contains(ZBKTW_HANDBOOK_SECTION))
+            || (told.contains(ZBKTW_HANDBOOK_TAIL) && told.contains(ZBKTW_HANDBOOK_SECTION)),
+        "the refusal names the handbook and its section: {}\n{}",
+        said,
+        told, //
+    );
+    for raw in ZBKTW_RAW_ERRORS {
+        assert!(
+            !said.contains(raw) && !told.contains(raw),
+            "the refusal carries a raw shell error '{}': {}\n{}",
+            raw,
+            said,
+            told, //
+        );
+    }
+}
+
+/// THE FINDER REFUSES A PATH OFFERING NO RUSTUP, behind its positive control.
+/// The control: a rustup of the hurdle's own with a cargo beside it, ahead of
+/// the station's path with every rustup dropped, passes the find, and the cargo
+/// beside it is the one run, leaving its mark. The arm: the same seat, the same
+/// path without the planted rustup and with a cargo of the hurdle's own standing
+/// on it, refuses naming the handbook and spawns that cargo never.
+#[test]
+fn bktw_the_finder_refuses_a_path_offering_no_rustup_behind_its_control() {
+    let lure = bktu_Lure::bktu_compose("finder-no-rustup");
+    let (tabtarget, tackroom) = zbktw_seat(&lure, "finder-no-rustup", &zbktw_finder_body());
+
+    let found_mark = tackroom.join("found-cargo-spawned");
+    let beside = lure.bktu_programs(
+        "finder-beside",
+        &[
+            ("rustup", "#!/bin/sh\nexit 3\n"),
+            ("cargo", &zbktw_marked(&found_mark)),
+        ],
+    );
+    let out = lure.bktu_dispatch_stating(
+        &tabtarget,
+        &[],
+        &[
+            ("PATH", zbktw_path(&[&beside]).as_os_str()),
+            zbktw_auto_install_off(),
+        ],
+    );
+    let said = String::from_utf8_lossy(&out.stdout);
+    assert_eq!(
+        out.status.code(),
+        Some(0),
+        "the control: a rustup with its cargo beside it passes the find: {}\n{}",
+        said,
+        String::from_utf8_lossy(&out.stderr), //
+    );
+    assert!(
+        said.contains(ZBKTW_FOUND) && found_mark.exists(),
+        "the control: the cargo beside the found rustup ran: {}",
+        said, //
+    );
+
+    let stray_mark = tackroom.join("stray-cargo-spawned");
+    let stray = lure.bktu_programs("finder-stray", &[("cargo", &zbktw_marked(&stray_mark))]);
+    let out = lure.bktu_dispatch_stating(
+        &tabtarget,
+        &[],
+        &[
+            ("PATH", zbktw_path(&[&stray]).as_os_str()),
+            zbktw_auto_install_off(),
+        ],
+    );
+    zbktw_refused_by_name(&out);
+    assert!(
+        !stray_mark.exists() && !String::from_utf8_lossy(&out.stdout).contains(ZBKTW_FOUND),
+        "nothing ran past the refusal: {}",
+        String::from_utf8_lossy(&out.stdout), //
+    );
+}
+
+/// THE FINDER REFUSES A RUSTUP WITH NO CARGO BESIDE IT, and never takes a cargo
+/// standing apart. A rustup of the hurdle's own stands alone in its directory,
+/// and a cargo of the hurdle's own stands later on the path and leaves a mark
+/// when spawned: the find refuses naming the handbook, and the mark is never
+/// left.
+#[test]
+fn bktw_the_finder_refuses_a_rustup_with_no_cargo_beside_it_spawning_none_later() {
+    let lure = bktu_Lure::bktu_compose("finder-no-cargo");
+    let (tabtarget, tackroom) = zbktw_seat(&lure, "finder-no-cargo", &zbktw_finder_body());
+
+    let alone = lure.bktu_programs("finder-alone", &[("rustup", "#!/bin/sh\nexit 3\n")]);
+    let later_mark = tackroom.join("later-cargo-spawned");
+    let later = lure.bktu_programs("finder-later", &[("cargo", &zbktw_marked(&later_mark))]);
+    let out = lure.bktu_dispatch_stating(
+        &tabtarget,
+        &[],
+        &[
+            ("PATH", zbktw_path(&[&alone, &later]).as_os_str()),
+            zbktw_auto_install_off(),
+        ],
+    );
+
+    zbktw_refused_by_name(&out);
+    assert!(
+        !later_mark.exists(),
+        "a cargo standing apart from the found rustup was spawned: {}",
+        String::from_utf8_lossy(&out.stdout), //
+    );
+}
+
+/// A DOOR'S OWN CONVERGE REFUSES BEFORE ANY CARGO IS SPAWNED where the path
+/// offers no rustup. The converge every door of the whistle takes is driven
+/// over a posed kit pin, with a cargo of the hurdle's own on the path leaving a
+/// mark when spawned and no rustup anywhere on it: the converge refuses naming
+/// the handbook, and the mark is never left.
+#[test]
+fn bktw_a_doors_converge_with_no_rustup_refuses_spawning_no_cargo() {
+    let (lure, tabtarget, tackroom, _path, _record) = zbktw_door_seat(
+        "converge-no-rustup",
+        true,
+        &bktu_answering_its_channel(),
+        zbktw_Half::Converge,
+    );
+    let mark = tackroom.join("cargo-spawned");
+    let stray = lure.bktu_programs("converge-stray", &[("cargo", &zbktw_marked(&mark))]);
+
+    let out = lure.bktu_dispatch_stating(
+        &tabtarget,
+        &[],
+        &[
+            ("PATH", zbktw_path(&[&stray]).as_os_str()),
+            zbktw_auto_install_off(),
+        ],
+    );
+
+    zbktw_refused_by_name(&out);
+    assert!(
+        !mark.exists(),
+        "a cargo was spawned on the way to the refusal: {}",
+        String::from_utf8_lossy(&out.stdout), //
+    );
+}
+
+/// REBED'S TOOLCHAIN HALF REFUSES WITH NO RUSTUP ON THE PATH, AND ASKS NOTHING.
+/// The pin's channel stands gutted in the posed tackroom, so a half that reached
+/// its proofs would lay it; with no rustup on the path the half refuses naming
+/// the handbook, the planted rustup off the path is asked nothing, and the
+/// gutted toolchain stands where it stood.
+#[test]
+fn bktw_rebeds_toolchain_half_with_no_rustup_refuses_asking_nothing() {
+    let (lure, tabtarget, tackroom, _path, record) = zbktw_door_seat(
+        "rebed-no-rustup",
+        true,
+        &bktu_answering_its_channel(),
+        zbktw_Half::Rebed,
+    );
+    let gutted = tackroom
+        .join(BKCL_RUSTUP_DIR)
+        .join("toolchains")
+        .join(ZBKTW_POSED_TOOLCHAIN);
+    assert!(
+        gutted.is_dir(),
+        "the seat lays the pin's channel gutted at {}",
+        gutted.display(), //
+    );
+
+    let out = lure.bktu_dispatch_stating(
+        &tabtarget,
+        &[],
+        &[
+            ("PATH", zbktw_path(&[]).as_os_str()),
+            zbktw_auto_install_off(),
+        ],
+    );
+
+    zbktw_refused_by_name(&out);
+    assert!(
+        zbktw_asked(&record).is_empty(),
+        "rustup was asked something: {}",
+        String::from_utf8_lossy(&out.stdout), //
+    );
+    assert!(
+        gutted.is_dir() && !String::from_utf8_lossy(&out.stdout).contains("Uninstalling"),
+        "the half reached a channel past its refusal: {}",
+        String::from_utf8_lossy(&out.stdout), //
     );
 }
 

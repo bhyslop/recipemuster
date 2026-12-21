@@ -48,7 +48,7 @@ const BUTP_PROGRAM: &str = "shellcheck";
 /// The oldest edition that honours the rc file.
 ///
 /// Read off the ground the substrate's qualification gives for its own fixed
-/// edition (`Tools/buk/buq_qualify.sh`): the rc file flag did not exist before
+/// edition (`Tools/buk/buq0/buq_qualify.sh`): the rc file flag did not exist before
 /// 0.10.0, and an older binary rejects it and runs with none of the estate's
 /// rules, which is a false pass rather than a refusal.
 const BUTP_FLOOR: [u32; 3] = [0, 10, 0];
@@ -61,7 +61,7 @@ const BUTP_VERSION_LEAD: &str = "version:";
 
 /// A file the listing must carry, so an empty or misrooted listing is red rather
 /// than a clean pass over nothing.
-const BUTP_CONTROL: &str = "Tools/buk/buq_qualify.sh";
+const BUTP_CONTROL: &str = "Tools/buk/buq0/buq_qualify.sh";
 
 /// The floor as the program prints a version.
 fn zbutp_floor_text() -> String {
@@ -197,7 +197,7 @@ fn butp_lint_every_tracked_bash_file() {
         .expect("the tools directory has a name")
         .to_string_lossy()
         .to_string();
-    let rcfile = substrate.join("busc_shellcheckrc");
+    let rcfile = substrate.join("bus0/busc_shellcheckrc");
     assert!(
         rcfile.is_file(),
         "no rc file stands at {}",

@@ -61,7 +61,7 @@
 // A STRUCK EXERGUE FILE IS ASKED A DIFFERENT QUESTION, against a different far
 // side, and the election module holds its reader (`bkce_struck`). It carries the
 // LANDED reading — the newest trunk landing over its elected set's files that
-// the seat holds, written by `Tools/buk/bue_exergue.sh`, which walks from the
+// the seat holds, written by `Tools/buk/bue0/bue_exergue.sh`, which walks from the
 // merge base of `HEAD` and the trunk counterpart — so its comparison runs
 // against that same merge base (`bkce_merge_base`) and never `HEAD` itself.
 // What stales the file is then exactly what a strike here would cure: a landing
@@ -87,6 +87,7 @@ use crate::bkco_output::{
     BKCO_VERB_REBED, //
 };
 use crate::bkcq_kibble;
+use crate::bkcq_kibble::BKCQ_NEXTEST;
 use crate::bkcr_resolve::bkcr_Collar;
 use crate::bkcx_python;
 use crate::bkcx_python::{
@@ -127,6 +128,12 @@ pub struct bkcd_Absence {
     /// app collar's residence or a declared exergue, its collar naming a strike.
     /// Empty where a heel supplies it or nothing the converge runs does.
     pub strike: Vec<String>,
+    /// The kit's brood holding the declaration `heel` names, where it stands
+    /// there and in no weaned copy: a kibble or a python collar one of the
+    /// kit's own suites reaches. The heel door reads the weaned set alone, so
+    /// rebed performs heel's own act over the brood in its own process. `None`
+    /// for every declaration the weaned set holds.
+    pub brood: Option<PathBuf>,
 }
 
 /// What the preflight reads of a tree: every precondition it does not meet, and
@@ -222,6 +229,7 @@ pub fn bkcd_preflight_at(
                 supply: bkco_call(dispatch.bkcr_tabtargets(), BKCO_VERB_HEEL, Some(&name)),
                 heel: Some(name.clone()),
                 strike: Vec::new(),
+                brood: None,
             });
         }
     }
@@ -254,7 +262,216 @@ pub fn bkcd_preflight_at(
         &mut unhitched,
     )?;
 
+    zbkcd_reached(repository, dispatch, feedroom, collars, python, &mut absent)?;
+
     Ok(bkcd_Ready { absent, unhitched })
+}
+
+/// The kit's own suites, each beside the declarations of the kit's brood its
+/// hurdles reach.
+///
+/// A HURDLE'S DEMAND, HELD HERE BECAUSE NO DECLARATION OF A TREE STATES IT. The
+/// suites plant the kit's own declarations into the lures they drive: the uv and
+/// nextest kibbles, copied so a spawn composes the residence the station holds,
+/// and the hello exemplar whole, which the substrate's suite syncs sealed —
+/// offline, no interpreter fetched — so its interpreter and every package its
+/// lock names must already stand in the tackroom. The kit's own tree weans
+/// every one of them and their heels lay them; a tree weaning a suite of the kit
+/// and none of its exemplars weans nothing that would, and the suite reds there
+/// on a station its declarations never readied.
+const ZBKCD_REACHED: &[(&str, &[&str])] = &[
+    (BKCD_KENNEL_SUITE, &[BKCX_UV, BKCQ_NEXTEST]),
+    (BKCD_SUBSTRATE_SUITE, &[BKCX_UV, BKCD_EXEMPLAR]),
+];
+
+/// The kennel's own suite, over its own crate.
+pub const BKCD_KENNEL_SUITE: &str = "bki_suite";
+
+/// The substrate's suite, which stands in this kit because the substrate holds
+/// no Rust.
+pub const BKCD_SUBSTRATE_SUITE: &str = "butun_suite";
+
+/// The hello exemplar's suite collar, whose environment stands on the
+/// interpreter and the packages the substrate's suite syncs sealed.
+pub const BKCD_EXEMPLAR: &str = "bkepn_suite";
+
+/// What the kit's own suites reach and the weaned set does not hold: each
+/// kibble's residence, and each python collar's environment.
+///
+/// ONLY WHAT THE WEANED SET DOES NOT HOLD. A weaned copy equals its brood, so a
+/// declaration the set holds is read where the set's own readings read it, and
+/// never twice; an environment standing on the seat a weaned collar's stands
+/// on is read once, by that collar — the seat being keyed on the project's own
+/// path.
+///
+/// THE DECLARATION IS READ FROM THE BROOD THAT CARRIES IT, through this dispatch
+/// reading that brood as its set (`bkcr_from_brood`), so every reading below is
+/// the one a weaned copy would be read by. A tree whose tools carry no brood of
+/// that name holds nothing to read, and its suite of that name is its own.
+///
+/// THE KIBBLES ARE READ FIRST, the environments after, on the weaned readings'
+/// own ground: an environment's readings past its record reach uv at its
+/// residence, so where uv stands unplaced the record alone is read and uv's own
+/// absence is already in the report.
+///
+/// A DECLARATION THE KIT GOT WRONG IS STEPPED OVER, as an unsound kibble is: its
+/// findings are the kit's to repair where the kit is made, and an absence naming
+/// it would send a reader to a converge that refuses.
+fn zbkcd_reached(
+    repository: &Path,
+    dispatch: &crate::bkcr_resolve::bkcr_Dispatch,
+    feedroom: &bkcq_kibble::bkcq_Feedroom,
+    collars: &[bkcr_Collar],
+    python: &[(&bkcx_Collar, &bkcx_Seat)],
+    absent: &mut Vec<bkcd_Absence>,
+) -> Result<(), String> {
+    let mut reached: Vec<(&str, &str)> = Vec::new();
+
+    for collar in collars {
+        let Some((suite, needs)) = ZBKCD_REACHED
+            .iter()
+            .find(|(suite, _)| *suite == collar.name)
+        else {
+            continue;
+        };
+
+        for need in needs.iter() {
+            if !reached.iter().any(|(held, _)| held == need) {
+                reached.push((need, suite));
+            }
+        }
+    }
+
+    if reached.is_empty() {
+        return Ok(());
+    }
+
+    let weaned = dispatch.bkcr_weaned();
+    let mut held: Vec<String> = Vec::new();
+    for instance in bkcq_kibble::bkcq_walk(repository, weaned)?
+        .into_iter()
+        .chain(bkcx_python::bkcx_walk(repository, weaned)?)
+    {
+        if let Some(name) = instance.file_name() {
+            held.push(name.to_string_lossy().into_owned());
+        }
+    }
+
+    let mut environments: Vec<(&str, &str, PathBuf)> = Vec::new();
+
+    for (need, suite) in &reached {
+        if held.iter().any(|name| name == need) {
+            continue;
+        }
+
+        let Some(brood) = crate::bkcr_resolve::bkcr_brood_of(repository, need)? else {
+            continue;
+        };
+
+        let kibbles = bkcq_kibble::bkcq_walk(repository, &brood)?;
+        if !kibbles
+            .iter()
+            .any(|instance| instance.file_name().is_some_and(|name| name == *need))
+        {
+            environments.push((need, suite, brood));
+            continue;
+        }
+
+        let resolved = bkcq_kibble::bkcq_resolve(repository, &brood, need)?;
+        if !resolved.findings.is_empty() {
+            continue;
+        }
+
+        let residence = resolved.kibble.bkcq_residence(feedroom);
+        if residence.is_file() {
+            continue;
+        }
+
+        absent.push(bkcd_Absence {
+            subject: format!(
+                "the kibble '{}' — {} {}, which the kit's own suite '{}' reaches",
+                need,
+                resolved.kibble.bkcq_field("BKRK_PROGRAM"),
+                resolved.kibble.bkcq_field("BKRK_VERSION"),
+                suite, //
+            ),
+            at: residence,
+            stands: None,
+            supply: bkco_call(dispatch.bkcr_tabtargets(), BKCO_VERB_REBED, None),
+            heel: Some(need.to_string()),
+            strike: Vec::new(),
+            brood: Some(brood),
+        });
+    }
+
+    for (need, suite, brood) in environments {
+        let bred = dispatch.bkcr_from_brood(&brood);
+
+        let resolved = bkcx_python::bkcx_resolve(repository, &bred, need)?;
+        if !resolved.findings.is_empty() {
+            continue;
+        }
+
+        let collar = resolved.collar;
+        let seat = bkcx_python::bkcx_seat(&bred, &collar)?;
+
+        if python
+            .iter()
+            .any(|(_, standing)| standing.environment == seat.environment)
+        {
+            continue;
+        }
+
+        // UV IS ASKED OF THE BROOD, since the readings past the record spawn the
+        // uv the brood declares — the residence a weaned copy would compose too,
+        // a weaned copy equalling its brood.
+        let uv_placed = bkcq_kibble::bkcq_walk(repository, &brood)?
+            .iter()
+            .any(|instance| instance.file_name().is_some_and(|name| name == BKCX_UV))
+            && bkcq_kibble::bkcq_resolve(repository, &brood, BKCX_UV)?
+                .kibble
+                .bkcq_residence(feedroom)
+                .is_file();
+
+        let unanswered = if uv_placed {
+            bkcx_python::bkcx_unanswered_at(repository, &bred, &collar, &seat)?
+        } else {
+            bkcx_python::bkcx_marque_at(repository, &collar, &seat)?
+        };
+
+        let Some(unanswered) = unanswered else {
+            continue;
+        };
+
+        let heel = unanswered.bkcx_heel(&collar);
+        let supply = match heel {
+            Some(_) => bkco_call(dispatch.bkcr_tabtargets(), BKCO_VERB_REBED, None),
+            None => format!(
+                "the kit's own lock at {} no longer answers its manifest — a defect of the kit, \
+                 repaired where the kit is made and carried here by its next delivery",
+                collar.bkcx_project().display(), //
+            ),
+        };
+
+        absent.push(bkcd_Absence {
+            subject: format!(
+                "the environment of the python collar '{}' — its project {} on CPython {}, which \
+                 the kit's own suite '{}' reaches",
+                need,
+                collar.bkcx_project().display(),
+                bkcx_python::bkcx_pinned(repository, &collar)?,
+                suite, //
+            ),
+            at: seat.environment.clone(),
+            stands: unanswered.bkcx_plaint(&collar, &seat),
+            supply,
+            heel,
+            strike: Vec::new(),
+            brood: Some(brood),
+        });
+    }
+
+    Ok(())
 }
 
 /// Every python course's environment: absent, or standing and not answering what
@@ -338,6 +555,7 @@ fn zbkcd_environments(
             supply: unanswered.bkcx_supply(collar, dispatch.bkcr_tabtargets()),
             heel: unanswered.bkcx_heel(collar),
             strike: Vec::new(),
+            brood: None,
         });
     }
 
@@ -528,6 +746,7 @@ fn zbkcd_app_absence(
             ),
             heel: None,
             strike: Vec::new(),
+            brood: None,
         },
         None => bkcd_Absence {
             subject,
@@ -536,6 +755,7 @@ fn zbkcd_app_absence(
             supply: zbkcd_supply(collar, tabtargets),
             heel: zbkcd_heel(collar),
             strike: zbkcd_strike(collar),
+            brood: None,
         },
     }
 }
@@ -589,6 +809,7 @@ fn zbkcd_exergues(
                     supply,
                     heel: None,
                     strike: strike.clone(),
+                    brood: None,
                 });
                 continue;
             }
@@ -603,6 +824,7 @@ fn zbkcd_exergues(
                         supply,
                         heel: None,
                         strike: strike.clone(),
+                        brood: None,
                     });
                     continue;
                 }
@@ -624,6 +846,7 @@ fn zbkcd_exergues(
                         supply,
                         heel: None,
                         strike: strike.clone(),
+                        brood: None,
                     });
                     continue;
                 }
@@ -647,6 +870,7 @@ fn zbkcd_exergues(
                     supply,
                     heel: None,
                     strike: strike.clone(),
+                    brood: None,
                 });
             }
         }
@@ -717,6 +941,7 @@ fn zbkcd_sets(
             supply: zbkcd_supply(collar, dispatch.bkcr_tabtargets()),
             heel: None,
             strike: zbkcd_strike(collar),
+            brood: None,
         });
     }
 
@@ -805,21 +1030,28 @@ fn zbkcd_listed(lead: String, absent: &[bkcd_Absence], closing: &str) -> String 
             ),
         };
 
-        let supplied = match &absence.heel {
-            Some(name) => format!(
+        let supplied = match (&absence.heel, &absence.brood) {
+            (Some(name), Some(brood)) => format!(
+                "{}, which performs {} {} over the kit's brood {}",
+                BKCO_VERB_REBED,
+                BKCO_VERB_HEEL,
+                name,
+                brood.display(), //
+            ),
+            (Some(name), None) => format!(
                 "{}, which performs {} {}",
                 BKCO_VERB_REBED,
                 BKCO_VERB_HEEL,
                 name, //
             ),
-            None if !absence.strike.is_empty() => {
+            (None, _) if !absence.strike.is_empty() => {
                 format!(
                     "{}, which runs {}",
                     BKCO_VERB_REBED,
                     absence.strike.join(", "), //
                 )
             }
-            None => absence.supply.clone(),
+            (None, _) => absence.supply.clone(),
         };
 
         said.push_str(&format!(

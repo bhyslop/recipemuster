@@ -188,7 +188,7 @@ const ZRBVTEM_SWEEP_CLEAN: &[&str] = &[
     "README.md",
     "LICENSE",
     "Tools/rbk/rba0/rbau_auth.sh",
-    "Tools/buk/buc_command.sh",
+    "Tools/buk/buc0/buc_command.sh",
     "tt/rbw-cC.Zarnell.tadmor.sh",
     "tt/rbw-mR.PayorRazesManor.sh",
     "rbmm_moorings/rben_fdkyclk/fdkyclk-asserter-key.pem", //
@@ -307,7 +307,7 @@ fn rbvtem_matcher_longest_wins() {
         "the kennel kit is withheld", //
     );
 
-    let parcel_kit = rbvcem_judge("Tools/bpk/bpi_install.sh");
+    let parcel_kit = rbvcem_judge("Tools/bpk/bpi0/bpi_install.sh");
     assert!(
         matches!(parcel_kit, Some((rbvcem_Disposition::Withhold, _))),
         "the parcel kit is withheld", //

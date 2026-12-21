@@ -46,8 +46,8 @@ use but::buth_hurdle::buth_Bench;
 /// The modules the predicate needs: the yelp module its log channel renders
 /// through, and the command module the predicate itself stands in.
 const BUTO_MODULES: &[&str] = &[
-    "buym_yelp.sh",
-    "buc_command.sh", //
+    "buy0/buym_yelp.sh",
+    "buc0/buc_command.sh", //
 ];
 
 /// The payload every case copies.

@@ -27,8 +27,15 @@
 # stated here, under this kit's own head, and this file names nothing outside the
 # kit and the substrate.
 #
-# TWO ACTS AND NO THIRD. Read the station's declaration, and refuse one that
-# names the station user's own homes. The two homes beneath it are composed here
+# THREE ACTS AND NO FOURTH. Read the station's declaration, refuse one that
+# names the station user's own homes, and find the rustup this shell's path
+# offers with the cargo standing beside it, refusing by name where either is
+# missing. The finder reads no version, installs nothing and looks nowhere past
+# the path; its refusal hands its reader the kit's handbook, which says what to
+# lay. Every bash entry of the kit sources this file, so the bootstrap, rebed's
+# toolchain half and the kennelman meet that one refusal.
+#
+# The two homes beneath the declaration are composed here
 # (BKCB_CARGO_HOME, BKCB_RUSTUP_HOME) and EXPORTED NOWHERE: each toolchain command
 # the kit's bash runs states them on itself, and the kennel derives the same two
 # beneath the tackroom its dispatch file names and states them on every command
@@ -56,6 +63,9 @@ set -euo pipefail
 test -z "${ZBKCB_SOURCED:-}" || buc_die_now "Module bkcb multiply sourced - check sourcing hierarchy"
 ZBKCB_SOURCED=1
 
+# The substrate's generated word constants, which the finder's refusal cites.
+source "${BASH_SOURCE[0]%/*}/../../buk/bub0/bubg_breviary.sh" || buc_die_now "Failed to source bubg_breviary.sh"
+
 zbkcb_kindle() {
   test -z "${ZBKCB_KINDLED:-}" || buc_die_now "Module bkcb already kindled"
 
@@ -82,6 +92,11 @@ zbkcb_kindle() {
   # BKCL_CONVERGE_SENTENCE in src/bkcl_leash.rs, and a hurdle holds the two equal.
   readonly ZBKCB_CONVERGE_SENTENCE="A routine invocation verifies and refuses; it never downloads unasked. Every toolchain the kennel requires is laid by its readiness converge,"
   readonly ZBKCB_REBED_DOOR="rebed - tt/bkw-r.Rebed.sh"
+
+  # Where the finder's refusal sends its reader: the kit's handbook, and the
+  # heading of its section that says what a machine running the kit lays.
+  readonly ZBKCB_HANDBOOK="${BURC_TOOLS_DIR:-}/bkk/HANDBOOK.md"
+  readonly ZBKCB_HANDBOOK_SECTION="What the kennel asks of the ${BUBG_STATION_BASE}"
 
   readonly ZBKCB_KINDLED=1
 }
@@ -127,6 +142,61 @@ bkcb_ensure() {
     || buc_die_now "BURS_TACKROOM is unset - the kennel homes the pinned Rust toolchain and the cargo registry in the station's tackroom and will not fall back to a per-clone copy. Declare it in the station file (inspect with tt/buw-rsr.RenderStationRegime.sh), e.g. BURS_TACKROOM=../tackroom-buk"
 
   zbkcb_admissible_or_die "${ZBKCB_TACKROOM}"
+}
+
+# The rustup this shell's path offers first, printed by the path it stands at,
+# where a cargo stands beside it as a program; return 1 otherwise.
+#
+# THE PATH ALONE IS SEARCHED, and nothing past it: no home is guessed at and no
+# well-known directory tried, so what a door finds is what the shell that ran it
+# finds. Rustup's installer lays cargo and rustup in one directory, and the
+# cargo standing there is the one that honours the channel a build states; a
+# cargo standing apart from rustup is never taken in its place.
+bkcb_rustup_capture() {
+  zbkcb_sentinel
+
+  local z_rustup=""
+  z_rustup=$(buc_executable_path_capture rustup) || return 1
+
+  local -r z_cargo="${z_rustup%/*}/cargo"
+  test -f "${z_cargo}" || return 1
+  test -x "${z_cargo}" || return 1
+
+  echo "${z_rustup}"
+}
+
+# The cargo standing beside the rustup this shell's path offers first, printed
+# by the path it stands at; return 1 where bkcb_rustup_capture finds none.
+bkcb_cargo_capture() {
+  zbkcb_sentinel
+
+  local z_rustup=""
+  z_rustup=$(bkcb_rustup_capture) || return 1
+
+  echo "${z_rustup%/*}/cargo"
+}
+
+# Refuse a shell whose path offers no rustup, or a rustup with no cargo beside
+# it, naming the kit's handbook and the section that says what to lay. Called
+# ahead of either capture above, so a missing program meets this refusal and
+# never a bare failure of the capture.
+#
+# IT INSTALLS NOTHING, on the tackroom's own ground: a routine invocation
+# verifies and refuses, and the remedy is the handbook's to state.
+bkcb_rustup_or_die() {
+  zbkcb_sentinel
+  buc_doc_brief "Refuse a shell whose path offers no rustup, or a rustup with no cargo beside it, naming the kit's handbook and its section"
+  buc_doc_shown || return 0
+
+  local z_rustup=""
+  z_rustup=$(buc_executable_path_capture rustup) \
+    || buc_die_now "No rustup stands on this shell's path, and every build here runs through the cargo beside it - lay rustup as ${ZBKCB_HANDBOOK} says under '${ZBKCB_HANDBOOK_SECTION}'"
+
+  local -r z_cargo="${z_rustup%/*}/cargo"
+  test -f "${z_cargo}" \
+    || buc_die_now "rustup stands at ${z_rustup} with no cargo beside it at ${z_cargo}, and every build here runs through that cargo - lay rustup as ${ZBKCB_HANDBOOK} says under '${ZBKCB_HANDBOOK_SECTION}'"
+  test -x "${z_cargo}" \
+    || buc_die_now "rustup stands at ${z_rustup}, and ${z_cargo} beside it is no program - lay rustup as ${ZBKCB_HANDBOOK} says under '${ZBKCB_HANDBOOK_SECTION}'"
 }
 
 # Refuse the channel's proof: the condition met, then the door that re-lays the

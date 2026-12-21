@@ -109,7 +109,7 @@
 //! delivered root where that binary's build struck them, asked whether the trunk
 //! counterpart has moved beneath them. The binary itself is never asked, because
 //! no contract obliges a binary to answer a fence question, and a binary given a
-//! question it does not know answers with whatever its door does with a stranger.
+//! question it does not know answers with whatever its door does with an unknown argument.
 //!
 //! THAT FENCE READING KEEPS THE COUNTERPART AS ITS FAR SIDE, though the striker
 //! walks from the merge base of `HEAD` and the counterpart. The question is
@@ -182,7 +182,7 @@ pub const BKCE_SEAT_FAR: &str = "HEAD";
 /// The remote whose recorded head names the trunk counterpart.
 ///
 /// A SECOND STATEMENT OF A FACT THE STRIKER HOLDS, and named as one.
-/// `Tools/buk/bue_exergue.sh` takes the remote from its caller and resolves
+/// `Tools/buk/bue0/bue_exergue.sh` takes the remote from its caller and resolves
 /// `refs/remotes/<remote>/HEAD`; the kennel, judging a file that striker wrote,
 /// must resolve the same ref and has no caller to take the name from, so it
 /// states the word here.
@@ -726,7 +726,7 @@ pub fn bkce_concord(
 /// (`bkce_merge_base`), which is where the striker's walk starts.
 ///
 /// RESOLVED THE WAY THE STRIKER RESOLVES IT, never taken as a branch name.
-/// `Tools/buk/bue_exergue.sh` reads `refs/remotes/<remote>/HEAD` so that no
+/// `Tools/buk/bue0/bue_exergue.sh` reads `refs/remotes/<remote>/HEAD` so that no
 /// caller carries a copy of which branch a repository calls its trunk, and a
 /// reader judging what that striker wrote must name the same ref by the same
 /// road, or the two will one day disagree about which line the trunk is.
@@ -816,7 +816,7 @@ pub fn bkce_trunk(repository: &Path) -> Result<String, String> {
 /// `bkce_trunk` named: the newest trunk commit the seat holds.
 ///
 /// THE PREFLIGHT'S FAR SIDE, BECAUSE IT IS THE STRIKER'S START.
-/// `Tools/buk/bue_exergue.sh` walks from this commit, so a struck file compared
+/// `Tools/buk/bue0/bue_exergue.sh` walks from this commit, so a struck file compared
 /// against it reads outrun exactly where a strike here would write a different
 /// stamp. Compared against the counterpart instead, a seat standing behind would
 /// read its file outrun, and the strike rebed runs would write the same stamp,
@@ -1163,7 +1163,7 @@ pub struct bkce_Struck {
 /// two would part the day the striker's shape moved.
 ///
 /// THE SHAPE IS THE STRIKER'S AND THE CONSTANT'S NAME IS THE CALLER'S.
-/// `Tools/buk/bue_exergue.sh` writes `pub const <NAME>: &str = "<sha>";` and
+/// `Tools/buk/bue0/bue_exergue.sh` writes `pub const <NAME>: &str = "<sha>";` and
 /// `pub const <NAME>_ROOTS: &[&str] = &[ ... ];` with one quoted file of the
 /// elected set per line, and the striker's caller states `<NAME>`. So
 /// the sha is the first string constant shaped like a position, and the files
@@ -1327,7 +1327,7 @@ pub fn bkce_pinned(collar: &bkcr_Collar) -> bool {
 /// did not change outrun.
 ///
 /// THE SEAT'S OWN LINE, never the trunk counterpart. A commit made at a linked
-/// worktree never enters the landed walk `Tools/buk/bue_exergue.sh` takes, so a seat
+/// worktree never enters the landed walk `Tools/buk/bue0/bue_exergue.sh` takes, so a seat
 /// judging itself by landings would sit still while its own source moved.
 ///
 /// The election's grammar is git's own — a directory reaches everything beneath

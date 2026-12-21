@@ -40,8 +40,11 @@ use std::path::{
     PathBuf, //
 };
 
-/// The trampoline every tabtarget execs, relative to the project root.
-const ZBKHLRG_TRAMPOLINE: &str = "tt/z-launcher.sh";
+/// The directory the project's tabtargets and their trampoline stand in,
+/// relative to the project root. The trampoline is read by its config line and
+/// never by its name, so a project whose trampoline wears either name reads
+/// alike.
+const ZBKHLRG_TABTARGET_DIR: &str = "tt";
 
 /// The trampoline line naming the project's config directory, up to the value.
 const ZBKHLRG_CONFIG_DIR_OPEN: &str = "z_moorings_dir=\"";
@@ -219,31 +222,56 @@ pub fn bkhlrg_within(inner: &Path, outer: &Path) -> bool {
     inner.starts_with(outer)
 }
 
-/// The config directory the trampoline names.
+/// The config directory the trampoline names: every file standing in the
+/// project's tabtarget directory is read for the line, and two naming
+/// different directories refuse, naming both.
 fn zbkhlrg_config_dir(root: &Path) -> Result<String, String> {
-    let trampoline = root.join(ZBKHLRG_TRAMPOLINE);
-    let text = std::fs::read_to_string(&trampoline).map_err(|err| {
+    let dir = root.join(ZBKHLRG_TABTARGET_DIR);
+    let entries = std::fs::read_dir(&dir).map_err(|err| {
         format!(
-            "no trampoline reads at {}: {}",
-            trampoline.display(),
+            "no directory of doors reads at {}: {}",
+            dir.display(),
             err, //
         )
     })?;
-
-    text.lines()
-        .find_map(|line| {
+    let mut files: Vec<PathBuf> = entries
+        .flatten()
+        .map(|entry| entry.path())
+        .filter(|path| path.is_file())
+        .collect();
+    files.sort();
+    let mut named: Vec<(PathBuf, String)> = Vec::new();
+    for path in files {
+        let Ok(text) = std::fs::read_to_string(&path) else {
+            continue;
+        };
+        let value = text.lines().find_map(|line| {
             line.strip_prefix(ZBKHLRG_CONFIG_DIR_OPEN)
                 .and_then(|rest| rest.split('"').next())
-        })
-        .filter(|named| !named.is_empty())
-        .map(str::to_string)
-        .ok_or_else(|| {
-            format!(
-                "the trampoline {} carries no {} line",
-                trampoline.display(),
-                ZBKHLRG_CONFIG_DIR_OPEN, //
-            )
-        })
+                .filter(|named| !named.is_empty())
+        });
+        if let Some(value) = value {
+            named.push((path, value.to_string()));
+        }
+    }
+    let Some((first, value)) = named.first().cloned() else {
+        return Err(format!(
+            "no trampoline in {} carries a {} line",
+            dir.display(),
+            ZBKHLRG_CONFIG_DIR_OPEN, //
+        ));
+    };
+    if let Some((other, theirs)) = named.iter().find(|(_, v)| *v != value) {
+        return Err(format!(
+            "the trampolines in {} disagree: {} names {} and {} names {}",
+            dir.display(),
+            first.display(),
+            value,
+            other.display(),
+            theirs, //
+        ));
+    }
+    Ok(value)
 }
 
 /// One field's value, refusing where it is absent, empty or absolute.

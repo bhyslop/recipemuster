@@ -103,7 +103,7 @@ pub const RBVCEM_ROWS: &[(&str, rbvcem_Disposition)] = &[
     // The kennel kit and the parcel kit are kept by the full repository for
     // its maintainers, and are not delivered. The kennel builds, tests and
     // lints the trees here for their iteration, and the parcel kit carries the
-    // bootstraps and the templates this tree's trampoline and launcher stubs
+    // bootstraps and the templates this tree's trampoline and station door
     // were written from; the delivered rb builds, tests, lints and cleans its
     // Rust through rb's own doors and needs neither. Both are consumed by
     // parcel, so a ruling on them is a ruling on what arrives, never an edit.
@@ -136,7 +136,7 @@ pub const RBVCEM_ROWS: &[(&str, rbvcem_Disposition)] = &[
     ("tt/bkw-", Withhold),
     ("tt/rbw-", Ship),
     ("tt/buw-", Ship),
-    ("tt/z-launcher.sh", Ship),
+    ("tt/z-coachman.sh", Ship),
     ("tt/study-", Withhold),
     ("tt/vslk-", Withhold),
     // THE MOORINGS. Every nameplate ships: README documents each as an example
@@ -161,17 +161,6 @@ pub const RBVCEM_ROWS: &[(&str, rbvcem_Disposition)] = &[
     // kennel's, read only by its doors, which the delivered rb does not carry.
     // The delivered theurge is built by rb's own doors, which read no collar.
     ("rbmm_moorings/bkd_weaned/", Withhold),
-    // LAUNCHERS ship only for the workbenches that ship — file-grain for tt/'s
-    // reason: a launcher for a withheld workbench is a dangling reference.
-    (
-        "rbmm_moorings/buml_launchers/launcher.buw_workbench.sh",
-        Ship,
-    ),
-    (
-        "rbmm_moorings/buml_launchers/launcher.rbw_workbench.sh",
-        Ship,
-    ),
-    ("rbmm_moorings/buml_launchers/", Withhold),
     // The operator's own trees.
     ("Study/", Withhold),
     (".claude/", Withhold),

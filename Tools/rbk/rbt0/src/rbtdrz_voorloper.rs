@@ -91,11 +91,11 @@ pub const RBTDRZ_NAME_VOORLOPER_DOORS: &str = "voorloper";
 
 // Repo-root-relative kit modules the direct-kindle child sources, beside the
 // two the fast fixtures already name.
-const ZRBTDRZ_BUC_COMMAND: &str = "Tools/buk/buc_command.sh";
-const ZRBTDRZ_BUYM_YELP: &str = "Tools/buk/buym_yelp.sh";
-const ZRBTDRZ_BUBC_CONSTANTS: &str = "Tools/buk/bubc_constants.sh";
-const ZRBTDRZ_BURD_REGIME: &str = "Tools/buk/burd_regime.sh";
-const ZRBTDRZ_BUH_HANDBOOK: &str = "Tools/buk/buh_handbook.sh";
+const ZRBTDRZ_BUC_COMMAND: &str = "Tools/buk/buc0/buc_command.sh";
+const ZRBTDRZ_BUYM_YELP: &str = "Tools/buk/buy0/buym_yelp.sh";
+const ZRBTDRZ_BUBC_CONSTANTS: &str = "Tools/buk/bub0/bubc_constants.sh";
+const ZRBTDRZ_BURD_REGIME: &str = "Tools/buk/bur0/burd_regime.sh";
+const ZRBTDRZ_BUH_HANDBOOK: &str = "Tools/buk/buh0/buh_handbook.sh";
 
 /// The scratch clone's basename, and the tabtarget directory inside it.
 const ZRBTDRZ_CLONE: &str = "jarrow";

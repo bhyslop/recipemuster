@@ -50,7 +50,9 @@
 # bootstrap paradox in its plainest form. The duplication is therefore bounded to
 # this file and to one invocation, and it is spelled to the same three
 # disciplines the leash holds: the pin STATED rather than inherited, --locked on
-# the invocation, and the tackroom fence stood on first.
+# the invocation, and the tackroom fence stood on first. Beside them stands one
+# finder the leash does not share: the cargo run is the one beside the rustup the
+# path offers, found by the tackroom's module and refused there by name.
 #
 # WHAT MAKES THE KENNEL STALE is the seat's position walked over the election,
 # and this door no longer reads it. build.rs does, over the same election the
@@ -71,7 +73,7 @@ zbkcw_kindle() {
 
   test -n "${BURC_TOOLS_DIR:-}" || buc_die_now "BURC_TOOLS_DIR is unset"
 
-  # z-launcher.sh normalizes cwd to the repo root before any workbench runs, so
+  # z-coachman.sh normalizes cwd to the repo root before any workbench runs, so
   # PWD is the repository the kennel is being built in and driven against.
   readonly ZBKCW_REPO_ROOT="${PWD}"
   readonly ZBKCW_KIT_DIR="${ZBKCW_REPO_ROOT}/${BURC_TOOLS_DIR}/bkk"
@@ -122,6 +124,12 @@ zbkcw_kindle() {
 zbkcw_converge() {
   bkcb_ensure
 
+  # The cargo this build runs is the one beside the rustup the path offers, so
+  # a shell lacking either is told what to lay before anything is spawned.
+  bkcb_rustup_or_die
+  local z_cargo=""
+  z_cargo=$(bkcb_cargo_capture) || buc_die_now "The cargo beside rustup could not be read again after it was found"
+
   local z_channel=""
   z_channel=$(bkcp_pin_capture "${ZBKCW_PIN_FILE}") \
     || buc_die_now "The kennel's pin at ${ZBKCW_PIN_FILE} names no channel"
@@ -133,7 +141,7 @@ zbkcw_converge() {
   # Cargo's progress lines are noise at a cold seat, so the quiet flag stands
   # here; cargo still prints a build's errors under it.
   CARGO_HOME="${BKCB_CARGO_HOME}" RUSTUP_HOME="${BKCB_RUSTUP_HOME}" \
-    cargo "+${z_channel}" build --release --quiet --manifest-path "${ZBKCW_MANIFEST}" --locked \
+    "${z_cargo}" "+${z_channel}" build --release --quiet --manifest-path "${ZBKCW_MANIFEST}" --locked \
     || z_cargo_status=$?
   test "${z_cargo_status}" -eq 0 \
     || buc_die_now "The kennel did not build (exit ${z_cargo_status})"
@@ -201,11 +209,12 @@ zbkcw_hayloft() {
 #
 # Args: <rustup argument>...
 zbkcw_rustup_or_die() {
-  # The rustup the path offers first, run by the path it was found at, so the
-  # home stated and the program run are one answer.
-  local z_rustup
-  z_rustup=$(buc_executable_path_capture rustup) \
-    || buc_die_now "No rustup stands on the path - rebed lays every toolchain through rustup and nothing else"
+  # The rustup the tackroom's finder answers, run by the path it was found at,
+  # so the home stated and the program run are one answer, and a shell lacking
+  # it meets the finder's refusal.
+  bkcb_rustup_or_die
+  local z_rustup=""
+  z_rustup=$(bkcb_rustup_capture) || buc_die_now "The rustup on the path could not be read again after it was found"
   local -r z_rustup_home="${z_rustup%/*/*}"
 
   local z_rustup_status=0
@@ -306,6 +315,11 @@ zbkcw_lay_or_die() {
 # refuses before anything is taken down.
 zbkcw_rebed_toolchains() {
   bkcb_ensure
+
+  # Every act below runs the rustup the path offers, and the binary half after
+  # it builds through the cargo beside it, so a shell lacking either is told
+  # what to lay before any channel is asked.
+  bkcb_rustup_or_die
 
   local z_pin=""
   z_pin=$(bkcp_pin_capture "${ZBKCW_PIN_FILE}") \

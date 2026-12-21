@@ -186,7 +186,7 @@ const ZRBVCEU_DIAGRAM_REASON: &str =
 /// is excused from and the reason — the sanctioned residue (operator ruling).
 /// Exact path, never a prefix; a class the row does not name is still hunted in
 /// that file. This table IS the growth-containment allowlist: the residue stays
-/// frozen at exactly these sites. The four veiled-dir rows may spell the literal
+/// frozen at exactly these sites. The three veiled-dir rows may spell the literal
 /// only to AIM A TREE-WALK — to keep one out of the veiled tree, or to send one
 /// in — never to name a withheld document.
 const ZRBVCEU_VEIL_EXEMPT: &[(&str, &[zrbvceu_Class], &str)] = &[
@@ -206,12 +206,7 @@ const ZRBVCEU_VEIL_EXEMPT: &[(&str, &[zrbvceu_Class], &str)] = &[
         "its curl-scan exemption table addresses a withheld tree by path; dead in the stripped tree, where that tree is gone",
     ),
     (
-        "rbmm_moorings/buml_launchers/launcher.rbvw_workbench.sh",
-        &[zrbvceu_Class::Veil],
-        "the hierophant launcher must name the veiled workbench it dispatches to (the crate is veiled by construction), and is itself withheld — no regulus carries it",
-    ),
-    (
-        "Tools/buk/buym_yelp.sh",
+        "Tools/buk/buy0/buym_yelp.sh",
         &[zrbvceu_Class::Token],
         "the parcel door spells the stand directory's name (accepted residue, operator ruling)",
     ),

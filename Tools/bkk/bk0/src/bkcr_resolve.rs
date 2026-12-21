@@ -607,6 +607,53 @@ impl bkcr_Dispatch {
         self.bkcr_said(crate::bkco_output::BKCO_TABTARGET_DIR_VAR)
             .map(Path::new)
     }
+
+    /// This dispatch reading a kit's brood as its weaned set, every other value
+    /// its own.
+    ///
+    /// FOR WHAT THE KIT'S OWN SUITES REACH AND NO WEANED COPY CARRIES. Every
+    /// reading over a declaration takes its set from here — the residence a
+    /// kibble composes, the seat an environment stands at, the uv an
+    /// environment's own readings spawn — so a reading handed this reads the
+    /// brood's declaration exactly as a weaned copy of it would be read. Nothing
+    /// is ever run from it: the brood holds what the suites reach, never a
+    /// course.
+    pub fn bkcr_from_brood(&self, brood: &Path) -> bkcr_Dispatch {
+        bkcr_Dispatch {
+            regime: self.regime.clone(),
+            whence: self.whence.clone(),
+            weaned: brood.to_path_buf(),
+        }
+    }
+}
+
+/// The brood directory carrying a declaration of this name — the kit's own
+/// `bkd_brood`, the instance's parent — or `None` where no kit's brood carries
+/// it.
+///
+/// TWO BROODS REFUSE, on the drift law's own ground: a name two kits both
+/// declare names no one declaration to read.
+pub fn bkcr_brood_of(repository: &Path, name: &str) -> Result<Option<PathBuf>, String> {
+    let broods = zbkcr_broods(repository, name)?;
+
+    if broods.len() > 1 {
+        return Err(format!(
+            "the name '{}' is declared by {} kits' broods, so which declaration to read cannot be \
+             told: {}",
+            name,
+            broods.len(),
+            broods
+                .iter()
+                .map(|brood| zbkcr_within(repository, brood).display().to_string())
+                .collect::<Vec<String>>()
+                .join(", "), //
+        ));
+    }
+
+    Ok(broods
+        .first()
+        .and_then(|instance| instance.parent())
+        .map(Path::to_path_buf))
 }
 
 /// A dispatch from a regime already read, its moorings proven.

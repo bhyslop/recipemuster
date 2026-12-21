@@ -17,9 +17,10 @@
 //! hurdle composes in its own seat.
 //!
 //! A tabtarget says its configuration as an argument and exports nothing; the
-//! trampoline finds the launcher stub by the configuration's first word and
-//! hands the launcher the configuration, the seat and the moorings directory;
-//! the launcher tests that contract before it sources anything; and dispatch
+//! trampoline joins the tools directory onto the configuration's first word and
+//! hands the shared gate that workbench, the configuration, the seat and the
+//! moorings directory; the gate tests that contract before it sources anything;
+//! and dispatch
 //! writes its regime once to a dispatch file whose pointer, beside the kit
 //! directory, is all that crosses into the coordinator. Each refusal here is
 //! asserted by its code and by the canonical line it names, because a refusal a
@@ -41,37 +42,17 @@ use bkk::bktu_lure::bktu_Lure;
 use brp::brprs_scrivener::brprs_program_write;
 
 /// The trampoline's canonical configuration line, as its refusals name it.
-const BUTJ_CANONICAL: &str = "set -- 'launcher.<id>_workbench.sh[ buuc_…]' \"$@\"";
+const BUTJ_CANONICAL: &str = "set -- '<kit>/<id>_workbench.sh[ buuc_…]' \"$@\"";
 
-/// The configuration words the launcher answers to, each spelled once here:
+/// The configuration words the shared gate answers to, each spelled once here:
 /// this hurdle is a reader answering the spellings the create doors teach, and
-/// what it proves is that the launcher admits these three and refuses any other.
+/// what it proves is that the gate admits these three and refuses any other.
 const BUTJ_WORD_INTERACTIVE: &str = "buuc_interactive";
 const BUTJ_WORD_NOLOG: &str = "buuc_nolog";
 const BUTJ_WORD_OWNLOG: &str = "buuc_ownlog";
 
-/// The exec line every stub of the z-launcher family carries.
-const BUTJ_EXEC: &str = "exec \"${BASH_SOURCE[0]%/*}/z-launcher.sh\" \"${0##*/}\" \"${@}\"";
-
-/// The seat's own launcher stub.
-const BUTJ_LAUNCHER: &str = "launcher.lure_workbench.sh";
-
-/// A launcher stub in the form the structure check holds: a shebang and one
-/// exec of the shared launcher naming its workbench from the root.
-const BUTJ_STUB_SOUND: &str =
-    "#!/bin/bash\nexec \"Tools/buk/bul_launcher.sh\" \"Tools/quobk/quob_workbench.sh\" \"$@\"\n";
-
-/// A launcher stub of the shape the kit no longer runs, sourcing the shared
-/// launcher: the control the structure check refuses by name.
-const BUTJ_STUB_SOURCING: &str = "#!/bin/bash\n\
-     # Fendrel stub - delegates to quoc workbench\n\
-     source \"Tools/buk/bul_launcher.sh\"\n\
-     quoc_launch \"${BURC_TOOLS_DIR}/quock/quoc_workbench.sh\" \"$@\"\n";
-
-/// The desuetude gate's code, the value the substrate's generated constants
-/// declare as `BUBG_DESUETUDE_DENTIL`, spelled here as a literal on purpose
-/// (BUr_vsm).
-const BUTJ_DESUETUDE: i32 = 119;
+/// The exec line every stub of the z-coachman family carries.
+const BUTJ_EXEC: &str = "exec \"${BASH_SOURCE[0]%/*}/z-coachman.sh\" \"${0##*/}\" \"${@}\"";
 
 /// The coordinator every seat here runs: it writes its arguments and the values
 /// a hurdle asks after into files under the seat, so the rust side reads what
@@ -142,14 +123,16 @@ impl butj_Seat {
         })
     }
 
-    /// The moorings directory the seat's trampoline names, read off its own line.
-    fn butj_moorings(&self) -> String {
-        let trampoline = self.butj_read("tt/z-launcher.sh");
-        let line = trampoline
-            .lines()
-            .find_map(|line| line.strip_prefix("z_moorings_dir=\""))
-            .expect("the seat's trampoline carries its directory line");
-        line.trim_end_matches('"').to_string()
+    /// The word the seat's own tabtarget names its coordinator by, read off its
+    /// configuration line: a path climbing out of the tools directory to the
+    /// coordinator in the seat's moorings.
+    fn butj_word(&self) -> String {
+        let door = std::fs::read_to_string(&self.tabtarget).expect("the seat's door reads");
+        door.lines()
+            .find_map(|line| line.strip_prefix("set -- '"))
+            .and_then(|rest| rest.split([' ', '\'']).next())
+            .expect("the seat's door carries its configuration line")
+            .to_string()
     }
 }
 
@@ -177,7 +160,7 @@ impl butj_Said {
     }
 }
 
-/// A stub of the z-launcher family carrying the given configuration line.
+/// A stub of the z-coachman family carrying the given configuration line.
 fn butj_stub(configuration_line: &str) -> String {
     format!(
         "#!/bin/bash\n{}\n{}\n",
@@ -208,7 +191,7 @@ fn butj_a_malformed_configuration_word_dies_naming_the_canonical_line() {
         "tt/butj-w.Word.sh",
         &butj_stub(&format!(
             "set -- '{} buuc_loud' \"$@\"",
-            BUTJ_LAUNCHER, //
+            seat.butj_word(), //
         )),
     );
     seat.butj_drive(&door, &[], &[])
@@ -219,7 +202,7 @@ fn butj_a_malformed_configuration_word_dies_naming_the_canonical_line() {
 
 #[test]
 fn butj_each_configuration_word_is_admitted_and_the_own_log_word_stands_alone() {
-    // THE CONTROL FOR THE MALFORMED-WORD REFUSAL ABOVE: each word the launcher
+    // THE CONTROL FOR THE MALFORMED-WORD REFUSAL ABOVE: each word the gate
     // answers to, and the one pair it admits, dispatch green; the own-log word
     // beside another dies, naming the canonical line.
     let seat = butj_Seat::butj_compose("substrate-config-words");
@@ -243,7 +226,7 @@ fn butj_each_configuration_word_is_admitted_and_the_own_log_word_stands_alone() 
             name,
             &butj_stub(&format!(
                 "set -- '{} {}' \"$@\"",
-                BUTJ_LAUNCHER,
+                seat.butj_word(),
                 words, //
             )),
         );
@@ -253,7 +236,7 @@ fn butj_each_configuration_word_is_admitted_and_the_own_log_word_stands_alone() 
         "tt/butj-x.Crowded.sh",
         &butj_stub(&format!(
             "set -- '{} {} {}' \"$@\"",
-            BUTJ_LAUNCHER,
+            seat.butj_word(),
             BUTJ_WORD_OWNLOG,
             BUTJ_WORD_NOLOG, //
         )),
@@ -264,56 +247,34 @@ fn butj_each_configuration_word_is_admitted_and_the_own_log_word_stands_alone() 
 }
 
 #[test]
-fn butj_an_absent_launcher_stub_dies_naming_the_canonical_line() {
+fn butj_an_absent_workbench_dies_naming_the_canonical_line() {
     let seat = butj_Seat::butj_compose("substrate-config-absent");
     let door = seat.butj_door(
         "tt/butj-a.Absent.sh",
-        &butj_stub("set -- 'launcher.absent_workbench.sh' \"$@\""),
+        &butj_stub("set -- 'absentk/absent_workbench.sh' \"$@\""),
     );
     seat.butj_drive(&door, &[], &[])
         .butj_took(1)
-        .butj_carries("launcher.absent_workbench.sh")
+        .butj_carries("absentk/absent_workbench.sh")
         .butj_carries(BUTJ_CANONICAL);
 }
 
+/// THE CLIMBING WORD: the seat's coordinator stands in its moorings, outside the
+/// tools directory, and its door names it by the path that climbs from the tools
+/// directory to it; the door dispatches through the trampoline and the shared
+/// gate to that coordinator, which records what it was handed.
 #[test]
-fn butj_a_stale_trampoline_over_the_new_kit_refuses_on_the_desuetude_code() {
-    // THE OLD CONTRACT WHOLE: a trampoline exporting its launcher and handing the
-    // stub the tabtarget first, under a stub exporting its launcher. The launcher
-    // reads the handed arguments alone, so the stale shape is refused before any
-    // file is sourced, and the refusal carries the canonical trampoline.
-    let seat = butj_Seat::butj_compose("substrate-config-stale-trampoline");
-    let moorings = seat.butj_moorings();
-    seat.butj_door(
-        "tt/z-launcher.sh",
-        &format!(
-            "#!/bin/bash\n\
-             set -u\n\
-             z_dir=\"${{BASH_SOURCE[0]%/*}}\"\n\
-             case \"${{z_dir}}\" in\n\
-             \x20 /*) ;;\n\
-             \x20 *)  z_dir=\"${{PWD}}/${{z_dir}}\" ;;\n\
-             esac\n\
-             z_moorings_dir=\"{moorings}\"\n\
-             z_launcher=\"${{z_dir}}/../${{z_moorings_dir}}/launchers/${{BURD_LAUNCHER}}\"\n\
-             cd -P \"${{z_dir}}/..\" || exit 1\n\
-             export BURD_CONFIG_DIR=\"${{PWD}}/${{z_moorings_dir}}\"\n\
-             exec \"${{z_launcher}}\" \"$@\"\n",
-            moorings = moorings, //
-        ),
+fn butj_a_door_whose_word_climbs_out_of_the_tools_directory_reaches_its_workbench() {
+    let seat = butj_Seat::butj_compose("substrate-config-climb");
+    let word = seat.butj_word();
+    assert!(
+        word.starts_with("../") && word.ends_with("lure_workbench.sh"),
+        "the seat's door names its coordinator by a climbing word: {}",
+        word, //
     );
-    let door = seat.butj_door(
-        "tt/butj-s.Stale.sh",
-        &format!(
-            "#!/bin/bash\nexport BURD_LAUNCHER={}\n{}\n",
-            BUTJ_LAUNCHER,
-            BUTJ_EXEC, //
-        ),
-    );
-    seat.butj_drive(&door, &[], &[])
-        .butj_took(BUTJ_DESUETUDE)
-        .butj_carries("STALE TRAMPOLINE")
-        .butj_carries("exec \"${z_launcher}\" \"${2}\" \"${PWD}\" \"${PWD}/${z_moorings_dir}\" \"${1}\" \"${@:3}\"");
+    let tabtarget = seat.tabtarget.clone();
+    seat.butj_drive(&tabtarget, &["climbed"], &[]).butj_took(0);
+    assert_eq!(seat.butj_read("args.txt"), "[climbed]\n");
 }
 
 #[test]
@@ -430,8 +391,8 @@ fn butj_a_cli_whose_furnish_sources_nothing_holds_both_regimes_kindled() {
          z_cli=\"${BURD_TEMP_DIR}/butj_cli.sh\"\n\
          cat > \"${z_cli}\" <<'BUTJ_CLI'\n\
          #!/bin/bash\n\
-         source \"${BURD_BUK_DIR}/buc_command.sh\" || exit 1\n\
-         source \"${BURD_BUK_DIR}/buym_yelp.sh\" || exit 1\n\
+         source \"${BURD_BUK_DIR}/buc0/buc_command.sh\" || exit 1\n\
+         source \"${BURD_BUK_DIR}/buy0/buym_yelp.sh\" || exit 1\n\
          butj_show() {\n\
          \x20 zburd_sentinel\n\
          \x20 zburc_sentinel\n\
@@ -474,7 +435,7 @@ fn butj_a_coordinator_handed_no_readable_file_dies_naming_the_pointer() {
          set -euo pipefail\n\
          source \"${BURD_BURD_FILE}\"\n\
          z_cli=\"${BURD_TEMP_DIR}/butj_cli.sh\"\n\
-         printf '%s\\n' '#!/bin/bash' 'source \"${BURD_BUK_DIR}/buc_command.sh\"' 'echo reached' > \"${z_cli}\"\n\
+         printf '%s\\n' '#!/bin/bash' 'source \"${BURD_BUK_DIR}/buc0/buc_command.sh\"' 'echo reached' > \"${z_cli}\"\n\
          z_status=0\n\
          env BURD_BURD_FILE=\"${BURD_TEMP_DIR}/absent.env\" bash \"${z_cli}\" || z_status=$?\n\
          printf 'status=%s\\n' \"${z_status}\"\n",
@@ -521,7 +482,7 @@ fn butj_a_dispatch_line_carrying_a_space_and_a_parenthesis_reads_alike_in_bash_a
          set -euo pipefail\n\
          source \"${{BURD_BURD_FILE}}\"\n\
          z_line=\"${{BURD_CONFIG_DIR}}/../line.env\"\n\
-         env -u BURD_BURD_FILE bash -c 'source \"${{BURD_BUK_DIR}}/bud_dispatch.sh\"; z_bud_burx_text=\"\"; zbud_burx_append BUTJ_SPACED \"$1\"; printf \"%s\" \"${{z_bud_burx_text}}\" > \"$2\"' butj '{value}' \"${{z_line}}\"\n\
+         env -u BURD_BURD_FILE bash -c 'source \"${{BURD_BUK_DIR}}/bud0/bud_dispatch.sh\"; z_bud_burx_text=\"\"; zbud_burx_append BUTJ_SPACED \"$1\"; printf \"%s\" \"${{z_bud_burx_text}}\" > \"$2\"' butj '{value}' \"${{z_line}}\"\n\
          bash -c 'source \"$1\"; printf \"%s\\n\" \"${{BUTJ_SPACED}}\"' butj \"${{z_line}}\" > \"${{BURD_CONFIG_DIR}}/../bash.txt\"\n",
         value = value, //
     ));
@@ -549,115 +510,41 @@ fn butj_a_dispatch_line_carrying_a_space_and_a_parenthesis_reads_alike_in_bash_a
 #[test]
 fn butj_the_structure_check_admits_the_configuration_form_and_refuses_an_export_line_by_name() {
     // THE KIT'S OWN STRUCTURE CHECK, buq_tabtargets, over a composed yard: a stub
-    // in the configuration form passes, and the same yard holding a stub that
-    // carries an export line is refused, the refusal naming that stub. It runs
-    // in a child with the dispatch pointer withdrawn, a harness sourcing the
-    // substrate for its functions alone, the moorings name assigned in that
-    // child's own script.
+    // naming its workbench beneath the tools directory passes, and so does one
+    // whose word climbs out of it; a stub naming a workbench that stands nowhere
+    // is refused, and so is one carrying an export line, each refusal naming its
+    // stub. It runs in a child with the dispatch pointer withdrawn, a harness
+    // sourcing the substrate for its functions alone, the tools directory named
+    // in that child's own script.
     let lure = bktu_Lure::bktu_compose("substrate-config-structure");
     let root = lure.bktu_root().to_path_buf();
     std::fs::create_dir_all(root.join("tt")).expect("tt");
-    std::fs::create_dir_all(root.join("quobmm").join("buml_launchers")).expect("launchers");
+    std::fs::create_dir_all(root.join("Tools").join("quobk")).expect("kit");
     std::fs::write(
-        root.join("quobmm")
-            .join("buml_launchers")
-            .join("launcher.quob_workbench.sh"),
-        BUTJ_STUB_SOUND,
+        root.join("Tools").join("quobk").join("quob_workbench.sh"),
+        "#!/bin/bash\n",
     )
-    .expect("launcher");
-    std::fs::write(root.join("tt").join("z-launcher.sh"), "#!/bin/bash\n").expect("trampoline");
+    .expect("workbench");
+    std::fs::create_dir_all(root.join("quobmm")).expect("the climbed directory");
+    std::fs::write(
+        root.join("quobmm").join("quoc_workbench.sh"),
+        "#!/bin/bash\n",
+    )
+    .expect("climbed workbench");
+    std::fs::write(root.join("tt").join("z-coachman.sh"), "#!/bin/bash\n").expect("trampoline");
     std::fs::write(
         root.join("tt").join("quob-s.Sound.sh"),
         butj_stub(&format!(
-            "set -- 'launcher.quob_workbench.sh {}' \"$@\"",
+            "set -- 'quobk/quob_workbench.sh {}' \"$@\"",
             BUTJ_WORD_NOLOG, //
         )),
     )
     .expect("sound stub");
-    let substrate = but::buts_seat::buts_substrate();
-    let check = |yard: &Path| {
-        std::process::Command::new("bash")
-            .env_remove("BURD_BURD_FILE")
-            .arg("-c")
-            .arg(
-                "set -euo pipefail\n\
-                 source \"$1/buc_command.sh\"\n\
-                 source \"$1/buym_yelp.sh\"\n\
-                 source \"$1/bubc_constants.sh\"\n\
-                 source \"$1/buq_qualify.sh\"\n\
-                 BURD_MOORINGS_DIR='quobmm'\n\
-                 buq_tabtargets \"$2/tt\" \"$2\" 'z-*.sh'\n\
-                 echo structure-holds\n",
-            )
-            .arg("butj")
-            .arg(&substrate)
-            .arg(yard)
-            .output()
-            .expect("bash spawns")
-    };
-    let out = check(&root);
-    let said = format!(
-        "{}{}",
-        String::from_utf8_lossy(&out.stdout),
-        String::from_utf8_lossy(&out.stderr), //
-    );
-    assert_eq!(
-        out.status.code(),
-        Some(0),
-        "the configuration form passes:\n{}",
-        said, //
-    );
-
     std::fs::write(
-        root.join("tt").join("quob-e.Exported.sh"),
-        format!(
-            "#!/bin/bash\nexport QUOB_FLAG=1\n{}\n",
-            BUTJ_EXEC, //
-        ),
+        root.join("tt").join("quoc-c.Climbed.sh"),
+        butj_stub("set -- '../quobmm/quoc_workbench.sh' \"$@\""),
     )
-    .expect("exported stub");
-    let out = check(&root);
-    let said = format!(
-        "{}{}",
-        String::from_utf8_lossy(&out.stdout),
-        String::from_utf8_lossy(&out.stderr), //
-    );
-    assert_ne!(
-        out.status.code(),
-        Some(0),
-        "an export line is refused:\n{}",
-        said, //
-    );
-    assert!(
-        said.contains("quob-e.Exported.sh") && said.contains("export line"),
-        "by name:\n{}",
-        said, //
-    );
-}
-
-#[test]
-fn butj_the_structure_check_refuses_a_launcher_stub_carrying_a_source_line_by_name() {
-    // THE STRUCTURE CHECK HOLDS EVERY LAUNCHER STUB, a tabtarget naming it or
-    // not: a stub in the exec form passes, and a stub standing beside it that
-    // sources the shared launcher is refused, the refusal naming that stub and
-    // its source line. The harness is the export case's, the moorings name
-    // assigned in the child's own script.
-    let lure = bktu_Lure::bktu_compose("substrate-config-stub-structure");
-    let root = lure.bktu_root().to_path_buf();
-    let launchers = root.join("quobmm").join("buml_launchers");
-    std::fs::create_dir_all(root.join("tt")).expect("tt");
-    std::fs::create_dir_all(&launchers).expect("launchers");
-    std::fs::write(
-        launchers.join("launcher.quob_workbench.sh"),
-        BUTJ_STUB_SOUND,
-    )
-    .expect("sound launcher");
-    std::fs::write(root.join("tt").join("z-launcher.sh"), "#!/bin/bash\n").expect("trampoline");
-    std::fs::write(
-        root.join("tt").join("quob-s.Sound.sh"),
-        butj_stub("set -- 'launcher.quob_workbench.sh' \"$@\""),
-    )
-    .expect("sound stub");
+    .expect("climbing stub");
     let substrate = but::buts_seat::buts_substrate();
     let check = |yard: &Path| {
         let out = std::process::Command::new("bash")
@@ -665,11 +552,11 @@ fn butj_the_structure_check_refuses_a_launcher_stub_carrying_a_source_line_by_na
             .arg("-c")
             .arg(
                 "set -euo pipefail\n\
-                 source \"$1/buc_command.sh\"\n\
-                 source \"$1/buym_yelp.sh\"\n\
-                 source \"$1/bubc_constants.sh\"\n\
-                 source \"$1/buq_qualify.sh\"\n\
-                 BURD_MOORINGS_DIR='quobmm'\n\
+                 source \"$1/buc0/buc_command.sh\"\n\
+                 source \"$1/buy0/buym_yelp.sh\"\n\
+                 source \"$1/bub0/bubc_constants.sh\"\n\
+                 source \"$1/buq0/buq_qualify.sh\"\n\
+                 BURC_TOOLS_DIR='Tools'\n\
                  buq_tabtargets \"$2/tt\" \"$2\" 'z-*.sh'\n\
                  echo structure-holds\n",
             )
@@ -689,30 +576,48 @@ fn butj_the_structure_check_refuses_a_launcher_stub_carrying_a_source_line_by_na
     assert_eq!(
         code,
         Some(0),
-        "a stub in the exec form passes:\n{}",
+        "the configuration form passes, its climbing form among it:\n{}",
         said, //
     );
 
+    let absent = root.join("tt").join("quod-a.Absent.sh");
     std::fs::write(
-        launchers.join("launcher.quoc_workbench.sh"),
-        BUTJ_STUB_SOURCING,
+        &absent,
+        butj_stub("set -- 'quodk/quod_workbench.sh' \"$@\""),
     )
-    .expect("sourcing launcher");
+    .expect("absent stub");
     let (code, said) = check(&root);
     assert_ne!(
         code,
         Some(0),
-        "a stub carrying a source line is refused, though no door names it:\n{}",
+        "a workbench standing nowhere is refused:\n{}",
         said, //
     );
     assert!(
-        said.contains("launcher.quoc_workbench.sh") && said.contains("source line"),
+        said.contains("quod-a.Absent.sh") && said.contains("workbench not found"),
         "by name:\n{}",
         said, //
     );
+    std::fs::remove_file(&absent).expect("absent stub removed");
+
+    std::fs::write(
+        root.join("tt").join("quob-e.Exported.sh"),
+        format!(
+            "#!/bin/bash\nexport QUOB_FLAG=1\n{}\n",
+            BUTJ_EXEC, //
+        ),
+    )
+    .expect("exported stub");
+    let (code, said) = check(&root);
+    assert_ne!(
+        code,
+        Some(0),
+        "an export line is refused:\n{}",
+        said, //
+    );
     assert!(
-        !said.contains("launcher.quob_workbench.sh:"),
-        "the sound stub beside it is not named:\n{}",
+        said.contains("quob-e.Exported.sh") && said.contains("export line"),
+        "by name:\n{}",
         said, //
     );
 }

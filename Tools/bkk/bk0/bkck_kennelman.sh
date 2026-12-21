@@ -163,10 +163,13 @@ zbkck_toolchain_fence_or_die() {
   # Asked only of a home that stands, on the fence's own ground: rustup creates
   # the RUSTUP_HOME it is pointed at, and a home that does not stand holds none
   # of the required toolchains, which the refusal below then names.
+  local z_rustup=""
+  z_rustup=$(bkcb_rustup_capture) || buc_die_now "The rustup on the path could not be read again after it was found"
+
   local z_held=""
   local z_held_status=0
   if test -d "${BKCB_RUSTUP_HOME}"; then
-    z_held=$(CARGO_HOME="${BKCB_CARGO_HOME}" RUSTUP_HOME="${BKCB_RUSTUP_HOME}" rustup toolchain list) \
+    z_held=$(CARGO_HOME="${BKCB_CARGO_HOME}" RUSTUP_HOME="${BKCB_RUSTUP_HOME}" "${z_rustup}" toolchain list) \
       || z_held_status=$?
   fi
   test "${z_held_status}" -eq 0 \
@@ -215,14 +218,17 @@ zbkck_hurdles_or_die() {
   local -r z_channel="${3}"
   local -r z_filter="${4:-}"
 
+  local z_cargo=""
+  z_cargo=$(bkcb_cargo_capture) || buc_die_now "The cargo beside rustup could not be read again after it was found"
+
   local z_cargo_status=0
   if test -n "${z_filter}"; then
     CARGO_HOME="${BKCB_CARGO_HOME}" RUSTUP_HOME="${BKCB_RUSTUP_HOME}" \
-      cargo "+${z_channel}" test --release --manifest-path "${z_manifest}" --locked -- "${z_filter}" \
+      "${z_cargo}" "+${z_channel}" test --release --manifest-path "${z_manifest}" --locked -- "${z_filter}" \
       || z_cargo_status=$?
   else
     CARGO_HOME="${BKCB_CARGO_HOME}" RUSTUP_HOME="${BKCB_RUSTUP_HOME}" \
-      cargo "+${z_channel}" test --release --manifest-path "${z_manifest}" --locked \
+      "${z_cargo}" "+${z_channel}" test --release --manifest-path "${z_manifest}" --locked \
       || z_cargo_status=$?
   fi
   test "${z_cargo_status}" -eq 0 \
@@ -248,6 +254,10 @@ bkck_suite() {
   local z_filter="${BUZ_FOLIO:-}"
 
   bkcb_ensure
+
+  # The rustup the path offers and the cargo beside it, which every call below
+  # runs; a shell lacking either is told what to lay before anything is asked.
+  bkcb_rustup_or_die
 
   # AHEAD OF THE CARGO CALL, and after the fence: the reading is of the tackroom
   # the fence proved rather than of whatever rustup the station user holds, and

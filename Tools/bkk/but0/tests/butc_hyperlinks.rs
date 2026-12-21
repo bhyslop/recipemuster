@@ -42,9 +42,9 @@ fn butc_hyperlinks_resolve(name: &str, env: &[&str]) -> but::buth_hurdle::buth_S
         probe.push_str(word);
     }
     probe.push_str(
-        " bash -c 'source \"${BURD_BUK_DIR}/bud_dispatch.sh\"\n\
+        " bash -c 'source \"${BURD_BUK_DIR}/bud0/bud_dispatch.sh\"\n\
          zbud_resolve_hyperlinks\n\
-         source \"${BURD_BUK_DIR}/buym_yelp.sh\"\n\
+         source \"${BURD_BUK_DIR}/buy0/buym_yelp.sh\"\n\
          zbuym_kindle\n\
          buym_unconditional\n\
          printf \"",

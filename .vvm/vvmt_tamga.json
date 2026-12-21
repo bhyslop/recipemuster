@@ -1,6 +1,6 @@
 {
-  "vvmc_commit": "d2ab465eeb8c36d6ca33b8ea8c41f3906fcaa8b9",
-  "vvmd_date": "261117-1423",
+  "vvmc_commit": "19a86af0284bbecc0202afa08e625709eb767818",
+  "vvmd_date": "261221-0546",
   "vvmf_forge": "buon_jj",
   "vvmk_kits": [
     "bkk",
@@ -9,6 +9,6 @@
     "buk"
   ],
   "vvmm_manner": "repository",
-  "vvmr_target": "rbm_alpha_recipemuster",
-  "vvmt_tamga": "1103"
+  "vvmr_target": "buon_rb",
+  "vvmt_tamga": "1127"
 }

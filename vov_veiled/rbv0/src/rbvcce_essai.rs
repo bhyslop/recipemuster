@@ -651,7 +651,7 @@ fn zrbvcce_prove(
     zrbvcce_write_station(&regulus_parent);
 
     // The regulus's OWN tabtargets, on its sterile POSTULANT_LOCAL branch. The
-    // regulus's z-launcher normalizes cwd to the regulus root, so these assay
+    // regulus's z-coachman normalizes cwd to the regulus root, so these assay
     // the regulus though essai never leaves the maintainer tree.
     let qualify = zrbvccd_find_tt(&tt, RBVCCE_COL_QUALIFY_FAST, None);
     zrbvcce_require_regulus(

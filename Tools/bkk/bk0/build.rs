@@ -21,7 +21,7 @@
 //!   SEAT       the position the build was taken at - the seat's newest
 //!              first-parent commit touching an elected root, WALKED HERE. It is
 //!              the seat's own line rather than the trunk counterpart
-//!              `Tools/buk/bue_exergue.sh` walks: that module reads LANDINGS and
+//!              `Tools/buk/bue0/bue_exergue.sh` walks: that module reads LANDINGS and
 //!              never HEAD so a reader holding a record rather than the
 //!              repository can resolve its answer, and a commit made at a linked worktree
 //!              never enters it. A binary whose only consumer is the whistle that

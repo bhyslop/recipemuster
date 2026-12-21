@@ -47,12 +47,11 @@ zrbq_kindle() {
   readonly ZRBQ_TT_DIR="${BURC_TABTARGET_DIR}"
   readonly ZRBQ_PROJECT_ROOT="${BURC_TOOLS_DIR}/.."
   readonly ZRBQ_RBW_DIR="${RBCC_kit_dir}"
-  # Match the bare BURD_LAUNCHER basename the tabtargets carry since the
-  # path-indirection migration: the line is
-  # `export BURD_LAUNCHER=launcher.rbw_workbench.sh`, a basename, not a path. A
-  # moorings/launchers full-path predicate matches none of it — the count goes
-  # to zero and the colophon net silently lifts.
-  readonly ZRBQ_RBW_LAUNCHER="launcher.rbw_workbench.sh"
+  # Match the workbench path an RBW tabtarget's configuration line names,
+  # relative to the tools directory: `set -- 'rbk/rbw0/rbw_workbench.sh' "$@"`.
+  # A predicate that matches none of the lines lets the count go to zero and
+  # the colophon net silently lifts.
+  readonly ZRBQ_RBW_WORKBENCH="rbk/rbw0/rbw_workbench.sh"
 
   readonly ZRBQ_KINDLED=1
 }
@@ -86,11 +85,11 @@ rbq_colophons() {
       z_lines+=("${z_line}")
     done < "${z_file}"
 
-    # Only check tabtargets using the RBW workbench launcher
+    # Only check tabtargets naming the RBW workbench
     local z_is_rbw=0
     if (( ${#z_lines[@]} > 1 )); then
       case "${z_lines[1]}" in
-        *"${ZRBQ_RBW_LAUNCHER}"*) z_is_rbw=1 ;;
+        *"${ZRBQ_RBW_WORKBENCH}"*) z_is_rbw=1 ;;
       esac
     fi
     test "${z_is_rbw}" = "1" || continue
@@ -209,7 +208,7 @@ rbq_fast() {
   buq_tabtargets "${ZRBQ_TT_DIR}" "${ZRBQ_PROJECT_ROOT}" \
     "butctt.*.sh" \
     "buw-SI.*.sh" \
-    "z-launcher.sh" \
+    "z-coachman.sh" \
     # End of exempt list
   rbq_colophons
   rbq_context
@@ -233,7 +232,7 @@ rbq_shellcheck() {
   # jailers (sentry + pentacle, shipped in every vessel build context) and the
   # per-nameplate envois. Enumerate them as explicit extras so the gate
   # covers them by construction — a directory-root widening would sweep in the
-  # deliberately-excluded launcher shims, Study/ scratch, POC drivers, and
+  # deliberately-excluded Study/ scratch, POC drivers, and
   # example-vessel scripts that share those parents. The envois are globbed
   # (per-nameplate, recurring by construction); the jailers are singletons.
   local z_extras=(
@@ -247,7 +246,7 @@ rbq_shellcheck() {
   done
 
   buq_shellcheck "${BURC_TOOLS_DIR}" \
-    "${BURD_BUK_DIR}/busc_shellcheckrc" \
+    "${BURD_BUK_DIR}/bus0/busc_shellcheckrc" \
     "${BURD_TEMP_DIR}/buq_shellcheck_results.txt" \
     "${z_extras[@]}"
 

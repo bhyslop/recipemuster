@@ -24,9 +24,11 @@
 //! assets wear, the canonical binary a taken kit carries, and a seat's precinct
 //! and endonym — which the release writes into the parcel. The install and the
 //! vacate read that behest from the parcel and take nothing from a caller, so
-//! this kit's own binary, `bpx`, drives them for any forge. Nothing in the
-//! library writes to a console; every operation returns what it did for its
-//! caller to report, and the binary is the one place that reports it.
+//! this kit's own binary, `bpx`, drives them for any forge. It also forms a
+//! parcel at any forge, published nowhere, through `bper_form_parcel`, its
+//! caller handing in the kits and the signets alone. Nothing in the library
+//! writes to a console; every operation returns what it did for its caller to
+//! report, and the binary is the one place that reports it.
 
 #![deny(warnings)]
 #![allow(non_camel_case_types)]
@@ -40,9 +42,11 @@ pub mod bper_release;
 pub use bper_release::bper_off_trunk;
 pub use bper_release::{
     bper_CollectResult,
+    bper_FormResult,
     bper_TamgaResult,
     bper_allocate_tamga,
     bper_collect,
+    bper_form_parcel,
     bper_record_tamga,
     bper_tamga_json,
     bper_target_name, //
@@ -80,4 +84,8 @@ pub use bpee_emplace::{
 pub use bpee_emplace::{
     bpee_VacateResult,
     bpee_vacate_parcel, //
+};
+pub use bpee_emplace::{
+    bpee_number_phrase,
+    BPEE_UNPUBLISHED_NUMBER, //
 };

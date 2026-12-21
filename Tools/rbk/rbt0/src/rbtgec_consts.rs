@@ -126,13 +126,11 @@ pub const RBTGEC_QUALIFY_SHELLCHECK: &str = "rbw-tl";
 pub const RBTGEC_VOORLOPER_PREPARE: &str = "rbw-vP";
 pub const RBTGEC_VOORLOPER_LEFTOVERS: &str = "rbw-vl";
 
-pub const BUWGC_TT_LIST_LAUNCHERS: &str = "buw-tt-ll";
 pub const BUWGC_TT_BATCH_LOGGING: &str = "buw-tt-cbl";
 pub const BUWGC_TT_BATCH_NOLOG: &str = "buw-tt-cbn";
 pub const BUWGC_TT_BATCH_AMANUENSIS: &str = "buw-tt-cbo";
 pub const BUWGC_TT_INTERACTIVE_LOGGING: &str = "buw-tt-cil";
 pub const BUWGC_TT_INTERACTIVE_NOLOG: &str = "buw-tt-cin";
-pub const BUWGC_TT_LAUNCHER: &str = "buw-tt-cl";
 pub const BUWGC_TT_ROLL_CALL: &str = "buw-tt-rc";
 pub const BUWGC_RC_VALIDATE: &str = "buw-rcv";
 pub const BUWGC_RC_RENDER: &str = "buw-rcr";
@@ -142,7 +140,7 @@ pub const BUWGC_RE_VALIDATE: &str = "buw-rev";
 pub const BUWGC_RE_RENDER: &str = "buw-rer";
 pub const BUWGC_PARCEL_EMPLACE: &str = "buw-pe";
 pub const BUWGC_DELAY: &str = "buw-xd";
-pub const BUWGC_BAND_CHAIN: &str = "buw-xb";
+pub const BUWGC_CORNICE_CHAIN: &str = "buw-xb";
 
 // RBCC constants (rbcc_constants.sh single-homed set)
 pub const RBTGEC_MOORINGS_DIR: &str = "rbmm_moorings";

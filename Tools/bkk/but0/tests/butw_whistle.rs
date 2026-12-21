@@ -265,7 +265,7 @@ fn zbutw_coordinator() -> String {
          BUTW_CHILD\n\
          exec env -u BURD_BURD_FILE bash \"${{z_child}}\" \"${{BURD_TEMP_DIR}}\" '{tackroom}'\n",
         tackroom = tackroom,
-        sources = buts_source(&["buym_yelp.sh", "buc_command.sh"]) + &zbutw_kit_source(), //
+        sources = buts_source(&["buy0/buym_yelp.sh", "buc0/buc_command.sh"]) + &zbutw_kit_source(), //
     )
 }
 

@@ -23,10 +23,12 @@
 //! each, drives the roll call red over it, removes the stray door and drives it
 //! green.
 //!
-//! THE SCOPE IS PLANTED BESIDE THE FAULT. A script carrying the launcher line but
-//! execing no trampoline, and a door over a kit the repository does not declare,
-//! both stand in the planted tabtarget directory, so a roll call that judged
-//! either would name it — and both drives assert it does not.
+//! THE SCOPE IS PLANTED BESIDE THE FAULT. A script carrying the configuration
+//! line but execing no trampoline, a door over a kit the repository does not
+//! declare, and a door whose word climbs out of the tools directory to a
+//! workbench of the repository's own all stand in the planted tabtarget
+//! directory, so a roll call that judged any would name it — and both drives
+//! assert it does not.
 //!
 //! THE GREEN DRIVE IS THE POSITIVE CONTROL. The same repository, the stray door
 //! gone and nothing else changed, exits 0: so the red exit is the stray door's
@@ -49,13 +51,13 @@ const BUTM_PLANT: &str = "plant";
 /// The stray door: it names a colophon the declared kit's zipper does not enroll.
 const BUTM_STRAY: &str = "tt/quobw-x.Stray.sh";
 
-/// A trampolined door body over the named launcher.
-fn zbutm_door(launcher: &str) -> String {
+/// A trampolined door body over the named workbench.
+fn zbutm_door(workbench: &str) -> String {
     format!(
         "#!/bin/bash\n\
          set -- '{}' \"$@\"\n\
-         exec \"${{BASH_SOURCE[0]%/*}}/z-launcher.sh\" \"${{0##*/}}\" \"${{@}}\"\n",
-        launcher, //
+         exec \"${{BASH_SOURCE[0]%/*}}/z-coachman.sh\" \"${{0##*/}}\" \"${{@}}\"\n",
+        workbench, //
     )
 }
 
@@ -73,18 +75,6 @@ fn zbutm_plant() -> Vec<(&'static str, String)> {
              BURC_MANAGED_KITS=quobk\n"
                 .to_string(),
         ),
-        (
-            "vorrick/buml_launchers/launcher.quobw_workbench.sh",
-            "#!/bin/bash\n\
-             exec \"Tools/buk/bul_launcher.sh\" \"Tools/quobk/quobw_workbench.sh\" \"$@\"\n"
-                .to_string(),
-        ),
-        (
-            "vorrick/buml_launchers/launcher.marfw_workbench.sh",
-            "#!/bin/bash\n\
-             exec \"Tools/buk/bul_launcher.sh\" \"Tools/marfk/marfw_workbench.sh\" \"$@\"\n"
-                .to_string(),
-        ),
         ("Tools/quobk/quobw_workbench.sh", "#!/bin/bash\n".to_string()),
         ("Tools/marfk/marfw_workbench.sh", "#!/bin/bash\n".to_string()),
         (
@@ -99,15 +89,16 @@ fn zbutm_plant() -> Vec<(&'static str, String)> {
              }\n"
                 .to_string(),
         ),
-        ("tt/quobw-s.Stood.sh", zbutm_door("launcher.quobw_workbench.sh")),
-        (BUTM_STRAY, zbutm_door("launcher.quobw_workbench.sh")),
-        ("tt/marfw-o.Own.sh", zbutm_door("launcher.marfw_workbench.sh")),
+        ("tt/quobw-s.Stood.sh", zbutm_door("quobk/quobw_workbench.sh")),
+        (BUTM_STRAY, zbutm_door("quobk/quobw_workbench.sh")),
+        ("tt/marfw-o.Own.sh", zbutm_door("marfk/marfw_workbench.sh")),
+        ("tt/glimw-c.Climbed.sh", zbutm_door("../glimw/glimw_workbench.sh")),
         (
             "tt/quobw-q.Script.sh",
             "#!/bin/bash\n\
              echo a script of the repository's own\n\
              exit\n\
-             set -- 'launcher.quobw_workbench.sh' \"$@\"\n"
+             set -- 'quobk/quobw_workbench.sh' \"$@\"\n"
                 .to_string(),
         ),
     ]
@@ -118,7 +109,7 @@ fn zbutm_plant() -> Vec<(&'static str, String)> {
 fn zbutm_drive() -> buth_Bench {
     let bench = buth_Bench::buth_seat(
         "substrate-roll-call",
-        &["buym_yelp.sh", "buc_command.sh"],
+        &["buy0/buym_yelp.sh", "buc0/buc_command.sh"],
         &format!(
             "cd \"${{BURD_CONFIG_DIR}}/../{plant}\"\n\
              z_burd=\"${{BURD_TEMP_DIR}}/butm-burd.env\"\n\
@@ -127,7 +118,7 @@ fn zbutm_drive() -> buth_Bench {
              \x20 \"BURD_CONFIG_DIR=\\\"${{PWD}}/vorrick\\\"\" \"BURD_BURD_FILE=\\\"${{z_burd}}\\\"\" >> \"${{z_burd}}\"\n\
              zbutm_call() {{\n\
              \x20 env BUUR_ALSO_KITS=\"${{z_also:-}}\" BURD_BURD_FILE=\"${{z_burd}}\" \\\n\
-             \x20     \"${{BURD_BUK_DIR}}/buur_cli.sh\" buur_roll_call\n\
+             \x20     \"${{BURD_BUK_DIR}}/buu0/buur_cli.sh\" buur_roll_call\n\
              }}\n\
              z_status=0\n\
              zbutm_call > ../red.txt 2>&1 || z_status=$?\n\
@@ -178,7 +169,7 @@ fn butm_the_roll_call_names_the_stray_and_lists_the_unstood() {
         "the red run lists the enrolled colophon no door stands for, with its folio and purpose:\n{}",
         red, //
     );
-    for unjudged in ["quobw-s", "marfw-o", "quobw-q"] {
+    for unjudged in ["quobw-s", "marfw-o", "quobw-q", "glimw-c"] {
         assert!(
             !red.contains(&format!(
                 "tt/{}.",

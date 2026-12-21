@@ -7591,3 +7591,766 @@ fn bktd_lineup_and_tattoo_refuse_an_attended_app() {
         );
     }
 }
+
+/// The directory a station keeps beside a repository, whose standing arms the
+/// shared-copy check — spelled here as the station spells it, since the door
+/// face's own constant is the binary's and no hurdle reaches it.
+const ZBKTD_SHARED_YARD: &str = "vvp_parcels";
+
+/// The directory beneath the yard holding each repository's copy.
+const ZBKTD_SHARED_COPIES: &str = "vvp_jetty";
+
+/// The mode the station's operator lays the copies' directory at, as the
+/// refusal's laying command names it.
+const ZBKTD_SHARED_MODE: &str = "1777";
+
+/// That mode as permission bits, the sticky bit included, read back off a laid
+/// directory.
+const ZBKTD_SHARED_MODE_BITS: u32 = 0o1777;
+
+/// The declaration's basename, beneath the moorings and beneath the copy's own
+/// directory alike.
+const ZBKTD_DECLARATION: &str = "burc.env";
+
+/// The name the lures below declare for their copy's directory.
+const ZBKTD_ENDONYM: &str = "shared-copy-lure";
+
+/// The door the shared-copy hurdles drive. It needs no collar and, over a lure
+/// holding none, ends broke on its own refusal — so a drive that is not fenced
+/// and does not name the copy has passed the check and been refused by nothing
+/// else of it.
+const ZBKTD_COPY_DOOR: &str = "muzzle";
+
+/// A lure composed apart, carrying a committed declaration that names its copy's
+/// directory.
+fn zbktd_copy_lure(name: &str) -> bktu_Lure {
+    let lure = bktu_Lure::bktu_compose_apart(name);
+    lure.bktu_write(
+        &format!(
+            ".buk/{}",
+            ZBKTD_DECLARATION, //
+        ),
+        &format!(
+            "BURC_ENDONYM={}\n",
+            ZBKTD_ENDONYM, //
+        ),
+    );
+    lure.bktu_commit("declare the lure with a name for its copy's directory");
+    lure
+}
+
+/// The yard beside a lure, as the kennel spells it — under the canonical parent,
+/// the door reading its repository from its own working directory.
+fn zbktd_yard(lure: &bktu_Lure) -> std::path::PathBuf {
+    let beside = std::fs::canonicalize(lure.bktu_beside()).unwrap_or_else(|err| {
+        panic!(
+            "the lure's parent {} does not resolve: {}",
+            lure.bktu_beside().display(),
+            err, //
+        )
+    });
+    beside.join(ZBKTD_SHARED_YARD)
+}
+
+/// Stand the yard beside a lure, and the copies' directory beneath it where
+/// `copies` asks.
+fn zbktd_stand_yard(lure: &bktu_Lure, copies: bool) {
+    let yard = zbktd_yard(lure);
+    let made = if copies {
+        yard.join(ZBKTD_SHARED_COPIES)
+    } else {
+        yard
+    };
+    std::fs::create_dir_all(&made).unwrap_or_else(|err| {
+        panic!(
+            "could not stand {}: {}",
+            made.display(),
+            err, //
+        )
+    });
+}
+
+/// The lure's declaration, as the dispatch the kennel is handed names it.
+fn zbktd_declaration(lure: &bktu_Lure) -> std::path::PathBuf {
+    lure.bktu_moorings().join(ZBKTD_DECLARATION)
+}
+
+/// Where the lure's copy stands, or would.
+fn zbktd_copy(lure: &bktu_Lure) -> std::path::PathBuf {
+    zbktd_yard(lure)
+        .join(ZBKTD_SHARED_COPIES)
+        .join(ZBKTD_ENDONYM)
+        .join(ZBKTD_DECLARATION)
+}
+
+/// Lay a copy holding `body` at the lure's copy path.
+fn zbktd_lay_copy(lure: &bktu_Lure, body: &[u8]) {
+    let copy = zbktd_copy(lure);
+    if let Some(parent) = copy.parent() {
+        std::fs::create_dir_all(parent).unwrap_or_else(|err| {
+            panic!(
+                "could not make {}: {}",
+                parent.display(),
+                err, //
+            )
+        });
+    }
+    std::fs::write(&copy, body).unwrap_or_else(|err| {
+        panic!(
+            "could not lay {}: {}",
+            copy.display(),
+            err, //
+        )
+    });
+}
+
+/// Assert a drive met no refusal of the check: not fenced, and naming no copy.
+fn zbktd_unrefused(out: &std::process::Output, lure: &bktu_Lure, what: &str) {
+    let said = String::from_utf8_lossy(&out.stderr);
+    assert_ne!(
+        out.status.code(),
+        Some(ZBKTD_VERDICT_FENCED),
+        "{}: the door is not fenced: {}",
+        what,
+        said, //
+    );
+    assert!(
+        !said.contains(&zbktd_copy(lure).display().to_string()),
+        "{}: the drive names no copy: {}",
+        what,
+        said, //
+    );
+}
+
+/// Assert a drive was refused by the check: fenced, naming the declaration and
+/// the copy whole and the command that lays it.
+///
+/// THE WORDS IT PRINTS ARE NOT ASSERTED HERE. That the refusal speaks only words a
+/// receiving repository holds is a property of the door face's own strings, read
+/// where those strings stand; a hurdle listing the words it must not print would
+/// itself ship them.
+fn zbktd_refused(out: &std::process::Output, lure: &bktu_Lure, what: &str) -> String {
+    let said = String::from_utf8_lossy(&out.stderr).into_owned();
+    assert_eq!(
+        out.status.code(),
+        Some(ZBKTD_VERDICT_FENCED),
+        "{}: the door is fenced: {}",
+        what,
+        said, //
+    );
+    for path in [zbktd_declaration(lure), zbktd_copy(lure)] {
+        assert!(
+            said.contains(&path.display().to_string()),
+            "{}: the refusal names {}: {}",
+            what,
+            path.display(),
+            said, //
+        );
+    }
+    assert!(
+        said.contains("cp "),
+        "{}: the refusal prints the copy's command: {}",
+        what,
+        said, //
+    );
+    said
+}
+
+/// The copies' directory beside a lure, where its operator lays it.
+fn zbktd_copies(lure: &bktu_Lure) -> std::path::PathBuf {
+    zbktd_yard(lure).join(ZBKTD_SHARED_COPIES)
+}
+
+/// The command that lays the copies' directory, as the refusal prints it.
+fn zbktd_laying(lure: &bktu_Lure) -> String {
+    format!(
+        "mkdir -m {} '{}'",
+        ZBKTD_SHARED_MODE,
+        zbktd_copies(lure).display(), //
+    )
+}
+
+/// The command lines a refusal printed, in order: each stands on a line of its
+/// own, indented beneath the refusal, and names the copies' directory.
+fn zbktd_printed_lines(said: &str, lure: &bktu_Lure) -> Vec<String> {
+    let copies = zbktd_copies(lure).display().to_string();
+    said.lines()
+        .filter(|line| line.starts_with("  ") && line.contains(&copies))
+        .map(|line| line.trim().to_string())
+        .collect()
+}
+
+/// Run one printed line under `sh`, exactly as printed.
+fn zbktd_run_printed(line: &str) -> std::process::Output {
+    std::process::Command::new("sh")
+        .arg("-c")
+        .arg(line)
+        .output()
+        .unwrap_or_else(|err| {
+            panic!(
+                "could not run the printed line under sh: {}: {}",
+                line,
+                err, //
+            )
+        })
+}
+
+/// Run each printed line under `sh` in order, asserting each succeeds.
+fn zbktd_run_all_printed(lines: &[String]) {
+    for line in lines {
+        let out = zbktd_run_printed(line);
+        assert!(
+            out.status.success(),
+            "the printed line succeeds as printed: {}: {}",
+            line,
+            String::from_utf8_lossy(&out.stderr), //
+        );
+    }
+}
+
+/// Assert the copy stands byte-equal to the lure's declaration.
+fn zbktd_copy_matches(lure: &bktu_Lure, what: &str) {
+    let declared = std::fs::read(zbktd_declaration(lure)).unwrap_or_else(|err| {
+        panic!(
+            "the lure's declaration reads: {}",
+            err, //
+        )
+    });
+    let copied = std::fs::read(zbktd_copy(lure)).unwrap_or_else(|err| {
+        panic!(
+            "{}: the copy reads at {}: {}",
+            what,
+            zbktd_copy(lure).display(),
+            err, //
+        )
+    });
+    assert_eq!(
+        copied,
+        declared,
+        "{}: the copy is byte-equal to the declaration",
+        what, //
+    );
+}
+
+/// Assert a jetty-standing refusal printed the copy's line alone, no laying
+/// command, and that the line run as printed lays the copy and the next drive
+/// passes.
+fn zbktd_copy_line_alone_mends(lure: &bktu_Lure, what: &str) {
+    let out = lure.bktu_drive_door(zbktd_kennel(), &[ZBKTD_COPY_DOOR]);
+    let said = zbktd_refused(&out, lure, what);
+    assert!(
+        !said.contains(&zbktd_laying(lure)),
+        "{}: no laying command is printed where the copies' directory stands: {}",
+        what,
+        said, //
+    );
+    let lines = zbktd_printed_lines(&said, lure);
+    assert_eq!(
+        lines.len(),
+        1,
+        "{}: one printed line, the copy's: {}",
+        what,
+        said, //
+    );
+    zbktd_run_all_printed(&lines);
+    zbktd_copy_matches(lure, what);
+
+    let out = lure.bktu_drive_door(zbktd_kennel(), &[ZBKTD_COPY_DOOR]);
+    zbktd_unrefused(&out, lure, what);
+}
+
+/// NO YARD BESIDE A MAIN CHECKOUT, NO CHECK: the door says nothing of a copy.
+/// The control stands the yard beside the same lure with no copy, and the same
+/// drive refuses — so the silence above is the yard's absence and not a check
+/// that never runs.
+#[test]
+fn bktd_the_shared_copy_is_silent_with_no_yard_beside_a_main_checkout() {
+    let lure = zbktd_copy_lure("copy-no-yard");
+
+    let out = lure.bktu_drive_door(zbktd_kennel(), &[ZBKTD_COPY_DOOR]);
+    zbktd_unrefused(&out, &lure, "no yard");
+
+    zbktd_stand_yard(&lure, true);
+    let out = lure.bktu_drive_door(zbktd_kennel(), &[ZBKTD_COPY_DOOR]);
+    zbktd_refused(&out, &lure, "the control, the yard stood");
+}
+
+/// A LINKED WORKTREE IS NEVER JUDGED, the yard beside it and no copy anywhere:
+/// its siblings may hold declarations of their own. The control drives the same
+/// door at the main checkout beside it, which refuses.
+#[test]
+fn bktd_the_shared_copy_is_silent_in_a_linked_worktree() {
+    let lure = zbktd_copy_lure("copy-linked");
+    zbktd_stand_yard(&lure, true);
+    let linked = lure.bktu_worktree_beside("copy-linked");
+
+    let out = linked.bktu_drive_door(zbktd_kennel(), &[ZBKTD_COPY_DOOR]);
+    zbktd_unrefused(&out, &lure, "a linked worktree");
+
+    let out = lure.bktu_drive_door(zbktd_kennel(), &[ZBKTD_COPY_DOOR]);
+    zbktd_refused(&out, &lure, "the control, its main checkout");
+}
+
+/// A COPY BYTE-EQUAL TO THE DECLARATION PASSES.
+#[test]
+fn bktd_the_shared_copy_equal_to_the_declaration_passes() {
+    let lure = zbktd_copy_lure("copy-equal");
+    zbktd_stand_yard(&lure, true);
+    let declared = std::fs::read(zbktd_declaration(&lure)).unwrap_or_else(|err| {
+        panic!(
+            "the lure's declaration reads: {}",
+            err, //
+        )
+    });
+    zbktd_lay_copy(&lure, &declared);
+
+    let out = lure.bktu_drive_door(zbktd_kennel(), &[ZBKTD_COPY_DOOR]);
+    zbktd_unrefused(&out, &lure, "an equal copy");
+}
+
+/// NO COPY REFUSES, fenced, and the door lays none: after the refusal the copy
+/// still stands nowhere.
+#[test]
+fn bktd_the_shared_copy_absent_refuses_and_lays_none() {
+    let lure = zbktd_copy_lure("copy-absent");
+    zbktd_stand_yard(&lure, true);
+
+    let out = lure.bktu_drive_door(zbktd_kennel(), &[ZBKTD_COPY_DOOR]);
+    zbktd_refused(&out, &lure, "no copy");
+
+    assert!(
+        !zbktd_copy(&lure).exists(),
+        "the door laid no copy: {}",
+        zbktd_copy(&lure).display(), //
+    );
+}
+
+/// A COPY THAT DIFFERS REFUSES, fenced, and the door writes nothing over it:
+/// after the refusal its bytes are unchanged.
+#[test]
+fn bktd_the_shared_copy_that_differs_refuses_and_stands_unchanged() {
+    let lure = zbktd_copy_lure("copy-differs");
+    zbktd_stand_yard(&lure, true);
+    let stale: &[u8] = b"BURC_ENDONYM=an-older-name\n";
+    zbktd_lay_copy(&lure, stale);
+
+    let out = lure.bktu_drive_door(zbktd_kennel(), &[ZBKTD_COPY_DOOR]);
+    zbktd_refused(&out, &lure, "a differing copy");
+
+    let after = std::fs::read(zbktd_copy(&lure)).unwrap_or_else(|err| {
+        panic!(
+            "the copy still reads: {}",
+            err, //
+        )
+    });
+    assert_eq!(
+        after, stale,
+        "the copy's bytes are unchanged" //
+    );
+}
+
+/// THE COPIES' DIRECTORY STANDING NOWHERE REFUSES, printing two lines in order:
+/// the operator's command laying that directory at its mode, then the copy's
+/// line. The door runs neither, and lays nothing — that directory least of all.
+#[test]
+fn bktd_the_shared_copy_with_no_copies_directory_refuses_and_names_the_setup() {
+    let lure = zbktd_copy_lure("copy-unlaid");
+    zbktd_stand_yard(&lure, false);
+    let copies = zbktd_copies(&lure);
+
+    let out = lure.bktu_drive_door(zbktd_kennel(), &[ZBKTD_COPY_DOOR]);
+    let said = zbktd_refused(&out, &lure, "no copies directory");
+
+    let lines = zbktd_printed_lines(&said, &lure);
+    assert_eq!(
+        lines.len(),
+        2,
+        "two printed lines, the laying command and the copy's: {}",
+        said, //
+    );
+    assert_eq!(
+        lines[0],
+        zbktd_laying(&lure),
+        "the laying command comes first, naming the directory and the mode: {}",
+        said, //
+    );
+    assert!(
+        lines[1].contains("cp ") && lines[1].contains(&zbktd_copy(&lure).display().to_string()),
+        "the copy's line comes second: {}",
+        said, //
+    );
+    assert!(
+        !copies.exists(),
+        "no door laid the copies' directory: {}",
+        copies.display(), //
+    );
+}
+
+/// THE COPY'S LINE RUN BEFORE THE COPIES' DIRECTORY STANDS SPEAKS: run under
+/// `sh` exactly as printed, it exits non-zero, writes on its error stream, and
+/// lays neither that directory nor the copy.
+#[test]
+fn bktd_the_shared_copy_line_run_before_the_copies_directory_speaks_and_lays_nothing() {
+    let lure = zbktd_copy_lure("copy-line-early");
+    zbktd_stand_yard(&lure, false);
+    let copies = zbktd_copies(&lure);
+
+    let out = lure.bktu_drive_door(zbktd_kennel(), &[ZBKTD_COPY_DOOR]);
+    let said = zbktd_refused(&out, &lure, "no copies directory");
+    let lines = zbktd_printed_lines(&said, &lure);
+    let copy_line = lines.last().unwrap_or_else(|| {
+        panic!(
+            "the refusal printed a copy's line: {}",
+            said, //
+        )
+    });
+
+    let run = zbktd_run_printed(copy_line);
+    assert!(
+        !run.status.success(),
+        "the copy's line exits non-zero where the copies' directory stands nowhere: {}",
+        copy_line, //
+    );
+    assert!(
+        !run.stderr.is_empty(),
+        "the copy's line writes on its error stream: {}",
+        copy_line, //
+    );
+    assert!(
+        !copies.exists(),
+        "the copy's line laid no copies' directory: {}",
+        copies.display(), //
+    );
+    assert!(
+        !zbktd_copy(&lure).exists(),
+        "the copy's line laid no copy: {}",
+        zbktd_copy(&lure).display(), //
+    );
+}
+
+/// THE PRINTED LINES RUN IN ORDER MEND THE REFUSAL: run under `sh` exactly as
+/// printed, they lay the copies' directory at its mode, the sticky bit
+/// included, and a copy byte-equal to the declaration, after which the same
+/// door drive passes.
+#[test]
+fn bktd_the_shared_copy_lines_run_in_order_lay_the_copies_directory_and_the_copy() {
+    use std::os::unix::fs::PermissionsExt;
+
+    let lure = zbktd_copy_lure("copy-lines-in-order");
+    zbktd_stand_yard(&lure, false);
+    let copies = zbktd_copies(&lure);
+
+    let out = lure.bktu_drive_door(zbktd_kennel(), &[ZBKTD_COPY_DOOR]);
+    let said = zbktd_refused(&out, &lure, "no copies directory");
+    let lines = zbktd_printed_lines(&said, &lure);
+    assert_eq!(
+        lines.len(),
+        2,
+        "two printed lines: {}",
+        said, //
+    );
+    zbktd_run_all_printed(&lines);
+
+    let mode = std::fs::metadata(&copies)
+        .unwrap_or_else(|err| {
+            panic!(
+                "the copies' directory stands at {}: {}",
+                copies.display(),
+                err, //
+            )
+        })
+        .permissions()
+        .mode();
+    assert_eq!(
+        mode & 0o7777,
+        ZBKTD_SHARED_MODE_BITS,
+        "the copies' directory is laid at its mode, the sticky bit included: {:o}",
+        mode, //
+    );
+    zbktd_copy_matches(&lure, "the lines run in order");
+
+    let out = lure.bktu_drive_door(zbktd_kennel(), &[ZBKTD_COPY_DOOR]);
+    zbktd_unrefused(&out, &lure, "after the lines run in order");
+}
+
+/// WITH THE COPIES' DIRECTORY STANDING, THE COPY'S LINE ALONE MENDS: absent and
+/// then differing, the refusal prints the copy's line and no laying command, and
+/// that line run under `sh` as printed lays the copy so the next drive passes.
+#[test]
+fn bktd_the_shared_copy_line_alone_mends_where_the_copies_directory_stands() {
+    let lure = zbktd_copy_lure("copy-line-alone");
+    zbktd_stand_yard(&lure, true);
+
+    zbktd_copy_line_alone_mends(&lure, "no copy");
+
+    zbktd_lay_copy(&lure, b"BURC_ENDONYM=an-older-name\n");
+    zbktd_copy_line_alone_mends(&lure, "a differing copy");
+}
+
+/// THE CHECK FAILS CLOSED: a declaration naming its copy's directory by more
+/// than one path segment refuses, naming the field, rather than passing.
+#[test]
+fn bktd_the_shared_copy_refuses_an_endonym_that_is_no_one_segment() {
+    let lure = bktu_Lure::bktu_compose_apart("copy-segment");
+    lure.bktu_write(
+        &format!(
+            ".buk/{}",
+            ZBKTD_DECLARATION, //
+        ),
+        "BURC_ENDONYM=one/two\n",
+    );
+    lure.bktu_commit("declare a copy's directory that is no one segment");
+    zbktd_stand_yard(&lure, true);
+
+    let out = lure.bktu_drive_door(zbktd_kennel(), &[ZBKTD_COPY_DOOR]);
+    let said = String::from_utf8_lossy(&out.stderr);
+
+    assert_eq!(
+        out.status.code(),
+        Some(ZBKTD_VERDICT_FENCED),
+        "the door is fenced: {}",
+        said, //
+    );
+    assert!(
+        said.contains("BURC_ENDONYM") && said.contains("one/two"),
+        "the refusal names the field and what it read: {}",
+        said, //
+    );
+}
+
+/// THE BARE SELF-REPORT STANDS AHEAD OF THE SHARED-COPY CHECK: over a main
+/// checkout whose yard stands and whose copy stands nowhere it still states the
+/// kennel's making and exits zero, as the position probe needs. The control is
+/// a door word over the identical tree, which refuses fenced.
+#[test]
+fn bktd_the_bare_self_report_stands_ahead_of_the_shared_copy() {
+    let lure = zbktd_copy_lure("copy-bare-report");
+    zbktd_stand_yard(&lure, true);
+
+    let out = lure.bktu_drive(zbktd_kennel());
+    assert!(
+        out.status.success(),
+        "the bare self-report answers whatever the copy says: {} {}",
+        out.status,
+        String::from_utf8_lossy(&out.stderr), //
+    );
+    zbktd_unrefused(&out, &lure, "the bare self-report");
+    let report = format!(
+        "{}{}",
+        String::from_utf8_lossy(&out.stdout),
+        String::from_utf8_lossy(&out.stderr), //
+    );
+    for line in bkk::bkcs_stamp::bkcs_position().bkcs_render().lines() {
+        let label = line.split_whitespace().next().unwrap_or_default();
+        assert!(
+            report.contains(label),
+            "the bare self-report states the kennel's making, its {} line among it: {}",
+            label,
+            report, //
+        );
+    }
+
+    let out = lure.bktu_drive_door(zbktd_kennel(), &[ZBKTD_COPY_DOOR]);
+    zbktd_refused(&out, &lure, "the control, a door word");
+}
+
+/// The one case the stand-in suite's crate carries, which runs and passes.
+const ZBKTD_REACHED_CASE: &str = "\
+#[test]
+fn bktd_reached() {}
+";
+
+/// A lure weaning a suite under the substrate suite's name and none of the
+/// kit's exemplars: a trivial crate under that collar; the kit's uv kibble and
+/// the hello exemplar's suite collar planted in the lure's own brood as the kit
+/// ships them; and the exemplar's project beside them, its pin moved where the
+/// hurdle poses a store holding none.
+///
+/// THE STAND-IN SUITE HAS NO BROOD IN THE LURE, so it is the lure's own and its
+/// trivial crate is what the derby runs — the reading asks the weaned suite its
+/// name, and the hurdle proves the reading rather than the substrate's crate.
+fn zbktd_reaching(named: &str, pin: Option<&str>) -> bktu_Lure {
+    let lure = bktu_Lure::bktu_compose(named);
+    lure.bktu_write("clippy.toml", BKTD_CLIPPY);
+    lure.bktu_write(".gitignore", "target/\n");
+
+    zbktd_crate(
+        &lure,
+        "Tools/bkk/but0",
+        "butun",
+        "src/lib.rs",
+        ZBKTD_REACHED_CASE,
+    );
+    zbktd_suite_collar(
+        &lure,
+        "Tools/bkk/but0",
+        bkk::bkcd_preflight::BKCD_SUBSTRATE_SUITE,
+    );
+
+    for declared in [
+        bkk::bkcx_python::BKCX_UV,
+        bkk::bkcd_preflight::BKCD_EXEMPLAR,
+    ] {
+        lure.bktu_kit_plant(&format!(
+            "{}/{}",
+            bktu_lure::BKTU_KIT_BROOD,
+            declared, //
+        ));
+    }
+    lure.bktu_kit_plant(bktu_lure::BKTU_EXEMPLAR_PROJECT);
+
+    if let Some(pin) = pin {
+        lure.bktu_write(
+            &format!(
+                "{}/.python-version",
+                bktu_lure::BKTU_EXEMPLAR_PROJECT, //
+            ),
+            &format!(
+                "{}\n",
+                pin, //
+            ),
+        );
+    }
+
+    lure.bktu_commit("a suite of the kit weaned beside none of its exemplars");
+    lure
+}
+
+/// THE DERBY REFUSES A TREE WHOSE OWN SUITE OF THE KIT REACHES AN INTERPRETER NO
+/// STORE HOLDS, before any course runs, naming the need and then rebed as the
+/// one converge — the act said as rebed's over the kit's brood, and no heel door
+/// handed to type. The pin is moved to a patch no store holds, which poses the
+/// station lacking the interpreter without touching the store.
+#[test]
+fn bktd_the_derby_refuses_an_interpreter_the_kits_own_suite_reaches_naming_rebed() {
+    let lure = zbktd_reaching("reached-unplaced", Some(bktu_lure::BKTU_PIN_UNPLACED));
+
+    let refused = lure.bktu_drive_door(zbktd_kennel(), &[BKTD_DOOR_DERBY]);
+    let refusal = zbktd_heard(&refused);
+
+    assert_eq!(
+        refused.status.code(),
+        Some(ZBKTD_VERDICT_FENCED),
+        "the derby refuses the unready tree: {}",
+        refusal, //
+    );
+    assert!(
+        !lure.bktu_root().join("Tools/bkk/but0/target").exists(),
+        "the refusal stands ahead of every compile: {}",
+        refusal, //
+    );
+    assert!(
+        refusal.contains(bkk::bkcd_preflight::BKCD_EXEMPLAR)
+            && refusal.contains(bktu_lure::BKTU_PIN_UNPLACED)
+            && refusal.contains(bkk::bkcd_preflight::BKCD_SUBSTRATE_SUITE),
+        "the refusal names the need — the exemplar's environment on its pin, reached by the \
+         suite: {}",
+        refusal, //
+    );
+    assert!(
+        refusal.contains(&format!(
+            "{}, which performs {} {} over the kit's brood",
+            BKTD_REBED,
+            bkco_output::BKCO_VERB_HEEL,
+            bkk::bkcd_preflight::BKCD_EXEMPLAR, //
+        )) && refusal.contains(bkco_output::BKCO_COLOPHON_REBED)
+            && !refusal.contains(bkco_output::BKCO_COLOPHON_HEEL),
+        "the refusal names rebed as the converge and hands no heel door to type: {}",
+        refusal, //
+    );
+}
+
+/// REBED LAYS WHAT THE KIT'S OWN SUITE REACHES, AND A SEALED SYNC OF THE PLANTED
+/// EXEMPLAR THEN LANDS. The environment's absence before the drive is the
+/// control, and the derby's refusal before it says the tree was not ready; after
+/// rebed the derby is green, and the exemplar syncs sealed — offline, no
+/// interpreter fetched — into a seat of its own, which is exactly what the
+/// substrate's suite asks of the station.
+#[test]
+fn bktd_rebed_lays_what_the_kits_own_suite_reaches_and_a_sealed_sync_then_lands() {
+    let lure = zbktd_reaching("reached-laid", None);
+    let brood = lure.bktu_root().join(bktu_lure::BKTU_KIT_BROOD);
+    let bred = zbktd_lured(&lure).bkcr_from_brood(&brood);
+    let collar =
+        bkk::bkcx_python::bkcx_resolve(lure.bktu_root(), &bred, bkk::bkcd_preflight::BKCD_EXEMPLAR)
+            .expect("the exemplar's collar resolves from the brood")
+            .collar;
+    let tackroom = bkcl_leash::bkcl_fenced(&zbktd_station())
+        .expect("the suite runs through a door that states the tackroom");
+    let seat = bkk::bkcx_python::bkcx_seat_at(lure.bktu_loosebox(), &tackroom, &collar);
+
+    assert!(
+        !seat.environment.exists(),
+        "the control: no environment stands before the drive", //
+    );
+
+    let refused = lure.bktu_drive_door(zbktd_kennel(), &[BKTD_DOOR_DERBY]);
+    let refusal = zbktd_heard(&refused);
+    assert_eq!(
+        refused.status.code(),
+        Some(ZBKTD_VERDICT_FENCED),
+        "the derby refuses the unready tree: {}",
+        refusal, //
+    );
+
+    let out = lure.bktu_drive_door(zbktd_kennel(), &[BKTD_REBED]);
+    let said = zbktd_heard(&out);
+    assert!(
+        out.status.success(),
+        "rebed readies the tree: {} {}",
+        out.status,
+        said, //
+    );
+    assert!(
+        said.contains(&format!(
+            "supplied the environment of the python collar '{}'",
+            bkk::bkcd_preflight::BKCD_EXEMPLAR, //
+        )) && said.contains("1 heel(s)"),
+        "rebed says the act it performed for the suite's need: {}",
+        said, //
+    );
+    assert!(
+        seat.environment.is_dir(),
+        "the environment stands: {}",
+        seat.environment.display(), //
+    );
+
+    let derby = lure.bktu_drive_door(zbktd_kennel(), &[BKTD_DOOR_DERBY]);
+    let raced = zbktd_heard(&derby);
+    assert!(
+        derby.status.success()
+            && raced.contains(&format!(
+                "the derby is green across 1 {}(s)",
+                bkk::bkg_breviary::BKG_COURSE_BASE, //
+            )),
+        "the derby after rebed is green: {}",
+        raced, //
+    );
+
+    let apart = bkk::bkcx_python::bkcx_seat_at(
+        &lure.bktu_temp().join("reached-sealed"),
+        &tackroom,
+        &collar,
+    );
+    let project = lure.bktu_root().join(collar.bkcx_project());
+    let stated = bkk::bkcx_python::bkcx_stated(&apart, bkk::bkcx_python::bkcx_Posture::Sealed);
+    let sealed = bkcl_leash::bkcl_uv_recall(
+        lure.bktu_root(),
+        &bred,
+        &project,
+        [
+            OsStr::new("sync"),
+            OsStr::new("--locked"),
+            OsStr::new("--project"),
+            project.as_os_str(),
+        ],
+        &bkk::bkcx_python::bkcx_borne(&stated),
+    )
+    .expect("uv is reached");
+    assert!(
+        sealed.run.bkcl_landed(),
+        "the exemplar syncs sealed once rebed has laid what it reaches: {}\n{}",
+        sealed.run.spelling,
+        sealed.grievance, //
+    );
+}
