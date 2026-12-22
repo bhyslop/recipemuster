@@ -24,10 +24,6 @@ set -euo pipefail
 test -z "${ZRBHO0_SOURCED:-}" || buc_die_now "Module rbho multiply sourced - check sourcing hierarchy"
 ZRBHO0_SOURCED=1
 
-# The surface forms of the governed words this module speaks. The sourced file
-# carries its own inclusion guard, so a sibling sourcing it costs nothing.
-source "${BASH_SOURCE[0]%/*}/../../bkk/bk0/bkv_breviary.sh" || buc_die_now "Failed to source bkv_breviary.sh"
-
 # The vessel-mode words this module prints, from rb's generated constants. The
 # sourced file carries its own inclusion guard, so a sibling sourcing it costs
 # nothing.
@@ -51,7 +47,7 @@ zrbho0_kindle() {
 
   # Handbook track display names — plain strings, not linked-term yelps.
   # Used where tracks cross-reference each other and in the start-here menu.
-  readonly RBHO0_TRACK_CRASH_COURSE="Crash ${BKV_COURSE_BASE_LETTRINE}"
+  readonly RBHO0_TRACK_CRASH_COURSE="Crash Course"
   readonly RBHO0_TRACK_FIRST_CRUCIBLE="Your First Crucible"
   readonly RBHO0_TRACK_TADMOR="Tadmor Security"
   readonly RBHO0_TRACK_FIRST_BUILD="Your First Cloud Build"
