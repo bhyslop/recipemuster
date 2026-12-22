@@ -64,7 +64,8 @@ source "${BASH_SOURCE[0]%/*}/../rbc0/rbcg_breviary.sh" || buc_die_now "Failed to
 # Args: family   Sets: z_kind, z_quay_family, z_selection (caller-scoped locals)
 zrbldv_immure_resolve_family() {
   zrbld0_sentinel
-  local -r zz_family="${1:?Family required}"
+  local -r zz_family="${1:-}"
+  test -n "${zz_family}" || buc_die_now "Family required"
   case "${zz_family}" in
     "${RBGC_LODE_BRAND_PODVM_WSL}")
       z_kind="${RBGC_LODE_KIND_PODVM_WSL}"
@@ -106,11 +107,16 @@ zrbldv_immure_submit() {
 
   local -r zSECRET_token="${1:-}"
   test -n "${zSECRET_token}" || buc_die_now "Token required"
-  local -r z_brand="${2:?Brand required}"
-  local -r z_quay_family="${3:?Family required}"
-  local -r z_version="${4:?Version required}"
-  local -r z_selection="${5:?Selection required}"
-  local -r z_stamp="${6:?Stamp required}"
+  local -r z_brand="${2:-}"
+  test -n "${z_brand}" || buc_die_now "Brand required"
+  local -r z_quay_family="${3:-}"
+  test -n "${z_quay_family}" || buc_die_now "Family required"
+  local -r z_version="${4:-}"
+  test -n "${z_version}" || buc_die_now "Version required"
+  local -r z_selection="${5:-}"
+  test -n "${z_selection}" || buc_die_now "Selection required"
+  local -r z_stamp="${6:-}"
+  test -n "${z_stamp}" || buc_die_now "Stamp required"
   local -r z_preserved="${7:-[]}"
 
   buc_step "Constructing ${RBCG_LODE_IMMURE_BASE} capture recipe"
@@ -178,10 +184,13 @@ zrbldv_immure_submit() {
 ######################################################################
 # External Functions (rbldv_*)
 
+# Shows what an Immure would capture for one quay family, and optionally one
+# version of it, without capturing anything: the disk leaves it would select and
+# where each one comes from.
 rbldv_presage() {
   zrbld0_sentinel
 
-  buc_doc_brief "Presage an ${RBCG_LODE_IMMURE_BASE} — show what it would capture for one quay family (read-only, no credential or network touch)"
+  buc_doc_brief "Shows what an ${RBCG_LODE_IMMURE_BASE_LETTRINE} would capture for one quay family, and optionally one version of it, without capturing anything: the disk leaves it would select and where each one comes from."
   buc_doc_param "family"  "Quay family — ${RBGC_LODE_BRAND_PODVM_WSL} or ${RBGC_LODE_BRAND_PODVM_NATIVE}"
   buc_doc_param "version" "Optional version tag (e.g. 5.6) — when present, leaves render as full upstream origins"
   buc_doc_shown || return 0
@@ -281,7 +290,6 @@ rbldv_immure() {
     # present-set (enveloped + orphan members) to pass as _RBGL_PODVM_PRESERVED.
     buc_step "Computing present-set for refresh (reading existing :rbi_vouch envelope)"
     local -r z_vouch_dir="${ZRBLD0_IMMURE_PREFIX}refresh_vouch"
-    rm -rf "${z_vouch_dir}" || buc_die_now "Failed to clear refresh vouch scratch dir"
     local -r z_pkg="${RBGL_LODES_ROOT}/${z_stamp}"
     rbfcg_gar_extract_artifact "${zSECRET_token}" "${z_pkg}" "${RBGC_LODE_TAG_VOUCH}" "${z_vouch_dir}" \
       "No :${RBGC_LODE_TAG_VOUCH} at ${z_pkg} — touchmark not present or not yet vouched"
