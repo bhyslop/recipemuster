@@ -78,8 +78,8 @@ zrboo_sentinel() {
 zrboo_prefix() {
   zrboo_sentinel
 
-  local z_color="${1:-}"
-  local z_label="${2:-}"
+  local -r z_color="${1:-}"
+  local -r z_label="${2:-}"
   local z_line=""
   while IFS= read -r z_line || test -n "${z_line}"; do
     echo "${z_color}${ZRBOO_BOLD}[${z_label}]${ZRBOO_RESET} ${z_line}" \
@@ -102,16 +102,21 @@ zrboo_prefix() {
 rboo_observe() {
   zrboo_sentinel
 
-  local z_duration="${1:-}"
-  local z_filter="${2:-}"
+  buc_doc_brief "Capture network traffic on every leg of a running Crucible, for a bounded window or until stopped"
+  buc_doc_oparm "duration" "bounded capture window for scripted use (e.g. 10, 30s, 1m); omit for interactive run-until-Ctrl+C"
+  buc_doc_oparm "filter"   "tcpdump filter expression scoping every leg (e.g. 'host 10.242.0.2')"
+  buc_doc_shown || return 0
+
+  local -r z_duration="${1:-}"
+  local -r z_filter="${2:-}"
 
   buc_step "Starting network observation: ${RBRN_MONIKER}"
 
   # Discover sentry interface roles by IP inside the container — Docker does
   # not guarantee eth0/eth1 ordering (on the WSL native-docker host the two are
   # reversed), so resolve by role the way rbjs_sentry.sh does, never by name.
-  local z_enclave_file="${ZRBOO_SCRY_PREFIX}enclave_addr.txt"
-  local z_enclave_stderr="${ZRBOO_SCRY_PREFIX}enclave_stderr.txt"
+  local -r z_enclave_file="${ZRBOO_SCRY_PREFIX}enclave_addr.txt"
+  local -r z_enclave_stderr="${ZRBOO_SCRY_PREFIX}enclave_stderr.txt"
   "${ZRBOB_RUNTIME}" exec "${ZRBOB_SENTRY}" \
     ip -o addr show to "${RBRN_ENCLAVE_SENTRY_IP}" \
     > "${z_enclave_file}" 2>"${z_enclave_stderr}" \
@@ -127,8 +132,8 @@ rboo_observe() {
   test -n "${z_sentry_enclave_if}" \
     || buc_die_now "${RBCG_SCRY_BASE}: no ${RBCG_SENTRY_BASE_LETTRINE} interface holds ${RBCG_ENCLAVE_BASE} IP ${RBRN_ENCLAVE_SENTRY_IP} (is the Crucible ${RBCG_CHARGE_PAST}?)"
 
-  local z_uplink_file="${ZRBOO_SCRY_PREFIX}uplink_addr.txt"
-  local z_uplink_stderr="${ZRBOO_SCRY_PREFIX}uplink_stderr.txt"
+  local -r z_uplink_file="${ZRBOO_SCRY_PREFIX}uplink_addr.txt"
+  local -r z_uplink_stderr="${ZRBOO_SCRY_PREFIX}uplink_stderr.txt"
   "${ZRBOB_RUNTIME}" exec "${ZRBOB_SENTRY}" \
     ip -o -4 addr show scope global \
     > "${z_uplink_file}" 2>"${z_uplink_stderr}" \
@@ -188,8 +193,8 @@ rboo_observe() {
   # Bridge capture: only for podman (requires podman machine ssh). Built as a
   # single ssh command string, so timeout/opts/filter are spliced in textually.
   if test "${RBRN_RUNTIME}" = "podman"; then
-    local z_bridge_if_file="${ZRBOO_SCRY_PREFIX}bridge_if.txt"
-    local z_bridge_if_stderr="${ZRBOO_SCRY_PREFIX}bridge_if_stderr.txt"
+    local -r z_bridge_if_file="${ZRBOO_SCRY_PREFIX}bridge_if.txt"
+    local -r z_bridge_if_stderr="${ZRBOO_SCRY_PREFIX}bridge_if_stderr.txt"
     "${ZRBOB_RUNTIME}" network inspect "${ZRBOB_NETWORK}" --format '{{.NetworkInterface}}' \
       > "${z_bridge_if_file}" 2>"${z_bridge_if_stderr}" \
       || buc_die_now "${RBCG_SCRY_BASE}: cannot inspect network ${ZRBOB_NETWORK} — see ${z_bridge_if_stderr}"
