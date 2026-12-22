@@ -36,23 +36,23 @@ rbfla_anoint() {
 
   local -r z_vessel="${BUZ_FOLIO:-}"
 
-  buc_doc_brief "${RBCG_DIRECTOR_ANOINT_BASE_LETTRINE} a ${RBCG_ARK_GRAFT_BASE} vessel with the previous build's hallmark — read the chained build facts and rewrite RBRV_GRAFT_IMAGE in the vessel's rbrv.env"
-  buc_doc_param "vessel" "Vessel sigil or path to vessel directory"
+  buc_doc_brief "${RBCG_DIRECTOR_ANOINT_BASE_LETTRINE} a ${RBCG_ARK_GRAFT_BASE} ${RBCG_VESSEL_BASE} with the previous build's ${RBCG_HALLMARK_BASE} — read the chained build facts and rewrite RBRV_GRAFT_IMAGE in the ${RBCG_VESSEL_POSSESSIVE} rbrv.env"
+  buc_doc_param "${RBCG_VESSEL_BASE}" "${RBCG_VESSEL_BASE_LETTRINE} sigil or path to ${RBCG_VESSEL_BASE} directory"
   buc_doc_shown || return 0
 
   # Relay-then-read (RBr_3e7): forward the chain baton before any read or failure point.
   buf_relay || buc_die_now "Failed to relay chained facts"
 
-  test -n "${z_vessel}" || buc_die_now "Vessel required (param1)"
+  test -n "${z_vessel}" || buc_die_now "${RBCG_VESSEL_BASE_LETTRINE} required (param1)"
 
   # Resolve and load the vessel; anoint addresses graft-mode vessels only.
   rbfcv_resolve_vessel "${z_vessel}"
   local z_vessel_dir
   z_vessel_dir=$(<"${ZRBFC0_VESSEL_RESOLVED_DIR_FILE}") || buc_die_now "Failed to read: ${ZRBFC0_VESSEL_RESOLVED_DIR_FILE}"
-  test -n "${z_vessel_dir}" || buc_die_now "Empty resolved vessel path"
+  test -n "${z_vessel_dir}" || buc_die_now "Empty resolved ${RBCG_VESSEL_BASE} path"
   rbfcv_load_vessel "${z_vessel_dir}"
   test "${RBRV_VESSEL_MODE:-}" = "rbnve_graft" \
-    || buc_die_now "Vessel '${RBRV_SIGIL}' is not a ${RBCG_ARK_GRAFT_BASE} vessel (mode: ${RBRV_VESSEL_MODE:-unset})"
+    || buc_die_now "${RBCG_VESSEL_BASE_LETTRINE} '${RBRV_SIGIL}' is not a ${RBCG_ARK_GRAFT_BASE} ${RBCG_VESSEL_BASE} (mode: ${RBRV_VESSEL_MODE:-unset})"
 
   # Read the chained build facts through the shared express-or-chain resolver —
   # anoint carries no express path, so an empty express makes each resolve a pure
@@ -63,7 +63,7 @@ rbfla_anoint() {
   local z_hallmark_status=0
   z_hallmark=$(buf_elect_fact_capture "" "${RBF_FACT_HALLMARK}") || z_hallmark_status=$?
   test "${z_hallmark_status}" -eq 0 \
-    || buc_reject "${RBCG_CHAIN_DENTIL}" "No hallmark fact from the previous dispatch — run a build (${RBCG_ARK_KLUDGE_BASE} or ${RBCG_ARK_ORDAIN_BASE}) immediately before ${RBCG_DIRECTOR_ANOINT_BASE}"
+    || buc_reject "${RBCG_CHAIN_DENTIL}" "No ${RBCG_HALLMARK_BASE} fact from the previous dispatch — run a build (${RBCG_ARK_KLUDGE_BASE} or ${RBCG_ARK_ORDAIN_BASE}) immediately before ${RBCG_DIRECTOR_ANOINT_BASE}"
   local z_gar_root=""
   local z_gar_root_status=0
   z_gar_root=$(buf_elect_fact_capture "" "${RBF_FACT_GAR_ROOT}") || z_gar_root_status=$?
@@ -76,7 +76,7 @@ rbfla_anoint() {
     || buc_reject "${RBCG_CHAIN_DENTIL}" "No ark_stem fact from the previous dispatch"
 
   local -r z_image_ref="${z_gar_root}/${z_ark_stem}/${RBGC_ARK_BASENAME_IMAGE}:${z_hallmark}"
-  buc_info "Hallmark: ${z_hallmark}"
+  buc_info "${RBCG_HALLMARK_BASE_LETTRINE}: ${z_hallmark}"
   buc_info "Image:    ${z_image_ref}"
 
   # Graft pushes from the local docker cache; a cloud-built hallmark is not
@@ -89,7 +89,7 @@ rbfla_anoint() {
   buc_step "${RBCG_DIRECTOR_ANOINT_PROGRESSIVE_LETTRINE} ${RBRV_SIGIL}"
 
   local -r z_rbrv_file="${z_vessel_dir%/}/${RBCC_rbrv_file}"
-  test -f "${z_rbrv_file}" || buc_die_now "Vessel regime file not found: ${z_rbrv_file}"
+  test -f "${z_rbrv_file}" || buc_die_now "${RBCG_VESSEL_BASE_LETTRINE} regime file not found: ${z_rbrv_file}"
 
   local z_rbrv_lines=()
   local z_rbrv_line=""
