@@ -28,6 +28,10 @@ set -euo pipefail
 test -z "${ZRBTE_SOURCED:-}" || return 0
 ZRBTE_SOURCED=1
 
+# The surface forms of the governed words this module speaks. The sourced file
+# carries its own inclusion guard, so a sibling sourcing it costs nothing.
+source "${BASH_SOURCE[0]%/*}/../../buk/bub0/bubg_breviary.sh" || buc_die_now "Failed to source bubg_breviary.sh"
+
 ######################################################################
 # Kindle
 
@@ -105,7 +109,7 @@ zrbte_codegen() {
   zrbte_sentinel
 
   rbz_generate_context "${BURD_TABTARGET_DIR}" "${RBCC_tabtarget_context_file}" \
-    || buc_die_now "Failed to generate tabtarget context"
+    || buc_die_now "Failed to generate ${BUBG_TABTARGET_BASE} context"
   rbz_generate_consts "${RBCC_rbtdgc_consts_file}" \
     || buc_die_now "Failed to generate colophon consts"
 }
