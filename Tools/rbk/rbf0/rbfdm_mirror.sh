@@ -40,14 +40,14 @@ rbfdm_mirror() {
   local z_vessel_dir="${1:-}"
 
   # Documentation block
-  buc_doc_brief "Mirror an ${RBCG_VESSEL_MODE_ANNEX_BASE} vessel image from upstream to GAR via combined Cloud Build (gcrane cp + about)"
-  buc_doc_param "vessel_dir" "Path to vessel directory containing rbrv.env"
+  buc_doc_brief "Mirror an ${RBCG_VESSEL_MODE_ANNEX_BASE} ${RBCG_VESSEL_BASE} image from upstream to GAR via combined Cloud Build (gcrane cp + about)"
+  buc_doc_param "vessel_dir" "Path to ${RBCG_VESSEL_BASE} directory containing rbrv.env"
   buc_doc_shown || return 0
 
   # No-arg: list available vessels
   if test -z "${z_vessel_dir}"; then
     local z_sigils
-    z_sigils=$(rbrv_list_flint_capture "${RBRR_VESSEL_DIR}") || buc_die_now "No vessels found"
+    z_sigils=$(rbrv_list_flint_capture "${RBRR_VESSEL_DIR}") || buc_die_now "No ${RBCG_VESSEL_PLURAL} found"
     local z_sigil_roll=()
     read -r -a z_sigil_roll <<< "${z_sigils}" || buc_die_now "Failed to split the vessel listing"
     buc_step "Available vessels:"
