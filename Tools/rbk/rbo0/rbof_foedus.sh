@@ -55,6 +55,8 @@ source "${BASH_SOURCE[0]%/*}/../../buk/bub0/bubg_breviary.sh" || buc_die_now "Fa
 zrbof_kindle() {
   test -z "${ZRBOF_KINDLED:-}" || buc_die_now "Module rbof already kindled"
 
+  readonly ZRBOF_INSTATE_PREFIX="${BURD_TEMP_DIR}/rbof_instate_"
+
   readonly ZRBOF_KINDLED=1
 }
 
@@ -454,7 +456,7 @@ rbof_instate() {
 
   local -r z_var="RBRR_ACTIVE_FOEDUS"
   local -r z_line_new="${z_var}=${z_foedus}"
-  local -r z_tmp="${BURD_TEMP_DIR}/rbof_instate_rbrr.env.new"
+  local -r z_tmp="${ZRBOF_INSTATE_PREFIX}rbrr.env.new"
   local z_line=""
   local z_found=false
   while IFS= read -r z_line || test -n "${z_line}"; do
