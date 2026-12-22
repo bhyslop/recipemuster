@@ -43,6 +43,10 @@ set -euo pipefail
 test -z "${ZRBGI_SOURCED:-}" || buc_die_now "Module rbgi multiply sourced - check sourcing hierarchy"
 ZRBGI_SOURCED=1
 
+# The surface forms of the governed words this module speaks. The sourced file
+# carries its own inclusion guard, so a sibling sourcing it costs nothing.
+source "${BASH_SOURCE[0]%/*}/../rbc0/rbcg_breviary.sh" || buc_die_now "Failed to source rbcg_breviary.sh"
+
 ######################################################################
 # Internal Functions (zrbgi_*)
 
@@ -1292,7 +1296,7 @@ rbgi_revoke_repo_member() {
 
     if zrbgi_propagation_error_predicate "${z_get_infix}" "${z_get_code}" "${z_tolerance[@]}"; then
       test "${z_prop_elapsed}" -lt "${RBGC_PROPAGATION_DEADLINE_SEC}" \
-        || buc_die_now "Repo IAM: governor empowerment propagation timeout after ${z_prop_elapsed}s (last HTTP ${z_get_code})"
+        || buc_die_now "Repo IAM: ${RBCG_GOVERNOR_BASE} empowerment propagation timeout after ${z_prop_elapsed}s (last HTTP ${z_get_code})"
       buc_log_args "Repo getIamPolicy ${z_get_code} (caller-empowerment propagating); retry at ${z_prop_elapsed}s"
       sleep "${z_prop_delay}" || buc_die_now "Sleep failed during propagation backoff"
       z_prop_elapsed=$((z_prop_elapsed + z_prop_delay))
@@ -1382,7 +1386,7 @@ rbgi_revoke_sa_member() {
 
     if zrbgi_propagation_error_predicate "${z_get_infix}" "${z_get_code}" "${z_tolerance[@]}"; then
       test "${z_prop_elapsed}" -lt "${RBGC_PROPAGATION_DEADLINE_SEC}" \
-        || buc_die_now "SA IAM: governor empowerment propagation timeout after ${z_prop_elapsed}s (last HTTP ${z_get_code})"
+        || buc_die_now "SA IAM: ${RBCG_GOVERNOR_BASE} empowerment propagation timeout after ${z_prop_elapsed}s (last HTTP ${z_get_code})"
       buc_log_args "SA getIamPolicy ${z_get_code} (caller-empowerment propagating); retry at ${z_prop_elapsed}s"
       sleep "${z_prop_delay}" || buc_die_now "Sleep failed during propagation backoff"
       z_prop_elapsed=$((z_prop_elapsed + z_prop_delay))
@@ -1475,7 +1479,7 @@ rbgi_revoke_sa_principal_member() {
 
     if zrbgi_propagation_error_predicate "${z_get_infix}" "${z_get_code}" "${z_tolerance[@]}"; then
       test "${z_prop_elapsed}" -lt "${RBGC_PROPAGATION_DEADLINE_SEC}" \
-        || buc_die_now "SA IAM: governor empowerment propagation timeout after ${z_prop_elapsed}s (last HTTP ${z_get_code})"
+        || buc_die_now "SA IAM: ${RBCG_GOVERNOR_BASE} empowerment propagation timeout after ${z_prop_elapsed}s (last HTTP ${z_get_code})"
       buc_log_args "SA getIamPolicy ${z_get_code} (caller-empowerment propagating); retry at ${z_prop_elapsed}s"
       sleep "${z_prop_delay}" || buc_die_now "Sleep failed during propagation backoff"
       z_prop_elapsed=$((z_prop_elapsed + z_prop_delay))
