@@ -38,8 +38,8 @@ rbfvg_vouch_gate() {
   local -r z_vessel="${1:-}"
   local -r z_hallmark="${2:-}"
 
-  test -n "${z_vessel}"       || buc_die_now "rbfvg_vouch_gate: vessel required"
-  test -n "${z_hallmark}" || buc_die_now "rbfvg_vouch_gate: hallmark required"
+  test -n "${z_vessel}"       || buc_die_now "rbfvg_vouch_gate: ${RBCG_VESSEL_BASE} required"
+  test -n "${z_hallmark}" || buc_die_now "rbfvg_vouch_gate: ${RBCG_HALLMARK_BASE} required"
 
   # Vouch package = rbi_hm/<H>/vouch, tag = <H> (hallmark-as-tag).
   local -r z_vouch_tag="${z_hallmark}"
@@ -60,7 +60,7 @@ rbfvg_vouch_gate() {
   z_vouch_http_code=$(<"${ZRBFC0_SCRATCH_FILE}") || buc_die_now "Failed to read: ${ZRBFC0_SCRATCH_FILE}"
 
   if test "${z_vouch_http_code}" != "200"; then
-    buc_die_now "Hallmark not ${RBCG_ARK_VOUCH_PAST}: ${z_hallmark} (HTTP ${z_vouch_http_code} — refusing to use unvouched image)"
+    buc_die_now "${RBCG_HALLMARK_BASE_LETTRINE} not ${RBCG_ARK_VOUCH_PAST}: ${z_hallmark} (HTTP ${z_vouch_http_code} — refusing to use unvouched image)"
   fi
 
   buc_info "${RBCG_ARK_VOUCH_BASE_LETTRINE} verified: ${RBGL_HALLMARKS_ROOT}/${z_hallmark}/${RBGC_ARK_BASENAME_VOUCH}:${z_vouch_tag}"
