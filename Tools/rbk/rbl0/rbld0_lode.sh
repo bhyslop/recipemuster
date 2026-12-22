@@ -54,7 +54,7 @@ zrbld0_kindle() {
   zrbfc0_sentinel
 
   buc_log_args 'RBGJL ensconce step scripts (same Tools directory)'
-  local z_self_dir="${BASH_SOURCE[0]%/*}"
+  local -r z_self_dir="${BASH_SOURCE[0]%/*}"
   readonly ZRBLD0_RBGJL_STEPS_DIR="${z_self_dir}/../rbgjl0"
   test -d "${ZRBLD0_RBGJL_STEPS_DIR}" || buc_die_now "RBGJL steps directory not found: ${ZRBLD0_RBGJL_STEPS_DIR}"
 
@@ -100,8 +100,8 @@ zrbld0_kindle() {
 }
 
 zrbld0_sentinel() {
-  zrbfc0_sentinel
   test "${ZRBLD0_KINDLED:-}" = "1" || buc_die_now "Module rbld not kindled - call zrbld0_kindle first"
+  zrbfc0_sentinel
 }
 
 # eof

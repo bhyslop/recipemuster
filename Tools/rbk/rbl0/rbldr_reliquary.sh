@@ -52,7 +52,8 @@ zrbldr_conclave_submit() {
 
   local -r zSECRET_token="${1:-}"
   test -n "${zSECRET_token}" || buc_die_now "Token required"
-  local -r z_stamp="${2:?Stamp required}"
+  local -r z_stamp="${2:-}"
+  test -n "${z_stamp}" || buc_die_now "Stamp required"
 
   buc_step "Constructing conclave capture recipe"
   local -r z_gar_host="${RBGD_GAR_LOCATION}${RBGC_GAR_HOST_SUFFIX}"

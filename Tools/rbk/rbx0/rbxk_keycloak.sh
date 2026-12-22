@@ -62,6 +62,11 @@ readonly RBXK_realm="fdkyclk"
 readonly RBXK_poll_max_attempts="30"
 readonly RBXK_poll_interval_sec="5"
 
+# The surface forms of the governed words this module speaks. Each sourced file
+# carries its own inclusion guard, so a sibling sourcing one costs nothing.
+source "${BASH_SOURCE[0]%/*}/../../buk/bub0/bubg_breviary.sh" || buc_die_now "Failed to source bubg_breviary.sh"
+source "${BASH_SOURCE[0]%/*}/../rbc0/rbcg_breviary.sh" || buc_die_now "Failed to source rbcg_breviary.sh"
+
 ######################################################################
 # Internal Functions (zrbxk_*)
 
@@ -70,7 +75,7 @@ zrbxk_kindle() {
 
   # Dispatch-provided directories this module leans on.
   buv_dir_exists "${BURD_TEMP_DIR}"
-  test -n "${BURD_TABTARGET_DIR:-}" || buc_die_now "BURD_TABTARGET_DIR is unset — the orchestrator composes verbs through their tabtargets"
+  test -n "${BURD_TABTARGET_DIR:-}" || buc_die_now "BURD_TABTARGET_DIR is unset — the orchestrator composes verbs through their ${BUBG_TABTARGET_PLURAL}"
 
   # The live regime is the keycloak foedus's rbrf.env in the moorings foedera
   # library, resolved through the rbcc resolver by NAME: this module never sources
@@ -95,8 +100,8 @@ zrbxk_kindle() {
   readonly ZRBXK_JWKS_STRIPPED="${BURD_TEMP_DIR}/rbxk_jwks_stripped.json"
   readonly ZRBXK_HTTP_CODE="${BURD_TEMP_DIR}/rbxk_http_code.txt"
 
-  test -f "${ZRBXK_TEMPLATE}" || buc_die_now "Keycloak foedus template missing: ${ZRBXK_TEMPLATE}"
-  test -f "${ZRBXK_NAMEPLATE_RBRN}" || buc_die_now "Keycloak nameplate regime missing: ${ZRBXK_NAMEPLATE_RBRN}"
+  test -f "${ZRBXK_TEMPLATE}" || buc_die_now "Keycloak ${RBCG_FOEDUS_BASE} template missing: ${ZRBXK_TEMPLATE}"
+  test -f "${ZRBXK_NAMEPLATE_RBRN}" || buc_die_now "Keycloak ${RBCG_NAMEPLATE_BASE} regime missing: ${ZRBXK_NAMEPLATE_RBRN}"
 
   readonly ZRBXK_KINDLED=1
 }
@@ -160,12 +165,12 @@ zrbxk_run_tabtarget() {
 
   local z_tt=""
   z_tt=$(zrbxk_resolve_tt_capture "${z_colophon}" "${z_moniker}") \
-    || buc_die_now "No unique executable tabtarget for colophon ${z_colophon} (moniker '${z_moniker}') under ${BURD_TABTARGET_DIR}"
+    || buc_die_now "No unique executable ${BUBG_TABTARGET_BASE} for colophon ${z_colophon} (moniker '${z_moniker}') under ${BURD_TABTARGET_DIR}"
 
-  buc_log_args "Invoking composed tabtarget: ${z_tt##*/} $*"
+  buc_log_args "Invoking composed ${BUBG_TABTARGET_BASE}: ${z_tt##*/} $*"
   local z_rc=0
   "${z_tt}" "$@" || z_rc=$?
-  test "${z_rc}" -eq 0 || buc_die_now "Composed tabtarget ${z_tt##*/} failed (exit ${z_rc})"
+  test "${z_rc}" -eq 0 || buc_die_now "Composed ${BUBG_TABTARGET_BASE} ${z_tt##*/} failed (exit ${z_rc})"
 }
 
 # Poll the realm's certs endpoint until it answers 200 (Keycloak booted and the
@@ -178,7 +183,7 @@ zrbxk_poll_ready() {
   buc_step "Poll Keycloak realm ${RBXK_realm} ready"
   local z_base=""
   z_base=$(zrbxk_kc_base_capture) \
-    || buc_die_now "Failed to resolve Keycloak base URL from nameplate ${ZRBXK_NAMEPLATE_RBRN}"
+    || buc_die_now "Failed to resolve Keycloak base URL from ${RBCG_NAMEPLATE_BASE} ${ZRBXK_NAMEPLATE_RBRN}"
   local -r z_url="${z_base}/realms/${RBXK_realm}/protocol/openid-connect/certs"
 
   local z_attempt=1
@@ -215,7 +220,7 @@ zrbxk_fetch_jwks() {
   buc_step "Fetch and strip the Keycloak JWKS (the bridge)"
   local z_base=""
   z_base=$(zrbxk_kc_base_capture) \
-    || buc_die_now "Failed to resolve Keycloak base URL from nameplate ${ZRBXK_NAMEPLATE_RBRN}"
+    || buc_die_now "Failed to resolve Keycloak base URL from ${RBCG_NAMEPLATE_BASE} ${ZRBXK_NAMEPLATE_RBRN}"
   local -r z_certs_url="${z_base}/realms/${RBXK_realm}/protocol/openid-connect/certs"
 
   # Body to a temp file, code captured separately (single external command,
@@ -246,7 +251,7 @@ zrbxk_render_live() {
   zrbxk_sentinel
 
   buc_step "Render the ignored live regime ${ZRBXK_LIVE}"
-  test -f "${ZRBXK_TEMPLATE}" || buc_die_now "Keycloak foedus template missing: ${ZRBXK_TEMPLATE}"
+  test -f "${ZRBXK_TEMPLATE}" || buc_die_now "Keycloak ${RBCG_FOEDUS_BASE} template missing: ${ZRBXK_TEMPLATE}"
   test -f "${ZRBXK_JWKS_STRIPPED}" || buc_die_now "Stripped JWKS absent — fetch must precede render: ${ZRBXK_JWKS_STRIPPED}"
 
   local z_jwks=""
@@ -258,7 +263,7 @@ zrbxk_render_live() {
   # distinct from the fictional https frontend issuer RBRF_IDP_ISSUER carries.
   local z_base=""
   z_base=$(zrbxk_kc_base_capture) \
-    || buc_die_now "Failed to resolve Keycloak base URL from nameplate ${ZRBXK_NAMEPLATE_RBRN}"
+    || buc_die_now "Failed to resolve Keycloak base URL from ${RBCG_NAMEPLATE_BASE} ${ZRBXK_NAMEPLATE_RBRN}"
   local -r z_grant_endpoint="${z_base}/realms/${RBXK_realm}/protocol/openid-connect/token"
 
   # Live regime = the committed template body (its trailing '# eof' dropped by the
@@ -287,10 +292,15 @@ zrbxk_render_live() {
 ######################################################################
 # External Functions (rbxk_*)
 
+# Stands up the Keycloak facility that exercises federation without a real
+# identity provider: it brings up the fdkyclk Crucible, writes the facility's
+# short-lived signing keys into the local RBRF Regime, which is never committed,
+# and seats the rbef_keycloak Foedus through Affiance, so it changes cloud
+# state.
 rbxk_setup() {
   zrbxk_sentinel
 
-  buc_doc_brief "Stand up the Keycloak programmatic test facility — charge the Crucible, render its ephemeral JWKS into the ignored live regime, and affiance rbef_keycloak"
+  buc_doc_brief "Stands up the Keycloak facility that exercises federation without a real identity provider: it brings up the fdkyclk Crucible, writes the facility's short-lived signing keys into the local RBRF Regime, which is never committed, and seats the rbef_keycloak ${RBCG_FOEDUS_BASE_LETTRINE} through ${RBCG_MANOR_AFFIANCE_BASE_LETTRINE}, so it changes cloud state."
   buc_doc_shown || return 0
 
   # Clean-tree gate FIRST — the precision-band creed variant. The orchestrator gates up-front precisely to honor affiance's
@@ -300,7 +310,7 @@ rbxk_setup() {
   # mint a near-duplicate. Gating here fails fast, before charge, instead of after.
   bug_require_clean_tree_creed "${RBCC_creed_clean_affiance}"
 
-  buc_step "Charge the ${RBXK_moniker} Crucible"
+  buc_step "${RBCG_CHARGE_BASE_LETTRINE} the ${RBXK_moniker} Crucible"
   zrbxk_run_tabtarget "rbw-cC" "${RBXK_moniker}"
 
   zrbxk_poll_ready
@@ -310,16 +320,19 @@ rbxk_setup() {
   # Affiance the named foedus through its tabtarget (folio channel). The live
   # rbrf.env is untracked, so affiance's clean-tree gate passes; its programmatic
   # re-sync arm patches the fresh JWKS into a standing provider.
-  buc_step "Affiance ${RBXK_foedus}"
+  buc_step "${RBCG_MANOR_AFFIANCE_BASE_LETTRINE} ${RBXK_foedus}"
   zrbxk_run_tabtarget "rbw-mA" "" "${RBXK_foedus}"
 
-  buc_success "Keycloak facility up — Crucible ${RBXK_moniker} charged, ${RBXK_foedus} affianced with a fresh JWKS"
+  buc_success "Keycloak facility up — Crucible ${RBXK_moniker} ${RBCG_CHARGE_PAST}, ${RBXK_foedus} ${RBCG_MANOR_AFFIANCE_PAST} with a fresh JWKS"
 }
 
+# Takes the Keycloak facility down again: Jilt removes the rbef_keycloak Foedus,
+# then the fdkyclk Crucible is brought down. Run where nothing stands, it does
+# no harm.
 rbxk_teardown() {
   zrbxk_sentinel
 
-  buc_doc_brief "Tear down the Keycloak programmatic test facility — jilt rbef_keycloak, then quench the Crucible (idempotent)"
+  buc_doc_brief "Takes the Keycloak facility down again: ${RBCG_MANOR_JILT_BASE_LETTRINE} removes the rbef_keycloak ${RBCG_FOEDUS_BASE_LETTRINE}, then the fdkyclk Crucible is brought down. Run where nothing stands, it does no harm."
   buc_doc_shown || return 0
 
   # Jilt the foedus, then quench. jilt is operator-confirmed (dangerous — it
@@ -327,18 +340,18 @@ rbxk_teardown() {
   # fixture-driven (unattended) act, so pass the confirm-skip seam. Both
   # verbs are idempotent: jilt tolerates an already-absent provider, quench an
   # already-quenched crucible, so teardown converges however far setup got.
-  buc_step "Jilt ${RBXK_foedus}"
+  buc_step "${RBCG_MANOR_JILT_BASE_LETTRINE} ${RBXK_foedus}"
   local z_jilt_tt=""
   z_jilt_tt=$(zrbxk_resolve_tt_capture "rbw-mJ" "") \
-    || buc_die_now "No unique executable tabtarget for colophon rbw-mJ under ${BURD_TABTARGET_DIR}"
+    || buc_die_now "No unique executable ${BUBG_TABTARGET_BASE} for colophon rbw-mJ under ${BURD_TABTARGET_DIR}"
   local z_rc=0
   BURE_CONFIRM=skip "${z_jilt_tt}" "${RBXK_foedus}" || z_rc=$?
-  test "${z_rc}" -eq 0 || buc_die_now "Jilt tabtarget ${z_jilt_tt##*/} failed (exit ${z_rc})"
+  test "${z_rc}" -eq 0 || buc_die_now "${RBCG_MANOR_JILT_BASE_LETTRINE} ${BUBG_TABTARGET_BASE} ${z_jilt_tt##*/} failed (exit ${z_rc})"
 
-  buc_step "Quench the ${RBXK_moniker} Crucible"
+  buc_step "${RBCG_QUENCH_BASE_LETTRINE} the ${RBXK_moniker} Crucible"
   zrbxk_run_tabtarget "rbw-cQ" "${RBXK_moniker}"
 
-  buc_success "Keycloak facility down — ${RBXK_foedus} jilted, Crucible ${RBXK_moniker} quenched"
+  buc_success "Keycloak facility down — ${RBXK_foedus} ${RBCG_MANOR_JILT_PAST}, Crucible ${RBXK_moniker} ${RBCG_QUENCH_PAST}"
 }
 
 # eof

@@ -106,11 +106,16 @@ zrbfc0_kindle() {
   readonly ZRBFC0_SCRATCH_FILE="${BURD_TEMP_DIR}/rbfc_scratch.txt"
   readonly ZRBFC0_PLUMB_PREFIX="${BURD_TEMP_DIR}/${RBCG_ARK_PLUMB_BASE}"
 
+  buc_log_args 'Define cluster temp file prefixes'
+  readonly ZRBFC0_TEMP_PREFIX="${BURD_TEMP_DIR}/rbfc_"
+  readonly ZRBFC0_GAR_EXTRACT_PREFIX="${BURD_TEMP_DIR}/gar_"
+  readonly ZRBFC0_IMAGE_CONFIG_PREFIX="${BURD_TEMP_DIR}/cfg_"
+
   buc_log_args 'GAR package enumeration output (rbfcg_list_packages_capture)'
   readonly ZRBFC0_PACKAGE_LIST_FILE="${BURD_TEMP_DIR}/rbfc_package_list.txt"
 
   buc_log_args 'Step script directories (used by shared about/vouch/preflight assembly)'
-  local z_self_dir="${BASH_SOURCE[0]%/*}"
+  local -r z_self_dir="${BASH_SOURCE[0]%/*}"
   readonly ZRBFC0_RBGJA_STEPS_DIR="${z_self_dir}/../rbgja0"
   test -d "${ZRBFC0_RBGJA_STEPS_DIR}" || buc_die_now "RBGJA steps directory not found: ${ZRBFC0_RBGJA_STEPS_DIR}"
   readonly ZRBFC0_RBGJV_STEPS_DIR="${z_self_dir}/../rbgjv0"

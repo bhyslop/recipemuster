@@ -112,7 +112,7 @@ rbgv_check_mantle() {
   # human-facing lines below name the bare mantle (z_polity_mantle) because rbw-pB
   # (brevet) still takes the bare role word — the polity/terrier bare-mantle surface
   # is a separately deferred migration, so the probe straddles both forms by design.
-  local z_polity_mantle
+  local z_polity_mantle=""
   case "${z_mantle}" in
     "${RBCC_mantle_governor}")  z_polity_mantle="${RBCC_account_unhewn_governor}"  ;;
     "${RBCC_mantle_director}")  z_polity_mantle="${RBCC_account_unhewn_director}"  ;;
@@ -159,8 +159,8 @@ rbgv_check_mantle() {
   # (lapsed sederunt, transport/HTTP failure) stays the existing imprecise
   # buc_die_now. The token is held in a process-local var, never persisted, and
   # only its length is reported.
-  local zSECRET_mantle_token
   local z_don_status=0
+  local zSECRET_mantle_token
   zSECRET_mantle_token=$(rbau_don_capture "${z_mantle}") || z_don_status=$?
   if test "${z_don_status}" -eq "${RBCG_ADMISSION_DENTIL}" && test "${z_mantle}" = "${RBCC_mantle_governor}"; then
     buc_reject "${RBCG_ADMISSION_DENTIL}" "${RBCG_DON_NOMINALIZATION_LETTRINE} the ${z_polity_mantle} mantle remained refused after bounded mint retries; if freehold subject '${RBPC_freehold_subject}' holds no ${z_polity_mantle} admission, another governor must ${RBCG_CITIZEN_BREVET_BASE} it (rbw-pB ${RBPC_freehold_subject} ${z_polity_mantle}); otherwise enforcement or service access remains unresolved"
@@ -205,7 +205,7 @@ zrbgv_furnish() {
   buc_doc_env_row "BURD_TEMP_DIR         " "Bash Dispatch Utility provided temporary directory, empty at start of command"
   buc_doc_env_done || return 0
 
-  local z_rbk="${BASH_SOURCE[0]%/*/*}"
+  local -r z_rbk="${BASH_SOURCE[0]%/*/*}"
   source "${z_rbk}/rbr0/rbrr_regime.sh" || buc_die_now "Failed to source rbrr_regime.sh"
   source "${z_rbk}/rbr0/rbrd_regime.sh" || buc_die_now "Failed to source rbrd_regime.sh"
   source "${z_rbk}/rbr0/rbrp_regime.sh" || buc_die_now "Failed to source rbrp_regime.sh"

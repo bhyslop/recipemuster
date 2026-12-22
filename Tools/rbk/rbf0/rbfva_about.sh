@@ -44,9 +44,9 @@ rbfva_about() {
   local -r z_hallmark="${2:-}"
   local -r z_conjure_build_id="${3:-}"  # Optional: conjure BUILD_ID for provenance
 
-  buc_doc_brief "Assemble about metadata artifact for an existing hallmark image"
-  buc_doc_param "vessel" "Vessel sigil or path to vessel directory"
-  buc_doc_param "hallmark" "Full hallmark (e.g., c260305133650-r260305160530)"
+  buc_doc_brief "Assemble about metadata artifact for an existing ${RBCG_HALLMARK_BASE} image"
+  buc_doc_param "${RBCG_VESSEL_BASE}" "${RBCG_VESSEL_BASE_LETTRINE} sigil or path to ${RBCG_VESSEL_BASE} directory"
+  buc_doc_param "${RBCG_HALLMARK_BASE}" "Full ${RBCG_HALLMARK_BASE} (e.g., c260305133650-r260305160530)"
   buc_doc_param "conjure_build_id" "(Optional) Cloud Build job ID from ${RBCG_ARK_CONJURE_BASE}"
   buc_doc_shown || return 0
 
@@ -54,11 +54,11 @@ rbfva_about() {
   rbfcv_resolve_vessel "${1:-}"
   local z_vessel_dir
   z_vessel_dir=$(<"${ZRBFC0_VESSEL_RESOLVED_DIR_FILE}") || buc_die_now "Failed to read: ${ZRBFC0_VESSEL_RESOLVED_DIR_FILE}"
-  test -n "${z_vessel_dir}" || buc_die_now "Empty resolved vessel path"
+  test -n "${z_vessel_dir}" || buc_die_now "Empty resolved ${RBCG_VESSEL_BASE} path"
   rbfcv_load_vessel "${z_vessel_dir}"
-  test -n "${z_hallmark}" || buc_die_now "Hallmark parameter required"
+  test -n "${z_hallmark}" || buc_die_now "${RBCG_HALLMARK_BASE_LETTRINE} parameter required"
 
-  buc_step "Authenticating as Director"
+  buc_step "Authenticating as ${RBCG_DIRECTOR_BASE_LETTRINE}"
   local zSECRET_token=""
   zSECRET_token=$(rbau_token_capture "${RBCC_mantle_director}") \
     || rbau_don_die "${RBCC_mantle_director}"
@@ -120,7 +120,7 @@ zrbfva_about_submit() {
 
   local -r z_hallmark="${1:-}"
   local -r zSECRET_token="${2:-}"
-  test -n "${z_hallmark}" || buc_die_now "zrbfva_about_submit: hallmark required"
+  test -n "${z_hallmark}" || buc_die_now "zrbfva_about_submit: ${RBCG_HALLMARK_BASE} required"
   test -n "${zSECRET_token}" || buc_die_now "zrbfva_about_submit: token required"
   local -r z_conjure_build_id="${3:-}"
 
@@ -130,7 +130,7 @@ zrbfva_about_submit() {
   local -r z_mason_sa="projects/${RBDC_DEPOT_PROJECT_ID}/serviceAccounts/${RBGD_MASON_EMAIL}"
 
   # Determine mode-specific substitution values
-  local z_vessel_mode="${RBRV_VESSEL_MODE}"
+  local -r z_vessel_mode="${RBRV_VESSEL_MODE}"
   local z_annex_source=""
   local z_graft_source=""
   local z_inscribe_ts=""
@@ -173,7 +173,7 @@ zrbfva_about_submit() {
       fi
       ;;
     *)
-      buc_die_now "Unknown vessel mode: ${z_vessel_mode}"
+      buc_die_now "Unknown ${RBCG_VESSEL_BASE} mode: ${z_vessel_mode}"
       ;;
   esac
 

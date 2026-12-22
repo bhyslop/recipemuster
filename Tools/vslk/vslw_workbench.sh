@@ -48,7 +48,7 @@ VSLW_TEMPLATE_DIR="Tools/vslf-rbw"
 
 # Simple routing function
 vslw_route() {
-  local z_command="${1:-}"
+  local -r z_command="${1:-}"
   shift || buc_die_now "vslw_route: command required"
 
   vslw_show "Routing command: ${z_command} with args: $*"
@@ -64,8 +64,8 @@ vslw_route() {
     vslk-i)
       buc_step "Visual SlickEdit Local Kit Installer"
 
-      local z_template_dir="${PWD}/${VSLW_TEMPLATE_DIR}"
-      local z_dest_dir="${PWD}/${VSLW_DEST_DIR}"
+      local -r z_template_dir="${PWD}/${VSLW_TEMPLATE_DIR}"
+      local -r z_dest_dir="${PWD}/${VSLW_DEST_DIR}"
 
       # Validate template directory exists
       test -d "${z_template_dir}" || buc_die_now "Template directory not found: ${z_template_dir}"
@@ -118,7 +118,7 @@ vslw_route() {
 
       # Report success
       local z_file_count=0
-      local z_entry
+      local z_entry=""
       for z_entry in "${z_dest_dir}"/* "${z_dest_dir}"/.*; do
         case "${z_entry##*/}" in
           .|..) continue ;;
@@ -137,7 +137,7 @@ vslw_route() {
 }
 
 vslw_main() {
-  local z_command="${1:-}"
+  local -r z_command="${1:-}"
   test "$#" -eq 0 || shift
 
   test -n "${z_command}" || buc_die_now "No command specified"

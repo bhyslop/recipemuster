@@ -52,6 +52,9 @@ zrbfv0_kindle() {
   buc_log_args 'Validate Foundry Core is kindled'
   zrbfc0_sentinel
 
+  buc_log_args 'Define verify temp file prefix'
+  readonly ZRBFV0_TEMP_PREFIX="${BURD_TEMP_DIR}/rbfv_"
+
   buc_log_args 'Define vouch operation file prefix'
   readonly ZRBFV0_VOUCH_PREFIX="${BURD_TEMP_DIR}/rbfv_vouch_"
 
@@ -65,8 +68,8 @@ zrbfv0_kindle() {
 }
 
 zrbfv0_sentinel() {
-  zrbfc0_sentinel
   test "${ZRBFV0_KINDLED:-}" = "1" || buc_die_now "Module rbfv not kindled - call zrbfv0_kindle first"
+  zrbfc0_sentinel
 }
 
 # eof

@@ -36,7 +36,8 @@ rbfcg_list_packages_capture() {
 
   local -r zSECRET_token="${1:-}"
   test -n "${zSECRET_token}" || return 1
-  local -r z_subtree_root="${2:?Subtree root required}"
+  local -r z_subtree_root="${2:-}"
+  test -n "${z_subtree_root}" || return 1
 
   local -r z_list_url="${ZRBFC0_GAR_API_BASE}/${ZRBFC0_GAR_PACKAGE_BASE}/packages?pageSize=1000"
   local -r z_list_infix="rbfc_list_packages"
@@ -46,7 +47,7 @@ rbfcg_list_packages_capture() {
   rbuh_require_ok "List GAR packages" "${z_list_infix}"
 
   local -r z_resp_file="${ZRBUH_PREFIX}${z_list_infix}${ZRBUH_POSTFIX_JSON}"
-  local -r z_raw_file="${BURD_TEMP_DIR}/rbfc_package_list_raw.txt"
+  local -r z_raw_file="${ZRBFC0_TEMP_PREFIX}package_list_raw.txt"
 
   # GAR returns package names URL-encoded (slashes as %2F). Decode, strip the
   # API path prefix, filter to <subtree>/<element>/<basename> shape
@@ -64,7 +65,7 @@ rbfcg_list_packages_capture() {
   ' "${z_resp_file}" > "${z_raw_file}" \
     || return 1
 
-  local -r z_sorted_file="${BURD_TEMP_DIR}/rbfc_package_list_sorted.txt"
+  local -r z_sorted_file="${ZRBFC0_TEMP_PREFIX}package_list_sorted.txt"
   sort "${z_raw_file}" > "${z_sorted_file}" \
     || return 1
 
@@ -90,7 +91,7 @@ rbfcg_list_packages_capture() {
     test -n "${z_element}" || continue
     z_pkg_name="${z_subtree}${z_element}/${z_basename}"
     z_pkg_encoded="${z_pkg_name//\//%2F}"
-    z_tag_infix=$(printf 'rbfc_tags_%04d' "${z_tag_idx}") || return 1
+    printf -v z_tag_infix 'rbfc_tags_%04d' "${z_tag_idx}" || return 1
     z_tag_idx=$((z_tag_idx + 1))
     z_tags_url="${ZRBFC0_GAR_API_BASE}/${ZRBFC0_GAR_PACKAGE_BASE}/packages/${z_pkg_encoded}/tags?pageSize=1"
     rbuh_json "GET" "${z_tags_url}" "${zSECRET_token}" "${z_tag_infix}"
@@ -113,7 +114,8 @@ rbfcg_list_anchors_capture() {
 
   local -r zSECRET_token="${1:-}"
   test -n "${zSECRET_token}" || return 1
-  local -r z_subtree_root="${2:?Subtree root required}"
+  local -r z_subtree_root="${2:-}"
+  test -n "${z_subtree_root}" || return 1
 
   local -r z_list_url="${ZRBFC0_GAR_API_BASE}/${ZRBFC0_GAR_PACKAGE_BASE}/packages?pageSize=1000"
   local -r z_list_infix="rbfc_list_anchors"
@@ -123,7 +125,7 @@ rbfcg_list_anchors_capture() {
   rbuh_require_ok "List GAR anchor packages" "${z_list_infix}"
 
   local -r z_resp_file="${ZRBUH_PREFIX}${z_list_infix}${ZRBUH_POSTFIX_JSON}"
-  local -r z_raw_file="${BURD_TEMP_DIR}/rbfc_anchor_list_raw.txt"
+  local -r z_raw_file="${ZRBFC0_TEMP_PREFIX}anchor_list_raw.txt"
 
   # Filter to <subtree>/<anchor> shape (length == 1 after split excludes
   # anything deeper) and emit just the anchor name.
@@ -197,7 +199,7 @@ rbfcg_gar_extract_artifact() {
   test -n "${z_extract_dir}" || buc_die_now "rbfcg_gar_extract_artifact: extract_dir required"
 
   local -r z_safe_pkg="${z_package//\//_}"
-  local -r z_prefix="${BURD_TEMP_DIR}/gar_${z_safe_pkg}_${z_tag}_"
+  local -r z_prefix="${ZRBFC0_GAR_EXTRACT_PREFIX}${z_safe_pkg}_${z_tag}_"
 
   # HEAD check — does the artifact exist?
   zrbfcg_manifest_code_fetch "${zSECRET_token}" "${z_package}" "${z_tag}" "${z_prefix}head_code.txt"
@@ -321,7 +323,7 @@ zrbfcg_image_config_fetch() {
   test -n "${z_out}" || buc_die_now "zrbfcg_image_config_fetch: out required"
 
   local -r z_safe_pkg="${z_package//\//_}"
-  local -r z_prefix="${BURD_TEMP_DIR}/cfg_${z_safe_pkg}_${z_tag}_"
+  local -r z_prefix="${ZRBFC0_IMAGE_CONFIG_PREFIX}${z_safe_pkg}_${z_tag}_"
 
   # HEAD check — does the image exist?
   zrbfcg_manifest_code_fetch "${zSECRET_token}" "${z_package}" "${z_tag}" "${z_prefix}head_code.txt"
@@ -398,22 +400,22 @@ zrbfcg_image_config_fetch() {
 rbfcg_vessel_for_hallmark_capture() {
   zrbfc0_sentinel
 
-  local -r z_hallmark="${1:?Hallmark required}"
+  local -r z_hallmark="${1:-}"
+  test -n "${z_hallmark}" || return 1
 
   local zSECRET_token=""
   zSECRET_token=$(rbau_token_capture "${RBCC_mantle_retriever}") \
     || return 1
 
   local -r z_vouch_pkg="${RBGL_HALLMARKS_ROOT}/${z_hallmark}/${RBGC_ARK_BASENAME_VOUCH}"
-  local -r z_scratch="${BURD_TEMP_DIR}/rbfc_vessel_for_hallmark"
-  rm -rf "${z_scratch}" || return 1
+  local -r z_scratch="${ZRBFC0_TEMP_PREFIX}vessel_for_hallmark"
 
   rbfcg_gar_extract_artifact "${zSECRET_token}" "${z_vouch_pkg}" "${z_hallmark}" "${z_scratch}"
 
   test -f "${z_scratch}/vouch_summary.json" \
     || return 1
 
-  local -r z_vessel_file="${BURD_TEMP_DIR}/rbfc_vessel_for_hallmark_value.txt"
+  local -r z_vessel_file="${ZRBFC0_TEMP_PREFIX}vessel_for_hallmark_value.txt"
   jq -r '.vessel // empty' "${z_scratch}/vouch_summary.json" > "${z_vessel_file}" \
     || return 1
   local z_vessel

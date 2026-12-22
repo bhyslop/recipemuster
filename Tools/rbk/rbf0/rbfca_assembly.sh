@@ -43,7 +43,8 @@ rbfca_resolve_tool_images_from() {
   buc_doc_param "touchmark" "Reliquary Lode touchmark"
   buc_doc_shown || return 0
 
-  local -r z_reliquary="${1:?Reliquary touchmark required}"
+  local -r z_reliquary="${1:-}"
+  test -n "${z_reliquary}" || buc_die_now "rbfca_resolve_tool_images_from: reliquary touchmark required"
 
   local -r z_lode_pkg="${ZRBFC0_REGISTRY_HOST}/${ZRBFC0_REGISTRY_PATH}/${RBGL_LODES_ROOT}/${z_reliquary}"
   z_rbfc_tool_gcloud="${z_lode_pkg}:${RBGC_LODE_TAG_SPRUE}${RBGC_RELIQUARY_TOOL_GCLOUD}"

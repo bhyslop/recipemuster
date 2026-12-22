@@ -40,7 +40,7 @@ zrbte_furnish() {
 
   local -r z_command="${1:-}"
 
-  local z_cli_dir="${BASH_SOURCE[0]%/*}"
+  local -r z_cli_dir="${BASH_SOURCE[0]%/*}"
   source "${BURD_BUK_DIR}/buz0/buz_zipper.sh" || buc_die_now "Failed to source buz_zipper.sh"
   source "${BURD_BUK_DIR}/buw0/buwz_zipper.sh" || buc_die_now "Failed to source buwz_zipper.sh"
   source "${BURD_BUK_DIR}/bug0/bug_git.sh" || buc_die_now "Failed to source bug_git.sh"

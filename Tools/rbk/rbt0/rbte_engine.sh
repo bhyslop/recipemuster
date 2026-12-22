@@ -28,13 +28,18 @@ set -euo pipefail
 test -z "${ZRBTE_SOURCED:-}" || return 0
 ZRBTE_SOURCED=1
 
+# The surface forms of the governed words this module speaks. Each sourced file
+# carries its own inclusion guard, so a sibling sourcing one costs nothing.
+source "${BASH_SOURCE[0]%/*}/../../buk/bub0/bubg_breviary.sh" || buc_die_now "Failed to source bubg_breviary.sh"
+source "${BASH_SOURCE[0]%/*}/../rbc0/rbcg_breviary.sh" || buc_die_now "Failed to source rbcg_breviary.sh"
+
 ######################################################################
 # Kindle
 
 zrbte_kindle() {
   test -z "${ZRBTE_KINDLED:-}" || buc_die_now "rbte already kindled"
 
-  local z_dir="${BASH_SOURCE[0]%/*}"
+  local -r z_dir="${BASH_SOURCE[0]%/*}"
 
   # EVERY CARGO INVOCATION IS SPELLED HERE, by the crate's manifest, locked,
   # under the channel the repository's root pin states. These doors carry no
@@ -105,7 +110,7 @@ zrbte_codegen() {
   zrbte_sentinel
 
   rbz_generate_context "${BURD_TABTARGET_DIR}" "${RBCC_tabtarget_context_file}" \
-    || buc_die_now "Failed to generate tabtarget context"
+    || buc_die_now "Failed to generate ${BUBG_TABTARGET_BASE} context"
   rbz_generate_consts "${RBCC_rbtdgc_consts_file}" \
     || buc_die_now "Failed to generate colophon consts"
 }
@@ -315,8 +320,13 @@ rbte_format() {
   zrbte_format "apply"
 }
 
+# Builds the Theurge crate, first regenerating the files derived from the door
+# registry, so the test engine every other door here runs is current.
 rbte_build() {
   zrbte_sentinel
+
+  buc_doc_brief "Builds the Theurge crate, first regenerating the files derived from the door registry, so the test engine every other door here runs is current."
+  buc_doc_shown || return 0
 
   test "$#" -eq 0 || buc_die_now "The theurge build takes no argument"
 
@@ -324,11 +334,16 @@ rbte_build() {
   buc_success "Theurge built"
 }
 
-# The codegen, then cargo's test; the one optional argument is cargo's own
-# test-name filter.
+# Runs the unit tests of the Theurge crate itself, the engine's own checks,
+# which need no container runtime and no cloud credential.
 rbte_test() {
   zrbte_sentinel
 
+  buc_doc_brief "Runs the unit tests of the Theurge crate itself, the engine's own checks, which need no container runtime and no cloud credential."
+  buc_doc_shown || return 0
+
+  # The codegen, then cargo's test; the one optional argument is cargo's own
+  # test-name filter.
   test "$#" -le 1 || buc_die_now "The theurge test takes at most one argument, a test-name filter"
   local -r z_filter="${1:-}"
 
@@ -377,10 +392,15 @@ rbte_clean() {
   buc_success "Theurge build output removed"
 }
 
+# Runs one named fixture whole: the setup its wrapper declares, every Case in
+# it, and the teardown.
 rbte_run() {
   zrbte_sentinel
 
-  local z_fixture="${BUZ_FOLIO:-}"
+  buc_doc_brief "Runs one named fixture whole: the setup its wrapper declares, every Case in it, and the teardown."
+  buc_doc_shown || return 0
+
+  local -r z_fixture="${BUZ_FOLIO:-}"
   test -n "${z_fixture}" || buc_die_now "No fixture — pass one as the folio (e.g. rbw-tf.FixtureRun.sh tadmor)"
 
   zrbte_build_binary
@@ -393,11 +413,17 @@ rbte_run() {
   return "${z_theurge_status}"
 }
 
+# Runs one named suite of fixtures, the suite chosen by the tabtarget's file
+# name, building the Theurge first; each Stratum of suites asks more of the
+# station than the one beneath it.
 rbte_suite() {
   zrbte_sentinel
 
-  local z_suite="${BUZ_FOLIO:-}"
-  test -n "${z_suite}" || buc_die_now "No suite imprint — use tabtarget with imprint (e.g. rbw-ts.TestSuite.reveille.sh)"
+  buc_doc_brief "Runs one named suite of fixtures, the suite chosen by the ${BUBG_TABTARGET_POSSESSIVE} file name, building the Theurge first; each Stratum of suites asks more of the ${BUBG_STATION_BASE} than the one beneath it."
+  buc_doc_shown || return 0
+
+  local -r z_suite="${BUZ_FOLIO:-}"
+  test -n "${z_suite}" || buc_die_now "No suite imprint — use ${BUBG_TABTARGET_BASE} with imprint (e.g. rbw-ts.TestSuite.reveille.sh)"
 
   zrbte_build_binary
 
@@ -410,18 +436,27 @@ rbte_suite() {
   return "${z_theurge_status}"
 }
 
+# Runs one Case of a fixture against a Crucible that already stands Charged,
+# setting up and tearing down nothing; named with less, it lists the fixtures,
+# or one fixture's cases.
 rbte_single() {
   zrbte_sentinel
 
+  buc_doc_brief "Runs one Case of a fixture against a Crucible that already stands ${RBCG_CHARGE_PAST_LETTRINE}, setting up and tearing down nothing; named with less, it lists the fixtures, or one fixture's cases."
+  buc_doc_shown || return 0
+
   zrbte_build_binary
 
-  local z_fixture="${BUZ_FOLIO:-}"
-  local z_case="${1:-}"
+  local -r z_fixture="${BUZ_FOLIO:-}"
+  local -r z_case="${1:-}"
   local z_theurge_status=0
   "${ZRBTE_BINARY}" single ${z_fixture:+"${z_fixture}"} ${z_case:+"${z_case}"} || z_theurge_status=$?
   return "${z_theurge_status}"
 }
 
+# Reads the station's own run logs and reports how long each suite and each
+# fixture has taken, so a run can be budgeted before it starts. It changes
+# nothing.
 rbte_dowse() {
   zrbte_sentinel
 
@@ -438,8 +473,13 @@ rbte_dowse() {
   return "${z_theurge_status}"
 }
 
+# Does nothing at all and exits clean; it exists so the calibrant cases that
+# check door coverage have a door with no side effect to count.
 rbte_nihil() {
   zrbte_sentinel
+
+  buc_doc_brief "Does nothing at all and exits clean; it exists so the calibrant cases that check door coverage have a door with no side effect to count."
+  buc_doc_shown || return 0
 
   buc_step "Nihil: synthetic colophon for the calibrant census coverage cases"
   buc_success "Nihil: complete"

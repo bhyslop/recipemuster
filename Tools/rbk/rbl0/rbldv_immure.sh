@@ -64,7 +64,8 @@ source "${BASH_SOURCE[0]%/*}/../rbc0/rbcg_breviary.sh" || buc_die_now "Failed to
 # Args: family   Sets: z_kind, z_quay_family, z_selection (caller-scoped locals)
 zrbldv_immure_resolve_family() {
   zrbld0_sentinel
-  local -r zz_family="${1:?Family required}"
+  local -r zz_family="${1:-}"
+  test -n "${zz_family}" || buc_die_now "Family required"
   case "${zz_family}" in
     "${RBGC_LODE_BRAND_PODVM_WSL}")
       z_kind="${RBGC_LODE_KIND_PODVM_WSL}"
@@ -106,14 +107,19 @@ zrbldv_immure_submit() {
 
   local -r zSECRET_token="${1:-}"
   test -n "${zSECRET_token}" || buc_die_now "Token required"
-  local -r z_brand="${2:?Brand required}"
-  local -r z_quay_family="${3:?Family required}"
-  local -r z_version="${4:?Version required}"
-  local -r z_selection="${5:?Selection required}"
-  local -r z_stamp="${6:?Stamp required}"
+  local -r z_brand="${2:-}"
+  test -n "${z_brand}" || buc_die_now "Brand required"
+  local -r z_quay_family="${3:-}"
+  test -n "${z_quay_family}" || buc_die_now "Family required"
+  local -r z_version="${4:-}"
+  test -n "${z_version}" || buc_die_now "Version required"
+  local -r z_selection="${5:-}"
+  test -n "${z_selection}" || buc_die_now "Selection required"
+  local -r z_stamp="${6:-}"
+  test -n "${z_stamp}" || buc_die_now "Stamp required"
   local -r z_preserved="${7:-[]}"
 
-  buc_step "Constructing immure capture recipe"
+  buc_step "Constructing ${RBCG_LODE_IMMURE_BASE} capture recipe"
   local -r z_gar_host="${RBGD_GAR_LOCATION}${RBGC_GAR_HOST_SUFFIX}"
   local -r z_gar_path="${RBGD_GAR_PROJECT_ID}/${RBDC_GAR_REPOSITORY}"
 
@@ -124,13 +130,13 @@ zrbldv_immure_submit() {
   # (z_rbfc_tool_*). The gcrane builder reads public quay anonymously and pushes GAR
   # ambiently (google.Keychain -> Mason SA).
   local -r z_recipe=(
-    "${ZRBLD0_RBGJL_STEPS_DIR}/rbgjl07-immure-select.py|${z_rbfc_tool_gcloud}|immure-select|python3"
-    "${ZRBLD0_RBGJL_STEPS_DIR}/rbgjl08-immure-capture.sh|${z_rbfc_tool_gcrane}|immure-capture|busybox"
-    "${ZRBLD0_RBGJL_STEPS_DIR}/rbgjl09-immure-residency.sh|${z_rbfc_tool_docker}|immure-residency|bash"
-    "${ZRBLD0_RBGJL_STEPS_DIR}/rbgjl02-assemble-push-vouch.sh|${z_rbfc_tool_gcrane}|assemble-push-vouch|busybox"
+    "${ZRBLD0_RBGJL_STEPS_DIR}/rbgjl07-immure-select.py|${z_rbfc_tool_gcloud}|${RBCG_LODE_IMMURE_BASE}-select|python3"
+    "${ZRBLD0_RBGJL_STEPS_DIR}/rbgjl08-immure-capture.sh|${z_rbfc_tool_gcrane}|${RBCG_LODE_IMMURE_BASE}-capture|busybox"
+    "${ZRBLD0_RBGJL_STEPS_DIR}/rbgjl09-immure-residency.sh|${z_rbfc_tool_docker}|${RBCG_LODE_IMMURE_BASE}-residency|bash"
+    "${ZRBLD0_RBGJL_STEPS_DIR}/rbgjl02-assemble-push-vouch.sh|${z_rbfc_tool_gcrane}|assemble-push-${RBCG_ARK_VOUCH_BASE}|busybox"
   )
 
-  buc_log_args "Composing immure substitutions blob"
+  buc_log_args "Composing ${RBCG_LODE_IMMURE_BASE} substitutions blob"
   local -r z_subs_file="${ZRBLD0_IMMURE_PREFIX}subs.json"
   jq -n \
     --arg zjq_gar_host     "${z_gar_host}" \
@@ -163,14 +169,14 @@ zrbldv_immure_submit() {
       _RBGL_PODVM_SELECTION: $zjq_selection,
       _RBGL_PODVM_PRESERVED: $zjq_preserved
     }' > "${z_subs_file}" \
-    || buc_die_now "Failed to compose immure substitutions blob"
+    || buc_die_now "Failed to compose ${RBCG_LODE_IMMURE_BASE} substitutions blob"
 
   local -r z_recipe_file="${ZRBLD0_IMMURE_PREFIX}recipe.txt"
   printf '%s\n' "${z_recipe[@]}" > "${z_recipe_file}" \
     || buc_die_now "Failed to write the capture recipe: ${z_recipe_file}"
 
   zrblds_spine_dispatch \
-    "${zSECRET_token}" "${RBGD_MASON_EMAIL}" "Immure" "${ZRBFC0_BUILD_POLL_CEILING_CAPTURE_HEAVY}" \
+    "${zSECRET_token}" "${RBGD_MASON_EMAIL}" "${RBCG_LODE_IMMURE_BASE_LETTRINE}" "${ZRBFC0_BUILD_POLL_CEILING_CAPTURE_HEAVY}" \
     "${z_subs_file}" "${ZRBLD0_IMMURE_PREFIX}" \
     "${z_recipe_file}"
 }
@@ -178,10 +184,13 @@ zrbldv_immure_submit() {
 ######################################################################
 # External Functions (rbldv_*)
 
+# Shows what an Immure would capture for one quay family, and optionally one
+# version of it, without capturing anything: the disk leaves it would select and
+# where each one comes from.
 rbldv_presage() {
   zrbld0_sentinel
 
-  buc_doc_brief "Presage an immure — show what it would capture for one quay family (read-only, no credential or network touch)"
+  buc_doc_brief "Shows what an ${RBCG_LODE_IMMURE_BASE_LETTRINE} would capture for one quay family, and optionally one version of it, without capturing anything: the disk leaves it would select and where each one comes from."
   buc_doc_param "family"  "Quay family — ${RBGC_LODE_BRAND_PODVM_WSL} or ${RBGC_LODE_BRAND_PODVM_NATIVE}"
   buc_doc_param "version" "Optional version tag (e.g. 5.6) — when present, leaves render as full upstream origins"
   buc_doc_shown || return 0
@@ -192,7 +201,7 @@ rbldv_presage() {
 
   local z_kind="" z_quay_family="" z_selection=""
   zrbldv_immure_resolve_family "${z_brand}"
-  buc_info "Presage: immure ${z_brand} -> ${z_quay_family} (kind ${z_kind}), leaves: ${z_selection}"
+  buc_info "Presage: ${RBCG_LODE_IMMURE_BASE} ${z_brand} -> ${z_quay_family} (kind ${z_kind}), leaves: ${z_selection}"
 
   local z_leaf_roll=()
   read -r -a z_leaf_roll <<< "${z_selection}" || buc_die_now "Failed to split the leaf selection"
@@ -281,7 +290,6 @@ rbldv_immure() {
     # present-set (enveloped + orphan members) to pass as _RBGL_PODVM_PRESERVED.
     buc_step "Computing present-set for refresh (reading existing :rbi_vouch envelope)"
     local -r z_vouch_dir="${ZRBLD0_IMMURE_PREFIX}refresh_vouch"
-    rm -rf "${z_vouch_dir}" || buc_die_now "Failed to clear refresh vouch scratch dir"
     local -r z_pkg="${RBGL_LODES_ROOT}/${z_stamp}"
     rbfcg_gar_extract_artifact "${zSECRET_token}" "${z_pkg}" "${RBGC_LODE_TAG_VOUCH}" "${z_vouch_dir}" \
       "No :${RBGC_LODE_TAG_VOUCH} at ${z_pkg} — touchmark not present or not yet vouched"
