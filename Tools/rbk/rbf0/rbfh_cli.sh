@@ -35,10 +35,12 @@ source "${BURD_BUK_DIR}/buy0/buym_yelp.sh" || exit 1
 ######################################################################
 # CLI Commands
 
+# Checks one Dockerfile, named by its path, against the FROM-line contract of
+# rbfh_dockerfile_check, and fails where it does not hold.
 rbfh_check() {
   zrbfh_sentinel
 
-  buc_doc_brief "Check a Dockerfile against the FROM-line hygiene contract"
+  buc_doc_brief "Checks one Dockerfile, named by its path, against the FROM-line contract of rbfh_dockerfile_check, and fails where it does not hold."
   buc_doc_param "dockerfile" "Path to the Dockerfile to check"
   buc_doc_shown || return 0
 
@@ -50,6 +52,9 @@ rbfh_check() {
   buc_success "Dockerfile passes hygiene contract: ${z_path}"
 }
 
+# Checks the Dockerfile one Vessel, named by its sigil, records in
+# RBRV_CONJURE_DOCKERFILE against the same contract, and fails where it does not
+# hold.
 rbfh_check_vessel() {
   zrbfh_sentinel
   zrbfc0_sentinel
@@ -95,7 +100,7 @@ zrbfh_furnish() {
   buc_doc_env_row "BUZ_FOLIO             " "Dockerfile path (rbfh_check) or vessel sigil/path (rbfh_check_vessel)"
   buc_doc_env_done || return 0
 
-  local z_rbk_kit_dir="${BASH_SOURCE[0]%/*/*}"
+  local -r z_rbk_kit_dir="${BASH_SOURCE[0]%/*/*}"
   source "${BURD_BUK_DIR}/buf0/buf_fact.sh" || buc_die_now "Failed to source buf_fact.sh"
   source "${z_rbk_kit_dir}/rbc0/rbcc_constants.sh" || buc_die_now "Failed to source rbcc_constants.sh"
   source "${z_rbk_kit_dir}/rbg0/rbgc_constants.sh" || buc_die_now "Failed to source rbgc_constants.sh"

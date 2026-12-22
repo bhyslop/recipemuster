@@ -29,7 +29,7 @@ set -euo pipefail
 rbfld_jettison() {
   zrbfl0_sentinel
 
-  local z_locator="${BUZ_FOLIO:-}"
+  local -r z_locator="${BUZ_FOLIO:-}"
 
   # Documentation block
   buc_doc_brief "Jettison an image tag or version from the registry by raw ref (type-blind)"
@@ -44,7 +44,8 @@ rbfld_jettison() {
   # (package@sha256:<hex>); Docker Registry v2 DELETE addresses both by
   # /manifests/<reference>. The @ form is matched first — a digest ref carries
   # a colon too, so a naive split-on-colon would mangle it.
-  local z_pkg_path z_ref
+  local z_pkg_path=""
+  local z_ref=""
   case "${z_locator}" in
     *@*) z_pkg_path="${z_locator%@*}"; z_ref="${z_locator##*@}" ;;
     *:*) z_pkg_path="${z_locator%:*}"; z_ref="${z_locator##*:}" ;;
@@ -64,9 +65,9 @@ rbfld_jettison() {
   buc_step "Jettisoning: ${z_locator}"
 
   # Jettison by tag reference
-  local z_status_file="${ZRBFL0_DELETE_PREFIX}status.txt"
-  local z_response_file="${ZRBFL0_DELETE_PREFIX}response.json"
-  local z_stderr_file="${ZRBFL0_DELETE_PREFIX}stderr.txt"
+  local -r z_status_file="${ZRBFL0_DELETE_PREFIX}status.txt"
+  local -r z_response_file="${ZRBFL0_DELETE_PREFIX}response.json"
+  local -r z_stderr_file="${ZRBFL0_DELETE_PREFIX}stderr.txt"
 
   local z_curl_status=0
   rbuh_request "DELETE"                                                  \
@@ -99,7 +100,7 @@ rbfld_jettison() {
 rbfld_abjure() {
   zrbfl0_sentinel
 
-  local z_hallmark="${BUZ_FOLIO:-}"
+  local -r z_hallmark="${BUZ_FOLIO:-}"
 
   # Documentation block
   buc_doc_brief "Abjure a hallmark — delete all GAR packages under rbi_hm/<hallmark>/"

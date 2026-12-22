@@ -59,7 +59,7 @@ zrbfd0_kindle() {
 
   buc_log_args 'RBGJ files in same Tools directory as this implementation'
   # Acronym: rbgjb = Recipe Bottle Google Json Build (step scripts in rbgjb0/ dir)
-  local z_self_dir="${BASH_SOURCE[0]%/*}"
+  local -r z_self_dir="${BASH_SOURCE[0]%/*}"
   readonly ZRBFD0_RBGJB_STEPS_DIR="${z_self_dir}/../rbgjb0"
   test -d "${ZRBFD0_RBGJB_STEPS_DIR}"   || buc_die_now "RBGJB steps directory not found: ${ZRBFD0_RBGJB_STEPS_DIR}"
 
@@ -69,6 +69,9 @@ zrbfd0_kindle() {
   # Acronym: rbgjm = Recipe Bottle Google Json Mirror (step scripts in rbgjm0/ dir)
   readonly ZRBFD0_RBGJM_STEPS_DIR="${z_self_dir}/../rbgjm0"
   test -d "${ZRBFD0_RBGJM_STEPS_DIR}"   || buc_die_now "RBGJM steps directory not found: ${ZRBFD0_RBGJM_STEPS_DIR}"
+
+  buc_log_args 'Define director temp file prefix'
+  readonly ZRBFD0_TEMP_PREFIX="${BURD_TEMP_DIR}/rbfd_"
 
   buc_log_args 'Define stitch operation file prefix (postfixed per step id)'
   readonly ZRBFD0_STITCH_PREFIX="${BURD_TEMP_DIR}/rbfd_stitch_"
@@ -92,8 +95,8 @@ zrbfd0_kindle() {
 }
 
 zrbfd0_sentinel() {
-  zrbfc0_sentinel
   test "${ZRBFD0_KINDLED:-}" = "1" || buc_die_now "Module rbfd not kindled - call zrbfd0_kindle first"
+  zrbfc0_sentinel
 }
 
 # eof

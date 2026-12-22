@@ -20,8 +20,8 @@
 # Recipe Bottle Foundry Verify - batch vouch body (guard-free cluster, sourced
 # by rbfv0_verify): rbfvb_batch_vouch — the two-pass driver that rolls every
 # pending hallmark (image and about present, vouch absent) and calls rbfvv_vouch
-# on each. Composes rbfvv_vouch from rbfvv_vouch.sh and owns no support and no
-# kindle constant of its own.
+# on each. Composes rbfvv_vouch from rbfvv_vouch.sh, owns no support, and takes
+# its temp paths from the entry's ZRBFV0_TEMP_PREFIX kindle constant.
 
 set -euo pipefail
 
@@ -60,8 +60,12 @@ rbfvb_batch_vouch() {
   # calls, which issue curl/source and would silently consume loop stdin).
   local z_pending=()
   local z_prev_h=""
-  local z_prev_img=0 z_prev_abt=0 z_prev_vch=0
-  local z_i="" z_h="" z_b=""
+  local z_prev_img=0
+  local z_prev_abt=0
+  local z_prev_vch=0
+  local z_i=""
+  local z_h=""
+  local z_b=""
 
   for z_i in "${!z_lines[@]}"; do
     z_line="${z_lines[${z_i}]}"
@@ -99,7 +103,7 @@ rbfvb_batch_vouch() {
   done
 
   # Forensic record of pending set.
-  local -r z_pending_file="${BURD_TEMP_DIR}/rbfv_batch_pending.txt"
+  local -r z_pending_file="${ZRBFV0_TEMP_PREFIX}batch_pending.txt"
   : > "${z_pending_file}" || buc_die_now "Failed to initialize ${z_pending_file}"
   local z_j=""
   for z_j in "${!z_pending[@]}"; do
@@ -122,9 +126,15 @@ rbfvb_batch_vouch() {
   # from build_info.json, resolve vessel_dir, call rbfvv_vouch. rbfvv_vouch
   # fails via buc_die_now on any vouch failure — batch terminates fail-fast at
   # the broken hallmark rather than masking problems behind a summary count.
-  local z_vouched_n=0 z_idx=0 z_vessel=""
-  local z_hallmark="" z_about_extract="" z_about_pkg=""
-  local z_build_info="" z_vessel_scratch="" z_vessel_dir=""
+  local z_vouched_n=0
+  local z_idx=0
+  local z_vessel=""
+  local z_hallmark=""
+  local z_about_extract=""
+  local z_about_pkg=""
+  local z_build_info=""
+  local z_vessel_scratch=""
+  local z_vessel_dir=""
 
   for z_j in "${!z_pending[@]}"; do
     z_hallmark="${z_pending[${z_j}]}"
@@ -133,7 +143,7 @@ rbfvb_batch_vouch() {
 
     buc_step "[${z_idx}/${z_total}] Resolving vessel for ${z_hallmark}"
 
-    z_about_extract="${BURD_TEMP_DIR}/rbfv_batch_about_${z_hallmark}"
+    z_about_extract="${ZRBFV0_TEMP_PREFIX}batch_about_${z_hallmark}"
     z_about_pkg="${RBGL_HALLMARKS_ROOT}/${z_hallmark}/${RBGC_ARK_BASENAME_ABOUT}"
 
     rbfcg_gar_extract_artifact "${zSECRET_token}" "${z_about_pkg}" "${z_hallmark}" "${z_about_extract}" \
@@ -143,7 +153,7 @@ rbfvb_batch_vouch() {
     test -f "${z_build_info}" \
       || buc_die_now "build_info.json missing in about ark for ${z_hallmark}"
 
-    z_vessel_scratch="${BURD_TEMP_DIR}/rbfv_batch_vessel.txt"
+    z_vessel_scratch="${ZRBFV0_TEMP_PREFIX}batch_vessel.txt"
     jq -r '.vessel_name // empty' "${z_build_info}" > "${z_vessel_scratch}" \
       || buc_die_now "Failed to read vessel_name from ${z_build_info}"
     z_vessel=$(<"${z_vessel_scratch}") || buc_die_now "Failed to read: ${z_vessel_scratch}"

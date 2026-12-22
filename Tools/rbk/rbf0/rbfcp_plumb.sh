@@ -52,9 +52,9 @@ zrbfcp_plumb_core() {
   local z_hallmark=""
   local z_hallmark_status=0
   z_hallmark=$(buf_elect_fact_capture "${z_express}" "${RBF_FACT_HALLMARK}") || z_hallmark_status=$?
-  test "${z_hallmark_status}" -eq 0 || buc_reject "${RBCG_CHAIN_DENTIL}" "No hallmark — pass one or run a build (ordain/kludge) immediately before plumb"
+  test "${z_hallmark_status}" -eq 0 || buc_reject "${RBCG_CHAIN_DENTIL}" "No ${RBCG_HALLMARK_BASE} — pass one or run a build (${RBCG_ARK_ORDAIN_BASE}/${RBCG_ARK_KLUDGE_BASE}) immediately before ${RBCG_ARK_PLUMB_BASE}"
 
-  buc_step "Authenticating as Retriever"
+  buc_step "Authenticating as ${RBCG_RETRIEVER_BASE_LETTRINE}"
   local zSECRET_token=""
   zSECRET_token=$(rbau_token_capture "${RBCC_mantle_retriever}") \
     || rbau_don_die "${RBCC_mantle_retriever}"
@@ -64,13 +64,13 @@ zrbfcp_plumb_core() {
   local z_vouch_code
   z_vouch_code=$(<"${ZRBFC0_PLUMB_PREFIX}_vouch_head_code.txt") || buc_die_now "Failed to read: ${ZRBFC0_PLUMB_PREFIX}_vouch_head_code.txt"
   test "${z_vouch_code}" = "200" \
-    || buc_reject "${RBCG_VACANT_DENTIL}" "Hallmark not found: ${z_hallmark} (no vouch ark at ${z_vouch_pkg}:${z_hallmark})"
+    || buc_reject "${RBCG_VACANT_DENTIL}" "${RBCG_HALLMARK_BASE_LETTRINE} not found: ${z_hallmark} (no ${RBCG_ARK_VOUCH_BASE} ${RBCG_ARK_BASE} at ${z_vouch_pkg}:${z_hallmark})"
 
-  buc_step "Resolving vessel from vouch ark"
+  buc_step "Resolving ${RBCG_VESSEL_BASE} from ${RBCG_ARK_VOUCH_BASE} ${RBCG_ARK_BASE}"
   local z_vessel=""
   z_vessel=$(rbfcg_vessel_for_hallmark_capture "${z_hallmark}") \
-    || buc_die_now "Failed to resolve vessel for hallmark: ${z_hallmark}"
-  buc_info "Resolved hallmark to vessel: ${z_vessel}"
+    || buc_die_now "Failed to resolve ${RBCG_VESSEL_BASE} for ${RBCG_HALLMARK_BASE}: ${z_hallmark}"
+  buc_info "Resolved ${RBCG_HALLMARK_BASE} to ${RBCG_VESSEL_BASE}: ${z_vessel}"
 
   rbfcv_require_vessel_sigil "${z_vessel}"
 
@@ -84,7 +84,7 @@ zrbfcp_plumb_core() {
   local z_has_vouch=false
 
   # Fetch about ark from GAR (tag = hallmark)
-  buc_step "Fetching about ark from GAR"
+  buc_step "Fetching about ${RBCG_ARK_BASE} from GAR"
   local -r z_about_pkg="${RBGL_HALLMARKS_ROOT}/${z_hallmark}/${RBGC_ARK_BASENAME_ABOUT}"
   local -r z_about_dir="${ZRBFC0_PLUMB_PREFIX}_about"
   zrbfcg_manifest_code_fetch "${zSECRET_token}" "${z_about_pkg}" "${z_hallmark}" "${ZRBFC0_PLUMB_PREFIX}_about_head_code.txt"
@@ -99,7 +99,7 @@ zrbfcp_plumb_core() {
   fi
 
   # Fetch vouch ark for content (vessel resolution already extracted it once above)
-  buc_step "Fetching vouch ark from GAR"
+  buc_step "Fetching ${RBCG_ARK_VOUCH_BASE} ${RBCG_ARK_BASE} from GAR"
   local -r z_vouch_dir="${ZRBFC0_PLUMB_PREFIX}_vouch"
   if test "${z_vouch_code}" = "200"; then
     rbfcg_gar_extract_artifact "${zSECRET_token}" "${z_vouch_pkg}" "${z_hallmark}" "${z_vouch_dir}"
@@ -117,7 +117,7 @@ zrbfcp_plumb_core() {
 
   # Require about ark for non-annex vessels
   if test "${z_has_about}" = "false"; then
-    buc_die_now "About ark not found in GAR: ${z_about_pkg}:${z_hallmark}"
+    buc_die_now "About ${RBCG_ARK_BASE} not found in GAR: ${z_about_pkg}:${z_hallmark}"
   fi
 
   # Resolved-base labels (conjure only): read back from the first built
@@ -157,8 +157,8 @@ zrbfcp_plumb_show_annex() {
   local -r z_vessel="${1:-}"
   local -r z_hallmark="${2:-}"
   local -r z_mode="${3:-}"
-  test -n "${z_vessel}" || buc_die_now "zrbfcp_plumb_show_annex: vessel required"
-  test -n "${z_hallmark}" || buc_die_now "zrbfcp_plumb_show_annex: hallmark required"
+  test -n "${z_vessel}" || buc_die_now "zrbfcp_plumb_show_annex: ${RBCG_VESSEL_BASE} required"
+  test -n "${z_hallmark}" || buc_die_now "zrbfcp_plumb_show_annex: ${RBCG_HALLMARK_BASE} required"
   test -n "${z_mode}" || buc_die_now "zrbfcp_plumb_show_annex: mode required"
 
   if test "${z_mode}" = "compact"; then
@@ -175,10 +175,10 @@ zrbfcp_plumb_show_annex() {
 
   echo "" || buc_die_now
   echo "================================================================" || buc_die_now
-  echo "  HALLMARK PLUMB: ${z_vessel} / ${z_hallmark}" || buc_die_now
+  echo "  ${RBCG_HALLMARK_BASE_VERSAL} ${RBCG_ARK_PLUMB_BASE_VERSAL}: ${z_vessel} / ${z_hallmark}" || buc_die_now
   echo "================================================================" || buc_die_now
   echo "" || buc_die_now
-  echo "  Vessel type:  ${RBCG_VESSEL_MODE_ANNEX_BASE_VERSAL} (external image pinned by digest)" || buc_die_now
+  echo "  ${RBCG_VESSEL_BASE_LETTRINE} type:  ${RBCG_VESSEL_MODE_ANNEX_BASE_VERSAL} (external image pinned by digest)" || buc_die_now
   echo "  Trust model:  Digest-pin only" || buc_die_now
   echo "" || buc_die_now
   if test -n "${RBRV_ANNEX_IMAGE:-}"; then
@@ -186,7 +186,7 @@ zrbfcp_plumb_show_annex() {
   fi
   echo "" || buc_die_now
   echo "  TRUST BOUNDARY" || buc_die_now
-  echo "  This is an ${RBCG_VESSEL_MODE_ANNEX_BASE} vessel. The image was not built by Google Cloud" || buc_die_now
+  echo "  This is an ${RBCG_VESSEL_MODE_ANNEX_BASE} ${RBCG_VESSEL_BASE}. The image was not built by Google Cloud" || buc_die_now
   echo "  Build. No SLSA provenance, no SBOM, and no build transcript" || buc_die_now
   echo "  exist because GCB did not produce this image." || buc_die_now
   echo "" || buc_die_now
@@ -255,11 +255,11 @@ zrbfcp_plumb_show_sections() {
     } < "${ZRBFC0_SCRATCH_FILE}"
 
     echo "" || buc_die_now
-    echo "  -- Vessel Type -------------------------------------------------" || buc_die_now
+    echo "  -- ${RBCG_VESSEL_BASE_LETTRINE} Type -------------------------------------------------" || buc_die_now
     echo "  How this image was produced." || buc_die_now
     echo "" || buc_die_now
     echo "  Mode:           ${RBCG_VESSEL_MODE_ANNEX_BASE} (upstream image mirrored to GAR)" || buc_die_now
-    echo "  Vessel:         ${z_bi_vessel}" || buc_die_now
+    echo "  ${RBCG_VESSEL_BASE_LETTRINE}:         ${z_bi_vessel}" || buc_die_now
 
     echo "" || buc_die_now
     echo "  -- Upstream Source -----------------------------------------------" || buc_die_now
@@ -273,7 +273,7 @@ zrbfcp_plumb_show_sections() {
     echo "  When the mirrored image was recorded, and its digest in GAR." || buc_die_now
     echo "" || buc_die_now
     echo "  Recorded:       ${z_bi_recorded_ts}" || buc_die_now
-    echo "  Hallmark:       ${z_bi_hallmark}" || buc_die_now
+    echo "  ${RBCG_HALLMARK_BASE_LETTRINE}:       ${z_bi_hallmark}" || buc_die_now
     echo "  Image digest:   ${z_bi_image_digest}" || buc_die_now
 
     echo "" || buc_die_now
@@ -286,11 +286,11 @@ zrbfcp_plumb_show_sections() {
 
     echo "" || buc_die_now
     echo "  -- Trust --------------------------------------------------------" || buc_die_now
-    echo "  ${RBCG_VESSEL_MODE_ANNEX_BASE_LETTRINE} vessels are NOT built by Cloud Build. Trust comes from the" || buc_die_now
+    echo "  ${RBCG_VESSEL_MODE_ANNEX_BASE_LETTRINE} ${RBCG_VESSEL_PLURAL} are NOT built by Cloud Build. Trust comes from the" || buc_die_now
     echo "  digest pin in rbrv.env — the image is exactly the bytes specified." || buc_die_now
     echo "" || buc_die_now
     echo "  SLSA provenance:  not applicable (no build step)" || buc_die_now
-    echo "  Verification:     image digest matches the pin in the vessel definition" || buc_die_now
+    echo "  Verification:     image digest matches the pin in the ${RBCG_VESSEL_BASE} definition" || buc_die_now
 
   elif test -f "${z_bi}" && test "${z_vessel_mode}" = "rbnve_graft"; then
     # ── Graft vessel sections ─────────────────────────────────────────
@@ -325,11 +325,11 @@ zrbfcp_plumb_show_sections() {
     } < "${ZRBFC0_SCRATCH_FILE}"
 
     echo "" || buc_die_now
-    echo "  -- Vessel Type -------------------------------------------------" || buc_die_now
+    echo "  -- ${RBCG_VESSEL_BASE_LETTRINE} Type -------------------------------------------------" || buc_die_now
     echo "  How this image was produced." || buc_die_now
     echo "" || buc_die_now
     echo "  Mode:           ${RBCG_ARK_GRAFT_BASE} (locally built image pushed to GAR)" || buc_die_now
-    echo "  Vessel:         ${z_gb_vessel}" || buc_die_now
+    echo "  ${RBCG_VESSEL_BASE_LETTRINE}:         ${z_gb_vessel}" || buc_die_now
 
     echo "" || buc_die_now
     echo "  -- ${RBCG_ARK_GRAFT_BASE_LETTRINE} Source --------------------------------------------------" || buc_die_now
@@ -342,7 +342,7 @@ zrbfcp_plumb_show_sections() {
     echo "  When the pushed image was recorded, and its digest in GAR." || buc_die_now
     echo "" || buc_die_now
     echo "  Recorded:       ${z_gb_recorded_ts}" || buc_die_now
-    echo "  Hallmark:       ${z_gb_hallmark}" || buc_die_now
+    echo "  ${RBCG_HALLMARK_BASE_LETTRINE}:       ${z_gb_hallmark}" || buc_die_now
     echo "  Image digest:   ${z_gb_image_digest}" || buc_die_now
 
     echo "" || buc_die_now
@@ -355,7 +355,7 @@ zrbfcp_plumb_show_sections() {
 
     echo "" || buc_die_now
     echo "  -- Trust Boundary -----------------------------------------------" || buc_die_now
-    echo "  ${RBCG_ARK_GRAFT_BASE_LETTRINE} vessels are NOT built by Cloud Build. Trust ends at the" || buc_die_now
+    echo "  ${RBCG_ARK_GRAFT_BASE_LETTRINE} ${RBCG_VESSEL_PLURAL} are NOT built by Cloud Build. Trust ends at the" || buc_die_now
     echo "  machine that pushed the image; no build transcript exists." || buc_die_now
     echo "" || buc_die_now
     echo "  SLSA provenance:  not applicable (no build step)" || buc_die_now
@@ -364,10 +364,19 @@ zrbfcp_plumb_show_sections() {
   elif test -f "${z_bi}" && test "${z_vessel_mode}" = "rbnve_conjure"; then
     # ── Conjure vessel sections ───────────────────────────────────────
     # Batch extract build-info fields from build_info.json
-    local z_platform="" z_qemu="" z_cj_vessel=""
-    local z_cj_git_repo="" z_cj_git_branch="" z_cj_git_commit=""
-    local z_cj_build_id="" z_cj_recorded_ts="" z_cj_inscribe_ts="" z_cj_image_digest=""
-    local z_slsa_level="" z_slsa_invocation="" z_slsa_builder=""
+    local z_platform=""
+    local z_qemu=""
+    local z_cj_vessel=""
+    local z_cj_git_repo=""
+    local z_cj_git_branch=""
+    local z_cj_git_commit=""
+    local z_cj_build_id=""
+    local z_cj_recorded_ts=""
+    local z_cj_inscribe_ts=""
+    local z_cj_image_digest=""
+    local z_slsa_level=""
+    local z_slsa_invocation=""
+    local z_slsa_builder=""
     local -r z_cj_stderr="${ZRBFC0_PLUMB_PREFIX}_conjure_fields_stderr.txt"
     jq -r '
       (.platform // "unknown"),
@@ -401,15 +410,15 @@ zrbfcp_plumb_show_sections() {
     } < "${ZRBFC0_SCRATCH_FILE}"
 
     echo "" || buc_die_now
-    echo "  -- Vessel Type -------------------------------------------------" || buc_die_now
+    echo "  -- ${RBCG_VESSEL_BASE_LETTRINE} Type -------------------------------------------------" || buc_die_now
     echo "  How this image was produced and for which CPU architecture." || buc_die_now
     echo "" || buc_die_now
-    echo "  Mode:           conjure (built by Google Cloud Build)" || buc_die_now
+    echo "  Mode:           ${RBCG_ARK_CONJURE_BASE} (built by Google Cloud Build)" || buc_die_now
     local z_strategy="native"
     if test "${z_qemu}" = "true"; then z_strategy="emulated (QEMU)"; fi
     echo "  Platform:       ${z_platform} (host-platform view)" || buc_die_now
     echo "  Build strategy: ${z_strategy}" || buc_die_now
-    echo "  Vessel:         ${z_cj_vessel}" || buc_die_now
+    echo "  ${RBCG_VESSEL_BASE_LETTRINE}:         ${z_cj_vessel}" || buc_die_now
 
     echo "" || buc_die_now
     echo "  -- Source -------------------------------------------------------" || buc_die_now
@@ -481,7 +490,8 @@ zrbfcp_plumb_show_sections() {
       fi
     fi
     if test -f "${z_sbom}"; then
-      local z_distro_name="" z_distro_ver=""
+      local z_distro_name=""
+      local z_distro_ver=""
       local -r z_distro_stderr="${ZRBFC0_PLUMB_PREFIX}_distro_stderr.txt"
       jq -r '(.distro.name // empty), (.distro.version // empty)' "${z_sbom}" \
         > "${ZRBFC0_SCRATCH_FILE}" 2>"${z_distro_stderr}" \
@@ -532,7 +542,10 @@ zrbfcp_plumb_show_sections() {
     echo "  -- Build Output -------------------------------------------------" || buc_die_now
     echo "  The container image manifest produced by this buildx invocation." || buc_die_now
     echo "" || buc_die_now
-    local z_bk_digest="" z_bk_mediatype="" z_bk_ref="" z_bk_imgname=""
+    local z_bk_digest=""
+    local z_bk_mediatype=""
+    local z_bk_ref=""
+    local z_bk_imgname=""
     local -r z_bk_stderr="${ZRBFC0_PLUMB_PREFIX}_buildkit_stderr.txt"
     jq -r '
       (."containerimage.digest" // ""),
@@ -737,7 +750,9 @@ zrbfcp_plumb_show_sections() {
     echo "  Graft acknowledgment: no provenance chain — GRAFTED verdict" || buc_die_now
     echo "" || buc_die_now
     if test "${z_has_vouch}" = "true" && test -f "${z_vs}"; then
-      local z_gf_verdict="" z_gf_source="" z_gf_method=""
+      local z_gf_verdict=""
+      local z_gf_source=""
+      local z_gf_method=""
       local -r z_gf_stderr="${ZRBFC0_PLUMB_PREFIX}_graft_vouch_stderr.txt"
       jq -r '
         (.verification.verdict // "?"),

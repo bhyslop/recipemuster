@@ -64,10 +64,10 @@ rbflw_wrest() {
   test "${z_pull_status}" -eq 0 || buc_die_now "Image pull failed (status ${z_pull_status})"
   test "${z_logout_status}" -eq 0 || buc_die_now "Docker logout from ${ZRBFC0_REGISTRY_HOST} failed — the credential may still stand in docker's store — see the transcript"
 
-  local z_image_id
   local -r z_inspect_stderr="${ZRBFL0_INSPECT_PREFIX}wrest_stderr.txt"
   docker inspect --format='{{.Id}}' "${z_full_ref}" > "${ZRBFC0_SCRATCH_FILE}" 2>"${z_inspect_stderr}" \
     || buc_die_now "Failed to get image ID — see ${z_inspect_stderr}"
+  local z_image_id
   z_image_id=$(<"${ZRBFC0_SCRATCH_FILE}") || buc_die_now "Failed to read: ${ZRBFC0_SCRATCH_FILE}"
 
   echo "" || buc_die_now

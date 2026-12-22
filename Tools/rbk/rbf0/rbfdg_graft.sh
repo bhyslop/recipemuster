@@ -36,17 +36,17 @@ source "${BASH_SOURCE[0]%/*}/../rbc0/rbcg_breviary.sh" || buc_die_now "Failed to
 rbfdg_graft() {
   zrbfd0_sentinel
 
-  local z_vessel_dir="${1:-}"
+  local -r z_vessel_dir="${1:-}"
 
   # Documentation block
   buc_doc_brief "${RBCG_ARK_GRAFT_BASE_LETTRINE} a locally-built image into GAR"
-  buc_doc_param "vessel_dir" "Path to vessel directory containing rbrv.env"
+  buc_doc_param "vessel_dir" "Path to ${RBCG_VESSEL_BASE} directory containing rbrv.env"
   buc_doc_shown || return 0
 
   # No-arg: list available vessels
   if test -z "${z_vessel_dir}"; then
     local z_sigils
-    z_sigils=$(rbrv_list_flint_capture "${RBRR_VESSEL_DIR}") || buc_die_now "No vessels found"
+    z_sigils=$(rbrv_list_flint_capture "${RBRR_VESSEL_DIR}") || buc_die_now "No ${RBCG_VESSEL_PLURAL} found"
     local z_sigil_roll=()
     read -r -a z_sigil_roll <<< "${z_sigils}" || buc_die_now "Failed to split the vessel listing"
     buc_step "Available vessels:"
@@ -118,10 +118,9 @@ rbfdg_graft() {
   # Generate push timestamp (T2) for hallmark
   local -r z_push_ts_file="${ZRBFD0_GRAFT_PREFIX}push_ts.txt"
   date -u +'%y%m%d%H%M%S' > "${z_push_ts_file}" || buc_die_now "Failed to generate push timestamp"
-  local z_push_ts
   local z_push_ts_raw
   z_push_ts_raw=$(<"${z_push_ts_file}") || buc_die_now "Failed to read: ${z_push_ts_file}"
-  z_push_ts="r${z_push_ts_raw}"
+  local -r z_push_ts="r${z_push_ts_raw}"
   test -n "${z_push_ts}" || buc_die_now "Empty push timestamp from ${z_push_ts_file}"
   local -r z_hallmark="${z_graft_ts}-${z_push_ts}"
   local -r z_image_ref="${z_gar_base}/${RBGL_HALLMARKS_ROOT}/${z_hallmark}/${RBGC_ARK_BASENAME_IMAGE}:${z_hallmark}"
