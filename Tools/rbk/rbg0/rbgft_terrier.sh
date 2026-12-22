@@ -113,11 +113,11 @@ rbgft_engross() {
 
   test -n "${zSECRET_token}"    || buc_die_now "Token required"
   test -n "${z_bucket}"   || buc_die_now "Bucket required"
-  test -n "${z_depot}"    || buc_die_now "Depot project id required"
-  test -n "${z_mantle}"   || buc_die_now "Mantle required"
+  test -n "${z_depot}"    || buc_die_now "${RBCG_DEPOT_BASE_LETTRINE} project id required"
+  test -n "${z_mantle}"   || buc_die_now "${RBCG_MANTLE_BASE_LETTRINE} required"
   test -n "${z_subject}"  || buc_die_now "Principal subject required"
 
-  buc_step "Engross muniment (${z_mantle}) for ${z_subject}"
+  buc_step "${RBCG_ENGROSS_BASE_LETTRINE} muniment (${z_mantle}) for ${z_subject}"
 
   buc_log_args 'Build the authoritative muniment body — the key is only the index'
   jq -n --arg subject "${z_subject}" --arg mantle "${z_mantle}" \
@@ -135,15 +135,15 @@ rbgft_engross() {
   rbuh_json "POST" "${z_url}" "${zSECRET_token}" "${ZRBGFT_INFIX_ENGROSS}" "${ZRBGFT_MUNIMENT_BODY}"
 
   local z_code
-  z_code=$(rbuh_code_capture "${ZRBGFT_INFIX_ENGROSS}") || buc_die_now "Bad engross HTTP code"
+  z_code=$(rbuh_code_capture "${ZRBGFT_INFIX_ENGROSS}") || buc_die_now "Bad ${RBCG_ENGROSS_BASE} HTTP code"
   case "${z_code}" in
-    200|201) buc_success "Muniment engrossed (${z_mantle}, ${z_subject})" ;;
+    200|201) buc_success "Muniment ${RBCG_ENGROSS_PAST} (${z_mantle}, ${z_subject})" ;;
     412)     buc_info    "Muniment already present, idempotent (${z_mantle}, ${z_subject})" ;;
     *)       local z_err
              local z_err_status=0
              z_err=$(rbuh_json_field_capture "${ZRBGFT_INFIX_ENGROSS}" '.error.message') || z_err_status=$?
              test "${z_err_status}" -eq 0 || z_err="HTTP ${z_code}"
-             buc_reject "${RBCG_ENGROSS_DENTIL}" "Failed to engross muniment (HTTP ${z_code}): ${z_err}" ;;
+             buc_reject "${RBCG_ENGROSS_DENTIL}" "Failed to ${RBCG_ENGROSS_BASE} muniment (HTTP ${z_code}): ${z_err}" ;;
   esac
 }
 
@@ -162,11 +162,11 @@ rbgft_expunge() {
 
   test -n "${zSECRET_token}"    || buc_die_now "Token required"
   test -n "${z_bucket}"   || buc_die_now "Bucket required"
-  test -n "${z_depot}"    || buc_die_now "Depot project id required"
-  test -n "${z_mantle}"   || buc_die_now "Mantle required"
+  test -n "${z_depot}"    || buc_die_now "${RBCG_DEPOT_BASE_LETTRINE} project id required"
+  test -n "${z_mantle}"   || buc_die_now "${RBCG_MANTLE_BASE_LETTRINE} required"
   test -n "${z_subject}"  || buc_die_now "Principal subject required"
 
-  buc_step "Expunge muniment (${z_mantle}) for ${z_subject}"
+  buc_step "${RBCG_EXPUNGE_BASE_LETTRINE} muniment (${z_mantle}) for ${z_subject}"
 
   local z_objname
   z_objname=$(zrbgft_muniment_name_capture "${z_depot}" "${z_mantle}" "${z_subject}") \
@@ -178,15 +178,15 @@ rbgft_expunge() {
   rbuh_json "DELETE" "${z_url}" "${zSECRET_token}" "${ZRBGFT_INFIX_EXPUNGE}"
 
   local z_code
-  z_code=$(rbuh_code_capture "${ZRBGFT_INFIX_EXPUNGE}") || buc_die_now "Bad expunge HTTP code"
+  z_code=$(rbuh_code_capture "${ZRBGFT_INFIX_EXPUNGE}") || buc_die_now "Bad ${RBCG_EXPUNGE_BASE} HTTP code"
   case "${z_code}" in
-    204) buc_success "Muniment expunged (${z_mantle}, ${z_subject})" ;;
+    204) buc_success "Muniment ${RBCG_EXPUNGE_PAST} (${z_mantle}, ${z_subject})" ;;
     404) buc_info    "Muniment already absent, idempotent (${z_mantle}, ${z_subject})" ;;
     *)   local z_err
          local z_err_status=0
          z_err=$(rbuh_json_field_capture "${ZRBGFT_INFIX_EXPUNGE}" '.error.message') || z_err_status=$?
          test "${z_err_status}" -eq 0 || z_err="HTTP ${z_code}"
-         buc_reject "${RBCG_EXPUNGE_DENTIL}" "Failed to expunge muniment (HTTP ${z_code}): ${z_err}" ;;
+         buc_reject "${RBCG_EXPUNGE_DENTIL}" "Failed to ${RBCG_EXPUNGE_BASE} muniment (HTTP ${z_code}): ${z_err}" ;;
   esac
 }
 
@@ -245,7 +245,7 @@ zrbgft_list_fetch_emit() {
            local z_list_err_status=0
            z_list_err=$(rbuh_json_field_capture "${z_list_infix_page}" '.error.message') || z_list_err_status=$?
            test "${z_list_err_status}" -eq 0 || z_list_err="HTTP ${z_list_code}"
-           buc_reject "${RBCG_PERUSE_DENTIL}" "Terrier read: failed to list muniments (HTTP ${z_list_code}): ${z_list_err}" ;;
+           buc_reject "${RBCG_PERUSE_DENTIL}" "${RBCG_TERRIER_BASE_LETTRINE} read: failed to list muniments (HTTP ${z_list_code}): ${z_list_err}" ;;
     esac
 
     local z_list_file="${ZRBUH_PREFIX}${z_list_infix_page}${ZRBUH_POSTFIX_JSON}"
