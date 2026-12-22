@@ -8,8 +8,18 @@
 // clone of the public repository (RBSHC "The cut, and the single matcher";
 // RBSHE step 3). Absorbed into the hierophant by the 260718 re-ruling —
 // essai runs this in-process, judging every path through the one matcher
-// (rbvcem_perambulation), with the regulus's own sterilize as the sole
-// subprocess.
+// (rbvcem_perambulation).
+//
+// TWO WORKERS RUN AS SUBPROCESSES, AND NEITHER JUDGES. The regulus's own
+// sterilize must be the clone's copy. The parcel engine is a builder: it forms
+// a parcel of the carried kits from the commit being cut and installs it into
+// the clone, and whether anything it lays may stay is the matcher's to say.
+//
+// THE CANDIDATE IS BUILT TWICE, AND THE TWO MUST BE ONE TREE. The parcel build
+// is the candidate, the only one committed and returned. The copier, which lays
+// every shipped path itself, builds the comparison in a second clone at the same
+// base commit, and the cut refuses naming each path that differs by content, by
+// mode or by presence. No difference is admitted.
 //
 // EXPEDE IS A PURE LOCAL CONSTRUCTOR. It clones the real public base, builds
 // the regulus atop it, and PUSHES NOTHING. It severs the clone's origin, so
@@ -26,13 +36,19 @@
 //
 // THE REGULUS IS BUILT BY ADDITION, and everything else here follows from
 // it. The clone is of the PUBLIC repository, so the object graph the push
-// walks began with no private object in it and never receives one. Nothing is
-// stripped, because nothing withheld is ever put in. The 2026-07-13 regulus
+// walks began with no private object in it and never receives one. The install
+// does lay withheld files in the clone's working tree, from inside the carried
+// kits, and every one leaves before anything is staged, so none is ever written
+// into the clone's object store. The 2026-07-13 regulus
 // was built the other way — the whole repository, then removals — and its TIP
 // was spotless while its history went to the remote at 292 MiB. Construction
 // is the prevention; the delta sweep below is not the guard, it is the proof
 // that the guard held.
 
+use std::collections::{
+    BTreeMap,
+    BTreeSet, //
+};
 use std::path::{
     Path,
     PathBuf, //
@@ -107,9 +123,10 @@ const RBVCEX_NAME_JOINT: char = '.';
 /// the regulus has it (RBSHC: the one boundary deliberately not absorbed).
 const RBVCEX_STERILIZE_PATH: &str = "Tools/rbk/rbl0/rblm_sterilize.sh";
 
-/// The scratch directory beneath the target dir — the archive tar and the
-/// sterilize subprocess's temp root land here, beside the clone and never
-/// inside it, so `git add --all` in the clone can never stage them.
+/// The scratch directory each build holds of its own, beside its clone and never
+/// inside it, so `git add --all` in the clone can never stage what lands here:
+/// the archive tar, the sterilize subprocess's temp root, and in the parcel
+/// build the parcel and its settings file.
 const RBVCEX_SCRATCH_SUBDIR: &str = "scratch";
 
 /// The BUK module subtree, relative to a repo root — joined onto the CLONE and
@@ -129,6 +146,43 @@ const RBVCEX_BURD_FILE: &str = "burd.env";
 /// Its directory is the moorings directory the dispatch file names as well, which
 /// BUK's dispatch regime reads when it kindles.
 const RBVCEX_BURC_PATH: &str = "rbmm_moorings/burc.env";
+
+/// The route from a repo root to its kits, its closing slash part of it: a kit is
+/// one directory beneath it, named by its prefix and the letter that closes every
+/// kit's name.
+const RBVCEX_KITS_ROUTE: &str = "Tools/";
+const RBVCEX_KIT_CLOSE: char = 'k';
+
+/// The parcel engine's binary, relative to the maintainer root: the residence and
+/// the byname its collar declares.
+pub(crate) const RBVCEX_ENGINE_PATH: &str = "Tools/brk/bpe/target/release/bpx";
+
+/// The door that builds the parcel engine, as the refusal over an absent one
+/// names it. The cut never drives it.
+pub(crate) const RBVCEX_ENGINE_HEEL: &str = "tt/bkw-h.Heel.sh bpen_app";
+
+/// The engine's verb that forms a parcel, spelled here alone.
+const RBVCEX_ENGINE_FORM: &str = "truss";
+
+/// What a kit's slash-command file and its hook file wear after the kit's prefix.
+const RBVCEX_WEAR_SLASH: &str = "c-";
+const RBVCEX_WEAR_HOOK: &str = "h-";
+
+/// The parcel and the settings file it is formed for, both beneath the parcel
+/// build's scratch directory and both deleted once the install has ended.
+const RBVCEX_PARCEL_SUBDIR: &str = "parcel";
+const RBVCEX_PARCEL_SETTINGS: &str = "parcel-target.env";
+
+/// The parcel's own bootstrap, at its root.
+const RBVCEX_PARCEL_INSTALL: &str = "bpi_install.sh";
+
+/// The copier's build, beneath the target dir: a clone and a scratch directory
+/// of its own, deleted whole once the two builds are read as one tree.
+const RBVCEX_COPIER_SUBDIR: &str = "copier";
+const RBVCEX_COPIER_CLONE_SUBDIR: &str = "clone";
+
+/// The directory of a clone the removal of withheld files never enters.
+const RBVCEX_GIT_SUBDIR: &str = ".git";
 
 // ── The cut ─────────────────────────────────────────────────
 
@@ -384,11 +438,12 @@ pub(crate) fn rbvcex_name_free(
 /// elected world's public base, its kit carrying `name` as the olympiad's public
 /// name and its one commit carrying `text` as its message —
 /// the prepared text essai checked — or, given none, the fixed subject the
-/// freshness re-cut carries.
+/// freshness re-cut carries. The regulus is built by parcel; the copier builds it
+/// again beside it, and the two staged must be one git tree.
 /// Fatal on any deficit; returns the regulus clone path only when every
 /// refusal is satisfied: a staged change against the base, refused in plain
-/// words ahead of the commit where the candidate carries none; one commit
-/// atop the public base on POSTULANT_LOCAL, no withheld path in the delta,
+/// words ahead of the commit where the candidate carries none; two builds of one
+/// tree; one commit atop the public base on POSTULANT_LOCAL, no withheld path in the delta,
 /// zero remotes.
 pub fn rbvcex_cut(
     top: &Path,
@@ -425,6 +480,16 @@ pub fn rbvcex_cut(
         crate::rbvcel_fatal!(
             "working tree not clean — commit before the cut; the regulus is cut from committed bytes:\n{}",
             status.stdout.trim(), //
+        );
+    }
+
+    // The parcel engine must already stand. The cut names its door and never
+    // drives it: a build here would reach past the ceremony into the kennel.
+    let engine = top.join(RBVCEX_ENGINE_PATH);
+    if let Err(refusal) = zrbvcex_engine_verdict(&engine) {
+        crate::rbvcel_fatal!(
+            "{}",
+            refusal, //
         );
     }
 
@@ -549,6 +614,13 @@ pub fn rbvcex_cut(
         crate::rbvcel_fatal!("the perambulation ships nothing — refusing to cut an empty regulus");
     }
 
+    let kits = zrbvcex_carried_kits();
+    let beside: Vec<String> = shipped
+        .iter()
+        .filter(|path| !zrbvcex_is_carried(path, &kits))
+        .cloned()
+        .collect();
+
     let clone_dir = target_dir.join(rbvcep_repo::RBVCEP_REGULUS_SUBDIR);
     let clone = rbvcep_repo::rbvcep_as_str(&clone_dir);
 
@@ -583,15 +655,21 @@ pub fn rbvcex_cut(
         rbvgeb_breviary::RBVGEB_REGULUS_BASE,
         bundle.base_noun, //
     ));
-    rbvcel_log::rbvcel_line("No private object enters the object graph, because none is ever");
-    rbvcel_log::rbvcel_line("put there. Nothing is stripped.");
+    rbvcel_log::rbvcel_line("No private object enters the object graph: what an install lays that");
+    rbvcel_log::rbvcel_line("the perambulation withholds leaves before anything is staged.");
     rbvcel_log::rbvcel_blank();
     rbvcel_log::rbvcel_line(&format!(
-        "Every shipped path ({}) is materialized from the committed bytes,",
+        "It is built twice from the committed bytes. By parcel: the kits {}",
+        zrbvcex_kit_list(&kits), //
+    ));
+    rbvcel_log::rbvcel_line(&format!(
+        "are formed and installed, and the other {} of {} shipped paths laid.",
+        beside.len(),
         shipped.len(), //
     ));
-    rbvcel_log::rbvcel_line("judged by the perambulation's one matcher, then lustrated and");
-    rbvcel_log::rbvcel_line("regenerated by the clone's own copy of rblm_sterilize.sh.");
+    rbvcel_log::rbvcel_line("By the copier, in a second clone: every shipped path laid. Each is");
+    rbvcel_log::rbvcel_line("lustrated and regenerated by its own clone's rblm_sterilize.sh, and");
+    rbvcel_log::rbvcel_line("the cut refuses unless the two, staged, are one git tree.");
     rbvcel_log::rbvcel_blank();
     rbvcel_log::rbvcel_line("The clone receives NO station and NO secrets directory, and it is");
     rbvcel_log::rbvcel_line("SEVERED from its origin: the finished regulus holds zero remotes,");
@@ -676,9 +754,9 @@ pub fn rbvcex_cut(
     };
 
     // Sever the clone from its origin. From here the clone holds no remote,
-    // so nothing it does can reach the public repository. Materialization is
-    // from the maintainer repo's own object store (git archive of HEAD),
-    // never from the clone's remote, so the sever costs the build nothing.
+    // so nothing it does can reach the public repository. Every byte laid comes
+    // from the maintainer repo (the parcel, and git archive of HEAD), never from
+    // the clone's remote, so the sever costs the build nothing.
     // Zero remotes is asserted again at the end, as the finished regulus's
     // standing property.
     rbvcel_log::rbvcel_step("Severing the clone from its origin");
@@ -733,153 +811,54 @@ pub fn rbvcex_cut(
         );
     }
 
-    // Removed rather than overwritten. A path the previous olympiad shipped
-    // and this one withholds must LEAVE the tree; materializing on top of the
-    // base would let it persist forever, unnoticed, because nothing would
-    // ever name it again.
-    rbvcel_log::rbvcel_step("Clearing the base tree");
-    let base_files = rbvcer_run::rbvcer_capture("git", &["-C", &clone, "ls-files"], top);
-    if base_files.code != 0 {
-        crate::rbvcel_fatal!(
-            "git ls-files failed in the clone:\n{}",
-            base_files.stderr.trim(), //
-        );
-    }
-    for file in base_files.stdout.lines() {
-        let file = file.trim();
-        if file.is_empty() {
-            continue;
-        }
-        let path = clone_dir.join(file);
-        match std::fs::remove_file(&path) {
-            Ok(_) => {}
-            Err(e) if e.kind() == std::io::ErrorKind::NotFound => {}
-            Err(e) => crate::rbvcel_fatal!(
-                "failed to clear {}: {}",
-                path.display(),
-                e, //
-            ),
-        }
-    }
-
-    // git archive, not a per-path copy: it reads the committed bytes of the
-    // named commit and preserves the mode bits. A shipped tree of several
-    // hundred scripts that arrived without their executable bit would be a
-    // regulus that cannot run. The pathspec is handed as arguments — git
-    // archive takes no pathspec file, and a shell relay would split any path
-    // that carried a space.
-    rbvcel_log::rbvcel_step(&format!(
-        "Materializing the shipped paths from {}",
-        head, //
-    ));
-    let archive_path = scratch_dir.join("shipped.tar");
-    let archive = rbvcep_repo::rbvcep_as_str(&archive_path);
-    let mut archive_args: Vec<&str> = vec!["archive", "--format=tar", "-o", &archive, &head, "--"];
-    for path in &shipped {
-        archive_args.push(path.as_str());
-    }
-    let got = rbvcer_run::rbvcer_capture("git", &archive_args, top);
-    if got.code != 0 {
-        crate::rbvcel_fatal!(
-            "failed to archive the shipped paths from {}:\n{}",
-            head,
-            got.stderr.trim(), //
-        );
-    }
-    let got = rbvcer_run::rbvcer_capture("tar", &["-x", "-f", &archive, "-C", &clone], top);
-    if got.code != 0 {
-        crate::rbvcel_fatal!(
-            "failed to materialize the shipped paths into the clone:\n{}",
-            got.stderr.trim(), //
-        );
-    }
-
-    rbvcel_log::rbvcel_step(&format!(
-        "Writing the {} public name {} into the kit",
-        rbvgeb_breviary::RBVGEB_OLYMPIAD_POSSESSIVE,
-        name, //
-    ));
-    zrbvcex_write_name(&clone_dir, name);
-
-    // The clone runs ITS OWN copy — a process cannot regenerate from
-    // lustrated values unless its modules are the lustrated modules (see
-    // rblm_sterilize.sh). The one subprocess of the cut, by design. Its
-    // dispatch values are provided explicitly: the hierophant's stream() scrubs
-    // the inherited BURD_ state, and the script needs exactly five values —
-    // a temp root (the cut's scratch), the clone's own BUK utility modules, the
-    // RELATIVE tabtarget dir it regenerates the context from, the regulus's
-    // config regime, and the moorings directory that regime stands in. They cross as a dispatch file, the kit refusing a dispatch name
-    // that arrives exported; the subprocess is handed the pointer naming that
-    // file and the kit directory, the two hand-offs a coordinator takes.
-    rbvcel_log::rbvcel_step("Lustrating and regenerating in the clone");
-    let sterilize = clone_dir.join(RBVCEX_STERILIZE_PATH);
-    if !sterilize.is_file() {
-        crate::rbvcel_fatal!(
-            "the materialized regulus carries no sterilize script — the perambulation must ship {}",
-            RBVCEX_STERILIZE_PATH, //
-        );
-    }
-    let sterilize = rbvcep_repo::rbvcep_as_str(&sterilize);
-    let scratch = rbvcep_repo::rbvcep_as_str(&scratch_dir);
-    let utilities_dir = rbvcep_repo::rbvcep_as_str(&clone_dir.join(RBVCEX_BUK_SUBDIR));
-    let burc = rbvcep_repo::rbvcep_as_str(&clone_dir.join(RBVCEX_BURC_PATH));
-    let moorings = std::path::Path::new(RBVCEX_BURC_PATH)
-        .parent()
-        .and_then(|p| p.to_str())
-        .unwrap_or_else(|| {
-            crate::rbvcel_fatal!(
-                "the config regime path names no directory: {}",
-                RBVCEX_BURC_PATH, //
-            )
-        });
-    let burd_path = scratch_dir.join(RBVCEX_BURD_FILE);
-    let mut burd = String::new();
-    for (name, value) in [
-        ("BURD_TEMP_DIR", scratch.as_str()),
-        ("BURD_BUK_DIR", utilities_dir.as_str()),
-        ("BURD_TABTARGET_DIR", RBVCCD_TT_SUBDIR),
-        ("BURD_REGIME_FILE", burc.as_str()),
-        ("BURD_MOORINGS_DIR", moorings),
-    ] {
-        if value.contains(['"', '\\', '$', '`', '\n']) {
-            crate::rbvcel_fatal!(
-                "the sterilize dispatch value {} cannot stand on a dispatch file line: {}",
-                name,
-                value, //
-            );
-        }
-        burd.push_str(&format!(
-            "{}=\"{}\"\n",
-            name,
-            value, //
-        ));
-    }
-    std::fs::write(&burd_path, burd).unwrap_or_else(|e| {
-        crate::rbvcel_fatal!(
-            "failed to write the sterilize dispatch file {}: {}",
-            burd_path.display(),
-            e, //
-        )
-    });
-    let burd_file = rbvcep_repo::rbvcep_as_str(&burd_path);
-    let code = rbvcer_run::rbvcer_stream(
-        "bash",
-        &[&sterilize],
-        top,
-        &[
-            ("BURD_BURD_FILE", &burd_file),
-            ("BURD_BUK_DIR", &utilities_dir),
-        ],
-    );
+    // The second clone is taken from the first, now, while the first stands at the
+    // base commit with nothing laid in it: the same base by construction, however
+    // the public repository moves meanwhile.
+    let copier_dir = target_dir.join(RBVCEX_COPIER_SUBDIR);
+    let copier_clone_dir = copier_dir.join(RBVCEX_COPIER_CLONE_SUBDIR);
+    let copier_scratch_dir = copier_dir.join(RBVCEX_SCRATCH_SUBDIR);
+    let copier_clone = rbvcep_repo::rbvcep_as_str(&copier_clone_dir);
+    rbvcel_log::rbvcel_step("Cloning the base again for the copier's build");
+    zrbvcex_make_dir(&copier_scratch_dir);
+    let code = rbvcer_run::rbvcer_stream("git", &["clone", &clone, &copier_clone], top, &[]);
     if code != 0 {
         crate::rbvcel_fatal!(
-            "sterilization failed in the clone (exit {})",
+            "failed to clone the base for the copier's build (git exited {})",
             code, //
         );
     }
+    zrbvcex_git_capture(
+        &copier_clone,
+        &["remote", "remove", "origin"],
+        top,
+        "sever the copier's clone",
+    );
 
-    // Verbatim: git's default cleanup would drop a brief opening on '#', and
-    // the prepared text is committed exactly as essai checked it.
+    // By parcel. The install goes ahead of the clearing, since it refuses a
+    // target holding any uncommitted change and a cleared base is all change.
+    zrbvcex_install_kits(top, &engine, &clone_dir, &scratch_dir, &kits);
+    zrbvcex_clear_base(&clone_dir, top, &kits);
+    rbvcel_log::rbvcel_step("Removing what the install laid that the perambulation withholds");
+    let gone = zrbvcex_remove_withheld(&clone_dir).unwrap_or_else(|refusal| {
+        crate::rbvcel_fatal!(
+            "{}",
+            refusal, //
+        )
+    });
+    for path in &gone {
+        rbvcel_log::rbvcel_line(&format!(
+            "removed: {}",
+            path, //
+        ));
+    }
+    zrbvcex_lay_paths(top, &head, &beside, &clone_dir, &scratch_dir);
+    zrbvcex_name_and_sterilize(top, &clone_dir, &scratch_dir, name);
+
+    rbvcel_log::rbvcel_step("Building the same candidate by the copier");
+    zrbvcex_clear_base(&copier_clone_dir, top, &[]);
+    zrbvcex_lay_paths(top, &head, &shipped, &copier_clone_dir, &copier_scratch_dir);
+    zrbvcex_name_and_sterilize(top, &copier_clone_dir, &copier_scratch_dir, name);
+
     rbvcel_log::rbvcel_step("Committing the regulus");
     zrbvcex_git_capture(&clone, &["add", "--all"], top, "stage the regulus");
     let staged = zrbvcex_staged_reads(&clone, top);
@@ -889,6 +868,40 @@ pub fn rbvcex_cut(
             refusal, //
         );
     }
+
+    // The two builds, staged, held against each other. On a difference the
+    // copier's clone stays, to be read beside the regulus.
+    zrbvcex_git_capture(
+        &copier_clone,
+        &["add", "--all"],
+        top,
+        "stage the copier's build",
+    );
+    let read = |clone: &str| {
+        zrbvcex_index_reads(clone, top).unwrap_or_else(|refusal| {
+            crate::rbvcel_fatal!(
+                "{}",
+                refusal, //
+            )
+        })
+    };
+    let by_parcel = read(&clone);
+    let by_copier = read(&copier_clone);
+    if let Err(refusal) = zrbvcex_one_tree_verdict(&by_parcel, &by_copier) {
+        crate::rbvcel_fatal!(
+            "{}\nthe copier's build stays to be read: {}",
+            refusal,
+            copier_clone_dir.display(), //
+        );
+    }
+    zrbvcex_remove_dir(&copier_dir);
+    rbvcel_log::rbvcel_line(&format!(
+        "Both builds are one tree: {}",
+        by_parcel.tree, //
+    ));
+
+    // Verbatim: git's default cleanup would drop a brief opening on '#', and
+    // the prepared text is committed exactly as essai checked it.
     let message = text.unwrap_or(RBVCEX_REGULUS_SUBJECT);
     zrbvcex_git_capture(
         &clone,
@@ -985,7 +998,521 @@ pub fn rbvcex_cut(
     clone_dir
 }
 
+// ── The two builds ──────────────────────────────────────────
+
+/// One kit a parcel carries: its directory's name beneath the tools directory,
+/// and the prefix that name opens with.
+#[derive(Clone, PartialEq, Eq, Debug)]
+pub(crate) struct zrbvcex_Kit {
+    pub name: String,
+    pub prefix: String,
+}
+
+/// The kits the parcel carries, derived from the perambulation's own rows: each
+/// kit directory a row ships. A row reaching inside one is no kit, and what it
+/// withholds there is asked of the matcher path by path.
+pub(crate) fn zrbvcex_carried_kits() -> Vec<zrbvcex_Kit> {
+    rbvcem_perambulation::RBVCEM_ROWS
+        .iter()
+        .filter(|(_, disposition)| *disposition == rbvcem_perambulation::rbvcem_Disposition::Ship)
+        .filter_map(|(row, _)| {
+            let name = row.strip_prefix(RBVCEX_KITS_ROUTE)?.strip_suffix('/')?;
+            let prefix = name.strip_suffix(RBVCEX_KIT_CLOSE)?;
+            (!name.contains('/')).then(|| zrbvcex_Kit {
+                name: name.to_string(),
+                prefix: prefix.to_string(),
+            })
+        })
+        .collect()
+}
+
+/// The kits' names, joined as a settings file declares them.
+fn zrbvcex_kit_list(kits: &[zrbvcex_Kit]) -> String {
+    kits.iter()
+        .map(|kit| kit.name.as_str())
+        .collect::<Vec<&str>>()
+        .join(",")
+}
+
+/// Whether a repo-relative path stands inside one of `kits`.
+pub(crate) fn zrbvcex_is_carried(path: &str, kits: &[zrbvcex_Kit]) -> bool {
+    path.strip_prefix(RBVCEX_KITS_ROUTE)
+        .and_then(|rest| rest.split_once('/'))
+        .is_some_and(|(kit, _)| kits.iter().any(|carried| carried.name == kit))
+}
+
+/// The parcel engine's standing, judged: a binary at its residence, or a refusal
+/// naming the door that builds it.
+pub(crate) fn zrbvcex_engine_verdict(engine: &Path) -> Result<(), String> {
+    if engine.is_file() {
+        return Ok(());
+    }
+    Err(format!(
+        "no parcel engine stands at {} — the {} is built by parcel, and the cut never builds the engine; build it, then cut again: {}",
+        engine.display(),
+        rbvgeb_breviary::RBVGEB_REGULUS_BASE,
+        RBVCEX_ENGINE_HEEL, //
+    ))
+}
+
+/// Form a parcel of `kits` from the commit the maintainer tree stands at and
+/// install it into the still-clean clone through the parcel's own bootstrap. The
+/// settings file standing for the target is composed here, its project root the
+/// clone. Both the parcel and that file are deleted before either act is judged,
+/// so neither outlives the cut whatever its verdict. Fatal on a failed act.
+fn zrbvcex_install_kits(
+    top: &Path,
+    engine: &Path,
+    clone_dir: &Path,
+    scratch_dir: &Path,
+    kits: &[zrbvcex_Kit],
+) {
+    // An empty base carries no tools directory, and the engine resolves it.
+    zrbvcex_make_dir(&clone_dir.join(RBVCEX_KITS_ROUTE));
+    let kit_list = zrbvcex_kit_list(kits);
+    let clone = rbvcep_repo::rbvcep_as_str(clone_dir);
+    let settings_path = scratch_dir.join(RBVCEX_PARCEL_SETTINGS);
+    let mut settings = String::new();
+    for (key, value) in [
+        ("BURC_ENDONYM", rbvgeb_breviary::RBVGEB_REGULUS_BASE),
+        ("BURC_MANAGED_KITS", kit_list.as_str()),
+        ("BURC_TOOLS_DIR", RBVCEX_KITS_ROUTE),
+        ("BURC_PROJECT_ROOT", clone.as_str()),
+    ] {
+        settings.push_str(&format!(
+            "{}={}\n",
+            key,
+            value, //
+        ));
+    }
+    std::fs::write(&settings_path, settings).unwrap_or_else(|e| {
+        crate::rbvcel_fatal!(
+            "failed to write the parcel's settings file {}: {}",
+            settings_path.display(),
+            e, //
+        )
+    });
+
+    let forge = rbvcep_repo::rbvcep_as_str(&top.join(RBVCEX_BURC_PATH));
+    let settings_file = rbvcep_repo::rbvcep_as_str(&settings_path);
+    let parcel_dir = scratch_dir.join(RBVCEX_PARCEL_SUBDIR);
+    zrbvcex_make_dir(&parcel_dir);
+    let parcel = rbvcep_repo::rbvcep_as_str(&parcel_dir);
+    let named: Vec<String> = kits
+        .iter()
+        .map(|kit| {
+            format!(
+                "{}={}",
+                kit.name,
+                kit.prefix, //
+            )
+        })
+        .collect();
+    let mut args: Vec<&str> = vec![
+        RBVCEX_ENGINE_FORM,
+        "--forge",
+        &forge,
+        "--burc",
+        &settings_file,
+        "--into",
+        &parcel, //
+    ];
+    for kit in &named {
+        args.extend(["--kit", kit.as_str()]);
+    }
+    args.extend(["--slash", RBVCEX_WEAR_SLASH, "--hooks", RBVCEX_WEAR_HOOK]);
+
+    rbvcel_log::rbvcel_step(&format!(
+        "Forming a parcel of {}",
+        kit_list, //
+    ));
+    let formed = rbvcer_run::rbvcer_stream(engine, &args, top, &[]);
+    let installed = (formed == 0).then(|| {
+        rbvcel_log::rbvcel_step("Installing the parcel into the clone");
+        let bootstrap = rbvcep_repo::rbvcep_as_str(&parcel_dir.join(RBVCEX_PARCEL_INSTALL));
+        rbvcer_run::rbvcer_stream("bash", &[&bootstrap, &settings_file], top, &[])
+    });
+    zrbvcex_remove_dir(&parcel_dir);
+    std::fs::remove_file(&settings_path).unwrap_or_else(|e| {
+        crate::rbvcel_fatal!(
+            "failed to delete the parcel's settings file {}: {}",
+            settings_path.display(),
+            e, //
+        )
+    });
+    match installed {
+        Some(0) => {}
+        Some(code) => crate::rbvcel_fatal!(
+            "the parcel would not install into {} (exit {})",
+            clone_dir.display(),
+            code, //
+        ),
+        None => crate::rbvcel_fatal!(
+            "the parcel engine would not form a parcel of {} (exit {})",
+            kit_list,
+            formed, //
+        ),
+    }
+}
+
+/// Remove from a clone's working tree every file the perambulation withholds,
+/// and every directory left holding nothing. What an install lays that never
+/// ships leaves here, ahead of any staging: a withheld file inside a carried kit,
+/// the install's own record, and the empty command directory it makes. The
+/// matcher is asked of each file, so no second list of withheld paths stands.
+/// Returns the files removed, or a refusal naming a file no row judges.
+pub(crate) fn zrbvcex_remove_withheld(clone_dir: &Path) -> Result<Vec<String>, String> {
+    let mut gone = Vec::new();
+    zrbvcex_remove_beneath(clone_dir, "", &mut gone)?;
+    gone.sort();
+    Ok(gone)
+}
+
+/// One directory of that removal, `rel` its repo-relative path with a trailing
+/// slash, or empty at the root. Answers whether it now holds nothing.
+fn zrbvcex_remove_beneath(dir: &Path, rel: &str, gone: &mut Vec<String>) -> Result<bool, String> {
+    let fault = |path: &Path, e: std::io::Error| {
+        format!(
+            "failed to clear withheld files at {}: {}",
+            path.display(),
+            e, //
+        )
+    };
+    let mut holds_nothing = true;
+    for entry in std::fs::read_dir(dir).map_err(|e| fault(dir, e))? {
+        let entry = entry.map_err(|e| fault(dir, e))?;
+        let path = entry.path();
+        let name = entry.file_name();
+        let name = name.to_str().ok_or_else(|| {
+            format!(
+                "a file laid in the clone has no UTF-8 name: {}",
+                path.display(), //
+            )
+        })?;
+        if rel.is_empty() && name == RBVCEX_GIT_SUBDIR {
+            holds_nothing = false;
+            continue;
+        }
+        let here = format!(
+            "{}{}",
+            rel,
+            name, //
+        );
+        if entry.file_type().map_err(|e| fault(&path, e))?.is_dir() {
+            let beneath = format!(
+                "{}/",
+                here, //
+            );
+            if zrbvcex_remove_beneath(&path, &beneath, gone)? {
+                std::fs::remove_dir(&path).map_err(|e| fault(&path, e))?;
+            } else {
+                holds_nothing = false;
+            }
+            continue;
+        }
+        match rbvcem_perambulation::rbvcem_judge(&here) {
+            Some((rbvcem_perambulation::rbvcem_Disposition::Ship, _)) => holds_nothing = false,
+            Some((rbvcem_perambulation::rbvcem_Disposition::Withhold, _)) => {
+                std::fs::remove_file(&path).map_err(|e| fault(&path, e))?;
+                gone.push(here);
+            }
+            None => {
+                return Err(format!(
+                    "the install laid a path the perambulation has not judged: {}",
+                    here, //
+                ));
+            }
+        }
+    }
+    Ok(holds_nothing)
+}
+
+/// Clear the base's files from a clone, sparing the kits an install has already
+/// laid there: the install replaced each of those directories whole.
+///
+/// Removed rather than overwritten. A path the previous olympiad shipped
+/// and this one withholds must LEAVE the tree; materializing on top of the
+/// base would let it persist forever, unnoticed, because nothing would
+/// ever name it again.
+fn zrbvcex_clear_base(clone_dir: &Path, top: &Path, spared: &[zrbvcex_Kit]) {
+    rbvcel_log::rbvcel_step("Clearing the base tree");
+    let clone = rbvcep_repo::rbvcep_as_str(clone_dir);
+    let base_files = rbvcer_run::rbvcer_capture("git", &["-C", &clone, "ls-files"], top);
+    if base_files.code != 0 {
+        crate::rbvcel_fatal!(
+            "git ls-files failed in the clone:\n{}",
+            base_files.stderr.trim(), //
+        );
+    }
+    for file in base_files.stdout.lines() {
+        let file = file.trim();
+        if file.is_empty() || zrbvcex_is_carried(file, spared) {
+            continue;
+        }
+        let path = clone_dir.join(file);
+        match std::fs::remove_file(&path) {
+            Ok(_) => {}
+            Err(e) if e.kind() == std::io::ErrorKind::NotFound => {}
+            Err(e) => crate::rbvcel_fatal!(
+                "failed to clear {}: {}",
+                path.display(),
+                e, //
+            ),
+        }
+    }
+}
+
+/// Lay `paths` in a clone from the committed bytes of `head`. Fatal on failure.
+fn zrbvcex_lay_paths(
+    top: &Path,
+    head: &str,
+    paths: &[String],
+    clone_dir: &Path,
+    scratch_dir: &Path,
+) {
+    // git archive, not a per-path copy: it reads the committed bytes of the
+    // named commit and preserves the mode bits. A shipped tree of several
+    // hundred scripts that arrived without their executable bit would be a
+    // regulus that cannot run. The pathspec is handed as arguments — git
+    // archive takes no pathspec file, and a shell relay would split any path
+    // that carried a space.
+    rbvcel_log::rbvcel_step(&format!(
+        "Materializing the shipped paths from {}",
+        head, //
+    ));
+    let clone = rbvcep_repo::rbvcep_as_str(clone_dir);
+    let archive_path = scratch_dir.join("shipped.tar");
+    let archive = rbvcep_repo::rbvcep_as_str(&archive_path);
+    let mut archive_args: Vec<&str> = vec!["archive", "--format=tar", "-o", &archive, head, "--"];
+    for path in paths {
+        archive_args.push(path.as_str());
+    }
+    let got = rbvcer_run::rbvcer_capture("git", &archive_args, top);
+    if got.code != 0 {
+        crate::rbvcel_fatal!(
+            "failed to archive the shipped paths from {}:\n{}",
+            head,
+            got.stderr.trim(), //
+        );
+    }
+    let got = rbvcer_run::rbvcer_capture("tar", &["-x", "-f", &archive, "-C", &clone], top);
+    if got.code != 0 {
+        crate::rbvcel_fatal!(
+            "failed to materialize the shipped paths into the clone:\n{}",
+            got.stderr.trim(), //
+        );
+    }
+}
+
+/// Write the public name into a clone's kit, then run that clone's own sterilize
+/// over it, its scratch directory the temp root. Fatal on failure.
+fn zrbvcex_name_and_sterilize(top: &Path, clone_dir: &Path, scratch_dir: &Path, name: &str) {
+    rbvcel_log::rbvcel_step(&format!(
+        "Writing the {} public name {} into the kit",
+        rbvgeb_breviary::RBVGEB_OLYMPIAD_POSSESSIVE,
+        name, //
+    ));
+    zrbvcex_write_name(clone_dir, name);
+
+    // The clone runs ITS OWN copy — a process cannot regenerate from
+    // lustrated values unless its modules are the lustrated modules (see
+    // rblm_sterilize.sh). Its dispatch values are provided explicitly: the
+    // hierophant's stream() scrubs the inherited BURD_ state, and the script
+    // needs exactly five values —
+    // a temp root (this build's scratch), the clone's own BUK utility modules, the
+    // RELATIVE tabtarget dir it regenerates the context from, the regulus's
+    // config regime, and the moorings directory that regime stands in. They cross as a dispatch file, the kit refusing a dispatch name
+    // that arrives exported; the subprocess is handed the pointer naming that
+    // file and the kit directory, the two hand-offs a coordinator takes.
+    rbvcel_log::rbvcel_step("Lustrating and regenerating in the clone");
+    let sterilize = clone_dir.join(RBVCEX_STERILIZE_PATH);
+    if !sterilize.is_file() {
+        crate::rbvcel_fatal!(
+            "the materialized regulus carries no sterilize script — the perambulation must ship {}",
+            RBVCEX_STERILIZE_PATH, //
+        );
+    }
+    let sterilize = rbvcep_repo::rbvcep_as_str(&sterilize);
+    let scratch = rbvcep_repo::rbvcep_as_str(scratch_dir);
+    let utilities_dir = rbvcep_repo::rbvcep_as_str(&clone_dir.join(RBVCEX_BUK_SUBDIR));
+    let burc = rbvcep_repo::rbvcep_as_str(&clone_dir.join(RBVCEX_BURC_PATH));
+    let moorings = std::path::Path::new(RBVCEX_BURC_PATH)
+        .parent()
+        .and_then(|p| p.to_str())
+        .unwrap_or_else(|| {
+            crate::rbvcel_fatal!(
+                "the config regime path names no directory: {}",
+                RBVCEX_BURC_PATH, //
+            )
+        });
+    let burd_path = scratch_dir.join(RBVCEX_BURD_FILE);
+    let mut burd = String::new();
+    for (name, value) in [
+        ("BURD_TEMP_DIR", scratch.as_str()),
+        ("BURD_BUK_DIR", utilities_dir.as_str()),
+        ("BURD_TABTARGET_DIR", RBVCCD_TT_SUBDIR),
+        ("BURD_REGIME_FILE", burc.as_str()),
+        ("BURD_MOORINGS_DIR", moorings),
+    ] {
+        if value.contains(['"', '\\', '$', '`', '\n']) {
+            crate::rbvcel_fatal!(
+                "the sterilize dispatch value {} cannot stand on a dispatch file line: {}",
+                name,
+                value, //
+            );
+        }
+        burd.push_str(&format!(
+            "{}=\"{}\"\n",
+            name,
+            value, //
+        ));
+    }
+    std::fs::write(&burd_path, burd).unwrap_or_else(|e| {
+        crate::rbvcel_fatal!(
+            "failed to write the sterilize dispatch file {}: {}",
+            burd_path.display(),
+            e, //
+        )
+    });
+    let burd_file = rbvcep_repo::rbvcep_as_str(&burd_path);
+    let code = rbvcer_run::rbvcer_stream(
+        "bash",
+        &[&sterilize],
+        top,
+        &[
+            ("BURD_BURD_FILE", &burd_file),
+            ("BURD_BUK_DIR", &utilities_dir),
+        ],
+    );
+    if code != 0 {
+        crate::rbvcel_fatal!(
+            "sterilization failed in the clone (exit {})",
+            code, //
+        );
+    }
+}
+
+/// A clone's index as staged: the tree it writes, and each path's mode and blob.
+#[derive(Clone, PartialEq, Eq, Debug)]
+pub(crate) struct zrbvcex_Index {
+    pub tree: String,
+    pub paths: BTreeMap<String, (String, String)>,
+}
+
+/// Read a clone's staged index, or say which git read failed.
+pub(crate) fn zrbvcex_index_reads(clone: &str, cwd: &Path) -> Result<zrbvcex_Index, String> {
+    let read = |args: &[&str]| {
+        let mut full = vec!["-C", clone];
+        full.extend_from_slice(args);
+        let got = rbvcer_run::rbvcer_capture("git", &full, cwd);
+        match got.code {
+            0 => Ok(got.stdout),
+            code => Err(format!(
+                "failed to read the staged tree of {} (git {} exited {}):\n{}",
+                clone,
+                args[0],
+                code,
+                got.stderr.trim(), //
+            )),
+        }
+    };
+    let tree = read(&["write-tree"])?.trim().to_string();
+    let mut paths = BTreeMap::new();
+    // Each entry is "<mode> <blob> <stage>", a tab, then the path.
+    for entry in read(&["ls-files", "--stage", "-z"])?.split_terminator('\0') {
+        let fields = entry.split_once('\t').and_then(|(held, path)| {
+            let mut held = held.split(' ');
+            Some((path, held.next()?, held.next()?))
+        });
+        let (path, mode, blob) = fields.ok_or_else(|| {
+            format!(
+                "cannot read a staged entry of {}: {}",
+                clone,
+                entry, //
+            )
+        })?;
+        paths.insert(path.to_string(), (mode.to_string(), blob.to_string()));
+    }
+    Ok(zrbvcex_Index { tree, paths })
+}
+
+/// The two builds held against each other, pure: one git tree passes, and
+/// anything else refuses naming each path that differs and how.
+pub(crate) fn zrbvcex_one_tree_verdict(
+    by_parcel: &zrbvcex_Index,
+    by_copier: &zrbvcex_Index,
+) -> Result<(), String> {
+    if by_parcel.tree == by_copier.tree {
+        return Ok(());
+    }
+    let every: BTreeSet<&String> = by_parcel
+        .paths
+        .keys()
+        .chain(by_copier.paths.keys())
+        .collect();
+    let differing: Vec<String> = every
+        .into_iter()
+        .filter_map(|path| {
+            let how = match (by_parcel.paths.get(path), by_copier.paths.get(path)) {
+                (Some(_), None) => "stands in the parcel's build alone".to_string(),
+                (None, Some(_)) => "stands in the copier's build alone".to_string(),
+                (Some((mode, blob)), Some((other_mode, other_blob))) => {
+                    let mut how = Vec::new();
+                    if blob != other_blob {
+                        how.push("differs in content".to_string());
+                    }
+                    if mode != other_mode {
+                        how.push(format!(
+                            "differs in mode, {} by parcel and {} by the copier",
+                            mode,
+                            other_mode, //
+                        ));
+                    }
+                    how.join("; ")
+                }
+                (None, None) => String::new(),
+            };
+            (!how.is_empty()).then(|| {
+                format!(
+                    "{}: {}",
+                    path,
+                    how, //
+                )
+            })
+        })
+        .collect();
+    Err(format!(
+        "the two builds are not one tree (by parcel {}, by the copier {}): {} path(s) differ\n{}",
+        by_parcel.tree,
+        by_copier.tree,
+        differing.len(),
+        differing.join("\n"), //
+    ))
+}
+
 // ── Helpers ─────────────────────────────────────────────────
+
+/// Make a directory and every one above it. Fatal on failure.
+fn zrbvcex_make_dir(dir: &Path) {
+    std::fs::create_dir_all(dir).unwrap_or_else(|e| {
+        crate::rbvcel_fatal!(
+            "failed to create {}: {}",
+            dir.display(),
+            e, //
+        )
+    });
+}
+
+/// Delete a directory the cut itself made, whole. Fatal on failure.
+fn zrbvcex_remove_dir(dir: &Path) {
+    std::fs::remove_dir_all(dir).unwrap_or_else(|e| {
+        crate::rbvcel_fatal!(
+            "failed to delete {}: {}",
+            dir.display(),
+            e, //
+        )
+    });
+}
 
 /// The live tracked set, from git, never from a list. The perambulation is
 /// judged against what the repository actually carries at this commit; any
