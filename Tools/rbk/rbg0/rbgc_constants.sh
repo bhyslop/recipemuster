@@ -58,8 +58,8 @@ zrbgc_kindle() {
 
   # Basic Configuration
   readonly RBGC_ADMIN_ROLE="rbw-admin"
-  readonly RBGC_PAYOR_ROLE="rbw-payor"
-  readonly RBGC_PAYOR_APP_NAME="Recipe ${RBCG_BOTTLE_BASE_LETTRINE} Payor"
+  readonly RBGC_PAYOR_ROLE="rbw-${RBCG_PAYOR_BASE}"
+  readonly RBGC_PAYOR_APP_NAME="Recipe ${RBCG_BOTTLE_BASE_LETTRINE} ${RBCG_PAYOR_BASE_LETTRINE}"
 
   # Timeouts
   readonly RBGC_MAX_CONSISTENCY_SEC=90
@@ -322,13 +322,13 @@ zrbgc_kindle() {
   # recognizes the manor's pool by it among the org's others in its list-and-match drift
   # guard; the manor's teardown (rbgp_manor_raze) deletes only a pool carrying it. The
   # value never changes: every standing Recipe Bottle pool carries it.
-  readonly RBGC_WORKFORCE_POOL_MARKER="Recipe ${RBCG_BOTTLE_BASE_LETTRINE} manor federation pool"
+  readonly RBGC_WORKFORCE_POOL_MARKER="Recipe ${RBCG_BOTTLE_BASE_LETTRINE} ${RBCG_MANOR_BASE} federation pool"
 
   # DisplayName anchor used across depot-creation sites (depot project,
   # Mason SA, Governor SA). Search backend filters CRM v3 projects:search
   # by displayName starting with this anchor. Distinct, unmistakable string
   # ensures no collision with non-depot projects in the operator's account.
-  readonly RBGC_DEPOT_DISPLAY_PREFIX="RBGC-DEPOT"
+  readonly RBGC_DEPOT_DISPLAY_PREFIX="RBGC-${RBCG_DEPOT_BASE_VERSAL}"
 
   # Artifact Registry (GAR) Composition
   readonly RBGC_GAR_HOST_SUFFIX="-docker.pkg.dev"
@@ -390,6 +390,9 @@ zrbgc_sentinel() {
 # rbz. The theurge uses the deadline to observe withdrawal of admission.
 rbgc_emit_consts() {
   zrbgc_sentinel
+
+  buc_doc_brief "Emit the propagation budget to stdout as Rust i32 constants"
+  buc_doc_shown || return 0
 
   printf '%s\n' "// RBGC propagation budget (rbgc_constants.sh; profile locked)" \
     || buc_die_now "rbgc_emit_consts: failed to write the header"

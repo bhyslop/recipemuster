@@ -80,9 +80,9 @@ zrbgft_sentinel() {
 # at transit time (rbuh_urlencode_capture), matching the rbgb_ object idiom.
 zrbgft_muniment_name_capture() {
   zrbgft_sentinel
-  local -r z_depot="${1}"
-  local -r z_mantle="${2}"
-  local -r z_subject="${3}"
+  local -r z_depot="${1:-}"
+  local -r z_mantle="${2:-}"
+  local -r z_subject="${3:-}"
   test -n "${z_depot}"    || return 1
   test -n "${z_mantle}"   || return 1
   test -n "${z_subject}"  || return 1
@@ -111,13 +111,21 @@ rbgft_engross() {
   local -r z_mantle="${4:-}"
   local -r z_subject="${5:-}"
 
+  buc_doc_brief "Write the muniment for one subject and ${RBCG_MANTLE_BASE} into the ${RBCG_DEPOT_POSSESSIVE} polity slice, one already present being success"
+  buc_doc_param "token"               "OAuth bearer token"
+  buc_doc_param "bucket"              "Bucket holding the ${RBCG_TERRIER_BASE}"
+  buc_doc_param "depot_project_id"    "Project id of the ${RBCG_DEPOT_BASE} whose polity is meant"
+  buc_doc_param "${RBCG_MANTLE_BASE}" "The ${RBCG_MANTLE_BASE} the subject holds"
+  buc_doc_param "subject"             "Principal subject"
+  buc_doc_shown || return 0
+
   test -n "${zSECRET_token}"    || buc_die_now "Token required"
   test -n "${z_bucket}"   || buc_die_now "Bucket required"
-  test -n "${z_depot}"    || buc_die_now "Depot project id required"
-  test -n "${z_mantle}"   || buc_die_now "Mantle required"
+  test -n "${z_depot}"    || buc_die_now "${RBCG_DEPOT_BASE_LETTRINE} project id required"
+  test -n "${z_mantle}"   || buc_die_now "${RBCG_MANTLE_BASE_LETTRINE} required"
   test -n "${z_subject}"  || buc_die_now "Principal subject required"
 
-  buc_step "Engross muniment (${z_mantle}) for ${z_subject}"
+  buc_step "${RBCG_ENGROSS_BASE_LETTRINE} muniment (${z_mantle}) for ${z_subject}"
 
   buc_log_args 'Build the authoritative muniment body — the key is only the index'
   jq -n --arg subject "${z_subject}" --arg mantle "${z_mantle}" \
@@ -135,15 +143,15 @@ rbgft_engross() {
   rbuh_json "POST" "${z_url}" "${zSECRET_token}" "${ZRBGFT_INFIX_ENGROSS}" "${ZRBGFT_MUNIMENT_BODY}"
 
   local z_code
-  z_code=$(rbuh_code_capture "${ZRBGFT_INFIX_ENGROSS}") || buc_die_now "Bad engross HTTP code"
+  z_code=$(rbuh_code_capture "${ZRBGFT_INFIX_ENGROSS}") || buc_die_now "Bad ${RBCG_ENGROSS_BASE} HTTP code"
   case "${z_code}" in
-    200|201) buc_success "Muniment engrossed (${z_mantle}, ${z_subject})" ;;
+    200|201) buc_success "Muniment ${RBCG_ENGROSS_PAST} (${z_mantle}, ${z_subject})" ;;
     412)     buc_info    "Muniment already present, idempotent (${z_mantle}, ${z_subject})" ;;
-    *)       local z_err
-             local z_err_status=0
+    *)       local z_err_status=0
+             local z_err
              z_err=$(rbuh_json_field_capture "${ZRBGFT_INFIX_ENGROSS}" '.error.message') || z_err_status=$?
              test "${z_err_status}" -eq 0 || z_err="HTTP ${z_code}"
-             buc_reject "${RBCG_ENGROSS_DENTIL}" "Failed to engross muniment (HTTP ${z_code}): ${z_err}" ;;
+             buc_reject "${RBCG_ENGROSS_DENTIL}" "Failed to ${RBCG_ENGROSS_BASE} muniment (HTTP ${z_code}): ${z_err}" ;;
   esac
 }
 
@@ -160,13 +168,21 @@ rbgft_expunge() {
   local -r z_mantle="${4:-}"
   local -r z_subject="${5:-}"
 
+  buc_doc_brief "Withdraw the muniment for one subject and ${RBCG_MANTLE_BASE}, one already absent being success"
+  buc_doc_param "token"               "OAuth bearer token"
+  buc_doc_param "bucket"              "Bucket holding the ${RBCG_TERRIER_BASE}"
+  buc_doc_param "depot_project_id"    "Project id of the ${RBCG_DEPOT_BASE} whose polity is meant"
+  buc_doc_param "${RBCG_MANTLE_BASE}" "The ${RBCG_MANTLE_BASE} the subject holds"
+  buc_doc_param "subject"             "Principal subject"
+  buc_doc_shown || return 0
+
   test -n "${zSECRET_token}"    || buc_die_now "Token required"
   test -n "${z_bucket}"   || buc_die_now "Bucket required"
-  test -n "${z_depot}"    || buc_die_now "Depot project id required"
-  test -n "${z_mantle}"   || buc_die_now "Mantle required"
+  test -n "${z_depot}"    || buc_die_now "${RBCG_DEPOT_BASE_LETTRINE} project id required"
+  test -n "${z_mantle}"   || buc_die_now "${RBCG_MANTLE_BASE_LETTRINE} required"
   test -n "${z_subject}"  || buc_die_now "Principal subject required"
 
-  buc_step "Expunge muniment (${z_mantle}) for ${z_subject}"
+  buc_step "${RBCG_EXPUNGE_BASE_LETTRINE} muniment (${z_mantle}) for ${z_subject}"
 
   local z_objname
   z_objname=$(zrbgft_muniment_name_capture "${z_depot}" "${z_mantle}" "${z_subject}") \
@@ -178,15 +194,15 @@ rbgft_expunge() {
   rbuh_json "DELETE" "${z_url}" "${zSECRET_token}" "${ZRBGFT_INFIX_EXPUNGE}"
 
   local z_code
-  z_code=$(rbuh_code_capture "${ZRBGFT_INFIX_EXPUNGE}") || buc_die_now "Bad expunge HTTP code"
+  z_code=$(rbuh_code_capture "${ZRBGFT_INFIX_EXPUNGE}") || buc_die_now "Bad ${RBCG_EXPUNGE_BASE} HTTP code"
   case "${z_code}" in
-    204) buc_success "Muniment expunged (${z_mantle}, ${z_subject})" ;;
+    204) buc_success "Muniment ${RBCG_EXPUNGE_PAST} (${z_mantle}, ${z_subject})" ;;
     404) buc_info    "Muniment already absent, idempotent (${z_mantle}, ${z_subject})" ;;
-    *)   local z_err
-         local z_err_status=0
+    *)   local z_err_status=0
+         local z_err
          z_err=$(rbuh_json_field_capture "${ZRBGFT_INFIX_EXPUNGE}" '.error.message') || z_err_status=$?
          test "${z_err_status}" -eq 0 || z_err="HTTP ${z_code}"
-         buc_reject "${RBCG_EXPUNGE_DENTIL}" "Failed to expunge muniment (HTTP ${z_code}): ${z_err}" ;;
+         buc_reject "${RBCG_EXPUNGE_DENTIL}" "Failed to ${RBCG_EXPUNGE_BASE} muniment (HTTP ${z_code}): ${z_err}" ;;
   esac
 }
 
@@ -203,13 +219,17 @@ rbgft_expunge() {
 zrbgft_list_fetch_emit() {
   zrbgft_sentinel
 
-  local -r zSECRET_token="${1}"
-  local -r z_bucket="${2}"
-  local -r z_prefix="${3}"   # may be empty — manor-wide read of the whole terrier
-  local -r z_list_infix="${4}"
-  local -r z_get_infix="${5}"
+  local -r zSECRET_token="${1:-}"
+  local -r z_bucket="${2:-}"
+  local -r z_prefix="${3:-}"   # may be empty — manor-wide read of the whole terrier
+  local -r z_list_infix="${4:-}"
+  local -r z_get_infix="${5:-}"
   local -r z_out="${6:-}"
-  test -n "${z_out}" || buc_die_now "Muniment output file required"
+  test -n "${zSECRET_token}" || buc_die_now "Token required"
+  test -n "${z_bucket}"      || buc_die_now "Bucket required"
+  test -n "${z_list_infix}"  || buc_die_now "List infix required"
+  test -n "${z_get_infix}"   || buc_die_now "Fetch infix required"
+  test -n "${z_out}"         || buc_die_now "Muniment output file required"
   : > "${z_out}" || buc_die_now "Failed to open muniment output: ${z_out}"
 
   local z_prefix_param=""
@@ -222,6 +242,9 @@ zrbgft_list_fetch_emit() {
   buc_log_args 'Page through the muniment listing, fetching each body'
   local z_page_token=""
   local z_page=0
+  local z_list_infix_page=""
+  local z_list_file=""
+  local z_get_file=""
   while :; do
     z_page=$((z_page + 1))
     local z_query="${z_prefix_param}"
@@ -234,21 +257,21 @@ zrbgft_list_fetch_emit() {
     local z_url="${RBGC_API_BASE_GCS}/b/${z_bucket}/o"
     test -z "${z_query}" || z_url="${z_url}?${z_query}"
 
-    local z_list_infix_page="${z_list_infix}${z_page}"
+    z_list_infix_page="${z_list_infix}${z_page}"
     rbuh_json "GET" "${z_url}" "${zSECRET_token}" "${z_list_infix_page}"
 
     local z_list_code
     z_list_code=$(rbuh_code_capture "${z_list_infix_page}") || buc_die_now "Bad muniment list HTTP code"
     case "${z_list_code}" in
       200) : ;;
-      *)   local z_list_err
-           local z_list_err_status=0
+      *)   local z_list_err_status=0
+           local z_list_err
            z_list_err=$(rbuh_json_field_capture "${z_list_infix_page}" '.error.message') || z_list_err_status=$?
            test "${z_list_err_status}" -eq 0 || z_list_err="HTTP ${z_list_code}"
-           buc_reject "${RBCG_PERUSE_DENTIL}" "Terrier read: failed to list muniments (HTTP ${z_list_code}): ${z_list_err}" ;;
+           buc_reject "${RBCG_PERUSE_DENTIL}" "${RBCG_TERRIER_BASE_LETTRINE} read: failed to list muniments (HTTP ${z_list_code}): ${z_list_err}" ;;
     esac
 
-    local z_list_file="${ZRBUH_PREFIX}${z_list_infix_page}${ZRBUH_POSTFIX_JSON}"
+    z_list_file="${ZRBUH_PREFIX}${z_list_infix_page}${ZRBUH_POSTFIX_JSON}"
     local z_names
     z_names=$(jq -r '.items[]?.name // empty' "${z_list_file}") || buc_die_now "Failed to read muniment listing"
 
@@ -272,14 +295,14 @@ zrbgft_list_fetch_emit() {
       case "${z_get_code}" in
         200) : ;;
         404) buc_info "Muniment ${z_name} vanished between list and fetch — skipped"; continue ;;
-        *)   local z_get_err
-             local z_get_err_status=0
+        *)   local z_get_err_status=0
+             local z_get_err
              z_get_err=$(rbuh_json_field_capture "${z_get_infix}" '.error.message') || z_get_err_status=$?
              test "${z_get_err_status}" -eq 0 || z_get_err="HTTP ${z_get_code}"
              buc_reject "${RBCG_PERUSE_DENTIL}" "Terrier read: failed to fetch muniment ${z_name} (HTTP ${z_get_code}): ${z_get_err}" ;;
       esac
 
-      local z_get_file="${ZRBUH_PREFIX}${z_get_infix}${ZRBUH_POSTFIX_JSON}"
+      z_get_file="${ZRBUH_PREFIX}${z_get_infix}${ZRBUH_POSTFIX_JSON}"
       jq -r --arg depot "${z_name%%/*}" '[$depot, .rbgft_mantle, .rbgft_subject] | @tsv' "${z_get_file}" >> "${z_out}" \
         || buc_reject "${RBCG_PERUSE_DENTIL}" "Terrier read: muniment ${z_name} missing rbgft_ fields"
     done
@@ -302,6 +325,13 @@ rbgft_peruse() {
   local -r z_depot="${3:-}"
   local -r z_out="${4:-}"
 
+  buc_doc_brief "Read the muniments of one polity, writing one tab-separated line for each to the output file"
+  buc_doc_param "token"            "OAuth bearer token"
+  buc_doc_param "bucket"           "Bucket holding the ${RBCG_TERRIER_BASE}"
+  buc_doc_param "depot_project_id" "Project id of the ${RBCG_DEPOT_BASE} whose polity is meant"
+  buc_doc_param "out_file"         "File that takes the muniment lines"
+  buc_doc_shown || return 0
+
   test -n "${zSECRET_token}"  || buc_die_now "Token required"
   test -n "${z_bucket}" || buc_die_now "Bucket required"
   test -n "${z_depot}"  || buc_die_now "Depot project id required"
@@ -323,6 +353,12 @@ rbgft_peruse_manor() {
   local -r zSECRET_token="${1:-}"
   local -r z_bucket="${2:-}"
   local -r z_out="${3:-}"
+
+  buc_doc_brief "Read every muniment in the ${RBCG_TERRIER_BASE} across all polities, writing one tab-separated line for each to the output file"
+  buc_doc_param "token"    "OAuth bearer token"
+  buc_doc_param "bucket"   "Bucket holding the ${RBCG_TERRIER_BASE}"
+  buc_doc_param "out_file" "File that takes the muniment lines"
+  buc_doc_shown || return 0
 
   test -n "${zSECRET_token}"  || buc_die_now "Token required"
   test -n "${z_bucket}" || buc_die_now "Bucket required"
@@ -352,6 +388,12 @@ rbgft_escheat_survey() {
   local -r zSECRET_token="${1:-}"
   local -r z_bucket="${2:-}"
   local -r z_out="${3:-}"
+
+  buc_doc_brief "List every object in the ${RBCG_TERRIER_BASE} bucket and judge each sound or stray, writing one tab-separated line for each to the output file"
+  buc_doc_param "token"    "OAuth bearer token"
+  buc_doc_param "bucket"   "Bucket holding the ${RBCG_TERRIER_BASE}"
+  buc_doc_param "out_file" "File that takes the verdict lines"
+  buc_doc_shown || return 0
 
   test -n "${zSECRET_token}"  || buc_die_now "Token required"
   test -n "${z_bucket}" || buc_die_now "Bucket required"
@@ -500,6 +542,12 @@ rbgft_escheat_expunge_raw() {
   local -r z_bucket="${2:-}"
   local -r z_name="${3:-}"
 
+  buc_doc_brief "Delete one bucket object by its listed name, unconditioned, one already absent being success"
+  buc_doc_param "token"       "OAuth bearer token"
+  buc_doc_param "bucket"      "Bucket holding the ${RBCG_TERRIER_BASE}"
+  buc_doc_param "object_name" "Object name as the bucket lists it"
+  buc_doc_shown || return 0
+
   test -n "${zSECRET_token}"  || buc_die_now "Token required"
   test -n "${z_bucket}" || buc_die_now "Bucket required"
   test -n "${z_name}"   || buc_die_now "Object name required"
@@ -517,8 +565,8 @@ rbgft_escheat_expunge_raw() {
   case "${z_code}" in
     204) buc_info "Escheated ${z_name}" ;;
     404) buc_info "Object ${z_name} already absent (benign vanish)" ;;
-    *)   local z_err
-         local z_err_status=0
+    *)   local z_err_status=0
+         local z_err
          z_err=$(rbuh_json_field_capture "${ZRBGFT_INFIX_ESCHEAT_EXPUNGE}" '.error.message') || z_err_status=$?
          test "${z_err_status}" -eq 0 || z_err="HTTP ${z_code}"
          buc_reject "${RBCG_MANOR_ESCHEAT_DENTIL}" "Failed to escheat object ${z_name} (HTTP ${z_code}): ${z_err}" ;;

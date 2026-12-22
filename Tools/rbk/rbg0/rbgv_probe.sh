@@ -25,6 +25,10 @@ set -euo pipefail
 test -z "${ZRBGV_SOURCED:-}" || buc_die_now "Module rbgv multiply sourced - check sourcing hierarchy"
 ZRBGV_SOURCED=1
 
+# The surface forms of the governed words this module speaks. The sourced file
+# carries its own inclusion guard, so a sibling sourcing it costs nothing.
+source "${BASH_SOURCE[0]%/*}/../rbc0/rbcg_breviary.sh" || buc_die_now "Failed to source rbcg_breviary.sh"
+
 ######################################################################
 # Internal Functions (zrbgv_*)
 
@@ -81,12 +85,19 @@ zrbgv_ms_to_sleep_capture() {
 zrbgv_http_get_with_5xx_retry() {
   zrbgv_sentinel
 
-  local -r z_label="${1}"
-  local -r z_url="${2}"
-  local -r zSECRET_token="${3}"
-  local -r z_resp_file="${4}"
-  local -r z_code_file="${5}"
-  local -r z_stderr_file="${6}"
+  local -r z_label="${1:-}"
+  local -r z_url="${2:-}"
+  local -r zSECRET_token="${3:-}"
+  local -r z_resp_file="${4:-}"
+  local -r z_code_file="${5:-}"
+  local -r z_stderr_file="${6:-}"
+
+  test -n "${z_label}"       || buc_die_now "HTTP GET: label required"
+  test -n "${z_url}"         || buc_die_now "HTTP GET: url required"
+  test -n "${zSECRET_token}" || buc_die_now "HTTP GET: token required"
+  test -n "${z_resp_file}"   || buc_die_now "HTTP GET: response file required"
+  test -n "${z_code_file}"   || buc_die_now "HTTP GET: code file required"
+  test -n "${z_stderr_file}" || buc_die_now "HTTP GET: stderr file required"
 
   local z_attempt=1
   local z_delay="${ZRBGV_HTTP_RETRY_INITIAL_DELAY_SEC}"
@@ -138,17 +149,17 @@ zrbgv_http_get_with_5xx_retry() {
 zrbgv_mantle_ar_call_capture() {
   zrbgv_sentinel
 
-  local -r zSECRET_token="${1}"
-  test -n "${zSECRET_token}" || { buc_log_args "zrbgv_mantle_ar_call_capture: mantle token required"; return 1; }
+  local -r zSECRET_token="${1:-}"
+  test -n "${zSECRET_token}" || { buc_log_args "zrbgv_mantle_ar_call_capture: ${RBCG_MANTLE_BASE} token required"; return 1; }
 
   test -n "${RBDC_DEPOT_PROJECT_ID:-}" || { buc_log_args "RBDC_DEPOT_PROJECT_ID is not set"; return 1; }
   test -n "${RBRD_GCP_REGION:-}"       || { buc_log_args "RBRD_GCP_REGION is not set"; return 1; }
 
   local -r z_url="${RBGC_API_ROOT_ARTIFACTREGISTRY}${RBGC_ARTIFACTREGISTRY_V1}/projects/${RBDC_DEPOT_PROJECT_ID}/locations/${RBRD_GCP_REGION}${RBGC_PATH_REPOSITORIES}"
 
-  buc_log_args "Mantle AR repositories.list against ${RBDC_DEPOT_PROJECT_ID}/${RBRD_GCP_REGION}"
+  buc_log_args "${RBCG_MANTLE_BASE_LETTRINE} AR repositories.list against ${RBDC_DEPOT_PROJECT_ID}/${RBRD_GCP_REGION}"
   zrbgv_http_get_with_5xx_retry        \
-    "Mantle AR repositories.list"      \
+    "${RBCG_MANTLE_BASE_LETTRINE} AR repositories.list"      \
     "${z_url}"                         \
     "${zSECRET_token}"                       \
     "${ZRBGV_AR_RESP_FILE}"            \
@@ -158,8 +169,8 @@ zrbgv_mantle_ar_call_capture() {
   local z_code_status=0
   local z_code
   z_code=$(<"${ZRBGV_AR_CODE_FILE}") || z_code_status=$?
-  test "${z_code_status}" -eq 0 || { buc_log_args "Failed to read mantle AR HTTP code file"; return 1; }
-  test -n "${z_code}"                || { buc_log_args "Empty HTTP code from mantle AR curl"; return 1; }
+  test "${z_code_status}" -eq 0 || { buc_log_args "Failed to read ${RBCG_MANTLE_BASE} AR HTTP code file"; return 1; }
+  test -n "${z_code}"                || { buc_log_args "Empty HTTP code from ${RBCG_MANTLE_BASE} AR curl"; return 1; }
 
   printf '%s\n' "${z_code}"
 }
@@ -170,22 +181,24 @@ zrbgv_mantle_ar_call_capture() {
 zrbgv_payor_crm_probe_once() {
   zrbgv_sentinel
 
-  local z_iteration="${1}"
+  local -r z_iteration="${1:-}"
 
-  buc_log_args "Payor OAuth probe iteration ${z_iteration}"
+  test -n "${z_iteration}" || buc_die_now "Iteration number required"
 
-  buc_log_args "Authenticate via Payor OAuth refresh token flow"
+  buc_log_args "${RBCG_PAYOR_BASE_LETTRINE} OAuth probe iteration ${z_iteration}"
+
+  buc_log_args "Authenticate via ${RBCG_PAYOR_BASE_LETTRINE} OAuth refresh token flow"
   local zSECRET_token
   zSECRET_token=$(rbgp_authenticate_capture) || rbgp_authenticate_die "${zSECRET_token}"
-  test -n "${zSECRET_token}" || buc_die_now "Empty Payor OAuth access token (iteration ${z_iteration})"
+  test -n "${zSECRET_token}" || buc_die_now "Empty ${RBCG_PAYOR_BASE_LETTRINE} OAuth access token (iteration ${z_iteration})"
 
   buc_log_args "Build CRM projects.get URL"
   test -n "${RBRP_PAYOR_PROJECT_ID:-}" || buc_die_now "RBRP_PAYOR_PROJECT_ID is not set"
 
   local -r z_crm_url="${RBGC_API_ROOT_CRM}${RBGC_CRM_V1}/projects/${RBRP_PAYOR_PROJECT_ID}"
-  local -r z_crm_label="Payor OAuth probe iteration ${z_iteration}"
+  local -r z_crm_label="${RBCG_PAYOR_BASE_LETTRINE} OAuth probe iteration ${z_iteration}"
 
-  buc_log_args "Call CRM projects.get on payor project (with transient-5xx retry)"
+  buc_log_args "Call CRM projects.get on ${RBCG_PAYOR_BASE} project (with transient-5xx retry)"
   zrbgv_http_get_with_5xx_retry \
     "${z_crm_label}"            \
     "${z_crm_url}"              \
@@ -198,14 +211,14 @@ zrbgv_payor_crm_probe_once() {
   z_code=$(<"${ZRBGV_CRM_CODE_FILE}") || buc_die_now "Failed to read CRM HTTP code file"
   test -n "${z_code}"                 || buc_die_now "Empty HTTP code from CRM curl"
 
-  buc_log_args "CRM projects.get HTTP ${z_code} for Payor iteration ${z_iteration}"
+  buc_log_args "CRM projects.get HTTP ${z_code} for ${RBCG_PAYOR_BASE_LETTRINE} iteration ${z_iteration}"
 
   case "${z_code}" in
     200)
-      buc_step "Payor OAuth probe iteration ${z_iteration}: OK (HTTP ${z_code})"
+      buc_step "${RBCG_PAYOR_BASE_LETTRINE} OAuth probe iteration ${z_iteration}: OK (HTTP ${z_code})"
       ;;
     401|403)
-      buc_die_now "Payor OAuth probe iteration ${z_iteration}: access denied (HTTP ${z_code})"
+      buc_die_now "${RBCG_PAYOR_BASE_LETTRINE} OAuth probe iteration ${z_iteration}: access denied (HTTP ${z_code})"
       ;;
     *)
       local z_err=""
@@ -216,7 +229,7 @@ zrbgv_payor_crm_probe_once() {
       else
         z_err="Non-JSON response (HTTP ${z_code})"
       fi
-      buc_die_now "Payor OAuth probe iteration ${z_iteration}: unexpected HTTP ${z_code}: ${z_err}"
+      buc_die_now "${RBCG_PAYOR_BASE_LETTRINE} OAuth probe iteration ${z_iteration}: unexpected HTTP ${z_code}: ${z_err}"
       ;;
   esac
 }
@@ -233,10 +246,10 @@ zrbgv_payor_crm_probe_once() {
 rbgv_payor_oauth_probe() {
   zrbgv_sentinel
 
-  local z_count="${1:-}"
-  local z_delay_ms="${2:-}"
+  local -r z_count="${1:-}"
+  local -r z_delay_ms="${2:-}"
 
-  buc_doc_brief "Probe Payor OAuth access against Cloud Resource Manager (CRM) projects.get"
+  buc_doc_brief "Probe ${RBCG_PAYOR_BASE_LETTRINE} OAuth access against Cloud Resource Manager (CRM) projects.get"
   buc_doc_param "count"    "Number of iterations"
   buc_doc_param "delay_ms" "Milliseconds to sleep between iterations"
   buc_doc_shown || return 0
@@ -244,11 +257,11 @@ rbgv_payor_oauth_probe() {
   test -n "${z_count}"    || buc_die_now "count parameter required"
   test -n "${z_delay_ms}" || buc_die_now "delay_ms parameter required"
 
-  buc_step "Payor OAuth access probe: count=${z_count} delay_ms=${z_delay_ms}"
+  buc_step "${RBCG_PAYOR_BASE_LETTRINE} OAuth access probe: count=${z_count} delay_ms=${z_delay_ms}"
 
   local z_iter=1
   while test "${z_iter}" -le "${z_count}"; do
-    buc_step "Payor OAuth probe iteration ${z_iter}/${z_count}"
+    buc_step "${RBCG_PAYOR_BASE_LETTRINE} OAuth probe iteration ${z_iter}/${z_count}"
 
     zrbgv_payor_crm_probe_once "${z_iter}"
 
@@ -262,7 +275,7 @@ rbgv_payor_oauth_probe() {
     z_iter=$(( z_iter + 1 ))
   done
 
-  buc_step "Payor OAuth access probe complete: iterations=${z_count}"
+  buc_step "${RBCG_PAYOR_BASE_LETTRINE} OAuth access probe complete: iterations=${z_count}"
 }
 
 # eof

@@ -39,6 +39,10 @@ set -euo pipefail
 test -z "${ZRBGG_SOURCED:-}" || buc_die_now "Module rbgg multiply sourced - check sourcing hierarchy"
 ZRBGG_SOURCED=1
 
+# The surface forms of the governed words this module speaks. The sourced file
+# carries its own inclusion guard, so a sibling sourcing it costs nothing.
+source "${BASH_SOURCE[0]%/*}/../rbc0/rbcg_breviary.sh" || buc_die_now "Failed to source rbcg_breviary.sh"
+
 ######################################################################
 # Internal Functions (zrbgg_*)
 
@@ -72,24 +76,24 @@ zrbgg_sentinel() {
 
 rbgg_destroy_project() {
   zrbgg_sentinel
-  buc_doc_brief "DEPRECATED: Use rbgp_project_delete instead - moved to Payor module for billing/destructive ops"
+  buc_doc_brief "DEPRECATED: Use rbgp_project_delete instead - moved to ${RBCG_PAYOR_BASE_LETTRINE} module for billing/destructive ops"
   buc_doc_shown || return 0
 
   buc_warn "========================================================================"
   buc_warn "DEPRECATION NOTICE: rbgg_destroy_project is deprecated"
   buc_warn "========================================================================"
   buc_warn ""
-  buc_warn "Project deletion has been moved to the Payor module which handles"
+  buc_warn "Project deletion has been moved to the ${RBCG_PAYOR_BASE_LETTRINE} module which handles"
   buc_warn "all billing and destructive lifecycle operations."
   buc_warn ""
   buc_warn "Use instead:"
   buc_warn "  rbgp_project_delete - Full project deletion with proper safeguards"
   buc_warn ""
-  buc_warn "The Payor module provides additional features like lien management,"
+  buc_warn "The ${RBCG_PAYOR_BASE_LETTRINE} module provides additional features like lien management,"
   buc_warn "billing detachment, and project restoration capabilities."
   buc_warn "========================================================================"
 
-  buc_die_now "Function moved to Payor module - use rbgp_project_delete"
+  buc_die_now "Function moved to ${RBCG_PAYOR_BASE_LETTRINE} module - use rbgp_project_delete"
 
   if test "${DEBUG_ONLY:-0}" != "1"; then
     buc_die_now "This dangerous operation requires DEBUG_ONLY=1 environment variable"
@@ -202,8 +206,8 @@ rbgg_restore_project() {
       buc_die_now "Restoration completed but project state is unexpected: ${z_lifecycle_state}"
     fi
   else
-    local z_error_msg
     local z_error_msg_status=0
+    local z_error_msg
     z_error_msg=$(rbuh_json_field_capture "${ZRBGG_INFIX_PROJECT_RESTORE}" '.error.message // "Unknown error"') || z_error_msg_status=$?
     test "${z_error_msg_status}" -eq 0 || z_error_msg="Failed to parse error"
     buc_die_now "Project restoration failed: ${z_error_msg}"

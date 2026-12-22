@@ -55,7 +55,7 @@ rbob_validate() {
   echo "Bottle:        ${ZRBOB_BOTTLE}" || buc_die_now "Failed to write configuration line"
   echo "Network:       ${ZRBOB_NETWORK}" || buc_die_now "Failed to write configuration line"
   echo "Compose base:  ${ZRBOB_COMPOSE_BASE}" || buc_die_now "Failed to write configuration line"
-  local z_fragment_presence
+  local z_fragment_presence=""
   if test -f "${ZRBOB_COMPOSE_FRAGMENT}"; then
     z_fragment_presence='exists'
   else
@@ -93,6 +93,9 @@ rbob_scry() {
   rboo_observe "$@"
 }
 
+# Answers whether the Crucible a Nameplate names stands Charged, judged by
+# whether its compose project holds running containers: it succeeds when one does
+# and fails quietly when none does, so a script can branch on it.
 rbob_charged() {
   zrbob_sentinel
 
@@ -110,9 +113,9 @@ zrbob_furnish() {
   buc_doc_env_row "BUZ_FOLIO             " "Nameplate moniker (e.g., tadmor)"
   buc_doc_env_done || return 0
 
-  local z_command="${1:-}"
+  local -r z_command="${1:-}"
 
-  local z_rbk_kit_dir="${BASH_SOURCE[0]%/*/*}"
+  local -r z_rbk_kit_dir="${BASH_SOURCE[0]%/*/*}"
   source "${z_rbk_kit_dir}/rbr0/rbrn_regime.sh" || buc_die_now "Failed to source rbrn_regime.sh"
   source "${z_rbk_kit_dir}/rbc0/rbcc_constants.sh" || buc_die_now "Failed to source rbcc_constants.sh"
   source "${z_rbk_kit_dir}/rbr0/rbrr_regime.sh" || buc_die_now "Failed to source rbrr_regime.sh"
@@ -143,7 +146,7 @@ zrbob_furnish() {
 
   zrbcc_kindle
 
-  local z_folio="${BUZ_FOLIO:-}"
+  local -r z_folio="${BUZ_FOLIO:-}"
   if test -z "${z_folio}"; then
     zrbrn_kindle
     local z_monikers
@@ -157,7 +160,7 @@ zrbob_furnish() {
     done
     buc_die_now "Nameplate moniker required (pass as argument)"
   fi
-  local z_nameplate_file="${RBCC_moorings_dir}/${RBCC_nameplate_sprue}${z_folio}/${RBCC_rbrn_file}"
+  local -r z_nameplate_file="${RBCC_moorings_dir}/${RBCC_nameplate_sprue}${z_folio}/${RBCC_rbrn_file}"
   test -f "${z_nameplate_file}" || buc_die_now "Nameplate not found: ${z_nameplate_file}"
   source "${z_nameplate_file}" || buc_die_now "Failed to source nameplate: ${z_nameplate_file}"
   zrbrn_kindle
