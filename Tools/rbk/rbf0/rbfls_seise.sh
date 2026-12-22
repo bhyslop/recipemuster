@@ -39,8 +39,8 @@ rbfls_seise() {
 
   local -r z_express="${BUZ_FOLIO:-}"
 
-  buc_doc_brief "Seise the repo's substrate reliquary — resolve a reliquary Lode touchmark (express-or-chain), then rewrite RBRR_SUBSTRATE_RELIQUARY in rbrr.env for the vessel-less substrate captures (underpin, immure)"
-  buc_doc_param "touchmark" "Reliquary Lode touchmark (e.g., r260327172456); optional — absent, falls back to the reliquary touchmark a conclave chained forward"
+  buc_doc_brief "${RBCG_DIRECTOR_SEISE_BASE_LETTRINE} the repo's substrate reliquary — resolve a reliquary Lode touchmark (express-or-chain), then rewrite RBRR_SUBSTRATE_RELIQUARY in rbrr.env for the vessel-less substrate captures (${RBCG_LODE_UNDERPIN_BASE}, ${RBCG_LODE_IMMURE_BASE})"
+  buc_doc_param "touchmark" "Reliquary Lode touchmark (e.g., r260327172456); optional — absent, falls back to the reliquary touchmark a ${RBCG_LODE_CONCLAVE_BASE} chained forward"
   buc_doc_shown || return 0
 
   # Relay-then-read (RBr_3e7): forward the chain baton before any read or failure point.
@@ -53,7 +53,7 @@ rbfls_seise() {
   local z_touchmark_status=0
   z_touchmark=$(buf_elect_fact_capture "${z_express}" "${RBF_FACT_LODE_TOUCHMARK}") || z_touchmark_status=$?
   test "${z_touchmark_status}" -eq 0 \
-    || buc_reject "${RBCG_CHAIN_DENTIL}" "No reliquary touchmark — pass one (param1) or run a reliquary conclave immediately before seise"
+    || buc_reject "${RBCG_CHAIN_DENTIL}" "No reliquary touchmark — pass one (param1) or run a reliquary ${RBCG_LODE_CONCLAVE_BASE} immediately before ${RBCG_DIRECTOR_SEISE_BASE}"
   local z_source="chain"
   test -z "${z_express}" || z_source="express"
 
@@ -68,9 +68,9 @@ rbfls_seise() {
   test "${z_kind_status}" -eq 0 \
     || buc_reject "${RBCG_CHAIN_DENTIL}" "Touchmark '${z_touchmark}' has no recognizable Lode kind prefix"
   test "${z_kind}" = "${RBGC_LODE_KIND_RELIQUARY}" \
-    || buc_reject "${RBCG_CHAIN_DENTIL}" "Touchmark '${z_touchmark}' is kind '${z_kind}', not a reliquary — seise elects the substrate-capture tool cohort, which only a reliquary conclave carries"
+    || buc_reject "${RBCG_CHAIN_DENTIL}" "Touchmark '${z_touchmark}' is kind '${z_kind}', not a reliquary — ${RBCG_DIRECTOR_SEISE_BASE} elects the substrate-capture tool cohort, which only a reliquary ${RBCG_LODE_CONCLAVE_BASE} carries"
 
-  buc_step "Seising substrate reliquary ${z_touchmark} into ${RBCC_rbrr_file} (source ${z_source})"
+  buc_step "${RBCG_DIRECTOR_SEISE_PROGRESSIVE_LETTRINE} substrate reliquary ${z_touchmark} into ${RBCC_rbrr_file} (source ${z_source})"
 
   # Replace-or-append the RBRR_SUBSTRATE_RELIQUARY line in rbrr.env.
   test -f "${RBCC_rbrr_file}" || buc_die_now "Repo regime file not found: ${RBCC_rbrr_file}"
@@ -94,8 +94,8 @@ rbfls_seise() {
 
   # Loud on success: the elected touchmark and its source named prominently, so a
   # wrong election shows at the moment of action rather than only in the git diff.
-  buc_success "Seised substrate reliquary: RBRR_SUBSTRATE_RELIQUARY=${z_touchmark} (source: ${z_source})"
-  buc_info "Commit the rbrr.env change with your usual git workflow, then run a substrate capture (underpin, immure) FROM this committed election."
+  buc_success "${RBCG_DIRECTOR_SEISE_PAST_LETTRINE} substrate reliquary: RBRR_SUBSTRATE_RELIQUARY=${z_touchmark} (source: ${z_source})"
+  buc_info "Commit the rbrr.env change with your usual git workflow, then run a substrate capture (${RBCG_LODE_UNDERPIN_BASE}, ${RBCG_LODE_IMMURE_BASE}) FROM this committed election."
 }
 
 # eof
