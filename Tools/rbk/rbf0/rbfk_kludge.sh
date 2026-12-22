@@ -91,16 +91,16 @@ zrbfk_image_present_predicate() {
 rbfk_kludge() {
   zrbfk_sentinel
 
-  buc_doc_brief "${RBCG_ARK_KLUDGE_BASE_LETTRINE} a vessel image locally for development (no Cloud Build, no GAR push)"
-  buc_doc_param "vessel" "Vessel sigil or path to vessel directory"
+  buc_doc_brief "${RBCG_ARK_KLUDGE_BASE_LETTRINE} a ${RBCG_VESSEL_BASE} image locally for development (no Cloud Build, no GAR push)"
+  buc_doc_param "${RBCG_VESSEL_BASE}" "${RBCG_VESSEL_BASE_LETTRINE} sigil or path to ${RBCG_VESSEL_BASE} directory"
   buc_doc_shown || return 0
 
   rbfk_kludge_build
 
   local z_hallmark=""
   z_hallmark=$(<"${BURD_OUTPUT_DIR}/${RBF_FACT_HALLMARK}") \
-    || buc_die_now "Failed to read hallmark from ${RBCG_ARK_KLUDGE_BASE} output"
-  test -n "${z_hallmark}" || buc_die_now "Empty hallmark from ${RBCG_ARK_KLUDGE_BASE} output"
+    || buc_die_now "Failed to read ${RBCG_HALLMARK_BASE} from ${RBCG_ARK_KLUDGE_BASE} output"
+  test -n "${z_hallmark}" || buc_die_now "Empty ${RBCG_HALLMARK_BASE} from ${RBCG_ARK_KLUDGE_BASE} output"
 
   # Beckon the consumers of the local hallmark this kludge just wrote
   rbfb_kludge_hallmark "${z_hallmark}"
@@ -114,7 +114,7 @@ rbfk_kludge() {
 rbfk_kludge_build() {
   zrbfk_sentinel
 
-  buc_doc_brief "Build the vessel BUZ_FOLIO names into a local image and write its hallmark facts"
+  buc_doc_brief "Build the ${RBCG_VESSEL_BASE} BUZ_FOLIO names into a local image and write its ${RBCG_HALLMARK_BASE} facts"
   buc_doc_shown || return 0
 
   # Dirty-tree guard — kludge images must correspond to a committed state
@@ -124,18 +124,18 @@ rbfk_kludge_build() {
   rbfcv_resolve_vessel "${BUZ_FOLIO:-}"
   local z_vessel_dir
   z_vessel_dir=$(<"${ZRBFC0_VESSEL_RESOLVED_DIR_FILE}") || buc_die_now "Failed to read: ${ZRBFC0_VESSEL_RESOLVED_DIR_FILE}"
-  test -n "${z_vessel_dir}" || buc_die_now "Empty resolved vessel path"
+  test -n "${z_vessel_dir}" || buc_die_now "Empty resolved ${RBCG_VESSEL_BASE} path"
 
   # Load vessel configuration
   rbfcv_load_vessel "${z_vessel_dir}"
 
   # Validate conjure mode (annex and graft don't have local Dockerfiles)
   test "${RBRV_VESSEL_MODE}" = "rbnve_conjure" \
-    || buc_die_now "${RBCG_ARK_KLUDGE_BASE_LETTRINE} only supports ${RBCG_ARK_CONJURE_BASE} vessels (got: ${RBRV_VESSEL_MODE})"
+    || buc_die_now "${RBCG_ARK_KLUDGE_BASE_LETTRINE} only supports ${RBCG_ARK_CONJURE_BASE} ${RBCG_VESSEL_PLURAL} (got: ${RBRV_VESSEL_MODE})"
   test -n "${RBRV_CONJURE_DOCKERFILE:-}" \
-    || buc_die_now "Vessel '${RBRV_SIGIL}' has no RBRV_CONJURE_DOCKERFILE"
+    || buc_die_now "${RBCG_VESSEL_BASE_LETTRINE} '${RBRV_SIGIL}' has no RBRV_CONJURE_DOCKERFILE"
   test -n "${RBRV_CONJURE_BLDCONTEXT:-}" \
-    || buc_die_now "Vessel '${RBRV_SIGIL}' has no RBRV_CONJURE_BLDCONTEXT"
+    || buc_die_now "${RBCG_VESSEL_BASE_LETTRINE} '${RBRV_SIGIL}' has no RBRV_CONJURE_BLDCONTEXT"
   test -f "${RBRV_CONJURE_DOCKERFILE}" \
     || buc_die_now "Dockerfile not found: ${RBRV_CONJURE_DOCKERFILE}"
   test -d "${RBRV_CONJURE_BLDCONTEXT}" \
@@ -188,13 +188,13 @@ rbfk_kludge_build() {
   done
 
   if (( ${#z_vessel_bases[@]} )); then
-    buc_warn "${RBRV_SIGIL} has no local build: its base is another vessel's image"
+    buc_warn "${RBRV_SIGIL} has no local build: its base is another ${RBCG_VESSEL_POSSESSIVE} image"
     for z_base in "${z_vessel_bases[@]}"; do
-      buc_bare "  ${z_base} names a vessel directory under ${RBRR_VESSEL_DIR}"
+      buc_bare "  ${z_base} names a ${RBCG_VESSEL_BASE} directory under ${RBRR_VESSEL_DIR}"
     done
-    buc_bare "  A vessel built from another vessel's image is ${RBCG_ARK_ORDAIN_PAST} in the cloud alone:"
+    buc_bare "  A ${RBCG_VESSEL_BASE} built from another ${RBCG_VESSEL_POSSESSIVE} image is ${RBCG_ARK_ORDAIN_PAST} in the cloud alone:"
     buc_tabtarget "${RBZ_ORDAIN_HALLMARK}" "${z_vessel_dir}"
-    buc_die_now "No local build for ${RBRV_SIGIL}, whose base is another vessel's image"
+    buc_die_now "No local build for ${RBRV_SIGIL}, whose base is another ${RBCG_VESSEL_POSSESSIVE} image"
   fi
 
   for z_index in "${!z_slots[@]}"; do
@@ -222,7 +222,7 @@ rbfk_kludge_build() {
   # stand as a path segment in an image reference where only lowercase is legal.
   # The dirty-tree gate above makes the sha name the built tree exactly.
   git rev-parse --short HEAD > "${ZRBFK_HEAD_SHA_FILE}" \
-    || buc_die_now "Failed to read short HEAD sha for ${RBCG_ARK_KLUDGE_BASE} hallmark"
+    || buc_die_now "Failed to read short HEAD sha for ${RBCG_ARK_KLUDGE_BASE} ${RBCG_HALLMARK_BASE}"
   local z_short_sha
   z_short_sha=$(<"${ZRBFK_HEAD_SHA_FILE}") || buc_die_now "Failed to read: ${ZRBFK_HEAD_SHA_FILE}"
   test -n "${z_short_sha}" || buc_die_now "Empty short HEAD sha from ${ZRBFK_HEAD_SHA_FILE}"
@@ -236,7 +236,7 @@ rbfk_kludge_build() {
   local -r z_vouch_ref="${RBGC_KLUDGE_REGISTRY_ROOT}/${RBGL_HALLMARKS_ROOT}/${z_hallmark}/${RBGC_ARK_BASENAME_VOUCH}:${z_hallmark}"
 
   buc_step "${RBCG_ARK_KLUDGE_BASE_LETTRINE} build: ${RBRV_SIGIL}"
-  buc_info "Hallmark: ${z_hallmark}"
+  buc_info "${RBCG_HALLMARK_BASE_LETTRINE}: ${z_hallmark}"
   buc_info "Image tag: ${z_image_ref}"
 
   # Build locally (host platform only — no multi-arch for dev builds).
@@ -274,7 +274,7 @@ rbfk_kludge_build() {
 
   buc_success "${RBCG_ARK_KLUDGE_BASE_LETTRINE} build complete: ${RBRV_SIGIL}"
   buc_bare ""
-  buc_bare "  Hallmark: ${z_hallmark}"
+  buc_bare "  ${RBCG_HALLMARK_BASE_LETTRINE}: ${z_hallmark}"
   buc_bare "  Image:        ${z_image_ref}"
   buc_bare "  ${RBCG_ARK_VOUCH_BASE_LETTRINE}:        ${z_vouch_ref}"
 }
