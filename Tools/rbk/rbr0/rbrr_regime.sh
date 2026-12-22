@@ -27,6 +27,10 @@ ZRBRR_SOURCED=1
 
 # The surface forms of the governed words this module speaks. The sourced file
 # carries its own inclusion guard, so a sibling sourcing it costs nothing.
+source "${BASH_SOURCE[0]%/*}/../../buk/bub0/bubg_breviary.sh" || buc_die_now "Failed to source bubg_breviary.sh"
+
+# The surface forms of the governed words this module speaks. The sourced file
+# carries its own inclusion guard, so a sibling sourcing it costs nothing.
 source "${BASH_SOURCE[0]%/*}/../rbc0/rbcg_breviary.sh" || buc_die_now "Failed to source rbcg_breviary.sh"
 
 ######################################################################
@@ -45,8 +49,8 @@ zrbrr_kindle() {
   buv_group_enroll "Runtime Prefix"
   buv_string_enroll  RBRR_RUNTIME_PREFIX       2   11  "Prefix prepended to local container and network names — 2 to 11 characters, lowercase, starting with a letter and ending in a hyphen, as rb-"
 
-  buv_group_enroll "Vessel and Local Configuration"
-  buv_string_enroll  RBRR_VESSEL_DIR           1  255  "Vessel definitions directory"
+  buv_group_enroll "${RBCG_VESSEL_BASE_LETTRINE} and Local Configuration"
+  buv_string_enroll  RBRR_VESSEL_DIR           1  255  "${RBCG_VESSEL_BASE_LETTRINE} definitions directory"
   buv_string_enroll  RBRR_BOTTLE_WORKSPACE     1   64  "Container workspace path for ${RBCG_BOTTLE_BASE} working directory"
   buv_ipv4_enroll    RBRR_DNS_SERVER                   "DNS server for containers"
 
@@ -60,11 +64,11 @@ zrbrr_kindle() {
   buv_group_enroll "Public Docs"
   buv_string_enroll  RBRR_PUBLIC_DOCS_URL          0  512  "Optional override of where the handbook's links open: blank for the pages this kit was released with, or the full address of another README.md, such as a fork's, the pages beside it opened from the same place"
 
-  buv_group_enroll "Active Foedus"
-  buv_xname_enroll   RBRR_ACTIVE_FOEDUS            6   64  "Active-foedus selector — the rbef_ subdirectory of the moorings foedera library the manor authenticates against"
+  buv_group_enroll "Active ${RBCG_FOEDUS_BASE_LETTRINE}"
+  buv_xname_enroll   RBRR_ACTIVE_FOEDUS            6   64  "Active-${RBCG_FOEDUS_BASE} selector — the rbef_ subdirectory of the ${BUBG_MOORINGS_BASE} ${RBCG_FOEDUS_PLURAL} library the ${RBCG_MANOR_BASE} authenticates against"
 
   buv_group_enroll "Substrate Reliquary"
-  buv_string_enroll  RBRR_SUBSTRATE_RELIQUARY      0   14  "Reliquary Lode touchmark the vessel-less substrate captures (${RBCG_LODE_UNDERPIN_BASE}, ${RBCG_LODE_IMMURE_BASE}) resolve their build tools from — legal-empty until ${RBCG_DIRECTOR_SEISE_PAST}; a substrate capture against an empty election rejects at use time"
+  buv_string_enroll  RBRR_SUBSTRATE_RELIQUARY      0   14  "Reliquary ${RBCG_LODE_BASE_LETTRINE} touchmark the ${RBCG_VESSEL_BASE}-less substrate captures (${RBCG_LODE_UNDERPIN_BASE}, ${RBCG_LODE_IMMURE_BASE}) resolve their build tools from — legal-empty until ${RBCG_DIRECTOR_SEISE_PAST}; a substrate capture against an empty election rejects at use time"
 
   # Guard against unexpected RBRR_ variables not in enrollment
   buv_scope_sentinel RBRR RBRR_
@@ -103,7 +107,7 @@ zrbrr_enforce() {
     || buc_reject "${BUBG_REGIME_DENTIL}" "Invalid RBRR_RUNTIME_PREFIX format: ${RBRR_RUNTIME_PREFIX} (expected 2 to 11 characters, lowercase, starting with a letter and ending in a hyphen, as rb-)"
 
   [[ "${RBRR_ACTIVE_FOEDUS}" == rbef_* ]] \
-    || buc_reject "${BUBG_REGIME_DENTIL}" "RBRR_ACTIVE_FOEDUS must bear the rbef_ foedus-instance sprue: ${RBRR_ACTIVE_FOEDUS}"
+    || buc_reject "${BUBG_REGIME_DENTIL}" "RBRR_ACTIVE_FOEDUS must bear the rbef_ ${RBCG_FOEDUS_BASE}-instance sprue: ${RBRR_ACTIVE_FOEDUS}"
 
   # Legal-empty until seised: shape-checked only when present (a reliquary
   # touchmark is the kind-letter 'r' followed by 12 stamp digits). An empty
