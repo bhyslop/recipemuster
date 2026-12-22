@@ -98,7 +98,7 @@ rbhodb_director_annex() {
   buh_line "${RBYC_PROVENANCE} attests the build chain. ${RBYC_ANNEX} is the simplest"
   buh_line "${RBYC_ORDAIN} mode: no Dockerfile, no build context, no image build —"
   buh_line "Cloud Build runs gcrane to copy the digest-pinned upstream image into"
-  buh_line "your ${RBYC_DEPOT}, then about/vouch records what was mirrored."
+  buh_line "your ${RBYC_DEPOT}, then about/${RBCG_ARK_VOUCH_BASE} records what was mirrored."
   buh_e
   buh_line "This track ${RBCG_VESSEL_MODE_ANNEX_THIRD_SINGULAR} ${z_lk_vessel} — the PlantUML server image. PlantUML"
   buh_line "renders diagrams, but its Docker Hub source could phone home if run"
@@ -141,45 +141,45 @@ rbhodb_director_annex() {
 
   buh_step_style "Step " " — "
 
-  buh_step1 "Yoke every ${RBYC_VESSEL} to a ${RBYC_RELIQUARY}"
+  buh_step1 "${RBCG_DIRECTOR_YOKE_BASE_LETTRINE} every ${RBYC_VESSEL} to a ${RBYC_RELIQUARY}"
   buh_e
   buh_line "Every ${RBYC_ORDAIN}-path ${RBYC_VESSEL} — ${RBYC_CONJURE}, ${RBYC_ANNEX}, and"
   buh_line "${RBYC_GRAFT} — needs a ${RBYC_RELIQUARY} touchmark in its ${RBYC_RBRV}. ${RBYC_ANNEX}"
   buh_line "uses gcrane from the ${RBYC_RELIQUARY} to copy the upstream image into"
-  buh_line "your ${RBYC_DEPOT}, and the about/vouch pipeline that follows runs on"
+  buh_line "your ${RBYC_DEPOT}, and the about/${RBCG_ARK_VOUCH_BASE} pipeline that follows runs on"
   buh_line "${RBYC_RELIQUARY} tool images regardless of mode."
   buh_e
   buh_line "If the probe at the end of this step shows the touchmark set, every"
   buh_line "${RBYC_VESSEL} is already ${RBCG_DIRECTOR_YOKE_PAST}: skip to the next step."
   buh_e
   buh_line "If you completed ${RBHO0_TRACK_FIRST_BUILD}, your ${RBYC_RELIQUARY} is already"
-  buh_line "conclaved. Otherwise conclave it now — once per ${RBYC_DEPOT}, shared"
+  buh_line "${RBCG_LODE_CONCLAVE_PAST}. Otherwise ${RBCG_LODE_CONCLAVE_BASE} it now — once per ${RBYC_DEPOT}, shared"
   buh_line "across every ${RBYC_VESSEL}:"
   buh_e
   buh_tt "   " "${RBZ_CONCLAVE_RELIQUARY}"
   buh_e
   buym_cmd_yawp "r260324193326"; local -r z_ds_example="${z_buym_yelp}"
-  buh_line "Conclave prints a stamp (e.g., ${z_ds_example}). Yoke wildcard-fans the"
+  buh_line "${RBCG_LODE_CONCLAVE_BASE_LETTRINE} prints a stamp (e.g., ${z_ds_example}). ${RBCG_DIRECTOR_YOKE_BASE_LETTRINE} wildcard-fans the"
   buh_line "stamp into every ${RBYC_VESSEL}'s ${RBYC_RBRV} under \${RBRR_VESSEL_DIR}"
   buh_line "in one pass — there is no per-vessel argument:"
   buh_e
   buh_tt "   " "${RBZ_YOKE_RELIQUARY}" "" " <stamp>"
   buh_e
-  buh_line "Yoke validates the stamp once against GAR, then rewrites RBRV_RELIQUARY"
+  buh_line "${RBCG_DIRECTOR_YOKE_BASE_LETTRINE} validates the stamp once against GAR, then rewrites RBRV_RELIQUARY"
   buh_line "in every ${RBYC_VESSEL}'s ${RBYC_RBRV}. Commit the changes."
   buh_e
   buh_line "${RBCG_DIRECTOR_YOKE_BASE_LETTRINE} comes before the ${RBYC_KLUDGE} of the next step: it rewrites the ${RBYC_SENTRY}"
   buh_line "${RBYC_VESSEL}'s ${RBYC_RBRV}, and ${RBYC_CHARGE} refuses a ${RBYC_KLUDGE} pinned before that"
   buh_line "rewrite as stale."
   buh_e
-  buh_line "Reminder: yoking links the new ${RBYC_RELIQUARY} into the ${RBYC_VESSEL}"
+  buh_line "Reminder: ${RBCG_DIRECTOR_YOKE_PROGRESSIVE} links the new ${RBYC_RELIQUARY} into the ${RBYC_VESSEL}"
   buh_line "${RBYC_REGIME}, but existing ${RBYC_VESSEL} images still embed the old tool"
   buh_line "versions until you rebuild them via ${RBYC_ORDAIN}."
   buh_e
   if test "${z_vessel_yoked}" = "1"; then
     buh_line "${RBYC_PROBE_YES}${z_lk_vessel} ${RBYC_RELIQUARY} touchmark set"
   else
-    buh_line "${RBYC_PROBE_NO}${z_lk_vessel} ${RBYC_RELIQUARY} touchmark not set — yoke above before ${RBYC_ORDAIN}"
+    buh_line "${RBYC_PROBE_NO}${z_lk_vessel} ${RBYC_RELIQUARY} touchmark not set — ${RBCG_DIRECTOR_YOKE_BASE} above before ${RBYC_ORDAIN}"
   fi
   buh_e
 
@@ -235,7 +235,7 @@ rbhodb_director_annex() {
   buh_e
   buh_tt "   " "${RBZ_ORDAIN_HALLMARK}" "" " ${z_vessel}"
   buh_e
-  buh_line "Wall-clock: ~5-10 minutes — gcrane copy plus about/vouch metadata."
+  buh_line "Wall-clock: ~5-10 minutes — gcrane copy plus about/${RBCG_ARK_VOUCH_BASE} metadata."
   buh_line "Faster than ${RBYC_CONJURE} because there is no image build, just a"
   buh_line "digest-addressed copy."
   buh_e
@@ -336,7 +336,7 @@ rbhodb_director_annex() {
   buh_line "   ${RBYC_GRAFT}    locally-built image pushed to GAR; trust this machine"
   buh_e
   buh_line "Read the ${RBYC_VOUCH} verdict with ${RBYC_PLUMB}: a per-platform pass by"
-  buh_line "dsse-envelope / DIGEST_PIN_VERIFIED / GRAFTED tells you which contract"
+  buh_line "dsse-envelope / DIGEST_PIN_VERIFIED / ${RBCG_ARK_GRAFT_PAST_VERSAL} tells you which contract"
   buh_line "holds. A ${RBYC_NAMEPLATE} can mix build roads freely — runtime"
   buh_line "containment is the ${RBYC_SENTRY}'s job, not the build chain's."
   buh_e
