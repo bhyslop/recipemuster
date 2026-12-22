@@ -122,7 +122,7 @@ zrbau_furnish() {
   buc_doc_env_row "BURD_TEMP_DIR         " "Bash Dispatch Utility provided temporary directory, empty at start of command"
   buc_doc_env_done || return 0
 
-  local z_rbk="${BASH_SOURCE[0]%/*/*}"
+  local -r z_rbk="${BASH_SOURCE[0]%/*/*}"
   source "${BURD_BUK_DIR}/buf0/buf_fact.sh" || buc_die_now "Failed to source buf_fact.sh"
   source "${z_rbk}/rbr0/rbrr_regime.sh" || buc_die_now "Failed to source rbrr_regime.sh"
   source "${z_rbk}/rbr0/rbrd_regime.sh" || buc_die_now "Failed to source rbrd_regime.sh"

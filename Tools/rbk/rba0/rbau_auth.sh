@@ -324,7 +324,8 @@ zrbau_idtoken_subject_capture() {
 zrbau_user_code_clipboard() {
   zrbau_sentinel
 
-  local -r z_code="${1:?zrbau_user_code_clipboard: user code required}"
+  local -r z_code="${1:-}"
+  test -n "${z_code}" || buc_die_now "zrbau_user_code_clipboard: user code required"
 
   if buc_clipboard_copy_predicate "${z_code}"; then
     buc_step "    (code copied to your clipboard)"
@@ -506,13 +507,13 @@ zrbau_leg1_programmatic_idtoken_capture() {
     || { buc_log_args "Failed to compose the assertion payload; see ${ZRBAU_FED_JQ_STDERR_FILE}"; return 1; }
 
   # base64url the header and payload (non-secret).
-  local z_h64
   local z_h64_status=0
+  local z_h64
   z_h64=$(zrbau_b64url_capture "${ZRBAU_FED_PROG_HEADER_FILE}" "${ZRBAU_FED_PROG_HEADER_B64_FILE}") || z_h64_status=$?
   test "${z_h64_status}" -eq 0 \
     || { buc_log_args "Failed to base64url the assertion header; see ${ZRBAU_FED_OPENSSL_STDERR_FILE}"; return 1; }
-  local z_p64
   local z_p64_status=0
+  local z_p64
   z_p64=$(zrbau_b64url_capture "${ZRBAU_FED_PROG_PAYLOAD_FILE}" "${ZRBAU_FED_PROG_PAYLOAD_B64_FILE}") || z_p64_status=$?
   test "${z_p64_status}" -eq 0 \
     || { buc_log_args "Failed to base64url the assertion payload; see ${ZRBAU_FED_OPENSSL_STDERR_FILE}"; return 1; }
@@ -525,8 +526,8 @@ zrbau_leg1_programmatic_idtoken_capture() {
   openssl dgst -sha256 -sign "${z_key_file}" -binary "${ZRBAU_FED_PROG_SIGNING_FILE}" \
      > "${ZRBAU_FED_PROG_SIG_RAW_FILE}" 2>"${ZRBAU_FED_OPENSSL_STDERR_FILE}" \
     || { buc_log_args "Assertion signing failed; see ${ZRBAU_FED_OPENSSL_STDERR_FILE}"; return 1; }
-  local z_sig
   local z_sig_status=0
+  local z_sig
   z_sig=$(zrbau_b64url_capture "${ZRBAU_FED_PROG_SIG_RAW_FILE}" "${ZRBAU_FED_PROG_SIG_B64_FILE}") || z_sig_status=$?
   test "${z_sig_status}" -eq 0 \
     || { buc_log_args "Failed to base64url the assertion signature; see ${ZRBAU_FED_OPENSSL_STDERR_FILE}"; return 1; }
@@ -649,8 +650,8 @@ zrbau_sederunt_open() {
   case "${z_now}" in ''|*[!0123456789]*) buc_die_now "Not a decimal number: ${z_now}" ;; esac
   local -r z_expiry_epoch=$(( 10#${z_now} + 10#${z_expires_in} ))
 
-  local z_subject
   local z_subject_status=0
+  local z_subject
   z_subject=$(zrbau_idtoken_subject_capture "${zSECRET_idtoken}") || z_subject_status=$?
   test "${z_subject_status}" -eq 0 || z_subject=""
 
@@ -675,6 +676,10 @@ rbau_avow() {
   zrbau_sentinel
   zrbrf_sentinel
   zrbcc_sentinel
+
+  buc_doc_brief "Ensure a live ${RBCG_SEDERUNT_BASE} with the runway its caller needs"
+  buc_doc_oparm "required_runway" "Seconds of runway that must remain; absent, the standing floor"
+  buc_doc_shown || return 0
 
   local -r z_required_runway="${1:-${ZRBAU_SEDERUNT_RUNWAY_FLOOR_SEC}}"
   [[ "${z_required_runway}" =~ ^[0-9]+$ ]] \
@@ -714,6 +719,9 @@ rbau_novate() {
   zrbau_sentinel
   zrbrf_sentinel
   zrbcc_sentinel
+
+  buc_doc_brief "Open a fresh full-window ${RBCG_SEDERUNT_BASE}, extinguishing any that stands"
+  buc_doc_shown || return 0
 
   # Credless guard — novation is a sederunt acquisition, so the reveille-tier
   # invariant holds here exactly as at the rbau_avow entry.
@@ -770,7 +778,7 @@ rbau_don_capture() {
   # sprued token (rbpa_governor) is THE identity form every caller passes; the
   # underscore it carries never reaches the SA-id — it is consumed here and only
   # the bare rbma-<role> fragment composes the SA email below.
-  local z_mantle_account
+  local z_mantle_account=""
   local z_mantle_word=""
   case "${z_identity}" in
     "${RBCC_mantle_governor}")  z_mantle_account="${RBCC_account_mantle_governor}";  z_mantle_word="${RBCG_GOVERNOR_BASE}"  ;;
