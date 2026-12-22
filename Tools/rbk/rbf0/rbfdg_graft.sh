@@ -36,7 +36,7 @@ source "${BASH_SOURCE[0]%/*}/../rbc0/rbcg_breviary.sh" || buc_die_now "Failed to
 rbfdg_graft() {
   zrbfd0_sentinel
 
-  local z_vessel_dir="${1:-}"
+  local -r z_vessel_dir="${1:-}"
 
   # Documentation block
   buc_doc_brief "${RBCG_ARK_GRAFT_BASE_LETTRINE} a locally-built image into GAR"
@@ -118,10 +118,9 @@ rbfdg_graft() {
   # Generate push timestamp (T2) for hallmark
   local -r z_push_ts_file="${ZRBFD0_GRAFT_PREFIX}push_ts.txt"
   date -u +'%y%m%d%H%M%S' > "${z_push_ts_file}" || buc_die_now "Failed to generate push timestamp"
-  local z_push_ts
   local z_push_ts_raw
   z_push_ts_raw=$(<"${z_push_ts_file}") || buc_die_now "Failed to read: ${z_push_ts_file}"
-  z_push_ts="r${z_push_ts_raw}"
+  local -r z_push_ts="r${z_push_ts_raw}"
   test -n "${z_push_ts}" || buc_die_now "Empty push timestamp from ${z_push_ts_file}"
   local -r z_hallmark="${z_graft_ts}-${z_push_ts}"
   local -r z_image_ref="${z_gar_base}/${RBGL_HALLMARKS_ROOT}/${z_hallmark}/${RBGC_ARK_BASENAME_IMAGE}:${z_hallmark}"
