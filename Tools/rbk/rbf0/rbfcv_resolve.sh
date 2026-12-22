@@ -47,7 +47,7 @@ rbfcv_require_vessel_sigil() {
   fi
 
   local z_sigils=""
-  z_sigils=$(rbrv_list_flint_capture "${RBRR_VESSEL_DIR}") || buc_die_now "No vessels found"
+  z_sigils=$(rbrv_list_flint_capture "${RBRR_VESSEL_DIR}") || buc_die_now "No ${RBCG_VESSEL_PLURAL} found"
   local z_sigil_roll=()
   read -r -a z_sigil_roll <<< "${z_sigils}" || buc_die_now "Failed to split the vessel listing"
   buc_step "Available vessels:"
