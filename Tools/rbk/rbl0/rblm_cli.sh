@@ -27,6 +27,10 @@ source "${BURD_BUK_DIR}/buy0/buym_yelp.sh" || exit 1
 
 # Command: zero - Zero regime to blank template for release
 
+# Returns this tree's regimes to their blank template, the starting state the
+# release qualification ladder expects. It takes the intended tree's directory
+# name and refuses, before asking for any confirmation, wherever that is not the
+# tree it runs in; it leaves the Payor Role identity standing.
 rblm_zero() {
   buc_doc_brief "Zero regime to blank template for release qualification"
   buc_doc_param "tree" "Basename of the repository root this call intends to blank"
@@ -372,6 +376,10 @@ zrblm_zero_require_found() {
 ######################################################################
 # Command: feign - Invent a false station so the candidate can validate
 
+# Writes visibly false stand-ins over the site fields a lustrated tree left
+# blank, on the probe branch only, so the candidate can validate and run its own
+# tests from a consumer's seat. Every value is invented, never borrowed from a
+# live station.
 rblm_feign() {
   buc_doc_brief "Feign a station on the probe branch - write shape-valid stand-ins over the lustrated site fields"
   buc_doc_shown || return 0
@@ -547,7 +555,7 @@ rblm_voorloper_leftovers() {
 # Furnish and Main
 
 zrblm_furnish() {
-  local z_command="${1:-}"
+  local -r z_command="${1:-}"
 
   buc_doc_env_row "BURD_BUK_DIR          " "BUK module directory (dispatch-provided)"
   buc_doc_env_row "BURD_TOOLS_DIR        " "Project tools root directory (dispatch-provided)"
@@ -558,7 +566,7 @@ zrblm_furnish() {
   # precedent).
   buc_doc_env_done || return 0
 
-  local z_rbk_kit_dir="${BASH_SOURCE[0]%/*/*}"
+  local -r z_rbk_kit_dir="${BASH_SOURCE[0]%/*/*}"
   source "${z_rbk_kit_dir}/rbc0/rbcc_constants.sh"      || buc_die_now "Failed to source rbcc_constants.sh"
   source "${z_rbk_kit_dir}/rbl0/rblm_proscription.sh"       || buc_die_now "Failed to source rblm_proscription.sh"
 
