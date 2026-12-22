@@ -11,11 +11,12 @@
 // ignored build directory, every git call the hurdle makes scrubbed as the
 // essai hurdles' own are.
 
-use std::os::unix::fs::PermissionsExt;
 use std::path::{
     Path,
     PathBuf, //
 };
+
+use brp::brprs_scrivener::brprs_program_write;
 
 use crate::rbvcem_perambulation::{
     rbvcem_Disposition,
@@ -226,10 +227,11 @@ fn rbvtex_an_unjudged_laid_path_refuses() {
 /// base, after `change` has had its way with the working tree.
 fn zrbvtex_build(tag: &str, change: impl Fn(&Path)) -> (PathBuf, zrbvcex_Index) {
     let (root, repo, global) = zrbvtce_staged_scratch(tag);
-    for name in ["content.txt", "mode.sh", "presence with a space.txt"] {
+    for name in ["content.txt", "presence with a space.txt"] {
         zrbvtex_plant(&repo, name, name);
     }
-    zrbvtex_arm(&repo.join("mode.sh"), 0o755);
+    brprs_program_write(&repo.join("mode.sh"), ZRBVTEX_MODE_BODY.as_bytes())
+        .expect("scratch program must be writable");
     change(&repo);
     zrbvtce_git(&repo, &["add", "--all"], &global);
     let index =
@@ -237,10 +239,15 @@ fn zrbvtex_build(tag: &str, change: impl Fn(&Path)) -> (PathBuf, zrbvcex_Index) 
     (root, index)
 }
 
-/// Set a scratch file's mode.
-fn zrbvtex_arm(path: &Path, mode: u32) {
-    std::fs::set_permissions(path, std::fs::Permissions::from_mode(mode))
-        .expect("scratch mode must be settable");
+/// The scratch program's body, alike in every build, so its mode alone can part
+/// two of them.
+const ZRBVTEX_MODE_BODY: &str = "#!/bin/bash\n";
+
+/// Lay the scratch program again as a plain file, its bytes the same.
+fn zrbvtex_disarm(repo: &Path) {
+    let path = repo.join("mode.sh");
+    std::fs::remove_file(&path).expect("scratch program must go");
+    std::fs::write(&path, ZRBVTEX_MODE_BODY).expect("scratch file must be writable");
 }
 
 /// Two builds alike pass, and a difference of content, of mode and of presence
@@ -255,7 +262,7 @@ fn rbvtex_two_builds_that_differ_refuse_naming_each_path() {
 
     let (third, differing) = zrbvtex_build("differing", |repo| {
         std::fs::write(repo.join("content.txt"), "other").expect("file must be writable");
-        zrbvtex_arm(&repo.join("mode.sh"), 0o644);
+        zrbvtex_disarm(repo);
         std::fs::remove_file(repo.join("presence with a space.txt")).expect("file must go");
         std::fs::write(repo.join("added.txt"), "added").expect("file must be writable");
     });
@@ -278,9 +285,7 @@ fn rbvtex_two_builds_that_differ_refuse_naming_each_path() {
         );
     }
 
-    let (fourth, one) = zrbvtex_build("one-path", |repo| {
-        zrbvtex_arm(&repo.join("mode.sh"), 0o644);
-    });
+    let (fourth, one) = zrbvtex_build("one-path", zrbvtex_disarm);
     let refusal =
         zrbvcex_one_tree_verdict(&by_parcel, &one).expect_err("a mode alone must refuse");
     assert!(refusal.contains("1 path(s) differ"), "{}", refusal);
