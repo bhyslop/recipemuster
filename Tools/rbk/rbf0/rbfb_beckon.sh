@@ -48,6 +48,10 @@ source "${BASH_SOURCE[0]%/*}/../rbc0/rbcg_breviary.sh" || buc_die_now "Failed to
 #
 # Args: hallmark (the tag the HEAD just wrote)
 rbfb_hallmark() {
+  buc_doc_brief "Announce the consumers of the ${RBCG_HALLMARK_BASE} fact an ${RBCG_ARK_ORDAIN_BASE} just wrote"
+  buc_doc_param "${RBCG_HALLMARK_BASE}" "The tag the ${RBCG_ARK_ORDAIN_BASE} just wrote"
+  buc_doc_shown || return 0
+
   local -r z_hallmark="${1:-}"
   test -n "${z_hallmark}" || buc_die_now "rbfb_hallmark: ${RBCG_HALLMARK_BASE} required"
 

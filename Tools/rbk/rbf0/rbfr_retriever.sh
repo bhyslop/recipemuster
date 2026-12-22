@@ -47,8 +47,8 @@ zrbfr_kindle() {
 }
 
 zrbfr_sentinel() {
-  zrbfc0_sentinel
   test "${ZRBFR_KINDLED:-}" = "1" || buc_die_now "Module rbfr not kindled - call zrbfr_kindle first"
+  zrbfc0_sentinel
 }
 
 ######################################################################
@@ -89,8 +89,8 @@ rbfr_summon() {
   buc_step "Verifying ${RBCG_ARK_BASE} existence"
 
   # Check if image ark exists (tag = hallmark)
-  local z_image_status_file="${ZRBFR_TEMP_PREFIX}summon_image_status.txt"
-  local z_image_response_file="${ZRBFR_TEMP_PREFIX}summon_image_response.json"
+  local -r z_image_status_file="${ZRBFR_TEMP_PREFIX}summon_image_status.txt"
+  local -r z_image_response_file="${ZRBFR_TEMP_PREFIX}summon_image_response.json"
   local -r z_image_stderr_file="${ZRBFR_TEMP_PREFIX}summon_image_stderr.txt"
 
   local z_curl_status=0
@@ -111,8 +111,8 @@ rbfr_summon() {
   fi
 
   # Check if about ark exists
-  local z_about_status_file="${ZRBFR_TEMP_PREFIX}summon_about_status.txt"
-  local z_about_response_file="${ZRBFR_TEMP_PREFIX}summon_about_response.json"
+  local -r z_about_status_file="${ZRBFR_TEMP_PREFIX}summon_about_status.txt"
+  local -r z_about_response_file="${ZRBFR_TEMP_PREFIX}summon_about_response.json"
   local -r z_about_stderr_file="${ZRBFR_TEMP_PREFIX}summon_about_stderr.txt"
 
   rbuh_request "HEAD" "${ZRBFC0_REGISTRY_API_BASE}/${z_about_pkg}/manifests/${z_hallmark}" "${zSECRET_token}" \
@@ -132,8 +132,8 @@ rbfr_summon() {
   fi
 
   # Check if vouch ark exists
-  local z_vouch_status_file="${ZRBFR_TEMP_PREFIX}summon_vouch_status.txt"
-  local z_vouch_response_file="${ZRBFR_TEMP_PREFIX}summon_vouch_response.json"
+  local -r z_vouch_status_file="${ZRBFR_TEMP_PREFIX}summon_vouch_status.txt"
+  local -r z_vouch_response_file="${ZRBFR_TEMP_PREFIX}summon_vouch_response.json"
   local -r z_vouch_stderr_file="${ZRBFR_TEMP_PREFIX}summon_vouch_stderr.txt"
 
   rbuh_request "HEAD" "${ZRBFC0_REGISTRY_API_BASE}/${z_vouch_pkg}/manifests/${z_hallmark}" "${zSECRET_token}" \
@@ -178,7 +178,7 @@ rbfr_summon() {
   if test "${z_image_exists}" = "true"; then
     buc_step "Pulling image ${RBCG_ARK_BASE}"
 
-    local z_image_ref="${ZRBFC0_REGISTRY_HOST}/${ZRBFC0_REGISTRY_PATH}/${z_image_pkg}:${z_hallmark}"
+    local -r z_image_ref="${ZRBFC0_REGISTRY_HOST}/${ZRBFC0_REGISTRY_PATH}/${z_image_pkg}:${z_hallmark}"
     docker pull "${z_image_ref}" || z_pull_image_status=$?
     test "${z_pull_image_status}" -ne 0 || buc_info "Retrieved: ${z_image_ref}"
   fi
@@ -187,7 +187,7 @@ rbfr_summon() {
   if test "${z_about_exists}" = "true"; then
     buc_step "Pulling about ${RBCG_ARK_BASE}"
 
-    local z_about_ref="${ZRBFC0_REGISTRY_HOST}/${ZRBFC0_REGISTRY_PATH}/${z_about_pkg}:${z_hallmark}"
+    local -r z_about_ref="${ZRBFC0_REGISTRY_HOST}/${ZRBFC0_REGISTRY_PATH}/${z_about_pkg}:${z_hallmark}"
     docker pull "${z_about_ref}" || z_pull_about_status=$?
     test "${z_pull_about_status}" -ne 0 || buc_info "Retrieved: ${z_about_ref}"
   fi
@@ -196,7 +196,7 @@ rbfr_summon() {
   if test "${z_vouch_exists}" = "true"; then
     buc_step "Pulling ${RBCG_ARK_VOUCH_BASE} ${RBCG_ARK_BASE}"
 
-    local z_vouch_ref="${ZRBFC0_REGISTRY_HOST}/${ZRBFC0_REGISTRY_PATH}/${z_vouch_pkg}:${z_hallmark}"
+    local -r z_vouch_ref="${ZRBFC0_REGISTRY_HOST}/${ZRBFC0_REGISTRY_PATH}/${z_vouch_pkg}:${z_hallmark}"
     docker pull "${z_vouch_ref}" || z_pull_vouch_status=$?
     test "${z_pull_vouch_status}" -ne 0 || buc_info "Retrieved: ${z_vouch_ref}"
   fi

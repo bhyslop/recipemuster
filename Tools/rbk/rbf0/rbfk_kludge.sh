@@ -49,8 +49,8 @@ zrbfk_kindle() {
 }
 
 zrbfk_sentinel() {
-  zrbfc0_sentinel
   test "${ZRBFK_KINDLED:-}" = "1" || buc_die_now "Module rbfk not kindled - call zrbfk_kindle first"
+  zrbfc0_sentinel
 }
 
 # Image-Presence Predicate
