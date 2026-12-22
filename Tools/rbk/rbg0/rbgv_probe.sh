@@ -85,12 +85,19 @@ zrbgv_ms_to_sleep_capture() {
 zrbgv_http_get_with_5xx_retry() {
   zrbgv_sentinel
 
-  local -r z_label="${1}"
-  local -r z_url="${2}"
-  local -r zSECRET_token="${3}"
-  local -r z_resp_file="${4}"
-  local -r z_code_file="${5}"
-  local -r z_stderr_file="${6}"
+  local -r z_label="${1:-}"
+  local -r z_url="${2:-}"
+  local -r zSECRET_token="${3:-}"
+  local -r z_resp_file="${4:-}"
+  local -r z_code_file="${5:-}"
+  local -r z_stderr_file="${6:-}"
+
+  test -n "${z_label}"       || buc_die_now "HTTP GET: label required"
+  test -n "${z_url}"         || buc_die_now "HTTP GET: url required"
+  test -n "${zSECRET_token}" || buc_die_now "HTTP GET: token required"
+  test -n "${z_resp_file}"   || buc_die_now "HTTP GET: response file required"
+  test -n "${z_code_file}"   || buc_die_now "HTTP GET: code file required"
+  test -n "${z_stderr_file}" || buc_die_now "HTTP GET: stderr file required"
 
   local z_attempt=1
   local z_delay="${ZRBGV_HTTP_RETRY_INITIAL_DELAY_SEC}"
@@ -142,7 +149,7 @@ zrbgv_http_get_with_5xx_retry() {
 zrbgv_mantle_ar_call_capture() {
   zrbgv_sentinel
 
-  local -r zSECRET_token="${1}"
+  local -r zSECRET_token="${1:-}"
   test -n "${zSECRET_token}" || { buc_log_args "zrbgv_mantle_ar_call_capture: ${RBCG_MANTLE_BASE} token required"; return 1; }
 
   test -n "${RBDC_DEPOT_PROJECT_ID:-}" || { buc_log_args "RBDC_DEPOT_PROJECT_ID is not set"; return 1; }
@@ -174,7 +181,9 @@ zrbgv_mantle_ar_call_capture() {
 zrbgv_payor_crm_probe_once() {
   zrbgv_sentinel
 
-  local z_iteration="${1}"
+  local -r z_iteration="${1:-}"
+
+  test -n "${z_iteration}" || buc_die_now "Iteration number required"
 
   buc_log_args "${RBCG_PAYOR_BASE_LETTRINE} OAuth probe iteration ${z_iteration}"
 
@@ -237,8 +246,8 @@ zrbgv_payor_crm_probe_once() {
 rbgv_payor_oauth_probe() {
   zrbgv_sentinel
 
-  local z_count="${1:-}"
-  local z_delay_ms="${2:-}"
+  local -r z_count="${1:-}"
+  local -r z_delay_ms="${2:-}"
 
   buc_doc_brief "Probe ${RBCG_PAYOR_BASE_LETTRINE} OAuth access against Cloud Resource Manager (CRM) projects.get"
   buc_doc_param "count"    "Number of iterations"
