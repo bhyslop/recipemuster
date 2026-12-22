@@ -150,7 +150,7 @@ rbau_token_capture() {
   # canonical form — no bare-role alias is accepted (RBCC_mantle_* is the home).
   case "${z_identity}" in
     "${RBCC_mantle_governor}"|"${RBCC_mantle_director}"|"${RBCC_mantle_retriever}") ;;
-    *) buc_log_args "rbau_token_capture: unknown mantle token '${z_identity}' (expected ${RBCC_mantle_governor} | ${RBCC_mantle_director} | ${RBCC_mantle_retriever})"; return 1 ;;
+    *) buc_log_args "rbau_token_capture: unknown ${RBCG_MANTLE_BASE} token '${z_identity}' (expected ${RBCC_mantle_governor} | ${RBCC_mantle_director} | ${RBCC_mantle_retriever})"; return 1 ;;
   esac
 
   rbau_avow
@@ -773,10 +773,10 @@ rbau_don_capture() {
   local z_mantle_account
   local z_mantle_word=""
   case "${z_identity}" in
-    "${RBCC_mantle_governor}")  z_mantle_account="${RBCC_account_mantle_governor}";  z_mantle_word="governor"  ;;
-    "${RBCC_mantle_director}")  z_mantle_account="${RBCC_account_mantle_director}";  z_mantle_word="director"  ;;
-    "${RBCC_mantle_retriever}") z_mantle_account="${RBCC_account_mantle_retriever}"; z_mantle_word="retriever" ;;
-    *) buc_log_args "rbau_don_capture: unknown mantle token '${z_identity}' (expected ${RBCC_mantle_governor} | ${RBCC_mantle_director} | ${RBCC_mantle_retriever})"; return 1 ;;
+    "${RBCC_mantle_governor}")  z_mantle_account="${RBCC_account_mantle_governor}";  z_mantle_word="${RBCG_GOVERNOR_BASE}"  ;;
+    "${RBCC_mantle_director}")  z_mantle_account="${RBCC_account_mantle_director}";  z_mantle_word="${RBCG_DIRECTOR_BASE}"  ;;
+    "${RBCC_mantle_retriever}") z_mantle_account="${RBCC_account_mantle_retriever}"; z_mantle_word="${RBCG_RETRIEVER_BASE}" ;;
+    *) buc_log_args "rbau_don_capture: unknown ${RBCG_MANTLE_BASE} token '${z_identity}' (expected ${RBCC_mantle_governor} | ${RBCC_mantle_director} | ${RBCC_mantle_retriever})"; return 1 ;;
   esac
 
   # The mantle SA lives in the depot project; the depot is also the quota project
@@ -785,7 +785,7 @@ rbau_don_capture() {
   # must stay literal, so the email is not urlencoded here.
   local -r z_mantle_email="${z_mantle_account}@${RBDC_DEPOT_PROJECT_ID}.${RBGC_SA_EMAIL_DOMAIN}"
   local -r z_don_url="${RBGC_API_ROOT_IAMCREDENTIALS}${RBGC_IAMCREDENTIALS_V1}/projects/-/serviceAccounts/${z_mantle_email}${RBGC_IAMCREDENTIALS_GENERATE_ACCESS_TOKEN_SUFFIX}"
-  buc_log_args "${RBCG_DON_PROGRESSIVE_LETTRINE} the ${z_identity} mantle: ${z_mantle_email}"
+  buc_log_args "${RBCG_DON_PROGRESSIVE_LETTRINE} the ${z_identity} ${RBCG_MANTLE_BASE}: ${z_mantle_email}"
 
   # Non-secret request body: cloud-platform scope, default lifetime (1 h ceiling).
   jq -n --arg scope "${RBGC_SCOPE_CLOUD_PLATFORM}" '{scope: [$scope]}' \
@@ -850,12 +850,12 @@ rbau_don_capture() {
         z_now="${SECONDS}"
         case "${z_now}" in ''|*[!0123456789]*) buc_log_args "Invalid elapsed-time reading"; return 1 ;; esac
         z_elapsed=$((10#${z_now} - 10#${z_started}))
-        buc_log_args "Leg 3 (${RBCG_DON_BASE}) denied (HTTP 403) for mantle ${z_mantle_email}, attempt ${z_attempt} at ${z_elapsed}s: ${z_errmsg}"
+        buc_log_args "Leg 3 (${RBCG_DON_BASE}) denied (HTTP 403) for ${RBCG_MANTLE_BASE} ${z_mantle_email}, attempt ${z_attempt} at ${z_elapsed}s: ${z_errmsg}"
         test "$((z_elapsed + z_delay))" -lt "${RBGC_PROPAGATION_DEADLINE_SEC}" || break
         buc_log_args "${RBCG_DON_NOMINALIZATION_LETTRINE} ${z_identity} was refused (HTTP 403); retrying the mint in ${z_delay}s (${z_elapsed}s elapsed, budget ${RBGC_PROPAGATION_DEADLINE_SEC}s)"
-        buc_warn "${RBCG_DON_NOMINALIZATION_LETTRINE} the ${z_mantle_word} mantle was refused (HTTP 403); retrying in ${z_delay}s, giving up after ${RBGC_PROPAGATION_DEADLINE_SEC}s (${z_elapsed}s so far)"
+        buc_warn "${RBCG_DON_NOMINALIZATION_LETTRINE} the ${z_mantle_word} ${RBCG_MANTLE_BASE} was refused (HTTP 403); retrying in ${z_delay}s, giving up after ${RBGC_PROPAGATION_DEADLINE_SEC}s (${z_elapsed}s so far)"
         sleep "${z_delay}" || {
-          buc_log_args "Sleep failed during mantle mint recovery"
+          buc_log_args "Sleep failed during ${RBCG_MANTLE_BASE} mint recovery"
           return 1
         }
         z_delay=$((z_delay * 2))
@@ -865,13 +865,13 @@ rbau_don_capture() {
         z_errmsg_status=0
         z_errmsg=$(printf '%s' "${zSECRET_don_body}" | jq -r '.error.message // empty' 2>"${ZRBAU_FED_JQ_STDERR_FILE}") || z_errmsg_status=$?
         test "${z_errmsg_status}" -eq 0 || z_errmsg=""
-        buc_log_args "Leg 3 (${RBCG_DON_BASE}) failed (HTTP ${z_code}) for mantle ${z_mantle_email}: ${z_errmsg:-no error message in the response}"
+        buc_log_args "Leg 3 (${RBCG_DON_BASE}) failed (HTTP ${z_code}) for ${RBCG_MANTLE_BASE} ${z_mantle_email}: ${z_errmsg:-no error message in the response}"
         return 1 ;;
     esac
   done
 
   if test "${z_code}" = 403; then
-    buc_log_args "Leg 3 (${RBCG_DON_BASE}) still denied (HTTP 403) for mantle ${z_mantle_email} after ${z_attempt} attempts in ${z_elapsed}s: ${z_errmsg} — mint retry budget exhausted; check admission and service access"
+    buc_log_args "Leg 3 (${RBCG_DON_BASE}) still denied (HTTP 403) for ${RBCG_MANTLE_BASE} ${z_mantle_email} after ${z_attempt} attempts in ${z_elapsed}s: ${z_errmsg} — mint retry budget exhausted; check admission and service access"
     return "${RBCG_ADMISSION_DENTIL}"
   fi
 
@@ -897,32 +897,32 @@ rbau_don_die() {
   local -r z_status=$?
   local -r z_identity="${1:-}"
 
-  buc_doc_brief "Die or reject over the status a mantle token capture returned"
-  buc_doc_param "mantle" "The mantle token the capture was asked to ${RBCG_DON_BASE} (${RBCC_mantle_governor} | ${RBCC_mantle_director} | ${RBCC_mantle_retriever})"
+  buc_doc_brief "Die or reject over the status a ${RBCG_MANTLE_BASE} token capture returned"
+  buc_doc_param "${RBCG_MANTLE_BASE}" "The ${RBCG_MANTLE_BASE} token the capture was asked to ${RBCG_DON_BASE} (${RBCC_mantle_governor} | ${RBCC_mantle_director} | ${RBCC_mantle_retriever})"
   buc_doc_shown || return 0
 
   zrbau_sentinel
   zrbcc_sentinel
 
   local z_mantle=""
-  local z_admission_advice="Check who holds what with rbw-pr; if admission is absent, a governor must ${RBCG_CITIZEN_BREVET_BASE} you (rbw-pB)"
+  local z_admission_advice="Check who holds what with rbw-pr; if admission is absent, a ${RBCG_GOVERNOR_BASE} must ${RBCG_CITIZEN_BREVET_BASE} you (rbw-pB)"
   case "${z_identity}" in
-    "${RBCC_mantle_governor}")  z_mantle="governor"
-                                z_admission_advice="If admission is absent, another governor must ${RBCG_CITIZEN_BREVET_BASE} you (rbw-pB)" ;;
-    "${RBCC_mantle_director}")  z_mantle="director"  ;;
-    "${RBCC_mantle_retriever}") z_mantle="retriever" ;;
-    *) buc_die_now "rbau_don_die: unknown mantle token '${z_identity}' (expected ${RBCC_mantle_governor} | ${RBCC_mantle_director} | ${RBCC_mantle_retriever})" ;;
+    "${RBCC_mantle_governor}")  z_mantle="${RBCG_GOVERNOR_BASE}"
+                                z_admission_advice="If admission is absent, another ${RBCG_GOVERNOR_BASE} must ${RBCG_CITIZEN_BREVET_BASE} you (rbw-pB)" ;;
+    "${RBCC_mantle_director}")  z_mantle="${RBCG_DIRECTOR_BASE}"  ;;
+    "${RBCC_mantle_retriever}") z_mantle="${RBCG_RETRIEVER_BASE}" ;;
+    *) buc_die_now "rbau_don_die: unknown ${RBCG_MANTLE_BASE} token '${z_identity}' (expected ${RBCC_mantle_governor} | ${RBCC_mantle_director} | ${RBCC_mantle_retriever})" ;;
   esac
 
   test "${z_status}" -ne "${RBCG_ADMISSION_DENTIL}" \
-    || buc_reject "${RBCG_ADMISSION_DENTIL}" "${RBCG_DON_NOMINALIZATION_LETTRINE} the ${z_mantle} mantle was still refused (HTTP 403) after its bounded mint retries; admission may be missing or enforcement may still be settling. ${z_admission_advice}"
+    || buc_reject "${RBCG_ADMISSION_DENTIL}" "${RBCG_DON_NOMINALIZATION_LETTRINE} the ${z_mantle} ${RBCG_MANTLE_BASE} was still refused (HTTP 403) after its bounded mint retries; admission may be missing or enforcement may still be settling. ${z_admission_advice}"
   test "${z_status}" -ne "${RBCG_RUNWAY_DENTIL}" \
-    || buc_reject "${RBCG_RUNWAY_DENTIL}" "Cannot ${RBCG_DON_BASE} the ${z_mantle} mantle without a ${RBCG_SEDERUNT_BASE} that has the runway: ${RBCG_SEDERUNT_NOVATE_BASE} a fresh one with rbw-aN, as the refusal above says, then run this again"
+    || buc_reject "${RBCG_RUNWAY_DENTIL}" "Cannot ${RBCG_DON_BASE} the ${z_mantle} ${RBCG_MANTLE_BASE} without a ${RBCG_SEDERUNT_BASE} that has the runway: ${RBCG_SEDERUNT_NOVATE_BASE} a fresh one with rbw-aN, as the refusal above says, then run this again"
   if test "${z_status}" -ge "${BUBG_CORNICE_FRIEZE_BASE}" \
      && test "${z_status}" -lt "$((BUBG_CORNICE_FRIEZE_BASE + BUBG_CORNICE_FRIEZE_WIDTH))"; then
-    buc_reject "${z_status}" "Cannot ${RBCG_DON_BASE} the ${z_mantle} mantle: the refusal above says why"
+    buc_reject "${z_status}" "Cannot ${RBCG_DON_BASE} the ${z_mantle} ${RBCG_MANTLE_BASE}: the refusal above says why"
   fi
-  buc_die_now "${RBCG_DON_NOMINALIZATION_LETTRINE} the ${z_mantle} mantle failed; its cause stands in the transcript: ${BURD_TRANSCRIPT:-}"
+  buc_die_now "${RBCG_DON_NOMINALIZATION_LETTRINE} the ${z_mantle} ${RBCG_MANTLE_BASE} failed; its cause stands in the transcript: ${BURD_TRANSCRIPT:-}"
 }
 
 # eof
