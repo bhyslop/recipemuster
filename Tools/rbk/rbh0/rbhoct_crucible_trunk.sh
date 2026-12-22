@@ -32,18 +32,25 @@ source "${BASH_SOURCE[0]%/*}/../rbc0/rbcg_breviary.sh" || exit 1
 # crucible explorer (rbhofc) and the tadmor security evaluator (rbhots).
 # Intimate voice lives in caller top/tail — the trunk stays mechanical.
 #
-# Args:
-#   $1  z_moniker        — nameplate identity (e.g., ccyolo, tadmor)
-#   $2  z_sentry_vessel  — sentry vessel name (unread by the image probe: a
-#                          kludge ref carries no vessel)
-#   $3  z_bottle_vessel  — bottle vessel name (likewise unread by the probe)
-#   $4  z_nameplate_file — absolute path to the nameplate rbrn.env
+# The image probe reads neither vessel name: a kludge ref carries no vessel.
 
 rbhoct_crucible_trunk() {
-  local -r z_moniker="${1}"
-  local -r z_sentry_vessel="${2}"
-  local -r z_bottle_vessel="${3}"
-  local -r z_nameplate_file="${4}"
+  local -r z_moniker="${1:-}"
+  local -r z_sentry_vessel="${2:-}"
+  local -r z_bottle_vessel="${3:-}"
+  local -r z_nameplate_file="${4:-}"
+
+  buc_doc_brief "Shows how to ${RBCG_ARK_KLUDGE_BASE}, commit and ${RBCG_CHARGE_BASE} a Crucible, the middle steps two onboarding tracks share"
+  buc_doc_param "moniker" "The ${RBCG_NAMEPLATE_BASE} moniker, as ccyolo or tadmor"
+  buc_doc_param "sentry_vessel" "The ${RBCG_SENTRY_BASE} ${RBCG_VESSEL_BASE} name"
+  buc_doc_param "bottle_vessel" "The ${RBCG_BOTTLE_BASE} ${RBCG_VESSEL_BASE} name"
+  buc_doc_param "nameplate_file" "The path of the ${RBCG_NAMEPLATE_POSSESSIVE} rbrn.env"
+  buc_doc_shown || return 0
+
+  test -n "${z_moniker}"        || buc_die_now "rbhoct_crucible_trunk: moniker required"
+  test -n "${z_sentry_vessel}"  || buc_die_now "rbhoct_crucible_trunk: sentry_vessel required"
+  test -n "${z_bottle_vessel}"  || buc_die_now "rbhoct_crucible_trunk: bottle_vessel required"
+  test -n "${z_nameplate_file}" || buc_die_now "rbhoct_crucible_trunk: nameplate_file required"
 
   buym_cmd_yawp "RBRN_SENTRY_HALLMARK";   local -r z_code_sentry_field="${z_buym_yelp}"
   buym_cmd_yawp "RBRN_BOTTLE_HALLMARK";   local -r z_code_bottle_field="${z_buym_yelp}"
@@ -161,7 +168,7 @@ rbhoct_crucible_trunk() {
   buh_line "tree, so commit before proceeding:"
   buh_e
   buh_code "   git add ${z_nameplate_file}"
-  buh_code "   git commit -m \"${RBCG_ARK_KLUDGE_BASE_LETTRINE} ${RBCG_SENTRY_BASE} hallmark into ${RBYC_HANDBOOK_NAMEPLATE_REF} nameplate\""
+  buh_code "   git commit -m \"${RBCG_ARK_KLUDGE_BASE_LETTRINE} ${RBCG_SENTRY_BASE} ${RBCG_HALLMARK_BASE} into ${RBYC_HANDBOOK_NAMEPLATE_REF} ${RBCG_NAMEPLATE_BASE}\""
   buh_e
 
   buh_step2 "${RBYC_KLUDGE} the ${RBYC_BOTTLE}"
@@ -191,7 +198,7 @@ rbhoct_crucible_trunk() {
   buh_line "${RBYC_CHARGE} requires a clean ${RBYC_NAMEPLATE} before starting.  Commit:"
   buh_e
   buh_code "   git add ${z_nameplate_file}"
-  buh_code "   git commit -m \"${RBCG_ARK_KLUDGE_BASE_LETTRINE} ${RBCG_BOTTLE_BASE} hallmark into ${RBYC_HANDBOOK_NAMEPLATE_REF} nameplate\""
+  buh_code "   git commit -m \"${RBCG_ARK_KLUDGE_BASE_LETTRINE} ${RBCG_BOTTLE_BASE} ${RBCG_HALLMARK_BASE} into ${RBYC_HANDBOOK_NAMEPLATE_REF} ${RBCG_NAMEPLATE_BASE}\""
   buh_e
 
   buh_step1 "${RBYC_CHARGE} the ${RBYC_CRUCIBLE}"

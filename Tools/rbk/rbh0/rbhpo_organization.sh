@@ -28,6 +28,9 @@ source "${BASH_SOURCE[0]%/*}/../rbc0/rbcg_breviary.sh" || buc_die_now "Failed to
 test -z "${ZRBHPO_SOURCED:-}" || return 0
 ZRBHPO_SOURCED=1
 
+# Guides the founding of the GCP Organization the Manor stands in: the Cloud
+# Identity signup and the proof of a DNS domain, ending with the organization
+# identifier the RBRW Regime records.
 rbhpo_organization() {
   zrbhp0_sentinel
 
@@ -38,7 +41,7 @@ rbhpo_organization() {
   # sections below; the readonly captures survive later buym_*_yawp calls
   # overwriting the shared z_buym_yelp scratch.
   buh_section  "GCP Organization Founding Procedure"
-  buh_line     "Founds the GCP organization that owns the manor's one workforce identity pool."
+  buh_line     "Founds the GCP organization that owns the ${RBCG_MANOR_POSSESSIVE} one workforce identity pool."
   buh_line     "The organization is a Google Cloud resource node created by a Cloud Identity"
   buh_line     "signup over a DNS domain you control; verifying the domain provisions it."
   buh_line     "Everything here is Google-side, human-only console work; the one value it yields"
@@ -84,7 +87,7 @@ rbhpo_organization() {
   buh_line     "   4. Return to the console and click ${z_ui_verify}"
   buym_warn_yawp "DNS propagation can take minutes to hours — this step bakes"; local -r z_warn_bake="${z_buym_yelp}"
   buh_line     "      ${z_warn_bake}. You may leave it verifying and do other console work"
-  buh_line     "      (the payor wrapper points you at the next guide meanwhile); return and"
+  buh_line     "      (the ${RBCG_PAYOR_BASE} wrapper points you at the next guide meanwhile); return and"
   buh_line     "      re-click ${z_ui_verify} once the record has propagated."
   buh_e
   buh_line     "   Verifying the domain provisions the GCP organization automatically — the"
@@ -104,15 +107,15 @@ rbhpo_organization() {
   buh_section  "5. Record the Organization ID:"
   buym_cmd_yawp "${RBCC_rbrw_file}"; local -r z_cmd_rbrw_file="${z_buym_yelp}"
   buh_line     "   File: ${z_cmd_rbrw_file}"
-  buh_line     "   (the workforce regime — the manor's one workforce identity pool; it ships"
+  buh_line     "   (the workforce regime — the ${RBCG_MANOR_POSSESSIVE} one workforce identity pool; it ships"
   buh_line     "   committed, every value a public identifier)"
   buh_line     "   Set the organization field from the numeric ID above:"
   buym_cmd_yawp "RBRW_ORG_ID=«organization-numeric-id»"; local -r z_cmd_field_org="${z_buym_yelp}"
   buh_line     "   ${z_cmd_field_org}"
   buh_line     "   The session duration in the same file ships set. The pool ID is left blank"
-  buh_line     "   here and filled later, at ${RBCG_MANOR_INSTAURATE_BASE_LETTRINE}, where the manor-setup finisher founds"
-  buh_line     "   the pool from all three. An organization holds one manor, so an organization"
-  buh_line     "   that already holds one names there the ID of the pool that manor stands on,"
+  buh_line     "   here and filled later, at ${RBCG_MANOR_INSTAURATE_BASE_LETTRINE}, where the ${RBCG_MANOR_BASE}-setup finisher founds"
+  buh_line     "   the pool from all three. An organization holds one ${RBCG_MANOR_BASE}, so an organization"
+  buh_line     "   that already holds one names there the ID of the pool that ${RBCG_MANOR_BASE} stands on,"
   buh_line     "   and never a new one."
   buh_e
   buh_section  "6. Validate:"

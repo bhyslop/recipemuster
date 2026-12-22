@@ -35,10 +35,16 @@ ZRBHODA_SOURCED=1
 # nothing.
 source "${BASH_SOURCE[0]%/*}/../rbc0/rbcg_breviary.sh" || buc_die_now "Failed to source rbcg_breviary.sh"
 
+# Builds an image on the Airgap pool from inputs held in the depot: an
+# Ensconce of its upstream base and a Feoff that elects it into the
+# toolchain's anchor, committed before the build, a Conjure of that toolchain
+# and then of the airgapped image above it, a Kludge of the moriah Sentry, a
+# teaching shortcut, and a Charge of the moriah Crucible, and a comparison of
+# what the two builds recorded.
 rbhoda_director_airgap() {
   zrbho0_sentinel
 
-  buc_doc_brief "${RBHO0_TRACK_AIRGAP} — ${RBCG_LODE_ENSCONCE_BASE} and ${RBCG_DIRECTOR_FEOFF_BASE}, ${RBCG_ARK_CONJURE_BASE} base, ${RBCG_ARK_CONJURE_BASE} airgap, ${RBCG_CHARGE_BASE} moriah, compare ${RBCG_ARK_PLUMB_BASE}"
+  buc_doc_brief "Builds an image on the Airgap pool from inputs held in the ${RBCG_DEPOT_BASE}: an ${RBCG_LODE_ENSCONCE_BASE_LETTRINE} of its upstream base and a ${RBCG_DIRECTOR_FEOFF_BASE_LETTRINE} that elects it into the toolchain's anchor, committed before the build, a ${RBCG_ARK_CONJURE_BASE_LETTRINE} of that toolchain and then of the airgapped image above it, a ${RBCG_ARK_KLUDGE_BASE_LETTRINE} of the moriah ${RBCG_SENTRY_BASE_LETTRINE}, a teaching shortcut, and a ${RBCG_CHARGE_BASE_LETTRINE} of the moriah Crucible, and a comparison of what the two builds recorded."
   buc_doc_shown || return 0
 
   local -r z_moniker="moriah"
@@ -108,7 +114,7 @@ rbhoda_director_airgap() {
   buh_line "now with full supply-chain discipline. The chain has three links:"
   buh_e
   buh_line "  1. Capture the rust base from upstream into your ${RBYC_DEPOT} (${RBCG_LODE_ENSCONCE_BASE} into"
-  buh_line "     a bole Lode), then ${RBCG_DIRECTOR_FEOFF_BASE} it into the toolchain ${RBYC_VESSEL}"
+  buh_line "     a bole ${RBCG_LODE_BASE_LETTRINE}), then ${RBCG_DIRECTOR_FEOFF_BASE} it into the toolchain ${RBYC_VESSEL}"
   buh_line "  2. Build a project-authored toolchain ${RBYC_VESSEL} ${RBYC_TETHERED}"
   buh_line "  3. Build the airgap ${RBYC_BOTTLE} ${RBYC_AIRGAP} from the ${z_lk_forge} ${RBYC_HALLMARK}"
   buh_e
@@ -144,8 +150,8 @@ rbhoda_director_airgap() {
   buh_step1 "${RBCG_LODE_ENSCONCE_BASE_LETTRINE} the upstream base, then ${RBCG_DIRECTOR_FEOFF_BASE} it into ${z_lk_forge}"
   buh_e
   buh_line "The airgap chain starts with ownership. ${RBCG_LODE_ENSCONCE_BASE_LETTRINE} captures an"
-  buh_line "upstream image — here rust:slim-bookworm — into a bole Lode in your"
-  buh_line "${RBYC_DEPOT}, recording the digest it captured, and names the Lode by a"
+  buh_line "upstream image — here rust:slim-bookworm — into a bole ${RBCG_LODE_BASE_LETTRINE} in your"
+  buh_line "${RBYC_DEPOT}, recording the digest it captured, and names the ${RBCG_LODE_BASE_LETTRINE} by a"
   buh_line "touchmark: a stamp of the capture's time, such as b261201070619."
   buh_e
   buh_line "The ${z_lk_forge} ${RBYC_VESSEL} declares its upstream base in"
@@ -163,7 +169,7 @@ rbhoda_director_airgap() {
   buh_tt "   " "${RBZ_ENSCONCE_BOLE}" "" " ${z_forge_vessel}"
   buh_e
   buh_line "${RBCG_LODE_ENSCONCE_BASE_LETTRINE} inspects the current upstream image and captures it into"
-  buh_line "a bole Lode in your ${RBYC_DEPOT}. Re-${RBCG_LODE_ENSCONCE_PROGRESSIVE} captures current"
+  buh_line "a bole ${RBCG_LODE_BASE_LETTRINE} in your ${RBYC_DEPOT}. Re-${RBCG_LODE_ENSCONCE_PROGRESSIVE} captures current"
   buh_line "upstream — if upstream rotates, the next capture records a different"
   buh_line "digest under a new touchmark, and that is the operation surfacing the change."
   buh_e
@@ -176,7 +182,7 @@ rbhoda_director_airgap() {
   buh_e
   buh_line "If you ran anything else in between, give it the touchmark the"
   buh_line "${RBCG_LODE_ENSCONCE_BASE} printed as a second argument instead. Success is a line"
-  buh_line "opening ${RBCG_DIRECTOR_FEOFF_PAST_LETTRINE} ${z_forge_vessel}: RBRV_IMAGE_1_ANCHOR= and the Lode's locator."
+  buh_line "opening ${RBCG_DIRECTOR_FEOFF_PAST_LETTRINE} ${z_forge_vessel}: RBRV_IMAGE_1_ANCHOR= and the ${RBCG_LODE_POSSESSIVE_LETTRINE} locator."
   buh_e
   buh_line "Commit the ${RBYC_RBRV} change — ${RBYC_ORDAIN} below refuses on an uncommitted tree."
   buh_e
@@ -217,7 +223,7 @@ rbhoda_director_airgap() {
   buh_e
   buh_line "ORIGIN names the producer ${RBYC_VESSEL} (lineage); ANCHOR will hold"
   buh_line "the locator pointing at the just-built ${RBYC_HALLMARK} inside"
-  buh_line "your ${RBYC_DEPOT}'s hallmark namespace. ${RBYC_ORDAIN} wrote that"
+  buh_line "your ${RBYC_DEPOT}'s ${RBCG_HALLMARK_BASE} namespace. ${RBYC_ORDAIN} wrote that"
   buh_line "${RBYC_HALLMARK} to the fact file — straight after the ${RBYC_ORDAIN}, before"
   buh_line "you run anything else from tt/, capture it:"
   buh_e
@@ -227,12 +233,12 @@ rbhoda_director_airgap() {
   buh_e
   buh_code "   RBRV_IMAGE_1_ANCHOR=rbi_hm/\${FORGE_HALLMARK}/image:\${FORGE_HALLMARK}"
   buh_e
-  buh_line "Substitute the captured hallmark into the locator, and commit the"
+  buh_line "Substitute the captured ${RBCG_HALLMARK_BASE} into the locator, and commit the"
   buh_line "change — the airgap ${RBYC_ORDAIN} below refuses on an uncommitted tree."
   buh_e
   buh_line "${RBCG_LODE_ENSCONCE_BASE_LETTRINE} is not invoked on the airgap ${RBYC_VESSEL} — its"
   buh_line "${RBYC_RBRV}'s ANCHOR points at ${z_lk_forge}'s ${RBYC_HALLMARK}"
-  buh_line "subtree, and the hallmark's existence in your ${RBYC_DEPOT} is"
+  buh_line "subtree, and the ${RBCG_HALLMARK_POSSESSIVE} existence in your ${RBYC_DEPOT} is"
   buh_line "established by ${z_lk_forge}'s ${RBYC_ORDAIN} success above. ${RBCG_ARK_CONJURE_BASE_LETTRINE}"
   buh_line "resolves the locator at airgap-${RBCG_BOTTLE_BASE} build time."
   buh_e
@@ -292,9 +298,9 @@ rbhoda_director_airgap() {
   buh_line "built in the cloud and ${RBCG_NAMEPLATE_MITRE_PAST} into the ${RBYC_NAMEPLATE}."
   buh_e
   if test "${z_sentry_ready}" = "1"; then
-    buh_line "${RBYC_PROBE_YES}${z_lk_moriah} ${RBYC_SENTRY} hallmark installed"
+    buh_line "${RBYC_PROBE_YES}${z_lk_moriah} ${RBYC_SENTRY} ${RBCG_HALLMARK_BASE} installed"
   else
-    buh_line "${RBYC_PROBE_NO}${z_lk_moriah} ${RBYC_SENTRY} hallmark is blank — ${RBYC_KLUDGE} it above"
+    buh_line "${RBYC_PROBE_NO}${z_lk_moriah} ${RBYC_SENTRY} ${RBCG_HALLMARK_BASE} is blank — ${RBYC_KLUDGE} it above"
   fi
   buh_e
 
@@ -307,7 +313,7 @@ rbhoda_director_airgap() {
   buh_line "config."
   buh_e
   buh_line "${RBCG_NAMEPLATE_MITRE_BASE_LETTRINE} the ${RBYC_HALLMARK} you read after the airgap ${RBYC_ORDAIN} into"
-  buh_line "${z_lk_moriah}'s ${RBYC_BOTTLE} hallmark, which stands blank until you do —"
+  buh_line "${z_lk_moriah}'s ${RBYC_BOTTLE} ${RBCG_HALLMARK_BASE}, which stands blank until you do —"
   buh_line "${RBCG_NAMEPLATE_MITRE_NOMINALIZATION} writes the ${RBYC_RBRN} for you:"
   buh_e
   buh_tt "   " "${RBZ_MITRE_HALLMARK}" "" " ${z_moniker} ${RBCG_BOTTLE_BASE} ${RBYC_HANDBOOK_HALLMARK_REF}"
@@ -315,9 +321,9 @@ rbhoda_director_airgap() {
   buh_line "Commit the change."
   buh_e
   if test "${z_airgap_ordained}" = "1"; then
-    buh_line "${RBYC_PROBE_YES}${z_lk_moriah} ${RBYC_BOTTLE} hallmark installed"
+    buh_line "${RBYC_PROBE_YES}${z_lk_moriah} ${RBYC_BOTTLE} ${RBCG_HALLMARK_BASE} installed"
   else
-    buh_line "${RBYC_PROBE_NO}${z_lk_moriah} ${RBYC_BOTTLE} hallmark is blank — ${RBCG_NAMEPLATE_MITRE_BASE} it above"
+    buh_line "${RBYC_PROBE_NO}${z_lk_moriah} ${RBYC_BOTTLE} ${RBCG_HALLMARK_BASE} is blank — ${RBCG_NAMEPLATE_MITRE_BASE} it above"
   fi
   buh_e
   buh_line "Run the security suite — the same suite you ran"
@@ -360,7 +366,7 @@ rbhoda_director_airgap() {
   buh_e
   buh_line "  Base Image  Each shows a resolved base, signed into its attest"
   buh_line "              image and pinned by @sha256 digest. The toolchain's"
-  buh_line "              names the bole Lode you ${RBCG_LODE_ENSCONCE_PAST} (rbi_ld/...); the"
+  buh_line "              names the bole ${RBCG_LODE_BASE_LETTRINE} you ${RBCG_LODE_ENSCONCE_PAST} (rbi_ld/...); the"
   buh_line "              airgap ${RBYC_BOTTLE}'s names the toolchain ${RBYC_HALLMARK}'s"
   buh_line "              image (rbi_hm/...)."
   buh_e
@@ -382,14 +388,14 @@ rbhoda_director_airgap() {
   buh_line "An airgap supply chain has three links. Any future airgap build"
   buh_line "follows the same shape:"
   buh_e
-  buh_line "   1. ${RBCG_LODE_ENSCONCE_BASE_LETTRINE} the upstream base into a bole Lode in your ${RBYC_DEPOT},"
+  buh_line "   1. ${RBCG_LODE_ENSCONCE_BASE_LETTRINE} the upstream base into a bole ${RBCG_LODE_BASE_LETTRINE} in your ${RBYC_DEPOT},"
   buh_line "      ${RBCG_DIRECTOR_FEOFF_BASE} its touchmark into the toolchain's ANCHOR, and commit"
   buh_line "   2. ${RBYC_CONJURE} ${z_lk_forge} ${RBYC_TETHERED}, write its ${RBYC_HALLMARK} locator"
   buh_line "      into the consumer's ${RBYC_RBRV} ANCHOR, and commit"
   buh_line "   3. ${RBYC_CONJURE} the final ${RBYC_BOTTLE} ${RBYC_AIRGAP} from the ${z_lk_forge} ${RBYC_HALLMARK}"
   buh_e
   buh_line "${RBYC_PLUMB} shows the chain in each ${RBYC_HALLMARK}'s resolved base: the"
-  buh_line "toolchain's names the bole Lode, the ${RBYC_BOTTLE}'s names the toolchain"
+  buh_line "toolchain's names the bole ${RBCG_LODE_BASE_LETTRINE}, the ${RBYC_BOTTLE}'s names the toolchain"
   buh_line "${RBYC_HALLMARK}. A ${RBYC_KLUDGE_D} ${RBYC_HALLMARK}, like the ${RBYC_SENTRY} above, has no"
   buh_line "${RBYC_VOUCH} and cannot be ${RBCG_ARK_PLUMB_PAST}."
   buh_e

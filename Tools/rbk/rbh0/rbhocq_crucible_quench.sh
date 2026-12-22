@@ -24,15 +24,22 @@ set -euo pipefail
 test -z "${ZRBHOCQ_SOURCED:-}" || return 0
 ZRBHOCQ_SOURCED=1
 
+# The surface forms of the governed words this module speaks. The sourced file
+# carries its own inclusion guard, so a sibling sourcing it costs nothing.
+source "${BASH_SOURCE[0]%/*}/../rbc0/rbcg_breviary.sh" || exit 1
+
 # Voice-neutral quench step shared by the first crucible explorer and
 # the tadmor security evaluator. Surfaces the charge-auto-quench
 # pedagogy at its natural moment (alongside the quench teaching).
-#
-# Args:
-#   $1  z_moniker — nameplate identity for the imprint-channel quench
 
 rbhocq_crucible_quench() {
-  local -r z_moniker="${1}"
+  local -r z_moniker="${1:-}"
+
+  buc_doc_brief "Shows how to ${RBCG_QUENCH_BASE} a Crucible, the closing step two onboarding tracks share"
+  buc_doc_param "moniker" "The ${RBCG_NAMEPLATE_BASE} moniker the ${RBCG_QUENCH_BASE} command takes"
+  buc_doc_shown || return 0
+
+  test -n "${z_moniker}" || buc_die_now "rbhocq_crucible_quench: moniker required"
 
   buh_step1 "${RBYC_QUENCH} the ${RBYC_CRUCIBLE}"
   buh_e

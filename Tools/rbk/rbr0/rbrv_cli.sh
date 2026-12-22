@@ -28,7 +28,9 @@ source "${BURD_BUK_DIR}/buy0/buym_yelp.sh" || buc_die_now "Failed to source buym
 ######################################################################
 # Command Functions
 
-# Command: validate - enrollment-based validation report
+# The RBK Validate of one Vessel, named by its sigil: checks every field of
+# its RBRV Regime against its declared type and constraints, and fails where
+# one does not hold.
 rbrv_validate() {
   buc_doc_brief "Validate RBRV vessel regime configuration via enrollment report"
   buc_doc_shown || return 0
@@ -42,7 +44,9 @@ rbrv_validate() {
   buc_step "RBRV vessel valid"
 }
 
-# Command: render - diagnostic display
+# The RBK Render of one Vessel, named by its sigil: validates its RBRV Regime
+# first, refusing a file that fails as its RBK Validate refuses it, then
+# displays every field.
 rbrv_render() {
   buc_doc_brief "Display diagnostic view of RBRV vessel regime configuration"
   buc_doc_shown || return 0
@@ -55,7 +59,8 @@ rbrv_render() {
   buv_render RBRV "RBRV - Recipe Bottle Regime Vessel" "${z_vessel_file}"
 }
 
-# Command: list - show available vessel sigils
+# The RBK List of the RBRV Regime: prints the sigil of every Vessel the
+# repository holds, one to a line.
 rbrv_list() {
   buc_doc_brief "List available vessel sigils"
   buc_doc_shown || return 0

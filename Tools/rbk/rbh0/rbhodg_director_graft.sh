@@ -38,15 +38,17 @@ ZRBHODG_SOURCED=1
 # nothing.
 source "${BASH_SOURCE[0]%/*}/../rbc0/rbcg_breviary.sh" || buc_die_now "Failed to source rbcg_breviary.sh"
 
+# Pushes an image built on the Station into the registry by Graft, then shows
+# the verdict its Vouch records for an image no cloud build produced.
 rbhodg_director_graft() {
   zrbho0_sentinel
 
-  buc_doc_brief "${RBHO0_TRACK_GRAFT} — push locally-built image, inspect GRAFTED Vouch verdict"
+  buc_doc_brief "${RBHO0_TRACK_GRAFT} — push locally-built image, inspect ${RBCG_ARK_GRAFT_PAST_VERSAL} ${RBCG_ARK_VOUCH_BASE_LETTRINE} verdict"
   buc_doc_shown || return 0
 
   local -r z_vessel="rbev_graft_demo"
   local -r z_vessel_rbrv="${RBRR_VESSEL_DIR}/${z_vessel}/${RBCC_rbrv_file}"
-  local -r z_local_tag="graft-busybox:local"
+  local -r z_local_tag="${RBCG_ARK_GRAFT_BASE}-busybox:local"
 
 
   local z_has_depot=0
@@ -112,20 +114,20 @@ rbhodg_director_graft() {
 
   buym_link_yawp "${RBYC_DOCS_BASE}/${RBCG_RBSGA_VESSEL_PROSOPON_PAGE}" "${RBCG_RBSGA_VESSEL_PROSOPON_FRAGMENT}" "${z_vessel}"; local -r z_lk_vessel="${z_buym_yelp}"
 
-  buh_section "Graft — Push a Local Image to the Depot"
+  buh_section "${RBCG_ARK_GRAFT_BASE_LETTRINE} — Push a Local Image to the ${RBCG_DEPOT_BASE_LETTRINE}"
   buh_e
   buh_line "${RBYC_CONJURE} and ${RBYC_ANNEX} teach images whose ${RBYC_PROVENANCE} the"
   buh_line "project can attest. ${RBYC_GRAFT} teaches the opposite case: the"
   buh_line "${RBYC_DIRECTOR} builds an image on their own machine and pushes it to"
   buh_line "the ${RBYC_DEPOT} as-is. No project Dockerfile, no ${RBYC_POUCH}, no SLSA"
   buh_line "${RBYC_PROVENANCE} — Cloud Build never sees the build, only the pushed"
-  buh_line "image. About+vouch metadata still runs on ${RBYC_RELIQUARY} tools after"
-  buh_line "the push to record the GRAFTED verdict."
+  buh_line "image. About+${RBCG_ARK_VOUCH_BASE} metadata still runs on ${RBYC_RELIQUARY} tools after"
+  buh_line "the push to record the ${RBCG_ARK_GRAFT_PAST_VERSAL} verdict."
   buh_e
-  buh_line "This track grafts ${z_lk_vessel} — a teaching ${RBYC_VESSEL} whose sole"
+  buh_line "This track ${RBCG_ARK_GRAFT_THIRD_SINGULAR} ${z_lk_vessel} — a teaching ${RBYC_VESSEL} whose sole"
   buh_line "purpose is demonstrating the least-trusted ${RBYC_ORDAIN} mode. You"
-  buh_line "build a trivial image locally, graft it, and read the ${RBYC_VOUCH}"
-  buh_line "verdict that honestly reports GRAFTED — provenance stops at the"
+  buh_line "build a trivial image locally, ${RBCG_ARK_GRAFT_BASE} it, and read the ${RBYC_VOUCH}"
+  buh_line "verdict that honestly reports ${RBCG_ARK_GRAFT_PAST_VERSAL} — provenance stops at the"
   buh_line "local machine."
   buh_e
 
@@ -141,7 +143,7 @@ rbhodg_director_graft() {
     buh_line "${RBYC_PROBE_YES}${z_lk_vessel} ${RBYC_REGIME} present (RBRV_VESSEL_MODE=rbnve_graft)"
   else
     buym_cmd_yawp "${z_vessel_rbrv}"; local -r z_lk_rbrv_missing="${z_buym_yelp}"
-    buh_line "${RBYC_PROBE_NO}${z_lk_vessel} ${RBYC_REGIME} missing or not a graft vessel: ${z_lk_rbrv_missing}"
+    buh_line "${RBYC_PROBE_NO}${z_lk_vessel} ${RBYC_REGIME} missing or not a ${RBCG_ARK_GRAFT_BASE} ${RBCG_VESSEL_BASE}: ${z_lk_rbrv_missing}"
   fi
   buh_e
 
@@ -153,7 +155,7 @@ rbhodg_director_graft() {
     return 0
   fi
 
-  buh_section "Why Graft exists"
+  buh_section "Why ${RBCG_ARK_GRAFT_BASE_LETTRINE} exists"
   buh_e
   buh_line "${RBYC_GRAFT} is the development and prototyping path — you have an"
   buh_line "image on your workstation, you want it in the ${RBYC_DEPOT}, and"
@@ -172,7 +174,7 @@ rbhodg_director_graft() {
   buh_e
   buh_line "${RBYC_GRAFT} is not a failure mode — it is the mode you pick when"
   buh_line "a locally-built image is the right answer. ${RBYC_VOUCH} will report"
-  buh_line "GRAFTED so anyone reading the ${RBYC_DEPOT} downstream can see the"
+  buh_line "${RBCG_ARK_GRAFT_PAST_VERSAL} so anyone reading the ${RBYC_DEPOT} downstream can see the"
   buh_line "trust level at a glance."
   buh_e
 
@@ -203,11 +205,11 @@ rbhodg_director_graft() {
   buh_line "between what you built and what the ${RBYC_DEPOT} receives."
   buh_e
 
-  buh_step1 "Yoke every ${RBYC_VESSEL} to a ${RBYC_RELIQUARY}"
+  buh_step1 "${RBCG_DIRECTOR_YOKE_BASE_LETTRINE} every ${RBYC_VESSEL} to a ${RBYC_RELIQUARY}"
   buh_e
   buh_line "Every ${RBYC_ORDAIN}-path ${RBYC_VESSEL} — ${RBYC_CONJURE}, ${RBYC_ANNEX}, and"
   buh_line "${RBYC_GRAFT} — needs a ${RBYC_RELIQUARY} touchmark in its ${RBYC_RBRV}. ${RBYC_GRAFT}"
-  buh_line "skips Cloud Build for the image push, but the about+vouch metadata"
+  buh_line "skips Cloud Build for the image push, but the about+${RBCG_ARK_VOUCH_BASE} metadata"
   buh_line "that follows runs on ${RBYC_RELIQUARY} tool images (gcloud, docker,"
   buh_line "alpine, syft) just like the other modes."
   buh_e
@@ -215,29 +217,29 @@ rbhodg_director_graft() {
   buh_line "${RBYC_VESSEL} is already ${RBCG_DIRECTOR_YOKE_PAST}: skip to the next step."
   buh_e
   buh_line "If you completed ${RBHO0_TRACK_FIRST_BUILD}, your ${RBYC_RELIQUARY} is already"
-  buh_line "conclaved. Otherwise conclave it now — once per ${RBYC_DEPOT}, shared"
+  buh_line "${RBCG_LODE_CONCLAVE_PAST}. Otherwise ${RBCG_LODE_CONCLAVE_BASE} it now — once per ${RBYC_DEPOT}, shared"
   buh_line "across every ${RBYC_VESSEL}:"
   buh_e
   buh_tt "   " "${RBZ_CONCLAVE_RELIQUARY}"
   buh_e
   buym_cmd_yawp "r260324193326"; local -r z_ds_example="${z_buym_yelp}"
-  buh_line "Conclave prints a stamp (e.g., ${z_ds_example}). Yoke wildcard-fans the"
+  buh_line "${RBCG_LODE_CONCLAVE_BASE_LETTRINE} prints a stamp (e.g., ${z_ds_example}). ${RBCG_DIRECTOR_YOKE_BASE_LETTRINE} wildcard-fans the"
   buh_line "stamp into every ${RBYC_VESSEL}'s ${RBYC_RBRV} under \${RBRR_VESSEL_DIR}"
-  buh_line "in one pass — there is no per-vessel argument:"
+  buh_line "in one pass — there is no per-${RBCG_VESSEL_BASE} argument:"
   buh_e
   buh_tt "   " "${RBZ_YOKE_RELIQUARY}" "" " <stamp>"
   buh_e
-  buh_line "Yoke validates the stamp once against GAR, then rewrites RBRV_RELIQUARY"
+  buh_line "${RBCG_DIRECTOR_YOKE_BASE_LETTRINE} validates the stamp once against GAR, then rewrites RBRV_RELIQUARY"
   buh_line "in every ${RBYC_VESSEL}'s ${RBYC_RBRV}. Commit the changes."
   buh_e
-  buh_line "Reminder: yoking links the new ${RBYC_RELIQUARY} into the ${RBYC_VESSEL}"
+  buh_line "Reminder: ${RBCG_DIRECTOR_YOKE_PROGRESSIVE} links the new ${RBYC_RELIQUARY} into the ${RBYC_VESSEL}"
   buh_line "${RBYC_REGIME}, but existing ${RBYC_VESSEL} images still embed the old tool"
   buh_line "versions until you rebuild them via ${RBYC_ORDAIN}."
   buh_e
   if test "${z_vessel_yoked}" = "1"; then
     buh_line "${RBYC_PROBE_YES}${z_lk_vessel} ${RBYC_RELIQUARY} touchmark set"
   else
-    buh_line "${RBYC_PROBE_NO}${z_lk_vessel} ${RBYC_RELIQUARY} touchmark not set — yoke above before ${RBYC_ORDAIN}"
+    buh_line "${RBYC_PROBE_NO}${z_lk_vessel} ${RBYC_RELIQUARY} touchmark not set — ${RBCG_DIRECTOR_YOKE_BASE} above before ${RBYC_ORDAIN}"
   fi
   buh_e
 
@@ -249,7 +251,7 @@ rbhodg_director_graft() {
   buh_line "GAR repository, and push directly. No Dockerfile is read. No ${RBYC_POUCH}"
   buh_line "is assembled. After the push, a combined Cloud Build job runs the"
   buh_line "about steps (syft ${RBYC_SBOM}, build_info) followed by ${RBYC_VOUCH} steps to"
-  buh_line "record the GRAFTED verdict."
+  buh_line "record the ${RBCG_ARK_GRAFT_PAST_VERSAL} verdict."
   buh_e
   buh_line "The ${RBYC_HALLMARK} format encodes two timestamps: the image's own"
   buh_line "creation time, which docker image inspect reads from the local image"
@@ -265,7 +267,7 @@ rbhodg_director_graft() {
   buh_tt "   " "${RBZ_ORDAIN_HALLMARK}" "" " ${z_vessel}"
   buh_e
   buh_line "Wall-clock: a few minutes — the image push completes in seconds, and"
-  buh_line "the combined about+vouch Cloud Build job that follows takes the rest."
+  buh_line "the combined about+${RBCG_ARK_VOUCH_BASE} Cloud Build job that follows takes the rest."
   buh_e
   buh_line "Straight after the ${RBYC_ORDAIN}, before you run anything else from tt/,"
   buh_line "read the ${RBYC_HALLMARK} from the fact file ${RBYC_ORDAIN} wrote:"
@@ -280,11 +282,11 @@ rbhodg_director_graft() {
   buh_line "digest-pin relationship to the upstream image. For ${RBYC_GRAFT}"
   buh_line "there is nothing to verify — no build record, no upstream digest,"
   buh_line "just an image the ${RBYC_DIRECTOR} asserted is theirs. The verdict"
-  buh_line "records that honestly as GRAFTED."
+  buh_line "records that honestly as ${RBCG_ARK_GRAFT_PAST_VERSAL}."
   buh_e
   buh_line "The ${RBYC_ORDAIN} above ran the ${RBYC_VOUCH} in its combined job, so nothing"
   buh_line "is left to ${RBCG_ARK_VOUCH_BASE}. This door is for a build interrupted before its"
-  buh_line "${RBYC_VOUCH}; otherwise it reports 0 hallmarks processed:"
+  buh_line "${RBYC_VOUCH}; otherwise it reports 0 ${RBCG_HALLMARK_PLURAL} processed:"
   buh_e
   buh_tt "   " "${RBZ_VOUCH_HALLMARKS}"
   buh_e
@@ -297,15 +299,15 @@ rbhodg_director_graft() {
   buh_e
   buh_tt "   " "${RBZ_PLUMB_COMPACT}" "" " ${RBYC_HANDBOOK_HALLMARK_REF}"
   buh_e
-  buh_line "Its ${RBYC_VOUCH} Results read Verdict GRAFTED. The"
+  buh_line "Its ${RBYC_VOUCH} Results read Verdict ${RBCG_ARK_GRAFT_PAST_VERSAL}. The"
   buh_line "verdict is not a warning and not a defect — it is the ${RBYC_DEPOT}"
   buh_line "telling anyone reading it that this image's trust chain ends at"
   buh_line "the local machine that pushed it."
   buh_e
   if test "${z_grafted_installed}" = "1"; then
-    buh_line "${RBYC_PROBE_YES}A grafted ${RBYC_HALLMARK} of this ${RBYC_DEPOT} stands in the local image store"
+    buh_line "${RBYC_PROBE_YES}A ${RBCG_ARK_GRAFT_PAST} ${RBYC_HALLMARK} of this ${RBYC_DEPOT} stands in the local image store"
   else
-    buh_line "${RBYC_PROBE_NO}No grafted ${RBYC_HALLMARK} of this ${RBYC_DEPOT} in the local image store — run ${RBYC_ORDAIN} above"
+    buh_line "${RBYC_PROBE_NO}No ${RBCG_ARK_GRAFT_PAST} ${RBYC_HALLMARK} of this ${RBYC_DEPOT} in the local image store — run ${RBYC_ORDAIN} above"
   fi
   buh_e
 
@@ -315,11 +317,11 @@ rbhodg_director_graft() {
   buh_e
   buh_line "  1. Tagged a local image — your machine, your Docker, your call"
   buh_line "  2. ${RBYC_GRAFT} pushed it to the ${RBYC_DEPOT} — bytes as they left your workstation"
-  buh_line "  3. ${RBYC_VOUCH} reports GRAFTED — honest signal that SLSA cannot cover this"
+  buh_line "  3. ${RBYC_VOUCH} reports ${RBCG_ARK_GRAFT_PAST_VERSAL} — honest signal that SLSA cannot cover this"
   buh_e
   buh_line "The three ${RBYC_ORDAIN} modes now form a trust hierarchy you can"
   buh_line "read at a glance from the ${RBYC_VOUCH} verdict: ${RBYC_CONJURE} (SLSA),"
-  buh_line "${RBYC_ANNEX} (digest-pin), ${RBYC_GRAFT} (GRAFTED). A ${RBYC_NAMEPLATE} can"
+  buh_line "${RBYC_ANNEX} (digest-pin), ${RBYC_GRAFT} (${RBCG_ARK_GRAFT_PAST_VERSAL}). A ${RBYC_NAMEPLATE} can"
   buh_line "mix modes freely because runtime containment is enforced by the"
   buh_line "${RBYC_SENTRY}, not by the build chain."
   buh_e
@@ -327,7 +329,7 @@ rbhodg_director_graft() {
   buh_line "— it is pure teaching contrast. For production ${RBYC_GRAFT} usage,"
   buh_line "the pattern is the same: declare RBRV_VESSEL_MODE=rbnve_graft, point"
   buh_line "RBRV_GRAFT_IMAGE at your local tag, ${RBYC_ORDAIN}, and ${RBYC_VOUCH}"
-  buh_line "will record GRAFTED against that ${RBYC_HALLMARK}."
+  buh_line "will record ${RBCG_ARK_GRAFT_PAST_VERSAL} against that ${RBYC_HALLMARK}."
   buh_e
 
   buh_tt "Return to start: " "${RBZ_ONBOARD_START_HERE}"

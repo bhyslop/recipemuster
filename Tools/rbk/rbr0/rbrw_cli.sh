@@ -27,9 +27,10 @@ source "${BURD_BUK_DIR}/buy0/buym_yelp.sh" || buc_die_now "Failed to source buym
 ######################################################################
 # Command Functions
 
-# Command: validate - enrollment-based validation report
+# The RBK Validate of the RBRW Regime: checks every field against its declared
+# type and constraints, and fails where one does not hold.
 rbrw_validate() {
-  buc_doc_brief "Validate RBRW workforce regime configuration via enrollment report"
+  buc_doc_brief "The RBK Validate of the RBRW Regime: checks every field against its declared type and constraints, and fails where one does not hold."
   buc_doc_shown || return 0
 
   buc_step "Validating RBRW workforce regime file: ${RBCC_rbrw_file}"
@@ -37,9 +38,11 @@ rbrw_validate() {
   buc_step "RBRW workforce regime valid"
 }
 
-# Command: render - diagnostic display of all RBRW fields
+# The RBK Render of the RBRW Regime: validates first, refusing a file that
+# fails as its RBK Validate refuses it, then displays every field as the
+# repository holds it.
 rbrw_render() {
-  buc_doc_brief "Display diagnostic view of RBRW workforce regime configuration"
+  buc_doc_brief "The RBK Render of the RBRW Regime: validates first, refusing a file that fails as its RBK Validate refuses it, then displays every field as the repository holds it."
   buc_doc_shown || return 0
 
   buv_render RBRW "RBRW - Recipe Bottle Regime Workforce" "${RBCC_rbrw_file}"
