@@ -31,14 +31,14 @@ source "${BASH_SOURCE[0]%/*}/../rbc0/rbcg_breviary.sh" || buc_die_now "Failed to
 rbhpf_federation_entra() {
   zrbhp0_sentinel
 
-  buc_doc_brief "Display the Microsoft Entra federation setup procedure yielding the foedus core values"
+  buc_doc_brief "Display the Microsoft Entra federation setup procedure yielding the ${RBCG_FOEDUS_BASE} core values"
   buc_doc_shown || return 0
 
   # Several UI words (Entra ID, Overview) are yawped once and reused across
   # sections below; the readonly captures survive later buym_*_yawp calls
   # overwriting the shared z_buym_yelp scratch.
   buh_section  "Microsoft Entra Federation Setup Procedure"
-  buh_line     "Walks the Entra console work that founds the IdP side of an interactive foedus:"
+  buh_line     "Walks the Entra console work that founds the IdP side of an interactive ${RBCG_FOEDUS_BASE}:"
   buh_line     "one app registration whose values fill the vendor-agnostic core of rbrf.env."
   buh_line     "Everything here is Microsoft-side, human-only console work; no Google resource is"
   buh_line     "touched, and no secret is created anywhere — the registration stays a public client."
@@ -128,12 +128,12 @@ rbhpf_federation_entra() {
   buym_cmd_yawp "https://login.microsoftonline.com/«tenant-id»/v2.0"; local -r z_cmd_issuer_shape="${z_buym_yelp}"
   buh_line     "      ${z_cmd_issuer_shape}"
   buh_e
-  buh_section  "6. Author the Foedus Regime Values:"
+  buh_section  "6. Author the ${RBCG_FOEDUS_BASE_LETTRINE} Regime Values:"
   local z_entrada_rbrf
   z_entrada_rbrf=$(rbcc_rbrf_file_flint_capture rbef_entrada) || buc_die_now "Failed to resolve the rbef_entrada federation regime path"
   buym_cmd_yawp "${z_entrada_rbrf}"; local -r z_cmd_rbrf_file="${z_buym_yelp}"
   buh_line     "   File: ${z_cmd_rbrf_file}"
-  buh_line     "   (the standing interactive foedus; a new foedus takes its own rbef_ subdirectory)"
+  buh_line     "   (the standing interactive ${RBCG_FOEDUS_BASE}; a new ${RBCG_FOEDUS_BASE} takes its own rbef_ subdirectory)"
   buh_line     "   Set the core and interactive-mechanism fields from the values above:"
   buym_cmd_yawp "RBRF_MECHANISM=rbnfe_interactive"; local -r z_cmd_field_mechanism="${z_buym_yelp}"
   buh_line     "   ${z_cmd_field_mechanism}"
@@ -165,7 +165,7 @@ rbhpf_federation_entra() {
   buh_line     "   Every value is a public identifier, so the file ships committed — commit it"
   buh_line     "   with your usual workflow before founding anything against it."
   buh_e
-  buh_section  "8. Citizen Sign-In Identities (admission subjects):"
+  buh_section  "8. ${RBCG_CITIZEN_BASE_LETTRINE} Sign-In Identities (admission subjects):"
   buh_line     "   Each human who will authenticate needs a user in this tenant, and admission"
   buh_line     "   (${RBCG_GOVERNOR_GIRD_BASE}, ${RBCG_CITIZEN_BREVET_BASE}) takes that user's object id as its subject argument:"
   buym_ui_yawp "Users"; local -r z_ui_users="${z_buym_yelp}"
@@ -183,9 +183,9 @@ rbhpf_federation_entra() {
   buh_line     "   consent once from the registration's ${z_ui_api_permissions} page."
   buh_e
   buh_section  "9. Found the Google Side:"
-  buh_line     "   With the foedus values committed, ${RBCG_MANOR_AFFIANCE_BASE} seats the provider under the"
-  buh_line     "   manor's workforce pool (payor work, autonomous from here), naming the"
-  buh_line     "   foedus directory from step 6:"
+  buh_line     "   With the ${RBCG_FOEDUS_BASE} values committed, ${RBCG_MANOR_AFFIANCE_BASE} seats the provider under the"
+  buh_line     "   ${RBCG_MANOR_POSSESSIVE} workforce pool (${RBCG_PAYOR_BASE} work, autonomous from here), naming the"
+  buh_line     "   ${RBCG_FOEDUS_BASE} directory from step 6:"
   buh_tt       "      " "${RBZ_AFFIANCE_MANOR}" "" " rbef_entrada"
 
 }
