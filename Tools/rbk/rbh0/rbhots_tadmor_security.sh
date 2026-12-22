@@ -35,10 +35,12 @@ ZRBHOTS_SOURCED=1
 # the local adversarial loop against kludged hallmarks. Airgap/moriah
 # coverage belongs in Building for Crucibles, not here.
 
+# Shows the containment holding under attack: it brings up the tadmor Crucible
+# and runs the Ifrit suite against it, explaining what each result means.
 rbhots_tadmor_security() {
   zrbho0_sentinel
 
-  buc_doc_brief "Verify Crucible containment under attack — ${RBCG_CHARGE_BASE} tadmor and run the adversarial suite"
+  buc_doc_brief "Shows the containment holding under attack: it brings up the tadmor Crucible and runs the Ifrit suite against it, explaining what each result means."
   buc_doc_shown || return 0
 
   local -r z_moniker="tadmor"

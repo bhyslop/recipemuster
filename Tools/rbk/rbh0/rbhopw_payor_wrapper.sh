@@ -28,10 +28,12 @@ ZRBHOPW_SOURCED=1
 # carries its own inclusion guard, so a sibling sourcing it costs nothing.
 source "${BASH_SOURCE[0]%/*}/../rbc0/rbcg_breviary.sh" || exit 1
 
+# The Payor Role track: establishing the Manor that pays for everything, and
+# provisioning the first RB Depot beneath it.
 rbhopw_payor_handbook() {
   zrbho0_sentinel
 
-  buc_doc_brief "${RBCG_PAYOR_BASE_LETTRINE} — establish a ${RBCG_MANOR_BASE_LETTRINE} and provision the ${RBCG_DEPOT_BASE_LETTRINE}"
+  buc_doc_brief "The ${RBCG_PAYOR_BASE_LETTRINE} Role track: establishing the ${RBCG_MANOR_BASE_LETTRINE} that pays for everything, and provisioning the first RB ${RBCG_DEPOT_BASE_LETTRINE} beneath it."
   buc_doc_shown || return 0
 
   buh_section "${RBCG_PAYOR_BASE_LETTRINE} — Establish a ${RBCG_MANOR_BASE_LETTRINE} and Provision the ${RBCG_DEPOT_BASE_LETTRINE}"

@@ -28,6 +28,9 @@ source "${BASH_SOURCE[0]%/*}/../rbc0/rbcg_breviary.sh" || buc_die_now "Failed to
 test -z "${ZRBHPO_SOURCED:-}" || return 0
 ZRBHPO_SOURCED=1
 
+# Guides the founding of the GCP Organization the Manor stands in: the Cloud
+# Identity signup and the proof of a DNS domain, ending with the organization
+# identifier the RBRW Regime records.
 rbhpo_organization() {
   zrbhp0_sentinel
 

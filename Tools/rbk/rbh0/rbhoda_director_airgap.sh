@@ -35,10 +35,16 @@ ZRBHODA_SOURCED=1
 # nothing.
 source "${BASH_SOURCE[0]%/*}/../rbc0/rbcg_breviary.sh" || buc_die_now "Failed to source rbcg_breviary.sh"
 
+# Builds an image on the Airgap pool from inputs held in the depot: an
+# Ensconce of its upstream base and a Feoff that elects it into the
+# toolchain's anchor, committed before the build, a Conjure of that toolchain
+# and then of the airgapped image above it, a Kludge of the moriah Sentry, a
+# teaching shortcut, and a Charge of the moriah Crucible, and a comparison of
+# what the two builds recorded.
 rbhoda_director_airgap() {
   zrbho0_sentinel
 
-  buc_doc_brief "${RBHO0_TRACK_AIRGAP} — ${RBCG_LODE_ENSCONCE_BASE} and ${RBCG_DIRECTOR_FEOFF_BASE}, ${RBCG_ARK_CONJURE_BASE} base, ${RBCG_ARK_CONJURE_BASE} airgap, ${RBCG_CHARGE_BASE} moriah, compare ${RBCG_ARK_PLUMB_BASE}"
+  buc_doc_brief "Builds an image on the Airgap pool from inputs held in the ${RBCG_DEPOT_BASE}: an ${RBCG_LODE_ENSCONCE_BASE_LETTRINE} of its upstream base and a ${RBCG_DIRECTOR_FEOFF_BASE_LETTRINE} that elects it into the toolchain's anchor, committed before the build, a ${RBCG_ARK_CONJURE_BASE_LETTRINE} of that toolchain and then of the airgapped image above it, a ${RBCG_ARK_KLUDGE_BASE_LETTRINE} of the moriah ${RBCG_SENTRY_BASE_LETTRINE}, a teaching shortcut, and a ${RBCG_CHARGE_BASE_LETTRINE} of the moriah Crucible, and a comparison of what the two builds recorded."
   buc_doc_shown || return 0
 
   local -r z_moniker="moriah"

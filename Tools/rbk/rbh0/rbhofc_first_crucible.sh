@@ -31,10 +31,13 @@ source "${BASH_SOURCE[0]%/*}/../rbc0/rbcg_breviary.sh" || exit 1
 # Explorer-intimate top/tail; mechanical middle delegates to
 # rbhoct_crucible_trunk + rbhocq_crucible_quench.
 
+# Walks a newcomer through a first Crucible built from local images alone: a
+# Kludge of each image, a Charge, a login into the Bottle Container, and a
+# look at the containment the Sentry Container enforces.
 rbhofc_first_crucible() {
   zrbho0_sentinel
 
-  buc_doc_brief "Start a Crucible using local builds — ${RBCG_ARK_KLUDGE_BASE}, ${RBCG_CHARGE_BASE}, SSH, verify containment"
+  buc_doc_brief "Walks a newcomer through a first Crucible built from local images alone: a ${RBCG_ARK_KLUDGE_BASE_LETTRINE} of each image, a ${RBCG_CHARGE_BASE_LETTRINE}, a login into the ${RBCG_BOTTLE_BASE_LETTRINE} Container, and a look at the containment the ${RBCG_SENTRY_BASE_LETTRINE} Container enforces."
   buc_doc_shown || return 0
 
   local -r z_moniker="ccyolo"

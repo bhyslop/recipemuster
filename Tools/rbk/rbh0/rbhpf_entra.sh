@@ -28,6 +28,8 @@ ZRBHPF_SOURCED=1
 # carries its own inclusion guard, so a sibling sourcing it costs nothing.
 source "${BASH_SOURCE[0]%/*}/../rbc0/rbcg_breviary.sh" || buc_die_now "Failed to source rbcg_breviary.sh"
 
+# Guides the app registration in the Entra console that a Foedus needs, ending
+# with the identity-provider values the RBRF Regime records.
 rbhpf_federation_entra() {
   zrbhp0_sentinel
 

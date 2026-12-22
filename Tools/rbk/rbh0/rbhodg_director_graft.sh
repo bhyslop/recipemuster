@@ -38,6 +38,8 @@ ZRBHODG_SOURCED=1
 # nothing.
 source "${BASH_SOURCE[0]%/*}/../rbc0/rbcg_breviary.sh" || buc_die_now "Failed to source rbcg_breviary.sh"
 
+# Pushes an image built on the Station into the registry by Graft, then shows
+# the verdict its Vouch records for an image no cloud build produced.
 rbhodg_director_graft() {
   zrbho0_sentinel
 
