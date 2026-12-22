@@ -27,12 +27,9 @@ ZRBQ_SCRIPT_DIR="${BASH_SOURCE[0]%/*}"
 test -z "${ZRBQ_SOURCED:-}" || buc_die_now "Module rbq multiply sourced - check sourcing hierarchy"
 ZRBQ_SOURCED=1
 
-# The surface forms of the governed words this module speaks. The sourced file
-# carries its own inclusion guard, so a sibling sourcing it costs nothing.
+# The surface forms of the governed words this module speaks. Each sourced file
+# carries its own inclusion guard, so a sibling sourcing one costs nothing.
 source "${BASH_SOURCE[0]%/*}/../../buk/bub0/bubg_breviary.sh" || buc_die_now "Failed to source bubg_breviary.sh"
-
-# The surface forms of the governed words this module speaks. The sourced file
-# carries its own inclusion guard, so a sibling sourcing it costs nothing.
 source "${BASH_SOURCE[0]%/*}/../rbc0/rbcg_breviary.sh" || buc_die_now "Failed to source rbcg_breviary.sh"
 
 ######################################################################
@@ -57,6 +54,9 @@ zrbq_kindle() {
   # the colophon net silently lifts.
   readonly ZRBQ_RBW_WORKBENCH="rbk/rbw0/rbw_workbench.sh"
 
+  readonly ZRBQ_CHECK_PREFIX="${BURD_TEMP_DIR}/rbq_"
+  readonly ZRBQ_SHELLCHECK_PREFIX="${BURD_TEMP_DIR}/buq_shellcheck_"
+
   readonly ZRBQ_KINDLED=1
 }
 
@@ -70,6 +70,9 @@ zrbq_sentinel() {
 rbq_colophons() {
   zrbq_sentinel
 
+  buc_doc_brief "Check that every ${BUBG_TABTARGET_BASE} dispatching through this kit's workbench carries an enrolled colophon whose module file stands"
+  buc_doc_shown || return 0
+
   buc_step "Qualifying RBW colophon registrations"
 
   local z_fail_files=()
@@ -77,10 +80,13 @@ rbq_colophons() {
   local z_checked=0
 
   local z_file=""
+  local z_basename=""
+  local z_colophon=""
+  local z_module=""
   for z_file in "${ZRBQ_TT_DIR}"/*.sh; do
     test -e "${z_file}" || continue
 
-    local z_basename="${z_file##*/}"
+    z_basename="${z_file##*/}"
 
     # Load file lines (load-then-iterate)
     local z_lines=()
@@ -101,7 +107,7 @@ rbq_colophons() {
     z_checked=$((z_checked + 1))
 
     # Extract colophon from filename (everything before first delimiter)
-    local z_colophon="${z_basename%%.*}"
+    z_colophon="${z_basename%%.*}"
 
     # Check colophon exists in z_buz_colophon_roll registry
     local z_found=0
@@ -111,7 +117,7 @@ rbq_colophons() {
       z_found=1
 
       # Verify module file exists
-      local z_module="${z_buz_module_roll[${z_i}]}"
+      z_module="${z_buz_module_roll[${z_i}]}"
       test -f "${ZRBQ_RBW_DIR}/${z_module}" || {
         z_fail_files+=("${z_basename}")
         z_fail_reasons+=("module not found: ${z_module}")
@@ -147,6 +153,9 @@ rbq_colophons() {
 rbq_completeness() {
   zrbq_sentinel
 
+  buc_doc_brief "Check that every enrolled colophon has a ${BUBG_TABTARGET_BASE}"
+  buc_doc_shown || return 0
+
   buc_step "Qualifying colophon completeness (every enrolled colophon has a ${BUBG_TABTARGET_BASE})"
 
   buz_healthcheck
@@ -157,10 +166,13 @@ rbq_completeness() {
 rbq_context() {
   zrbq_sentinel
 
+  buc_doc_brief "Check that the committed command reference matches a fresh generation"
+  buc_doc_shown || return 0
+
   buc_step "Qualifying generated context freshness"
 
   local -r z_committed="${RBCC_tabtarget_context_file}"
-  local -r z_fresh="${BURD_TEMP_DIR}/rbq_context_check.md"
+  local -r z_fresh="${ZRBQ_CHECK_PREFIX}context_check.md"
 
   buz_emit_context "rbz" "${ZRBQ_TT_DIR}" > "${z_fresh}" || buc_die_now "Failed to generate context for comparison"
 
@@ -182,10 +194,13 @@ rbq_context() {
 rbq_rust_consts() {
   zrbq_sentinel
 
+  buc_doc_brief "Check that the committed Rust constants match a fresh generation"
+  buc_doc_shown || return 0
+
   buc_step "Qualifying generated Rust consts freshness"
 
   local -r z_committed="${RBCC_rbtdgc_consts_file}"
-  local -r z_fresh="${BURD_TEMP_DIR}/rbq_rust_consts_check.rs"
+  local -r z_fresh="${ZRBQ_CHECK_PREFIX}rust_consts_check.rs"
 
   rbz_emit_consts > "${z_fresh}" || buc_die_now "Failed to generate Rust consts for comparison"
 
@@ -204,8 +219,13 @@ rbq_rust_consts() {
   buc_log_args "Rust consts file is fresh"
 }
 
+# The quick health check: every tabtarget, every enrolled colophon and every
+# Nameplate in order, and the generated files current.
 rbq_fast() {
   zrbq_sentinel
+
+  buc_doc_brief "The quick health check: every ${BUBG_TABTARGET_BASE}, every enrolled colophon and every ${RBCG_NAMEPLATE_BASE_LETTRINE} in order, and the generated files current."
+  buc_doc_shown || return 0
 
   buc_step "Running fast qualification"
 
@@ -222,14 +242,19 @@ rbq_fast() {
   buc_step "Fast qualification passed"
 }
 
-# Shellcheck is surfaced standalone as rbw-tl (lint without the test suite), and
-# also runs inside the release-prep tier (rbw-tr) and the marshal-zero gate
-# (rbw-MZ). It is deliberately absent from fast qualify and the charge/ordain
-# workbench gate: routine development and container operations run already-linted,
-# shipped code and do not require the shellcheck binary.
+# Runs the shell lint over the tree's bash under the project's own suppressions,
+# and nothing more.
 rbq_shellcheck() {
   zrbq_sentinel
 
+  buc_doc_brief "Runs the shell lint over the tree's bash under the project's own suppressions, and nothing more."
+  buc_doc_shown || return 0
+
+  # Shellcheck is surfaced standalone as rbw-tl (lint without the test suite), and
+  # also runs inside the release-prep tier (rbw-tr) and the marshal-zero gate
+  # (rbw-MZ). It is deliberately absent from fast qualify and the charge/ordain
+  # workbench gate: routine development and container operations run already-linted,
+  # shipped code and do not require the shellcheck binary.
   buc_step "Running shellcheck"
 
   # Load-bearing bash lives outside Tools/ too: the vessel security-boundary
@@ -251,14 +276,19 @@ rbq_shellcheck() {
 
   buq_shellcheck "${BURC_TOOLS_DIR}" \
     "${BURD_BUK_DIR}/bus0/busc_shellcheckrc" \
-    "${BURD_TEMP_DIR}/buq_shellcheck_results.txt" \
+    "${ZRBQ_SHELLCHECK_PREFIX}results.txt" \
     "${z_extras[@]}"
 
   buc_step "Shellcheck qualification passed"
 }
 
+# The full check owed before a release: everything the quick health check
+# covers, then the shell lint over the whole tree and the full test suite.
 rbq_release() {
   zrbq_sentinel
+
+  buc_doc_brief "The full check owed before a release: everything the quick health check covers, then the shell lint over the whole tree and the full test suite."
+  buc_doc_shown || return 0
 
   buc_step "Running release qualification"
 
