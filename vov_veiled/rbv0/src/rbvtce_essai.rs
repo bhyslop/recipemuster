@@ -110,7 +110,7 @@ pub(crate) fn zrbvtce_git(dir: &Path, args: &[&str], global: &Path) -> String {
     String::from_utf8_lossy(&out.stdout).trim().to_string()
 }
 
-fn zrbvtce_str(p: &Path) -> String {
+pub(crate) fn zrbvtce_str(p: &Path) -> String {
     p.to_str().expect("scratch path is UTF-8").to_string()
 }
 
@@ -560,7 +560,7 @@ fn zrbvtce_name_line(name: &str) -> String {
 }
 
 /// This repository's root, whose kit the cut would ship.
-fn zrbvtce_kit_root() -> PathBuf {
+pub(crate) fn zrbvtce_kit_root() -> PathBuf {
     Path::new(env!("CARGO_MANIFEST_DIR"))
         .ancestors()
         .nth(2)
@@ -790,7 +790,7 @@ const ZRBVTCE_NO_CHANGE: &str = "the candidate carries no change against the bas
 
 /// A scratch root under the crate's build directory, holding a scratch global
 /// and one working repository on main with nothing in it.
-fn zrbvtce_staged_scratch(tag: &str) -> (PathBuf, PathBuf, PathBuf) {
+pub(crate) fn zrbvtce_staged_scratch(tag: &str) -> (PathBuf, PathBuf, PathBuf) {
     let nanos = std::time::SystemTime::now()
         .duration_since(std::time::UNIX_EPOCH)
         .expect("clock after the epoch")

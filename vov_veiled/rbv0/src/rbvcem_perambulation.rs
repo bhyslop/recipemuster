@@ -43,8 +43,9 @@ pub enum rbvcem_Disposition {
     /// The path is delivered: materialized into the regulus from committed
     /// bytes, and expected in the regulus's object graph.
     Ship,
-    /// The path stays behind: never materialized, and — the assertion that
-    /// matters — never present in the regulus's object graph at all, at any
+    /// The path stays behind: never staged, though an install may lay it in the
+    /// clone inside a carried kit and the cut then removes it, and — the assertion
+    /// that matters — never present in the regulus's object graph at all, at any
     /// depth of its history. A withheld path found in a regulus is a leak.
     Withhold,
 }
