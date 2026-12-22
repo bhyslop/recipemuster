@@ -21,8 +21,8 @@
 
 set -euo pipefail
 
-source "${BURD_BUK_DIR}/buc_command.sh" || exit 1
-source "${BURD_BUK_DIR}/buym_yelp.sh" || buc_die_now "Failed to source buym_yelp.sh"
+source "${BURD_BUK_DIR}/buc0/buc_command.sh" || exit 1
+source "${BURD_BUK_DIR}/buy0/buym_yelp.sh" || buc_die_now "Failed to source buym_yelp.sh"
 
 ######################################################################
 # Command Functions
@@ -54,7 +54,7 @@ zrbrw_furnish() {
 
   local -r z_rbk_kit_dir="${BASH_SOURCE[0]%/*/*}"
 
-  source "${BURD_BUK_DIR}/bupr_regime.sh" || buc_die_now "Failed to source bupr_regime.sh"
+  source "${BURD_BUK_DIR}/bup0/bupr_regime.sh" || buc_die_now "Failed to source bupr_regime.sh"
   source "${z_rbk_kit_dir}/rbc0/rbcc_constants.sh" || buc_die_now "Failed to source rbcc_constants.sh"
   source "${z_rbk_kit_dir}/rbr0/rbrw_regime.sh" || buc_die_now "Failed to source rbrw_regime.sh"
   source "${RBCC_rbrw_file}" || buc_die_now "Failed to source ${RBCC_rbrw_file}"

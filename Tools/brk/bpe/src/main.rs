@@ -27,6 +27,13 @@
 //! - `vacate --parcel <dir> --burc <burc.env>` removes the Claude Code
 //!   integration, leaving the kit directories standing.
 //!
+//! A third forms a parcel at any forge holding the parcel kit, published
+//! nowhere: handed the forge's own declaration, the target's, an empty
+//! directory, and the kits it may carry with the prefix each one's Claude
+//! assets wear, it collects the declared kits from the commit the forge stands
+//! at and stages itself and the two bootstraps beside them. Its name is
+//! `ZBPE_VERB_TRUSS`, spelled there alone.
+//!
 //! Run with `--exergue` as its first argument it prints the position the
 //! kennel's converge struck it at, and nothing else.
 //!
@@ -35,6 +42,7 @@
 //! the one place its results are reported.
 
 #![deny(warnings)]
+#![allow(non_camel_case_types)]
 
 use std::io::Write;
 use std::path::PathBuf;
@@ -51,26 +59,70 @@ const ZBPE_POSITION: &str = env!(
     "BKCH_COLLAR_POSITION is unset, so this build cannot state the position it was taken at; bpx is built through the kennel's doors, which state it: tt/bkw-h.Heel.sh bpen_app"
 );
 
-/// The two verbs, each spelled by the bootstrap that execs it.
+/// The two verbs each spelled by the bootstrap that execs it, and the verb
+/// that forms a parcel, spelled by whoever forms one.
 const ZBPE_VERB_EMPLACE: &str = "emplace";
 const ZBPE_VERB_VACATE: &str = "vacate";
+const ZBPE_VERB_TRUSS: &str = "truss";
 
-/// The two arguments each verb takes.
+/// The two arguments each install verb takes; the forming verb takes the
+/// target's the same way.
 const ZBPE_ARG_PARCEL: &str = "--parcel";
 const ZBPE_ARG_BURC: &str = "--burc";
+
+/// The forming verb's own arguments: the forge's declaration, the directory to
+/// form in, one kit it may carry per `--kit` as `<kit>=<prefix>`, and what a
+/// slash-command file and a hook file wear after that prefix.
+const ZBPE_ARG_FORGE: &str = "--forge";
+const ZBPE_ARG_INTO: &str = "--into";
+const ZBPE_ARG_KIT: &str = "--kit";
+const ZBPE_ARG_SLASH: &str = "--slash";
+const ZBPE_ARG_HOOKS: &str = "--hooks";
+const ZBPE_KIT_JOIN: char = '=';
 
 /// A refusal of the act, and a refusal of the call's shape.
 const ZBPE_EXIT_REFUSED: u8 = 1;
 const ZBPE_EXIT_USAGE: u8 = 2;
 
-const ZBPE_USAGE: &[&str] = &[
-    "bpx: install or uninstall an extracted parcel through its own engine",
-    "",
-    "  bpx emplace --parcel <parcel-dir> --burc <target burc.env, or a seat's directory>",
-    "  bpx vacate  --parcel <parcel-dir> --burc <target burc.env>",
-    "",
-    "The parcel's bootstraps exec it: bpi_install.sh and bpu_uninstall.sh at the parcel's root.", //
-];
+/// The usage, composed rather than spelled whole, so each verb's name stands
+/// in its own constant alone.
+fn zbpe_usage_lines() -> Vec<String> {
+    vec![
+        "bpx: form a parcel, or install or uninstall an extracted one through its own engine"
+            .to_string(),
+        String::new(),
+        format!(
+            "  bpx {} --parcel <parcel-dir> --burc <target burc.env, or a seat's directory>",
+            ZBPE_VERB_EMPLACE, //
+        ),
+        format!(
+            "  bpx {}  --parcel <parcel-dir> --burc <target burc.env>",
+            ZBPE_VERB_VACATE, //
+        ),
+        format!(
+            "  bpx {} {} <forge burc.env> {} <target burc.env> {} <empty or absent dir>",
+            ZBPE_VERB_TRUSS,
+            ZBPE_ARG_FORGE,
+            ZBPE_ARG_BURC,
+            ZBPE_ARG_INTO, //
+        ),
+        format!(
+            "        {} <kit>{}<prefix> [{} ...] {} <after-prefix> {} <after-prefix>",
+            ZBPE_ARG_KIT,
+            ZBPE_KIT_JOIN,
+            ZBPE_ARG_KIT,
+            ZBPE_ARG_SLASH,
+            ZBPE_ARG_HOOKS, //
+        ),
+        String::new(),
+        "The parcel's bootstraps exec it: bpi_install.sh and bpu_uninstall.sh at the parcel's root."
+            .to_string(),
+        format!(
+            "{} forms from the commit the forge stands at, refusing any uncommitted file, and publishes nothing.",
+            ZBPE_VERB_TRUSS, //
+        ),
+    ]
+}
 
 // THE INSTALL'S RESULT PHRASES, each the fixed text of one line the emplace
 // prints once its install has landed, without the `emplace:` tag; a phrase a
@@ -83,10 +135,13 @@ const ZBPE_EMPLACE_SUCCESS: &str = "success -";
 const ZBPE_EMPLACE_BINARY: &str = "canonical binary emplaced for";
 /// The binary line where it was not.
 const ZBPE_EMPLACE_NO_BINARY: &str = "no canonical binary emplaced - its kit was not taken";
-/// The owed heading over a prior edition, ahead of the prior release number.
-const ZBPE_EMPLACE_OWED_MOVING: &str = "owed - what moving from number";
-/// That heading's close, after the new release number.
+/// The owed heading over a prior edition, ahead of the prior parcel's words.
+const ZBPE_EMPLACE_OWED_MOVING: &str = "owed - what moving from";
+/// That heading's close, after the new parcel's words.
 const ZBPE_EMPLACE_OWED_ASKS: &str = "asks of your own files:";
+/// The line where the parcel laid was published nowhere.
+const ZBPE_EMPLACE_UNPUBLISHED: &str =
+    "the parcel is unpublished - its identity file names no published number";
 /// The owed heading on a first install.
 const ZBPE_EMPLACE_OWED_FIRST: &str = "owed - what this install asks of your own files:";
 /// The commit line, ahead of the commit.
@@ -133,8 +188,8 @@ fn zbpe_usage(why: &str) -> ExitCode {
         "bpx: {}",
         why, //
     ));
-    for line in ZBPE_USAGE {
-        zbpe_err(line);
+    for line in zbpe_usage_lines() {
+        zbpe_err(&line);
     }
     ExitCode::from(ZBPE_EXIT_USAGE)
 }
@@ -267,12 +322,18 @@ fn zbpe_emplace(rest: &[String]) -> ExitCode {
             ZBPE_EMPLACE_NO_BINARY, //
         )),
     }
+    if result.number == bpe::BPEE_UNPUBLISHED_NUMBER {
+        zbpe_err(&format!(
+            "emplace: {}",
+            ZBPE_EMPLACE_UNPUBLISHED, //
+        ));
+    }
     match &result.prior_number {
         Some(prior) => zbpe_err(&format!(
-            "emplace: {} {} to number {} {}",
+            "emplace: {} {} to {} {}",
             ZBPE_EMPLACE_OWED_MOVING,
-            prior,
-            result.number,
+            bpe::bpee_number_phrase(prior),
+            bpe::bpee_number_phrase(&result.number),
             ZBPE_EMPLACE_OWED_ASKS, //
         )),
         None => zbpe_err(&format!(
@@ -366,6 +427,195 @@ fn zbpe_vacate(rest: &[String]) -> ExitCode {
     ExitCode::SUCCESS
 }
 
+/// What the forming verb is handed: the forge's declaration, the target's, the
+/// directory to form in, and the kits it may carry with their assets' signets.
+struct zbpe_Forming {
+    forge: PathBuf,
+    burc: PathBuf,
+    into: PathBuf,
+    roster: bpe::bper_Roster,
+}
+
+/// The forming verb's arguments: each path named once, at least one kit, both
+/// signets once, and nothing else.
+fn zbpe_forming(rest: &[String]) -> Result<zbpe_Forming, String> {
+    let mut forge: Option<PathBuf> = None;
+    let mut burc: Option<PathBuf> = None;
+    let mut into: Option<PathBuf> = None;
+    let mut commands: Option<String> = None;
+    let mut hooks: Option<String> = None;
+    let mut kits: Vec<bpe::bper_Kit> = Vec::new();
+    let mut at = rest.iter();
+    while let Some(arg) = at.next() {
+        let value = at.next().ok_or_else(|| {
+            format!(
+                "'{}' names no value",
+                arg, //
+            )
+        })?;
+        let once = |taken: bool| match taken {
+            true => Err(format!(
+                "'{}' is named twice",
+                arg, //
+            )),
+            false => Ok(()),
+        };
+        match arg.as_str() {
+            ZBPE_ARG_FORGE => {
+                once(forge.is_some())?;
+                forge = Some(PathBuf::from(value));
+            }
+            ZBPE_ARG_BURC => {
+                once(burc.is_some())?;
+                burc = Some(PathBuf::from(value));
+            }
+            ZBPE_ARG_INTO => {
+                once(into.is_some())?;
+                into = Some(PathBuf::from(value));
+            }
+            ZBPE_ARG_SLASH => {
+                once(commands.is_some())?;
+                commands = Some(value.clone());
+            }
+            ZBPE_ARG_HOOKS => {
+                once(hooks.is_some())?;
+                hooks = Some(value.clone());
+            }
+            ZBPE_ARG_KIT => {
+                let (id, prefix) = value
+                    .split_once(ZBPE_KIT_JOIN)
+                    .filter(|(id, prefix)| !id.is_empty() && !prefix.is_empty())
+                    .ok_or_else(|| {
+                        format!(
+                            "'{}' takes <kit>{}<prefix>, not '{}'",
+                            ZBPE_ARG_KIT,
+                            ZBPE_KIT_JOIN,
+                            value, //
+                        )
+                    })?;
+                if kits.iter().any(|kit| kit.id == id) {
+                    return Err(format!(
+                        "the kit '{}' is named twice",
+                        id, //
+                    ));
+                }
+                kits.push(bpe::bper_Kit {
+                    id: id.to_string(),
+                    cipher: prefix.to_string(),
+                });
+            }
+            other => {
+                return Err(format!(
+                    "unknown argument '{}'",
+                    other, //
+                ));
+            }
+        }
+    }
+    let required = |name: &str| {
+        format!(
+            "'{}' is required",
+            name, //
+        )
+    };
+    if kits.is_empty() {
+        return Err(required(ZBPE_ARG_KIT));
+    }
+    Ok(zbpe_Forming {
+        forge: forge.ok_or_else(|| required(ZBPE_ARG_FORGE))?,
+        burc: burc.ok_or_else(|| required(ZBPE_ARG_BURC))?,
+        into: into.ok_or_else(|| required(ZBPE_ARG_INTO))?,
+        roster: bpe::bper_Roster {
+            kits,
+            signets: bpe::bpee_Signets {
+                command: commands.ok_or_else(|| required(ZBPE_ARG_SLASH))?,
+                hook: hooks.ok_or_else(|| required(ZBPE_ARG_HOOKS))?,
+            },
+        },
+    })
+}
+
+/// Forms a parcel at the forge whose declaration it is handed, for the target
+/// whose declaration it is handed, into an empty directory, staging this very
+/// executable as the parcel's install binary, and publishes it nowhere.
+fn zbpe_truss(rest: &[String]) -> ExitCode {
+    let forming = match zbpe_forming(rest) {
+        Ok(forming) => forming,
+        Err(why) => {
+            return zbpe_usage(&format!(
+                "{}: {}",
+                ZBPE_VERB_TRUSS,
+                why, //
+            ));
+        }
+    };
+    zbpe_err(&format!(
+        "{}: forming a parcel...",
+        ZBPE_VERB_TRUSS, //
+    ));
+    zbpe_err(&format!(
+        "  forge: {}",
+        forming.forge.display(), //
+    ));
+    zbpe_err(&format!(
+        "  burc: {}",
+        forming.burc.display(), //
+    ));
+    zbpe_err(&format!(
+        "  into: {}",
+        forming.into.display(), //
+    ));
+
+    let engine = match std::env::current_exe() {
+        Ok(engine) => engine,
+        Err(e) => {
+            zbpe_err(&format!(
+                "{}: error: this executable cannot name its own path to stage it: {}",
+                ZBPE_VERB_TRUSS,
+                e, //
+            ));
+            return ExitCode::from(ZBPE_EXIT_REFUSED);
+        }
+    };
+    let result = match bpe::bper_form_parcel(
+        &forming.forge,
+        &forming.burc,
+        &forming.into,
+        &forming.roster,
+        &engine,
+    ) {
+        Ok(result) => result,
+        Err(e) => {
+            zbpe_err(&format!(
+                "{}: error: {}",
+                ZBPE_VERB_TRUSS,
+                e, //
+            ));
+            return ExitCode::from(ZBPE_EXIT_REFUSED);
+        }
+    };
+
+    zbpe_out_json(serde_json::json!({
+        "number": bpe::BPEE_UNPUBLISHED_NUMBER,
+        "target": result.target,
+        "forge": result.forge,
+        "commit": result.commit,
+        "platform": result.platform,
+        "total_files": result.collected.total_files,
+        "commands_routed": result.collected.commands_routed,
+        "kit_counts": result.collected.kit_counts,
+    }));
+    zbpe_err(&format!(
+        "{}: formed {} for {} from {} - {} files",
+        ZBPE_VERB_TRUSS,
+        bpe::bpee_number_phrase(bpe::BPEE_UNPUBLISHED_NUMBER),
+        result.target,
+        result.commit,
+        result.collected.total_files, //
+    ));
+    ExitCode::SUCCESS
+}
+
 /// The process's own entry: the verbs beneath the floor's catch
 /// (`brp::brprl_lanyard`), so a panic ends the process broke rather than on the
 /// runtime's own code. Every other end is the body's.
@@ -389,8 +639,8 @@ fn zbpe_main() -> ExitCode {
     }
     match args.first().map(String::as_str) {
         None => {
-            for line in ZBPE_USAGE {
-                zbpe_out(line);
+            for line in zbpe_usage_lines() {
+                zbpe_out(&line);
             }
             ExitCode::SUCCESS
         }
@@ -400,6 +650,7 @@ fn zbpe_main() -> ExitCode {
         }
         Some(ZBPE_VERB_EMPLACE) => zbpe_emplace(&args[1..]),
         Some(ZBPE_VERB_VACATE) => zbpe_vacate(&args[1..]),
+        Some(ZBPE_VERB_TRUSS) => zbpe_truss(&args[1..]),
         Some(other) => zbpe_usage(&format!(
             "unknown verb '{}'",
             other, //

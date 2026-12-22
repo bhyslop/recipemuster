@@ -183,7 +183,6 @@ Two Bash Utility Kit regimes underlie every tool:
 
 | Colophon | Frontispiece | Purpose |
 | --- | --- | --- |
-| `buw-tt-ll` | ListLaunchers | List every registered launcher |
 | `buw-rcv` | ValidateConfigRegime | Validate BURC |
 | `buw-rcr` | RenderConfigRegime | Render BURC |
 | `buw-rsv` | ValidateStationRegime | Validate BURS |
@@ -201,8 +200,7 @@ Project Root/
 │   ├── rbrw.env             # RBRW
 │   ├── rbmf_foedera/        # one rbef_<foedus>/rbrf.env per standing foedus
 │   ├── rben_<moniker>/      # one rbrn.env per nameplate
-│   ├── rbmv_vessels/        # one rbev_<vessel>/rbrv.env per vessel, beside its build context
-│   └── buml_launchers/      # launcher scripts
+│   └── rbmv_vessels/        # one rbev_<vessel>/rbrv.env per vessel, beside its build context
 ├── tt/                      # tabtargets; ls it to see every command
 └── Tools/
     ├── buk/                 # Bash Utility Kit, the portable infrastructure
@@ -213,7 +211,7 @@ Project Root/
 
 `ls tt/` lists every command, and tab completion narrows them by prefix, as in `tt/rbw-<TAB>`.
 For each command's folio channel and purpose, read `Tools/rbk/rbai0/rbaie_tabtarget.md`, the full reference generated from the command registry.
-`Tools/buk/README.md` documents the Bash Utility Kit whole: tabtargets, launchers, regimes and dispatch.
+`Tools/buk/README.md` documents the Bash Utility Kit whole: tabtargets, their trampoline, regimes and dispatch.
 
 ## Bash Conventions
 

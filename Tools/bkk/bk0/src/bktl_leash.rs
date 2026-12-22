@@ -187,18 +187,18 @@ fn bktl_a_crates_own_pin_beats_the_one_above_it() {
 #[test]
 fn bktl_a_crate_outside_the_repository_refuses_rather_than_walking_out() {
     let holder = bktu_Lure::bktu_compose("leash-bound-holder");
-    let stranger = bktu_Lure::bktu_compose("leash-bound-stranger");
+    let outsider = bktu_Lure::bktu_compose("leash-bound-outsider");
 
-    // The stranger carries a pin of its own and stands nowhere under the holder.
+    // The outsider carries a pin of its own and stands nowhere under the holder.
     // A walk that watched only for reaching its bound would never meet it, run to
     // the filesystem root, and answer with whichever pin it passed first — a
     // build pinned by the shape of the ground around the tree.
-    let refusal = bkcl_leash::bkcl_pin(holder.bktu_root(), stranger.bktu_root())
+    let refusal = bkcl_leash::bkcl_pin(holder.bktu_root(), outsider.bktu_root())
         .expect_err("a crate outside the repository is refused");
 
     assert!(
         refusal.contains("stands outside the repository"),
-        "the refusal names the bound rather than reporting some stranger's channel: {}",
+        "the refusal names the bound rather than reporting some outside crate's channel: {}",
         refusal, //
     );
 }

@@ -23,8 +23,8 @@
 
 set -euo pipefail
 
-source "${BURD_BUK_DIR}/buc_command.sh" || exit 1
-source "${BURD_BUK_DIR}/buym_yelp.sh" || buc_die_now "Failed to source buym_yelp.sh"
+source "${BURD_BUK_DIR}/buc0/buc_command.sh" || exit 1
+source "${BURD_BUK_DIR}/buy0/buym_yelp.sh" || buc_die_now "Failed to source buym_yelp.sh"
 
 ######################################################################
 # CLI Commands
@@ -131,14 +131,14 @@ zrbob_furnish() {
   source "${z_rbk_kit_dir}/rbu0/rbuh_http.sh" || buc_die_now "Failed to source rbuh_http.sh"
   source "${z_rbk_kit_dir}/rba0/rbau_auth.sh" || buc_die_now "Failed to source rbau_auth.sh"
   source "${z_rbk_kit_dir}/rbo0/rbob_bottle.sh" || buc_die_now "Failed to source rbob_bottle.sh"
-  source "${BURD_BUK_DIR}/buf_fact.sh" || buc_die_now "Failed to source buf_fact.sh"
-  source "${BURD_BUK_DIR}/bug_git.sh" || buc_die_now "Failed to source bug_git.sh"
+  source "${BURD_BUK_DIR}/buf0/buf_fact.sh" || buc_die_now "Failed to source buf_fact.sh"
+  source "${BURD_BUK_DIR}/bug0/bug_git.sh" || buc_die_now "Failed to source bug_git.sh"
   source "${z_rbk_kit_dir}/rbf0/rbfh_hygiene.sh" || buc_die_now "Failed to source rbfh_hygiene.sh"
   source "${z_rbk_kit_dir}/rbf0/rbfc0_core.sh" || buc_die_now "Failed to source rbfc0_core.sh"
   source "${z_rbk_kit_dir}/rbf0/rbfk_kludge.sh" || buc_die_now "Failed to source rbfk_kludge.sh"
   source "${z_rbk_kit_dir}/rbf0/rbfb_beckon.sh" || buc_die_now "Failed to source rbfb_beckon.sh"
   source "${z_rbk_kit_dir}/rbo0/rboo_observe.sh" || buc_die_now "Failed to source rboo_observe.sh"
-  source "${BURD_BUK_DIR}/buz_zipper.sh" || buc_die_now "Failed to source buz_zipper.sh"
+  source "${BURD_BUK_DIR}/buz0/buz_zipper.sh" || buc_die_now "Failed to source buz_zipper.sh"
   source "${z_rbk_kit_dir}/rbz0/rbz_zipper.sh" || buc_die_now "Failed to source rbz_zipper.sh"
 
   zrbcc_kindle

@@ -24,8 +24,8 @@
 
 set -euo pipefail
 
-source "${BURD_BUK_DIR}/buc_command.sh" || exit 1
-source "${BURD_BUK_DIR}/buym_yelp.sh" || exit 1
+source "${BURD_BUK_DIR}/buc0/buc_command.sh" || exit 1
+source "${BURD_BUK_DIR}/buy0/buym_yelp.sh" || exit 1
 
 zrbhp0_furnish() {
   buc_doc_env_row "BURD_BUK_DIR          " "BUK module directory (dispatch-provided)"
@@ -38,7 +38,7 @@ zrbhp0_furnish() {
   local -r z_rbk_kit_dir="${BASH_SOURCE[0]%/*}/.."
   local -r z_rbh0_dir="${z_rbk_kit_dir}/rbh0"
 
-  source "${BURD_BUK_DIR}/buh_handbook.sh"                 || buc_die_now "Failed to source buh_handbook.sh"
+  source "${BURD_BUK_DIR}/buh0/buh_handbook.sh"                 || buc_die_now "Failed to source buh_handbook.sh"
   source "${z_rbk_kit_dir}/rbg0/rbgc_constants.sh"              || buc_die_now "Failed to source rbgc_constants.sh"
   source "${z_rbk_kit_dir}/rbc0/rbcc_constants.sh"              || buc_die_now "Failed to source rbcc_constants.sh"
   source "${z_rbk_kit_dir}/rbr0/rbrr_regime.sh"                 || buc_die_now "Failed to source rbrr_regime.sh"
@@ -57,7 +57,7 @@ zrbhp0_furnish() {
   source "${z_rbh0_dir}/rbhpe_establish.sh"   || buc_die_now "Failed to source rbhpe_establish.sh"
   source "${z_rbh0_dir}/rbhpq_quota_build.sh" || buc_die_now "Failed to source rbhpq_quota_build.sh"
   source "${z_rbh0_dir}/rbhpf_entra.sh"       || buc_die_now "Failed to source rbhpf_entra.sh"
-  source "${BURD_BUK_DIR}/buz_zipper.sh"                   || buc_die_now "Failed to source buz_zipper.sh"
+  source "${BURD_BUK_DIR}/buz0/buz_zipper.sh"                   || buc_die_now "Failed to source buz_zipper.sh"
   source "${z_rbk_kit_dir}/rbz0/rbz_zipper.sh"                  || buc_die_now "Failed to source rbz_zipper.sh"
 
   zrbcc_kindle

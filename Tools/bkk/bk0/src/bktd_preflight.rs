@@ -25,7 +25,10 @@ use super::bkcd_preflight::{
     bkcd_Absence,
     bkcd_preflight_at,
     bkcd_unready,
-    bkcd_unsupplied, //
+    bkcd_unsupplied,
+    BKCD_EXEMPLAR,
+    BKCD_KENNEL_SUITE,
+    BKCD_SUBSTRATE_SUITE, //
 };
 use super::bkce_election::{
     bkce_Geography,
@@ -41,6 +44,7 @@ use super::bkco_output::{
     BKCO_VERB_HEEL,
     BKCO_VERB_REBED, //
 };
+use super::bkcq_kibble::BKCQ_NEXTEST;
 use super::bkcr_resolve::bkcr_Collar;
 use super::bkcx_python::{
     bkcx_Collar,
@@ -54,7 +58,10 @@ use super::bkth_heel::bkth_feedroom;
 use super::bktr_resolve::bktr_lured;
 use super::bktu_lure::{
     bktu_Bent,
-    bktu_Lure, //
+    bktu_Lure,
+    BKTU_EXEMPLAR_PROJECT,
+    BKTU_KIT_BROOD,
+    BKTU_PIN_UNPLACED, //
 };
 use brp::brprc_catena::brprc_admit;
 use std::path::{
@@ -179,7 +186,7 @@ fn zbktd_rev(lure: &bktu_Lure, rev: &str) -> String {
     String::from_utf8_lossy(&out.stdout).trim().to_string()
 }
 
-/// Write an exergue file in the striker's own shape — `Tools/buk/bue_exergue.sh`'s
+/// Write an exergue file in the striker's own shape — `Tools/buk/bue0/bue_exergue.sh`'s
 /// — struck at the position given over the roots given.
 ///
 /// THE SHAPE IS COPIED AND NOT THE STRIKER, because the striker reads the real
@@ -395,6 +402,234 @@ fn bktd_the_estates_uv_kibble_at_a_version_nothing_placed_is_an_absence() {
         moved[0].supply.contains(BKCO_VERB_HEEL),
         "the absence does not name the door that places a kibble: {}",
         moved[0].supply, //
+    );
+}
+
+/// A suite collar of the given name, composed: the reading of what the kit's
+/// own suites reach asks a collar its name and nothing else.
+fn zbktd_suite_named(name: &str) -> bkcr_Collar {
+    bkcr_Collar {
+        name: name.to_string(),
+        instance: PathBuf::from(name),
+        regime: brprc_admit(
+            &format!(
+                "BKRR_COLLAR=\"{}\"\nBKRR_KIND=\"bknre_suite\"\nBKRR_MANIFEST=\"Cargo.toml\"\n\
+                 BKRR_TARGET=\"bknre_manifest\"\nBKRR_FEATURES=\"\"\nBKRR_PROFILE=\"release\"\n\
+                 BKRR_SPEND=\"bknre_reader\"\nBKRR_TAMED_CRATES=\"\"\n\
+                 BKRR_FERAL_CRATES=\"bknre_tamed\"\nBKRR_MUZZLE=\".\"\n\
+                 BKRR_EXERGUE=\"bknre_unstruck\"\nBKRR_RUNNER=\"bknre_cargo\"\n\
+                 BKRR_TONGUE=\"bknre_harness\"\n",
+                name, //
+            ),
+            "composed",
+        )
+        .expect("the collar stands inside the subset"),
+        measure: crate::bkcr_resolve::bkcr_Measure::Packages(vec!["src".to_string()]),
+    }
+}
+
+/// A KIBBLE ONE OF THE KIT'S OWN SUITES REACHES, AND NO WEANED COPY HOLDS, IS AN
+/// ABSENCE REBED HEELS OVER THE KIT'S BROOD. The kennel's suite is composed by
+/// name over a lure whose brood carries the kit's own uv and nextest
+/// declarations and whose weaned set holds neither, and the store is the
+/// hurdle's own haynet, so neither residence stands.
+///
+/// TWO CONTROLS. A residence standing is no absence; and a kibble the weaned
+/// set holds is read by the weaned set's own reading — the heel door's to
+/// perform, handed no brood — and never a second time.
+#[test]
+fn bktd_a_kibble_the_kits_own_suite_reaches_is_an_absence_rebed_heels_over_the_brood() {
+    let lure = bktu_Lure::bktu_compose("preflight-reached-kibbles");
+    let feedroom = bkth_feedroom(&lure.bktu_haynet());
+    for kibble in [BKCX_UV, BKCQ_NEXTEST] {
+        lure.bktu_kit_plant(&format!(
+            "{}/{}",
+            BKTU_KIT_BROOD,
+            kibble, //
+        ));
+    }
+    let brood = lure.bktu_root().join(BKTU_KIT_BROOD);
+    let suite = zbktd_suite_named(BKCD_KENNEL_SUITE);
+
+    let read = || {
+        bkcd_preflight_at(
+            lure.bktu_root(),
+            &bktr_lured(&lure),
+            &feedroom,
+            &ZBKTD_SELF,
+            std::slice::from_ref(&suite),
+            &[],
+        )
+        .expect("the preflight reads what the kit's own suite reaches")
+        .absent
+    };
+
+    let absent = read();
+    assert_eq!(
+        absent.len(),
+        2,
+        "both kibbles the kennel's suite reaches stand unplaced: {:?}",
+        absent, //
+    );
+    for (absence, kibble) in absent.iter().zip([BKCX_UV, BKCQ_NEXTEST]) {
+        assert_eq!(
+            absence.heel.as_deref(),
+            Some(kibble),
+            "the absence hands rebed the kibble's name: {:?}",
+            absence, //
+        );
+        assert_eq!(
+            absence.brood.as_deref(),
+            Some(brood.as_path()),
+            "the absence hands rebed the brood it reads the kibble from: {:?}",
+            absence, //
+        );
+        assert!(
+            absence.subject.contains(BKCD_KENNEL_SUITE),
+            "the absence names the suite that reaches it: {}",
+            absence.subject, //
+        );
+    }
+
+    let said = bkcd_unready(&absent, "tt/bkw-d.Derby.sh", None);
+    assert!(
+        said.contains(&format!(
+            "supplied by: {}, which performs {} {} over the kit's brood {}",
+            BKCO_VERB_REBED,
+            BKCO_VERB_HEEL,
+            BKCX_UV,
+            brood.display(), //
+        )) && !said.contains(BKCO_COLOPHON_HEEL),
+        "the act is said as rebed's over the brood, and no heel door is handed to type:\n{}",
+        said, //
+    );
+
+    let residence = absent[0].at.clone();
+    std::fs::create_dir_all(residence.parent().expect("a residence has a parent"))
+        .expect("the residence directory composes");
+    std::fs::write(&residence, "placed").expect("the placed binary writes");
+
+    let standing = read();
+    assert_eq!(
+        standing.len(),
+        1,
+        "the control: a residence standing is no absence: {:?}",
+        standing, //
+    );
+    assert_eq!(
+        standing[0].heel.as_deref(),
+        Some(BKCQ_NEXTEST),
+        "the absence left is the kibble whose residence stands nowhere: {:?}",
+        standing, //
+    );
+
+    lure.bktu_kit_plant(&format!(
+        "{}/{}",
+        BKTU_KIT_BROOD,
+        BKCQ_NEXTEST, //
+    ));
+    let declared = std::fs::read_to_string(brood.join(BKCQ_NEXTEST).join("bkrk.env"))
+        .expect("the planted declaration reads");
+    lure.bktu_write(
+        &lure.bktu_weaned_at(&format!(
+            "{}/bkrk.env",
+            BKCQ_NEXTEST, //
+        )),
+        &declared,
+    );
+
+    let weaned = read();
+    assert_eq!(
+        weaned.len(),
+        1,
+        "the control: a kibble the weaned set holds is read once: {:?}",
+        weaned, //
+    );
+    assert_eq!(
+        (weaned[0].heel.as_deref(), weaned[0].brood.as_deref()),
+        (Some(BKCQ_NEXTEST), None),
+        "the weaned copy is the heel door's to converge, handed no brood: {:?}",
+        weaned, //
+    );
+}
+
+/// AN ENVIRONMENT THE SUBSTRATE'S SUITE REACHES, OVER A STORE HOLDING NO
+/// INTERPRETER AT ITS PIN, IS AN ABSENCE NAMING THE PIN AND REBED'S ACT OVER
+/// THE BROOD. The lure's brood carries the kit's uv kibble and the hello
+/// exemplar's suite collar as the kit ships them, the exemplar's project beside
+/// them with its pin moved to a patch no store holds, and the weaned set holds
+/// none of them; the haynet store holds no uv either, so the environment is
+/// read by its record alone, and both are named.
+#[test]
+fn bktd_an_environment_the_kits_own_suite_reaches_names_its_pin_and_rebeds_act() {
+    let lure = bktu_Lure::bktu_compose("preflight-reached-environment");
+    let feedroom = bkth_feedroom(&lure.bktu_haynet());
+    for declared in [BKCX_UV, BKCD_EXEMPLAR] {
+        lure.bktu_kit_plant(&format!(
+            "{}/{}",
+            BKTU_KIT_BROOD,
+            declared, //
+        ));
+    }
+    lure.bktu_kit_plant(BKTU_EXEMPLAR_PROJECT);
+    lure.bktu_write(
+        &format!(
+            "{}/.python-version",
+            BKTU_EXEMPLAR_PROJECT, //
+        ),
+        &format!(
+            "{}\n",
+            BKTU_PIN_UNPLACED, //
+        ),
+    );
+    let brood = lure.bktu_root().join(BKTU_KIT_BROOD);
+    let suite = zbktd_suite_named(BKCD_SUBSTRATE_SUITE);
+
+    let absent = bkcd_preflight_at(
+        lure.bktu_root(),
+        &bktr_lured(&lure),
+        &feedroom,
+        &ZBKTD_SELF,
+        std::slice::from_ref(&suite),
+        &[],
+    )
+    .expect("the preflight reads what the kit's own suite reaches")
+    .absent;
+
+    let environment = absent
+        .iter()
+        .find(|absence| absence.heel.as_deref() == Some(BKCD_EXEMPLAR))
+        .unwrap_or_else(|| panic!("the exemplar's environment is no absence: {:?}", absent));
+    assert!(
+        environment.subject.contains(BKTU_PIN_UNPLACED)
+            && environment.subject.contains(BKCD_SUBSTRATE_SUITE),
+        "the absence names the pin and the suite that reaches it: {}",
+        environment.subject, //
+    );
+    assert_eq!(
+        environment.brood.as_deref(),
+        Some(brood.as_path()),
+        "the absence hands rebed the brood it reads the collar from: {:?}",
+        environment, //
+    );
+    assert!(
+        absent
+            .iter()
+            .any(|absence| absence.heel.as_deref() == Some(BKCX_UV)),
+        "the uv the environment's readings spawn is named too: {:?}",
+        absent, //
+    );
+
+    let said = bkcd_unready(&absent, "tt/bkw-d.Derby.sh", None);
+    assert!(
+        said.contains(&format!(
+            "supplied by: {}, which performs {} {} over the kit's brood",
+            BKCO_VERB_REBED,
+            BKCO_VERB_HEEL,
+            BKCD_EXEMPLAR, //
+        )) && !said.contains(BKCO_COLOPHON_HEEL),
+        "the act is said as rebed's over the brood, and no heel door is handed to type:\n{}",
+        said, //
     );
 }
 
@@ -945,6 +1180,7 @@ fn bktd_the_unready_report_names_every_absence_then_rebed_then_the_rerun() {
             supply: bkco_call(None, BKCO_VERB_HEEL, Some("bki_uv")),
             heel: Some("bki_uv".to_string()),
             strike: Vec::new(),
+            brood: None,
         },
         bkcd_Absence {
             subject: "the app collar 'app-lure'".to_string(),
@@ -953,6 +1189,7 @@ fn bktd_the_unready_report_names_every_absence_then_rebed_then_the_rerun() {
             supply: "tt/vow-b.Build.sh".to_string(),
             heel: None,
             strike: vec!["tt/vow-b.Build.sh".to_string()],
+            brood: None,
         },
         bkcd_Absence {
             subject: "the app collar 'app-outrun'".to_string(),
@@ -961,6 +1198,7 @@ fn bktd_the_unready_report_names_every_absence_then_rebed_then_the_rerun() {
             supply: "tt/vow-b.Build.sh".to_string(),
             heel: None,
             strike: vec!["tt/vow-b.Build.sh".to_string()],
+            brood: None,
         },
         bkcd_Absence {
             subject: "the environment of the python collar 'lure-py'".to_string(),
@@ -969,6 +1207,7 @@ fn bktd_the_unready_report_names_every_absence_then_rebed_then_the_rerun() {
             supply: ZBKTD_HAND_ACT.to_string(),
             heel: None,
             strike: Vec::new(),
+            brood: None,
         },
     ];
 
@@ -1053,6 +1292,7 @@ fn bktd_the_unsupplied_report_names_every_absence_under_its_own_lead() {
         supply: ZBKTD_HAND_ACT.to_string(),
         heel: None,
         strike: Vec::new(),
+        brood: None,
     }];
 
     let rebed = bkco_call(None, BKCO_VERB_REBED, None);

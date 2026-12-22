@@ -46,9 +46,9 @@ use but::buth_hurdle::buth_Bench;
 
 /// The modules a fact reading needs.
 const BUTX_MODULES: &[&str] = &[
-    "buym_yelp.sh",
-    "buc_command.sh",
-    "buf_fact.sh", //
+    "buy0/buym_yelp.sh",
+    "buc0/buc_command.sh",
+    "buf0/buf_fact.sh", //
 ];
 
 /// The tokens the coordinator reports its directories under.

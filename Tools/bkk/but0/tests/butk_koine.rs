@@ -37,8 +37,8 @@ use but::buth_hurdle::buth_Bench;
 /// The validation module and the constants beside it are the command module's
 /// to load, the seat's dispatch handing its coordinator the pointer.
 const BUTK_MODULES: &[&str] = &[
-    "buym_yelp.sh",
-    "buc_command.sh", //
+    "buy0/buym_yelp.sh",
+    "buc0/buc_command.sh", //
 ];
 
 /// What the coordinator says once enforce has passed.

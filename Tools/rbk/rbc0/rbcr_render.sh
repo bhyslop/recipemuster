@@ -19,7 +19,7 @@
 #
 # rbcr_render.sh - Backward compatibility wrapper
 #
-# This module has moved to Tools/buk/bupr_regime.sh
+# This module has moved to Tools/buk/bup0/bupr_regime.sh
 # This wrapper provides old rbcr_* function names for existing consumers.
 
 set -euo pipefail
@@ -29,7 +29,7 @@ ZRBCR_SOURCED=1
 
 # Source the actual module from BUK
 ZRBCR_WRAPPER_DIR="${BASH_SOURCE[0]%/*}"
-source "${BURD_BUK_DIR}/bupr_regime.sh" || buc_die_now "Failed to source bupr_regime.sh"
+source "${BURD_BUK_DIR}/bup0/bupr_regime.sh" || buc_die_now "Failed to source bupr_regime.sh"
 
 # Backward-compatible function aliases
 zrbcr_kindle()       { zbupr_kindle "$@"; }

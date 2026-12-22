@@ -87,7 +87,7 @@ BKRR_TONGUE=\"bknre_nextest\"
 ";
 
 /// A collar naming a runner the kennel does not spawn.
-const ZBKTM_STRANGER: &str = "\
+const ZBKTM_UNSPAWNED: &str = "\
 BKRR_COLLAR=\"suite-lure\"
 BKRR_KIND=\"bknre_suite\"
 BKRR_MANIFEST=\"Tools/lure/Cargo.toml\"
@@ -153,7 +153,7 @@ fn bktm_the_runner_the_collar_names_is_the_one_spelled() {
 /// a command nobody elected.
 #[test]
 fn bktm_a_runner_outside_the_declared_pair_refuses() {
-    let refusal = bkcm_suite(Path::new(ZBKTM_SEAT), &zbktm_collar(ZBKTM_STRANGER))
+    let refusal = bkcm_suite(Path::new(ZBKTM_SEAT), &zbktm_collar(ZBKTM_UNSPAWNED))
         .expect_err("a runner outside the pair is refused");
 
     assert!(
@@ -167,7 +167,7 @@ fn bktm_a_runner_outside_the_declared_pair_refuses() {
         assert!(
             bkcm_suite(
                 Path::new(ZBKTM_SEAT),
-                &zbktm_collar(&ZBKTM_STRANGER.replace("bknre_ketchtest", admitted))
+                &zbktm_collar(&ZBKTM_UNSPAWNED.replace("bknre_ketchtest", admitted))
             )
             .is_ok(),
             "the control: {} composes, so the refusal above is about the value and not about the \

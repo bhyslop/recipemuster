@@ -31,7 +31,7 @@ pub struct rbvcer_Captured {
 
 /// Env-var prefixes of inherited BUK dispatch state, scrubbed before a child
 /// tabtarget runs so it starts from the same blank slate a terminal invocation
-/// gives it. The child's own launcher (bul_launcher → bud_dispatch) rebuilds
+/// gives it. The child's own road (bul_turnpike → bud_dispatch) rebuilds
 /// every one of these. The environment regime (BURE_) is the operator's ambient
 /// and is stripped by nothing, so it is absent here.
 const ZRBVCER_SCRUB_PREFIXES: &[&str] = &[

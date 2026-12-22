@@ -29,14 +29,14 @@ set -euo pipefail
 
 BKW_SCRIPT_DIR="${BASH_SOURCE[0]%/*}"
 
-source "${BURD_BUK_DIR}/buc_command.sh" || exit 1
-source "${BURD_BUK_DIR}/buym_yelp.sh" || exit 1
+source "${BURD_BUK_DIR}/buc0/buc_command.sh" || exit 1
+source "${BURD_BUK_DIR}/buy0/buym_yelp.sh" || exit 1
 
 # The band's range, its gate codes and the verdict codes, from the substrate's
 # generated constants, sourced at this process's entry. The sourced file carries
 # its own inclusion guard, so a sibling sourcing it costs nothing.
-source "${BASH_SOURCE[0]%/*}/../../buk/bubg_breviary.sh" || buc_die_now "Failed to source bubg_breviary.sh"
-source "${BURD_BUK_DIR}/buz_zipper.sh" || buc_die_now "Failed to source buz_zipper.sh"
+source "${BASH_SOURCE[0]%/*}/../../buk/bub0/bubg_breviary.sh" || buc_die_now "Failed to source bubg_breviary.sh"
+source "${BURD_BUK_DIR}/buz0/buz_zipper.sh" || buc_die_now "Failed to source buz_zipper.sh"
 source "${BKW_SCRIPT_DIR}/bkz_zipper.sh" || buc_die_now "Failed to source bkz_zipper.sh"
 
 # Show filename on each displayed line

@@ -300,13 +300,12 @@ fn rbvteu_class_self_proof_fails_a_leaking_matcher() {
     }
 }
 
-/// The four standing rows excuse the veiled-dir class alone, and no other.
+/// The standing veil-only rows excuse the veiled-dir class alone, and no other.
 #[test]
 fn rbvteu_standing_exemptions_keep_only_the_veil_class() {
     for rel in [
         "Tools/rbk/rbt0/src/rbtchd_damnatio.rs",
         "Tools/rbk/rbt0/src/rbtchn_conformance.rs",
-        "rbmm_moorings/buml_launchers/launcher.rbvw_workbench.sh",
     ] {
         assert!(
             zrbvceu_exempt_from(rel, zrbvceu_Class::Veil),
@@ -336,8 +335,8 @@ fn rbvteu_residue_excuses_its_class_only() {
         "rbvteu-residue-root-{}",
         std::process::id(), //
     ));
-    let residue = "Tools/buk/buym_yelp.sh";
-    let shipped = "Tools/buk/bud_dispatch.sh";
+    let residue = "Tools/buk/buy0/buym_yelp.sh";
+    let shipped = "Tools/buk/bud0/bud_dispatch.sh";
     let token_line = "STAND=../jjqz_example\n";
     let memo_line = "NOTE=memo-29990101-example-slug\n";
     for (rel, text) in [

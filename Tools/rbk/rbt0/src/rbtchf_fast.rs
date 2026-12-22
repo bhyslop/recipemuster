@@ -84,11 +84,11 @@ use crate::rbtgec_consts::{
 // these are repo-root-relative. Hoisted so running-code
 // joins reference a named const rather than an inline magic string.
 pub(crate) const RBTCHF_RBK_ROOT: &str = "Tools/rbk";
-pub(crate) const RBTCHF_BUV_VALIDATION: &str = "Tools/buk/buv_validation.sh";
-const RBTCHF_BUC_COMMAND: &str = "Tools/buk/buc_command.sh";
-const RBTCHF_BUYM_YELP: &str = "Tools/buk/buym_yelp.sh";
-const RBTCHF_BUBC_CONSTANTS: &str = "Tools/buk/bubc_constants.sh";
-const RBTCHF_BURD_REGIME: &str = "Tools/buk/burd_regime.sh";
+pub(crate) const RBTCHF_BUV_VALIDATION: &str = "Tools/buk/buv0/buv_validation.sh";
+const RBTCHF_BUC_COMMAND: &str = "Tools/buk/buc0/buc_command.sh";
+const RBTCHF_BUYM_YELP: &str = "Tools/buk/buy0/buym_yelp.sh";
+const RBTCHF_BUBC_CONSTANTS: &str = "Tools/buk/bub0/bubc_constants.sh";
+const RBTCHF_BURD_REGIME: &str = "Tools/buk/bur0/burd_regime.sh";
 const RBTCHF_BURD_FILE_KEY: &str = "BURD_BURD_FILE";
 const RBTCHF_RBLDS_SPINE: &str = "Tools/rbk/rbl0/rblds_spine.sh";
 
@@ -3305,7 +3305,7 @@ fn rbtchf_gm_https_remote(dir: &Path) -> rbtcee_Verdict {
 // rbrv.env plus the Dockerfile and context it declares, so an edit elsewhere
 // under the root leaves the pin current and an edit in the set stales it.
 
-const RBTCHF_BUZ_ZIPPER: &str = "Tools/buk/buz_zipper.sh";
+const RBTCHF_BUZ_ZIPPER: &str = "Tools/buk/buz0/buz_zipper.sh";
 const RBTCHF_KC_NAMEPLATE: &str = "tadmor";
 const RBTCHF_KC_PIN_VESSEL: &str = "garvel";
 const RBTCHF_KC_OTHER_VESSEL: &str = "hollin";

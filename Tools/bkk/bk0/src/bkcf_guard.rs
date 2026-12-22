@@ -444,7 +444,7 @@ pub fn bkcf_seat_position(repository: &Path, election: &[String]) -> Result<Stri
 
     let text = String::from_utf8(out.stdout).map_err(|err| {
         format!(
-            "git log emitted no readable text: {}",
+            "`git log` emitted no readable text: {}",
             err, //
         )
     })?;

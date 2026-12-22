@@ -205,16 +205,20 @@ const ZBKM_CONVERGE: &str = ZBKM_DOOR_HEEL;
 /// by standing a real linked worktree rather than by mutating the process every
 /// other hurdle in the same runner is also standing in.
 ///
-/// CALLED BY THE ARMS THAT CONSUME A DELIVERED ROOT AND BY NO OTHER, which is
-/// the reading's laziness held where it is decided. The bare self-report above
+/// CALLED BY THE ARMS THAT CONSUME A DELIVERED ROOT, AND BY THE SHARED-COPY
+/// CHECK WHERE THE SHARED YARD STANDS BESIDE THE REPOSITORY, which is the
+/// reading's laziness held where it is decided. The bare self-report above
 /// returns before any door arm is reached, and it must: `bkcp_position.sh` runs
 /// the kennel bare and treats any non-zero exit as no position, so a geography
 /// refusal standing ahead of that report would counterfeit staleness at the
 /// whistle and at the build module's gate. The derby's preflight is such an
 /// arm — it holds the election over every app collar, behind the delouse and
 /// ahead of the walk — and it takes the reading inside the derby arm, so the
-/// bare self-report has already returned. Suites, the muzzle, lineup, gangline,
-/// scoop and the leash register never call it.
+/// bare self-report has already returned. The shared-copy check
+/// (`zbkm_shared_copy`) stands behind that report too, and asks only once the
+/// yard is found standing, so a repository with no yard beside it spends no git
+/// question there. Suites, the muzzle, lineup, gangline, scoop and the leash
+/// register never call it for themselves.
 ///
 /// A GEOGRAPHY THAT DOES NOT DERIVE FENCES THE DOOR, never a fallback to self:
 /// a fallback would turn a worktree whose main worktree is gone into a quiet own
@@ -343,6 +347,246 @@ fn zbkm_dispatched(repository: &Path) -> bkcr_resolve::bkcr_Dispatch {
     dispatch
 }
 
+/// The directory a station keeps beside each repository for what crosses
+/// between its accounts. Its standing is what arms the shared-copy check.
+///
+/// SPELLED WHOLE, AS A FIXED DIRNAME AND NEVER A COMPOSED ONE. The kennel ships
+/// to repositories holding none of the tools that also name this directory, so
+/// it is a constant of this face rather than a value read from any of them.
+const ZBKM_SHARED_YARD: &str = "vvp_parcels";
+
+/// The directory beneath the shared yard holding one subdirectory per
+/// repository, each carrying a copy of that repository's declaration.
+///
+/// LAID BY HAND, ONCE PER STATION, and never by a door or a session: it stands
+/// at the yard's own mode so that every account of the station may lay its
+/// repository's subdirectory beneath it, and a door laying it would lay it at
+/// that door's account's default mode, closed to every other account. Where it
+/// stands nowhere the refusal prints the operator's command that lays it, and
+/// runs it never.
+const ZBKM_SHARED_COPIES: &str = "vvp_jetty";
+
+/// The mode the station's operator lays the shared copies' directory at, and
+/// the mode the refusal's laying command names: the yard's own, writable by
+/// every account and sticky, so no account removes another's subdirectory.
+///
+/// THE CONSTANT'S, NEVER THE DISK'S. Nothing here compares the yard's mode
+/// against it, and reading a mode off the disk spells differently by platform.
+const ZBKM_SHARED_MODE: &str = "1777";
+
+/// The basename of a repository's declaration beneath its moorings, and of the
+/// copy beneath its own subdirectory.
+const ZBKM_DECLARATION: &str = "burc.env";
+
+/// The declaration's field naming the repository's own subdirectory of the
+/// shared copies.
+const ZBKM_ENDONYM_FIELD: &str = "BURC_ENDONYM";
+
+/// Refuse the door where the repository is a main checkout, the shared yard
+/// stands beside it, and the copy of its declaration beneath that yard is not
+/// byte for byte the declaration it holds.
+///
+/// THE COPY IS HOW THE STATION'S OTHER ACCOUNTS READ THIS REPOSITORY'S
+/// DECLARATION, and they cannot read the repository itself. A copy that has
+/// fallen behind is read by them as current, silently; refusing here, at the
+/// next door after the declaration moved, is what makes the drift loud at the
+/// one seat that can mend it.
+///
+/// ONLY A MAIN CHECKOUT IS JUDGED. Many linked worktrees of one repository stand
+/// at once, and one whose work edits the declaration holds a different file from
+/// its siblings; judged against one shared copy they would contradict each
+/// other. A declaration reaches the main checkout by a landing, and the copy is
+/// owed from there.
+///
+/// LAZY BY LAW. The yard is tested first, so a repository with nothing beside it
+/// spends no git question, and only then is the geography read — the derived
+/// geography itself (`zbkm_geography`), never a second derivation of the same
+/// fact. A geography that does not derive fences here as it does at every arm
+/// that reads one.
+///
+/// FAILS CLOSED. Once the yard stands at a main checkout, a declaration that
+/// does not read, or an endonym that is not one path segment, refuses naming
+/// what failed; nothing here passes on a reading it could not take.
+///
+/// NO DOOR WRITES THE COPY. The refusal prints the command line that lays it,
+/// guarded so that it never lays the shared copies' directory itself, and the
+/// person or session who meets the refusal runs it. Where that directory stands
+/// nowhere, the refusal prints two lines: first the station operator's command
+/// that lays it at its mode, then the copy's line. It runs neither.
+///
+/// NO PRINTED LINE FAILS IN SILENCE. Each either succeeds when run as printed
+/// or says what must stand first: the copy's line, run where the shared copies'
+/// directory stands nowhere, says so on its error stream and exits non-zero,
+/// laying nothing.
+///
+/// ONE READ BESIDE THE REPOSITORY, AND NO OTHER: the copy is the single file
+/// outside the tree a door reads, by the operator's ruling, and it is read only
+/// to be compared.
+///
+/// BEHIND THE BARE SELF-REPORT, which a position probe reads and which must not
+/// be refused, and behind the dispatch reading, which names the moorings the
+/// declaration stands in.
+fn zbkm_shared_copy(repository: &Path, dispatch: &bkcr_resolve::bkcr_Dispatch) {
+    let Some(beside) = repository.parent() else {
+        return;
+    };
+    let yard = beside.join(ZBKM_SHARED_YARD);
+    if !yard.is_dir() {
+        return;
+    }
+
+    if zbkm_geography(repository).bkce_delivered().is_some() {
+        return;
+    }
+
+    let opening = format!(
+        "the repository at {} is a main checkout with {} standing beside it",
+        repository.display(),
+        yard.display(), //
+    );
+
+    let Some(moorings) = dispatch.bkcr_said(bkcr_resolve::BKCR_CONFIG_DIR_VAR) else {
+        bkco_error_now!(
+            "{}, so its doors compare a copy of its declaration against the declaration itself, \
+             and the dispatch at {} names no {} to find that declaration in",
+            opening,
+            dispatch.bkcr_whence(),
+            bkcr_resolve::BKCR_CONFIG_DIR_VAR, //
+        );
+        zbkm_fenced();
+    };
+    let declaration = Path::new(moorings).join(ZBKM_DECLARATION);
+
+    let declared = match std::fs::read(&declaration) {
+        Ok(bytes) => bytes,
+        Err(err) => {
+            bkco_error_now!(
+                "{}, so its doors compare a copy of its declaration against the declaration \
+                 itself, and the declaration at {} could not be read: {}",
+                opening,
+                declaration.display(),
+                err, //
+            );
+            zbkm_fenced();
+        }
+    };
+
+    let regime = match brp::brprc_catena::brprc_read(&declaration) {
+        Ok(regime) => regime,
+        Err(err) => {
+            bkco_error_now!(
+                "{}, so its doors compare a copy of its declaration against the declaration \
+                 itself, and the declaration did not read: {}",
+                opening,
+                err, //
+            );
+            zbkm_fenced();
+        }
+    };
+
+    let endonym = regime
+        .brprc_scalar(ZBKM_ENDONYM_FIELD)
+        .map(str::trim)
+        .unwrap_or_default();
+    if !zbkm_one_segment(endonym) {
+        bkco_error_now!(
+            "{}, so its doors compare a copy of its declaration against the declaration itself, \
+             and the declaration at {} names its copy's directory by {}, which must be one path \
+             segment and reads '{}' — set it to the repository's own name and drive the door again",
+            opening,
+            declaration.display(),
+            ZBKM_ENDONYM_FIELD,
+            endonym, //
+        );
+        zbkm_fenced();
+    }
+
+    let copies = yard.join(ZBKM_SHARED_COPIES);
+    let held = copies.join(endonym);
+    let copy = held.join(ZBKM_DECLARATION);
+    let lay = format!(
+        "if test -d '{}'; then mkdir -p '{}' && cp '{}' '{}'; \
+         else echo '{} stands nowhere, and must be laid first' >&2; false; fi",
+        copies.display(),
+        held.display(),
+        declaration.display(),
+        copy.display(),
+        copies.display(), //
+    );
+
+    if !copies.is_dir() {
+        let laying = format!(
+            "mkdir -m {} '{}'",
+            ZBKM_SHARED_MODE,
+            copies.display(), //
+        );
+        bkco_error_now!(
+            "{}, and no directory stands at {}, where each repository of this {} keeps a copy of \
+             its declaration for the {} other accounts to read: every kennel door here refuses \
+             until the copy at {} matches the declaration at {} byte for byte. That directory is \
+             laid once per {}, by the {} operator, at its setup and at the mode of {} itself ({}); \
+             no door and no session lays it. Ask the {} operator to lay it with the first line \
+             below, then lay the copy with the second and drive the door again:\n  {}\n  {}",
+            opening,
+            copies.display(),
+            bkk::bkg_breviary::BKG_BUS_STATION_BASE,
+            bkk::bkg_breviary::BKG_BUS_STATION_POSSESSIVE,
+            copy.display(),
+            declaration.display(),
+            bkk::bkg_breviary::BKG_BUS_STATION_BASE,
+            bkk::bkg_breviary::BKG_BUS_STATION_POSSESSIVE,
+            yard.display(),
+            ZBKM_SHARED_MODE,
+            bkk::bkg_breviary::BKG_BUS_STATION_POSSESSIVE,
+            laying,
+            lay, //
+        );
+        zbkm_fenced();
+    }
+
+    let found = match std::fs::read(&copy) {
+        Ok(bytes) if bytes == declared => return,
+        Ok(_) => format!(
+            "the copy at {} differs from the declaration at {}",
+            copy.display(),
+            declaration.display(), //
+        ),
+        Err(err) if err.kind() == std::io::ErrorKind::NotFound => format!(
+            "no copy of the declaration at {} stands at {}",
+            declaration.display(),
+            copy.display(), //
+        ),
+        Err(err) => format!(
+            "the copy at {} of the declaration at {} could not be read: {}",
+            copy.display(),
+            declaration.display(),
+            err, //
+        ),
+    };
+
+    bkco_error_now!(
+        "{}, and {}: every kennel door here refuses until that copy matches the declaration byte \
+         for byte, so each account of this {} reads the declaration this checkout holds — lay the \
+         copy and drive the door again:\n  {}",
+        opening,
+        found,
+        bkk::bkg_breviary::BKG_BUS_STATION_BASE,
+        lay, //
+    );
+    zbkm_fenced();
+}
+
+/// Whether a value names exactly one path segment: no separator, and neither
+/// the current nor the parent directory.
+fn zbkm_one_segment(value: &str) -> bool {
+    let mut parts = Path::new(value).components();
+    !value.contains('/')
+        && matches!(
+            (parts.next(), parts.next()),
+            (Some(std::path::Component::Normal(_)), None)
+        )
+}
+
 /// The process's own entry: the door face, run so that broke can reach it.
 ///
 /// BROKE ARRIVES HERE AS AN UNWIND and leaves as the standard library's failure
@@ -400,6 +644,8 @@ fn zbkm_main() {
     zbkm_inherited();
 
     let dispatch = zbkm_dispatched(&repository);
+
+    zbkm_shared_copy(&repository, &dispatch);
 
     match door.as_str() {
         ZBKM_DOOR_MUSH => zbkm_mush(&repository, &dispatch, rest),
@@ -3426,10 +3672,12 @@ fn zbkm_ready(
 }
 
 /// One act rebed performs for an absence the preflight names: a heel of a
-/// collar, or a strike door the collar declares.
+/// collar, heel's own act over a declaration of the kit's brood, or a strike
+/// door the collar declares.
 #[derive(Debug, Clone, PartialEq, Eq)]
 enum zbkm_Supply {
     Heel(String),
+    Brood(String, PathBuf),
     Strike(String),
 }
 
@@ -3520,9 +3768,12 @@ fn zbkm_rebed(repository: &Path, dispatch: &bkcr_resolve::bkcr_Dispatch, rest: &
         let ready = zbkm_ready(repository, dispatch, &collars, &seated);
 
         let next = ready.absent.iter().find_map(|absence| {
-            let acts: Vec<zbkm_Supply> = match &absence.heel {
-                Some(name) => vec![zbkm_Supply::Heel(name.clone())],
-                None => absence
+            let acts: Vec<zbkm_Supply> = match (&absence.heel, &absence.brood) {
+                (Some(name), Some(brood)) => {
+                    vec![zbkm_Supply::Brood(name.clone(), brood.clone())]
+                }
+                (Some(name), None) => vec![zbkm_Supply::Heel(name.clone())],
+                (None, _) => absence
                     .strike
                     .iter()
                     .cloned()
@@ -3553,7 +3804,7 @@ fn zbkm_rebed(repository: &Path, dispatch: &bkcr_resolve::bkcr_Dispatch, rest: &
 
             let heeled = performed
                 .iter()
-                .filter(|act| matches!(act, zbkm_Supply::Heel(_)))
+                .filter(|act| matches!(act, zbkm_Supply::Heel(_) | zbkm_Supply::Brood(_, _)))
                 .count();
             // THE VERDICT IS THE VOICE'S, and it says what the converge laid: the
             // packages the fetches added to the station's cache, every other
@@ -3577,6 +3828,32 @@ fn zbkm_rebed(repository: &Path, dispatch: &bkcr_resolve::bkcr_Dispatch, rest: &
         );
 
         let spawned = match &act {
+            // HEEL'S ACT OVER THE KIT'S BROOD IS PERFORMED HERE, in this
+            // process, and is the one act this verb does not spawn: the heel
+            // door reads the weaned set alone, and the declaration stands in
+            // none.
+            zbkm_Supply::Brood(name, brood) => {
+                match zbkm_brood_heel(repository, dispatch, name, brood) {
+                    Ok(laid) => {
+                        bkco_voice_now!(
+                            "supplied {}: {} — {}",
+                            subject,
+                            ran,
+                            laid, //
+                        );
+                        performed.push(act.clone());
+                        continue;
+                    }
+                    Err(err) => {
+                        bkco_error_now!(
+                            "'{}' did not land: {}",
+                            ran,
+                            err, //
+                        );
+                        bkco_output::bkco_broke();
+                    }
+                }
+            }
             zbkm_Supply::Heel(name) => std::process::Command::new(&executable)
                 .arg(ZBKM_DOOR_HEEL)
                 .arg(name)
@@ -3644,8 +3921,100 @@ fn zbkm_supply_said(act: &zbkm_Supply) -> String {
             ZBKM_DOOR_HEEL,
             name, //
         ),
+        zbkm_Supply::Brood(name, brood) => format!(
+            "{} {} over the kit's brood {}",
+            ZBKM_DOOR_HEEL,
+            name,
+            brood.display(), //
+        ),
         zbkm_Supply::Strike(door) => door.clone(),
     }
+}
+
+/// Heel's own act over a declaration the kit's brood carries, performed in this
+/// process — the kibble placed, or the python collar's environment converged —
+/// answering what it laid.
+///
+/// IN PROCESS, BECAUSE THE HEEL DOOR READS THE WEANED SET ALONE, and this
+/// declaration stands in no weaned copy: it is what one of the kit's own suites
+/// reaches. The acts are the heel arms' own (`bkch_heel::bkch_kibble`,
+/// `bkch_heel::bkch_python`), handed this dispatch reading the brood as its set
+/// (`bkcr_from_brood`), so only the set the declaration is read from differs;
+/// the findings gate stands ahead of each act as it stands at the heel door,
+/// and a python act holds the checkout's yard as the heel door's does.
+fn zbkm_brood_heel(
+    repository: &Path,
+    dispatch: &bkcr_resolve::bkcr_Dispatch,
+    name: &str,
+    brood: &Path,
+) -> Result<String, String> {
+    let bred = dispatch.bkcr_from_brood(brood);
+
+    let kibbled = bkcq_kibble::bkcq_walk(repository, brood)?
+        .iter()
+        .any(|instance| instance.file_name().is_some_and(|held| held == name));
+
+    if kibbled {
+        let resolved = bkcq_kibble::bkcq_resolve(repository, brood, name)?;
+        if !resolved.findings.is_empty() {
+            return Err(format!(
+                "the kibble '{}' at {} carries {} finding(s), and no door operates on a kibble \
+                 that does not conform: {}",
+                name,
+                resolved.kibble.instance.display(),
+                resolved.findings.len(),
+                resolved.findings.join("; "), //
+            ));
+        }
+
+        let feedroom = bkcq_kibble::bkcq_feedroom(&bred)?;
+        let residence = resolved.kibble.bkcq_residence(&feedroom);
+
+        return match bkch_heel::bkch_kibble(repository, &bred, &resolved.kibble, &feedroom)? {
+            bkch_heel::bkch_Kibbled::Current => Ok(format!(
+                "current at {}, so nothing was fetched",
+                residence.display(), //
+            )),
+            bkch_heel::bkch_Kibbled::Placed(from) => Ok(format!(
+                "fetched {}, digest proven, and placed at {}",
+                from,
+                residence.display(), //
+            )),
+        };
+    }
+
+    let resolved = bkcx_python::bkcx_resolve(repository, &bred, name)?;
+    let barring = resolved.bkcx_findings_but_lock();
+    if !barring.is_empty() {
+        return Err(format!(
+            "the python collar '{}' at {} carries {} finding(s), and no door operates on a collar \
+             that does not conform: {}",
+            name,
+            resolved.collar.instance.display(),
+            barring.len(),
+            barring.join("; "), //
+        ));
+    }
+
+    let _yard = zbkm_heel_yard(dispatch);
+
+    let environed = bkch_heel::bkch_python(repository, &bred, &resolved.collar)?;
+
+    bkco_trace_now!(
+        "{}",
+        environed.installed, //
+    );
+    bkco_trace_now!(
+        "{}",
+        environed.synced, //
+    );
+
+    Ok(format!(
+        "the project at {} stands on CPython {} in the environment at {}, synced from its lock",
+        resolved.collar.bkcx_project().display(),
+        environed.pinned,
+        environed.environment.display(), //
+    ))
 }
 
 /// The cargo verb that lays every package a manifest's lock names without

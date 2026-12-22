@@ -17,8 +17,8 @@
 
 set -euo pipefail
 
-source "${BURD_BUK_DIR}/buc_command.sh"
-source "${BURD_BUK_DIR}/buym_yelp.sh"
+source "${BURD_BUK_DIR}/buc0/buc_command.sh"
+source "${BURD_BUK_DIR}/buy0/buym_yelp.sh"
 
 ######################################################################
 # Furnish replicas — each runs, in the child shell the module's ally check
@@ -63,7 +63,7 @@ zrbvq_rbrd_furnish() {
 
 # The federation regime's file is the active foedus's, found as its furnish finds it
 zrbvq_rbrf_furnish() {
-  source "${BURD_BUK_DIR}/bug_git.sh"
+  source "${BURD_BUK_DIR}/bug0/bug_git.sh"
   source "${ZRBVQ_RBK_DIR}/rbc0/rbcc_constants.sh"
   source "${ZRBVQ_RBK_DIR}/rbr0/rbrf_regime.sh"
   source "${RBCC_rbrr_file}"
@@ -243,7 +243,7 @@ zrbvq_furnish() {
 
   local -r z_dir="${BASH_SOURCE[0]%/*}"
 
-  source "${BURD_BUK_DIR}/bupr_regime.sh" || buc_die_now "Failed to source bupr_regime.sh"
+  source "${BURD_BUK_DIR}/bup0/bupr_regime.sh" || buc_die_now "Failed to source bupr_regime.sh"
   source "${z_dir}/rbvq_regime.sh" || buc_die_now "Failed to source rbvq_regime.sh"
 
   zburd_enforce

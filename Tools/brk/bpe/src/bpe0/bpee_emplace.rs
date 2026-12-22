@@ -44,20 +44,23 @@
 //!    repository, inited on a first lay, and given its regime declaration here
 //! 1. Parse burc.env, resolve paths relative to burc.env location
 //! 2. Verify git repo is clean — a seat skips both gates
-//! 3. Read the record from the parcel
+//! 3. Read the identity file from the parcel
 //! 4. Elect the taken set: parcel kits intersected with BURC_MANAGED_KITS,
 //!    refusing only an empty intersection, then read the report of what the
 //!    consumer's own files owe while the edition being replaced still stands,
 //!    and remove the kits the standing record names that the target no longer
 //!    declares
-//! 5. Delete the record directory, the elder one where it stands, and the taken
+//! 5. Delete the identity file's directory, the elder one where it stands, and the taken
 //!    kits' directories (nuclear cleanup)
-//! 6. Create the record directory, write the record of the taken set
-//! 7. Copy the taken kits, route commands/hooks of taken ciphers only
+//! 6. Create the identity file's directory, write the identity file of the taken set
+//! 7. Copy the taken kits, route commands/hooks of taken ciphers only; a
+//!    seat also takes every other directory the parcel carries under its kits
+//!    directory, at the same path beneath the tools directory, which the
+//!    record does not name
 //! 8. When the caller's binary kit is taken: emplace the canonical binary,
 //!    purge siblings
-//! 9. A seat: write its regime — launcher stubs, the taken kits' tabtarget
-//!    exemplars, the station door, the precinct's rosters — and commit the lay
+//! 9. A seat: write its regime — the taken kits' tabtarget exemplars, the
+//!    station door, the precinct's rosters — and commit the lay
 //!
 //! The clean-tree check at step 2 is what makes the resulting dirt legible:
 //! everything standing uncommitted afterward is this install and nothing else.
@@ -68,10 +71,10 @@
 //! Vacate behavior (removes Claude integration, preserves kit scripts):
 //! 0. Read the behest from the parcel it is handed
 //! 1. Parse burc.env, verify git clean
-//! 2. Read the standing record, at either seat, to get kit list
+//! 2. Read the standing identity file, at either seat, to get kit list
 //! 3. Remove commands and hooks from .claude/
 //! 4. Delete the canonical binary and its siblings, where the caller names one
-//! 5. Delete the record and its directory
+//! 5. Delete the identity file and its directory
 //!
 //! Note: Kit directories (buk/, jjk/, etc.) are intentionally preserved.
 //! They contain open-source utilities usable outside Claude Code.
@@ -97,6 +100,24 @@ use brp::brprs_scrivener::{
 // =============================================================================
 // Constants
 // =============================================================================
+
+/// The number an identity file carries where its parcel was published nowhere:
+/// no registry allocates it, the first allocated number being 1000, and it is
+/// the digits a commit subject already shows where no installation stands.
+pub const BPEE_UNPUBLISHED_NUMBER: &str = "0000";
+
+/// The words the install prints for the parcel an identity file's number names:
+/// the number itself where one was published, and the unpublished parcel where
+/// none was, so no report reads `0000` as a release.
+pub fn bpee_number_phrase(number: &str) -> String {
+    if number == BPEE_UNPUBLISHED_NUMBER {
+        return "an unpublished parcel".to_string();
+    }
+    format!(
+        "number {}",
+        number, //
+    )
+}
 
 /// Record JSON field tags (must match the release module's)
 const BPEE_TAMGA_NUMBER: &str = "vvmt_tamga";
@@ -256,7 +277,7 @@ fn zbpee_standing(root: &Path) -> Result<Option<zbpee_Standing>, String> {
     };
     let body = fs::read_to_string(root.join(spelling.seat)).map_err(|e| {
         format!(
-            "Failed to read the prior record {}: {}",
+            "Failed to read the prior identity file {}: {}",
             spelling.seat,
             e, //
         )
@@ -433,8 +454,8 @@ fn zbpee_init_seat(root: &Path) -> Result<(), String> {
 /// Answers the commit.
 fn zbpee_commit_seat(root: &Path, number: &str) -> Result<String, String> {
     let message = format!(
-        "the seat form laid number {} at {}",
-        number,
+        "the seat form laid {} at {}",
+        bpee_number_phrase(number),
         root.display(), //
     );
     zbpee_seat_git(root, &["add", "-A"])?;
@@ -451,16 +472,14 @@ fn zbpee_commit_seat(root: &Path, number: &str) -> Result<String, String> {
 /// for the private seat carries no starter kit. Their home is the starter kit's
 /// own directory, read across the kit line: the crate stands in the Bash Rust
 /// kit, and the templates stay the starter kit's files.
-const ZBPEE_TEMPLATE_BURC: &str = include_str!("../../../../bpk/bpt_burc.env");
-const ZBPEE_TEMPLATE_LAUNCHER: &str = include_str!("../../../../bpk/bpt_launcher.sh");
-const ZBPEE_TEMPLATE_STATION: &str = include_str!("../../../../bpk/bpt_station.sh");
+const ZBPEE_TEMPLATE_BURC: &str = include_str!("../../../../bpk/bpt0/bpt_burc.env");
+const ZBPEE_TEMPLATE_STATION: &str = include_str!("../../../../bpk/bpt0/bpt_station.sh");
 
 /// The declaration's kit assignment, replaced whole whatever placeholder the
 /// template stands in it, and the other templates' one substitution each,
 /// spelled as the template spells it.
 const ZBPEE_KITS_ASSIGN: &str = "BURC_MANAGED_KITS=";
 const ZBPEE_ENDONYM_ASSIGN: &str = "BURC_ENDONYM=";
-const ZBPEE_NEEDLE_WORKBENCH: &str = "buk/buw_workbench.sh";
 const ZBPEE_NEEDLE_MOORINGS: &str = "«your-moorings-dirname»";
 
 /// The station door's basename, as the station template's own header names it.
@@ -469,22 +488,20 @@ const ZBPEE_STATION_DOOR: &str = "buw-SI.StationInit.sh";
 /// The directory a kit carries its tabtarget exemplars in.
 const ZBPEE_EXEMPLAR_DIR: &str = "tt";
 
-/// The trampoline's moorings assignment, and the opening of a door's
-/// configuration line, whose first word names the door's launcher.
+/// The trampoline's moorings assignment.
 const ZBPEE_MOORINGS_ASSIGN: &str = "z_moorings_dir=\"";
-const ZBPEE_MOORINGS_REF: &str = "${z_moorings_dir}/";
-const ZBPEE_CONFIGURATION_OPEN: &str = "set -- '";
 
-/// The moorings a seat's regime stands under: the dirname
-/// and the launcher directory beneath it, both read off a carried trampoline,
-/// since every relative path the trampoline enters is the forge's.
+/// The moorings a seat's regime stands under: the dirname, read off a carried
+/// trampoline, since every relative path the trampoline enters is the forge's.
 struct zbpee_Moorings {
     dirname: String,
-    launchers: String,
 }
 
-/// KEY=VALUE pairs of a burc-shaped body, comments and blanks skipped.
-fn zbpee_assignments(body: &str) -> HashMap<String, String> {
+/// KEY=VALUE pairs of a burc-shaped body, comments and blanks skipped, one pair
+/// of surrounding quotes taken off a value. The one reader of a declaration's
+/// lines: the install's parse, the release's naming of its target and the
+/// template reads all take a declaration's values through it.
+pub(crate) fn bpee_assignments(body: &str) -> HashMap<String, String> {
     let mut vars = HashMap::new();
     for line in body.lines() {
         let line = line.trim();
@@ -492,10 +509,15 @@ fn zbpee_assignments(body: &str) -> HashMap<String, String> {
             continue;
         }
         if let Some(eq_pos) = line.find('=') {
-            vars.insert(
-                line[..eq_pos].trim().to_string(),
-                line[eq_pos + 1..].trim().to_string(),
-            );
+            let key = line[..eq_pos].trim();
+            let mut value = line[eq_pos + 1..].trim();
+            if value.len() >= 2
+                && ((value.starts_with('"') && value.ends_with('"'))
+                    || (value.starts_with('\'') && value.ends_with('\'')))
+            {
+                value = &value[1..value.len() - 1];
+            }
+            vars.insert(key.to_string(), value.to_string());
         }
     }
     vars
@@ -513,16 +535,7 @@ fn zbpee_trampoline_moorings(body: &str) -> Option<zbpee_Moorings> {
         .split('"')
         .next()?
         .to_string();
-    let launchers = uncommented()
-        .find_map(|l| {
-            l.find(ZBPEE_MOORINGS_REF)
-                .map(|at| &l[at + ZBPEE_MOORINGS_REF.len()..])
-        })?
-        .split('/')
-        .next()?
-        .to_string();
-    let literal = |s: &str| !s.is_empty() && !s.contains('$');
-    (literal(&dirname) && literal(&launchers)).then_some(zbpee_Moorings { dirname, launchers })
+    (!dirname.is_empty() && !dirname.contains('$')).then_some(zbpee_Moorings { dirname })
 }
 
 /// Read the moorings off the one trampoline the carried kits' exemplars hold.
@@ -537,10 +550,7 @@ fn zbpee_read_moorings(kits_dir: &Path, kits: &[String]) -> Result<zbpee_Mooring
                 continue;
             };
             if let Some(moorings) = zbpee_trampoline_moorings(&body) {
-                if !found
-                    .iter()
-                    .any(|m| m.dirname == moorings.dirname && m.launchers == moorings.launchers)
-                {
+                if !found.iter().any(|m| m.dirname == moorings.dirname) {
                     found.push(moorings);
                 }
             }
@@ -563,7 +573,7 @@ fn zbpee_read_moorings(kits_dir: &Path, kits: &[String]) -> Result<zbpee_Mooring
 /// The tools directory the starter kit's `burc.env` template declares, as the
 /// target-relative path a seat's declaration will name.
 fn zbpee_template_tools_dir() -> Result<String, String> {
-    zbpee_assignments(ZBPEE_TEMPLATE_BURC)
+    bpee_assignments(ZBPEE_TEMPLATE_BURC)
         .remove("BURC_TOOLS_DIR")
         .ok_or_else(|| "the starter kit's burc.env template declares no BURC_TOOLS_DIR".to_string())
 }
@@ -590,25 +600,6 @@ fn zbpee_without_header(template: &str) -> Vec<&str> {
         kept.push(line);
     }
     kept
-}
-
-/// The launcher template's lines kept for a stub: its first line, then every
-/// line after the blank line that ends its header, which tells a person
-/// copying the template by hand to delete the lines between. Answers none
-/// where the header never closes.
-fn zbpee_launcher_lines(template: &str) -> Option<Vec<&str>> {
-    let mut lines = template.lines();
-    let first = lines.next()?;
-    let mut kept = vec![first];
-    let mut ended = false;
-    for line in lines {
-        if ended {
-            kept.push(line);
-        } else if line.is_empty() {
-            ended = true;
-        }
-    }
-    ended.then_some(kept)
 }
 
 /// Write the regime DECLARATION of a seat: its
@@ -858,8 +849,7 @@ fn zbpee_lay_freight(
 }
 
 /// Write the REGIME of a seat, past the kits' copy:
-/// a launcher stub for each launcher the taken kits' doors name, the taken
-/// kits' tabtarget exemplars, the station door, the precinct's roster
+/// the taken kits' tabtarget exemplars, the station door, the precinct's roster
 /// directories, leaving whatever entries stand in them, and the precinct's
 /// freight laid over them from the taken kits. Answers the step line.
 fn zbpee_write_regime(
@@ -870,7 +860,7 @@ fn zbpee_write_regime(
     precinct_rosters: &[PathBuf],
     precinct_freight: &[bpee_Freight],
 ) -> Result<String, String> {
-    let declared = zbpee_assignments(ZBPEE_TEMPLATE_BURC);
+    let declared = bpee_assignments(ZBPEE_TEMPLATE_BURC);
     let tt_name = declared.get("BURC_TABTARGET_DIR").ok_or_else(|| {
         "the starter kit's burc.env template declares no BURC_TABTARGET_DIR".to_string()
     })?;
@@ -883,7 +873,6 @@ fn zbpee_write_regime(
         )
     })?;
 
-    let mut launchers: BTreeSet<String> = BTreeSet::new();
     let mut doors = 0u32;
     for kit in taken {
         let Ok(entries) = fs::read_dir(tools_dir.join(kit).join(ZBPEE_EXEMPLAR_DIR)) else {
@@ -897,61 +886,9 @@ fn zbpee_write_regime(
                     e, //
                 )
             })?;
-            for line in body.lines() {
-                if let Some(configuration) =
-                    line.trim_start().strip_prefix(ZBPEE_CONFIGURATION_OPEN)
-                {
-                    let name = configuration.split([' ', '\'']).next().unwrap_or_default();
-                    if !name.is_empty() {
-                        launchers.insert(name.to_string());
-                    }
-                }
-            }
             zbpee_write_door(&tt.join(entry.file_name()), &body)?;
             doors += 1;
         }
-    }
-
-    let stubs = root.join(&moorings.dirname).join(&moorings.launchers);
-    fs::create_dir_all(&stubs).map_err(|e| {
-        format!(
-            "Failed to create {}: {}",
-            stubs.display(),
-            e, //
-        )
-    })?;
-    for launcher in &launchers {
-        let workbench = launcher.strip_prefix("launcher.").ok_or_else(|| {
-            format!(
-                "a door names the stub '{}', which wears no `launcher.` head",
-                launcher, //
-            )
-        })?;
-        let kit = taken
-            .iter()
-            .find(|k| tools_dir.join(k).join(workbench).is_file())
-            .ok_or_else(|| {
-                format!(
-                    "a door names the stub '{}', whose workbench no taken kit carries",
-                    launcher, //
-                )
-            })?;
-        let lines = zbpee_launcher_lines(ZBPEE_TEMPLATE_LAUNCHER).ok_or_else(|| {
-            "the starter kit's stub template carries no blank line ending its header".to_string()
-        })?;
-        let mut stub = lines.join("\n");
-        stub.push('\n');
-        zbpee_write_door(
-            &stubs.join(launcher),
-            &stub.replace(
-                ZBPEE_NEEDLE_WORKBENCH,
-                &format!(
-                    "{}/{}",
-                    kit,
-                    workbench, //
-                ),
-            ),
-        )?;
     }
 
     zbpee_write_door(
@@ -977,8 +914,7 @@ fn zbpee_write_regime(
     }
 
     Ok(format!(
-        "written beside the kits: {} stub(s), {} door(s), the station door, the precinct's rosters and {} piece(s) of precinct freight",
-        launchers.len(),
+        "written beside the kits: {} door(s), the station door, the precinct's rosters and {} piece(s) of precinct freight",
         doors,
         freight_laid, //
     ))
@@ -1529,6 +1465,63 @@ pub(crate) fn bpee_emplace(args: &bpee_EmplaceArgs) -> Result<bpee_EmplaceResult
         hooks_routed += hks;
     }
 
+    // 7a. A seat takes every other directory the parcel carries under its
+    // kits directory, at the same path beneath the tools directory: the
+    // documents a launch stand borrows from kits its declaration does not
+    // name. Only at a seat is the whole directory the install's, so the clear
+    // ahead of the next lay removes one a later parcel no longer carries, and
+    // the record, naming the taken kits alone, keeps no list of them. A
+    // repository target leaves them in the parcel.
+    if moorings.is_some() {
+        let mut others: Vec<PathBuf> = fs::read_dir(&kits_dir)
+            .map_err(|e| {
+                format!(
+                    "Failed to read {}: {}",
+                    kits_dir.display(),
+                    e, //
+                )
+            })?
+            .filter_map(|entry| entry.ok().map(|e| e.path()))
+            .filter(|path| path.is_dir())
+            .filter(|path| {
+                path.file_name()
+                    .and_then(|n| n.to_str())
+                    .is_some_and(|n| !taken.iter().any(|k| k.as_str() == n))
+            })
+            .collect();
+        others.sort();
+        for source in &others {
+            let dest = burc.tools_dir.join(source.file_name().unwrap_or_default());
+            for entry in zbpee_walk_dir(source)? {
+                let rel = entry.strip_prefix(source).map_err(|e| {
+                    format!(
+                        "Path strip failed: {}",
+                        e, //
+                    )
+                })?;
+                let landed = dest.join(rel);
+                if let Some(parent) = landed.parent() {
+                    fs::create_dir_all(parent).map_err(|e| {
+                        format!(
+                            "Failed to create dir {}: {}",
+                            parent.display(),
+                            e, //
+                        )
+                    })?;
+                }
+                brprs_copy(&entry, &landed).map_err(|e| {
+                    format!(
+                        "Failed to copy {} to {}: {}",
+                        entry.display(),
+                        landed.display(),
+                        e, //
+                    )
+                })?;
+                total_files += 1;
+            }
+        }
+    }
+
     // 7b. Route Claude config assets from parcel claude/* to target .claude/*,
     // only those whose cipher is a taken kit's
     let (parcel_cmds, parcel_hks) =
@@ -1601,7 +1594,7 @@ pub(crate) fn bpee_vacate(args: &bpee_VacateArgs) -> Result<bpee_VacateResult, S
     // 2. Validate git state
     zbpee_check_git_clean(&burc.project_root, "uninstall")?;
 
-    // 3. Read the standing record, at either seat
+    // 3. Read the standing identity file, at either seat
     let Some(spelling) = zbpee_standing_spelling(&burc.project_root) else {
         return Err(format!(
             "No VVK installation found (neither {} nor {} stands)",
@@ -1679,10 +1672,10 @@ pub(crate) fn bpee_vacate(args: &bpee_VacateArgs) -> Result<bpee_VacateResult, S
         }
     }
 
-    // 6. Delete the record and its directory
+    // 6. Delete the identity file and its directory
     fs::remove_file(&tamga_path).map_err(|e| {
         format!(
-            "Failed to remove record: {}",
+            "Failed to remove the identity file: {}",
             e, //
         )
     })?;
@@ -2006,7 +1999,7 @@ fn zbpee_owed_report(
         return Ok((
             None,
             vec![format!(
-                "cannot derive: the prior record ({}) does not parse, so no prior edition could be read",
+                "cannot derive: the prior identity file ({}) does not parse, so no prior edition could be read",
                 standing.spelling.seat, //
             )],
         ));
@@ -2076,7 +2069,7 @@ fn zbpee_remove_dropped_kits(
     });
     let Some(standing) = standing else {
         return Ok(vec![format!(
-            "cannot remove: the prior record ({}) does not read, so no kit this target stopped declaring could be named - only the taken kits were replaced",
+            "cannot remove: the prior identity file ({}) does not read, so no kit this target stopped declaring could be named - only the taken kits were replaced",
             record.spelling.seat, //
         )]);
     };
@@ -2105,7 +2098,7 @@ fn zbpee_remove_dropped_kits(
             false => 0,
         };
         lines.push(format!(
-            "{}: no longer declared - removed its kit directory, {} command(s) and {} hook(s); your own stubs, doors and context lines over it stay yours to remove",
+            "{}: no longer declared - removed its kit directory, {} command(s) and {} hook(s); your own doors and context lines over it stay yours to remove",
             kit, commands, hooks, //
         ));
     }
@@ -2116,54 +2109,74 @@ fn zbpee_remove_dropped_kits(
 // Internal Functions (zbpee_*)
 // =============================================================================
 
-/// Parse burc.env file to extract environment variables.
-/// BURC_PROJECT_ROOT is the path from burc.env's location to the project root.
-/// BURC_TOOLS_DIR is resolved relative to the resolved project_root (per BURC spec).
-pub fn bpee_parse_burc(path: &Path) -> Result<bpee_BurcEnv, String> {
+/// The KEY=VALUE assignments a `burc.env` states, read out of that file alone
+/// through the one reader of a declaration's lines, and following no path the
+/// file names.
+pub(crate) fn bpee_burc_assignments(path: &Path) -> Result<HashMap<String, String>, String> {
     if !path.exists() {
         return Err(format!(
             "burc.env not found: {}",
             path.display(), //
         ));
     }
+    let content = fs::read_to_string(path).map_err(|e| {
+        format!(
+            "Failed to read burc.env at {}: {}",
+            path.display(),
+            e, //
+        )
+    })?;
+    Ok(bpee_assignments(&content))
+}
 
+/// The kits a `BURC_MANAGED_KITS` value names, in order: split on commas, each
+/// trimmed, the empty ones dropped. The one reading of the list, shared by the
+/// install's parse and the release's judgment of it.
+pub(crate) fn bpee_kit_list(value: &str) -> Vec<String> {
+    value
+        .split(',')
+        .map(|s| s.trim().to_string())
+        .filter(|s| !s.is_empty())
+        .collect()
+}
+
+/// Parse burc.env file to extract environment variables.
+/// BURC_PROJECT_ROOT is the path from burc.env's location to the project root.
+/// BURC_TOOLS_DIR is resolved relative to the resolved project_root (per BURC spec).
+pub fn bpee_parse_burc(path: &Path) -> Result<bpee_BurcEnv, String> {
+    let vars = bpee_burc_assignments(path)?;
+    let (project_root, tools_dir) = bpee_burc_roots(path, &vars)?;
+
+    // Parse BURC_MANAGED_KITS (comma-separated list)
+    let managed_kits_str = vars
+        .get("BURC_MANAGED_KITS")
+        .ok_or_else(|| "burc.env missing required variable: BURC_MANAGED_KITS".to_string())?;
+
+    let managed_kits = bpee_kit_list(managed_kits_str);
+
+    if managed_kits.is_empty() {
+        return Err("BURC_MANAGED_KITS must specify at least one kit".to_string());
+    }
+
+    Ok(bpee_BurcEnv {
+        tools_dir,
+        project_root,
+        managed_kits,
+    })
+}
+
+/// The project root and the tools directory a declaration's assignments name,
+/// each resolved and canonical: the one reading of those two paths, which the
+/// install takes of its target and the forming act of its forge, a forge's own
+/// declaration naming the kits it receives and perhaps none.
+pub(crate) fn bpee_burc_roots(
+    path: &Path,
+    vars: &HashMap<String, String>,
+) -> Result<(PathBuf, PathBuf), String> {
     // Get the parent directory of burc.env for path resolution
     let burc_parent = path
         .parent()
         .ok_or_else(|| "burc.env path has no parent directory".to_string())?;
-
-    let content = fs::read_to_string(path).map_err(|e| {
-        format!(
-            "Failed to read burc.env: {}",
-            e, //
-        )
-    })?;
-
-    let mut vars: HashMap<String, String> = HashMap::new();
-
-    for line in content.lines() {
-        let line = line.trim();
-
-        // Skip comments and empty lines
-        if line.is_empty() || line.starts_with('#') {
-            continue;
-        }
-
-        // Parse KEY=VALUE (handle quoted values)
-        if let Some(eq_pos) = line.find('=') {
-            let key = line[..eq_pos].trim();
-            let mut value = line[eq_pos + 1..].trim();
-
-            // Remove surrounding quotes if present
-            if (value.starts_with('"') && value.ends_with('"'))
-                || (value.starts_with('\'') && value.ends_with('\''))
-            {
-                value = &value[1..value.len() - 1];
-            }
-
-            vars.insert(key.to_string(), value.to_string());
-        }
-    }
 
     let tools_dir_str = vars
         .get("BURC_TOOLS_DIR")
@@ -2193,26 +2206,7 @@ pub fn bpee_parse_burc(path: &Path) -> Result<bpee_BurcEnv, String> {
         )
     })?;
 
-    // Parse BURC_MANAGED_KITS (comma-separated list)
-    let managed_kits_str = vars
-        .get("BURC_MANAGED_KITS")
-        .ok_or_else(|| "burc.env missing required variable: BURC_MANAGED_KITS".to_string())?;
-
-    let managed_kits: Vec<String> = managed_kits_str
-        .split(',')
-        .map(|s| s.trim().to_string())
-        .filter(|s| !s.is_empty())
-        .collect();
-
-    if managed_kits.is_empty() {
-        return Err("BURC_MANAGED_KITS must specify at least one kit".to_string());
-    }
-
-    Ok(bpee_BurcEnv {
-        tools_dir,
-        project_root,
-        managed_kits,
-    })
+    Ok((project_root, tools_dir))
 }
 
 /// Read a record and extract its release number and kit list, under the member keys of the
@@ -2224,21 +2218,21 @@ fn zbpee_read_tamga(
 ) -> Result<(String, Vec<String>), String> {
     if !path.exists() {
         return Err(format!(
-            "Record not found: {}",
+            "Identity file not found: {}",
             path.display(), //
         ));
     }
 
     let content = fs::read_to_string(path).map_err(|e| {
         format!(
-            "Failed to read record: {}",
+            "Failed to read the identity file: {}",
             e, //
         )
     })?;
 
     let json: serde_json::Value = serde_json::from_str(&content).map_err(|e| {
         format!(
-            "Failed to parse record JSON: {}",
+            "Failed to parse the identity file's JSON: {}",
             e, //
         )
     })?;
@@ -2248,12 +2242,12 @@ fn zbpee_read_tamga(
         .get(spelling.number)
         .and_then(|v| v.as_str())
         .map(String::from)
-        .ok_or_else(|| "Record missing its number".to_string())?;
+        .ok_or_else(|| "Identity file missing its number".to_string())?;
 
     let kits = json
         .get(spelling.kits)
         .and_then(|v| v.as_array())
-        .ok_or_else(|| "Record missing kits array".to_string())?;
+        .ok_or_else(|| "Identity file missing kits array".to_string())?;
 
     let kit_ids: Vec<String> = kits
         .iter()
@@ -2261,7 +2255,7 @@ fn zbpee_read_tamga(
         .collect();
 
     if kit_ids.is_empty() {
-        return Err("Record has empty kits array".to_string());
+        return Err("Identity file has empty kits array".to_string());
     }
 
     Ok((number, kit_ids))
@@ -2277,14 +2271,14 @@ fn zbpee_write_taken_tamga(
 ) -> Result<(), String> {
     let content = fs::read_to_string(source).map_err(|e| {
         format!(
-            "Failed to read record: {}",
+            "Failed to read the identity file: {}",
             e, //
         )
     })?;
 
     let json: serde_json::Value = serde_json::from_str(&content).map_err(|e| {
         format!(
-            "Failed to parse record JSON: {}",
+            "Failed to parse the identity file's JSON: {}",
             e, //
         )
     })?;
@@ -2292,13 +2286,13 @@ fn zbpee_write_taken_tamga(
 
     let body = serde_json::to_string_pretty(&json).map_err(|e| {
         format!(
-            "Failed to serialize record JSON: {}",
+            "Failed to serialize the identity file's JSON: {}",
             e, //
         )
     })?;
     fs::write(dest, body + "\n").map_err(|e| {
         format!(
-            "Failed to write record: {}",
+            "Failed to write the identity file: {}",
             e, //
         )
     })
@@ -2326,7 +2320,7 @@ pub fn bpee_installed_tamga_json(
     };
     let root = json
         .as_object_mut()
-        .ok_or_else(|| "Record is not a JSON object".to_string())?;
+        .ok_or_else(|| "Identity file is not a JSON object".to_string())?;
     root.insert(
         BPEE_TAMGA_KITS.to_string(),
         serde_json::Value::Array(
@@ -2431,8 +2425,8 @@ fn zbpee_copy_kit(
 /// Host platform moniker, matching the table the parcel bootstraps use
 /// (bpi_install.sh zbpi_platform_capture, bpu_uninstall.sh zbpu_platform_capture).
 /// The two must agree: the bootstrap picks the binary to run, this picks the
-/// binary to keep.
-fn zbpee_platform_moniker() -> Result<String, String> {
+/// binary to keep, and the forming act names the install binary it stages by it.
+pub(crate) fn zbpee_platform_moniker() -> Result<String, String> {
     let moniker = match (std::env::consts::OS, std::env::consts::ARCH) {
         ("macos", "aarch64") => "darwin-arm64",
         ("macos", "x86_64") => "darwin-x86_64",
@@ -3254,8 +3248,8 @@ mod tests {
         let parcel_dir = temp_dir.join("parcel");
         zbpee_stage_parcel(
             &parcel_dir,
-            &["bkk", "buk", "cmk"],
-            r#"{"vvmt_tamga":"1099","vvmk_kits":["bkk","buk","cmk"]}"#,
+            &["bkk", "brk", "buk", "cmk"],
+            r#"{"vvmt_tamga":"1099","vvmk_kits":["bkk","brk","buk","cmk"]}"#,
         );
 
         let project_dir = temp_dir.join("target");
@@ -3286,6 +3280,10 @@ mod tests {
             "undeclared bkk must not be installed", //
         );
         assert!(
+            !tools_dir.join("brk").exists(),
+            "undeclared brk must not be installed", //
+        );
+        assert!(
             !tools_dir.join("cmk").exists(),
             "undeclared cmk must not be installed", //
         );
@@ -3307,8 +3305,8 @@ mod tests {
         let parcel_dir = temp_dir.join("parcel");
         zbpee_stage_parcel(
             &parcel_dir,
-            &["bkk", "cmk"],
-            r#"{"vvmt_tamga":"1099","vvmk_kits":["bkk","cmk"]}"#,
+            &["bkk", "brk", "cmk"],
+            r#"{"vvmt_tamga":"1099","vvmk_kits":["bkk","brk","cmk"]}"#,
         );
 
         let project_dir = temp_dir.join("target");
@@ -3330,7 +3328,7 @@ mod tests {
 
         assert_eq!(
             err,
-            "Parcel [bkk,cmk] carries none of the kits target declares [buk,jjk]"
+            "Parcel [bkk,brk,cmk] carries none of the kits target declares [buk,jjk]"
         );
 
         let _ = fs::remove_dir_all(&temp_dir);
@@ -3348,8 +3346,8 @@ mod tests {
         let parcel_dir = temp_dir.join("parcel");
         zbpee_stage_parcel(
             &parcel_dir,
-            &["bkk", "buk"],
-            r#"{"vvmt_tamga":"1099","vvmk_kits":["bkk","buk"],"vvbz_unheard":{"position":"abc123","n":7}}"#,
+            &["bkk", "brk", "buk"],
+            r#"{"vvmt_tamga":"1099","vvmk_kits":["bkk","brk","buk"],"vvbz_unheard":{"position":"abc123","n":7}}"#,
         );
 
         let project_dir = temp_dir.join("target");
@@ -4073,7 +4071,7 @@ mod tests {
         assert!(
             result.owed.iter().any(|l| l
                 == "zentk: no longer declared - removed its kit directory, 1 command(s) and 1 hook(s); \
-                    your own stubs, doors and context lines over it stay yours to remove"),
+                    your own doors and context lines over it stay yours to remove"),
             "the report names the dropped kit: {:?}",
             result.owed, //
         );
@@ -4107,7 +4105,7 @@ mod tests {
         );
         assert!(
             unread.owed.iter().any(|l| l
-                == "cannot remove: the prior record (.vvm/vvmt_tamga.json) does not read, \
+                == "cannot remove: the prior identity file (.vvm/vvmt_tamga.json) does not read, \
                     so no kit this target stopped declaring could be named - only the taken kits were replaced"),
             "the report says the record did not read: {:?}",
             unread.owed, //
@@ -4117,19 +4115,19 @@ mod tests {
     }
 
     /// Stage a parcel whose one kit carries what a target carrying no
-    /// repository is laid from: a trampoline naming its moorings and launcher
-    /// directory, a door naming a launcher, and the workbench it reaches.
+    /// repository is laid from: a trampoline naming its moorings, a door naming
+    /// its workbench beneath the tools directory, and the workbench it reaches.
     fn zbpee_stage_bare_parcel(parcel_dir: &Path) {
         let kit = parcel_dir.join("kits/plimk");
         zbpee_plant(
             &kit,
             "tt/z-trampo.sh",
-            "#!/bin/bash\nz_moorings_dir=\"plim_moorings\"\nexec \"${z_moorings_dir}/plim_launchers/${2%% *}\" \"$@\"\n",
+            "#!/bin/bash\nz_moorings_dir=\"plim_moorings\"\nexec \"Tools/buk/bul_turnpike.sh\" \"Tools/${2%% *}\" \"$@\"\n",
         );
         zbpee_plant(
             &kit,
             "tt/plw-x.Thing.sh",
-            "#!/bin/bash\nset -- 'launcher.plw_workbench.sh buuc_nolog' \"$@\"\nexec \"${BASH_SOURCE[0]%/*}/z-trampo.sh\" \"${0##*/}\" \"${@}\"\n",
+            "#!/bin/bash\nset -- 'plimk/plw_workbench.sh buuc_nolog' \"$@\"\nexec \"${BASH_SOURCE[0]%/*}/z-trampo.sh\" \"${0##*/}\" \"${@}\"\n",
         );
         zbpee_plant(&kit, "plw_workbench.sh", "#!/bin/bash\n");
         fs::write(
@@ -4141,8 +4139,8 @@ mod tests {
 
     /// Hurdle: a seat is emptied but for its repository and laid whole. A
     /// first lay over an empty directory says nothing stood; a stale door in
-    /// its tabtarget directory and a stale launcher directory in its moorings
-    /// are gone after a re-lay, which names what it cleared; the declaration
+    /// its tabtarget directory and a stale directory in its moorings
+    /// are gone after a re-lay, which names what it cleared; no stub directory is laid; the declaration
     /// it writes carries no template header block; and a non-empty directory
     /// holding no record is refused, untouched.
     #[test]
@@ -4206,36 +4204,21 @@ mod tests {
             declaration, //
         );
 
-        let launcher_template = fs::read_to_string(
-            Path::new(env!("CARGO_MANIFEST_DIR")).join("../../bpk/bpt_launcher.sh"),
-        )
-        .unwrap();
-        let (template_first, template_rest) = launcher_template
-            .split_once('\n')
-            .expect("the launcher template has a first line");
-        let (_, template_body) = template_rest
-            .split_once("\n\n")
-            .expect("the launcher template's header ends at a blank line");
-        let expected_stub = format!(
-            "{}\n{}",
-            template_first,
-            template_body.replace("buk/buw_workbench.sh", "plimk/plw_workbench.sh"), //
-        );
-        let stub =
-            fs::read_to_string(seat.join("plim_moorings/plim_launchers/launcher.plw_workbench.sh"))
-                .unwrap();
-        assert_eq!(stub, expected_stub, "the laid launcher stub is not the template's first line and the lines after its header", //
-        );
-        assert!(
-            !stub.contains('\u{ab}'),
-            "the laid launcher stub carries a placeholder mark:\n{}",
-            stub, //
+        let moorings_entries: Vec<String> = fs::read_dir(seat.join("plim_moorings"))
+            .unwrap()
+            .flatten()
+            .map(|e| e.file_name().to_string_lossy().into_owned())
+            .collect();
+        assert_eq!(
+            moorings_entries,
+            vec!["burc.env".to_string()],
+            "the declaration stands alone there, beside no stub directory", //
         );
 
         let stale_door = seat.join("tt/plw-q.Stale.sh");
-        let stale_launchers = seat.join("plim_moorings/old_launchers");
+        let stale_fendrels = seat.join("plim_moorings/old_fendrels");
         zbpee_plant(&seat, "tt/plw-q.Stale.sh", "#!/bin/bash\n");
-        zbpee_plant(&stale_launchers, "launcher.gone.sh", "#!/bin/bash\n");
+        zbpee_plant(&stale_fendrels, "gone.sh", "#!/bin/bash\n");
 
         let second = lay(&seat).expect("a re-lay over a recorded directory");
         assert!(
@@ -4243,17 +4226,16 @@ mod tests {
             "the stale door is gone after the re-lay", //
         );
         assert!(
-            !stale_launchers.exists(),
-            "the stale launcher directory is gone after the re-lay", //
+            !stale_fendrels.exists(),
+            "the stale directory beside the declaration is gone after the re-lay", //
         );
         assert!(
             seat.join("tt/plw-x.Thing.sh").is_file(),
             "the carried door stands again", //
         );
         assert!(
-            seat.join("plim_moorings/plim_launchers/launcher.plw_workbench.sh")
-                .is_file(),
-            "the launcher stub stands again", //
+            seat.join("plim_moorings/burc.env").is_file(),
+            "the declaration stands again", //
         );
         assert!(
             second
@@ -4430,6 +4412,96 @@ mod tests {
         let _ = fs::remove_dir_all(&temp_dir);
     }
 
+    /// Hurdle: a seat lays every directory the parcel carries under its kits
+    /// directory beyond the kits it takes, at the same path beneath the tools
+    /// directory, byte for byte, and the record names the taken kits alone; a
+    /// later lay of a parcel not carrying it leaves it gone; and a repository
+    /// target handed the first parcel lays none of it.
+    #[test]
+    fn bpee_emplace_seat_lays_what_the_parcel_carries_beyond_its_kits() {
+        let temp_dir = std::env::temp_dir().join("bpee_test_seat_borrowed");
+        let _ = fs::remove_dir_all(&temp_dir);
+        let carrying = temp_dir.join("carrying");
+        zbpee_stage_bare_parcel(&carrying);
+        zbpee_plant(
+            &carrying.join("kits"),
+            "lendk/lendai0/lendaie_doc.md",
+            "LENT BY lendk",
+        );
+        let bare = temp_dir.join("bare");
+        zbpee_stage_bare_parcel(&bare);
+        let seat = temp_dir.join("seat");
+        fs::create_dir_all(&seat).unwrap();
+        let lay = |parcel: &Path, target: &Path, endonym: Option<&str>| {
+            bpee_emplace(&bpee_EmplaceArgs {
+                parcel_dir: parcel.to_path_buf(),
+                burc_path: target.to_path_buf(),
+                precinct_rosters: Vec::new(),
+                precinct_freight: Vec::new(),
+                signets: zbpee_test_signets(),
+                binary: Some(zbpee_test_binary()),
+                seat_endonym: endonym.map(str::to_string),
+            })
+        };
+
+        let first =
+            lay(&carrying, &seat, Some("buon_plimseat")).expect("a lay over an empty directory");
+        let laid = seat.join("Tools/lendk/lendai0/lendaie_doc.md");
+        assert_eq!(
+            fs::read(&laid).unwrap_or_else(|e| panic!(
+                "nothing laid at {}: {}",
+                laid.display(),
+                e, //
+            )),
+            b"LENT BY lendk",
+            "the directory beyond the taken kits lays at its own path", //
+        );
+        assert_eq!(
+            first.kits_installed,
+            vec!["plimk"],
+            "the taken set is the kits the parcel names alone", //
+        );
+        let record: serde_json::Value =
+            serde_json::from_str(&fs::read_to_string(seat.join(BPEE_TAMGA_RELPATH)).unwrap())
+                .unwrap();
+        assert_eq!(
+            record[BPEE_TAMGA_KITS],
+            serde_json::json!(["plimk"]),
+            "the kit list the lay writes names the taken kits and never the borrowed directory", //
+        );
+
+        lay(&bare, &seat, Some("buon_plimseat")).expect("a re-lay of a parcel carrying none");
+        assert!(
+            !seat.join("Tools/lendk").exists(),
+            "a lay of a parcel not carrying the directory leaves it gone", //
+        );
+        assert!(
+            seat.join("Tools/plimk/plw_workbench.sh").is_file(),
+            "the control: the taken kit stands again", //
+        );
+
+        let repository = temp_dir.join("target");
+        fs::create_dir_all(repository.join("Tools")).unwrap();
+        fs::write(repository.join("Tools/keep.txt"), "KEEP").unwrap();
+        zbpee_init_clean_git_repo(&repository);
+        let burc = zbpee_stage_burc(&temp_dir, "plimk");
+        lay(&carrying, &burc, None).expect("a repository target takes its kits");
+        assert!(
+            repository.join("Tools/plimk/plw_workbench.sh").is_file(),
+            "the control: the repository took its kit", //
+        );
+        assert!(
+            !repository.join("Tools/lendk").exists(),
+            "a repository target lays nothing of the borrowed directory", //
+        );
+        assert!(
+            carrying.join("kits/lendk/lendai0/lendaie_doc.md").is_file(),
+            "which stays in the parcel", //
+        );
+
+        let _ = fs::remove_dir_all(&temp_dir);
+    }
+
     /// Hurdle: a seat laid with no endonym named is refused ahead of the lay,
     /// naming the seat, and the directory stands untouched.
     #[test]
@@ -4576,10 +4648,10 @@ mod tests {
         );
         let (burc_path, project_dir) = zbpee_tamga_stood_target(
             &temp_dir,
-            &["bkk", "buk"],
+            &["bkk", "brk", "buk"],
             "buk",
             BPEE_ELDER_RELPATH,
-            r#"{"vvbc_commit":"dbc7197d8","vvbd_date":"261015-2154","vvbf_brand":"1085","vvbk_kits":["bkk","buk"],"vvbt_target":"target"}"#,
+            r#"{"vvbc_commit":"dbc7197d8","vvbd_date":"261015-2154","vvbf_brand":"1085","vvbk_kits":["bkk","brk","buk"],"vvbt_target":"target"}"#,
         );
 
         let result = bpee_emplace(&bpee_EmplaceArgs {
@@ -4598,10 +4670,13 @@ mod tests {
             Some("1085"),
             "the elder record is read as the prior edition", //
         );
-        assert!(
-            !project_dir.join("Tools/bkk").exists(),
-            "the kit the elder record named and the target dropped leaves", //
-        );
+        for dropped in ["Tools/bkk", "Tools/brk"] {
+            assert!(
+                !project_dir.join(dropped).exists(),
+                "the kit the elder record named and the target dropped leaves: {}",
+                dropped, //
+            );
+        }
         assert!(
             !project_dir.join(BPEE_ELDER_DIR).exists(),
             "no elder directory remains", //
@@ -4644,10 +4719,10 @@ mod tests {
         );
         let (burc_path, project_dir) = zbpee_tamga_stood_target(
             &temp_dir,
-            &["bkk", "buk"],
+            &["bkk", "brk", "buk"],
             "buk",
             BPEE_TAMGA_RELPATH,
-            r#"{"vvmt_tamga":"1102","vvmf_forge":"buon_quorge","vvmk_kits":["bkk","buk"],"vvmm_manner":"repository"}"#,
+            r#"{"vvmt_tamga":"1102","vvmf_forge":"buon_quorge","vvmk_kits":["bkk","brk","buk"],"vvmm_manner":"repository"}"#,
         );
 
         let result = bpee_emplace(&bpee_EmplaceArgs {
@@ -4662,10 +4737,13 @@ mod tests {
         .expect("an install over a current record must emplace");
 
         assert_eq!(result.prior_number.as_deref(), Some("1102"));
-        assert!(
-            !project_dir.join("Tools/bkk").exists(),
-            "the dropped kit leaves", //
-        );
+        for dropped in ["Tools/bkk", "Tools/brk"] {
+            assert!(
+                !project_dir.join(dropped).exists(),
+                "the dropped kit leaves: {}",
+                dropped, //
+            );
+        }
         assert!(
             !project_dir.join(BPEE_ELDER_DIR).exists(),
             "no elder directory is written", //

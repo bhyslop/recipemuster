@@ -29,9 +29,9 @@ use but::buth_hurdle::BUTH_OSC8;
 /// The modules a link render needs: the yelp module the handbook resolves
 /// through, and the handbook itself.
 const BUTL_MODULES: &[&str] = &[
-    "buym_yelp.sh",
-    "buc_command.sh",
-    "buh_handbook.sh", //
+    "buy0/buym_yelp.sh",
+    "buc0/buc_command.sh",
+    "buh0/buh_handbook.sh", //
 ];
 
 /// The URL every case links to, and the fragment that makes each anchor its own.

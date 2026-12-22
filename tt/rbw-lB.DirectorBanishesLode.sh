@@ -1,3 +1,3 @@
 #!/bin/bash
-set -- 'launcher.rbw_workbench.sh buuc_interactive' "$@"
-exec "${BASH_SOURCE[0]%/*}/z-launcher.sh" "${0##*/}" "${@}"
+set -- 'rbk/rbw0/rbw_workbench.sh buuc_interactive' "$@"
+exec "${BASH_SOURCE[0]%/*}/z-coachman.sh" "${0##*/}" "${@}"

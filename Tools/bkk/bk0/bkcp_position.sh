@@ -201,7 +201,7 @@ bkcp_standing_seat_capture() {
 # anywhere in the repository, so a binary that had not changed would read as
 # outrun and be relinked for nothing.
 #
-# THE SEAT'S OWN LINE, never the trunk counterpart. Tools/buk/bue_exergue.sh
+# THE SEAT'S OWN LINE, never the trunk counterpart. Tools/buk/bue0/bue_exergue.sh
 # walks landings so a reader holding a record rather than the repository can
 # resolve its answer - the DELIVERED reading. A commit made at a linked worktree never
 # enters that walk, so a seat-built binary carrying it would sit still while

@@ -40,9 +40,9 @@ use but::buth_hurdle::buth_Bench;
 
 /// The modules the lookup needs, and no more.
 const BUTN_MODULES: &[&str] = &[
-    "buym_yelp.sh",
-    "buc_command.sh",
-    "buz_zipper.sh", //
+    "buy0/buym_yelp.sh",
+    "buc0/buc_command.sh",
+    "buz0/buz_zipper.sh", //
 ];
 
 /// Where the probe stands, relative to the seat; the lookup's base directory.

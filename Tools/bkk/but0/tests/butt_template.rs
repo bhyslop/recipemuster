@@ -15,13 +15,13 @@
 
 //! The bootstrap seed's hand-placed shapes are what the kit's own doors emit.
 //!
-//! A first repository has a bootstrap to break: no door runs before a launcher
-//! stub and a tabtarget exist to reach it, so those two are placed by hand. The
-//! starter kit carries them as templates, and a template is a COPY — the
-//! launcher and tabtarget doors in `buut_tabtarget.sh` are the only authority on
-//! the shapes. This hurdle is what keeps the copy honest: it drives those doors
-//! for the seed's own names and holds each template, its header stripped, byte
-//! for byte against what they wrote.
+//! A first repository has a bootstrap to break: no door runs before a tabtarget
+//! exists to reach it, so the first is placed by hand. The starter kit carries
+//! it as a template, and a template is a COPY — the tabtarget doors in
+//! `buut_tabtarget.sh` are the only authority on the shape. This hurdle is what
+//! keeps the copy honest: it drives those doors for the seed's own name and
+//! holds the template, its header stripped, byte for byte against what they
+//! wrote.
 //!
 //! THE TEMPLATES ARE REACHED BY PATH AND NEVER COPIED, on the same ground the
 //! substrate is. The starter kit stands beside the substrate under the tools
@@ -52,9 +52,9 @@ use but::buts_seat::buts_substrate;
 /// the dispatch and config regimes are the command module's to load: the seat's
 /// dispatch hands its coordinator the pointer, so they stand kindled.
 const BUTT_MODULES: &[&str] = &[
-    "buym_yelp.sh",
-    "buc_command.sh",
-    "buut_tabtarget.sh", //
+    "buy0/buym_yelp.sh",
+    "buc0/buc_command.sh",
+    "buu0/buut_tabtarget.sh", //
 ];
 
 /// Where the coordinator lays what the doors wrote, relative to the seat.
@@ -70,14 +70,14 @@ const BUTT_CONTROL_TABTARGET: &str = "bujt-control.NologControl";
 /// a header rather than an arbitrary run of lines.
 const BUTT_HEADER_MARK: &str = "# TEMPLATE";
 
-/// Drive the launcher door and the two tabtarget doors in a composed seat, and
-/// return the seat so its files can be read.
+/// Drive the two tabtarget doors in a composed seat, and return the seat so its
+/// files can be read.
 ///
 /// THE DOORS ARE THE KIT'S EXTERNAL FUNCTIONS, called as their workbench calls
-/// them, with the folio in `BUZ_FOLIO`. Each resolves its paths from the working
-/// directory, so the coordinator stands at the repository root the dispatch
-/// composed and writes the stub under the moorings launcher subdirectory, where
-/// the door looks for it.
+/// them, with the folio in `BUZ_FOLIO`: the workbench's path beneath the tools
+/// directory, which the doors find standing there. Each writes its tabtarget
+/// beneath the working directory, so the coordinator stands at the repository
+/// root the dispatch composed.
 fn zbutt_emit() -> buth_Bench {
     let bench = buth_Bench::buth_seat(
         "substrate-seed-templates",
@@ -86,14 +86,9 @@ fn zbutt_emit() -> buth_Bench {
             "buc_context \"bujt\"\n\
              zbuut_kindle\n\
              cd \"${{BURD_CONFIG_DIR}}/..\"\n\
-             z_moorings=\"${{BURD_CONFIG_DIR##*/}}\"\n\
-             mkdir -p Tools/buk \"${{z_moorings}}/${{BUBC_launchers_subdir}}\" tt {emitted}\n\
-             : > Tools/buk/buw_workbench.sh\n\
-             BUZ_FOLIO=Tools/buk/buw_workbench.sh buut_launcher buw_workbench\n\
-             z_stub=\"${{z_moorings}}/${{BUBC_launchers_subdir}}/launcher.buw_workbench.sh\"\n\
-             BUZ_FOLIO=\"${{z_stub}}\" buut_tabtarget_batch_logging {seed}\n\
-             BUZ_FOLIO=\"${{z_stub}}\" buut_tabtarget_batch_nolog {control}\n\
-             cp \"${{z_stub}}\" {emitted}/launcher.sh\n\
+             mkdir -p tt {emitted}\n\
+             BUZ_FOLIO=buk/buw0/buw_workbench.sh buut_tabtarget_batch_logging {seed}\n\
+             BUZ_FOLIO=buk/buw0/buw_workbench.sh buut_tabtarget_batch_nolog {control}\n\
              cp tt/{seed}.sh {emitted}/tabtarget.sh\n\
              cp tt/{control}.sh {emitted}/control.sh\n",
             emitted = BUTT_EMITTED,
@@ -111,6 +106,7 @@ fn zbutt_template(basename: &str) -> String {
         .parent()
         .expect("the substrate stands under a tools directory")
         .join("bpk")
+        .join("bpt0")
         .join(basename);
     let whole = std::fs::read_to_string(&path).unwrap_or_else(|err| {
         panic!(
@@ -153,15 +149,6 @@ fn zbutt_template(basename: &str) -> String {
 #[test]
 fn butt_the_seed_templates_are_what_the_doors_emit() {
     let bench = zbutt_emit();
-
-    assert_eq!(
-        zbutt_template("bpt_launcher.sh"),
-        bench.buth_read(&format!(
-            "{}/launcher.sh",
-            BUTT_EMITTED, //
-        )),
-        "the launcher template, stripped, is the stub the launcher door writes", //
-    );
 
     assert_eq!(
         zbutt_template("bpt_tabtarget.sh"),

@@ -155,8 +155,8 @@ fn rbtchh_hb_quota_build(dir: &Path) -> rbtcee_Verdict {
 // ── Link address case (1) ───────────────────────────────────
 
 /// The two kit modules the link vocabulary needs sourced ahead of it.
-const ZRBTCHH_BUC_COMMAND: &str = "Tools/buk/buc_command.sh";
-const ZRBTCHH_BUYM_YELP: &str = "Tools/buk/buym_yelp.sh";
+const ZRBTCHH_BUC_COMMAND: &str = "Tools/buk/buc0/buc_command.sh";
+const ZRBTCHH_BUYM_YELP: &str = "Tools/buk/buy0/buym_yelp.sh";
 
 /// Where the kit's own address opens, ahead of the olympiad's name.
 const ZRBTCHH_PUBLIC_BLOB: &str = "https://github.com/scaleinv/recipebottle/blob/";

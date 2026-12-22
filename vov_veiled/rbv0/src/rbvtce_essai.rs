@@ -723,8 +723,8 @@ fn rbvtce_the_built_address_carries_the_name() {
     let kit = zrbvtce_kit_root();
     let script = "set -euo pipefail\n\
          unset BURD_BURD_FILE\n\
-         source \"$1/Tools/buk/buc_command.sh\"\n\
-         source \"$1/Tools/buk/buym_yelp.sh\"\n\
+         source \"$1/Tools/buk/buc0/buc_command.sh\"\n\
+         source \"$1/Tools/buk/buy0/buym_yelp.sh\"\n\
          source \"$2\"\n\
          source \"$1/Tools/rbk/rby0/rbyc_common.sh\"\n\
          buym_plain\n\

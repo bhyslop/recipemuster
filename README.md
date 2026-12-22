@@ -516,7 +516,6 @@ The annotated tree below maps its files to the concepts defined above.
 | `    │   └── rbrn.env` | [RBRN](#rb.rbrn): [sentry](#rb.sentry) + Kroki, no-egress allowlist |
 | `    ├── rben_fdkyclk/` | [Nameplate](#rb.nameplate): [fdkyclk](#rb.fdkyclk) Keycloak test IdP |
 | `    │   └── rbrn.env` | [RBRN](#rb.rbrn): [sentry](#rb.sentry) + Keycloak, no-egress, [station](#rb.station) entry |
-| `    ├── buml_launchers/` | Launcher scripts (environment gates): `launcher.*.sh` |
 | `    └── rbmv_vessels/` | [Vessel](#rb.vessel) definitions |
 | `        ├── common-sentry-context/` | Shared [sentry](#rb.sentry) and [pentacle](#rb.pentacle) build context |
 | `        │   ├── Dockerfile` | debian-slim + iptables + dnsmasq |

@@ -14,7 +14,7 @@
 # limitations under the License.
 
 # The elected source roots — the ONE authoritative statement of what counts as
-# source for the kennel's exergue (Tools/buk/bue_exergue.sh).
+# source for the kennel's exergue (Tools/buk/bue0/bue_exergue.sh).
 #
 # Read by the stamp module at build time and carried into the generated module
 # beside the sha as BKCX_EXERGUE_ROOTS, so the kennel's own staleness reasoning

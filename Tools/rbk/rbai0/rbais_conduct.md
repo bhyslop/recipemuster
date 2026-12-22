@@ -18,7 +18,7 @@ In a jailer script (no comments by dialect) the marker rides the execution-time 
 #### Shellcheck
 
 Lint bash with `tt/rbw-tl.Shellcheck.sh`; never run `shellcheck` directly.
-Suppressions and the inline-directive policy live in `Tools/buk/busc_shellcheckrc`.
+Suppressions and the inline-directive policy live in `Tools/buk/bus0/busc_shellcheckrc`.
 
 #### Build-Generated Files (do not hand-edit)
 

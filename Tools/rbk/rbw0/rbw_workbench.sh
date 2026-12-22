@@ -28,9 +28,9 @@ set -euo pipefail
 RBW_SCRIPT_DIR="${BASH_SOURCE[0]%/*/*}"
 
 # Source dependencies
-source "${BURD_BUK_DIR}/buc_command.sh" || exit 1
-source "${BURD_BUK_DIR}/buym_yelp.sh" || buc_die_now "Failed to source buym_yelp.sh"
-source "${BURD_BUK_DIR}/buz_zipper.sh" || buc_die_now "Failed to source buz_zipper.sh"
+source "${BURD_BUK_DIR}/buc0/buc_command.sh" || exit 1
+source "${BURD_BUK_DIR}/buy0/buym_yelp.sh" || buc_die_now "Failed to source buym_yelp.sh"
+source "${BURD_BUK_DIR}/buz0/buz_zipper.sh" || buc_die_now "Failed to source buz_zipper.sh"
 source "${RBW_SCRIPT_DIR}/rbz0/rbz_zipper.sh" || buc_die_now "Failed to source rbz_zipper.sh"
 
 # Show filename on each displayed line

@@ -68,7 +68,7 @@ pub const RBTCEI_BURE_CONFIRM_SKIP: &str = "skip";
 /// fails at startup if unset. Set by bud_dispatch.sh on every tabtarget call.
 pub const RBTCEI_BURD_TEMP_DIR_KEY: &str = "BURD_TEMP_DIR";
 
-/// A tabtarget's configuration line opens with this, the launcher basename and
+/// A tabtarget's configuration line opens with this, the workbench path and
 /// any mode words following inside the single quotes.
 const RBTCEI_CONFIGURATION_HEAD: &str = "set -- '";
 
@@ -76,7 +76,7 @@ const RBTCEI_CONFIGURATION_HEAD: &str = "set -- '";
 const RBTCEI_WORD_NOLOG: &str = "buuc_nolog";
 
 /// The trampoline every tabtarget execs, beside it in the tabtarget directory.
-const RBTCEI_TRAMPOLINE: &str = "z-launcher.sh";
+const RBTCEI_TRAMPOLINE: &str = "z-coachman.sh";
 
 /// The run roots a rooted direct launch is handed, beneath its case directory.
 const RBTCEI_ROOTED_OUTPUT_SUBDIR: &str = "burv-o";
@@ -207,7 +207,7 @@ impl rbtcei_Context {
     /// A tabtarget's mode is its configuration line, and nothing crosses an exec
     /// to choose it, so a child whose stdout must stand clean of the dispatch's
     /// folded stderr and log headers runs through a stub composed for that one
-    /// invoke: the same launcher its configuration names with `buuc_nolog`
+    /// invoke: the same workbench its configuration names with `buuc_nolog`
     /// beside it, written under the invoke's own BURV temp root, reaching this
     /// repository's own trampoline by absolute path. Its basename is the
     /// tabtarget's, so the dispatch parses the same colophon, frontispiece and
@@ -543,7 +543,7 @@ pub fn rbtcei_tabtarget_command(tabtarget: &Path) -> Command {
     cmd
 }
 
-/// Compose the no-log stub for one invoke: the tabtarget's own launcher with
+/// Compose the no-log stub for one invoke: the tabtarget's own workbench with
 /// `buuc_nolog`, written under the invoke's BURV temp root with the
 /// tabtarget's basename, and exec'ing this repository's trampoline by absolute
 /// path. Covers a plain configuration alone: a tabtarget already carrying a
@@ -567,10 +567,10 @@ fn zrbtcei_nolog_stub(tabtarget: &Path, burv_temp: &Path) -> Result<PathBuf, Str
             )
         })?;
     let mut words = configuration.split_whitespace();
-    let launcher = words.next().unwrap_or_default();
-    if launcher.is_empty() || words.next().is_some() {
+    let workbench = words.next().unwrap_or_default();
+    if workbench.is_empty() || words.next().is_some() {
         return Err(format!(
-            "rbtdri: {} carries configuration '{}' — a no-log stub composes from a plain launcher alone",
+            "rbtdri: {} carries configuration '{}' — a no-log stub composes from a plain workbench alone",
             tabtarget.display(),
             configuration, //
         ));
@@ -597,7 +597,7 @@ fn zrbtcei_nolog_stub(tabtarget: &Path, burv_temp: &Path) -> Result<PathBuf, Str
     let stub = format!(
         "#!/bin/bash\n{}{} {}' \"$@\"\nexec '{}' \"${{0##*/}}\" \"${{@}}\"\n",
         RBTCEI_CONFIGURATION_HEAD,
-        launcher,
+        workbench,
         RBTCEI_WORD_NOLOG,
         trampoline, //
     );

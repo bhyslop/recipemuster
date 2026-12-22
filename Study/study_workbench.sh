@@ -15,7 +15,7 @@ set -euo pipefail
 STUDYW_SCRIPT_DIR="${BASH_SOURCE[0]%/*}"
 
 # Source dependencies (dispatch exports BURD_BUK_DIR before this body runs)
-source "${BURD_BUK_DIR}/buc_command.sh"
+source "${BURD_BUK_DIR}/buc0/buc_command.sh"
 
 # Show filename on each displayed line
 buc_context "${0##*/}"

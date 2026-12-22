@@ -35,9 +35,11 @@ path = "src/lib.rs"
 name = "bkx"
 path = "src/main.rs"
 
-# THE REGIME READER stands beside the kennel under this kit and is delivered in
-# the same parcel; the kennel links it and reimplements none of it, which is the
-# whole reason it was founded as a crate rather than as a module here.
+# THE REGIME READER stands beside the kennel under the floor kit, Tools/brk, and
+# not under this one: a parcel delivers it only where its target declares brk.
+# The kennel links it and reimplements none of it, which is the whole reason it
+# was founded as a crate rather than as a module here, and why a declaration
+# naming bkk names brk beside it — the release refusing one that does not.
 #
 # THE TWO EXTERNAL CRATES, AND WHY EACH IS ADMITTED. The safety reading of both,
 # under the package-safety heat's five founding questions, stands beside the

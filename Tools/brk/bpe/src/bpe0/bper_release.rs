@@ -27,7 +27,10 @@
 //!   registry row
 //! - `bper_record_tamga`: Write the record over a staging directory for a
 //!   release number already allocated
-//! - `bper_target_name`: Name the target a parcel is formed for, from its `burc.env`
+//! - `bper_target_name`: Name the target a parcel is formed for, by the
+//!   `BURC_ENDONYM` its `burc.env` states
+//! - `bper_require_floor_kit`: Refuse a declaration naming the kennel's kit
+//!   without the floor kit whose crate the kennel's crate links
 //! - `bper_git_tracked_files`: List git-tracked files under a root — the
 //!   generalized candidate-gate primitive shared consumers (a name census
 //!   among them) compose with their own allowlist.
@@ -54,6 +57,10 @@ use std::path::{
     Path,
     PathBuf, //
 };
+use std::time::{
+    SystemTime,
+    UNIX_EPOCH, //
+};
 
 use brp::brprs_scrivener::brprs_copy;
 
@@ -68,6 +75,9 @@ use crate::bpee_emplace::{
 
 /// Starting release number for new registries
 const BPER_TAMGA_NUMBER_START: u32 = 1000;
+
+/// Seconds in one UTC day, for the release stamp.
+const ZBPER_DAY_SECONDS: i64 = 86_400;
 
 /// Record JSON field tags
 const BPER_TAMGA_NUMBER: &str = "vvmt_tamga";
@@ -92,6 +102,16 @@ const ZBPER_REMOTE: &str = "origin";
 /// from.
 const ZBPER_INSTALL_BOOTSTRAP: &str = "bpi_install.sh";
 const ZBPER_UNINSTALL_BOOTSTRAP: &str = "bpu_uninstall.sh";
+
+/// Where a forge holds what an unpublished parcel takes from it beside the
+/// kits: the parcel kit, and the directory under it each bootstrap stands in.
+const ZBPER_PARCEL_KIT: &str = "bpk";
+const ZBPER_INSTALL_BOOTSTRAP_DIR: &str = "bpi0";
+const ZBPER_UNINSTALL_BOOTSTRAP_DIR: &str = "bpu0";
+
+/// The install binary's name at a parcel's root, ahead of its platform: the
+/// stem both bootstraps resolve beside them.
+const ZBPER_ENGINE_STEM: &str = "bpx-";
 
 // =============================================================================
 // Public Types
@@ -383,7 +403,7 @@ pub fn bper_record_tamga(
     zbper_write_tamga(
         &tamga_path,
         &bper_tamga_json(
-            number,
+            &number.to_string(),
             &row.date,
             commit_sha,
             vulgate_sha,
@@ -394,24 +414,224 @@ pub fn bper_record_tamga(
     )
 }
 
-/// Name the target a parcel is formed for: the directory its `burc.env`'s
-/// `BURC_PROJECT_ROOT` resolves to, as the sheaves identify a target
-/// repository.
+/// What forming an unpublished parcel did, for its caller to report.
+#[derive(Debug)]
+pub struct bper_FormResult {
+    /// The target the parcel was formed for, by the `BURC_ENDONYM` its
+    /// declaration states
+    pub target: String,
+    /// The forming repository, by its own `BURC_ENDONYM`
+    pub forge: String,
+    /// The commit the parcel was formed from
+    pub commit: String,
+    /// The platform the staged install binary serves
+    pub platform: String,
+    /// What the collection copied
+    pub collected: bper_CollectResult,
+}
+
+/// Form a parcel at any forge, for one target, into a directory the caller
+/// names, and publish it nowhere.
 ///
-/// Read through the install's own parser, so the release and the install can
-/// never resolve one declaration to two different repositories.
-pub fn bper_target_name(burc_path: &Path) -> Result<String, String> {
-    let burc = crate::bpee_emplace::bpee_parse_burc(burc_path)?;
-    burc.project_root
-        .file_name()
-        .and_then(|n| n.to_str())
-        .map(String::from)
+/// # Arguments
+/// * `forge_burc` - The forming repository's own `burc.env`: its tools
+///   directory is collected from, and its `BURC_ENDONYM` is the forge the
+///   identity file names
+/// * `target_burc` - The target's `burc.env`, or a byte copy of it: its
+///   `BURC_MANAGED_KITS` elects the kits and its `BURC_ENDONYM` names it
+/// * `into` - The directory the parcel is formed in, absent or empty
+/// * `roster` - The kits the caller may carry, and their assets' signets
+/// * `engine` - The install binary to stage at the parcel's root, ordinarily
+///   the executable that calls this
+///
+/// THE SAME COMPOSITION AS A NUMBERED PARCEL'S, through `bper_collect` and
+/// `bper_tamga_json`, with four things a numbered parcel owes left out: no
+/// trunk is read, no number is allocated, nothing is written outside `into`,
+/// and the behest carries the signets alone, so no canonical binary, precinct
+/// or seat's name rides. The identity file names `BPEE_UNPUBLISHED_NUMBER`,
+/// which no registry allocates, and the commit the forge stands at.
+///
+/// That commit names every collected byte only where nothing stands
+/// uncommitted, so a forge holding any tracked change or any untracked file
+/// refuses, naming each. A declared kit the forge holds no tracked folder for
+/// refuses as the release does.
+pub fn bper_form_parcel(
+    forge_burc: &Path,
+    target_burc: &Path,
+    into: &Path,
+    roster: &bper_Roster,
+    engine: &Path,
+) -> Result<bper_FormResult, String> {
+    let forge_vars = crate::bpee_emplace::bpee_burc_assignments(forge_burc)?;
+    let forge = forge_vars
+        .get("BURC_ENDONYM")
+        .filter(|value| !value.is_empty())
+        .cloned()
         .ok_or_else(|| {
             format!(
-                "The target's project root names no directory: {}",
-                burc.project_root.display(), //
+                "The forge's declaration at {} names no BURC_ENDONYM, so no identity file can name the forge",
+                forge_burc.display(), //
+            )
+        })?;
+    let (_, tools_dir) = crate::bpee_emplace::bpee_burc_roots(forge_burc, &forge_vars)?;
+    let forge_root = bper_forge_root(&tools_dir)?;
+
+    let target = bper_target_name(target_burc)?;
+    bper_require_floor_kit(target_burc)?;
+    let target_vars = crate::bpee_emplace::bpee_burc_assignments(target_burc)?;
+    let managed_kits = crate::bpee_emplace::bpee_kit_list(
+        target_vars
+            .get("BURC_MANAGED_KITS")
+            .map(String::as_str)
+            .unwrap_or_default(),
+    );
+    if managed_kits.is_empty() {
+        return Err(format!(
+            "The target declares no kits: BURC_MANAGED_KITS is empty in {}",
+            target_burc.display(), //
+        ));
+    }
+
+    zbper_require_committed(&forge_root)?;
+    let commit = zbper_git_read(&forge_root, &["rev-parse", "HEAD"])?.ok_or_else(|| {
+        format!(
+            "The forge at {} names no commit, so the parcel has nothing to be formed from",
+            forge_root.display(), //
+        )
+    })?;
+
+    let platform = crate::bpee_emplace::zbpee_platform_moniker()?;
+    if !engine.is_file() {
+        return Err(format!(
+            "No install binary stands at {} to stage",
+            engine.display(), //
+        ));
+    }
+    let parcel_kit = tools_dir.join(ZBPER_PARCEL_KIT);
+    let install_script = parcel_kit
+        .join(ZBPER_INSTALL_BOOTSTRAP_DIR)
+        .join(ZBPER_INSTALL_BOOTSTRAP);
+    let uninstall_script = parcel_kit
+        .join(ZBPER_UNINSTALL_BOOTSTRAP_DIR)
+        .join(ZBPER_UNINSTALL_BOOTSTRAP);
+    for bootstrap in [&install_script, &uninstall_script] {
+        if !bootstrap.is_file() {
+            return Err(format!(
+                "The forge holds no parcel bootstrap at {}, so no parcel it forms could install",
+                bootstrap.display(), //
+            ));
+        }
+    }
+
+    zbper_require_empty(into)?;
+    let behest = bpee_Behest {
+        precinct_rosters: Vec::new(),
+        precinct_freight: Vec::new(),
+        signets: roster.signets.clone(),
+        binary: None,
+        seat_endonym: None,
+    };
+    let collected = bper_collect(
+        &tools_dir,
+        into,
+        &install_script,
+        &uninstall_script,
+        &managed_kits,
+        roster,
+        &behest,
+    )?;
+
+    let staged = into.join(format!(
+        "{}{}",
+        ZBPER_ENGINE_STEM,
+        platform, //
+    ));
+    brp::brprs_scrivener::brprs_program_copy(engine, &staged).map_err(|e| {
+        format!(
+            "Failed to stage the install binary at {}: {}",
+            staged.display(),
+            e, //
+        )
+    })?;
+
+    zbper_write_tamga(
+        &into.join(crate::bpee_emplace::BPEE_TAMGA_FILE),
+        &bper_tamga_json(
+            crate::bpee_emplace::BPEE_UNPUBLISHED_NUMBER,
+            &zbper_generate_date(),
+            &commit,
+            None,
+            &forge,
+            &target,
+            &managed_kits,
+        )?,
+    )?;
+
+    Ok(bper_FormResult {
+        target,
+        forge,
+        commit,
+        platform,
+        collected,
+    })
+}
+
+/// Name the target a parcel is formed for: the `BURC_ENDONYM` its `burc.env`
+/// states, read out of that file alone.
+///
+/// The naming follows no path the file names and tests no directory, so a
+/// declaration's bytes standing away from the repository they declare name
+/// that repository exactly as its own file does.
+pub fn bper_target_name(burc_path: &Path) -> Result<String, String> {
+    let vars = crate::bpee_emplace::bpee_burc_assignments(burc_path)?;
+    vars.get("BURC_ENDONYM")
+        .filter(|value| !value.is_empty())
+        .cloned()
+        .ok_or_else(|| {
+            format!(
+                "The declaration at {} names no BURC_ENDONYM, so the release cannot name its target",
+                burc_path.display(), //
             )
         })
+}
+
+/// The kennel's kit, whose crate links the floor crate.
+pub const BPER_KENNEL_KIT: &str = "bkk";
+
+/// The floor kit, the one kit that delivers the floor crate the kennel's crate
+/// links.
+pub const BPER_FLOOR_KIT: &str = "brk";
+
+/// Refuse a declaration whose `BURC_MANAGED_KITS` names the kennel's kit
+/// without the floor kit, naming the file and the cure.
+///
+/// A target taking the kennel's kit alone receives a crate that cannot build,
+/// its floor crate standing in a kit the target never declared. So the rule
+/// holds for every target, and the verdict refuses and never adds the floor
+/// kit: the kit set is the target's own, and the cure is its declaration's.
+///
+/// The list is read out of that file alone, through the one reader of a
+/// declaration's lines and the one reading of its kit list the install's parse
+/// takes. It writes nothing.
+pub fn bper_require_floor_kit(burc_path: &Path) -> Result<(), String> {
+    let vars = crate::bpee_emplace::bpee_burc_assignments(burc_path)?;
+    let kits = crate::bpee_emplace::bpee_kit_list(
+        vars.get("BURC_MANAGED_KITS")
+            .map(String::as_str)
+            .unwrap_or_default(),
+    );
+    let names = |kit: &str| kits.iter().any(|declared| declared == kit);
+    if names(BPER_KENNEL_KIT) && !names(BPER_FLOOR_KIT) {
+        return Err(format!(
+            "The declaration at {} names {} in BURC_MANAGED_KITS without {}, whose crate {} links: add {} to its BURC_MANAGED_KITS",
+            burc_path.display(),
+            BPER_KENNEL_KIT,
+            BPER_FLOOR_KIT,
+            BPER_KENNEL_KIT,
+            BPER_FLOOR_KIT, //
+        ));
+    }
+    Ok(())
 }
 
 /// Load registry from JSON file.
@@ -525,7 +745,7 @@ pub fn bper_require_tracked_kits(tools_dir: &Path, managed_kits: &[String]) -> R
 
 /// Whether the forge's main checkout stands off its trunk: `None` where it
 /// stands on the line its origin names as its default, `Some` with the reason
-/// and its remedy where it stands detached, records no default line, or stands
+/// and its remedy where it stands detached, holds no default line, or stands
 /// on another line. The main checkout is the one `forge` belongs to, so a
 /// linked worktree asks about the checkout it hangs from.
 ///
@@ -574,7 +794,7 @@ pub fn bper_off_trunk(forge: &Path) -> Result<Option<String>, String> {
             main.display(), //
         )),
         (Some(_), None) => Some(format!(
-            "the forge's main checkout at {} records no default line for its origin, so its trunk cannot be read — set it with `git remote set-head {} --auto`",
+            "the forge's main checkout at {} holds no default line for its origin, so its trunk cannot be read — set it with `git remote set-head {} --auto`",
             main.display(),
             ZBPER_REMOTE, //
         )),
@@ -649,6 +869,94 @@ fn zbper_git_read(root: &Path, args: &[&str]) -> Result<Option<String>, String> 
         })?;
     let text = String::from_utf8_lossy(&output.stdout).trim().to_string();
     Ok((output.status.success() && !text.is_empty()).then_some(text))
+}
+
+/// Refuse a forge holding anything uncommitted: every tracked file differing
+/// from the commit it stands at, staged or not, and every untracked file not
+/// ignored, all named in the one refusal. Where none stands, that commit names
+/// every byte a collection takes.
+fn zbper_require_committed(forge_root: &Path) -> Result<(), String> {
+    use std::process::Command;
+
+    let output = Command::new("git")
+        .arg("-C")
+        .arg(forge_root)
+        .args(["diff", "--name-only", "HEAD", "--"])
+        .output()
+        .map_err(|e| {
+            format!(
+                "Failed to run git diff in {}: {}",
+                forge_root.display(),
+                e, //
+            )
+        })?;
+    if !output.status.success() {
+        return Err(format!(
+            "git diff failed in {}: {}",
+            forge_root.display(),
+            String::from_utf8_lossy(&output.stderr).trim(), //
+        ));
+    }
+    let changed: Vec<String> = String::from_utf8_lossy(&output.stdout)
+        .lines()
+        .filter(|line| !line.is_empty())
+        .map(String::from)
+        .collect();
+    let untracked: Vec<String> = bper_git_untracked_files(forge_root)?
+        .iter()
+        .map(|path| path.display().to_string())
+        .collect();
+    if changed.is_empty() && untracked.is_empty() {
+        return Ok(());
+    }
+    let mut named = Vec::new();
+    if !changed.is_empty() {
+        named.push(format!(
+            "changed: {}",
+            changed.join(", "), //
+        ));
+    }
+    if !untracked.is_empty() {
+        named.push(format!(
+            "untracked: {}",
+            untracked.join(", "), //
+        ));
+    }
+    Err(format!(
+        "The forge at {} holds uncommitted work, so the commit it stands at does not name what a parcel would carry - commit it first ({})",
+        forge_root.display(),
+        named.join("; "), //
+    ))
+}
+
+/// Refuse a directory to form a parcel in that already holds anything, so no
+/// file of another parcel rides this one; an absent one is made.
+fn zbper_require_empty(into: &Path) -> Result<(), String> {
+    if into.exists() {
+        let held = fs::read_dir(into)
+            .map_err(|e| {
+                format!(
+                    "Failed to read {}: {}",
+                    into.display(),
+                    e, //
+                )
+            })?
+            .next()
+            .is_some();
+        if held {
+            return Err(format!(
+                "The directory {} is not empty - a parcel is formed into an empty or absent directory",
+                into.display(), //
+            ));
+        }
+    }
+    fs::create_dir_all(into).map_err(|e| {
+        format!(
+            "Failed to create {}: {}",
+            into.display(),
+            e, //
+        )
+    })
 }
 
 /// Collect a single kit's assets.
@@ -963,30 +1271,65 @@ fn zbper_allocate_tamga_number(registry: &BTreeMap<u32, bper_RegistryEntry>) -> 
         .unwrap_or(BPER_TAMGA_NUMBER_START)
 }
 
-/// Generate date string in YYMMDD-HHMM format.
+/// Generate the release stamp for this moment, YYMMDD-HHMM in UTC.
 fn zbper_generate_date() -> String {
-    use std::process::Command;
+    let seconds = SystemTime::now()
+        .duration_since(UNIX_EPOCH)
+        .expect("The system clock stands before 1970")
+        .as_secs() as i64;
 
-    let output = Command::new("date")
-        .args(["+%y%m%d-%H%M"])
-        .output()
-        .expect("Failed to run date command");
-
-    String::from_utf8_lossy(&output.stdout).trim().to_string()
+    zbper_stamp_from_seconds(seconds)
 }
 
-/// Write a composed record to staging.
+/// The YYMMDD-HHMM stamp of a moment so many seconds after the Unix epoch, in
+/// UTC. The standard library carries no calendar and this crate takes no crate
+/// for one, so the date is the proleptic Gregorian civil date counted from the
+/// epoch day.
+fn zbper_stamp_from_seconds(seconds: i64) -> String {
+    let days = seconds.div_euclid(ZBPER_DAY_SECONDS);
+    let of_day = seconds.rem_euclid(ZBPER_DAY_SECONDS);
+    let (year, month, day) = zbper_civil_from_days(days);
+    format!(
+        "{:02}{:02}{:02}-{:02}{:02}",
+        year.rem_euclid(100),
+        month,
+        day,
+        of_day / 3600,
+        (of_day % 3600) / 60, //
+    )
+}
+
+/// The proleptic Gregorian date so many days from 1970-01-01.
+fn zbper_civil_from_days(days: i64) -> (i64, i64, i64) {
+    let shifted = days + 719_468;
+    let era = shifted.div_euclid(146_097);
+    let day_of_era = shifted - era * 146_097;
+    let year_of_era =
+        (day_of_era - day_of_era / 1460 + day_of_era / 36_524 - day_of_era / 146_096) / 365;
+    let day_of_year = day_of_era - (365 * year_of_era + year_of_era / 4 - year_of_era / 100);
+    let month_from_march = (5 * day_of_year + 2) / 153;
+    let day = day_of_year - (153 * month_from_march + 2) / 5 + 1;
+    let month = if month_from_march < 10 {
+        month_from_march + 3
+    } else {
+        month_from_march - 9
+    };
+    let year = year_of_era + era * 400 + if month <= 2 { 1 } else { 0 };
+    (year, month, day)
+}
+
+/// Write a composed identity file to staging.
 fn zbper_write_tamga(path: &Path, record: &serde_json::Value) -> Result<(), String> {
     let json = serde_json::to_string_pretty(record).map_err(|e| {
         format!(
-            "Failed to serialize record: {}",
+            "Failed to serialize the identity file: {}",
             e, //
         )
     })?;
 
     fs::write(path, json).map_err(|e| {
         format!(
-            "Failed to write record: {}",
+            "Failed to write the identity file: {}",
             e, //
         )
     })?;
@@ -994,14 +1337,14 @@ fn zbper_write_tamga(path: &Path, record: &serde_json::Value) -> Result<(), Stri
     Ok(())
 }
 
-/// Compose the record's document, writing nothing.
+/// Compose the identity file's document, writing nothing.
 ///
 /// PUBLIC so the census's syncrisis reading can drive the very composition
 /// the release writes: the record is a conserved record, and its wire is
 /// proved against the spellings the corpus declares only by a reading that
 /// holds what this function emits rather than a list typed beside it.
 pub fn bper_tamga_json(
-    number: u32,
+    number: &str,
     date: &str,
     commit: &str,
     vulgate: Option<&str>,
@@ -1011,9 +1354,16 @@ pub fn bper_tamga_json(
 ) -> Result<serde_json::Value, String> {
     let mut root = serde_json::Map::new();
 
-    // The release number is a 4-digit identifier, not a quantity: it serializes as text
-    // and the registry keys it as text too.
-    // Arithmetic on it belongs to allocation alone.
+    // The release number is a 4-digit identifier, not a quantity: it is handed in
+    // as text, serializes as text, and the registry keys it as text too.
+    // Arithmetic on it belongs to allocation alone, and an unpublished parcel's
+    // number is one no allocation reaches, which only text can spell.
+    if number.len() != 4 || !number.bytes().all(|b| b.is_ascii_digit()) {
+        return Err(format!(
+            "An identity file's number is four decimal digits, not '{}'",
+            number, //
+        ));
+    }
     root.insert(
         BPER_TAMGA_NUMBER.to_string(),
         serde_json::Value::String(number.to_string()),
@@ -1030,7 +1380,7 @@ pub fn bper_tamga_json(
     // Every forge allocates its numbers alone, so a record names the forge that
     // took it, spelled as that forge declares itself and never derived.
     if forge.is_empty() {
-        return Err("A record needs the forge that formed it".to_string());
+        return Err("An identity file needs the forge that formed it".to_string());
     }
     root.insert(
         BPER_TAMGA_FORGE.to_string(),
@@ -1039,12 +1389,12 @@ pub fn bper_tamga_json(
 
     // A parcel carrying the word table is formed from a PAIR of positions, the
     // forge's commit above and the corpus trunk's here, and a reader asking what
-    // a crossing carried needs both. A parcel whose target declares no vmk
+    // a cartage carried needs both. A parcel whose target declares no vmk
     // carries no table, so it names no second position.
     if let Some(vulgate) = vulgate {
         if vulgate.is_empty() {
             return Err(
-                "A record needs the corpus position the word table was read at".to_string(),
+                "An identity file needs the corpus position the word table was read at".to_string(),
             );
         }
         root.insert(
@@ -1055,7 +1405,7 @@ pub fn bper_tamga_json(
 
     // Every parcel is formed for one target, so no record stands without naming it.
     if target.is_empty() {
-        return Err("A record needs the target the parcel was formed for".to_string());
+        return Err("An identity file needs the target the parcel was formed for".to_string());
     }
     root.insert(
         BPER_TAMGA_TARGET.to_string(),
@@ -1100,6 +1450,21 @@ mod tests {
             }),
             seat_endonym: None,
         }
+    }
+
+    #[test]
+    fn bper_stamp_at_the_epoch_test() {
+        assert_eq!(zbper_stamp_from_seconds(0), "700101-0000");
+    }
+
+    #[test]
+    fn bper_stamp_on_a_century_leap_day_test() {
+        assert_eq!(zbper_stamp_from_seconds(951_782_400), "000229-0000");
+    }
+
+    #[test]
+    fn bper_stamp_at_the_last_minute_of_a_year_test() {
+        assert_eq!(zbper_stamp_from_seconds(1_767_225_599), "251231-2359");
     }
 
     #[test]
@@ -1358,7 +1723,7 @@ mod tests {
         let path = temp_dir.join(crate::bpee_emplace::BPEE_TAMGA_FILE);
 
         let record = bper_tamga_json(
-            1099,
+            "1099",
             "260922-1200",
             "abc123",
             Some("def456"),
@@ -1375,7 +1740,7 @@ mod tests {
         assert_eq!(json[BPER_TAMGA_KITS][0], "vmk");
 
         assert!(bper_tamga_json(
-            1099,
+            "1099",
             "260922-1200",
             "abc123",
             Some(""),
@@ -1399,7 +1764,7 @@ mod tests {
 
         let kits = ["buk".to_string(), "jjk".to_string(), "vvk".to_string()];
         let record = bper_tamga_json(
-            1099,
+            "1099",
             "260928-1200",
             "abc123",
             None,
@@ -1419,7 +1784,7 @@ mod tests {
         assert_eq!(json[BPER_TAMGA_KITS].as_array().unwrap().len(), 3);
 
         assert!(bper_tamga_json(
-            1099,
+            "1099",
             "260928-1200",
             "abc123",
             None,
@@ -1432,27 +1797,152 @@ mod tests {
         let _ = fs::remove_dir_all(&temp_dir);
     }
 
-    /// The target's name is the directory its declaration's project root
-    /// resolves to, read through the install's own parser.
+    /// A declaration naming `endonym`, its paths those a repository's own
+    /// moorings would state.
+    fn zbper_test_declaration(endonym: &str) -> String {
+        format!(
+            "BURC_TOOLS_DIR=Tools\nBURC_PROJECT_ROOT=..\nBURC_ENDONYM={}\nBURC_MANAGED_KITS=buk,jjk,vvk\n",
+            endonym, //
+        )
+    }
+
+    /// A repository's own declaration names its target by its endonym, where
+    /// the directory holding the repository is named otherwise; an absent file
+    /// refuses.
     #[test]
-    fn bper_target_name_is_the_resolved_project_root_test() {
+    fn bper_target_name_is_the_declared_endonym_test() {
         let temp_dir = std::env::temp_dir().join("bper_test_target_name");
         let _ = fs::remove_dir_all(&temp_dir);
-        let repo = temp_dir.join("consumer");
+        let repo = temp_dir.join("consumer_checkout");
         fs::create_dir_all(repo.join(".buk")).unwrap();
         fs::create_dir_all(repo.join("Tools")).unwrap();
         let burc = repo.join(".buk/burc.env");
-        fs::write(
-            &burc,
-            "BURC_TOOLS_DIR=Tools\nBURC_PROJECT_ROOT=..\nBURC_MANAGED_KITS=buk,jjk,vvk\n",
-        )
-        .unwrap();
+        fs::write(&burc, zbper_test_declaration("buon_consumer")).unwrap();
 
         assert_eq!(
             bper_target_name(&burc).expect("a declared target names itself"),
-            "consumer"
+            "buon_consumer"
         );
         assert!(bper_target_name(&temp_dir.join("absent/burc.env")).is_err());
+
+        let _ = fs::remove_dir_all(&temp_dir);
+    }
+
+    /// A byte copy of a declaration standing alone, with no tools directory
+    /// beside it and no repository about it, in a directory spelling another
+    /// name, names the endonym the copy states.
+    #[test]
+    fn bper_target_name_reads_a_copy_with_no_repository_test() {
+        let temp_dir = std::env::temp_dir().join("bper_test_target_copy");
+        let _ = fs::remove_dir_all(&temp_dir);
+        let holding = temp_dir.join("elsewhere");
+        fs::create_dir_all(&holding).unwrap();
+        let burc = holding.join("burc.env");
+        fs::write(&burc, zbper_test_declaration("buon_consumer")).unwrap();
+
+        assert_eq!(
+            bper_target_name(&burc).expect("a copy names what it states"),
+            "buon_consumer"
+        );
+
+        let _ = fs::remove_dir_all(&temp_dir);
+    }
+
+    /// A declaration naming no endonym refuses, naming the file.
+    #[test]
+    fn bper_target_name_refuses_a_declaration_naming_no_endonym_test() {
+        let temp_dir = std::env::temp_dir().join("bper_test_target_unnamed");
+        let _ = fs::remove_dir_all(&temp_dir);
+        fs::create_dir_all(&temp_dir).unwrap();
+        let burc = temp_dir.join("burc.env");
+        fs::write(
+            &burc,
+            "BURC_TOOLS_DIR=Tools\nBURC_PROJECT_ROOT=..\nBURC_MANAGED_KITS=buk\n",
+        )
+        .unwrap();
+        let refused = bper_target_name(&burc).expect_err("no BURC_ENDONYM, no name");
+        assert!(
+            refused.contains(&burc.display().to_string()) && refused.contains("BURC_ENDONYM"),
+            "the refusal names the file and the key: {}",
+            refused, //
+        );
+
+        let _ = fs::remove_dir_all(&temp_dir);
+    }
+
+    /// A declaration in a bare temp directory of the floor-kit hurdles' own,
+    /// naming `kits` and nothing the verdict reads beside them.
+    fn zbper_floor_declaration(name: &str, kits: &str) -> (PathBuf, PathBuf) {
+        let temp_dir = std::env::temp_dir().join(name);
+        let _ = fs::remove_dir_all(&temp_dir);
+        fs::create_dir_all(&temp_dir).unwrap();
+        let burc = temp_dir.join("burc.env");
+        fs::write(
+            &burc,
+            format!(
+                "BURC_TOOLS_DIR=Tools\nBURC_PROJECT_ROOT=..\nBURC_ENDONYM=buon_floor\nBURC_MANAGED_KITS={}\n",
+                kits, //
+            ),
+        )
+        .unwrap();
+        (temp_dir, burc)
+    }
+
+    /// A declaration naming the kennel's kit without the floor kit refuses,
+    /// naming the file, the floor kit and the cure.
+    #[test]
+    fn bper_require_floor_kit_refuses_the_kennel_alone_test() {
+        let (temp_dir, burc) = zbper_floor_declaration(
+            "bper_test_floor_kennel_alone",
+            &format!(
+                "{},bpk,buk",
+                BPER_KENNEL_KIT, //
+            ),
+        );
+
+        let refused =
+            bper_require_floor_kit(&burc).expect_err("the kennel without the floor refuses");
+        assert!(
+            refused.contains(&burc.display().to_string()),
+            "the refusal names the declaration's path: {}",
+            refused, //
+        );
+        assert!(
+            refused.contains(&format!(
+                "add {} to its BURC_MANAGED_KITS",
+                BPER_FLOOR_KIT, //
+            )),
+            "the refusal names the floor kit and the cure: {}",
+            refused, //
+        );
+
+        let _ = fs::remove_dir_all(&temp_dir);
+    }
+
+    /// A declaration naming both kits passes.
+    #[test]
+    fn bper_require_floor_kit_passes_both_kits_test() {
+        let (temp_dir, burc) = zbper_floor_declaration(
+            "bper_test_floor_both",
+            &format!(
+                "{},bpk,{},buk",
+                BPER_KENNEL_KIT,
+                BPER_FLOOR_KIT, //
+            ),
+        );
+
+        assert_eq!(bper_require_floor_kit(&burc), Ok(()));
+
+        let _ = fs::remove_dir_all(&temp_dir);
+    }
+
+    /// A declaration naming neither kit passes, the rule binding only a list
+    /// that names the kennel's kit.
+    #[test]
+    fn bper_require_floor_kit_passes_neither_kit_test() {
+        let (temp_dir, burc) = zbper_floor_declaration("bper_test_floor_neither", "buk,jjk,vvk");
+
+        assert_eq!(bper_require_floor_kit(&burc), Ok(()));
 
         let _ = fs::remove_dir_all(&temp_dir);
     }
@@ -1495,7 +1985,7 @@ mod tests {
         let path = temp_dir.join(crate::bpee_emplace::BPEE_TAMGA_FILE);
 
         let record = bper_tamga_json(
-            1099,
+            "1099",
             "261022-1200",
             "abc123",
             None,
@@ -1510,7 +2000,9 @@ mod tests {
         assert_eq!(json[BPER_TAMGA_FORGE], "buon_quorge");
         assert_eq!(json[BPER_TAMGA_NUMBER], "1099");
 
-        assert!(bper_tamga_json(1099, "261022-1200", "abc123", None, "", "consumer", &[]).is_err());
+        assert!(
+            bper_tamga_json("1099", "261022-1200", "abc123", None, "", "consumer", &[]).is_err()
+        );
 
         let _ = fs::remove_dir_all(&temp_dir);
     }

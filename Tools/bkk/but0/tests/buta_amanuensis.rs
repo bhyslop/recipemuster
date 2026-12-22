@@ -63,9 +63,9 @@ struct buta_Where {
 /// Compose a coordinator that lays down a probe and drives one sub-dispatch
 /// under the named configuration words.
 ///
-/// THE DISPATCH IS HANDED WHAT A LAUNCHER HANDS IT: the coordinator, the
+/// THE DISPATCH IS HANDED WHAT THE SHARED GATE HANDS IT: the coordinator, the
 /// configuration, the seat and the moorings directory ahead of the tabtarget
-/// basename. The words follow a made-up launcher's basename, exactly as a
+/// basename. The words follow a made-up workbench path, exactly as a
 /// tabtarget's configuration line carries them.
 ///
 /// BOTH COORDINATORS READ THEIR DISPATCH FROM ITS FILE, which is the one road a
@@ -73,10 +73,10 @@ struct buta_Where {
 /// the sub-dispatch's.
 fn buta_drive(name: &str, words: &str) -> (buth_Bench, but::buth_hurdle::buth_Said, buta_Where) {
     let configuration = if words.is_empty() {
-        "launcher.buja_workbench.sh".to_string()
+        "bujak/buja_workbench.sh".to_string()
     } else {
         format!(
-            "launcher.buja_workbench.sh {}",
+            "bujak/buja_workbench.sh {}",
             words, //
         )
     };
@@ -108,7 +108,7 @@ fn buta_drive(name: &str, words: &str) -> (buth_Bench, but::buth_hurdle::buth_Sa
          BUTA_PROBE\n\
          chmod +x \"${{z_probe}}\"\n\
          env \"BURV_LOG_DIR=${{z_logs_rel}}\" \\\n\
-         \x20 bash \"${{BURD_BUK_DIR}}/bud_dispatch.sh\" \"${{z_probe}}\" '{configuration}' \"${{PWD}}\" \"${{BURD_CONFIG_DIR}}\" \"buja-probe.LogFamily.sh\"\n",
+         \x20 bash \"${{BURD_BUK_DIR}}/bud0/bud_dispatch.sh\" \"${{z_probe}}\" '{configuration}' \"${{PWD}}\" \"${{BURD_CONFIG_DIR}}\" \"buja-probe.LogFamily.sh\"\n",
         configuration = configuration, //
     );
 

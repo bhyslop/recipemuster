@@ -67,8 +67,8 @@ const ZRBVCEE_SKIP_DIR: &str = "target";
 
 /// The kit modules the link vocabulary needs sourced ahead of the constants
 /// module, and the vocabulary itself.
-const ZRBVCEE_BUC_COMMAND: &str = "Tools/buk/buc_command.sh";
-const ZRBVCEE_BUYM_YELP: &str = "Tools/buk/buym_yelp.sh";
+const ZRBVCEE_BUC_COMMAND: &str = "Tools/buk/buc0/buc_command.sh";
+const ZRBVCEE_BUYM_YELP: &str = "Tools/buk/buy0/buym_yelp.sh";
 const ZRBVCEE_VOCABULARY: &str = "Tools/rbk/rby0/rbyc_common.sh";
 
 /// The scratch copy of the constants module the kit's bash reads.
@@ -157,8 +157,8 @@ pub(crate) fn rbvcee_script(calls: &[rbvcee_Call]) -> String {
     let mut script = String::from(
         "set -euo pipefail\n\
          unset BURD_BURD_FILE\n\
-         source \"$1/Tools/buk/buc_command.sh\"\n\
-         source \"$1/Tools/buk/buym_yelp.sh\"\n\
+         source \"$1/Tools/buk/buc0/buc_command.sh\"\n\
+         source \"$1/Tools/buk/buy0/buym_yelp.sh\"\n\
          source \"$2\"\n\
          source \"$1/Tools/rbk/rby0/rbyc_common.sh\"\n\
          buym_plain\n\

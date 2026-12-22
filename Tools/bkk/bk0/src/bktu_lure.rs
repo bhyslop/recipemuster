@@ -38,7 +38,7 @@
 //!
 //! TWO SHAPES ARE COMPOSED HERE. The bare lure above is one. The other is a
 //! substrate seat laid down inside it: the trampoline, moorings, station file,
-//! launcher stub, coordinator and tabtarget a dispatch needs, so the substrate
+//! coordinator and tabtarget a dispatch needs, so the substrate
 //! can be driven through its own door rather than sourced bare. A hurdle asking
 //! for one gets it from here for the same reason it gets a lure from here.
 
@@ -213,6 +213,19 @@ pub const BKTU_REQUIRED_TOOLCHAINS: &[&str] = &[
     "1.89.0", //
 ];
 
+/// An exact patch no CPython release carries, so no store holds it: a pin moved
+/// to it poses a station lacking the interpreter without touching the store,
+/// which is the station's, shared and never cleared.
+#[allow(dead_code)]
+pub const BKTU_PIN_UNPLACED: &str = "3.12.99";
+
+/// The kennel kit's brood, and the hello exemplar's project, where the kit
+/// stands them in a tree — the paths a lure plants the kit's own files at.
+#[allow(dead_code)]
+pub const BKTU_KIT_BROOD: &str = "Tools/bkk/bkd_brood";
+#[allow(dead_code)]
+pub const BKTU_EXEMPLAR_PROJECT: &str = "Tools/bkk/bke0/bkep";
+
 /// The stem a posed tackroom's directory wears beside the lure, ahead of the
 /// hurdle's own name.
 #[allow(dead_code)]
@@ -243,6 +256,75 @@ pub const BKTU_PLANTED_HOST: &str = "frabjous-host";
 const ZBKTU_RUSTUP: &str = "rustup";
 const ZBKTU_RUSTUP_RECORD: &str = "rustup-asked.txt";
 const ZBKTU_PLANTED_COMPILER: &str = "planted-compiler";
+
+/// The cargo a planted rustup stands beside, as rustup's installer lays the two
+/// in one directory.
+const ZBKTU_CARGO: &str = "cargo";
+
+/// The programs a seat's dispatch and its coordinator spawn by name off the
+/// path. A directory holding rustup and any of these cannot be dropped from a
+/// composed path without taking the program with it.
+const ZBKTU_DISPATCH_NEEDS: &[&str] = &[
+    "bash",
+    "sh",
+    "env",
+    "git",
+    "cat",
+    "mkdir",
+    "date",
+    "rm",
+    "cp",
+    "mv",
+    "ln",
+    "ls",
+    "sed",
+    "grep",
+    "tr",
+    "sort",
+    "head",
+    "tail",
+    "dirname",
+    "basename",
+    "mktemp",
+    "tee",
+    "touch",
+    "chmod",
+    "uname",
+    "wc",
+];
+
+/// This station's own PATH with every directory holding a `rustup` dropped, so
+/// a drive under it finds no rustup however the station laid one.
+///
+/// A DIRECTORY IS NEVER DROPPED QUIETLY. One holding rustup and also a program
+/// the dispatch spawns by name would take that program with it, and the drive
+/// would then fail for the program's absence rather than rustup's, so the
+/// hurdle is red, naming the directory and what it holds: a hurdle that cannot
+/// compose its premise on this station says so and is never skipped.
+#[allow(dead_code)]
+pub fn bktu_path_rustupless() -> Vec<PathBuf> {
+    let standing = std::env::var_os("PATH").unwrap_or_default();
+    let mut kept = Vec::new();
+    for dir in std::env::split_paths(&standing) {
+        if !dir.join(ZBKTU_RUSTUP).is_file() {
+            kept.push(dir);
+            continue;
+        }
+        let held: Vec<&str> = ZBKTU_DISPATCH_NEEDS
+            .iter()
+            .copied()
+            .filter(|program| dir.join(program).is_file())
+            .collect();
+        assert!(
+            held.is_empty(),
+            "{} holds rustup and also {:?}, which a dispatch spawns by name, so no path without \
+             rustup can be composed here",
+            dir.display(),
+            held, //
+        );
+    }
+    kept
+}
 
 /// A compiler's program body answering the verbose version with `release` and
 /// the planted host, in the labels rustc itself prints.
@@ -363,9 +445,9 @@ fn zbktu_driver_laid(laid: &Path) {
 }
 
 /// The seat's moorings directory — its config layer, holding the regime file,
-/// the station file and the launcher stub.
+/// the station file and the seat's coordinator.
 ///
-/// `.buk` is a moorings name the estate already admits (`tt/z-launcher.sh` names
+/// `.buk` is a moorings name the estate already admits (the trampoline names
 /// it beside `rbmm_moorings` as one of the shapes a consumer may keep), so a
 /// composed seat spells an established name here rather than minting one.
 ///
@@ -373,6 +455,13 @@ fn zbktu_driver_laid(laid: &Path) {
 /// declarations a repository runs from its moorings' weaned set, so a lure
 /// posing a declaration poses it there, committed.
 const ZBKTU_MOORINGS: &str = ".buk";
+
+/// The dirname a lure composed apart takes beneath its own parent.
+const ZBKTU_APART_LURE: &str = "lure";
+
+/// The dirname stem a linked worktree stood beside a lure takes, its name
+/// following.
+const ZBKTU_APART_WORKTREE: &str = "worktree";
 
 /// The weaned set's name under the moorings — the kennel's own constant read
 /// from the other side, asserted equal by a hurdle rather than merely intended
@@ -453,6 +542,9 @@ pub struct bktu_Lure {
     output: PathBuf,
     temp: PathBuf,
     loosebox: PathBuf,
+    /// The parent of its own this lure was composed under, removed with it, or
+    /// `None` where it stands directly under the temp root.
+    apart: Option<PathBuf>,
 }
 
 impl bktu_Lure {
@@ -468,6 +560,64 @@ impl bktu_Lure {
             "bktu-lure-{}",
             name, //
         ));
+        bktu_Lure::zbktu_compose_at(&declared, name, root, None)
+    }
+
+    /// Compose a lure under a parent directory of its own, keyed on the hurdle's
+    /// name, rather than directly under the temp root beside every other lure of
+    /// the run.
+    ///
+    /// THE SHAPE FOR A HURDLE POSING SOMETHING BESIDE THE REPOSITORY. A lure
+    /// composed the plain way stands beside every other lure, so a directory one
+    /// hurdle stood beside it would stand beside all of them, and every hurdle the
+    /// runner drives in parallel would meet it. Here the parent is the hurdle's
+    /// alone: what it stands there (`bktu_beside`) reaches this lure and the
+    /// linked worktree `bktu_worktree_beside` stands next to it, and nothing else.
+    ///
+    /// THE PARENT GOES WHEN THIS LURE IS DROPPED, taking whatever the hurdle stood
+    /// in it.
+    #[allow(dead_code)]
+    pub fn bktu_compose_apart(name: &str) -> bktu_Lure {
+        let declared = zbktu_declared_temp();
+
+        let apart = Path::new(&declared).join(format!(
+            "bktu-apart-{}",
+            name, //
+        ));
+        let _ = std::fs::remove_dir_all(&apart);
+        let root = apart.join(ZBKTU_APART_LURE);
+        bktu_Lure::zbktu_compose_at(&declared, name, root, Some(apart))
+    }
+
+    /// The directory this lure stands in — the parent of its own a lure composed
+    /// apart stands under, where a hurdle poses what stands beside the repository.
+    #[allow(dead_code)]
+    pub fn bktu_beside(&self) -> &Path {
+        self.root.parent().unwrap_or(&self.root)
+    }
+
+    /// Stand a linked worktree of this lure beside it, in the same parent
+    /// directory, so whatever a hurdle stood beside the lure stands beside the
+    /// worktree too.
+    #[allow(dead_code)]
+    pub fn bktu_worktree_beside(&self, name: &str) -> bktu_Lure {
+        let root = self.bktu_beside().join(format!(
+            "{}-{}",
+            ZBKTU_APART_WORKTREE,
+            name, //
+        ));
+        self.bktu_worktree_at(name, &root)
+    }
+
+    /// Compose a lure at `root`: the directory, its seat beneath the temp root, a
+    /// pin and one commit; `apart` names the parent the lure removes when
+    /// dropped, where it was composed under one of its own.
+    fn zbktu_compose_at(
+        declared: &str,
+        name: &str,
+        root: PathBuf,
+        apart: Option<PathBuf>,
+    ) -> bktu_Lure {
         let _ = std::fs::remove_dir_all(&root);
         std::fs::create_dir_all(&root).unwrap_or_else(|err| {
             panic!(
@@ -502,6 +652,7 @@ impl bktu_Lure {
             output,
             temp,
             loosebox,
+            apart,
         };
 
         lure.bktu_write("rust-toolchain.toml", "[toolchain]\nchannel = \"1.90.0\"\n");
@@ -569,6 +720,7 @@ impl bktu_Lure {
             output,
             temp,
             loosebox,
+            apart: None,
         }
     }
 
@@ -624,6 +776,7 @@ impl bktu_Lure {
             output,
             temp,
             loosebox,
+            apart: None,
         }
     }
 
@@ -1059,6 +1212,10 @@ impl bktu_Lure {
     /// lays one whose compiler is `compiler`, a program body the hurdle composes —
     /// so the door's own proof is read off a planted answer and nothing is
     /// fetched.
+    ///
+    /// A cargo stands beside it, as rustup's installer lays the two, since the
+    /// kit's finder takes no rustup without one; it answers nothing and exits
+    /// with a status no build gives.
     #[allow(dead_code)]
     pub fn bktu_rustup_shimmed(&self, name: &str, compiler: &str) -> (std::ffi::OsString, PathBuf) {
         let ahead = self.zbktu_bin(name);
@@ -1066,6 +1223,7 @@ impl bktu_Lure {
         let planted = ahead.join(ZBKTU_PLANTED_COMPILER);
 
         zbktu_armed(&planted, compiler);
+        zbktu_armed(&ahead.join(ZBKTU_CARGO), "#!/bin/sh\nexit 3\n");
         zbktu_armed(
             &ahead.join(ZBKTU_RUSTUP),
             &format!(
@@ -1098,6 +1256,19 @@ impl bktu_Lure {
             std::env::join_paths(elements).expect("a composed path element carries no separator"),
             record,
         )
+    }
+
+    /// A directory of the hurdle's own beside the lure, holding each named
+    /// program armed with the body the hurdle composes, on
+    /// `bktu_rustup_shimmed`'s ground: what a station holds is what answers when
+    /// it is spawned.
+    #[allow(dead_code)]
+    pub fn bktu_programs(&self, name: &str, programs: &[(&str, &str)]) -> PathBuf {
+        let dir = self.zbktu_bin(name);
+        for (program, body) in programs {
+            zbktu_armed(&dir.join(program), body);
+        }
+        dir
     }
 
     /// A directory of composed programs, made and answered.
@@ -1641,19 +1812,18 @@ impl bktu_Lure {
     /// What a seat must carry is the substrate's own law, and this restates none
     /// of it. What it composes is that law's answer for a tree standing under the
     /// temp root: the trampoline, the moorings with their regime and station
-    /// files, the launcher stub, the coordinator whose body the hurdle supplies,
-    /// and one tabtarget.
+    /// files, the coordinator whose body the hurdle supplies, and one tabtarget.
     ///
     /// THE SUBSTRATE IS REACHED BY PATH AND NEVER COPIED. `BURC_TOOLS_DIR` names
     /// the tools directory of the tree the hurdle is running in, so the kit under
     /// test is the one standing in that tree — the same bytes the suite was built
     /// from, rather than a copy free to drift from them.
     ///
-    /// ONE DEVIATION FROM THE CANONICAL STUB, and it is forced. The stub's
-    /// launcher path is repo-root-relative because a consumer's kit stands inside
-    /// the consumer's own tree; a seat's does not, by the sentence above, so that
-    /// path is rooted here. Every other token the law states is spelled as it
-    /// stands.
+    /// THE COORDINATOR STANDS OUTSIDE THE TOOLS DIRECTORY, in the seat's
+    /// moorings, so the door names it by a word that climbs out of that
+    /// directory: the relative path from the tools directory to it, which the
+    /// trampoline's join resolves. Every hurdle dispatching through a seat
+    /// therefore drives the climbing form.
     pub fn bktu_substrate_seat(&self, coordinator: &str) -> PathBuf {
         let substrate = zbktu_substrate();
 
@@ -1661,38 +1831,58 @@ impl bktu_Lure {
         // moorings directory name, which is why a composed seat carries one of
         // its own rather than borrowing the estate's.
         self.zbktu_program(
-            "tt/z-launcher.sh",
+            "tt/z-coachman.sh",
             &format!(
-                "#!/bin/bash\n\
-                 # The seat's own tabtarget trampoline.\n\
-                 set -u\n\
-                 \n\
-                 z_dir=\"${{BASH_SOURCE[0]%/*}}\"\n\
-                 case \"${{z_dir}}\" in\n\
-                 \x20 /*) ;;\n\
-                 \x20 *)  z_dir=\"${{PWD}}/${{z_dir}}\" ;;\n\
-                 esac\n\
-                 \n\
-                 z_moorings_dir=\"{moorings}\"\n\
-                 \n\
-                 z_canonical=\"set -- 'launcher.<id>_workbench.sh[ buuc_…]' \\\"\\$@\\\"\"\n\
-                 \n\
-                 z_launcher_name=\"\"\n\
-                 test \"$#\" -lt 2 || z_launcher_name=\"${{2%% *}}\"\n\
-                 case \"${{z_launcher_name}}\" in\n\
-                 \x20 launcher.*.sh) ;;\n\
-                 \x20 *) echo \"z-launcher: no configuration was handed; it is said on one line ahead of the exec: ${{z_canonical}}\" >&2; exit 1 ;;\n\
-                 esac\n\
-                 z_launcher=\"${{z_dir}}/../${{z_moorings_dir}}/launchers/${{z_launcher_name}}\"\n\
-                 \n\
-                 test -f \"${{z_launcher}}\" || {{\n\
-                 \x20 echo \"z-launcher: no launcher stub '${{z_launcher_name}}' (looked for ${{z_launcher}}), named by the configuration line: ${{z_canonical}}\" >&2\n\
-                 \x20 exit 1\n\
-                 }}\n\
-                 \n\
-                 cd -P \"${{z_dir}}/..\" || {{ echo \"z-launcher: cannot cd to repo root\" >&2; exit 1; }}\n\
-                 \n\
-                 exec \"${{z_launcher}}\" \"${{2}}\" \"${{PWD}}\" \"${{PWD}}/${{z_moorings_dir}}\" \"${{1}}\" \"${{@:3}}\"\n",
+                r##"#!/bin/bash
+# The seat's own tabtarget trampoline.
+set -u
+
+z_dir="${{BASH_SOURCE[0]%/*}}"
+case "${{z_dir}}" in
+  /*) ;;
+  *)  z_dir="${{PWD}}/${{z_dir}}" ;;
+esac
+
+z_moorings_dir="{moorings}"
+
+z_canonical="set -- '<kit>/<id>_workbench.sh[ buuc_…]' \"\$@\""
+
+z_workbench=""
+test "$#" -lt 2 || z_workbench="${{2%% *}}"
+case "${{z_workbench}}" in
+  /*) z_workbench="" ;;
+  *_workbench.sh) ;;
+  *) z_workbench="" ;;
+esac
+test -n "${{z_workbench}}" || {{
+  echo "z-coachman: no configuration naming a workbench was handed; it is said on one line ahead of the exec: ${{z_canonical}}" >&2
+  exit 1
+}}
+
+cd -P "${{z_dir}}/.." || {{ echo "z-coachman: cannot cd to repo root" >&2; exit 1; }}
+
+z_regime="${{PWD}}/${{z_moorings_dir}}/burc.env"
+z_tools=""
+z_line=""
+while IFS= read -r z_line || test -n "${{z_line}}"; do
+  case "${{z_line}}" in
+    BURC_TOOLS_DIR=*) z_tools="${{z_line#BURC_TOOLS_DIR=}}" ;;
+  esac
+done < "${{z_regime}}" || {{ echo "z-coachman: cannot read ${{z_regime}}" >&2; exit 1; }}
+case "${{z_tools}}" in
+  ''|*[\"\'\$\`\\#[:space:]]*)
+    echo "z-coachman: ${{z_regime}} names no literal tools directory" >&2
+    exit 1
+    ;;
+esac
+
+test -f "${{z_tools}}/${{z_workbench}}" || {{
+  echo "z-coachman: no workbench '${{z_workbench}}' (looked for ${{z_tools}}/${{z_workbench}} beneath ${{PWD}}), named by the configuration line: ${{z_canonical}}" >&2
+  exit 1
+}}
+
+exec "${{z_tools}}/buk/bul0/bul_turnpike.sh" "${{z_tools}}/${{z_workbench}}" "${{2}}" "${{PWD}}" "${{PWD}}/${{z_moorings_dir}}" "${{1}}" "${{@:3}}"
+"##,
                 moorings = ZBKTU_MOORINGS, //
             ),
         );
@@ -1739,25 +1929,6 @@ impl bktu_Lure {
             ),
         );
 
-        // The launcher stub, in the shape the Launcher Stub Law states, with the
-        // one rooted launcher path the doc comment above accounts for. The
-        // coordinator is consumer-owned and stands in the moorings beside the
-        // regime files, so the stub names it from the seat's root through the
-        // moorings directory rather than under the tools directory, which names
-        // the kit.
-        self.zbktu_program(
-            &format!(
-                "{}/launchers/launcher.lure_workbench.sh",
-                ZBKTU_MOORINGS, //
-            ),
-            &format!(
-                "#!/bin/bash\n\
-                 exec \"{substrate}/buk/bul_launcher.sh\" \"{moorings}/lure_workbench.sh\" \"$@\"\n",
-                substrate = substrate.display(),
-                moorings = ZBKTU_MOORINGS, //
-            ),
-        );
-
         // The coordinator: the seat's own formulary, and the hurdle's to write.
         // The dispatch hands it the colophon as its first argument.
         self.zbktu_program(
@@ -1768,12 +1939,19 @@ impl bktu_Lure {
             coordinator,
         );
 
-        // The door.
+        // The door, naming the coordinator by the word that climbs from the
+        // tools directory to it.
+        let climb = zbktu_climb(
+            &substrate,
+            &self.root.join(ZBKTU_MOORINGS).join("lure_workbench.sh"),
+        );
         self.zbktu_program(
             ZBKTU_TABTARGET,
-            "#!/bin/bash\n\
-             set -- 'launcher.lure_workbench.sh' \"$@\"\n\
-             exec \"${BASH_SOURCE[0]%/*}/z-launcher.sh\" \"${0##*/}\" \"${@}\"\n",
+            &format!(
+                "#!/bin/bash\n\
+                 set -- '{climb}' \"$@\"\n\
+                 exec \"${{BASH_SOURCE[0]%/*}}/z-coachman.sh\" \"${{0##*/}}\" \"${{@}}\"\n",
+            ),
         );
 
         // What the dispatch composes as it runs, which a seat keeps out of its own
@@ -2075,6 +2253,47 @@ impl bktu_Lure {
                 ),
             ),
         );
+    }
+
+    /// Plant every file beneath one directory of the tree this suite was built
+    /// from at the same path in this lure — the kit's own bytes, never
+    /// restated, on the kibble seats' own ground: a hurdle proving what the
+    /// kennel reads of the kit's declarations reads the declarations the kit
+    /// ships, and a bump of any of them reaches the hurdle unremembered.
+    #[allow(dead_code)]
+    pub fn bktu_kit_plant(&self, relative: &str) {
+        let tree = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../..");
+        let mut pending = vec![tree.join(relative)];
+
+        while let Some(dir) = pending.pop() {
+            let listing = std::fs::read_dir(&dir).unwrap_or_else(|err| {
+                panic!(
+                    "{} could not be listed: {}",
+                    dir.display(),
+                    err, //
+                )
+            });
+            for entry in listing {
+                let path = entry.expect("an entry reads").path();
+                if path.is_dir() {
+                    pending.push(path);
+                    continue;
+                }
+                let at = path
+                    .strip_prefix(&tree)
+                    .expect("the file stands beneath the tree")
+                    .display()
+                    .to_string();
+                let text = std::fs::read_to_string(&path).unwrap_or_else(|err| {
+                    panic!(
+                        "the kit's {} reads: {}",
+                        at,
+                        err, //
+                    )
+                });
+                self.bktu_write(&at, &text);
+            }
+        }
     }
 
     /// One of the estate's own kibble declarations, read from the tree this
@@ -2618,7 +2837,7 @@ fn zbktu_git_in(at: &Path, args: &[&str]) {
 ///
 /// Reached by path from the crate's own manifest, so the kit under test is the
 /// one standing in that tree and never a copy the kennel holds. A tree missing
-/// the shared launcher refuses here, naming the path, rather than failing several
+/// the shared gate refuses here, naming the path, rather than failing several
 /// processes deep in bash with a message about something else.
 /// Take the named families off a child's environment.
 ///
@@ -2653,15 +2872,43 @@ fn zbktu_substrate() -> PathBuf {
         })
         .to_path_buf();
 
-    let launcher = substrate.join("buk").join("bul_launcher.sh");
+    let gate = substrate.join("buk").join("bul0/bul_turnpike.sh");
     assert!(
-        launcher.is_file(),
+        gate.is_file(),
         "no substrate stands at {}: a seat is composed against the kit in the tree \
          the hurdle runs in, and this tree carries none",
-        launcher.display(), //
+        gate.display(), //
     );
 
     substrate
+}
+
+/// The word that climbs from a tools directory to a file standing outside it:
+/// the relative path from the one to the other, both settled first, so the
+/// trampoline's join of the tools directory onto the word lands on the file.
+fn zbktu_climb(tools: &Path, file: &Path) -> String {
+    let settle = |path: &Path| {
+        std::fs::canonicalize(path).unwrap_or_else(|e| {
+            panic!(
+                "{} does not settle: {}",
+                path.display(),
+                e, //
+            )
+        })
+    };
+    let from = settle(tools);
+    let parent = settle(file.parent().expect("the file stands in a directory"));
+    let to = parent.join(file.file_name().expect("the file has a name"));
+    let from: Vec<_> = from.components().collect();
+    let to: Vec<_> = to.components().collect();
+    let shared = from.iter().zip(&to).take_while(|(a, b)| a == b).count();
+    let mut climb: Vec<String> = vec!["..".to_string(); from.len() - shared];
+    climb.extend(
+        to[shared..]
+            .iter()
+            .map(|part| part.as_os_str().to_string_lossy().into_owned()),
+    );
+    climb.join("/")
 }
 
 /// One field's value out of a regime file's text.
@@ -2773,6 +3020,12 @@ impl Drop for bktu_Lure {
                 let _ = std::fs::remove_dir_all(&self.output);
                 let _ = std::fs::remove_dir_all(&self.temp);
             }
+        }
+
+        // A LURE COMPOSED APART TAKES ITS PARENT, and whatever the hurdle stood
+        // there beside it, so nothing posed beside one lure outlives its hurdle.
+        if let Some(apart) = &self.apart {
+            let _ = std::fs::remove_dir_all(apart);
         }
     }
 }

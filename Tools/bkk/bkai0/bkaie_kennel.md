@@ -6,8 +6,7 @@ refusal or a kennel codex acronym is met. It is an **excursus**
 reached from the trigger line in `Tools/buk/buai0/buais_buk.md`.
 
 What binds without this read stays in the standing load: a kennel door refuses a repository
-carrying an uncommitted file, so commit first, and a dispatched session drives a
-kennel test door through the engine's tabtarget door, never by bash.
+carrying an uncommitted file, so commit first.
 
 ## Bash Kennel (BKK)
 
@@ -44,14 +43,6 @@ needs no flag.
 | **gangline** | a collar | re-derive one collar's lock, with the lock flag lifted |
 | **scoop** | nothing | remove every collar's build output, on the operator's word alone — the kennel's clean |
 | **delouse** | nothing | the day's sweep, taken where none has landed today — a build door calls it ahead of its build |
-
-**Mush over the census tool's app collar is the subject road**, on which a pace
-editing that tool proves its edit from the billet: after the collar it takes the
-census command, then the seat — the kraal's outspan by its absolute path — then
-the sire where that command takes one, as in
-`tt/bkw-m.Mush.sh vomn_app <command> <outspan> [jj]`, the head of
-`vmaie_enchiridion.md` spelling the shape for every command; a billet's own
-build judges no kraal, its own among them.
 
 Three tabtargets stand in `tt/` and are **not** doors of this register: the
 **whistle**, which is the bootstrap and is bash; the **kennelman**, which runs
@@ -93,17 +84,14 @@ refusal names as its own act.
   an artifact carries the source position it was struck from, and a reader
   compares positions.
 - **A door is bounded by the tree it entered.** It proves what that one tree can
-  prove about itself and learns nothing of the kraal the tree stands in.
+  prove about itself, and reads one file beside it, a copy of the repository's
+  declaration, only to compare it.
 - **No platform name enters the kennel** — not its source, its collars, its
   regime files or its hurdles. What differs between hosts is met by a tool's
   presence or by a declared fact.
-- **In a dispatched session, drive a kennel test door through the engine's own
-  tabtarget door**, never by bash: a door run by bash is a run the engine never
-  sees, so what it measured is discarded rather than recorded.
-- **When a kraal's build output must give its disk back, scoop its work
-  billet** from that billet's own `tt/`. Nothing it removes is tracked, it
-  refuses a dirty tree as every door does, and the next build door rebuilds
-  what it took.
+- **When a worktree's build output must give its disk back, scoop it** from
+  that worktree's own `tt/`. Nothing it removes is tracked, it refuses a dirty
+  tree as every door does, and the next build door rebuilds what it took.
 
 ### Acronym Notes
 

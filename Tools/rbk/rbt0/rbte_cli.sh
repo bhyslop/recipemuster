@@ -25,8 +25,8 @@
 
 set -euo pipefail
 
-source "${BURD_BUK_DIR}/buc_command.sh" || exit 1
-source "${BURD_BUK_DIR}/buym_yelp.sh" || buc_die_now "Failed to source buym_yelp.sh"
+source "${BURD_BUK_DIR}/buc0/buc_command.sh" || exit 1
+source "${BURD_BUK_DIR}/buy0/buym_yelp.sh" || buc_die_now "Failed to source buym_yelp.sh"
 
 ######################################################################
 # Furnish and Main
@@ -41,9 +41,9 @@ zrbte_furnish() {
   local -r z_command="${1:-}"
 
   local z_cli_dir="${BASH_SOURCE[0]%/*}"
-  source "${BURD_BUK_DIR}/buz_zipper.sh" || buc_die_now "Failed to source buz_zipper.sh"
-  source "${BURD_BUK_DIR}/buwz_zipper.sh" || buc_die_now "Failed to source buwz_zipper.sh"
-  source "${BURD_BUK_DIR}/bug_git.sh" || buc_die_now "Failed to source bug_git.sh"
+  source "${BURD_BUK_DIR}/buz0/buz_zipper.sh" || buc_die_now "Failed to source buz_zipper.sh"
+  source "${BURD_BUK_DIR}/buw0/buwz_zipper.sh" || buc_die_now "Failed to source buwz_zipper.sh"
+  source "${BURD_BUK_DIR}/bug0/bug_git.sh" || buc_die_now "Failed to source bug_git.sh"
   source "${z_cli_dir}/../rbc0/rbcc_constants.sh" || buc_die_now "Failed to source rbcc_constants.sh"
   source "${z_cli_dir}/../rbp0/rbpc_constants.sh" || buc_die_now "Failed to source rbpc_constants.sh"
   source "${z_cli_dir}/../rbg0/rbgc_constants.sh" || buc_die_now "Failed to source rbgc_constants.sh"

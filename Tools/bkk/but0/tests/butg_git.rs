@@ -43,9 +43,9 @@ const BUTG_WORKTREE: i32 = 121;
 /// the console library carrying the rejection door, and the git module itself,
 /// which sources the gate codes it rejects with.
 const BUTG_MODULES: &[&str] = &[
-    "buym_yelp.sh",
-    "buc_command.sh",
-    "bug_git.sh", //
+    "buy0/buym_yelp.sh",
+    "buc0/buc_command.sh",
+    "bug0/bug_git.sh", //
 ];
 
 /// A coordinator standing the repository pair, then entering the creed from the

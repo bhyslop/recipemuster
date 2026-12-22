@@ -1,10 +1,10 @@
 ## Bash Utility Kit (BUK) Concepts
 
-BUK provides tabtarget/launcher infrastructure for bash-based tooling.
+BUK provides tabtarget dispatch infrastructure for bash-based tooling.
 
 ### TabTarget System
 
-TabTargets are lightweight shell scripts in `tt/`, the CLI entry point for all operations. They delegate to workbenches via launchers — no business logic lives in tabtargets.
+TabTargets are lightweight shell scripts in `tt/`, the CLI entry point for all operations. They delegate to workbenches through the trampoline `tt/z-coachman.sh`, each naming its workbench by its path beneath the tools directory — no business logic lives in tabtargets.
 
 **Discoverability**: `ls tt/` shows all available commands. Tab completion narrows by prefix: `tt/rbw-<TAB>`.
 
@@ -12,7 +12,7 @@ TabTargets are lightweight shell scripts in `tt/`, the CLI entry point for all o
 
 | Part | Purpose | Example |
 |------|---------|---------|
-| **Colophon** | Routing identifier (includes hyphen, workbench matches on this) | `rbw-cC`, `buw-tt-ll` |
+| **Colophon** | Routing identifier (includes hyphen, workbench matches on this) | `rbw-cC`, `buw-tt-rc` |
 | **Frontispiece** | Human-readable description (PascalCase) | `Charge` |
 | **Imprint** | Optional target parameter (nameplate moniker, fixture name, etc.) | `tadmor` |
 
@@ -39,9 +39,9 @@ tt/rbw-cC.Charge.pluml.sh
 | **Channel** | Enrollment-time declaration of how a colophon receives its folio: `imprint` (from filename — one tabtarget per target), `param1` (command-line argument — single tabtarget), or empty (no folio needed) |
 
 **Key files:**
-- `Tools/buk/buc_command.sh` — command utilities
-- `Tools/buk/bud_dispatch.sh` — dispatch utilities
-- `Tools/buk/buw_workbench.sh` — workbench
+- `Tools/buk/buc0/buc_command.sh` — command utilities
+- `Tools/buk/bud0/bud_dispatch.sh` — dispatch utilities
+- `Tools/buk/buw0/buw_workbench.sh` — workbench
 
 Full spec: `Tools/buk/README.md`
 
@@ -66,7 +66,7 @@ Rivet `BUr_k7d` governs, cited here rather than restated: tooling never stages o
 
 **Never pipe a tabtarget invocation — into `tee`, `tail`, `head`, `grep`, or anything else — and never send one to `/dev/null`. NO exceptions.**
 
-Tabtargets self-log to the directory the station file's `BURS_LOG_DIR` names, and there are two seats. **Station ground** is the default: `../station-log-buk/`, relative to the project root, shared by every clone and worktree on that machine — and a door a dispatched session runs from its own shell lands there too. **A door run through a dispatching harness's tabtarget door is the other seat** — that door composes `BURV_LOG_DIR` onto the run, which overrides the station value, so its logs land under that dispatch's own scratch container. Three files are written either way, and the seat decides only how wide the race on the first two runs:
+Tabtargets self-log to the directory the station file's `BURS_LOG_DIR` names, and there are two seats. **Station ground** is the default: `../station-log-buk/`, relative to the project root, shared by every clone and worktree on that machine — and a door a dispatched session runs from its own shell in its work tree lands there too. **A door run through a dispatching harness's tabtarget door, or through a launcher a dispatching harness composes onto the session's seat, is the other seat** — each composes `BURV_LOG_DIR` onto the run, which overrides the station value, so its logs land under that dispatch's own scratch directory. Three files are written either way, and the seat decides only how wide the race on the first two runs:
 - `last.txt` — most recent invocation across **all** tabtargets writing into that directory. **Never read this** — any tabtarget run that shares the directory, between your dispatch and your read, overwrites it out from under you.
 - `same-{cmd}.txt` — most recent invocation of this specific tabtarget. Same race, narrowed to one colophon: another run of the identical tabtarget still overwrites it.
 - `hist-{cmd}-{timestamp}.txt` — one immutable file per invocation. The only race-free pointer, and the only one safe to read at either seat.
@@ -121,14 +121,14 @@ tt/rbw-tf.FixtureRun.sh regime-validation & tt/rbw-tf.FixtureRun.sh tadmor &
 
 Annotations for the acronym homes indexed in `Tools/buk/buai0/buaip_buk.md` — the per-row descriptions and family topology the index does not carry.
 
-- **BUC**  → `Tools/buk/buc_command.sh` (command utilities, buc_* functions)
-- **BUD**  → `Tools/buk/bud_dispatch.sh` (dispatch utilities, zbud_* functions)
-- **BUE**  → `Tools/buk/bue_exergue.sh` (exergue module, bue_* functions — stamps a build with the source position it was struck from: the newest first-parent landing at or behind the merge base of HEAD and the trunk counterpart that touched an elected root, written into a gitignored generated Rust module, write-if-changed, dying rather than shipping unstamped)
-- **BUG**  → `Tools/buk/bug_git.sh` (bash git utilities, bug_* functions — home of the "tools never commit, gate on a clean tree" gate `bug_require_clean_tree_creed`)
-- **BUH**  → `Tools/buk/buh_handbook.sh` (handbook utilities, buh_* functions - always-visible user interaction)
-- **BUPE** → `Tools/buk/bupe_cli.sh` (parcel emplacement — the maintenance door for a lit station, colophon `buw-pe`: it takes the extracted parcel directory as an explicit argument, runs the install procedure through that parcel's own bundled engine rather than any binary in the consumer tree, and past the emplace only reads, its own file having stood in the directory just replaced. The parcel's `bpi_install.sh` remains the rescue door for a station too dark to dispatch)
-- **BUYM** → `Tools/buk/buym_yelp.sh` (yelp module — diastema wire format, yawp functions, format resolver, legacy captures)
-- **BUV**  → `Tools/buk/buv_validation.sh` (validation utilities, buv_* functions)
-- **BUW**  → `Tools/buk/buw_workbench.sh` (workbench utilities, buw_* functions)
-- **BURC** → `Tools/buk/burc_cli.sh`, `Tools/buk/burc_regime.sh` (regime configuration)
-- **BURS** → `Tools/buk/burs_cli.sh`, `Tools/buk/burs_regime.sh` (regime station)
+- **BUC**  → `Tools/buk/buc0/buc_command.sh` (command utilities, buc_* functions)
+- **BUD**  → `Tools/buk/bud0/bud_dispatch.sh` (dispatch utilities, zbud_* functions)
+- **BUE**  → `Tools/buk/bue0/bue_exergue.sh` (exergue module, bue_* functions — stamps a build with the source position it was struck from: the newest first-parent landing at or behind the merge base of HEAD and the trunk counterpart that touched an elected root, written into a gitignored generated Rust module, write-if-changed, dying rather than shipping unstamped)
+- **BUG**  → `Tools/buk/bug0/bug_git.sh` (bash git utilities, bug_* functions — home of the "tools never commit, gate on a clean tree" gate `bug_require_clean_tree_creed`)
+- **BUH**  → `Tools/buk/buh0/buh_handbook.sh` (handbook utilities, buh_* functions - always-visible user interaction)
+- **BUPE** → `Tools/buk/bup0/bupe_cli.sh` (parcel emplacement — the maintenance door for a lit station, colophon `buw-pe`: it takes the extracted parcel directory as an explicit argument, runs the install procedure through that parcel's own bundled engine rather than any binary in the consumer tree, and past the emplace only reads, its own file having stood in the directory just replaced. The parcel's `bpi_install.sh` remains the rescue door for a station too dark to dispatch)
+- **BUYM** → `Tools/buk/buy0/buym_yelp.sh` (yelp module — diastema wire format, yawp functions, format resolver, legacy captures)
+- **BUV**  → `Tools/buk/buv0/buv_validation.sh` (validation utilities, buv_* functions)
+- **BUW**  → `Tools/buk/buw0/buw_workbench.sh` (workbench utilities, buw_* functions)
+- **BURC** → `Tools/buk/bur0/burc_cli.sh`, `Tools/buk/bur0/burc_regime.sh` (regime configuration)
+- **BURS** → `Tools/buk/bur0/burs_cli.sh`, `Tools/buk/bur0/burs_regime.sh` (regime station)

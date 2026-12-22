@@ -56,9 +56,9 @@ use but::buth_hurdle::buth_Bench;
 /// module's to load and kindle: the seat's dispatch hands its coordinator the
 /// pointer.
 const BUTE_MODULES: &[&str] = &[
-    "buym_yelp.sh",
-    "buc_command.sh",
-    "bure_regime.sh", //
+    "buy0/buym_yelp.sh",
+    "buc0/buc_command.sh",
+    "bur0/bure_regime.sh", //
 ];
 
 /// The widths the regime enrolls, named as the enrollment names them.
@@ -206,7 +206,7 @@ fn bute_an_unenrolled_variable_trips_the_scope_sentinel() {
     // THE SENTINEL IS WHAT MAKES A TYPO LOUD. Without it an operator setting a
     // misspelled tweak name gets silence and a run that quietly did not take the
     // override — the failure this gate converts into a refusal.
-    bute_regime("substrate-bure-stranger", &[("BURE_BOGUS", "foo")])
+    bute_regime("substrate-bure-bogus", &[("BURE_BOGUS", "foo")])
         .buth_died()
         .buth_carries("BURE_BOGUS");
 }

@@ -1,3 +1,3 @@
 #!/bin/bash
-set -- 'launcher.study_workbench.sh' "$@"
-exec "${BASH_SOURCE[0]%/*}/z-launcher.sh" "${0##*/}" "${@}"
+set -- '../Study/study_workbench.sh' "$@"
+exec "${BASH_SOURCE[0]%/*}/z-coachman.sh" "${0##*/}" "${@}"

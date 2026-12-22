@@ -36,7 +36,7 @@ use std::path::PathBuf;
 /// substrate is the `buk` beside the kennel there. A suite compiled from
 /// Tools/bkk/but0 tests the substrate at Tools/buk of the same tree, so every
 /// hurdle judges the same bash, and there is no second reading to disagree with
-/// it. A tree missing the shared launcher refuses here, naming the path, rather
+/// it. A tree missing the shared gate refuses here, naming the path, rather
 /// than failing several processes deep in bash with a message about something
 /// else.
 pub fn buts_substrate() -> PathBuf {
@@ -46,12 +46,12 @@ pub fn buts_substrate() -> PathBuf {
         .expect("the crate stands in a kit under a tools directory")
         .join("buk");
 
-    let launcher = substrate.join("bul_launcher.sh");
+    let gate = substrate.join("bul0/bul_turnpike.sh");
     assert!(
-        launcher.is_file(),
+        gate.is_file(),
         "no substrate stands at {}: this suite is compiled from the kennel kit beside it, \
-         and the tree carries no shared launcher there",
-        launcher.display(), //
+         and the tree carries no shared gate there",
+        gate.display(), //
     );
 
     substrate

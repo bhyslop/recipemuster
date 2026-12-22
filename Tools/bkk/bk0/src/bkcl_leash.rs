@@ -349,10 +349,10 @@ pub fn bkcl_pin_file(repository: &Path, crate_dir: &Path) -> Result<PathBuf, Str
     // THE BOUND IS PROVEN BEFORE THE WALK, never merely reached during it. A
     // crate standing outside the repository never equals the bound, so a loop
     // that only watched for equality would walk clean past it to the filesystem
-    // root and answer with a stranger's pin — the silently-wrong-channel this
-    // whole module exists to close, let back in through the one path nobody
-    // would drive on purpose. Refused here, where being outside the tree is the
-    // finding rather than a step on the way to one.
+    // root and answer with a pin from outside the tree — the
+    // silently-wrong-channel this whole module exists to close, let back in
+    // through the one path nobody would drive on purpose. Refused here, where
+    // being outside the tree is the finding rather than a step on the way to one.
     if !standing.starts_with(&bound) {
         return Err(format!(
             "the crate at {} stands outside the repository at {}, so no pin of that repository's \

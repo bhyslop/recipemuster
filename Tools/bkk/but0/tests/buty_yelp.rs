@@ -51,8 +51,8 @@ use but::buth_hurdle::BUTH_OSC8;
 /// The modules a rendering needs. The console library rides along because the two
 /// cold-death hurdles reach `buc_die_now` through it.
 const BUTY_MODULES: &[&str] = &[
-    "buym_yelp.sh",
-    "buc_command.sh", //
+    "buy0/buym_yelp.sh",
+    "buc0/buc_command.sh", //
 ];
 
 /// The token the verdict probes report under.
@@ -106,7 +106,7 @@ fn buty_verdict(name: &str, env: &[&str]) -> but::buth_hurdle::buth_Said {
         probe.push_str(word);
     }
     probe.push_str(
-        " bash -c 'source \"${BURD_BUK_DIR}/buym_yelp.sh\"\n\
+        " bash -c 'source \"${BURD_BUK_DIR}/buy0/buym_yelp.sh\"\n\
          zbuym_kindle\n\
          z_mode=plain\n\
          test -z \"${BUYC_CYAN}\" || z_mode=color\n\

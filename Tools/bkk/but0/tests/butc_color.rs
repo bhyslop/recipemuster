@@ -66,7 +66,7 @@ fn butc_resolve(name: &str, env: &[&str]) -> but::buth_hurdle::buth_Said {
         probe.push_str(word);
     }
     probe.push_str(
-        " bash -c 'source \"${BURD_BUK_DIR}/bud_dispatch.sh\"\n\
+        " bash -c 'source \"${BURD_BUK_DIR}/bud0/bud_dispatch.sh\"\n\
          zbud_resolve_color\n\
          printf \"",
     );

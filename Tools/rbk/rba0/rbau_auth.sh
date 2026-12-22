@@ -918,8 +918,8 @@ rbau_don_die() {
     || buc_reject "${RBCG_ADMISSION_DENTIL}" "${RBCG_DON_NOMINALIZATION_LETTRINE} the ${z_mantle} mantle was still refused (HTTP 403) after its bounded mint retries; admission may be missing or enforcement may still be settling. ${z_admission_advice}"
   test "${z_status}" -ne "${RBCG_RUNWAY_DENTIL}" \
     || buc_reject "${RBCG_RUNWAY_DENTIL}" "Cannot ${RBCG_DON_BASE} the ${z_mantle} mantle without a ${RBCG_SEDERUNT_BASE} that has the runway: ${RBCG_SEDERUNT_NOVATE_BASE} a fresh one with rbw-aN, as the refusal above says, then run this again"
-  if test "${z_status}" -ge "${BUBG_BAND_FRIEZE_BASE}" \
-     && test "${z_status}" -lt "$((BUBG_BAND_FRIEZE_BASE + BUBG_BAND_FRIEZE_WIDTH))"; then
+  if test "${z_status}" -ge "${BUBG_CORNICE_FRIEZE_BASE}" \
+     && test "${z_status}" -lt "$((BUBG_CORNICE_FRIEZE_BASE + BUBG_CORNICE_FRIEZE_WIDTH))"; then
     buc_reject "${z_status}" "Cannot ${RBCG_DON_BASE} the ${z_mantle} mantle: the refusal above says why"
   fi
   buc_die_now "${RBCG_DON_NOMINALIZATION_LETTRINE} the ${z_mantle} mantle failed; its cause stands in the transcript: ${BURD_TRANSCRIPT:-}"

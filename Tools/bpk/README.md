@@ -28,19 +28,18 @@ No handbook: the estate handbook is the forge's, and its founding track walks
 an estate to its first finished pace, its doors taking the templates below as
 their inputs on the way.
 
-Sixteen templates, each named for what it templates. Copy a template to the path
-named beside it, fill its `«...»` substitutions, and delete its template header.
+Fourteen templates stand in `bpt0/`, each named for what it templates. Copy a
+template to the path named beside it, fill its `«...»` substitutions, and delete
+its template header.
 Guillemets mark the boundary between what this kit says and what only the
 receiving estate can say; a guillemet left standing is an unfinished file.
 
-Nine of them stand a repository up:
+Seven of them stand a repository up:
 
 | template | copy to | what it is |
 |---|---|---|
 | `bpt_burc.env` | `«moorings»/burc.env` | the config regime, twelve variables, three of which the install door reads |
-| `bpt_trampoline.sh` | `tt/z-launcher.sh` | the tabtarget trampoline — the one file that knows where the moorings stand |
 | `bpt_station.sh` | `tt/buw-SI.StationInit.sh` | the standalone door that writes this machine's station regime |
-| `bpt_launcher.sh` | `«moorings»/buml_launchers/launcher.buw_workbench.sh` | the bootstrap seed's launcher stub |
 | `bpt_tabtarget.sh` | `tt/buw-tt-cbl.CreateTabTargetBatchLogging.sh` | the bootstrap seed's tabtarget, the door that writes every other one |
 | `bpt_claude.md` | into `CLAUDE.md` | the include block that carries kit context to a session |
 | `bpt_gitignore` | into `.gitignore` | the rules the kits ask for |
@@ -53,7 +52,7 @@ studbook rather than in any repository. Their paths below are studbook-relative:
 | template | copy to | what it is |
 |---|---|---|
 | `bpt_python.md` | your corpus, under your guides directory | the Python authoring discipline code is written under |
-| `bpt_abuttal_infield.md` | `estate/abuttal-infield.md` | the estate rules governing your infield, the directory every repository stands in |
+| `bpt_abuttal.md` | `context/jjk/jjai0/jjaie_abuttal.md` | the estate rules governing your infield, the directory every repository stands in |
 | `bpt_salutation_default.md` | `salutations/default.md` | the letter a session reads on waking, where no tier is elected |
 | `bpt_salutation_haiku.md` | `salutations/haiku.md` | the same letter, at the `haiku` stem |
 | `bpt_salutation_sonnet.md` | `salutations/sonnet.md` | the same letter, at the `sonnet` stem |
@@ -92,9 +91,10 @@ into a parcel and records it, and the install half that lays a parcel into its
 target. This kit holds no source of it; the engine compiles three of the
 templates above in, reading them across the kit line. Its binary, `bpx`, rides
 every parcel at the parcel's root beside the two bootstraps that exec it,
-`bpi_install.sh` and `bpu_uninstall.sh`, so a parcel installs and uninstalls
-through the engine it brought and never through a binary standing in the
-target. The release writes the forge's behest, `bpee_behest.json`, beside the
+`bpi_install.sh` and `bpu_uninstall.sh`, which this kit keeps in `bpi0/` and
+`bpu0/` and the release copies to that root by name, so a parcel installs and
+uninstalls through the engine it brought and never through a binary standing in
+the target. The release writes the forge's behest, `bpee_behest.json`, beside the
 parcel's record; the install and the uninstall read it there, and refuse a
 parcel carrying none.
 
@@ -109,10 +109,11 @@ be done whenever it suits.
 
 Before the install:
 
-1. The moorings directory, holding `burc.env` from the template and an
-   `buml_launchers/` subdirectory beside it. That subdirectory's name is read by
-   the kit as a literal and is not the receiver's to choose.
-2. `tt/`, holding `z-launcher.sh` from the template.
+1. The moorings directory, holding `burc.env` from the template.
+2. `tt/`, holding `z-coachman.sh`, the tabtarget trampoline and the one file that
+   knows where the moorings stand. Its template is the bash utility kit's,
+   `Tools/buk/bul0/bul_trampoline.sh`, which stands under `kits/buk/` in the parcel
+   before the install has laid it.
 3. **The directory `BURC_TOOLS_DIR` names, empty.** The install door writes into
    it and does not create it: it refuses a repository where that directory does
    not already stand. Git tracks no empty directory, so a fresh clone stands this
@@ -136,27 +137,25 @@ After the install:
    The station file is written once for an infield: every repository in it
    names the same file, and the door leaves one that already stands as it is
    unless you pass `--overwrite`.
-8. Launcher stubs and tabtargets, every one written by the installed bash
-   utility kit's creation doors, a kit's and your own alike.
+8. Tabtargets, every one written by the installed bash utility kit's creation
+   doors, a kit's and your own alike, each naming its workbench by its path
+   beneath the tools directory.
    A first repository has a bootstrap to break — a door cannot be driven before
-   a tabtarget exists to drive it — so the first launcher stub and the first
-   tabtarget are placed by hand, from `bpt_launcher.sh` and `bpt_tabtarget.sh`,
-   and made executable, which is a thing the generator does for you and a
-   hand-placed file does not get. Neither carries a substitution: once its
-   header is deleted, the launcher template is byte for byte what the bash
-   utility kit's launcher door writes for its own workbench, and the tabtarget
-   template what its batch + logging door writes for the seed's name. The
+   a tabtarget exists to drive it — so the first tabtarget is placed by hand,
+   from `bpt_tabtarget.sh`, and made executable, which is a thing the generator
+   does for you and a hand-placed file does not get. It carries no
+   substitution: once its header is deleted, the template is byte for byte what
+   the bash utility kit's batch + logging door writes for the seed's name. The
    kit's hurdle `butt_the_seed_templates_are_what_the_doors_emit`
-   (`Tools/bkk/but0/tests/butt_template.rs`) holds those two templates against the
-   doors' output, and compares nothing else.
+   (`Tools/bkk/but0/tests/butt_template.rs`) holds that template against the
+   door's output, and compares nothing else.
    Every other door is written by the doors that seed reaches:
-   `tt/buw-tt-cl.CreateLauncher.sh` writes a workbench's launcher stub, and
-   `buw-tt-cbl`, `buw-tt-cbn` and `buw-tt-cbo` write tabtargets over it in the
-   form each door takes. No test compares what they write with the copies
+   `buw-tt-cbl`, `buw-tt-cbn` and `buw-tt-cbo` write tabtargets in the form each
+   door takes, handed the workbench's path beneath the tools directory. No test compares what they write with the copies
    standing in the repository that formed your parcel, so the two can differ, and
    the door they write is the one your repository runs.
    Stand the roll call first, `buw-tt-rc.RollCall` over the bash utility kit's
-   launcher: it lists every door the installed kits enroll that you have not
+   workbench, `buk/buw0/buw_workbench.sh`: it lists every door the installed kits enroll that you have not
    stood, with what each does and how it takes its folio. Which doors take a
    form other than batch + logging, each kit's README says.
    A workbench routes whatever tabtargets stand, so stand the doors you use and

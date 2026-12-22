@@ -39,7 +39,6 @@ readonly RBCC_tabtarget_context_file="${RBCC_kit_dir}/rbai0/rbaie_tabtarget.md"
 # ── Moorings inventory constants ──────────────────────────────────────────
 # Moorings-relative path values. Source-time literals, no kindle dependency.
 readonly RBCC_moorings_dir="rbmm_moorings"
-readonly RBCC_launchers_subdir="buml_launchers"
 readonly RBCC_vessels_subdir="rbmv_vessels"
 readonly RBCC_foedera_subdir="rbmf_foedera"
 # Nameplate inscription sprue — the family head every nameplate directory

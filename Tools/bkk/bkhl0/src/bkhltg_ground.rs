@@ -150,3 +150,32 @@ fn bkhltg_an_absolute_value_is_refused() {
 }
 
 // eof
+
+/// THE CONFIG DIRECTORY IS READ BY THE LINE, NEVER BY THE TRAMPOLINE'S NAME: the
+/// yard's trampoline under its old name and under its new one reads the same
+/// folders, and two trampolines naming different config directories refuse,
+/// naming both.
+#[test]
+fn bkhltg_the_road_reads_alike_through_either_trampoline_name() {
+    let yard = bkhlty_Yard::bkhlty_compose("either-name", true, BKHLTY_OUTPUT_APART);
+    let tt = yard.bkhlty_project().join("tt");
+    let by_old = bkhlrg_read(&yard.bkhlty_project()).expect("the old name reads");
+    std::fs::rename(tt.join("z-launcher.sh"), tt.join("z-coachman.sh")).unwrap();
+    let by_new = bkhlrg_read(&yard.bkhlty_project()).expect("the new name reads");
+    assert_eq!(by_new.temp, by_old.temp);
+    assert_eq!(by_new.output, by_old.output);
+    assert_eq!(by_new.log, by_old.log);
+
+    std::fs::write(
+        tt.join("z-launcher.sh"),
+        "#!/bin/bash\nz_moorings_dir=\"moorother\"\n",
+    )
+    .unwrap();
+    let refused =
+        bkhlrg_read(&yard.bkhlty_project()).expect_err("two trampolines that disagree refuse");
+    assert!(
+        refused.contains("names moor ") && refused.contains("names moorother"),
+        "the refusal names both: {}",
+        refused, //
+    );
+}
