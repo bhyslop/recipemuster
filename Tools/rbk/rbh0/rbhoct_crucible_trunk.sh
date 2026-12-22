@@ -161,7 +161,7 @@ rbhoct_crucible_trunk() {
   buh_line "tree, so commit before proceeding:"
   buh_e
   buh_code "   git add ${z_nameplate_file}"
-  buh_code "   git commit -m \"${RBCG_ARK_KLUDGE_BASE_LETTRINE} ${RBCG_SENTRY_BASE} hallmark into ${RBYC_HANDBOOK_NAMEPLATE_REF} nameplate\""
+  buh_code "   git commit -m \"${RBCG_ARK_KLUDGE_BASE_LETTRINE} ${RBCG_SENTRY_BASE} ${RBCG_HALLMARK_BASE} into ${RBYC_HANDBOOK_NAMEPLATE_REF} ${RBCG_NAMEPLATE_BASE}\""
   buh_e
 
   buh_step2 "${RBYC_KLUDGE} the ${RBYC_BOTTLE}"
@@ -191,7 +191,7 @@ rbhoct_crucible_trunk() {
   buh_line "${RBYC_CHARGE} requires a clean ${RBYC_NAMEPLATE} before starting.  Commit:"
   buh_e
   buh_code "   git add ${z_nameplate_file}"
-  buh_code "   git commit -m \"${RBCG_ARK_KLUDGE_BASE_LETTRINE} ${RBCG_BOTTLE_BASE} hallmark into ${RBYC_HANDBOOK_NAMEPLATE_REF} nameplate\""
+  buh_code "   git commit -m \"${RBCG_ARK_KLUDGE_BASE_LETTRINE} ${RBCG_BOTTLE_BASE} ${RBCG_HALLMARK_BASE} into ${RBYC_HANDBOOK_NAMEPLATE_REF} ${RBCG_NAMEPLATE_BASE}\""
   buh_e
 
   buh_step1 "${RBYC_CHARGE} the ${RBYC_CRUCIBLE}"
