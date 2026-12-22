@@ -423,7 +423,7 @@ rbte_suite() {
   buc_doc_shown || return 0
 
   local -r z_suite="${BUZ_FOLIO:-}"
-  test -n "${z_suite}" || buc_die_now "No suite imprint — use tabtarget with imprint (e.g. rbw-ts.TestSuite.reveille.sh)"
+  test -n "${z_suite}" || buc_die_now "No suite imprint — use ${BUBG_TABTARGET_BASE} with imprint (e.g. rbw-ts.TestSuite.reveille.sh)"
 
   zrbte_build_binary
 
