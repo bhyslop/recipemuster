@@ -130,7 +130,7 @@ zrbfva_about_submit() {
   local -r z_mason_sa="projects/${RBDC_DEPOT_PROJECT_ID}/serviceAccounts/${RBGD_MASON_EMAIL}"
 
   # Determine mode-specific substitution values
-  local z_vessel_mode="${RBRV_VESSEL_MODE}"
+  local -r z_vessel_mode="${RBRV_VESSEL_MODE}"
   local z_annex_source=""
   local z_graft_source=""
   local z_inscribe_ts=""
