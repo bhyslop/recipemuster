@@ -31,9 +31,10 @@ set -euo pipefail
 test -z "${ZRBOB_SOURCED:-}" || buc_die_now "Module rbob multiply sourced - check sourcing hierarchy"
 ZRBOB_SOURCED=1
 
-# The surface forms of the governed words this module speaks. The sourced file
+# The surface forms of the governed words this module speaks. Each sourced file
 # carries its own inclusion guard, so a sibling sourcing it costs nothing.
 source "${BASH_SOURCE[0]%/*}/../rbc0/rbcg_breviary.sh" || buc_die_now "Failed to source rbcg_breviary.sh"
+source "${BASH_SOURCE[0]%/*}/../../buk/bub0/bubg_breviary.sh" || buc_die_now "Failed to source bubg_breviary.sh"
 
 
 ######################################################################
@@ -46,7 +47,7 @@ source "${BASH_SOURCE[0]%/*}/../rbc0/rbcg_breviary.sh" || buc_die_now "Failed to
 # reads (e.g., RBRN_DESCRIPTION) are exempt.
 zrbob_validate_compose_env() {
   # Explicit list of compose-consumed field names (the nameplate↔compose contract)
-  local z_compose_fields=(
+  local -r z_compose_fields=(
     "RBRN_MONIKER"
     "RBRN_RUNTIME"
     "RBRN_SENTRY_VESSEL"
@@ -69,10 +70,11 @@ zrbob_validate_compose_env() {
 
   local -r z_name_lead="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz_"
   local z_field=""
+  local z_value=""
   for z_field in "${z_compose_fields[@]}"; do
     [[ "${z_field}" =~ ^[${z_name_lead}][${z_name_lead}0123456789]*$ ]] \
       || buc_die_now "Invalid variable name: ${z_field}"
-    local z_value="${!z_field:-}"
+    z_value="${!z_field:-}"
     # Refuse quotes: bash and compose read the nameplate under different quoting rules
     case "${z_value}" in
       *\"*|*\'*)
@@ -116,16 +118,20 @@ zrbob_kindle() {
   readonly ZRBOB_PROJECT="${RBRR_RUNTIME_PREFIX}${RBRN_MONIKER}"
 
   # Provenance: the charging working tree's root path — derived, never
-  # declared. The launcher pins the working directory to the repo root, and
-  # pwd -P canonicalizes symlinks so equality comparisons are stable. Stamped
-  # onto every container as the RBCC_label_provenance label (via the codicil
-  # below) and read back by the charge/quench provenance gates.
-  local z_provenance=""
-  z_provenance=$(pwd -P) || buc_die_now "Cannot resolve working tree root for provenance"
-  readonly ZRBOB_PROVENANCE="${z_provenance}"
+  # declared. The trampoline every tabtarget runs through enters the repo root
+  # by a physical cd, so PWD holds that root with its symlinks resolved and
+  # equality comparisons are stable. Stamped onto every container as the
+  # RBCC_label_provenance label (via the codicil below) and read back by the
+  # charge/quench provenance gates.
+  test -n "${PWD:-}" || buc_die_now "Cannot resolve working tree root for provenance"
+  readonly ZRBOB_PROVENANCE="${PWD}"
 
-  # Temp-file prefix for the currency gate; the gate appends its discriminator.
+  # Temp-file prefixes, one to a stem; each usage site appends its discriminator.
   readonly ZRBOB_CURRENCY_PREFIX="${BURD_TEMP_DIR}/zrbob_currency_"
+  readonly ZRBOB_PROVENANCE_PREFIX="${BURD_TEMP_DIR}/zrbob_provenance_"
+  readonly ZRBOB_RECLAIM_PREFIX="${BURD_TEMP_DIR}/zrbob_reclaim_"
+  readonly ZRBOB_CHARGE_PREFIX="${BURD_TEMP_DIR}/zrbob_charge_"
+  readonly ZRBOB_CHARGED_PREFIX="${BURD_TEMP_DIR}/zrbob_charged_"
 
   # Container names (for connect and info commands)
   readonly ZRBOB_SENTRY="${ZRBOB_PROJECT}-${RBCC_container_sentry}"
@@ -158,7 +164,7 @@ zrbob_kindle() {
   # GAR base composes from RBRD-derived strings that may be unenforced here;
   # it is consumed only when a hallmark is ordained, which is exactly when
   # the furnish gate has enforced RBRD (rbob_cli differential enforce).
-  local z_gar_base="${RBGD_GAR_LOCATION}${RBGC_GAR_HOST_SUFFIX}/${RBGD_GAR_PROJECT_ID}/${RBDC_GAR_REPOSITORY}"
+  local -r z_gar_base="${RBGD_GAR_LOCATION}${RBGC_GAR_HOST_SUFFIX}/${RBGD_GAR_PROJECT_ID}/${RBDC_GAR_REPOSITORY}"
   local z_sentry_base="${z_gar_base}"
   if zrbob_hallmark_is_kludge_predicate "${RBRN_SENTRY_HALLMARK}"; then
     z_sentry_base="${RBGC_KLUDGE_REGISTRY_ROOT}"
@@ -182,7 +188,7 @@ zrbob_kindle() {
   test -n "${z_host_gid}" || buc_die_now "Failed to determine host GID"
 
   # Load bottle vessel user for compose and SSH (optional — empty means image default)
-  local z_bottle_rbrv="${RBRR_VESSEL_DIR}/${RBRN_BOTTLE_VESSEL}/${RBCC_rbrv_file}"
+  local -r z_bottle_rbrv="${RBRR_VESSEL_DIR}/${RBRN_BOTTLE_VESSEL}/${RBCC_rbrv_file}"
   local z_bottle_user=""
   if test -f "${z_bottle_rbrv}"; then
     local z_rbrv_line=""
@@ -306,7 +312,10 @@ zrbob_compose() {
 # annex / graft hallmarks. Used by charge preflight to redirect the diagnostic
 # away from the summon path, which is guaranteed to fail for kludge stamps.
 zrbob_hallmark_is_kludge_predicate() {
-  case "${1}" in
+  local -r z_hallmark="${1:-}"
+  test -n "${z_hallmark}" || return 1
+
+  case "${z_hallmark}" in
     "${RBGC_HALLMARK_PREFIX_KLUDGE}"*) return 0 ;;
     *) return 1 ;;
   esac
@@ -406,16 +415,16 @@ zrbob_kludge_currency_gate() {
 zrbob_summon_full_hallmark() {
   zrbob_sentinel
 
-  local z_hallmark="${1:-}"
+  local -r z_hallmark="${1:-}"
 
   test -n "${z_hallmark}" || buc_die_now "zrbob_summon_full_hallmark: ${RBCG_HALLMARK_BASE} required"
 
-  local z_gar_base="${RBGD_GAR_LOCATION}${RBGC_GAR_HOST_SUFFIX}/${RBGD_GAR_PROJECT_ID}/${RBDC_GAR_REPOSITORY}"
-  local z_image_ref="${z_gar_base}/${RBGL_HALLMARKS_ROOT}/${z_hallmark}/${RBGC_ARK_BASENAME_IMAGE}:${z_hallmark}"
-  local z_about_ref="${z_gar_base}/${RBGL_HALLMARKS_ROOT}/${z_hallmark}/${RBGC_ARK_BASENAME_ABOUT}:${z_hallmark}"
-  local z_vouch_ref="${z_gar_base}/${RBGL_HALLMARKS_ROOT}/${z_hallmark}/${RBGC_ARK_BASENAME_VOUCH}:${z_hallmark}"
+  local -r z_gar_base="${RBGD_GAR_LOCATION}${RBGC_GAR_HOST_SUFFIX}/${RBGD_GAR_PROJECT_ID}/${RBDC_GAR_REPOSITORY}"
+  local -r z_image_ref="${z_gar_base}/${RBGL_HALLMARKS_ROOT}/${z_hallmark}/${RBGC_ARK_BASENAME_IMAGE}:${z_hallmark}"
+  local -r z_about_ref="${z_gar_base}/${RBGL_HALLMARKS_ROOT}/${z_hallmark}/${RBGC_ARK_BASENAME_ABOUT}:${z_hallmark}"
+  local -r z_vouch_ref="${z_gar_base}/${RBGL_HALLMARKS_ROOT}/${z_hallmark}/${RBGC_ARK_BASENAME_VOUCH}:${z_hallmark}"
 
-  local z_registry_host="${RBGD_GAR_LOCATION}${RBGC_GAR_HOST_SUFFIX}"
+  local -r z_registry_host="${RBGD_GAR_LOCATION}${RBGC_GAR_HOST_SUFFIX}"
 
   local zSECRET_token
   zSECRET_token=$(rbau_token_capture "${RBCC_mantle_retriever}") || rbau_don_die "${RBCC_mantle_retriever}"
@@ -452,15 +461,15 @@ zrbob_summon_full_hallmark() {
 zrbob_vouch_gate_and_summon() {
   zrbob_sentinel
 
-  local z_vessel="${1:-}"
-  local z_hallmark="${2:-}"
-  local z_image_ref="${3:-}"
+  local -r z_vessel="${1:-}"
+  local -r z_hallmark="${2:-}"
+  local -r z_image_ref="${3:-}"
 
   test -n "${z_vessel}"       || buc_die_now "zrbob_vouch_gate_and_summon: ${RBCG_VESSEL_BASE} required"
   test -n "${z_hallmark}" || buc_die_now "zrbob_vouch_gate_and_summon: ${RBCG_HALLMARK_BASE} required"
   test -n "${z_image_ref}"    || buc_die_now "zrbob_vouch_gate_and_summon: image_ref required"
 
-  local z_registry_host="${RBGD_GAR_LOCATION}${RBGC_GAR_HOST_SUFFIX}"
+  local -r z_registry_host="${RBGD_GAR_LOCATION}${RBGC_GAR_HOST_SUFFIX}"
 
   local zSECRET_token
   zSECRET_token=$(rbau_token_capture "${RBCC_mantle_retriever}") || rbau_don_die "${RBCC_mantle_retriever}"
@@ -498,8 +507,8 @@ zrbob_provenance_destroyable_predicate() {
 
   local -r z_container="${1:-}"
   test -n "${z_container}" || return 1
-  local -r z_inspect_file="${BURD_TEMP_DIR}/zrbob_provenance_inspect_${z_container}.txt"
-  local -r z_inspect_stderr="${BURD_TEMP_DIR}/zrbob_provenance_inspect_stderr_${z_container}.txt"
+  local -r z_inspect_file="${ZRBOB_PROVENANCE_PREFIX}inspect_${z_container}.txt"
+  local -r z_inspect_stderr="${ZRBOB_PROVENANCE_PREFIX}inspect_stderr_${z_container}.txt"
 
   zrbob_provenance_owner=""
 
@@ -572,12 +581,12 @@ zrbob_reclaim_subnet() {
   zrbob_sentinel
 
   local -r z_target_subnet="${RBRN_ENCLAVE_BASE_IP}/${RBRN_ENCLAVE_NETMASK}"
-  local -r z_networks_file="${BURD_TEMP_DIR}/zrbob_reclaim_networks.txt"
-  local -r z_networks_stderr="${BURD_TEMP_DIR}/zrbob_reclaim_networks_stderr.txt"
-  local -r z_inspect_prefix="${BURD_TEMP_DIR}/zrbob_reclaim_inspect_"
-  local -r z_containers_prefix="${BURD_TEMP_DIR}/zrbob_reclaim_containers_"
-  local -r z_crm_prefix="${BURD_TEMP_DIR}/zrbob_reclaim_crm_"
-  local -r z_nrm_prefix="${BURD_TEMP_DIR}/zrbob_reclaim_nrm_"
+  local -r z_networks_file="${ZRBOB_RECLAIM_PREFIX}networks.txt"
+  local -r z_networks_stderr="${ZRBOB_RECLAIM_PREFIX}networks_stderr.txt"
+  local -r z_inspect_prefix="${ZRBOB_RECLAIM_PREFIX}inspect_"
+  local -r z_containers_prefix="${ZRBOB_RECLAIM_PREFIX}containers_"
+  local -r z_crm_prefix="${ZRBOB_RECLAIM_PREFIX}crm_"
+  local -r z_nrm_prefix="${ZRBOB_RECLAIM_PREFIX}nrm_"
 
   local z_networks_status=0
   "${ZRBOB_RUNTIME}" network ls --format '{{.Name}}' \
@@ -687,13 +696,14 @@ zrbob_reclaim_subnet() {
 rbob_charge() {
   zrbob_sentinel
 
+  buc_doc_brief "Start the Crucible a ${RBCG_NAMEPLATE_BASE_LETTRINE} names: its ${RBCG_SENTRY_BASE_LETTRINE}, its Pentacle and its ${RBCG_BOTTLE_BASE_LETTRINE}"
+  buc_doc_shown || return 0
+
   buc_step "Starting Crucible: ${RBRN_MONIKER}"
 
-  local -r z_charge_prefix="${BURD_TEMP_DIR}/zrbob_charge_"
-
   # Gate: nameplate must have no uncommitted changes
-  if ! git diff --quiet -- "${ZRBOB_ENV_RBRN}" 2>"${z_charge_prefix}nameplate_diff_stderr.txt"; then
-    buc_die_now "${RBCG_NAMEPLATE_BASE_LETTRINE} has uncommitted changes: ${ZRBOB_ENV_RBRN} — commit before ${RBCG_CHARGE_PROGRESSIVE} (see ${z_charge_prefix}nameplate_diff_stderr.txt)"
+  if ! git diff --quiet -- "${ZRBOB_ENV_RBRN}" 2>"${ZRBOB_CHARGE_PREFIX}nameplate_diff_stderr.txt"; then
+    buc_die_now "${RBCG_NAMEPLATE_BASE_LETTRINE} has uncommitted changes: ${ZRBOB_ENV_RBRN} — commit before ${RBCG_CHARGE_PROGRESSIVE} (see ${ZRBOB_CHARGE_PREFIX}nameplate_diff_stderr.txt)"
   fi
 
   # Cross-nameplate validation (silent on success, dies on conflict)
@@ -712,10 +722,10 @@ rbob_charge() {
     test -f "${ZRBOB_ENVOI}" || buc_die_now "Not a regular file: ${ZRBOB_ENVOI}"
     test -r "${ZRBOB_ENVOI}" || buc_die_now "Not a readable file: ${ZRBOB_ENVOI}"
     local z_parse_status=0
-    bash -n "${ZRBOB_ENVOI}" 2>"${z_charge_prefix}syntax_stderr.txt" \
+    bash -n "${ZRBOB_ENVOI}" 2>"${ZRBOB_CHARGE_PREFIX}syntax_stderr.txt" \
       || z_parse_status=$?
     test "${z_parse_status}" -eq 0 \
-      || buc_die_now "Bash cannot parse ${ZRBOB_ENVOI} (status ${z_parse_status}) — see ${z_charge_prefix}syntax_stderr.txt"
+      || buc_die_now "Bash cannot parse ${ZRBOB_ENVOI} (status ${z_parse_status}) — see ${ZRBOB_CHARGE_PREFIX}syntax_stderr.txt"
   fi
 
   # Currency gate: a pinned kludge image whose source has moved is stale, and
@@ -728,7 +738,7 @@ rbob_charge() {
   # hallmark-level signal — if vouch is missing, the full hallmark is treated
   # as not-yet-summoned and all three arks are pulled together. Image-only
   # auto-summon below is defense-in-depth for partial-state cases.
-  if ! "${ZRBOB_RUNTIME}" image inspect "${ZRBOB_SENTRY_VOUCH}" > "${z_charge_prefix}inspect_sentry_vouch.txt" 2>&1; then
+  if ! "${ZRBOB_RUNTIME}" image inspect "${ZRBOB_SENTRY_VOUCH}" > "${ZRBOB_CHARGE_PREFIX}inspect_sentry_vouch.txt" 2>&1; then
     if zrbob_hallmark_is_kludge_predicate "${RBRN_SENTRY_HALLMARK}"; then
       buc_die_now "${RBCG_ARK_KLUDGE_BASE_LETTRINE} ${RBCG_SENTRY_BASE_LETTRINE} ${RBCG_HALLMARK_BASE} not built locally: ${RBRN_SENTRY_HALLMARK}"
     fi
@@ -736,7 +746,7 @@ rbob_charge() {
     zrbob_summon_full_hallmark "${RBRN_SENTRY_HALLMARK}"
   fi
 
-  if ! "${ZRBOB_RUNTIME}" image inspect "${ZRBOB_BOTTLE_VOUCH}" > "${z_charge_prefix}inspect_bottle_vouch.txt" 2>&1; then
+  if ! "${ZRBOB_RUNTIME}" image inspect "${ZRBOB_BOTTLE_VOUCH}" > "${ZRBOB_CHARGE_PREFIX}inspect_bottle_vouch.txt" 2>&1; then
     if zrbob_hallmark_is_kludge_predicate "${RBRN_BOTTLE_HALLMARK}"; then
       buc_die_now "${RBCG_ARK_KLUDGE_BASE_LETTRINE} ${RBCG_BOTTLE_BASE_LETTRINE} ${RBCG_HALLMARK_BASE} not built locally: ${RBRN_BOTTLE_HALLMARK}"
     fi
@@ -744,7 +754,7 @@ rbob_charge() {
     zrbob_summon_full_hallmark "${RBRN_BOTTLE_HALLMARK}"
   fi
 
-  if ! "${ZRBOB_RUNTIME}" image inspect "${ZRBOB_SENTRY_IMAGE}" > "${z_charge_prefix}inspect_sentry_image.txt" 2>&1; then
+  if ! "${ZRBOB_RUNTIME}" image inspect "${ZRBOB_SENTRY_IMAGE}" > "${ZRBOB_CHARGE_PREFIX}inspect_sentry_image.txt" 2>&1; then
     if zrbob_hallmark_is_kludge_predicate "${RBRN_SENTRY_HALLMARK}"; then
       buc_die_now "${RBCG_ARK_KLUDGE_BASE_LETTRINE} ${RBCG_SENTRY_BASE_LETTRINE} ${RBCG_HALLMARK_BASE} not built locally: ${RBRN_SENTRY_HALLMARK}"
     fi
@@ -752,7 +762,7 @@ rbob_charge() {
     zrbob_vouch_gate_and_summon "${RBRN_SENTRY_VESSEL}" "${RBRN_SENTRY_HALLMARK}" "${ZRBOB_SENTRY_IMAGE}"
   fi
 
-  if ! "${ZRBOB_RUNTIME}" image inspect "${ZRBOB_BOTTLE_IMAGE}" > "${z_charge_prefix}inspect_bottle_image.txt" 2>&1; then
+  if ! "${ZRBOB_RUNTIME}" image inspect "${ZRBOB_BOTTLE_IMAGE}" > "${ZRBOB_CHARGE_PREFIX}inspect_bottle_image.txt" 2>&1; then
     if zrbob_hallmark_is_kludge_predicate "${RBRN_BOTTLE_HALLMARK}"; then
       buc_die_now "${RBCG_ARK_KLUDGE_BASE_LETTRINE} ${RBCG_BOTTLE_BASE_LETTRINE} ${RBCG_HALLMARK_BASE} not built locally: ${RBRN_BOTTLE_HALLMARK}"
     fi
@@ -767,8 +777,8 @@ rbob_charge() {
   # Tear down any prior state (tolerates missing project)
   buc_step "Cleaning up any prior state (${RBCG_QUENCH_PROGRESSIVE} any preexisting can take a couple of minutes)"
   # Non-fatal by grant: nothing may be up to take down
-  ( zrbob_compose --profile sessile down --remove-orphans ) 2>"${z_charge_prefix}down_stderr.txt" \
-    || buc_warn "No prior state taken down — see ${z_charge_prefix}down_stderr.txt"
+  ( zrbob_compose --profile sessile down --remove-orphans ) 2>"${ZRBOB_CHARGE_PREFIX}down_stderr.txt" \
+    || buc_warn "No prior state taken down — see ${ZRBOB_CHARGE_PREFIX}down_stderr.txt"
 
   # Charge invariant: at most one crucible per nameplate per system. A
   # crucible's subnet derives from the nameplate, not the prefix, so freeing
@@ -819,8 +829,8 @@ rbob_charged_predicate() {
   local z_stderr_file=""
 
   for z_service in "${RBCC_container_sentry}" "${RBCC_container_pentacle}" "${RBCC_container_bottle}"; do
-    z_ids_file="${BURD_TEMP_DIR}/zrbob_charged_${z_service}_ids.txt"
-    z_stderr_file="${BURD_TEMP_DIR}/zrbob_charged_${z_service}_stderr.txt"
+    z_ids_file="${ZRBOB_CHARGED_PREFIX}${z_service}_ids.txt"
+    z_stderr_file="${ZRBOB_CHARGED_PREFIX}${z_service}_stderr.txt"
 
     "${ZRBOB_RUNTIME}" compose -p "${ZRBOB_PROJECT}" ps "${z_service}" --status running -q \
       > "${z_ids_file}" 2>"${z_stderr_file}" \
@@ -835,6 +845,9 @@ rbob_charged_predicate() {
 # Stop the crucible via compose
 rbob_quench() {
   zrbob_sentinel
+
+  buc_doc_brief "Stop the Crucible a ${RBCG_NAMEPLATE_BASE_LETTRINE} names and remove its containers and networks"
+  buc_doc_shown || return 0
 
   buc_step "Stopping Crucible: ${RBRN_MONIKER}"
 
@@ -852,15 +865,25 @@ rbob_quench() {
 # Hail sentry — call out to the guard (interactive shell)
 rbob_hail() {
   zrbob_sentinel
+
+  buc_doc_brief "Open an interactive shell inside the ${RBCG_SENTRY_BASE_LETTRINE} of a running Crucible"
+  buc_doc_shown || return 0
+
   buc_step "${RBCG_HAIL_PROGRESSIVE_LETTRINE} ${RBCG_SENTRY_BASE_LETTRINE}: ${ZRBOB_SENTRY}"
   exec "${ZRBOB_RUNTIME}" exec -it "${ZRBOB_SENTRY}" /bin/bash \
     || buc_die_now "Failed to exec ${ZRBOB_RUNTIME} into ${ZRBOB_SENTRY}"
 }
 
-# SSH into bottle — proper terminal session via sentry DNAT
+# Opens a terminal login by ssh into the Bottle Container of a running Crucible,
+# entering through the Station port the Nameplate publishes and passing the
+# Sentry Container on the way in, as an outside client would.
 rbob_ssh() {
   zrbob_sentinel
-  local z_ssh_user="${ZRBOB_BOTTLE_USER:-root}"
+
+  buc_doc_brief "Opens a terminal login by ssh into the ${RBCG_BOTTLE_BASE_LETTRINE} Container of a running Crucible, entering through the ${BUBG_STATION_BASE_LETTRINE} port the ${RBCG_NAMEPLATE_BASE_LETTRINE} publishes and passing the ${RBCG_SENTRY_BASE_LETTRINE} Container on the way in, as an outside client would."
+  buc_doc_shown || return 0
+
+  local -r z_ssh_user="${ZRBOB_BOTTLE_USER:-root}"
   buc_step "SSH to ${RBCG_BOTTLE_BASE_LETTRINE} via port ${RBRN_ENTRY_PORT_WORKSTATION} as ${z_ssh_user}"
   exec ssh -t -p "${RBRN_ENTRY_PORT_WORKSTATION}" \
     -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null \
@@ -871,38 +894,67 @@ rbob_ssh() {
 # Rack bottle — compel the demon to reveal state (interactive shell)
 rbob_rack() {
   zrbob_sentinel
+
+  buc_doc_brief "Open an interactive shell inside the ${RBCG_BOTTLE_BASE_LETTRINE} of a running Crucible"
+  buc_doc_shown || return 0
+
   buc_step "${RBCG_RACK_PROGRESSIVE_LETTRINE} ${RBCG_BOTTLE_BASE_LETTRINE}: ${ZRBOB_BOTTLE}"
   exec "${ZRBOB_RUNTIME}" exec -it "${ZRBOB_BOTTLE}" /bin/bash \
     || buc_die_now "Failed to exec ${ZRBOB_RUNTIME} into ${ZRBOB_BOTTLE}"
 }
 
-# Writ sentry — non-interactive command execution in sentry
+# Runs one command inside the Sentry Container of a running Crucible, with no
+# terminal, passing it the arguments given and answering with that command's own
+# exit status.
 rbob_writ() {
   zrbob_sentinel
+
+  buc_doc_brief "Runs one command inside the ${RBCG_SENTRY_BASE_LETTRINE} Container of a running Crucible, with no terminal, passing it the arguments given and answering with that command's own exit status."
+  buc_doc_shown || return 0
+
   buc_step "Writ to ${RBCG_SENTRY_BASE_LETTRINE}: ${ZRBOB_SENTRY}"
   exec "${ZRBOB_RUNTIME}" exec "${ZRBOB_SENTRY}" "$@" \
     || buc_die_now "Failed to exec ${ZRBOB_RUNTIME} into ${ZRBOB_SENTRY}"
 }
 
-# Fiat pentacle — non-interactive command execution in pentacle
+# Runs one command inside the Pentacle Container of a running Crucible, with no
+# terminal, passing it the arguments given and answering with that command's own
+# exit status.
 rbob_fiat() {
   zrbob_sentinel
+
+  buc_doc_brief "Runs one command inside the Pentacle Container of a running Crucible, with no terminal, passing it the arguments given and answering with that command's own exit status."
+  buc_doc_shown || return 0
+
   buc_step "Fiat to Pentacle: ${ZRBOB_PENTACLE}"
   exec "${ZRBOB_RUNTIME}" exec "${ZRBOB_PENTACLE}" "$@" \
     || buc_die_now "Failed to exec ${ZRBOB_RUNTIME} into ${ZRBOB_PENTACLE}"
 }
 
-# Bark bottle — non-interactive command execution in bottle
+# Runs one command inside the Bottle Container of a running Crucible, with no
+# terminal, passing it the arguments given and answering with that command's own
+# exit status.
 rbob_bark() {
   zrbob_sentinel
+
+  buc_doc_brief "Runs one command inside the ${RBCG_BOTTLE_BASE_LETTRINE} Container of a running Crucible, with no terminal, passing it the arguments given and answering with that command's own exit status."
+  buc_doc_shown || return 0
+
   buc_step "Bark to ${RBCG_BOTTLE_BASE_LETTRINE}: ${ZRBOB_BOTTLE}"
   exec "${ZRBOB_RUNTIME}" exec "${ZRBOB_BOTTLE}" "$@" \
     || buc_die_now "Failed to exec ${ZRBOB_RUNTIME} into ${ZRBOB_BOTTLE}"
 }
 
-# Run ifrit sortie adjutant inside bottle (security test dispatch)
+# Runs the Ifrit adjutant inside the Bottle Container of a running Crucible,
+# handing it the arguments it is given, so each Sortie on the roster is mounted
+# against the Sentry Container from inside. It answers with the adjutant's own
+# exit status.
 rbob_ifrit_sortie() {
   zrbob_sentinel
+
+  buc_doc_brief "Runs the Ifrit adjutant inside the ${RBCG_BOTTLE_BASE_LETTRINE} Container of a running Crucible, handing it the arguments it is given, so each ${RBCG_SORTIE_BASE_LETTRINE} on the roster is mounted against the ${RBCG_SENTRY_BASE_LETTRINE} Container from inside. It answers with the adjutant's own exit status."
+  buc_doc_shown || return 0
+
   buc_step "Running ifrit ${RBCG_SORTIE_BASE} adjutant in ${RBCG_BOTTLE_BASE_LETTRINE}: ${ZRBOB_BOTTLE}"
   local z_sortie_status=0
   "${ZRBOB_RUNTIME}" exec -w "${RBRR_BOTTLE_WORKSPACE}" "${ZRBOB_BOTTLE}" \
@@ -914,11 +966,14 @@ rbob_ifrit_sortie() {
 ######################################################################
 # Kludge Bottle — build bottle vessel locally and `mitre` hallmark into nameplate
 
+# Performs a Kludge of the bottle Vessel a Nameplate names, then writes the
+# resulting Hallmark into that Nameplate at once, so a local build reaches the
+# next Charge in one step.
 rbob_kludge_bottle() {
   zrbob_sentinel
   zrbfc0_sentinel
 
-  buc_doc_brief "${RBCG_ARK_KLUDGE_BASE_LETTRINE} ${RBCG_BOTTLE_BASE_LETTRINE} ${RBCG_VESSEL_BASE} and ${RBCG_NAMEPLATE_MITRE_BASE} ${RBCG_HALLMARK_BASE} into ${RBCG_NAMEPLATE_BASE}"
+  buc_doc_brief "Performs a ${RBCG_ARK_KLUDGE_BASE_LETTRINE} of the ${RBCG_BOTTLE_BASE} ${RBCG_VESSEL_BASE_LETTRINE} a ${RBCG_NAMEPLATE_BASE_LETTRINE} names, then writes the resulting ${RBCG_HALLMARK_BASE_LETTRINE} into that ${RBCG_NAMEPLATE_BASE_LETTRINE} at once, so a local build reaches the next ${RBCG_CHARGE_BASE_LETTRINE} in one step."
   buc_doc_shown || return 0
 
   buc_step "${RBCG_ARK_KLUDGE_BASE_LETTRINE}: ${RBRN_MONIKER} (${RBRN_BOTTLE_VESSEL})"
@@ -942,11 +997,14 @@ rbob_kludge_bottle() {
 ######################################################################
 # Kludge Sentry — build sentry vessel locally and `mitre` hallmark into nameplate
 
+# Performs a Kludge of the sentry Vessel a Nameplate names, then writes the
+# resulting Hallmark into that Nameplate at once, so a local build reaches the
+# next Charge in one step.
 rbob_kludge_sentry() {
   zrbob_sentinel
   zrbfc0_sentinel
 
-  buc_doc_brief "${RBCG_ARK_KLUDGE_BASE_LETTRINE} ${RBCG_SENTRY_BASE_LETTRINE} ${RBCG_VESSEL_BASE} and ${RBCG_NAMEPLATE_MITRE_BASE} ${RBCG_HALLMARK_BASE} into ${RBCG_NAMEPLATE_BASE}"
+  buc_doc_brief "Performs a ${RBCG_ARK_KLUDGE_BASE_LETTRINE} of the ${RBCG_SENTRY_BASE} ${RBCG_VESSEL_BASE_LETTRINE} a ${RBCG_NAMEPLATE_BASE_LETTRINE} names, then writes the resulting ${RBCG_HALLMARK_BASE_LETTRINE} into that ${RBCG_NAMEPLATE_BASE_LETTRINE} at once, so a local build reaches the next ${RBCG_CHARGE_BASE_LETTRINE} in one step."
   buc_doc_shown || return 0
 
   buc_step "${RBCG_ARK_KLUDGE_BASE_LETTRINE}: ${RBRN_MONIKER} (${RBRN_SENTRY_VESSEL})"
