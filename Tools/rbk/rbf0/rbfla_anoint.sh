@@ -97,7 +97,7 @@ rbfla_anoint() {
     z_rbrv_lines+=("${z_rbrv_line}")
   done < "${z_rbrv_file}"
 
-  local -r z_tmp_file="${BURD_TEMP_DIR}/rbfl_anoint_${RBRV_SIGIL}_${RBCC_rbrv_file}.new"
+  local -r z_tmp_file="${ZRBFL0_TEMP_PREFIX}anoint_${RBRV_SIGIL}_${RBCC_rbrv_file}.new"
   : > "${z_tmp_file}" || buc_die_now "Failed to create ${z_tmp_file}"
 
   local z_wrote=0

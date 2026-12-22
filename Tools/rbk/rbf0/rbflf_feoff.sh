@@ -114,7 +114,7 @@ rbflf_feoff() {
   # Replace-or-append the chosen slot's ANCHOR line.
   local -r z_anchor_var="RBRV_IMAGE_${z_slot}_ANCHOR"
   local -r z_anchor_line="${z_anchor_var}=${z_locator}"
-  local -r z_tmp_file="${BURD_TEMP_DIR}/rbfl_feoff_${z_sigil}_${RBCC_rbrv_file}.new"
+  local -r z_tmp_file="${ZRBFL0_TEMP_PREFIX}feoff_${z_sigil}_${RBCC_rbrv_file}.new"
   local z_found=false
   while IFS= read -r z_line || test -n "${z_line}"; do
     if [[ "${z_line}" == "${z_anchor_var}"=* ]]; then

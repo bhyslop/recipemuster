@@ -59,6 +59,9 @@ zrbfl0_kindle() {
   buc_log_args 'Validate Foundry Core is kindled'
   zrbfc0_sentinel
 
+  buc_log_args 'Define ledger temp file prefix'
+  readonly ZRBFL0_TEMP_PREFIX="${BURD_TEMP_DIR}/rbfl_"
+
   buc_log_args 'Define delete operation file prefix'
   readonly ZRBFL0_DELETE_PREFIX="${BURD_TEMP_DIR}/rbfl_delete_"
   readonly ZRBFL0_INSPECT_PREFIX="${BURD_TEMP_DIR}/rbfl_inspect_"
@@ -67,8 +70,8 @@ zrbfl0_kindle() {
 }
 
 zrbfl0_sentinel() {
-  zrbfc0_sentinel
   test "${ZRBFL0_KINDLED:-}" = "1" || buc_die_now "Module rbfl not kindled - call zrbfl0_kindle first"
+  zrbfc0_sentinel
 }
 
 # eof

@@ -70,10 +70,19 @@ rbfln_tally() {
   # State machine over <hallmark> <basename> pairs (file was sorted by the
   # capture helper). Vessel is no longer encoded in the GAR path —
   # restoration via about/vouch metadata is AAL territory.
-  local z_prev_h="" z_prev_bns=""
-  local z_prev_img=0 z_prev_abt=0 z_prev_vch=0
-  local z_count=0 z_vouched_n=0 z_pending_n=0 z_incomplete_n=0
-  local z_i="" z_h="" z_b="" z_health=""
+  local z_prev_h=""
+  local z_prev_bns=""
+  local z_prev_img=0
+  local z_prev_abt=0
+  local z_prev_vch=0
+  local z_count=0
+  local z_vouched_n=0
+  local z_pending_n=0
+  local z_incomplete_n=0
+  local z_i=""
+  local z_h=""
+  local z_b=""
+  local z_health=""
 
   for z_i in "${!z_lines[@]}"; do
     z_line="${z_lines[${z_i}]}"
@@ -277,17 +286,17 @@ rbfln_audit_hallmarks() {
 ######################################################################
 # Raw-path list (rbfln_*) — the type-blind maintenance backdoor (rbw-il)
 
-# Generic, envelope-independent enumeration of GAR by raw path, narrowing
-# iteratively: no path -> top namespaces; a prefix -> its children; a full
-# package -> its tags and versions. Makes no subtree or kind assumption — it
-# reads the whole registry and narrows in-process — so it tolerates half-
-# deleted debris, legacy artifacts, and any future namespace with no new verb.
+# Lists what the Artifact Registry holds by raw path, as the Director Role: with
+# no path, the top namespaces; with a prefix, its children; with a whole
+# package, its tags and versions. It assumes no kind of content, so leftovers
+# and legacy paths read as readily as current ones, and it refuses an image
+# reference, which rbflw_wrest and rbfld_jettison take instead.
 rbfln_list() {
   zrbfl0_sentinel
 
   local -r z_path="${BUZ_FOLIO:-}"
 
-  buc_doc_brief "List GAR contents by iterative path narrowing — the type-blind raw maintenance layer"
+  buc_doc_brief "Lists what the Artifact Registry holds by raw path, as the ${RBCG_DIRECTOR_BASE_LETTRINE} Role: with no path, the top namespaces; with a prefix, its children; with a whole package, its tags and versions. It assumes no kind of content, so leftovers and legacy paths read as readily as current ones, and it refuses an image reference, which rbflw_wrest and rbfld_jettison take instead."
   buc_doc_oparm "path" "Raw GAR path. Omit for the top namespaces; a prefix lists its children; a full package lists its tags and versions. A ref carrying :tag or @sha256: is an image — use rbw-iw / rbw-iJ."
   buc_doc_shown || return 0
 
@@ -304,6 +313,9 @@ rbfln_list() {
     || rbau_don_die "${RBCC_mantle_director}"
 
   # One enumeration of every package (decoded names, slashes restored, sorted).
+  # The whole registry is read and narrowed in-process, with no subtree or kind
+  # assumed, so half-deleted debris, legacy artifacts and any future namespace
+  # list with no new verb.
   buc_step "Enumerating GAR packages"
   local -r z_list_infix="rbfl_list_pkgs"
   local -r z_list_url="${ZRBFC0_GAR_API_BASE}/${ZRBFC0_GAR_PACKAGE_BASE}/packages?pageSize=1000"
@@ -311,12 +323,15 @@ rbfln_list() {
   rbuh_require_ok "List GAR packages" "${z_list_infix}"
   local -r z_resp_file="${ZRBUH_PREFIX}${z_list_infix}${ZRBUH_POSTFIX_JSON}"
 
-  local -r z_pkgs_file="${BURD_TEMP_DIR}/rbfl_list_packages.txt"
+  local -r z_pkgs_raw_file="${ZRBFL0_TEMP_PREFIX}list_packages_raw.txt"
+  local -r z_pkgs_file="${ZRBFL0_TEMP_PREFIX}list_packages.txt"
   jq -r '
     .packages[]?.name
     | sub("^.*/packages/"; "")
     | gsub("%2F"; "/")
-  ' "${z_resp_file}" | sort > "${z_pkgs_file}" \
+  ' "${z_resp_file}" > "${z_pkgs_raw_file}" \
+    || buc_die_now "Failed to extract GAR package list"
+  sort "${z_pkgs_raw_file}" > "${z_pkgs_file}" \
     || buc_die_now "Failed to extract GAR package list"
 
   # Leaf grain: the path names a package exactly -> list its tags and versions.
@@ -340,7 +355,8 @@ rbfln_list() {
   local z_prefix=""
   test -z "${z_path}" || z_prefix="${z_path}/"
 
-  local -r z_kids_file="${BURD_TEMP_DIR}/rbfl_list_children.txt"
+  local -r z_kids_raw_file="${ZRBFL0_TEMP_PREFIX}list_children_raw.txt"
+  local -r z_kids_file="${ZRBFL0_TEMP_PREFIX}list_children.txt"
   jq -r --arg prefix "${z_prefix}" '
     .packages[]?.name
     | sub("^.*/packages/"; "")
@@ -349,7 +365,9 @@ rbfln_list() {
     | ltrimstr($prefix)
     | split("/")[0]
     | select(length > 0)
-  ' "${z_resp_file}" | sort -u > "${z_kids_file}" \
+  ' "${z_resp_file}" > "${z_kids_raw_file}" \
+    || buc_die_now "Failed to derive child path segments"
+  sort -u "${z_kids_raw_file}" > "${z_kids_file}" \
     || buc_die_now "Failed to derive child path segments"
 
   if ! test -s "${z_kids_file}"; then
@@ -385,7 +403,8 @@ zrbfln_list_leaf() {
 
   local -r zSECRET_token="${1:-}"
   test -n "${zSECRET_token}" || buc_die_now "Token required"
-  local -r z_pkg="${2:?Package path required}"
+  local -r z_pkg="${2:-}"
+  test -n "${z_pkg}" || buc_die_now "Package path required"
   local -r z_encoded="${z_pkg//\//%2F}"
 
   buc_step "Listing tags and versions of ${z_pkg}"
@@ -395,9 +414,12 @@ zrbfln_list_leaf() {
     "${ZRBFC0_GAR_API_BASE}/${ZRBFC0_GAR_PACKAGE_BASE}/packages/${z_encoded}/tags?pageSize=1000" \
     "${zSECRET_token}" "${z_tags_infix}"
   rbuh_require_ok "List tags for ${z_pkg}" "${z_tags_infix}"
-  local -r z_tags_file="${BURD_TEMP_DIR}/rbfl_leaf_tags.txt"
+  local -r z_tags_raw_file="${ZRBFL0_TEMP_PREFIX}leaf_tags_raw.txt"
+  local -r z_tags_file="${ZRBFL0_TEMP_PREFIX}leaf_tags.txt"
   jq -r '.tags[]?.name | sub("^.*/tags/"; "")' \
-    "${ZRBUH_PREFIX}${z_tags_infix}${ZRBUH_POSTFIX_JSON}" | sort > "${z_tags_file}" \
+    "${ZRBUH_PREFIX}${z_tags_infix}${ZRBUH_POSTFIX_JSON}" > "${z_tags_raw_file}" \
+    || buc_die_now "Failed to extract tags for ${z_pkg}"
+  sort "${z_tags_raw_file}" > "${z_tags_file}" \
     || buc_die_now "Failed to extract tags for ${z_pkg}"
 
   local -r z_vers_infix="rbfl_list_vers"
@@ -405,9 +427,12 @@ zrbfln_list_leaf() {
     "${ZRBFC0_GAR_API_BASE}/${ZRBFC0_GAR_PACKAGE_BASE}/packages/${z_encoded}/versions?pageSize=1000" \
     "${zSECRET_token}" "${z_vers_infix}"
   rbuh_require_ok "List versions for ${z_pkg}" "${z_vers_infix}"
-  local -r z_vers_file="${BURD_TEMP_DIR}/rbfl_leaf_vers.txt"
+  local -r z_vers_raw_file="${ZRBFL0_TEMP_PREFIX}leaf_vers_raw.txt"
+  local -r z_vers_file="${ZRBFL0_TEMP_PREFIX}leaf_vers.txt"
   jq -r '.versions[]?.name | sub("^.*/versions/"; "")' \
-    "${ZRBUH_PREFIX}${z_vers_infix}${ZRBUH_POSTFIX_JSON}" | sort > "${z_vers_file}" \
+    "${ZRBUH_PREFIX}${z_vers_infix}${ZRBUH_POSTFIX_JSON}" > "${z_vers_raw_file}" \
+    || buc_die_now "Failed to extract versions for ${z_pkg}"
+  sort "${z_vers_raw_file}" > "${z_vers_file}" \
     || buc_die_now "Failed to extract versions for ${z_pkg}"
 
   echo "" || buc_die_now
