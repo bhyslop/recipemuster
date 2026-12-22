@@ -85,8 +85,10 @@ ZRBLDS_SOURCED=1
 #
 # Args: keys_file expanded_body_file
 zrblds_spine_validate() {
-  local -r z_keys_file="${1:?Substitution keys file required}"
-  local -r z_body_file="${2:?Expanded body file required}"
+  local -r z_keys_file="${1:-}"
+  test -n "${z_keys_file}" || buc_die_now "Substitution keys file required"
+  local -r z_body_file="${2:-}"
+  test -n "${z_body_file}" || buc_die_now "Expanded body file required"
 
   test -f "${z_keys_file}" || buc_die_now "Substitution keys file not found: ${z_keys_file}"
   test -f "${z_body_file}" || buc_die_now "Expanded step body file not found: ${z_body_file}"
@@ -320,8 +322,10 @@ zrblds_spine_dispatch() {
 zrblds_spine_extract() {
   zrbfc0_sentinel
 
-  local -r z_step_index="${1:?Step index required}"
-  local -r z_dest_file="${2:?Destination file required}"
+  local -r z_step_index="${1:-}"
+  test -n "${z_step_index}" || buc_die_now "Step index required"
+  local -r z_dest_file="${2:-}"
+  test -n "${z_dest_file}" || buc_die_now "Destination file required"
   local -r z_b64_file="${z_dest_file}.b64"
 
   jq -r ".results.buildStepOutputs[${z_step_index}] // empty" "${ZRBFC0_BUILD_STATUS_FILE}" \
@@ -352,9 +356,12 @@ zrblds_spine_extract() {
 zrblds_spine_extract_single() {
   zrbfc0_sentinel
 
-  local -r z_prefix="${1:?Prefix required}"
-  local -r z_brand="${2:?Brand required}"
-  local -r z_label="${3:?Label required}"
+  local -r z_prefix="${1:-}"
+  test -n "${z_prefix}" || buc_die_now "Prefix required"
+  local -r z_brand="${2:-}"
+  test -n "${z_brand}" || buc_die_now "Brand required"
+  local -r z_label="${3:-}"
+  test -n "${z_label}" || buc_die_now "Label required"
 
   buc_step "Extracting capture results from build step outputs"
 
