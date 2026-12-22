@@ -34,22 +34,22 @@ source "${BASH_SOURCE[0]%/*}/../rbc0/rbcg_breviary.sh" || buc_die_now "Failed to
 rbfln_tally() {
   zrbfl0_sentinel
 
-  buc_doc_brief "${RBCG_HALLMARK_TALLY_BASE_LETTRINE} hallmarks with health status (${RBCG_ARK_VOUCH_PAST} / pending / incomplete)"
+  buc_doc_brief "${RBCG_HALLMARK_TALLY_BASE_LETTRINE} ${RBCG_HALLMARK_PLURAL} with health status (${RBCG_ARK_VOUCH_PAST} / pending / incomplete)"
   buc_doc_shown || return 0
 
-  buc_step "Authenticating as Retriever"
+  buc_step "Authenticating as ${RBCG_RETRIEVER_BASE_LETTRINE}"
   local zSECRET_token=""
   zSECRET_token=$(rbau_token_capture "${RBCC_mantle_retriever}") \
     || rbau_don_die "${RBCC_mantle_retriever}"
 
-  buc_step "Enumerating hallmarks under ${RBGL_HALLMARKS_ROOT}/"
+  buc_step "Enumerating ${RBCG_HALLMARK_PLURAL} under ${RBGL_HALLMARKS_ROOT}/"
   local z_list_out
   z_list_out=$(rbfcg_list_packages_capture "${zSECRET_token}" "${RBGL_HALLMARKS_ROOT}") \
-    || buc_die_now "Failed to enumerate hallmarks under ${RBGL_HALLMARKS_ROOT}/"
+    || buc_die_now "Failed to enumerate ${RBCG_HALLMARK_PLURAL} under ${RBGL_HALLMARKS_ROOT}/"
 
   if ! test -s "${ZRBFC0_PACKAGE_LIST_FILE}"; then
-    buc_info "No hallmarks found under ${RBGL_HALLMARKS_ROOT}/"
-    buc_success "${RBCG_HALLMARK_TALLY_BASE_LETTRINE} complete — 0 hallmarks"
+    buc_info "No ${RBCG_HALLMARK_PLURAL} found under ${RBGL_HALLMARKS_ROOT}/"
+    buc_success "${RBCG_HALLMARK_TALLY_BASE_LETTRINE} complete — 0 ${RBCG_HALLMARK_PLURAL}"
     return 0
   fi
 
@@ -64,7 +64,7 @@ rbfln_tally() {
   z_lines+=("__SENTINEL__ __SENTINEL__")
 
   echo "" || buc_die_now
-  printf "  %-30s  %-11s  %s\n" "HALLMARK" "HEALTH" "BASENAMES" || buc_die_now
+  printf "  %-30s  %-11s  %s\n" "${RBCG_HALLMARK_BASE_VERSAL}" "HEALTH" "BASENAMES" || buc_die_now
   printf "  %-30s  %-11s  %s\n" "------------------------------" "-----------" "---------" || buc_die_now
 
   # State machine over <hallmark> <basename> pairs (file was sorted by the
@@ -123,18 +123,18 @@ rbfln_tally() {
   done
 
   echo "" || buc_die_now
-  buc_info "Total hallmarks: ${z_count}  (${RBCG_ARK_VOUCH_PAST}: ${z_vouched_n}, pending: ${z_pending_n}, incomplete: ${z_incomplete_n})"
+  buc_info "Total ${RBCG_HALLMARK_PLURAL}: ${z_count}  (${RBCG_ARK_VOUCH_PAST}: ${z_vouched_n}, pending: ${z_pending_n}, incomplete: ${z_incomplete_n})"
 
   case "${z_pending_n}" in
     0) ;;
-    *) buc_info "To ${RBCG_ARK_VOUCH_BASE} pending hallmarks:"
+    *) buc_info "To ${RBCG_ARK_VOUCH_BASE} pending ${RBCG_HALLMARK_PLURAL}:"
        buc_tabtarget "rbw-fV"
        ;;
   esac
 
   case "${z_incomplete_n}" in
     0) ;;
-    *) buc_info "To ${RBCG_ARK_ABJURE_BASE} incomplete hallmarks:"
+    *) buc_info "To ${RBCG_ARK_ABJURE_BASE} incomplete ${RBCG_HALLMARK_PLURAL}:"
        buc_tabtarget "rbw-fA"
        ;;
   esac
@@ -147,8 +147,8 @@ rbfln_rekon_hallmark() {
 
   local -r z_express="${BUZ_FOLIO:-}"
 
-  buc_doc_brief "List ark basenames present under a hallmark's GAR subtree"
-  buc_doc_param "hallmark" "Hallmark identifier; optional — absent, falls back to the hallmark the prior build chained forward"
+  buc_doc_brief "List ${RBCG_ARK_BASE} basenames present under a ${RBCG_HALLMARK_POSSESSIVE} GAR subtree"
+  buc_doc_param "${RBCG_HALLMARK_BASE}" "${RBCG_HALLMARK_BASE_LETTRINE} identifier; optional — absent, falls back to the ${RBCG_HALLMARK_BASE} the prior build chained forward"
   buc_doc_shown || return 0
 
   # Relay-then-read (RBr_3e7): forward the chain baton before any read or failure point.
@@ -162,17 +162,17 @@ rbfln_rekon_hallmark() {
   local z_hallmark_status=0
   z_hallmark=$(buf_elect_fact_capture "${z_express}" "${RBF_FACT_HALLMARK}") || z_hallmark_status=$?
   test "${z_hallmark_status}" -eq 0 \
-    || buc_reject "${RBCG_CHAIN_DENTIL}" "No hallmark — pass one (rbw-irh <hallmark>) or run a build immediately before ${RBCG_IMAGE_REKON_BASE}"
+    || buc_reject "${RBCG_CHAIN_DENTIL}" "No ${RBCG_HALLMARK_BASE} — pass one (rbw-irh <${RBCG_HALLMARK_BASE}>) or run a build immediately before ${RBCG_IMAGE_REKON_BASE}"
 
-  buc_step "Authenticating as Director"
+  buc_step "Authenticating as ${RBCG_DIRECTOR_BASE_LETTRINE}"
   local zSECRET_token=""
   zSECRET_token=$(rbau_token_capture "${RBCC_mantle_director}") \
     || rbau_don_die "${RBCC_mantle_director}"
 
-  buc_step "Enumerating arks under ${RBGL_HALLMARKS_ROOT}/${z_hallmark}/"
+  buc_step "Enumerating ${RBCG_ARK_PLURAL} under ${RBGL_HALLMARKS_ROOT}/${z_hallmark}/"
   local z_list_out
   z_list_out=$(rbfcg_list_packages_capture "${zSECRET_token}" "${RBGL_HALLMARKS_ROOT}") \
-    || buc_die_now "Failed to enumerate hallmarks under ${RBGL_HALLMARKS_ROOT}/"
+    || buc_die_now "Failed to enumerate ${RBCG_HALLMARK_PLURAL} under ${RBGL_HALLMARKS_ROOT}/"
 
   # Filter the full hallmark enumeration to rows for this hallmark.
   local z_found=""
@@ -188,7 +188,7 @@ rbfln_rekon_hallmark() {
     fi
   done < "${ZRBFC0_PACKAGE_LIST_FILE}"
 
-  test -n "${z_found}" || buc_die_now "Hallmark not found: ${z_hallmark}"
+  test -n "${z_found}" || buc_die_now "${RBCG_HALLMARK_BASE_LETTRINE} not found: ${z_hallmark}"
 
   echo "" || buc_die_now
   printf "  %-10s  %-6s  %s\n" "BASENAME" "EXISTS" "PACKAGE-PATH" || buc_die_now
@@ -223,27 +223,27 @@ rbfln_rekon_hallmark() {
 rbfln_audit_hallmarks() {
   zrbfl0_sentinel
 
-  buc_doc_brief "Audit hallmarks — list all hallmark identifiers in registry"
+  buc_doc_brief "Audit ${RBCG_HALLMARK_PLURAL} — list all ${RBCG_HALLMARK_BASE} identifiers in registry"
   buc_doc_shown || return 0
 
-  buc_step "Authenticating as Director"
+  buc_step "Authenticating as ${RBCG_DIRECTOR_BASE_LETTRINE}"
   local zSECRET_token=""
   zSECRET_token=$(rbau_token_capture "${RBCC_mantle_director}") \
     || rbau_don_die "${RBCC_mantle_director}"
 
-  buc_step "Enumerating hallmarks under ${RBGL_HALLMARKS_ROOT}/"
+  buc_step "Enumerating ${RBCG_HALLMARK_PLURAL} under ${RBGL_HALLMARKS_ROOT}/"
   local z_list_out
   z_list_out=$(rbfcg_list_packages_capture "${zSECRET_token}" "${RBGL_HALLMARKS_ROOT}") \
-    || buc_die_now "Failed to enumerate hallmarks under ${RBGL_HALLMARKS_ROOT}/"
+    || buc_die_now "Failed to enumerate ${RBCG_HALLMARK_PLURAL} under ${RBGL_HALLMARKS_ROOT}/"
 
   if ! test -s "${ZRBFC0_PACKAGE_LIST_FILE}"; then
-    buc_info "No hallmarks found under ${RBGL_HALLMARKS_ROOT}/"
-    buc_success "Audit complete — 0 hallmarks"
+    buc_info "No ${RBCG_HALLMARK_PLURAL} found under ${RBGL_HALLMARKS_ROOT}/"
+    buc_success "Audit complete — 0 ${RBCG_HALLMARK_PLURAL}"
     return 0
   fi
 
   echo "" || buc_die_now
-  printf "  %s\n" "HALLMARK" || buc_die_now
+  printf "  %s\n" "${RBCG_HALLMARK_BASE_VERSAL}" || buc_die_now
   printf "  %s\n" "------------------------------" || buc_die_now
 
   local z_lines=()
@@ -270,7 +270,7 @@ rbfln_audit_hallmarks() {
   done
 
   echo "" || buc_die_now
-  buc_info "Total hallmarks: ${z_count}"
+  buc_info "Total ${RBCG_HALLMARK_PLURAL}: ${z_count}"
   buc_success "Audit complete"
 }
 
@@ -298,7 +298,7 @@ rbfln_list() {
     *@*|*:*) buc_die_now "'${z_path}' is an image ref, not a path — use rbw-iw (wrest) or rbw-iJ (jettison)" ;;
   esac
 
-  buc_step "Authenticating as Director"
+  buc_step "Authenticating as ${RBCG_DIRECTOR_BASE_LETTRINE}"
   local zSECRET_token=""
   zSECRET_token=$(rbau_token_capture "${RBCC_mantle_director}") \
     || rbau_don_die "${RBCC_mantle_director}"
