@@ -292,10 +292,15 @@ zrbxk_render_live() {
 ######################################################################
 # External Functions (rbxk_*)
 
+# Stands up the Keycloak facility that exercises federation without a real
+# identity provider: it brings up the fdkyclk Crucible, writes the facility's
+# short-lived signing keys into the local RBRF Regime, which is never committed,
+# and seats the rbef_keycloak Foedus through Affiance, so it changes cloud
+# state.
 rbxk_setup() {
   zrbxk_sentinel
 
-  buc_doc_brief "Stand up the Keycloak programmatic test facility — ${RBCG_CHARGE_BASE} the Crucible, render its ephemeral JWKS into the ignored live regime, and ${RBCG_MANOR_AFFIANCE_BASE} rbef_keycloak"
+  buc_doc_brief "Stands up the Keycloak facility that exercises federation without a real identity provider: it brings up the fdkyclk Crucible, writes the facility's short-lived signing keys into the local RBRF Regime, which is never committed, and seats the rbef_keycloak ${RBCG_FOEDUS_BASE_LETTRINE} through ${RBCG_MANOR_AFFIANCE_BASE_LETTRINE}, so it changes cloud state."
   buc_doc_shown || return 0
 
   # Clean-tree gate FIRST — the precision-band creed variant. The orchestrator gates up-front precisely to honor affiance's
@@ -321,10 +326,13 @@ rbxk_setup() {
   buc_success "Keycloak facility up — Crucible ${RBXK_moniker} ${RBCG_CHARGE_PAST}, ${RBXK_foedus} ${RBCG_MANOR_AFFIANCE_PAST} with a fresh JWKS"
 }
 
+# Takes the Keycloak facility down again: Jilt removes the rbef_keycloak Foedus,
+# then the fdkyclk Crucible is brought down. Run where nothing stands, it does
+# no harm.
 rbxk_teardown() {
   zrbxk_sentinel
 
-  buc_doc_brief "Tear down the Keycloak programmatic test facility — ${RBCG_MANOR_JILT_BASE} rbef_keycloak, then ${RBCG_QUENCH_BASE} the Crucible (idempotent)"
+  buc_doc_brief "Takes the Keycloak facility down again: ${RBCG_MANOR_JILT_BASE_LETTRINE} removes the rbef_keycloak ${RBCG_FOEDUS_BASE_LETTRINE}, then the fdkyclk Crucible is brought down. Run where nothing stands, it does no harm."
   buc_doc_shown || return 0
 
   # Jilt the foedus, then quench. jilt is operator-confirmed (dangerous — it
