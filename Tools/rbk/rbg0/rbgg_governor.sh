@@ -206,8 +206,8 @@ rbgg_restore_project() {
       buc_die_now "Restoration completed but project state is unexpected: ${z_lifecycle_state}"
     fi
   else
-    local z_error_msg
     local z_error_msg_status=0
+    local z_error_msg
     z_error_msg=$(rbuh_json_field_capture "${ZRBGG_INFIX_PROJECT_RESTORE}" '.error.message // "Unknown error"') || z_error_msg_status=$?
     test "${z_error_msg_status}" -eq 0 || z_error_msg="Failed to parse error"
     buc_die_now "Project restoration failed: ${z_error_msg}"
