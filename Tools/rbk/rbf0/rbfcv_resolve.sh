@@ -23,6 +23,10 @@
 
 set -euo pipefail
 
+# The governed words this file prints, from rb's generated constants. The sourced
+# file carries its own inclusion guard, so a sibling sourcing it costs nothing.
+source "${BASH_SOURCE[0]%/*}/../rbc0/rbcg_breviary.sh" || buc_die_now "Failed to source rbcg_breviary.sh"
+
 ######################################################################
 # Vessel Resolution (rbfcv_* / zrbfcv_*)
 
@@ -31,6 +35,10 @@ set -euo pipefail
 # Does NOT resolve to a directory — use rbfcv_resolve_vessel for that.
 rbfcv_require_vessel_sigil() {
   zrbfc0_sentinel
+
+  buc_doc_brief "Require a sigil naming a ${RBCG_VESSEL_BASE} that stands, listing those that do where it names none"
+  buc_doc_param "sigil" "${RBCG_VESSEL_BASE_LETTRINE} sigil, never a path"
+  buc_doc_shown || return 0
 
   local -r z_sigil="${1:-}"
 
@@ -100,28 +108,28 @@ rbfcv_load_vessel() {
   buc_doc_param "vessel_dir" "Directory holding the vessel's configuration file"
   buc_doc_shown || return 0
 
-  local z_vessel_dir="${1:-}"
+  local -r z_vessel_dir="${1:-}"
   test -n "${z_vessel_dir}" || buc_die_now "rbfcv_load_vessel: vessel_dir required"
 
   buc_log_args 'Validate vessel directory exists'
   test -d "${z_vessel_dir}" || buc_die_now "Vessel directory not found: ${z_vessel_dir}"
 
   buc_log_args 'Check for rbrv.env file'
-  local z_vessel_env="${z_vessel_dir}/${RBCC_rbrv_file}"
+  local -r z_vessel_env="${z_vessel_dir}/${RBCC_rbrv_file}"
   test -f "${z_vessel_env}" || buc_die_now "Vessel configuration not found: ${z_vessel_env}"
 
   buc_log_args 'Source vessel configuration'
   source "${z_vessel_env}" || buc_die_now "Failed to source vessel config: ${z_vessel_env}"
 
   buc_log_args 'Validate vessel directory matches sigil'
-  local z_vessel_dir_clean="${z_vessel_dir%/}"  # Strip any trailing slash
-  local z_dir_name="${z_vessel_dir_clean##*/}"  # Extract directory name
+  local -r z_vessel_dir_clean="${z_vessel_dir%/}"  # Strip any trailing slash
+  local -r z_dir_name="${z_vessel_dir_clean##*/}"  # Extract directory name
   buc_log_args "  z_vessel_dir = ${z_vessel_dir}"
   buc_log_args "  z_dir_name   = ${z_dir_name}"
   test "${z_dir_name}" = "${RBRV_SIGIL}" || buc_die_now "Vessel sigil '${RBRV_SIGIL}' does not match directory name '${z_dir_name}'"
 
   buc_log_args 'Validate vessel path matches expected pattern'
-  local z_expected_vessel_dir="${RBRR_VESSEL_DIR}/${RBRV_SIGIL}"
+  local -r z_expected_vessel_dir="${RBRR_VESSEL_DIR}/${RBRV_SIGIL}"
   local z_vessel_realpath=""
   (
     cd "${z_vessel_dir}" || buc_die_now "Failed to enter vessel directory: ${z_vessel_dir}"

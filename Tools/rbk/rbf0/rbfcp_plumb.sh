@@ -364,10 +364,19 @@ zrbfcp_plumb_show_sections() {
   elif test -f "${z_bi}" && test "${z_vessel_mode}" = "rbnve_conjure"; then
     # ── Conjure vessel sections ───────────────────────────────────────
     # Batch extract build-info fields from build_info.json
-    local z_platform="" z_qemu="" z_cj_vessel=""
-    local z_cj_git_repo="" z_cj_git_branch="" z_cj_git_commit=""
-    local z_cj_build_id="" z_cj_recorded_ts="" z_cj_inscribe_ts="" z_cj_image_digest=""
-    local z_slsa_level="" z_slsa_invocation="" z_slsa_builder=""
+    local z_platform=""
+    local z_qemu=""
+    local z_cj_vessel=""
+    local z_cj_git_repo=""
+    local z_cj_git_branch=""
+    local z_cj_git_commit=""
+    local z_cj_build_id=""
+    local z_cj_recorded_ts=""
+    local z_cj_inscribe_ts=""
+    local z_cj_image_digest=""
+    local z_slsa_level=""
+    local z_slsa_invocation=""
+    local z_slsa_builder=""
     local -r z_cj_stderr="${ZRBFC0_PLUMB_PREFIX}_conjure_fields_stderr.txt"
     jq -r '
       (.platform // "unknown"),
@@ -481,7 +490,8 @@ zrbfcp_plumb_show_sections() {
       fi
     fi
     if test -f "${z_sbom}"; then
-      local z_distro_name="" z_distro_ver=""
+      local z_distro_name=""
+      local z_distro_ver=""
       local -r z_distro_stderr="${ZRBFC0_PLUMB_PREFIX}_distro_stderr.txt"
       jq -r '(.distro.name // empty), (.distro.version // empty)' "${z_sbom}" \
         > "${ZRBFC0_SCRATCH_FILE}" 2>"${z_distro_stderr}" \
@@ -532,7 +542,10 @@ zrbfcp_plumb_show_sections() {
     echo "  -- Build Output -------------------------------------------------" || buc_die_now
     echo "  The container image manifest produced by this buildx invocation." || buc_die_now
     echo "" || buc_die_now
-    local z_bk_digest="" z_bk_mediatype="" z_bk_ref="" z_bk_imgname=""
+    local z_bk_digest=""
+    local z_bk_mediatype=""
+    local z_bk_ref=""
+    local z_bk_imgname=""
     local -r z_bk_stderr="${ZRBFC0_PLUMB_PREFIX}_buildkit_stderr.txt"
     jq -r '
       (."containerimage.digest" // ""),
@@ -737,7 +750,9 @@ zrbfcp_plumb_show_sections() {
     echo "  Graft acknowledgment: no provenance chain — GRAFTED verdict" || buc_die_now
     echo "" || buc_die_now
     if test "${z_has_vouch}" = "true" && test -f "${z_vs}"; then
-      local z_gf_verdict="" z_gf_source="" z_gf_method=""
+      local z_gf_verdict=""
+      local z_gf_source=""
+      local z_gf_method=""
       local -r z_gf_stderr="${ZRBFC0_PLUMB_PREFIX}_graft_vouch_stderr.txt"
       jq -r '
         (.verification.verdict // "?"),
