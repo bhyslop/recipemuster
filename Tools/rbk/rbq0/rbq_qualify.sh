@@ -29,6 +29,10 @@ ZRBQ_SOURCED=1
 
 # The surface forms of the governed words this module speaks. The sourced file
 # carries its own inclusion guard, so a sibling sourcing it costs nothing.
+source "${BASH_SOURCE[0]%/*}/../../buk/bub0/bubg_breviary.sh" || buc_die_now "Failed to source bubg_breviary.sh"
+
+# The surface forms of the governed words this module speaks. The sourced file
+# carries its own inclusion guard, so a sibling sourcing it costs nothing.
 source "${BASH_SOURCE[0]%/*}/../rbc0/rbcg_breviary.sh" || buc_die_now "Failed to source rbcg_breviary.sh"
 
 ######################################################################
@@ -121,14 +125,14 @@ rbq_colophons() {
     }
   done
 
-  buc_log_args "Checked ${z_checked} RBW tabtargets"
+  buc_log_args "Checked ${z_checked} RBW ${BUBG_TABTARGET_PLURAL}"
 
   if (( ${#z_fail_files[@]} )); then
     local z_j=0
     for z_j in "${!z_fail_files[@]}"; do
       buc_warn "${z_fail_files[${z_j}]}: ${z_fail_reasons[${z_j}]}"
     done
-    buc_die_now "Colophon qualification failed: ${#z_fail_files[@]} of ${z_checked} tabtargets"
+    buc_die_now "Colophon qualification failed: ${#z_fail_files[@]} of ${z_checked} ${BUBG_TABTARGET_PLURAL}"
   fi
 
   buc_log_args "All ${z_checked} RBW colophons registered"
@@ -143,11 +147,11 @@ rbq_colophons() {
 rbq_completeness() {
   zrbq_sentinel
 
-  buc_step "Qualifying colophon completeness (every enrolled colophon has a tabtarget)"
+  buc_step "Qualifying colophon completeness (every enrolled colophon has a ${BUBG_TABTARGET_BASE})"
 
   buz_healthcheck
 
-  buc_log_args "All enrolled colophons have tabtargets"
+  buc_log_args "All enrolled colophons have ${BUBG_TABTARGET_PLURAL}"
 }
 
 rbq_context() {
