@@ -32,7 +32,7 @@ zrbof_furnish() {
 
   local -r z_command="${1:-}"
 
-  local z_rbk_kit_dir="${BASH_SOURCE[0]%/*/*}"
+  local -r z_rbk_kit_dir="${BASH_SOURCE[0]%/*/*}"
 
   # Light core — sufficient for instate (a pure rbrr.env single-field rewrite)
   # and the foedus-resolution shared by both verbs.
