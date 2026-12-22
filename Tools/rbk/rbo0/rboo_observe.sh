@@ -29,6 +29,10 @@ set -euo pipefail
 test -z "${ZRBOO_SOURCED:-}" || buc_die_now "Module rboo multiply sourced - check sourcing hierarchy"
 ZRBOO_SOURCED=1
 
+# The surface forms of the governed words this module speaks. The sourced file
+# carries its own inclusion guard, so a sibling sourcing it costs nothing.
+source "${BASH_SOURCE[0]%/*}/../rbc0/rbcg_breviary.sh" || buc_die_now "Failed to source rbcg_breviary.sh"
+
 ######################################################################
 # Kindle and Sentinel
 
@@ -74,8 +78,8 @@ zrboo_sentinel() {
 zrboo_prefix() {
   zrboo_sentinel
 
-  local z_color="${1:-}"
-  local z_label="${2:-}"
+  local -r z_color="${1:-}"
+  local -r z_label="${2:-}"
   local z_line=""
   while IFS= read -r z_line || test -n "${z_line}"; do
     echo "${z_color}${ZRBOO_BOLD}[${z_label}]${ZRBOO_RESET} ${z_line}" \
@@ -98,20 +102,25 @@ zrboo_prefix() {
 rboo_observe() {
   zrboo_sentinel
 
-  local z_duration="${1:-}"
-  local z_filter="${2:-}"
+  buc_doc_brief "Capture network traffic on every leg of a running Crucible, for a bounded window or until stopped"
+  buc_doc_oparm "duration" "bounded capture window for scripted use (e.g. 10, 30s, 1m); omit for interactive run-until-Ctrl+C"
+  buc_doc_oparm "filter"   "tcpdump filter expression scoping every leg (e.g. 'host 10.242.0.2')"
+  buc_doc_shown || return 0
+
+  local -r z_duration="${1:-}"
+  local -r z_filter="${2:-}"
 
   buc_step "Starting network observation: ${RBRN_MONIKER}"
 
   # Discover sentry interface roles by IP inside the container — Docker does
   # not guarantee eth0/eth1 ordering (on the WSL native-docker host the two are
   # reversed), so resolve by role the way rbjs_sentry.sh does, never by name.
-  local z_enclave_file="${ZRBOO_SCRY_PREFIX}enclave_addr.txt"
-  local z_enclave_stderr="${ZRBOO_SCRY_PREFIX}enclave_stderr.txt"
+  local -r z_enclave_file="${ZRBOO_SCRY_PREFIX}enclave_addr.txt"
+  local -r z_enclave_stderr="${ZRBOO_SCRY_PREFIX}enclave_stderr.txt"
   "${ZRBOB_RUNTIME}" exec "${ZRBOB_SENTRY}" \
     ip -o addr show to "${RBRN_ENCLAVE_SENTRY_IP}" \
     > "${z_enclave_file}" 2>"${z_enclave_stderr}" \
-    || buc_die_now "scry: cannot query Sentry interfaces (is the Crucible charged?) — see ${z_enclave_stderr}"
+    || buc_die_now "${RBCG_SCRY_BASE}: cannot query ${RBCG_SENTRY_BASE_LETTRINE} interfaces (is the Crucible ${RBCG_CHARGE_PAST}?) — see ${z_enclave_stderr}"
 
   # ip -o emits "<idx>: <ifname> ..."; the first line's second field is the leg.
   local z_if_idx=""
@@ -119,16 +128,16 @@ rboo_observe() {
   local z_sentry_enclave_if=""
   read -r z_if_idx z_sentry_enclave_if z_if_rest < "${z_enclave_file}" \
     || test -n "${z_sentry_enclave_if}" \
-    || buc_die_now "Failed to read the Sentry interface listing: ${z_enclave_file}"
+    || buc_die_now "Failed to read the ${RBCG_SENTRY_BASE_LETTRINE} interface listing: ${z_enclave_file}"
   test -n "${z_sentry_enclave_if}" \
-    || buc_die_now "scry: no Sentry interface holds enclave IP ${RBRN_ENCLAVE_SENTRY_IP} (is the Crucible charged?)"
+    || buc_die_now "${RBCG_SCRY_BASE}: no ${RBCG_SENTRY_BASE_LETTRINE} interface holds ${RBCG_ENCLAVE_BASE} IP ${RBRN_ENCLAVE_SENTRY_IP} (is the Crucible ${RBCG_CHARGE_PAST}?)"
 
-  local z_uplink_file="${ZRBOO_SCRY_PREFIX}uplink_addr.txt"
-  local z_uplink_stderr="${ZRBOO_SCRY_PREFIX}uplink_stderr.txt"
+  local -r z_uplink_file="${ZRBOO_SCRY_PREFIX}uplink_addr.txt"
+  local -r z_uplink_stderr="${ZRBOO_SCRY_PREFIX}uplink_stderr.txt"
   "${ZRBOB_RUNTIME}" exec "${ZRBOB_SENTRY}" \
     ip -o -4 addr show scope global \
     > "${z_uplink_file}" 2>"${z_uplink_stderr}" \
-    || buc_die_now "scry: cannot query Sentry uplink interfaces — see ${z_uplink_stderr}"
+    || buc_die_now "${RBCG_SCRY_BASE}: cannot query ${RBCG_SENTRY_BASE_LETTRINE} ${RBCG_UPLINK_BASE} interfaces — see ${z_uplink_stderr}"
 
   # First global interface whose name differs from the enclave leg is the uplink.
   local z_ifname=""
@@ -141,11 +150,11 @@ rboo_observe() {
     fi
   done < "${z_uplink_file}"
   test -n "${z_sentry_uplink_if}" \
-    || buc_die_now "scry: no Sentry uplink interface found (enclave=${z_sentry_enclave_if})"
+    || buc_die_now "${RBCG_SCRY_BASE}: no ${RBCG_SENTRY_BASE_LETTRINE} ${RBCG_UPLINK_BASE} interface found (${RBCG_ENCLAVE_BASE}=${z_sentry_enclave_if})"
 
   buc_info "Network topology:"
-  buc_info "  SENTRY:          enclave=${z_sentry_enclave_if} uplink=${z_sentry_uplink_if}"
-  buc_info "  PENTACLE/BOTTLE: shared namespace on enclave (eth0)"
+  buc_info "  ${RBCG_SENTRY_BASE_VERSAL}:          ${RBCG_ENCLAVE_BASE}=${z_sentry_enclave_if} ${RBCG_UPLINK_BASE}=${z_sentry_uplink_if}"
+  buc_info "  PENTACLE/${RBCG_BOTTLE_BASE_VERSAL}: shared namespace on ${RBCG_ENCLAVE_BASE} (eth0)"
   test -z "${z_duration}" || buc_info "  Bounded capture: ${z_duration}"
   test -z "${z_filter}"   || buc_info "  Filter:          ${z_filter}"
 
@@ -164,36 +173,36 @@ rboo_observe() {
   fi
 
   # Pentacle/bottle leg — shared namespace with the bottle, enclave-only.
-  buc_info "Starting Pentacle/Bottle capture (eth0)"
+  buc_info "Starting Pentacle/${RBCG_BOTTLE_BASE_LETTRINE} capture (eth0)"
   "${ZRBOB_RUNTIME}" exec "${ZRBOB_PENTACLE}" ${z_timeout[@]+"${z_timeout[@]}"} \
     tcpdump "${ZRBOO_TCPDUMP_OPTS[@]}" -i eth0 ${z_filter_args[@]+"${z_filter_args[@]}"} \
-    2>&1 | zrboo_prefix "${ZRBOO_YELLOW}" "PENTACLE/BOTTLE" &
+    2>&1 | zrboo_prefix "${ZRBOO_YELLOW}" "PENTACLE/${RBCG_BOTTLE_BASE_VERSAL}" &
 
   # Both sentry legs — enclave and uplink — so the full enclave<->uplink path
   # is visible in one run (previously enclave-only).
-  buc_info "Starting Sentry enclave capture (${z_sentry_enclave_if})"
+  buc_info "Starting ${RBCG_SENTRY_BASE_LETTRINE} ${RBCG_ENCLAVE_BASE} capture (${z_sentry_enclave_if})"
   "${ZRBOB_RUNTIME}" exec "${ZRBOB_SENTRY}" ${z_timeout[@]+"${z_timeout[@]}"} \
     tcpdump "${ZRBOO_TCPDUMP_OPTS[@]}" -i "${z_sentry_enclave_if}" ${z_filter_args[@]+"${z_filter_args[@]}"} \
-    2>&1 | zrboo_prefix "${ZRBOO_WHITE}" "SENTRY/ENCLAVE" &
+    2>&1 | zrboo_prefix "${ZRBOO_WHITE}" "${RBCG_SENTRY_BASE_VERSAL}/${RBCG_ENCLAVE_BASE_VERSAL}" &
 
-  buc_info "Starting Sentry uplink capture (${z_sentry_uplink_if})"
+  buc_info "Starting ${RBCG_SENTRY_BASE_LETTRINE} ${RBCG_UPLINK_BASE} capture (${z_sentry_uplink_if})"
   "${ZRBOB_RUNTIME}" exec "${ZRBOB_SENTRY}" ${z_timeout[@]+"${z_timeout[@]}"} \
     tcpdump "${ZRBOO_TCPDUMP_OPTS[@]}" -i "${z_sentry_uplink_if}" ${z_filter_args[@]+"${z_filter_args[@]}"} \
-    2>&1 | zrboo_prefix "${ZRBOO_CYAN}" "SENTRY/UPLINK" &
+    2>&1 | zrboo_prefix "${ZRBOO_CYAN}" "${RBCG_SENTRY_BASE_VERSAL}/${RBCG_UPLINK_BASE_VERSAL}" &
 
   # Bridge capture: only for podman (requires podman machine ssh). Built as a
   # single ssh command string, so timeout/opts/filter are spliced in textually.
   if test "${RBRN_RUNTIME}" = "podman"; then
-    local z_bridge_if_file="${ZRBOO_SCRY_PREFIX}bridge_if.txt"
-    local z_bridge_if_stderr="${ZRBOO_SCRY_PREFIX}bridge_if_stderr.txt"
+    local -r z_bridge_if_file="${ZRBOO_SCRY_PREFIX}bridge_if.txt"
+    local -r z_bridge_if_stderr="${ZRBOO_SCRY_PREFIX}bridge_if_stderr.txt"
     "${ZRBOB_RUNTIME}" network inspect "${ZRBOB_NETWORK}" --format '{{.NetworkInterface}}' \
       > "${z_bridge_if_file}" 2>"${z_bridge_if_stderr}" \
-      || buc_die_now "scry: cannot inspect network ${ZRBOB_NETWORK} — see ${z_bridge_if_stderr}"
+      || buc_die_now "${RBCG_SCRY_BASE}: cannot inspect network ${ZRBOB_NETWORK} — see ${z_bridge_if_stderr}"
     read -r z_rboo_bridge_interface < "${z_bridge_if_file}" \
       || test -n "${z_rboo_bridge_interface}" \
       || buc_die_now "Failed to read the bridge interface: ${z_bridge_if_file}"
     test -n "${z_rboo_bridge_interface}" \
-      || buc_die_now "scry: network ${ZRBOB_NETWORK} reports no bridge interface"
+      || buc_die_now "${RBCG_SCRY_BASE}: network ${ZRBOB_NETWORK} reports no bridge interface"
     buc_info "Starting bridge capture (${z_rboo_bridge_interface}) via podman machine ssh"
     local z_bridge_cmd="sudo -n"
     test -z "${z_duration}" || z_bridge_cmd="${z_bridge_cmd} timeout ${z_duration}"
