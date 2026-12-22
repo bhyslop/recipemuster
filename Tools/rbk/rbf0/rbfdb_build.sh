@@ -104,7 +104,7 @@ zrbfdb_quota_preflight() {
 
   if test "${z_max_concurrent}" -lt "${RBRR_GCB_MIN_CONCURRENT_BUILDS}"; then
     buc_warn "Build quota insufficient: ${z_limit} vCPU quota / ${z_vcpus} vCPUs per build = ${z_max_concurrent} concurrent (need ${RBRR_GCB_MIN_CONCURRENT_BUILDS})"
-    buc_warn "Fresh depots start with a low quota. After some build activity, the Edit Quotas option becomes available."
+    buc_warn "Fresh ${RBCG_DEPOT_PLURAL} start with a low quota. After some build activity, the Edit Quotas option becomes available."
     buc_tabtarget "${RBZ_QUOTA_BUILD}"
   else
     buc_info "Quota OK: ${z_limit} vCPU / ${z_vcpus} per build = ${z_max_concurrent} concurrent (need ${RBRR_GCB_MIN_CONCURRENT_BUILDS})"
@@ -124,13 +124,13 @@ zrbfdb_stitch_build_json() {
   buc_log_args "Stitching builds.create JSON to ${z_output_path}"
 
   # Preconditions: vessel loaded and git state captured
-  test -s "${ZRBFC0_VESSEL_SIGIL_FILE}" || buc_die_now "Vessel not loaded — call rbfcv_load_vessel first"
+  test -s "${ZRBFC0_VESSEL_SIGIL_FILE}" || buc_die_now "${RBCG_VESSEL_BASE_LETTRINE} not loaded — call rbfcv_load_vessel first"
   test -s "${ZRBFC0_GIT_INFO_FILE}"     || buc_die_now "Git info not captured — ensure git metadata is captured before stitch"
 
   buc_log_args 'Read vessel state for substitutions'
   local z_sigil
   z_sigil=$(<"${ZRBFC0_VESSEL_SIGIL_FILE}") || buc_die_now "Failed to read: ${ZRBFC0_VESSEL_SIGIL_FILE}"
-  test -n "${z_sigil}" || buc_die_now "Empty vessel sigil"
+  test -n "${z_sigil}" || buc_die_now "Empty ${RBCG_VESSEL_BASE} sigil"
   local -r z_dockerfile_name="${RBRV_CONJURE_DOCKERFILE##*/}"
   local -r z_platforms="${RBRV_CONJURE_PLATFORMS// /,}"
 
@@ -196,7 +196,7 @@ zrbfdb_stitch_build_json() {
     test "${z_remaining_count}" != "${z_p_count}" || break
     z_remaining_count="${z_remaining_count#*,}"
   done
-  buc_log_args "Vessel platforms: ${z_platform_count} (${z_platforms})"
+  buc_log_args "${RBCG_VESSEL_BASE_LETTRINE} platforms: ${z_platform_count} (${z_platforms})"
 
   buc_log_args 'Extract git state for substitutions'
   local -r z_stitch_git_commit_file="${ZRBFD0_STITCH_PREFIX}git_commit.txt"
