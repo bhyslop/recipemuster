@@ -286,8 +286,7 @@ fn rbvtex_two_builds_that_differ_refuse_naming_each_path() {
     }
 
     let (fourth, one) = zrbvtex_build("one-path", zrbvtex_disarm);
-    let refusal =
-        zrbvcex_one_tree_verdict(&by_parcel, &one).expect_err("a mode alone must refuse");
+    let refusal = zrbvcex_one_tree_verdict(&by_parcel, &one).expect_err("a mode alone must refuse");
     assert!(refusal.contains("1 path(s) differ"), "{}", refusal);
     assert!(!refusal.contains("content.txt"), "{}", refusal);
 
