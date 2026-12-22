@@ -51,6 +51,8 @@ mod rbvtes_seat;
 #[cfg(test)]
 mod rbvtee_epopteia;
 #[cfg(test)]
+mod rbvtex_expede;
+#[cfg(test)]
 mod rbvtce_essai;
 #[cfg(test)]
 mod rbvtcd_docimasy;

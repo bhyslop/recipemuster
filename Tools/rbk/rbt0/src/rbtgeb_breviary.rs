@@ -147,6 +147,33 @@ pub const RBTGEB_ENCLAVE_POSSESSIVE_VERSAL: &str = rbtgeb_enclave_possessive_ver
 macro_rules! rbtgeb_enclave_possessive_lettrine { () => { "Enclave's" }; }
 pub(crate) use rbtgeb_enclave_possessive_lettrine;
 pub const RBTGEB_ENCLAVE_POSSESSIVE_LETTRINE: &str = rbtgeb_enclave_possessive_lettrine!();
+macro_rules! rbtgeb_nameplate_base { () => { "nameplate" }; }
+pub(crate) use rbtgeb_nameplate_base;
+pub const RBTGEB_NAMEPLATE_BASE: &str = rbtgeb_nameplate_base!();
+macro_rules! rbtgeb_nameplate_base_versal { () => { "NAMEPLATE" }; }
+pub(crate) use rbtgeb_nameplate_base_versal;
+pub const RBTGEB_NAMEPLATE_BASE_VERSAL: &str = rbtgeb_nameplate_base_versal!();
+macro_rules! rbtgeb_nameplate_base_lettrine { () => { "Nameplate" }; }
+pub(crate) use rbtgeb_nameplate_base_lettrine;
+pub const RBTGEB_NAMEPLATE_BASE_LETTRINE: &str = rbtgeb_nameplate_base_lettrine!();
+macro_rules! rbtgeb_nameplate_plural { () => { "nameplates" }; }
+pub(crate) use rbtgeb_nameplate_plural;
+pub const RBTGEB_NAMEPLATE_PLURAL: &str = rbtgeb_nameplate_plural!();
+macro_rules! rbtgeb_nameplate_plural_versal { () => { "NAMEPLATES" }; }
+pub(crate) use rbtgeb_nameplate_plural_versal;
+pub const RBTGEB_NAMEPLATE_PLURAL_VERSAL: &str = rbtgeb_nameplate_plural_versal!();
+macro_rules! rbtgeb_nameplate_plural_lettrine { () => { "Nameplates" }; }
+pub(crate) use rbtgeb_nameplate_plural_lettrine;
+pub const RBTGEB_NAMEPLATE_PLURAL_LETTRINE: &str = rbtgeb_nameplate_plural_lettrine!();
+macro_rules! rbtgeb_nameplate_possessive { () => { "nameplate's" }; }
+pub(crate) use rbtgeb_nameplate_possessive;
+pub const RBTGEB_NAMEPLATE_POSSESSIVE: &str = rbtgeb_nameplate_possessive!();
+macro_rules! rbtgeb_nameplate_possessive_versal { () => { "NAMEPLATE'S" }; }
+pub(crate) use rbtgeb_nameplate_possessive_versal;
+pub const RBTGEB_NAMEPLATE_POSSESSIVE_VERSAL: &str = rbtgeb_nameplate_possessive_versal!();
+macro_rules! rbtgeb_nameplate_possessive_lettrine { () => { "Nameplate's" }; }
+pub(crate) use rbtgeb_nameplate_possessive_lettrine;
+pub const RBTGEB_NAMEPLATE_POSSESSIVE_LETTRINE: &str = rbtgeb_nameplate_possessive_lettrine!();
 macro_rules! rbtgeb_sentry_base { () => { "sentry" }; }
 pub(crate) use rbtgeb_sentry_base;
 pub const RBTGEB_SENTRY_BASE: &str = rbtgeb_sentry_base!();
@@ -642,6 +669,33 @@ pub const RBTGEB_AVOW_NOMINALIZATION_VERSAL: &str = rbtgeb_avow_nominalization_v
 macro_rules! rbtgeb_avow_nominalization_lettrine { () => { "Avowal" }; }
 pub(crate) use rbtgeb_avow_nominalization_lettrine;
 pub const RBTGEB_AVOW_NOMINALIZATION_LETTRINE: &str = rbtgeb_avow_nominalization_lettrine!();
+macro_rules! rbtgeb_citizen_base { () => { "citizen" }; }
+pub(crate) use rbtgeb_citizen_base;
+pub const RBTGEB_CITIZEN_BASE: &str = rbtgeb_citizen_base!();
+macro_rules! rbtgeb_citizen_base_versal { () => { "CITIZEN" }; }
+pub(crate) use rbtgeb_citizen_base_versal;
+pub const RBTGEB_CITIZEN_BASE_VERSAL: &str = rbtgeb_citizen_base_versal!();
+macro_rules! rbtgeb_citizen_base_lettrine { () => { "Citizen" }; }
+pub(crate) use rbtgeb_citizen_base_lettrine;
+pub const RBTGEB_CITIZEN_BASE_LETTRINE: &str = rbtgeb_citizen_base_lettrine!();
+macro_rules! rbtgeb_citizen_plural { () => { "citizens" }; }
+pub(crate) use rbtgeb_citizen_plural;
+pub const RBTGEB_CITIZEN_PLURAL: &str = rbtgeb_citizen_plural!();
+macro_rules! rbtgeb_citizen_plural_versal { () => { "CITIZENS" }; }
+pub(crate) use rbtgeb_citizen_plural_versal;
+pub const RBTGEB_CITIZEN_PLURAL_VERSAL: &str = rbtgeb_citizen_plural_versal!();
+macro_rules! rbtgeb_citizen_plural_lettrine { () => { "Citizens" }; }
+pub(crate) use rbtgeb_citizen_plural_lettrine;
+pub const RBTGEB_CITIZEN_PLURAL_LETTRINE: &str = rbtgeb_citizen_plural_lettrine!();
+macro_rules! rbtgeb_citizen_possessive { () => { "citizen's" }; }
+pub(crate) use rbtgeb_citizen_possessive;
+pub const RBTGEB_CITIZEN_POSSESSIVE: &str = rbtgeb_citizen_possessive!();
+macro_rules! rbtgeb_citizen_possessive_versal { () => { "CITIZEN'S" }; }
+pub(crate) use rbtgeb_citizen_possessive_versal;
+pub const RBTGEB_CITIZEN_POSSESSIVE_VERSAL: &str = rbtgeb_citizen_possessive_versal!();
+macro_rules! rbtgeb_citizen_possessive_lettrine { () => { "Citizen's" }; }
+pub(crate) use rbtgeb_citizen_possessive_lettrine;
+pub const RBTGEB_CITIZEN_POSSESSIVE_LETTRINE: &str = rbtgeb_citizen_possessive_lettrine!();
 macro_rules! rbtgeb_don_base { () => { "don" }; }
 pub(crate) use rbtgeb_don_base;
 pub const RBTGEB_DON_BASE: &str = rbtgeb_don_base!();
@@ -777,6 +831,60 @@ pub const RBTGEB_EXPUNGE_NOMINALIZATION_VERSAL: &str = rbtgeb_expunge_nominaliza
 macro_rules! rbtgeb_expunge_nominalization_lettrine { () => { "Expungement" }; }
 pub(crate) use rbtgeb_expunge_nominalization_lettrine;
 pub const RBTGEB_EXPUNGE_NOMINALIZATION_LETTRINE: &str = rbtgeb_expunge_nominalization_lettrine!();
+macro_rules! rbtgeb_foedus_base { () => { "foedus" }; }
+pub(crate) use rbtgeb_foedus_base;
+pub const RBTGEB_FOEDUS_BASE: &str = rbtgeb_foedus_base!();
+macro_rules! rbtgeb_foedus_base_versal { () => { "FOEDUS" }; }
+pub(crate) use rbtgeb_foedus_base_versal;
+pub const RBTGEB_FOEDUS_BASE_VERSAL: &str = rbtgeb_foedus_base_versal!();
+macro_rules! rbtgeb_foedus_base_lettrine { () => { "Foedus" }; }
+pub(crate) use rbtgeb_foedus_base_lettrine;
+pub const RBTGEB_FOEDUS_BASE_LETTRINE: &str = rbtgeb_foedus_base_lettrine!();
+macro_rules! rbtgeb_foedus_plural { () => { "foedera" }; }
+pub(crate) use rbtgeb_foedus_plural;
+pub const RBTGEB_FOEDUS_PLURAL: &str = rbtgeb_foedus_plural!();
+macro_rules! rbtgeb_foedus_plural_versal { () => { "FOEDERA" }; }
+pub(crate) use rbtgeb_foedus_plural_versal;
+pub const RBTGEB_FOEDUS_PLURAL_VERSAL: &str = rbtgeb_foedus_plural_versal!();
+macro_rules! rbtgeb_foedus_plural_lettrine { () => { "Foedera" }; }
+pub(crate) use rbtgeb_foedus_plural_lettrine;
+pub const RBTGEB_FOEDUS_PLURAL_LETTRINE: &str = rbtgeb_foedus_plural_lettrine!();
+macro_rules! rbtgeb_foedus_possessive { () => { "foedus's" }; }
+pub(crate) use rbtgeb_foedus_possessive;
+pub const RBTGEB_FOEDUS_POSSESSIVE: &str = rbtgeb_foedus_possessive!();
+macro_rules! rbtgeb_foedus_possessive_versal { () => { "FOEDUS'S" }; }
+pub(crate) use rbtgeb_foedus_possessive_versal;
+pub const RBTGEB_FOEDUS_POSSESSIVE_VERSAL: &str = rbtgeb_foedus_possessive_versal!();
+macro_rules! rbtgeb_foedus_possessive_lettrine { () => { "Foedus's" }; }
+pub(crate) use rbtgeb_foedus_possessive_lettrine;
+pub const RBTGEB_FOEDUS_POSSESSIVE_LETTRINE: &str = rbtgeb_foedus_possessive_lettrine!();
+macro_rules! rbtgeb_mantle_base { () => { "mantle" }; }
+pub(crate) use rbtgeb_mantle_base;
+pub const RBTGEB_MANTLE_BASE: &str = rbtgeb_mantle_base!();
+macro_rules! rbtgeb_mantle_base_versal { () => { "MANTLE" }; }
+pub(crate) use rbtgeb_mantle_base_versal;
+pub const RBTGEB_MANTLE_BASE_VERSAL: &str = rbtgeb_mantle_base_versal!();
+macro_rules! rbtgeb_mantle_base_lettrine { () => { "Mantle" }; }
+pub(crate) use rbtgeb_mantle_base_lettrine;
+pub const RBTGEB_MANTLE_BASE_LETTRINE: &str = rbtgeb_mantle_base_lettrine!();
+macro_rules! rbtgeb_mantle_plural { () => { "mantles" }; }
+pub(crate) use rbtgeb_mantle_plural;
+pub const RBTGEB_MANTLE_PLURAL: &str = rbtgeb_mantle_plural!();
+macro_rules! rbtgeb_mantle_plural_versal { () => { "MANTLES" }; }
+pub(crate) use rbtgeb_mantle_plural_versal;
+pub const RBTGEB_MANTLE_PLURAL_VERSAL: &str = rbtgeb_mantle_plural_versal!();
+macro_rules! rbtgeb_mantle_plural_lettrine { () => { "Mantles" }; }
+pub(crate) use rbtgeb_mantle_plural_lettrine;
+pub const RBTGEB_MANTLE_PLURAL_LETTRINE: &str = rbtgeb_mantle_plural_lettrine!();
+macro_rules! rbtgeb_mantle_possessive { () => { "mantle's" }; }
+pub(crate) use rbtgeb_mantle_possessive;
+pub const RBTGEB_MANTLE_POSSESSIVE: &str = rbtgeb_mantle_possessive!();
+macro_rules! rbtgeb_mantle_possessive_versal { () => { "MANTLE'S" }; }
+pub(crate) use rbtgeb_mantle_possessive_versal;
+pub const RBTGEB_MANTLE_POSSESSIVE_VERSAL: &str = rbtgeb_mantle_possessive_versal!();
+macro_rules! rbtgeb_mantle_possessive_lettrine { () => { "Mantle's" }; }
+pub(crate) use rbtgeb_mantle_possessive_lettrine;
+pub const RBTGEB_MANTLE_POSSESSIVE_LETTRINE: &str = rbtgeb_mantle_possessive_lettrine!();
 macro_rules! rbtgeb_peruse_base { () => { "peruse" }; }
 pub(crate) use rbtgeb_peruse_base;
 pub const RBTGEB_PERUSE_BASE: &str = rbtgeb_peruse_base!();
@@ -849,6 +957,249 @@ pub const RBTGEB_SEDERUNT_POSSESSIVE_VERSAL: &str = rbtgeb_sederunt_possessive_v
 macro_rules! rbtgeb_sederunt_possessive_lettrine { () => { "Sederunt's" }; }
 pub(crate) use rbtgeb_sederunt_possessive_lettrine;
 pub const RBTGEB_SEDERUNT_POSSESSIVE_LETTRINE: &str = rbtgeb_sederunt_possessive_lettrine!();
+macro_rules! rbtgeb_terrier_base { () => { "terrier" }; }
+pub(crate) use rbtgeb_terrier_base;
+pub const RBTGEB_TERRIER_BASE: &str = rbtgeb_terrier_base!();
+macro_rules! rbtgeb_terrier_base_versal { () => { "TERRIER" }; }
+pub(crate) use rbtgeb_terrier_base_versal;
+pub const RBTGEB_TERRIER_BASE_VERSAL: &str = rbtgeb_terrier_base_versal!();
+macro_rules! rbtgeb_terrier_base_lettrine { () => { "Terrier" }; }
+pub(crate) use rbtgeb_terrier_base_lettrine;
+pub const RBTGEB_TERRIER_BASE_LETTRINE: &str = rbtgeb_terrier_base_lettrine!();
+macro_rules! rbtgeb_terrier_plural { () => { "terriers" }; }
+pub(crate) use rbtgeb_terrier_plural;
+pub const RBTGEB_TERRIER_PLURAL: &str = rbtgeb_terrier_plural!();
+macro_rules! rbtgeb_terrier_plural_versal { () => { "TERRIERS" }; }
+pub(crate) use rbtgeb_terrier_plural_versal;
+pub const RBTGEB_TERRIER_PLURAL_VERSAL: &str = rbtgeb_terrier_plural_versal!();
+macro_rules! rbtgeb_terrier_plural_lettrine { () => { "Terriers" }; }
+pub(crate) use rbtgeb_terrier_plural_lettrine;
+pub const RBTGEB_TERRIER_PLURAL_LETTRINE: &str = rbtgeb_terrier_plural_lettrine!();
+macro_rules! rbtgeb_terrier_possessive { () => { "terrier's" }; }
+pub(crate) use rbtgeb_terrier_possessive;
+pub const RBTGEB_TERRIER_POSSESSIVE: &str = rbtgeb_terrier_possessive!();
+macro_rules! rbtgeb_terrier_possessive_versal { () => { "TERRIER'S" }; }
+pub(crate) use rbtgeb_terrier_possessive_versal;
+pub const RBTGEB_TERRIER_POSSESSIVE_VERSAL: &str = rbtgeb_terrier_possessive_versal!();
+macro_rules! rbtgeb_terrier_possessive_lettrine { () => { "Terrier's" }; }
+pub(crate) use rbtgeb_terrier_possessive_lettrine;
+pub const RBTGEB_TERRIER_POSSESSIVE_LETTRINE: &str = rbtgeb_terrier_possessive_lettrine!();
+macro_rules! rbtgeb_director_base { () => { "director" }; }
+pub(crate) use rbtgeb_director_base;
+pub const RBTGEB_DIRECTOR_BASE: &str = rbtgeb_director_base!();
+macro_rules! rbtgeb_director_base_versal { () => { "DIRECTOR" }; }
+pub(crate) use rbtgeb_director_base_versal;
+pub const RBTGEB_DIRECTOR_BASE_VERSAL: &str = rbtgeb_director_base_versal!();
+macro_rules! rbtgeb_director_base_lettrine { () => { "Director" }; }
+pub(crate) use rbtgeb_director_base_lettrine;
+pub const RBTGEB_DIRECTOR_BASE_LETTRINE: &str = rbtgeb_director_base_lettrine!();
+macro_rules! rbtgeb_director_plural { () => { "directors" }; }
+pub(crate) use rbtgeb_director_plural;
+pub const RBTGEB_DIRECTOR_PLURAL: &str = rbtgeb_director_plural!();
+macro_rules! rbtgeb_director_plural_versal { () => { "DIRECTORS" }; }
+pub(crate) use rbtgeb_director_plural_versal;
+pub const RBTGEB_DIRECTOR_PLURAL_VERSAL: &str = rbtgeb_director_plural_versal!();
+macro_rules! rbtgeb_director_plural_lettrine { () => { "Directors" }; }
+pub(crate) use rbtgeb_director_plural_lettrine;
+pub const RBTGEB_DIRECTOR_PLURAL_LETTRINE: &str = rbtgeb_director_plural_lettrine!();
+macro_rules! rbtgeb_director_possessive { () => { "director's" }; }
+pub(crate) use rbtgeb_director_possessive;
+pub const RBTGEB_DIRECTOR_POSSESSIVE: &str = rbtgeb_director_possessive!();
+macro_rules! rbtgeb_director_possessive_versal { () => { "DIRECTOR'S" }; }
+pub(crate) use rbtgeb_director_possessive_versal;
+pub const RBTGEB_DIRECTOR_POSSESSIVE_VERSAL: &str = rbtgeb_director_possessive_versal!();
+macro_rules! rbtgeb_director_possessive_lettrine { () => { "Director's" }; }
+pub(crate) use rbtgeb_director_possessive_lettrine;
+pub const RBTGEB_DIRECTOR_POSSESSIVE_LETTRINE: &str = rbtgeb_director_possessive_lettrine!();
+macro_rules! rbtgeb_governor_base { () => { "governor" }; }
+pub(crate) use rbtgeb_governor_base;
+pub const RBTGEB_GOVERNOR_BASE: &str = rbtgeb_governor_base!();
+macro_rules! rbtgeb_governor_base_versal { () => { "GOVERNOR" }; }
+pub(crate) use rbtgeb_governor_base_versal;
+pub const RBTGEB_GOVERNOR_BASE_VERSAL: &str = rbtgeb_governor_base_versal!();
+macro_rules! rbtgeb_governor_base_lettrine { () => { "Governor" }; }
+pub(crate) use rbtgeb_governor_base_lettrine;
+pub const RBTGEB_GOVERNOR_BASE_LETTRINE: &str = rbtgeb_governor_base_lettrine!();
+macro_rules! rbtgeb_governor_plural { () => { "governors" }; }
+pub(crate) use rbtgeb_governor_plural;
+pub const RBTGEB_GOVERNOR_PLURAL: &str = rbtgeb_governor_plural!();
+macro_rules! rbtgeb_governor_plural_versal { () => { "GOVERNORS" }; }
+pub(crate) use rbtgeb_governor_plural_versal;
+pub const RBTGEB_GOVERNOR_PLURAL_VERSAL: &str = rbtgeb_governor_plural_versal!();
+macro_rules! rbtgeb_governor_plural_lettrine { () => { "Governors" }; }
+pub(crate) use rbtgeb_governor_plural_lettrine;
+pub const RBTGEB_GOVERNOR_PLURAL_LETTRINE: &str = rbtgeb_governor_plural_lettrine!();
+macro_rules! rbtgeb_governor_possessive { () => { "governor's" }; }
+pub(crate) use rbtgeb_governor_possessive;
+pub const RBTGEB_GOVERNOR_POSSESSIVE: &str = rbtgeb_governor_possessive!();
+macro_rules! rbtgeb_governor_possessive_versal { () => { "GOVERNOR'S" }; }
+pub(crate) use rbtgeb_governor_possessive_versal;
+pub const RBTGEB_GOVERNOR_POSSESSIVE_VERSAL: &str = rbtgeb_governor_possessive_versal!();
+macro_rules! rbtgeb_governor_possessive_lettrine { () => { "Governor's" }; }
+pub(crate) use rbtgeb_governor_possessive_lettrine;
+pub const RBTGEB_GOVERNOR_POSSESSIVE_LETTRINE: &str = rbtgeb_governor_possessive_lettrine!();
+macro_rules! rbtgeb_payor_base { () => { "payor" }; }
+pub(crate) use rbtgeb_payor_base;
+pub const RBTGEB_PAYOR_BASE: &str = rbtgeb_payor_base!();
+macro_rules! rbtgeb_payor_base_versal { () => { "PAYOR" }; }
+pub(crate) use rbtgeb_payor_base_versal;
+pub const RBTGEB_PAYOR_BASE_VERSAL: &str = rbtgeb_payor_base_versal!();
+macro_rules! rbtgeb_payor_base_lettrine { () => { "Payor" }; }
+pub(crate) use rbtgeb_payor_base_lettrine;
+pub const RBTGEB_PAYOR_BASE_LETTRINE: &str = rbtgeb_payor_base_lettrine!();
+macro_rules! rbtgeb_payor_plural { () => { "payors" }; }
+pub(crate) use rbtgeb_payor_plural;
+pub const RBTGEB_PAYOR_PLURAL: &str = rbtgeb_payor_plural!();
+macro_rules! rbtgeb_payor_plural_versal { () => { "PAYORS" }; }
+pub(crate) use rbtgeb_payor_plural_versal;
+pub const RBTGEB_PAYOR_PLURAL_VERSAL: &str = rbtgeb_payor_plural_versal!();
+macro_rules! rbtgeb_payor_plural_lettrine { () => { "Payors" }; }
+pub(crate) use rbtgeb_payor_plural_lettrine;
+pub const RBTGEB_PAYOR_PLURAL_LETTRINE: &str = rbtgeb_payor_plural_lettrine!();
+macro_rules! rbtgeb_payor_possessive { () => { "payor's" }; }
+pub(crate) use rbtgeb_payor_possessive;
+pub const RBTGEB_PAYOR_POSSESSIVE: &str = rbtgeb_payor_possessive!();
+macro_rules! rbtgeb_payor_possessive_versal { () => { "PAYOR'S" }; }
+pub(crate) use rbtgeb_payor_possessive_versal;
+pub const RBTGEB_PAYOR_POSSESSIVE_VERSAL: &str = rbtgeb_payor_possessive_versal!();
+macro_rules! rbtgeb_payor_possessive_lettrine { () => { "Payor's" }; }
+pub(crate) use rbtgeb_payor_possessive_lettrine;
+pub const RBTGEB_PAYOR_POSSESSIVE_LETTRINE: &str = rbtgeb_payor_possessive_lettrine!();
+macro_rules! rbtgeb_retriever_base { () => { "retriever" }; }
+pub(crate) use rbtgeb_retriever_base;
+pub const RBTGEB_RETRIEVER_BASE: &str = rbtgeb_retriever_base!();
+macro_rules! rbtgeb_retriever_base_versal { () => { "RETRIEVER" }; }
+pub(crate) use rbtgeb_retriever_base_versal;
+pub const RBTGEB_RETRIEVER_BASE_VERSAL: &str = rbtgeb_retriever_base_versal!();
+macro_rules! rbtgeb_retriever_base_lettrine { () => { "Retriever" }; }
+pub(crate) use rbtgeb_retriever_base_lettrine;
+pub const RBTGEB_RETRIEVER_BASE_LETTRINE: &str = rbtgeb_retriever_base_lettrine!();
+macro_rules! rbtgeb_retriever_plural { () => { "retrievers" }; }
+pub(crate) use rbtgeb_retriever_plural;
+pub const RBTGEB_RETRIEVER_PLURAL: &str = rbtgeb_retriever_plural!();
+macro_rules! rbtgeb_retriever_plural_versal { () => { "RETRIEVERS" }; }
+pub(crate) use rbtgeb_retriever_plural_versal;
+pub const RBTGEB_RETRIEVER_PLURAL_VERSAL: &str = rbtgeb_retriever_plural_versal!();
+macro_rules! rbtgeb_retriever_plural_lettrine { () => { "Retrievers" }; }
+pub(crate) use rbtgeb_retriever_plural_lettrine;
+pub const RBTGEB_RETRIEVER_PLURAL_LETTRINE: &str = rbtgeb_retriever_plural_lettrine!();
+macro_rules! rbtgeb_retriever_possessive { () => { "retriever's" }; }
+pub(crate) use rbtgeb_retriever_possessive;
+pub const RBTGEB_RETRIEVER_POSSESSIVE: &str = rbtgeb_retriever_possessive!();
+macro_rules! rbtgeb_retriever_possessive_versal { () => { "RETRIEVER'S" }; }
+pub(crate) use rbtgeb_retriever_possessive_versal;
+pub const RBTGEB_RETRIEVER_POSSESSIVE_VERSAL: &str = rbtgeb_retriever_possessive_versal!();
+macro_rules! rbtgeb_retriever_possessive_lettrine { () => { "Retriever's" }; }
+pub(crate) use rbtgeb_retriever_possessive_lettrine;
+pub const RBTGEB_RETRIEVER_POSSESSIVE_LETTRINE: &str = rbtgeb_retriever_possessive_lettrine!();
+macro_rules! rbtgeb_ark_base { () => { "ark" }; }
+pub(crate) use rbtgeb_ark_base;
+pub const RBTGEB_ARK_BASE: &str = rbtgeb_ark_base!();
+macro_rules! rbtgeb_ark_base_versal { () => { "ARK" }; }
+pub(crate) use rbtgeb_ark_base_versal;
+pub const RBTGEB_ARK_BASE_VERSAL: &str = rbtgeb_ark_base_versal!();
+macro_rules! rbtgeb_ark_base_lettrine { () => { "Ark" }; }
+pub(crate) use rbtgeb_ark_base_lettrine;
+pub const RBTGEB_ARK_BASE_LETTRINE: &str = rbtgeb_ark_base_lettrine!();
+macro_rules! rbtgeb_ark_plural { () => { "arks" }; }
+pub(crate) use rbtgeb_ark_plural;
+pub const RBTGEB_ARK_PLURAL: &str = rbtgeb_ark_plural!();
+macro_rules! rbtgeb_ark_plural_versal { () => { "ARKS" }; }
+pub(crate) use rbtgeb_ark_plural_versal;
+pub const RBTGEB_ARK_PLURAL_VERSAL: &str = rbtgeb_ark_plural_versal!();
+macro_rules! rbtgeb_ark_plural_lettrine { () => { "Arks" }; }
+pub(crate) use rbtgeb_ark_plural_lettrine;
+pub const RBTGEB_ARK_PLURAL_LETTRINE: &str = rbtgeb_ark_plural_lettrine!();
+macro_rules! rbtgeb_ark_possessive { () => { "ark's" }; }
+pub(crate) use rbtgeb_ark_possessive;
+pub const RBTGEB_ARK_POSSESSIVE: &str = rbtgeb_ark_possessive!();
+macro_rules! rbtgeb_ark_possessive_versal { () => { "ARK'S" }; }
+pub(crate) use rbtgeb_ark_possessive_versal;
+pub const RBTGEB_ARK_POSSESSIVE_VERSAL: &str = rbtgeb_ark_possessive_versal!();
+macro_rules! rbtgeb_ark_possessive_lettrine { () => { "Ark's" }; }
+pub(crate) use rbtgeb_ark_possessive_lettrine;
+pub const RBTGEB_ARK_POSSESSIVE_LETTRINE: &str = rbtgeb_ark_possessive_lettrine!();
+macro_rules! rbtgeb_hallmark_base { () => { "hallmark" }; }
+pub(crate) use rbtgeb_hallmark_base;
+pub const RBTGEB_HALLMARK_BASE: &str = rbtgeb_hallmark_base!();
+macro_rules! rbtgeb_hallmark_base_versal { () => { "HALLMARK" }; }
+pub(crate) use rbtgeb_hallmark_base_versal;
+pub const RBTGEB_HALLMARK_BASE_VERSAL: &str = rbtgeb_hallmark_base_versal!();
+macro_rules! rbtgeb_hallmark_base_lettrine { () => { "Hallmark" }; }
+pub(crate) use rbtgeb_hallmark_base_lettrine;
+pub const RBTGEB_HALLMARK_BASE_LETTRINE: &str = rbtgeb_hallmark_base_lettrine!();
+macro_rules! rbtgeb_hallmark_plural { () => { "hallmarks" }; }
+pub(crate) use rbtgeb_hallmark_plural;
+pub const RBTGEB_HALLMARK_PLURAL: &str = rbtgeb_hallmark_plural!();
+macro_rules! rbtgeb_hallmark_plural_versal { () => { "HALLMARKS" }; }
+pub(crate) use rbtgeb_hallmark_plural_versal;
+pub const RBTGEB_HALLMARK_PLURAL_VERSAL: &str = rbtgeb_hallmark_plural_versal!();
+macro_rules! rbtgeb_hallmark_plural_lettrine { () => { "Hallmarks" }; }
+pub(crate) use rbtgeb_hallmark_plural_lettrine;
+pub const RBTGEB_HALLMARK_PLURAL_LETTRINE: &str = rbtgeb_hallmark_plural_lettrine!();
+macro_rules! rbtgeb_hallmark_possessive { () => { "hallmark's" }; }
+pub(crate) use rbtgeb_hallmark_possessive;
+pub const RBTGEB_HALLMARK_POSSESSIVE: &str = rbtgeb_hallmark_possessive!();
+macro_rules! rbtgeb_hallmark_possessive_versal { () => { "HALLMARK'S" }; }
+pub(crate) use rbtgeb_hallmark_possessive_versal;
+pub const RBTGEB_HALLMARK_POSSESSIVE_VERSAL: &str = rbtgeb_hallmark_possessive_versal!();
+macro_rules! rbtgeb_hallmark_possessive_lettrine { () => { "Hallmark's" }; }
+pub(crate) use rbtgeb_hallmark_possessive_lettrine;
+pub const RBTGEB_HALLMARK_POSSESSIVE_LETTRINE: &str = rbtgeb_hallmark_possessive_lettrine!();
+macro_rules! rbtgeb_lode_base { () => { "lode" }; }
+pub(crate) use rbtgeb_lode_base;
+pub const RBTGEB_LODE_BASE: &str = rbtgeb_lode_base!();
+macro_rules! rbtgeb_lode_base_versal { () => { "LODE" }; }
+pub(crate) use rbtgeb_lode_base_versal;
+pub const RBTGEB_LODE_BASE_VERSAL: &str = rbtgeb_lode_base_versal!();
+macro_rules! rbtgeb_lode_base_lettrine { () => { "Lode" }; }
+pub(crate) use rbtgeb_lode_base_lettrine;
+pub const RBTGEB_LODE_BASE_LETTRINE: &str = rbtgeb_lode_base_lettrine!();
+macro_rules! rbtgeb_lode_plural { () => { "lodes" }; }
+pub(crate) use rbtgeb_lode_plural;
+pub const RBTGEB_LODE_PLURAL: &str = rbtgeb_lode_plural!();
+macro_rules! rbtgeb_lode_plural_versal { () => { "LODES" }; }
+pub(crate) use rbtgeb_lode_plural_versal;
+pub const RBTGEB_LODE_PLURAL_VERSAL: &str = rbtgeb_lode_plural_versal!();
+macro_rules! rbtgeb_lode_plural_lettrine { () => { "Lodes" }; }
+pub(crate) use rbtgeb_lode_plural_lettrine;
+pub const RBTGEB_LODE_PLURAL_LETTRINE: &str = rbtgeb_lode_plural_lettrine!();
+macro_rules! rbtgeb_lode_possessive { () => { "lode's" }; }
+pub(crate) use rbtgeb_lode_possessive;
+pub const RBTGEB_LODE_POSSESSIVE: &str = rbtgeb_lode_possessive!();
+macro_rules! rbtgeb_lode_possessive_versal { () => { "LODE'S" }; }
+pub(crate) use rbtgeb_lode_possessive_versal;
+pub const RBTGEB_LODE_POSSESSIVE_VERSAL: &str = rbtgeb_lode_possessive_versal!();
+macro_rules! rbtgeb_lode_possessive_lettrine { () => { "Lode's" }; }
+pub(crate) use rbtgeb_lode_possessive_lettrine;
+pub const RBTGEB_LODE_POSSESSIVE_LETTRINE: &str = rbtgeb_lode_possessive_lettrine!();
+macro_rules! rbtgeb_vessel_base { () => { "vessel" }; }
+pub(crate) use rbtgeb_vessel_base;
+pub const RBTGEB_VESSEL_BASE: &str = rbtgeb_vessel_base!();
+macro_rules! rbtgeb_vessel_base_versal { () => { "VESSEL" }; }
+pub(crate) use rbtgeb_vessel_base_versal;
+pub const RBTGEB_VESSEL_BASE_VERSAL: &str = rbtgeb_vessel_base_versal!();
+macro_rules! rbtgeb_vessel_base_lettrine { () => { "Vessel" }; }
+pub(crate) use rbtgeb_vessel_base_lettrine;
+pub const RBTGEB_VESSEL_BASE_LETTRINE: &str = rbtgeb_vessel_base_lettrine!();
+macro_rules! rbtgeb_vessel_plural { () => { "vessels" }; }
+pub(crate) use rbtgeb_vessel_plural;
+pub const RBTGEB_VESSEL_PLURAL: &str = rbtgeb_vessel_plural!();
+macro_rules! rbtgeb_vessel_plural_versal { () => { "VESSELS" }; }
+pub(crate) use rbtgeb_vessel_plural_versal;
+pub const RBTGEB_VESSEL_PLURAL_VERSAL: &str = rbtgeb_vessel_plural_versal!();
+macro_rules! rbtgeb_vessel_plural_lettrine { () => { "Vessels" }; }
+pub(crate) use rbtgeb_vessel_plural_lettrine;
+pub const RBTGEB_VESSEL_PLURAL_LETTRINE: &str = rbtgeb_vessel_plural_lettrine!();
+macro_rules! rbtgeb_vessel_possessive { () => { "vessel's" }; }
+pub(crate) use rbtgeb_vessel_possessive;
+pub const RBTGEB_VESSEL_POSSESSIVE: &str = rbtgeb_vessel_possessive!();
+macro_rules! rbtgeb_vessel_possessive_versal { () => { "VESSEL'S" }; }
+pub(crate) use rbtgeb_vessel_possessive_versal;
+pub const RBTGEB_VESSEL_POSSESSIVE_VERSAL: &str = rbtgeb_vessel_possessive_versal!();
+macro_rules! rbtgeb_vessel_possessive_lettrine { () => { "Vessel's" }; }
+pub(crate) use rbtgeb_vessel_possessive_lettrine;
+pub const RBTGEB_VESSEL_POSSESSIVE_LETTRINE: &str = rbtgeb_vessel_possessive_lettrine!();
 macro_rules! rbtgeb_barony_base { () => { "barony" }; }
 pub(crate) use rbtgeb_barony_base;
 pub const RBTGEB_BARONY_BASE: &str = rbtgeb_barony_base!();
@@ -876,6 +1227,60 @@ pub const RBTGEB_BARONY_POSSESSIVE_VERSAL: &str = rbtgeb_barony_possessive_versa
 macro_rules! rbtgeb_barony_possessive_lettrine { () => { "Barony's" }; }
 pub(crate) use rbtgeb_barony_possessive_lettrine;
 pub const RBTGEB_BARONY_POSSESSIVE_LETTRINE: &str = rbtgeb_barony_possessive_lettrine!();
+macro_rules! rbtgeb_depot_base { () => { "depot" }; }
+pub(crate) use rbtgeb_depot_base;
+pub const RBTGEB_DEPOT_BASE: &str = rbtgeb_depot_base!();
+macro_rules! rbtgeb_depot_base_versal { () => { "DEPOT" }; }
+pub(crate) use rbtgeb_depot_base_versal;
+pub const RBTGEB_DEPOT_BASE_VERSAL: &str = rbtgeb_depot_base_versal!();
+macro_rules! rbtgeb_depot_base_lettrine { () => { "Depot" }; }
+pub(crate) use rbtgeb_depot_base_lettrine;
+pub const RBTGEB_DEPOT_BASE_LETTRINE: &str = rbtgeb_depot_base_lettrine!();
+macro_rules! rbtgeb_depot_plural { () => { "depots" }; }
+pub(crate) use rbtgeb_depot_plural;
+pub const RBTGEB_DEPOT_PLURAL: &str = rbtgeb_depot_plural!();
+macro_rules! rbtgeb_depot_plural_versal { () => { "DEPOTS" }; }
+pub(crate) use rbtgeb_depot_plural_versal;
+pub const RBTGEB_DEPOT_PLURAL_VERSAL: &str = rbtgeb_depot_plural_versal!();
+macro_rules! rbtgeb_depot_plural_lettrine { () => { "Depots" }; }
+pub(crate) use rbtgeb_depot_plural_lettrine;
+pub const RBTGEB_DEPOT_PLURAL_LETTRINE: &str = rbtgeb_depot_plural_lettrine!();
+macro_rules! rbtgeb_depot_possessive { () => { "depot's" }; }
+pub(crate) use rbtgeb_depot_possessive;
+pub const RBTGEB_DEPOT_POSSESSIVE: &str = rbtgeb_depot_possessive!();
+macro_rules! rbtgeb_depot_possessive_versal { () => { "DEPOT'S" }; }
+pub(crate) use rbtgeb_depot_possessive_versal;
+pub const RBTGEB_DEPOT_POSSESSIVE_VERSAL: &str = rbtgeb_depot_possessive_versal!();
+macro_rules! rbtgeb_depot_possessive_lettrine { () => { "Depot's" }; }
+pub(crate) use rbtgeb_depot_possessive_lettrine;
+pub const RBTGEB_DEPOT_POSSESSIVE_LETTRINE: &str = rbtgeb_depot_possessive_lettrine!();
+macro_rules! rbtgeb_manor_base { () => { "manor" }; }
+pub(crate) use rbtgeb_manor_base;
+pub const RBTGEB_MANOR_BASE: &str = rbtgeb_manor_base!();
+macro_rules! rbtgeb_manor_base_versal { () => { "MANOR" }; }
+pub(crate) use rbtgeb_manor_base_versal;
+pub const RBTGEB_MANOR_BASE_VERSAL: &str = rbtgeb_manor_base_versal!();
+macro_rules! rbtgeb_manor_base_lettrine { () => { "Manor" }; }
+pub(crate) use rbtgeb_manor_base_lettrine;
+pub const RBTGEB_MANOR_BASE_LETTRINE: &str = rbtgeb_manor_base_lettrine!();
+macro_rules! rbtgeb_manor_plural { () => { "manors" }; }
+pub(crate) use rbtgeb_manor_plural;
+pub const RBTGEB_MANOR_PLURAL: &str = rbtgeb_manor_plural!();
+macro_rules! rbtgeb_manor_plural_versal { () => { "MANORS" }; }
+pub(crate) use rbtgeb_manor_plural_versal;
+pub const RBTGEB_MANOR_PLURAL_VERSAL: &str = rbtgeb_manor_plural_versal!();
+macro_rules! rbtgeb_manor_plural_lettrine { () => { "Manors" }; }
+pub(crate) use rbtgeb_manor_plural_lettrine;
+pub const RBTGEB_MANOR_PLURAL_LETTRINE: &str = rbtgeb_manor_plural_lettrine!();
+macro_rules! rbtgeb_manor_possessive { () => { "manor's" }; }
+pub(crate) use rbtgeb_manor_possessive;
+pub const RBTGEB_MANOR_POSSESSIVE: &str = rbtgeb_manor_possessive!();
+macro_rules! rbtgeb_manor_possessive_versal { () => { "MANOR'S" }; }
+pub(crate) use rbtgeb_manor_possessive_versal;
+pub const RBTGEB_MANOR_POSSESSIVE_VERSAL: &str = rbtgeb_manor_possessive_versal!();
+macro_rules! rbtgeb_manor_possessive_lettrine { () => { "Manor's" }; }
+pub(crate) use rbtgeb_manor_possessive_lettrine;
+pub const RBTGEB_MANOR_POSSESSIVE_LETTRINE: &str = rbtgeb_manor_possessive_lettrine!();
 macro_rules! rbtgeb_ark_abjure_base { () => { "abjure" }; }
 pub(crate) use rbtgeb_ark_abjure_base;
 pub const RBTGEB_ARK_ABJURE_BASE: &str = rbtgeb_ark_abjure_base!();

@@ -618,10 +618,11 @@ fn zrbvcce_cut(
 
     // The absorbed cut (RBSHC "The cut, and the single matcher"): builds by
     // addition into a clone of the public base, refusing on its own gates —
-    // clean tree, total perambulation, base identity + neuter, template
-    // present, byte-assert, a change against the base, single-commit, delta
-    // sweep, zero remotes — all
-    // judged in-process by the one matcher. Fatal on any deficit; a return
+    // clean tree, a standing parcel engine, total perambulation, base identity +
+    // neuter, one public-name line, a change against the base, two builds of one
+    // tree, single-commit, delta sweep, zero remotes. The parcel engine and the
+    // regulus's sterilize build as subprocesses; the judgment is in-process, by
+    // the one matcher. Fatal on any deficit; a return
     // is the verdict.
     rbvcel_log::rbvcel_step(&format!(
         "Expediting the regulus into {}",
