@@ -27,7 +27,9 @@ source "${BURD_BUK_DIR}/buy0/buym_yelp.sh" || buc_die_now "Failed to source buym
 ######################################################################
 # Command Functions
 
-# Command: validate - enrollment-based validation report
+# The RBK Validate of the RBRF Regime of the active Foedus: checks every field
+# against its declared type and constraints, and fails where one does not
+# hold.
 rbrf_validate() {
   buc_doc_brief "Validate RBRF federation regime configuration via enrollment report"
   buc_doc_shown || return 0
@@ -39,7 +41,9 @@ rbrf_validate() {
   buc_step "RBRF federation regime valid"
 }
 
-# Command: render - diagnostic display of all RBRF fields
+# The RBK Render of the RBRF Regime of the active Foedus: validates first,
+# refusing a file that fails as its RBK Validate refuses it, then displays
+# every field as the repository holds it.
 rbrf_render() {
   buc_doc_brief "Display diagnostic view of RBRF federation regime configuration"
   buc_doc_shown || return 0

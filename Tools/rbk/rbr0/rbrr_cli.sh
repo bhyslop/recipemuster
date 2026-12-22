@@ -27,9 +27,10 @@ source "${BURD_BUK_DIR}/buy0/buym_yelp.sh" || buc_die_now "Failed to source buym
 ######################################################################
 # Command Functions
 
-# Command: validate - enrollment-based validation report
+# The RBK Validate of the RBRR Regime: checks every field against its declared
+# type and constraints, and fails where one does not hold.
 rbrr_validate() {
-  buc_doc_brief "Validate RBRR repo regime configuration via enrollment report"
+  buc_doc_brief "The RBK Validate of the RBRR Regime: checks every field against its declared type and constraints, and fails where one does not hold."
   buc_doc_shown || return 0
 
   buc_step "Validating RBRR repo regime file: ${RBCC_rbrr_file}"
@@ -37,9 +38,11 @@ rbrr_validate() {
   buc_step "RBRR repo regime valid"
 }
 
-# Command: render - diagnostic display of all RBRR fields
+# The RBK Render of the RBRR Regime: validates first, refusing a file that
+# fails as its RBK Validate refuses it, then displays every field as the
+# repository holds it.
 rbrr_render() {
-  buc_doc_brief "Display diagnostic view of RBRR repo regime configuration"
+  buc_doc_brief "The RBK Render of the RBRR Regime: validates first, refusing a file that fails as its RBK Validate refuses it, then displays every field as the repository holds it."
   buc_doc_shown || return 0
 
   buv_render RBRR "RBRR - Recipe Bottle Regime Repo" "${RBCC_rbrr_file}"

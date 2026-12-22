@@ -122,7 +122,9 @@ zrbrn_fleet_survey() {
 ######################################################################
 # Command Functions
 
-# Command: validate - enrollment-based validation report
+# The RBK Validate of one Nameplate, named by its Moniker: checks every field
+# of its RBRN Regime against its declared type and constraints, and fails
+# where one does not hold.
 rbrn_validate() {
   buc_doc_brief "Validate RBRN nameplate regime configuration via enrollment report"
   buc_doc_shown || return 0
@@ -136,7 +138,9 @@ rbrn_validate() {
   buc_step "RBRN nameplate valid"
 }
 
-# Command: render - diagnostic display
+# The RBK Render of one Nameplate, named by its Moniker: validates its RBRN
+# Regime first, refusing a file that fails as its RBK Validate refuses it,
+# then displays every field.
 rbrn_render() {
   buc_doc_brief "Display diagnostic view of RBRN nameplate regime configuration"
   buc_doc_shown || return 0
@@ -149,7 +153,8 @@ rbrn_render() {
   buv_render RBRN "RBRN - Recipe Bottle Regime Nameplate" "${z_nameplate_file}"
 }
 
-# Command: survey - fleet info table across all nameplates
+# The RBK Survey of the RBRN Regime: shows one table of the configuration
+# every Nameplate holds, side by side, and validates nothing.
 rbrn_survey() {
   buc_doc_brief "Survey nameplate status — display the configuration table for every nameplate"
   buc_doc_shown || return 0
@@ -157,7 +162,9 @@ rbrn_survey() {
   zrbrn_fleet_survey
 }
 
-# Command: audit - survey display then preflight validation
+# The RBK Audit of the RBRN Regime: shows the same table, then validates every
+# Nameplate together, the checks that hold across them included, and fails
+# where any does not hold.
 rbrn_audit() {
   buc_doc_brief "Validate all nameplates — survey every nameplate, then run cross-nameplate preflight validation"
   buc_doc_shown || return 0
@@ -171,7 +178,8 @@ rbrn_audit() {
   buc_step "Full audit passed (nameplates)"
 }
 
-# Command: list - show available nameplate monikers
+# The RBK List of the RBRN Regime: prints the Moniker of every Nameplate the
+# repository holds, one to a line.
 rbrn_list() {
   buc_doc_brief "List available nameplate monikers"
   buc_doc_shown || return 0

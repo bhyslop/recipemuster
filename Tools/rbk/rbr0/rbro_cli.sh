@@ -27,24 +27,27 @@ source "${BURD_BUK_DIR}/buy0/buym_yelp.sh" || buc_die_now "Failed to source buym
 ######################################################################
 # Command Functions
 
-# Command: validate - enrollment-based validation (dies on first error)
-# SECURITY: buv_report shows raw values — use enforce + manual report for secrets
+# The RBK Validate of the RBRO Regime: checks every field against its declared
+# type and constraints, and fails where one does not hold.
 rbro_validate() {
   buc_doc_brief "Validate RBRO OAuth credential file via enrollment enforcement"
   buc_doc_shown || return 0
 
+  # SECURITY: buv_report shows raw values — use enforce + manual report for secrets
   buc_step "Validating RBRO OAuth credential file: ${RBDC_PAYOR_RBRO_FILE}"
   buc_step "  PASS  RBRO_zSECRET_CLIENT_SECRET=[REDACTED - ${#RBRO_zSECRET_CLIENT_SECRET} chars] [string]"
   buc_step "  PASS  RBRO_zSECRET_REFRESH_TOKEN=[REDACTED - ${#RBRO_zSECRET_REFRESH_TOKEN} chars] [string]"
   buc_step "RBRO OAuth credential file valid"
 }
 
-# Command: render - diagnostic display with secret masking
-# SECURITY: Temporarily masks secret values before calling buv_render
+# The RBK Render of the RBRO Regime: validates first, refusing a file that
+# fails as its RBK Validate refuses it, then displays every field as the
+# station holds it.
 rbro_render() {
   buc_doc_brief "Display diagnostic view of RBRO OAuth regime configuration"
   buc_doc_shown || return 0
 
+  # SECURITY: Temporarily masks secret values before calling buv_render
   buym_format_yawp "${BUYC_BRIGHT_WHITE}" "RBRO - Recipe Bottle OAuth Regime"; local -r z_title="${z_buym_format}"
   echo "" || buc_die_now "Failed to echo render lead line"
   echo "${z_title}" || buc_die_now "Failed to echo render title"
