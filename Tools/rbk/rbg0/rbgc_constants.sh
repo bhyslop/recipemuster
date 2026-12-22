@@ -391,6 +391,9 @@ zrbgc_sentinel() {
 rbgc_emit_consts() {
   zrbgc_sentinel
 
+  buc_doc_brief "Emit the propagation budget to stdout as Rust i32 constants"
+  buc_doc_shown || return 0
+
   printf '%s\n' "// RBGC propagation budget (rbgc_constants.sh; profile locked)" \
     || buc_die_now "rbgc_emit_consts: failed to write the header"
 
