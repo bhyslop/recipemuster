@@ -214,7 +214,6 @@ rbldl_augur() {
   # single-layer image rbgjl02 wrote (vouch.json at image root).
   buc_step "Decoding provenance envelope (:${RBGC_LODE_TAG_VOUCH})"
   local -r z_vouch_dir="${ZRBLD0_AUGUR_PREFIX}${RBCG_ARK_VOUCH_BASE}"
-  rm -rf "${z_vouch_dir}" || buc_die_now "Failed to clear ${RBCG_ARK_VOUCH_BASE} scratch dir: ${z_vouch_dir}"
   rbfcg_gar_extract_artifact "${zSECRET_token}" "${z_pkg}" "${RBGC_LODE_TAG_VOUCH}" "${z_vouch_dir}" \
     "No :${RBGC_LODE_TAG_VOUCH} envelope at ${z_pkg} — not a ${RBCG_ARK_VOUCH_PAST} ${RBCG_LODE_BASE_LETTRINE} (capture incomplete or a legacy artifact)"
   local -r z_vouch_json="${z_vouch_dir}/${RBCG_ARK_VOUCH_BASE}.json"
