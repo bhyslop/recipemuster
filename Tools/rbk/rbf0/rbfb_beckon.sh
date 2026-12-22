@@ -49,10 +49,10 @@ source "${BASH_SOURCE[0]%/*}/../rbc0/rbcg_breviary.sh" || buc_die_now "Failed to
 # Args: hallmark (the tag the HEAD just wrote)
 rbfb_hallmark() {
   local -r z_hallmark="${1:-}"
-  test -n "${z_hallmark}" || buc_die_now "rbfb_hallmark: hallmark required"
+  test -n "${z_hallmark}" || buc_die_now "rbfb_hallmark: ${RBCG_HALLMARK_BASE} required"
 
   buc_bare ""
-  buc_bare "  This hallmark feeds:"
+  buc_bare "  This ${RBCG_HALLMARK_BASE} feeds:"
 
   # rbsbc_palpate readers of RBF_FACT_HALLMARK — folio IS the hallmark, fill it
   buc_tabtarget "${RBZ_SUMMON_HALLMARK}" "${z_hallmark}"
@@ -63,8 +63,8 @@ rbfb_hallmark() {
   # rbsbc_enchase writers of RBF_FACT_HALLMARK — folio is a different target,
   # so show a placeholder (anoint reads the hallmark with an empty express;
   # `mitre`'s folio is the nameplate to receive it)
-  buc_tabtarget "${RBZ_ANOINT_GRAFT}"    "<${RBCG_ARK_GRAFT_BASE}-vessel>"
-  buc_tabtarget "${RBZ_MITRE_HALLMARK}"  "<nameplate> ${RBCG_BOTTLE_BASE}|${RBCG_SENTRY_BASE}"
+  buc_tabtarget "${RBZ_ANOINT_GRAFT}"    "<${RBCG_ARK_GRAFT_BASE}-${RBCG_VESSEL_BASE}>"
+  buc_tabtarget "${RBZ_MITRE_HALLMARK}"  "<${RBCG_NAMEPLATE_BASE}> ${RBCG_BOTTLE_BASE}|${RBCG_SENTRY_BASE}"
 }
 
 # Announce the consumers of a local hallmark the kludge door just wrote.
@@ -77,18 +77,18 @@ rbfb_hallmark() {
 #
 # Args: hallmark (the tag the kludge just wrote)
 rbfb_kludge_hallmark() {
-  buc_doc_brief "Announce the consumers of a local hallmark the ${RBCG_ARK_KLUDGE_BASE} door just wrote"
-  buc_doc_param "hallmark" "The tag the ${RBCG_ARK_KLUDGE_BASE} just wrote"
+  buc_doc_brief "Announce the consumers of a local ${RBCG_HALLMARK_BASE} the ${RBCG_ARK_KLUDGE_BASE} door just wrote"
+  buc_doc_param "${RBCG_HALLMARK_BASE}" "The tag the ${RBCG_ARK_KLUDGE_BASE} just wrote"
   buc_doc_shown || return 0
 
   local -r z_hallmark="${1:-}"
-  test -n "${z_hallmark}" || buc_die_now "rbfb_kludge_hallmark: hallmark required"
+  test -n "${z_hallmark}" || buc_die_now "rbfb_kludge_hallmark: ${RBCG_HALLMARK_BASE} required"
 
   buc_bare ""
-  buc_bare "  This hallmark feeds:"
+  buc_bare "  This ${RBCG_HALLMARK_BASE} feeds:"
 
   # rbsbc_enchase writer of RBF_FACT_HALLMARK — folio is the nameplate to receive it
-  buc_tabtarget "${RBZ_MITRE_HALLMARK}"  "<nameplate> <${RBCG_SENTRY_BASE}|${RBCG_BOTTLE_BASE}>"
+  buc_tabtarget "${RBZ_MITRE_HALLMARK}"  "<${RBCG_NAMEPLATE_BASE}> <${RBCG_SENTRY_BASE}|${RBCG_BOTTLE_BASE}>"
 }
 
 # eof
