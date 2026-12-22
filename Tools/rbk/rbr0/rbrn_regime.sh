@@ -55,13 +55,13 @@ zrbrn_kindle() {
                      docker podman
 
   buv_group_enroll "Container Image Configuration"
-  buv_fqin_enroll    RBRN_SENTRY_VESSEL            1  128  "Vessel identifier for Sentry Image"
-  buv_fqin_enroll    RBRN_BOTTLE_VESSEL            1  128  "Vessel identifier for Bottle Image"
-  buv_fqin_enroll    RBRN_SENTRY_HALLMARK      0  128  "Hallmark tag for Sentry Image (vacant until its hallmark is mitred; marshal-zero blanks it)"
-  buv_fqin_enroll    RBRN_BOTTLE_HALLMARK      0  128  "Hallmark tag for Bottle Image (vacant until its hallmark is mitred; marshal-zero blanks it)"
+  buv_fqin_enroll    RBRN_SENTRY_VESSEL            1  128  "${RBCG_VESSEL_BASE_LETTRINE} identifier for ${RBCG_SENTRY_BASE_LETTRINE} Image"
+  buv_fqin_enroll    RBRN_BOTTLE_VESSEL            1  128  "${RBCG_VESSEL_BASE_LETTRINE} identifier for ${RBCG_BOTTLE_BASE_LETTRINE} Image"
+  buv_fqin_enroll    RBRN_SENTRY_HALLMARK      0  128  "${RBCG_HALLMARK_BASE_LETTRINE} tag for ${RBCG_SENTRY_BASE_LETTRINE} Image (vacant until its ${RBCG_HALLMARK_BASE} is ${RBCG_NAMEPLATE_MITRE_PAST}; marshal-zero blanks it)"
+  buv_fqin_enroll    RBRN_BOTTLE_HALLMARK      0  128  "${RBCG_HALLMARK_BASE_LETTRINE} tag for ${RBCG_BOTTLE_BASE_LETTRINE} Image (vacant until its ${RBCG_HALLMARK_BASE} is ${RBCG_NAMEPLATE_MITRE_PAST}; marshal-zero blanks it)"
 
   buv_group_enroll "Service Readiness"
-  buv_decimal_enroll RBRN_BOTTLE_READINESS_DELAY_SEC  0  300  "Seconds to wait after compose-up for bottle services to become ready (0 = no wait)"
+  buv_decimal_enroll RBRN_BOTTLE_READINESS_DELAY_SEC  0  300  "Seconds to wait after compose-up for ${RBCG_BOTTLE_BASE} services to become ready (0 = no wait)"
 
   buv_group_enroll "Entry Service Configuration"
   buv_enum_enroll    RBRN_ENTRY_MODE                           "Entry functionality: disabled or enabled" \
@@ -70,26 +70,26 @@ zrbrn_kindle() {
   buv_enum_enroll    RBRN_ENTRY_ACCESS_MODE                    "Who reaches the entry port: this workstation alone, or any machine that reaches it" \
                      rbnne_station_only rbnne_global
   buv_port_enroll    RBRN_ENTRY_PORT_WORKSTATION               "Port this workstation publishes for entry, at the addresses RBRN_ENTRY_ACCESS_MODE names"
-  buv_port_enroll    RBRN_ENTRY_PORT_ENCLAVE                   "Enclave port between Sentry and Bottle"
+  buv_port_enroll    RBRN_ENTRY_PORT_ENCLAVE                   "${RBCG_ENCLAVE_BASE_LETTRINE} port between ${RBCG_SENTRY_BASE_LETTRINE} and ${RBCG_BOTTLE_BASE_LETTRINE}"
 
-  buv_group_enroll "Enclave Network Configuration"
-  buv_ipv4_enroll    RBRN_ENCLAVE_BASE_IP                      "Base IPv4 for enclave network"
+  buv_group_enroll "${RBCG_ENCLAVE_BASE_LETTRINE} Network Configuration"
+  buv_ipv4_enroll    RBRN_ENCLAVE_BASE_IP                      "Base IPv4 for ${RBCG_ENCLAVE_BASE} network"
   buv_decimal_enroll RBRN_ENCLAVE_NETMASK          8   30  "Network mask width (8-30)"
-  buv_ipv4_enroll    RBRN_ENCLAVE_SENTRY_IP                    "IP address for Sentry Container"
-  buv_ipv4_enroll    RBRN_ENCLAVE_BOTTLE_IP                    "IP address for Bottle Container"
+  buv_ipv4_enroll    RBRN_ENCLAVE_SENTRY_IP                    "IP address for ${RBCG_SENTRY_BASE_LETTRINE} Container"
+  buv_ipv4_enroll    RBRN_ENCLAVE_BOTTLE_IP                    "IP address for ${RBCG_BOTTLE_BASE_LETTRINE} Container"
 
-  buv_group_enroll "Uplink Core"
+  buv_group_enroll "${RBCG_UPLINK_BASE_LETTRINE} Core"
   buv_port_enroll    RBRN_UPLINK_PORT_MIN                      "Minimum port for outbound connections"
   buv_enum_enroll    RBRN_UPLINK_DNS_MODE                      "DNS mode: disabled, global, or allowlist" \
                      rbnne_disabled rbnne_global rbnne_allowlist
   buv_enum_enroll    RBRN_UPLINK_ACCESS_MODE                   "IP access mode: disabled, global, or allowlist" \
                      rbnne_disabled rbnne_global rbnne_allowlist
 
-  buv_group_enroll "Uplink DNS Allowlist"
+  buv_group_enroll "${RBCG_UPLINK_BASE_LETTRINE} DNS Allowlist"
   buv_gate_enroll    RBRN_UPLINK_DNS_MODE  rbnne_allowlist
   buv_list_domain_enroll RBRN_UPLINK_ALLOWED_DOMAINS           "Allowed DNS domains"
 
-  buv_group_enroll "Uplink Access Allowlist"
+  buv_group_enroll "${RBCG_UPLINK_BASE_LETTRINE} Access Allowlist"
   buv_gate_enroll    RBRN_UPLINK_ACCESS_MODE  rbnne_allowlist
   buv_list_cidr_enroll   RBRN_UPLINK_ALLOWED_CIDRS             "Allowed CIDR ranges"
 
@@ -178,31 +178,31 @@ rbrn_require_armed() {
   local -r z_sentry_hallmark="${2:-}"
   local -r z_bottle_hallmark="${3:-}"
 
-  buc_doc_brief "Refuse a nameplate whose Sentry or Bottle hallmark is vacant, naming the commands that fill it"
-  buc_doc_param "moniker" "The nameplate moniker the refusal names"
-  buc_doc_param "sentry_hallmark" "The nameplate's RBRN_SENTRY_HALLMARK value"
-  buc_doc_param "bottle_hallmark" "The nameplate's RBRN_BOTTLE_HALLMARK value"
+  buc_doc_brief "Refuse a ${RBCG_NAMEPLATE_BASE} whose ${RBCG_SENTRY_BASE_LETTRINE} or ${RBCG_BOTTLE_BASE_LETTRINE} ${RBCG_HALLMARK_BASE} is vacant, naming the commands that fill it"
+  buc_doc_param "moniker" "The ${RBCG_NAMEPLATE_BASE} moniker the refusal names"
+  buc_doc_param "sentry_hallmark" "The ${RBCG_NAMEPLATE_POSSESSIVE} RBRN_SENTRY_HALLMARK value"
+  buc_doc_param "bottle_hallmark" "The ${RBCG_NAMEPLATE_POSSESSIVE} RBRN_BOTTLE_HALLMARK value"
   buc_doc_shown || return 0
 
   if ! rbrn_hallmark_armed_flint_predicate "${z_sentry_hallmark}"; then
-    buc_warn "Nameplate '${z_moniker}' is not armed: RBRN_SENTRY_HALLMARK is vacant"
-    buc_bare "  ${RBCG_ARK_KLUDGE_BASE_LETTRINE} the ${RBCG_SENTRY_BASE_LETTRINE} locally, which ${RBCG_NAMEPLATE_MITRE_THIRD_SINGULAR} its hallmark into ${z_moniker} for you:"
+    buc_warn "${RBCG_NAMEPLATE_BASE_LETTRINE} '${z_moniker}' is not armed: RBRN_SENTRY_HALLMARK is vacant"
+    buc_bare "  ${RBCG_ARK_KLUDGE_BASE_LETTRINE} the ${RBCG_SENTRY_BASE_LETTRINE} locally, which ${RBCG_NAMEPLATE_MITRE_THIRD_SINGULAR} its ${RBCG_HALLMARK_BASE} into ${z_moniker} for you:"
     buc_tabtarget "${RBZ_CRUCIBLE_KLUDGE_SENTRY}" "${z_moniker}"
-    buc_bare "  or ${RBCG_ARK_ORDAIN_BASE} the ${RBCG_SENTRY_BASE_LETTRINE} vessel in the cloud and ${RBCG_NAMEPLATE_MITRE_BASE} its hallmark straight after:"
+    buc_bare "  or ${RBCG_ARK_ORDAIN_BASE} the ${RBCG_SENTRY_BASE_LETTRINE} ${RBCG_VESSEL_BASE} in the cloud and ${RBCG_NAMEPLATE_MITRE_BASE} its ${RBCG_HALLMARK_BASE} straight after:"
     buc_tabtarget "${RBZ_ORDAIN_HALLMARK}" "${RBRN_SENTRY_VESSEL}"
     buc_tabtarget "${RBZ_MITRE_HALLMARK}" "${z_moniker}" "${RBCG_SENTRY_BASE}"
     buc_bare "  Commit the ${RBCC_rbrn_file} change, then ${RBCG_CHARGE_BASE} again."
-    buc_die_now "Nameplate '${z_moniker}' is not armed: RBRN_SENTRY_HALLMARK is vacant"
+    buc_die_now "${RBCG_NAMEPLATE_BASE_LETTRINE} '${z_moniker}' is not armed: RBRN_SENTRY_HALLMARK is vacant"
   fi
   if ! rbrn_hallmark_armed_flint_predicate "${z_bottle_hallmark}"; then
-    buc_warn "Nameplate '${z_moniker}' is not armed: RBRN_BOTTLE_HALLMARK is vacant"
-    buc_bare "  ${RBCG_ARK_KLUDGE_BASE_LETTRINE} the ${RBCG_BOTTLE_BASE_LETTRINE} locally, which ${RBCG_NAMEPLATE_MITRE_THIRD_SINGULAR} its hallmark into ${z_moniker} for you:"
+    buc_warn "${RBCG_NAMEPLATE_BASE_LETTRINE} '${z_moniker}' is not armed: RBRN_BOTTLE_HALLMARK is vacant"
+    buc_bare "  ${RBCG_ARK_KLUDGE_BASE_LETTRINE} the ${RBCG_BOTTLE_BASE_LETTRINE} locally, which ${RBCG_NAMEPLATE_MITRE_THIRD_SINGULAR} its ${RBCG_HALLMARK_BASE} into ${z_moniker} for you:"
     buc_tabtarget "${RBZ_CRUCIBLE_KLUDGE_BOTTLE}" "${z_moniker}"
-    buc_bare "  or ${RBCG_ARK_ORDAIN_BASE} the ${RBCG_BOTTLE_BASE_LETTRINE} vessel in the cloud and ${RBCG_NAMEPLATE_MITRE_BASE} its hallmark straight after:"
+    buc_bare "  or ${RBCG_ARK_ORDAIN_BASE} the ${RBCG_BOTTLE_BASE_LETTRINE} ${RBCG_VESSEL_BASE} in the cloud and ${RBCG_NAMEPLATE_MITRE_BASE} its ${RBCG_HALLMARK_BASE} straight after:"
     buc_tabtarget "${RBZ_ORDAIN_HALLMARK}" "${RBRN_BOTTLE_VESSEL}"
     buc_tabtarget "${RBZ_MITRE_HALLMARK}" "${z_moniker}" "${RBCG_BOTTLE_BASE}"
     buc_bare "  Commit the ${RBCC_rbrn_file} change, then ${RBCG_CHARGE_BASE} again."
-    buc_die_now "Nameplate '${z_moniker}' is not armed: RBRN_BOTTLE_HALLMARK is vacant"
+    buc_die_now "${RBCG_NAMEPLATE_BASE_LETTRINE} '${z_moniker}' is not armed: RBRN_BOTTLE_HALLMARK is vacant"
   fi
 }
 
@@ -274,7 +274,7 @@ zrbrn_ip_in_subnet() {
 rbrn_preflight() {
   zrbrn_sentinel
 
-  buc_doc_brief "Refuse a nameplate set with a port conflict, an enclave IP conflict or overlapping subnets"
+  buc_doc_brief "Refuse a ${RBCG_NAMEPLATE_BASE} set with a port conflict, an ${RBCG_ENCLAVE_BASE} IP conflict or overlapping subnets"
   buc_doc_shown || return 0
 
   # Collect structured data from all nameplates via isolation subshells
@@ -479,7 +479,7 @@ rbrn_mitre() {
   # min-length and reject a still-blank hallmark — the very state the `mitre` fills.
   # Mirrors feoff, which never loads the vessel whose rbrv.env it rewrites.
   local -r z_rbrn_file="${RBCC_moorings_dir}/${RBCC_nameplate_sprue}${z_nameplate}/${RBCC_rbrn_file}"
-  test -f "${z_rbrn_file}" || buc_die_now "Nameplate regime file not found: ${z_rbrn_file}"
+  test -f "${z_rbrn_file}" || buc_die_now "${RBCG_NAMEPLATE_BASE_LETTRINE} regime file not found: ${z_rbrn_file}"
 
   # Resolve the hallmark express-or-chain: an express argument wins; absent, the
   # value a build (kludge or ordain) handed forward through the depth-1 chain.
@@ -488,11 +488,11 @@ rbrn_mitre() {
   local z_hallmark_status=0
   z_hallmark=$(buf_elect_fact_capture "${z_express}" "${RBF_FACT_HALLMARK}") || z_hallmark_status=$?
   test "${z_hallmark_status}" -eq 0 \
-    || buc_reject "${RBCG_CHAIN_DENTIL}" "No hallmark — pass one (param3) or run a build (kludge or ordain) immediately before mitre"
+    || buc_reject "${RBCG_CHAIN_DENTIL}" "No ${RBCG_HALLMARK_BASE} — pass one (param3) or run a build (${RBCG_ARK_KLUDGE_BASE} or ${RBCG_ARK_ORDAIN_BASE}) immediately before ${RBCG_NAMEPLATE_MITRE_BASE}"
   local z_source="chain"
   test -z "${z_express}" || z_source="express"
 
-  buc_step "Mitring ${z_var_name} into ${z_nameplate} (source ${z_source})"
+  buc_step "${RBCG_NAMEPLATE_MITRE_PROGRESSIVE_LETTRINE} ${z_var_name} into ${z_nameplate} (source ${z_source})"
 
   # Replace-or-die the chosen field's line. RBRN_{BOTTLE,SENTRY}_HALLMARK is a
   # required enrolled field always present in a well-formed nameplate — a missing
@@ -512,12 +512,12 @@ rbrn_mitre() {
   done < "${z_rbrn_file}" > "${z_tmp_file}" \
     || buc_die_now "Failed to rewrite ${z_rbrn_file} for ${z_var_name}"
   test "${z_found}" = "true" \
-    || buc_die_now "Field ${z_var_name} not found in ${z_rbrn_file} — nameplate schema drift"
+    || buc_die_now "Field ${z_var_name} not found in ${z_rbrn_file} — ${RBCG_NAMEPLATE_BASE} schema drift"
   mv "${z_tmp_file}" "${z_rbrn_file}" || buc_die_now "Failed to finalize ${z_rbrn_file}"
 
   # Loud on success: the `mitred` field, value, and source named prominently, so a
   # wrong `mitre` shows at the moment of action rather than only in the git diff.
-  buc_success "Mitred ${z_nameplate}: ${z_var_name}=${z_hallmark} (source: ${z_source})"
+  buc_success "${RBCG_NAMEPLATE_MITRE_PAST_LETTRINE} ${z_nameplate}: ${z_var_name}=${z_hallmark} (source: ${z_source})"
   buc_info "Commit the rbrn.env change with your usual git workflow."
 }
 
