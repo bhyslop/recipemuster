@@ -35,22 +35,22 @@ source "${BASH_SOURCE[0]%/*}/../rbc0/rbcg_breviary.sh" || buc_die_now "Failed to
 rbldl_divine() {
   zrbld0_sentinel
 
-  buc_doc_brief "Divine Lodes — enumerate every Lode by touchmark (read-only)"
+  buc_doc_brief "${RBCG_LODE_DIVINE_BASE_LETTRINE} ${RBCG_LODE_PLURAL_LETTRINE} — enumerate every ${RBCG_LODE_BASE_LETTRINE} by touchmark (read-only)"
   buc_doc_shown || return 0
 
-  buc_step "Authenticating as Director"
+  buc_step "Authenticating as ${RBCG_DIRECTOR_BASE_LETTRINE}"
   local zSECRET_token=""
   zSECRET_token=$(rbau_token_capture "${RBCC_mantle_director}") \
     || rbau_don_die "${RBCC_mantle_director}"
 
-  buc_step "Enumerating Lodes under ${RBGL_LODES_ROOT}/"
+  buc_step "Enumerating ${RBCG_LODE_PLURAL_LETTRINE} under ${RBGL_LODES_ROOT}/"
   local z_list_out
   z_list_out=$(rbfcg_list_anchors_capture "${zSECRET_token}" "${RBGL_LODES_ROOT}") \
-    || buc_die_now "Failed to enumerate Lodes under ${RBGL_LODES_ROOT}/"
+    || buc_die_now "Failed to enumerate ${RBCG_LODE_PLURAL_LETTRINE} under ${RBGL_LODES_ROOT}/"
 
   if ! test -s "${ZRBFC0_PACKAGE_LIST_FILE}"; then
-    buc_info "No Lodes found under ${RBGL_LODES_ROOT}/"
-    buc_success "Divine complete — 0 Lodes"
+    buc_info "No ${RBCG_LODE_PLURAL_LETTRINE} found under ${RBGL_LODES_ROOT}/"
+    buc_success "${RBCG_LODE_DIVINE_BASE_LETTRINE} complete — 0 ${RBCG_LODE_PLURAL_LETTRINE}"
     return 0
   fi
 
@@ -106,7 +106,7 @@ rbldl_divine() {
     z_tags_url="${ZRBFC0_GAR_API_BASE}/${ZRBFC0_GAR_PACKAGE_BASE}/packages/${z_pkg_encoded}/tags?pageSize=1000"
     z_enum_infix="rbld_divine_enum_${z_idx}"
     rbuh_json "GET" "${z_tags_url}" "${zSECRET_token}" "${z_enum_infix}"
-    rbuh_require_ok "List tags for Lode ${z_touch}" "${z_enum_infix}"
+    rbuh_require_ok "List tags for ${RBCG_LODE_BASE_LETTRINE} ${z_touch}" "${z_enum_infix}"
     z_resp_file="${ZRBUH_PREFIX}${z_enum_infix}${ZRBUH_POSTFIX_JSON}"
 
     z_image_file="${ZRBLD0_DIVINE_PREFIX}enum_${z_idx}_image.txt"
@@ -118,15 +118,15 @@ rbldl_divine() {
         else "(cohort: \([$names[] | select(. != $vouch)] | length) members)"
         end
     ' "${z_resp_file}" > "${z_image_file}" \
-      || buc_die_now "Failed to summarize Lode ${z_touch}"
+      || buc_die_now "Failed to summarize ${RBCG_LODE_BASE_LETTRINE} ${z_touch}"
     z_image=$(<"${z_image_file}") || buc_die_now "Failed to read: ${z_image_file}"
-    test -n "${z_image}" || buc_die_now "Empty summary extraction for Lode ${z_touch}"
+    test -n "${z_image}" || buc_die_now "Empty summary extraction for ${RBCG_LODE_BASE_LETTRINE} ${z_touch}"
 
     printf "${z_row_fmt}" "${z_touch}" "${z_image}" || buc_die_now
   done
   echo "" || buc_die_now
-  buc_info "Total Lodes: ${#z_touchmarks[@]}"
-  buc_success "Divine complete"
+  buc_info "Total ${RBCG_LODE_PLURAL_LETTRINE}: ${#z_touchmarks[@]}"
+  buc_success "${RBCG_LODE_DIVINE_BASE_LETTRINE} complete"
 }
 
 rbldl_augur() {
@@ -134,8 +134,8 @@ rbldl_augur() {
 
   local -r z_express="${BUZ_FOLIO:-}"
 
-  buc_doc_brief "Augur a Lode — inspect member tags and decode its rbi_vouch provenance envelope (read-only)"
-  buc_doc_param "touchmark" "Lode stamp to inspect (e.g., b260602120000); optional — absent, falls back to the touchmark any capture chained forward"
+  buc_doc_brief "${RBCG_LODE_AUGUR_BASE_LETTRINE} a ${RBCG_LODE_BASE_LETTRINE} — inspect member tags and decode its rbi_vouch provenance envelope (read-only)"
+  buc_doc_param "touchmark" "${RBCG_LODE_BASE_LETTRINE} stamp to inspect (e.g., b260602120000); optional — absent, falls back to the touchmark any capture chained forward"
   buc_doc_shown || return 0
 
   # Relay-then-read (RBr_3e7): forward the chain baton before any read or failure point.
@@ -148,7 +148,7 @@ rbldl_augur() {
   local z_touchmark_status=0
   z_touchmark=$(buf_elect_fact_capture "${z_express}" "${RBF_FACT_LODE_TOUCHMARK}") || z_touchmark_status=$?
   test "${z_touchmark_status}" -eq 0 \
-    || buc_reject "${RBCG_CHAIN_DENTIL}" "No touchmark — pass one (param1) or run any Lode capture immediately before augur"
+    || buc_reject "${RBCG_CHAIN_DENTIL}" "No touchmark — pass one (param1) or run any ${RBCG_LODE_BASE_LETTRINE} capture immediately before ${RBCG_LODE_AUGUR_BASE}"
 
   # Assert a KNOWN Lode kind by decoding the touchmark's kind-letter prefix — the
   # single home for touchmark kind decode, shared with feoff/yoke/seise. Unlike those
@@ -159,9 +159,9 @@ rbldl_augur() {
   local z_kind_status=0
   z_kind=$(rbldk_decode_touchmark_kind_capture "${z_touchmark}") || z_kind_status=$?
   test "${z_kind_status}" -eq 0 \
-    || buc_reject "${RBCG_CHAIN_DENTIL}" "Touchmark '${z_touchmark}' has no recognizable Lode kind prefix (expected <kind><YYMMDDHHMMSS>, e.g. b260602120000)"
+    || buc_reject "${RBCG_CHAIN_DENTIL}" "Touchmark '${z_touchmark}' has no recognizable ${RBCG_LODE_BASE_LETTRINE} kind prefix (expected <kind><YYMMDDHHMMSS>, e.g. b260602120000)"
 
-  buc_step "Authenticating as Director"
+  buc_step "Authenticating as ${RBCG_DIRECTOR_BASE_LETTRINE}"
   local zSECRET_token=""
   zSECRET_token=$(rbau_token_capture "${RBCC_mantle_director}") \
     || rbau_don_die "${RBCC_mantle_director}"
@@ -171,7 +171,7 @@ rbldl_augur() {
 
   # Member tags — every tag on the Lode package. An empty package is the
   # "Lode not present" signal (matches divine's enumerate contract).
-  buc_step "Fetching member tags for Lode ${z_pkg}"
+  buc_step "Fetching member tags for ${RBCG_LODE_BASE_LETTRINE} ${z_pkg}"
   local -r z_tags_url="${ZRBFC0_GAR_API_BASE}/${ZRBFC0_GAR_PACKAGE_BASE}/packages/${z_pkg_encoded}/tags?pageSize=1000"
   local -r z_tags_infix="rbld_augur_tags"
   rbuh_json "GET" "${z_tags_url}" "${zSECRET_token}" "${z_tags_infix}"
@@ -181,17 +181,17 @@ rbldl_augur() {
   # non-OK status stays infra-generic through rbuh_require_ok.
   local z_tags_code=""
   z_tags_code=$(rbuh_code_capture "${z_tags_infix}") \
-    || buc_die_now "Failed to read tags HTTP code for Lode ${z_touchmark}"
+    || buc_die_now "Failed to read tags HTTP code for ${RBCG_LODE_BASE_LETTRINE} ${z_touchmark}"
   test "${z_tags_code}" != "404" \
-    || buc_reject "${RBCG_VACANT_DENTIL}" "No Lode at ${z_pkg} — touchmark names no package in the registry"
-  rbuh_require_ok "List tags for Lode ${z_touchmark}" "${z_tags_infix}"
+    || buc_reject "${RBCG_VACANT_DENTIL}" "No ${RBCG_LODE_BASE_LETTRINE} at ${z_pkg} — touchmark names no package in the registry"
+  rbuh_require_ok "List tags for ${RBCG_LODE_BASE_LETTRINE} ${z_touchmark}" "${z_tags_infix}"
 
   local -r z_resp_file="${ZRBUH_PREFIX}${z_tags_infix}${ZRBUH_POSTFIX_JSON}"
   local -r z_tags_file="${ZRBLD0_AUGUR_PREFIX}tags.txt"
   jq -r '.tags[]?.name | sub(".*/tags/"; "")' "${z_resp_file}" > "${z_tags_file}" \
-    || buc_die_now "Failed to extract member tags for Lode ${z_touchmark}"
+    || buc_die_now "Failed to extract member tags for ${RBCG_LODE_BASE_LETTRINE} ${z_touchmark}"
   test -s "${z_tags_file}" \
-    || buc_reject "${RBCG_VACANT_DENTIL}" "No member tags found under ${z_pkg} — Lode not present in registry"
+    || buc_reject "${RBCG_VACANT_DENTIL}" "No member tags found under ${z_pkg} — ${RBCG_LODE_BASE_LETTRINE} not present in registry"
 
   local z_tags=()
   local z_tag=""
@@ -213,13 +213,12 @@ rbldl_augur() {
   # acquisition facts and the honest trust-grade posture. The same gcrane-pushed
   # single-layer image rbgjl02 wrote (vouch.json at image root).
   buc_step "Decoding provenance envelope (:${RBGC_LODE_TAG_VOUCH})"
-  local -r z_vouch_dir="${ZRBLD0_AUGUR_PREFIX}vouch"
-  rm -rf "${z_vouch_dir}" || buc_die_now "Failed to clear vouch scratch dir: ${z_vouch_dir}"
+  local -r z_vouch_dir="${ZRBLD0_AUGUR_PREFIX}${RBCG_ARK_VOUCH_BASE}"
   rbfcg_gar_extract_artifact "${zSECRET_token}" "${z_pkg}" "${RBGC_LODE_TAG_VOUCH}" "${z_vouch_dir}" \
-    "No :${RBGC_LODE_TAG_VOUCH} envelope at ${z_pkg} — not a vouched Lode (capture incomplete or a legacy artifact)"
-  local -r z_vouch_json="${z_vouch_dir}/vouch.json"
+    "No :${RBGC_LODE_TAG_VOUCH} envelope at ${z_pkg} — not a ${RBCG_ARK_VOUCH_PAST} ${RBCG_LODE_BASE_LETTRINE} (capture incomplete or a legacy artifact)"
+  local -r z_vouch_json="${z_vouch_dir}/${RBCG_ARK_VOUCH_BASE}.json"
   test -f "${z_vouch_json}" \
-    || buc_die_now "Envelope artifact present but vouch.json missing for ${z_touchmark}"
+    || buc_die_now "Envelope artifact present but ${RBCG_ARK_VOUCH_BASE}.json missing for ${z_touchmark}"
 
   # Kind name comes from the envelope's own rblv_kind field — the kind-agnostic source
   # (a new Lode kind needs no change here; the prefix letter is shown as a cross-check).
@@ -270,7 +269,7 @@ rbldl_augur() {
   esac
 
   echo "" || buc_die_now
-  buc_success "Augur complete — Lode ${z_touchmark}"
+  buc_success "${RBCG_LODE_AUGUR_BASE_LETTRINE} complete — ${RBCG_LODE_BASE_LETTRINE} ${z_touchmark}"
 }
 
 rbldl_banish() {
@@ -278,13 +277,13 @@ rbldl_banish() {
 
   local -r z_touchmark="${BUZ_FOLIO:-}"
 
-  buc_doc_brief "Banish a Lode — delete the whole rbi_ld/<touchmark> GAR package"
-  buc_doc_param "touchmark" "Lode stamp to delete (e.g., b260602120000)"
+  buc_doc_brief "${RBCG_LODE_BANISH_BASE_LETTRINE} a ${RBCG_LODE_BASE_LETTRINE} — delete the whole rbi_ld/<touchmark> GAR package"
+  buc_doc_param "touchmark" "${RBCG_LODE_BASE_LETTRINE} stamp to delete (e.g., b260602120000)"
   buc_doc_shown || return 0
 
   test -n "${z_touchmark}" || buc_die_now "Touchmark parameter required"
 
-  buc_step "Authenticating as Director"
+  buc_step "Authenticating as ${RBCG_DIRECTOR_BASE_LETTRINE}"
   local zSECRET_token=""
   zSECRET_token=$(rbau_token_capture "${RBCC_mantle_director}") \
     || rbau_don_die "${RBCC_mantle_director}"
@@ -293,29 +292,29 @@ rbldl_banish() {
   local -r z_pkg_encoded="${z_pkg//\//%2F}"
 
   # Verify presence before delete so banish reports a clean not-found.
-  buc_step "Verifying Lode present: ${z_pkg}"
+  buc_step "Verifying ${RBCG_LODE_BASE_LETTRINE} present: ${z_pkg}"
   local -r z_tags_url="${ZRBFC0_GAR_API_BASE}/${ZRBFC0_GAR_PACKAGE_BASE}/packages/${z_pkg_encoded}/tags?pageSize=1"
   local -r z_probe_infix="rbld_banish_probe"
   rbuh_json "GET" "${z_tags_url}" "${zSECRET_token}" "${z_probe_infix}"
-  rbuh_require_ok "Probe Lode ${z_touchmark}" "${z_probe_infix}"
+  rbuh_require_ok "Probe ${RBCG_LODE_BASE_LETTRINE} ${z_touchmark}" "${z_probe_infix}"
 
   local z_tag_count=""
   z_tag_count=$(rbuh_json_field_capture "${z_probe_infix}" '(.tags // []) | length') \
     || buc_die_now "Failed to count tags for ${z_pkg}"
   test "${z_tag_count}" -gt 0 \
-    || buc_die_now "No Lode found at ${z_pkg} — nothing to banish"
+    || buc_die_now "No ${RBCG_LODE_BASE_LETTRINE} found at ${z_pkg} — nothing to ${RBCG_LODE_BANISH_BASE}"
 
-  buc_require "Will banish the whole Lode ${z_pkg} (cloud-dispatched delete)" "yes"
+  buc_require "Will ${RBCG_LODE_BANISH_BASE} the whole ${RBCG_LODE_BASE_LETTRINE} ${z_pkg} (cloud-dispatched delete)" "yes"
 
   # Cloud-dispatched delete: a Director-run build deletes the package in-pool by
   # convergence (GAR's parent-before-child FAILED_PRECONDITION; absence-poll to
   # 404 is the only success signal) — the build's success IS the delete outcome,
   # closing the host trust-200 LRO gap; see rbgjl06.
-  buc_step "Dispatching cloud delete for Lode package: ${z_pkg}"
-  rbldd_cloud_delete_dispatch "${zSECRET_token}" "Banish" "${ZRBLD0_BANISH_PREFIX}" "${z_pkg}"
+  buc_step "Dispatching cloud delete for ${RBCG_LODE_BASE_LETTRINE} package: ${z_pkg}"
+  rbldd_cloud_delete_dispatch "${zSECRET_token}" "${RBCG_LODE_BANISH_BASE_LETTRINE}" "${ZRBLD0_BANISH_PREFIX}" "${z_pkg}"
 
   echo "" || buc_die_now
-  buc_success "Lode banished: ${z_touchmark}"
+  buc_success "${RBCG_LODE_BASE_LETTRINE} ${RBCG_LODE_BANISH_PAST}: ${z_touchmark}"
 }
 
 # eof

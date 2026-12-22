@@ -51,6 +51,9 @@ readonly RBPC_freehold_subject="9657166c-8a2d-4f5d-bcd1-ef481ee31f3e"
 # and no drift. Bash stays mixed-case; the generated Rust is SCREAMING per Rust
 # convention, that casing the sole transform.
 rbpc_emit_consts() {
+  buc_doc_brief "Print the freehold test constants as Rust string constants on standard output"
+  buc_doc_shown || return 0
+
   printf '%s\n' "// RBPC freehold test constants (rbpc_constants.sh)" \
     || buc_die_now "rbpc_emit_consts: failed to write the header"
 

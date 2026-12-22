@@ -45,11 +45,17 @@ source "${BASH_SOURCE[0]%/*}/../rbc0/rbcg_breviary.sh" || buc_die_now "Failed to
 test -z "${ZRBOF_SOURCED:-}" || buc_die_now "Module rbof multiply sourced - check sourcing hierarchy"
 ZRBOF_SOURCED=1
 
+# The surface forms of the governed words this module speaks. The sourced file
+# carries its own inclusion guard, so a sibling sourcing it costs nothing.
+source "${BASH_SOURCE[0]%/*}/../../buk/bub0/bubg_breviary.sh" || buc_die_now "Failed to source bubg_breviary.sh"
+
 ######################################################################
 # Internal (zrbof_*)
 
 zrbof_kindle() {
   test -z "${ZRBOF_KINDLED:-}" || buc_die_now "Module rbof already kindled"
+
+  readonly ZRBOF_INSTATE_PREFIX="${BURD_TEMP_DIR}/rbof_instate_"
 
   readonly ZRBOF_KINDLED=1
 }
@@ -83,11 +89,11 @@ zrbof_require_foedus() {
   test -n "${z_avail}" || z_avail="(none)"
 
   test -n "${z_foedus}" \
-    || buc_reject "${z_band}" "Foedus identity required (param1). Available foedera: ${z_avail}"
+    || buc_reject "${z_band}" "${RBCG_FOEDUS_BASE_LETTRINE} identity required (param1). Available ${RBCG_FOEDUS_PLURAL}: ${z_avail}"
   [[ "${z_foedus}" == rbef_* ]] \
-    || buc_reject "${z_band}" "Foedus identity must bear the rbef_ sprue: ${z_foedus}. Available foedera: ${z_avail}"
+    || buc_reject "${z_band}" "${RBCG_FOEDUS_BASE_LETTRINE} identity must bear the rbef_ sprue: ${z_foedus}. Available ${RBCG_FOEDUS_PLURAL}: ${z_avail}"
   test -d "${RBCC_foedera_dir}/${z_foedus}" \
-    || buc_reject "${z_band}" "No foedus subdirectory '${z_foedus}' in the foedera library. Available foedera: ${z_avail}"
+    || buc_reject "${z_band}" "No ${RBCG_FOEDUS_BASE} subdirectory '${z_foedus}' in the ${RBCG_FOEDUS_PLURAL} library. Available ${RBCG_FOEDUS_PLURAL}: ${z_avail}"
 
   # A subdirectory can stand without its regime file: rbef_keycloak commits only an
   # rbrf.env.template until the test facility renders its git-ignored live regime
@@ -95,9 +101,9 @@ zrbof_require_foedus() {
   local z_rbrf=""
   local z_rbrf_status=0
   z_rbrf=$(rbcc_rbrf_file_flint_capture "${z_foedus}") || z_rbrf_status=$?
-  test "${z_rbrf_status}" -eq 0 || buc_reject "${z_band}" "Failed to resolve the regime path for foedus '${z_foedus}'"
+  test "${z_rbrf_status}" -eq 0 || buc_reject "${z_band}" "Failed to resolve the regime path for ${RBCG_FOEDUS_BASE} '${z_foedus}'"
   test -f "${z_rbrf}" \
-    || buc_reject "${z_band}" "Foedus '${z_foedus}' has no rbrf.env. Available foedera: ${z_avail}"
+    || buc_reject "${z_band}" "${RBCG_FOEDUS_BASE_LETTRINE} '${z_foedus}' has no rbrf.env. Available ${RBCG_FOEDUS_PLURAL}: ${z_avail}"
 }
 
 # Extract one RBRF_ assignment value from a foedus's rbrf.env by PARSING the file
@@ -132,8 +138,8 @@ rbof_descry() {
   # The foedus operand arrives via the BUZ_FOLIO env channel (param1 colophon).
   local -r z_foedus="${BUZ_FOLIO:-}"
 
-  buc_doc_brief "Descry a standing foedus — read its provider's presence under the manor pool (healthy, or a named deficit); read-only"
-  buc_doc_param "foedus" "Foedus identity — the rbef_ subdirectory name of a standing foedus in the moorings foedera library"
+  buc_doc_brief "${RBCG_FOEDUS_DESCRY_BASE_LETTRINE} a standing ${RBCG_FOEDUS_BASE} — read its provider's presence under the ${RBCG_MANOR_BASE} pool (healthy, or a named deficit); read-only"
+  buc_doc_param "${RBCG_FOEDUS_BASE}" "${RBCG_FOEDUS_BASE_LETTRINE} identity — the rbef_ subdirectory name of a standing ${RBCG_FOEDUS_BASE} in the ${BUBG_MOORINGS_BASE} ${RBCG_FOEDUS_PLURAL} library"
   buc_doc_shown || return 0
 
   zrbof_require_foedus "${z_foedus}" "${RBCG_FOEDUS_DESCRY_DENTIL}"
@@ -145,21 +151,21 @@ rbof_descry() {
   local z_rbrf=""
   local z_rbrf_status=0
   z_rbrf=$(rbcc_rbrf_file_flint_capture "${z_foedus}") || z_rbrf_status=$?
-  test "${z_rbrf_status}" -eq 0 || buc_reject "${RBCG_FOEDUS_DESCRY_DENTIL}" "Failed to resolve the regime path for foedus '${z_foedus}'"
+  test "${z_rbrf_status}" -eq 0 || buc_reject "${RBCG_FOEDUS_DESCRY_DENTIL}" "Failed to resolve the regime path for ${RBCG_FOEDUS_BASE} '${z_foedus}'"
   local z_org=""
   local z_pool=""
   local z_provider=""
   local z_org_status=0
   z_org=$(zrbof_rbrf_field_capture "${RBCC_rbrw_file}" "RBRW_ORG_ID") || z_org_status=$?
-  test "${z_org_status}" -eq 0 || buc_reject "${RBCG_FOEDUS_DESCRY_DENTIL}" "Manor workforce regime carries no RBRW_ORG_ID: ${RBCC_rbrw_file}"
+  test "${z_org_status}" -eq 0 || buc_reject "${RBCG_FOEDUS_DESCRY_DENTIL}" "${RBCG_MANOR_BASE_LETTRINE} workforce regime carries no RBRW_ORG_ID: ${RBCC_rbrw_file}"
   local z_pool_status=0
   z_pool=$(zrbof_rbrf_field_capture "${RBCC_rbrw_file}" "RBRW_WORKFORCE_POOL_ID") || z_pool_status=$?
-  test "${z_pool_status}" -eq 0 || buc_reject "${RBCG_FOEDUS_DESCRY_DENTIL}" "Manor workforce regime carries no RBRW_WORKFORCE_POOL_ID: ${RBCC_rbrw_file}"
+  test "${z_pool_status}" -eq 0 || buc_reject "${RBCG_FOEDUS_DESCRY_DENTIL}" "${RBCG_MANOR_BASE_LETTRINE} workforce regime carries no RBRW_WORKFORCE_POOL_ID: ${RBCC_rbrw_file}"
   local z_provider_status=0
   z_provider=$(zrbof_rbrf_field_capture "${z_rbrf}" "RBRF_PROVIDER_ID") || z_provider_status=$?
-  test "${z_provider_status}" -eq 0 || buc_reject "${RBCG_FOEDUS_DESCRY_DENTIL}" "Foedus '${z_foedus}' rbrf.env carries no RBRF_PROVIDER_ID: ${z_rbrf}"
+  test "${z_provider_status}" -eq 0 || buc_reject "${RBCG_FOEDUS_DESCRY_DENTIL}" "${RBCG_FOEDUS_BASE_LETTRINE} '${z_foedus}' rbrf.env carries no RBRF_PROVIDER_ID: ${z_rbrf}"
 
-  buc_step "Descry foedus ${z_foedus} — provider ${z_provider} under pool ${z_pool} (organizations/${z_org})"
+  buc_step "${RBCG_FOEDUS_DESCRY_BASE_LETTRINE} ${RBCG_FOEDUS_BASE} ${z_foedus} — provider ${z_provider} under pool ${z_pool} (organizations/${z_org})"
 
   # Payor OAuth — the same credential affiance/jilt use to work the org-level
   # workforce pool (workforcePools.get is org-scoped; the payor holds it). The
@@ -179,7 +185,7 @@ rbof_descry() {
   # stand under a different id; the manor-setup finisher reconciles). A broken
   # read (any other code) is descry's OWN error, not a verdict — reject in
   # descry's band.
-  buc_step "Confirm manor pool coordinates"
+  buc_step "Confirm ${RBCG_MANOR_BASE} pool coordinates"
   rbuh_json "GET" "${z_pools_base}/${z_pool}" "${zSECRET_token}" "descry_pool_get"
   local z_pool_code=""
   local z_pool_code_status=0
@@ -201,7 +207,7 @@ rbof_descry() {
       z_verdict="coordinate-drift"
       ;;
     *)
-      buc_reject "${RBCG_FOEDUS_DESCRY_DENTIL}" "Unexpected HTTP ${z_pool_code} reading workforce pool ${z_pool} — descry cannot determine health"
+      buc_reject "${RBCG_FOEDUS_DESCRY_DENTIL}" "Unexpected HTTP ${z_pool_code} reading workforce pool ${z_pool} — ${RBCG_FOEDUS_DESCRY_BASE} cannot determine health"
       ;;
   esac
 
@@ -219,7 +225,7 @@ rbof_descry() {
     case "${z_provider_code}" in
       200) z_verdict="healthy" ;;
       404) z_verdict="provider-absent" ;;
-      *)   buc_reject "${RBCG_FOEDUS_DESCRY_DENTIL}" "Unexpected HTTP ${z_provider_code} reading provider ${z_provider} — descry cannot determine health" ;;
+      *)   buc_reject "${RBCG_FOEDUS_DESCRY_DENTIL}" "Unexpected HTTP ${z_provider_code} reading provider ${z_provider} — ${RBCG_FOEDUS_DESCRY_BASE} cannot determine health" ;;
     esac
   fi
 
@@ -229,9 +235,9 @@ rbof_descry() {
   buf_write_fact_multi "${z_foedus}" "${RBCC_fact_ext_foedus_health}" "${z_verdict}"
 
   if test "${z_verdict}" = "healthy"; then
-    buc_success "Foedus ${z_foedus} is HEALTHY — provider ${z_provider} present under pool ${z_pool}"
+    buc_success "${RBCG_FOEDUS_BASE_LETTRINE} ${z_foedus} is HEALTHY — provider ${z_provider} present under pool ${z_pool}"
   else
-    buc_warn "Foedus ${z_foedus} is NOT healthy — verdict '${z_verdict}' (provider ${z_provider}, pool ${z_pool})"
+    buc_warn "${RBCG_FOEDUS_BASE_LETTRINE} ${z_foedus} is NOT healthy — verdict '${z_verdict}' (provider ${z_provider}, pool ${z_pool})"
   fi
 }
 
@@ -241,7 +247,7 @@ rbof_descry() {
 rbof_canvass() {
   zrbof_sentinel
 
-  buc_doc_brief "Canvass the manor's foedera — enumerate every provider under the one workforce pool, emitting per-foedus fact files and marking the regime-selected one; read-only"
+  buc_doc_brief "${RBCG_FOEDUS_CANVASS_BASE_LETTRINE} the ${RBCG_MANOR_POSSESSIVE} ${RBCG_FOEDUS_PLURAL} — enumerate every provider under the one workforce pool, emitting per-${RBCG_FOEDUS_BASE} fact files and marking the regime-selected one; read-only"
   buc_doc_shown || return 0
 
   # The manor's ONE workforce pool id is manor-level (RBRW) — the same for every
@@ -251,15 +257,15 @@ rbof_canvass() {
   # pool coordinates. A selector pointing at no library foedus is corrupt repo
   # regime, not a canvass verdict.
   local -r z_active="${RBRR_ACTIVE_FOEDUS:-}"
-  test -n "${z_active}" || buc_die_now "RBRR_ACTIVE_FOEDUS is empty — the repo regime selects no active foedus"
+  test -n "${z_active}" || buc_die_now "RBRR_ACTIVE_FOEDUS is empty — the repo regime selects no active ${RBCG_FOEDUS_BASE}"
   local z_active_rbrf=""
   z_active_rbrf=$(rbcc_rbrf_file_flint_capture "${z_active}") \
-    || buc_die_now "Failed to resolve the regime path for the active foedus '${z_active}'"
-  test -f "${z_active_rbrf}" || buc_die_now "Active foedus '${z_active}' has no rbrf.env in the foedera library: ${z_active_rbrf}"
+    || buc_die_now "Failed to resolve the regime path for the active ${RBCG_FOEDUS_BASE} '${z_active}'"
+  test -f "${z_active_rbrf}" || buc_die_now "Active ${RBCG_FOEDUS_BASE} '${z_active}' has no rbrf.env in the ${RBCG_FOEDUS_PLURAL} library: ${z_active_rbrf}"
 
   local z_pool=""
   z_pool=$(zrbof_rbrf_field_capture "${RBCC_rbrw_file}" "RBRW_WORKFORCE_POOL_ID") \
-    || buc_die_now "Manor workforce regime carries no RBRW_WORKFORCE_POOL_ID: ${RBCC_rbrw_file}"
+    || buc_die_now "${RBCG_MANOR_BASE_LETTRINE} workforce regime carries no RBRW_WORKFORCE_POOL_ID: ${RBCC_rbrw_file}"
 
   # Correlation map: every library foedus's configured provider id. A listed
   # provider matching one of these ids IS that foedus (the canvass→rbef_
@@ -286,7 +292,7 @@ rbof_canvass() {
     z_lib_provider+=("${z_lib_pid}")
   done
 
-  buc_step "Canvass foedera — providers under pool ${z_pool}"
+  buc_step "${RBCG_FOEDUS_CANVASS_BASE_LETTRINE} ${RBCG_FOEDUS_PLURAL} — providers under pool ${z_pool}"
 
   # Payor OAuth — listing the org pool's providers is the same org-level
   # authority affiance/jilt wield; depot mantles cannot reach it. The credless
@@ -299,9 +305,9 @@ rbof_canvass() {
   local -r z_nl=$'\n'
 
   buc_info ""
-  buc_info "=== FOEDUS CANVASS ==="
-  printf "%-24s %-24s %-12s %s\n" "FOEDUS" "PROVIDER" "STATE" "SELECTED" \
-    || buc_die_now "Failed to print the foedus table header"
+  buc_info "=== ${RBCG_FOEDUS_BASE_VERSAL} ${RBCG_FOEDUS_CANVASS_BASE_VERSAL} ==="
+  printf "%-24s %-24s %-12s %s\n" "${RBCG_FOEDUS_BASE_VERSAL}" "PROVIDER" "STATE" "SELECTED" \
+    || buc_die_now "Failed to print the ${RBCG_FOEDUS_BASE} table header"
 
   # Per-iteration synthesized locals (declare outside, assign inside)
   local z_page=1
@@ -386,7 +392,7 @@ rbof_canvass() {
       buf_write_fact_multi "${z_stem}" "${RBCC_fact_ext_foedus}" "${z_fact_value}"
 
       printf "%-24s %-24s %-12s %s\n" "${z_matched:--}" "${z_p_id}" "${z_p_state}" "${z_selected}" \
-        || buc_die_now "Failed to print the foedus table row for ${z_p_id}"
+        || buc_die_now "Failed to print the ${RBCG_FOEDUS_BASE} table row for ${z_p_id}"
       z_total=$((z_total + 1))
       test -z "${z_matched}" || z_matched_count=$((z_matched_count + 1))
 
@@ -401,27 +407,27 @@ rbof_canvass() {
   done
 
   if test "${z_pool_absent}" = "true"; then
-    buc_warn "Workforce pool ${z_pool} is absent from the Manor — no pool, so no foedera stand"
-    buc_success "Canvass complete — manor holds no foedera (pool absent)"
+    buc_warn "Workforce pool ${z_pool} is absent from the ${RBCG_MANOR_BASE_LETTRINE} — no pool, so no ${RBCG_FOEDUS_PLURAL} stand"
+    buc_success "${RBCG_FOEDUS_CANVASS_BASE_LETTRINE} complete — ${RBCG_MANOR_BASE} holds no ${RBCG_FOEDUS_PLURAL} (pool absent)"
     return 0
   fi
 
   buc_info ""
   buc_info "=== SUMMARY ==="
-  buc_info "Foedera (providers): ${z_total}"
+  buc_info "${RBCG_FOEDUS_PLURAL_LETTRINE} (providers): ${z_total}"
   buc_info "In library:          ${z_matched_count}"
   buc_info "Unmatched:           $((z_total - z_matched_count))"
 
   if test "${z_total}" -eq 0; then
-    buc_success "Canvass complete — manor holds no foedera under pool ${z_pool}"
+    buc_success "${RBCG_FOEDUS_CANVASS_BASE_LETTRINE} complete — ${RBCG_MANOR_BASE} holds no ${RBCG_FOEDUS_PLURAL} under pool ${z_pool}"
     return 0
   fi
 
   if test "${z_selected_seen}" = "true"; then
-    buc_success "Canvass complete — ${z_total} foedera; regime-selected foedus ${z_active} stands in the Manor"
+    buc_success "${RBCG_FOEDUS_CANVASS_BASE_LETTRINE} complete — ${z_total} ${RBCG_FOEDUS_PLURAL}; regime-selected ${RBCG_FOEDUS_BASE} ${z_active} stands in the ${RBCG_MANOR_BASE_LETTRINE}"
   else
-    buc_warn "Regime-selected foedus ${z_active} has no standing provider in the Manor"
-    buc_success "Canvass complete — ${z_total} foedera; the regime-selected foedus is not among them"
+    buc_warn "Regime-selected ${RBCG_FOEDUS_BASE} ${z_active} has no standing provider in the ${RBCG_MANOR_BASE_LETTRINE}"
+    buc_success "${RBCG_FOEDUS_CANVASS_BASE_LETTRINE} complete — ${z_total} ${RBCG_FOEDUS_PLURAL}; the regime-selected ${RBCG_FOEDUS_BASE} is not among them"
   fi
 }
 
@@ -433,8 +439,8 @@ rbof_instate() {
 
   local -r z_foedus="${BUZ_FOLIO:-}"
 
-  buc_doc_brief "Instate a standing foedus as active — re-point the RBRR_ACTIVE_FOEDUS selector in rbrr.env (atomic, uncommitted; the operator commits)"
-  buc_doc_param "foedus" "Foedus identity — the rbef_ subdirectory name of a standing foedus in the moorings foedera library"
+  buc_doc_brief "${RBCG_FOEDUS_INSTATE_BASE_LETTRINE} a standing ${RBCG_FOEDUS_BASE} as active — re-point the RBRR_ACTIVE_FOEDUS selector in rbrr.env (atomic, uncommitted; the operator commits)"
+  buc_doc_param "${RBCG_FOEDUS_BASE}" "${RBCG_FOEDUS_BASE_LETTRINE} identity — the rbef_ subdirectory name of a standing ${RBCG_FOEDUS_BASE} in the ${BUBG_MOORINGS_BASE} ${RBCG_FOEDUS_PLURAL} library"
   buc_doc_shown || return 0
 
   zrbof_require_foedus "${z_foedus}" "${RBCG_FOEDUS_INSTATE_DENTIL}"
@@ -450,7 +456,7 @@ rbof_instate() {
 
   local -r z_var="RBRR_ACTIVE_FOEDUS"
   local -r z_line_new="${z_var}=${z_foedus}"
-  local -r z_tmp="${BURD_TEMP_DIR}/rbof_instate_rbrr.env.new"
+  local -r z_tmp="${ZRBOF_INSTATE_PREFIX}rbrr.env.new"
   local z_line=""
   local z_found=false
   while IFS= read -r z_line || test -n "${z_line}"; do
@@ -467,12 +473,12 @@ rbof_instate() {
   # that must already exist — a missing assignment is a corrupt repo regime, not
   # an append site.
   test "${z_found}" = "true" \
-    || buc_die_now "No ${z_var} assignment in ${z_file} — the selector must be enrolled and present before instate can re-point it"
+    || buc_die_now "No ${z_var} assignment in ${z_file} — the selector must be enrolled and present before ${RBCG_FOEDUS_INSTATE_BASE} can re-point it"
 
   mv "${z_tmp}" "${z_file}" || buc_die_now "Failed to finalize ${z_file}"
 
-  buc_success "Instated ${z_foedus} as the active foedus: ${z_var}=${z_foedus}"
-  buc_info "Commit the rbrr.env change with your usual git workflow; the authenticate-against-active consumers (avow, the accessor, the federated-access and mantle-access probes) require the selector committed before they run."
+  buc_success "${RBCG_FOEDUS_INSTATE_PAST_LETTRINE} ${z_foedus} as the active ${RBCG_FOEDUS_BASE}: ${z_var}=${z_foedus}"
+  buc_info "Commit the rbrr.env change with your usual git workflow; the authenticate-against-active consumers (${RBCG_AVOW_BASE}, the accessor, the federated-access and ${RBCG_MANTLE_BASE}-access probes) require the selector committed before they run."
 }
 
 # eof

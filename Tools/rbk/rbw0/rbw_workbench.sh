@@ -53,7 +53,7 @@ rbw_show() {
 # Routing
 
 rbw_route() {
-  local z_command="${1:-}"
+  local -r z_command="${1:-}"
   shift || buc_die_now "rbw_route: command required"
 
   rbw_show "Routing command: ${z_command} with args: $*"
@@ -73,7 +73,7 @@ rbw_route() {
 }
 
 rbw_main() {
-  local z_command="${1:-}"
+  local -r z_command="${1:-}"
   test "$#" -eq 0 || shift
 
   test -n "${z_command}" || buc_die_now "No command specified"
