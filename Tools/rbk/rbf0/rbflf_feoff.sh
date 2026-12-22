@@ -39,15 +39,15 @@ rbflf_feoff() {
   local -r z_vessel="${BUZ_FOLIO:-}"
   local -r z_express="${1:-}"
 
-  buc_doc_brief "${RBCG_DIRECTOR_FEOFF_BASE_LETTRINE} a ${RBCG_ARK_CONJURE_BASE} vessel — elect its base anchor from a bole Lode touchmark (express-or-chain), rewriting RBRV_IMAGE_n_ANCHOR in the vessel's rbrv.env"
-  buc_doc_param "vessel"    "Vessel sigil or path to vessel directory"
-  buc_doc_param "touchmark" "Bole Lode touchmark (e.g., b260327172456); optional — absent, falls back to the bole touchmark an ${RBCG_LODE_ENSCONCE_BASE} chained forward"
+  buc_doc_brief "${RBCG_DIRECTOR_FEOFF_BASE_LETTRINE} a ${RBCG_ARK_CONJURE_BASE} ${RBCG_VESSEL_BASE} — elect its base anchor from a bole ${RBCG_LODE_BASE_LETTRINE} touchmark (express-or-chain), rewriting RBRV_IMAGE_n_ANCHOR in the ${RBCG_VESSEL_POSSESSIVE} rbrv.env"
+  buc_doc_param "${RBCG_VESSEL_BASE}"    "${RBCG_VESSEL_BASE_LETTRINE} sigil or path to ${RBCG_VESSEL_BASE} directory"
+  buc_doc_param "touchmark" "Bole ${RBCG_LODE_BASE_LETTRINE} touchmark (e.g., b260327172456); optional — absent, falls back to the bole touchmark an ${RBCG_LODE_ENSCONCE_BASE} chained forward"
   buc_doc_shown || return 0
 
   # Relay-then-read (RBr_3e7): forward the chain baton before any read or failure point.
   buf_relay || buc_die_now "Failed to relay chained facts"
 
-  test -n "${z_vessel}" || buc_die_now "Vessel required (param1)"
+  test -n "${z_vessel}" || buc_die_now "${RBCG_VESSEL_BASE_LETTRINE} required (param1)"
 
   # Resolve the vessel directory (sigil or path). feoff rewrites the rbrv.env
   # text directly — like the election it replaces, it never loads the vessel
@@ -55,9 +55,9 @@ rbflf_feoff() {
   rbfcv_resolve_vessel "${z_vessel}"
   local z_vessel_dir
   z_vessel_dir=$(<"${ZRBFC0_VESSEL_RESOLVED_DIR_FILE}") || buc_die_now "Failed to read: ${ZRBFC0_VESSEL_RESOLVED_DIR_FILE}"
-  test -n "${z_vessel_dir}" || buc_die_now "Empty resolved vessel path"
+  test -n "${z_vessel_dir}" || buc_die_now "Empty resolved ${RBCG_VESSEL_BASE} path"
   local -r z_rbrv_file="${z_vessel_dir%/}/${RBCC_rbrv_file}"
-  test -f "${z_rbrv_file}" || buc_die_now "Vessel regime file not found: ${z_rbrv_file}"
+  test -f "${z_rbrv_file}" || buc_die_now "${RBCG_VESSEL_BASE_LETTRINE} regime file not found: ${z_rbrv_file}"
   local z_sigil="${z_vessel_dir%/}"
   z_sigil="${z_sigil##*/}"
 
@@ -82,7 +82,7 @@ rbflf_feoff() {
   local z_kind_status=0
   z_kind=$(rbldk_decode_touchmark_kind_capture "${z_touchmark}") || z_kind_status=$?
   test "${z_kind_status}" -eq 0 \
-    || buc_reject "${RBCG_CHAIN_DENTIL}" "Touchmark '${z_touchmark}' has no recognizable Lode kind prefix"
+    || buc_reject "${RBCG_CHAIN_DENTIL}" "Touchmark '${z_touchmark}' has no recognizable ${RBCG_LODE_BASE_LETTRINE} kind prefix"
   test "${z_kind}" = "${RBGC_LODE_KIND_BOLE}" \
     || buc_reject "${RBCG_CHAIN_DENTIL}" "Touchmark '${z_touchmark}' is kind '${z_kind}', not a bole — ${RBCG_DIRECTOR_FEOFF_BASE} elects a base anchor, which only a bole capture carries"
 
@@ -105,8 +105,8 @@ rbflf_feoff() {
   done < "${z_rbrv_file}"
   case "${z_count}" in
     1) ;;
-    0) buc_die_now "Vessel '${z_sigil}' has no populated RBRV_IMAGE_n_ORIGIN slot — nothing to ${RBCG_DIRECTOR_FEOFF_BASE} (${RBCG_DIRECTOR_FEOFF_BASE} elects the anchor for a ${RBCG_ARK_CONJURE_BASE} base origin)" ;;
-    *) buc_die_now "Vessel '${z_sigil}' has ${z_count} populated RBRV_IMAGE_n_ORIGIN slots — the touchmark cannot disambiguate which to anchor; pin the anchor manually" ;;
+    0) buc_die_now "${RBCG_VESSEL_BASE_LETTRINE} '${z_sigil}' has no populated RBRV_IMAGE_n_ORIGIN slot — nothing to ${RBCG_DIRECTOR_FEOFF_BASE} (${RBCG_DIRECTOR_FEOFF_BASE} elects the anchor for a ${RBCG_ARK_CONJURE_BASE} base origin)" ;;
+    *) buc_die_now "${RBCG_VESSEL_BASE_LETTRINE} '${z_sigil}' has ${z_count} populated RBRV_IMAGE_n_ORIGIN slots — the touchmark cannot disambiguate which to anchor; pin the anchor manually" ;;
   esac
 
   buc_step "Electing base ANCHOR for ${z_sigil} (slot ${z_slot}, source ${z_source})"
@@ -114,7 +114,7 @@ rbflf_feoff() {
   # Replace-or-append the chosen slot's ANCHOR line.
   local -r z_anchor_var="RBRV_IMAGE_${z_slot}_ANCHOR"
   local -r z_anchor_line="${z_anchor_var}=${z_locator}"
-  local -r z_tmp_file="${BURD_TEMP_DIR}/rbfl_feoff_${z_sigil}_${RBCC_rbrv_file}.new"
+  local -r z_tmp_file="${ZRBFL0_TEMP_PREFIX}feoff_${z_sigil}_${RBCC_rbrv_file}.new"
   local z_found=false
   while IFS= read -r z_line || test -n "${z_line}"; do
     if [[ "${z_line}" == "${z_anchor_var}"=* ]]; then

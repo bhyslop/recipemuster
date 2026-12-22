@@ -60,6 +60,10 @@ zrbfh_sentinel() {
 rbfh_dockerfile_check() {
   zrbfh_sentinel
 
+  buc_doc_brief "Check the FROM lines of a Dockerfile, rejecting the first that breaks the hygiene contract"
+  buc_doc_param "dockerfile" "Path to the Dockerfile to check"
+  buc_doc_shown || return 0
+
   local -r z_path="${1:-}"
   test -n "${z_path}" || buc_die_now "rbfh_dockerfile_check: Dockerfile path required"
   test -f "${z_path}" || buc_die_now "rbfh_dockerfile_check: Dockerfile not found: ${z_path}"

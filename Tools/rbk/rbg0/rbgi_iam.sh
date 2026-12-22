@@ -43,6 +43,10 @@ set -euo pipefail
 test -z "${ZRBGI_SOURCED:-}" || buc_die_now "Module rbgi multiply sourced - check sourcing hierarchy"
 ZRBGI_SOURCED=1
 
+# The surface forms of the governed words this module speaks. The sourced file
+# carries its own inclusion guard, so a sibling sourcing it costs nothing.
+source "${BASH_SOURCE[0]%/*}/../rbc0/rbcg_breviary.sh" || buc_die_now "Failed to source rbcg_breviary.sh"
+
 ######################################################################
 # Internal Functions (zrbgi_*)
 
@@ -177,6 +181,15 @@ rbgi_add_project_iam_role() {
   local -r z_member="${5:-}"
   local -r z_parent_infix="${6:-}"
 
+  buc_doc_brief "Add a project-scoped IAM role binding, waiting out propagation delay"
+  buc_doc_param "token"        "OAuth bearer token"
+  buc_doc_param "label"        "Name of the operation, for its messages"
+  buc_doc_param "resource"     "Base resource path of the project or organization"
+  buc_doc_param "role"         "IAM role"
+  buc_doc_param "member"       "IAM member, its type prefix included"
+  buc_doc_param "parent_infix" "Temp-file infix the responses register under"
+  buc_doc_shown || return 0
+
   test -n "${zSECRET_token}" || buc_die_now "Token required"
   buc_log_args "Using admin token (value not logged)"
 
@@ -203,14 +216,17 @@ rbgi_add_project_iam_role() {
   local -r z_prop_deadline=${RBGC_PROPAGATION_DEADLINE_SEC}
   local z_prop_attempt=0
   local z_prop_succeeded=0
+  local z_get_body=""
+  local z_get_infix=""
+  local z_set_body=""
 
   while :; do
     z_prop_attempt=$((z_prop_attempt + 1))
 
     buc_log_args "1) GET policy (v3) [attempt ${z_prop_attempt}]"
     buc_log_args "GET_POLICY_URL_DEBUG z_resource:${z_resource} z_get_url:${z_get_url}"
-    local z_get_body="${ZRBGI_PREFIX}${z_parent_infix}_get_body.json"
-    local z_get_infix="${z_parent_infix}-get-${z_prop_elapsed}s"
+    z_get_body="${ZRBGI_PREFIX}${z_parent_infix}_get_body.json"
+    z_get_infix="${z_parent_infix}-get-${z_prop_elapsed}s"
     printf '%s\n' '{"options":{"requestedPolicyVersion":3}}' > "${z_get_body}" \
       || buc_die_now "Failed to write ${z_get_body}"
     rbuh_json "POST" "${z_get_url}" "${zSECRET_token}" "${z_get_infix}" "${z_get_body}"
@@ -246,7 +262,7 @@ rbgi_add_project_iam_role() {
     z_new_policy_json=$(rbgi_jq_add_member_to_role_capture "${z_get_infix}" "${z_role}" "${z_member}" "${z_etag}") \
       || buc_die_now "Failed to compose policy JSON"
 
-    local z_set_body="${ZRBGI_PREFIX}${z_parent_infix}_set_body.json"
+    z_set_body="${ZRBGI_PREFIX}${z_parent_infix}_set_body.json"
     printf '{"policy":%s}\n' "${z_new_policy_json}" > "${z_set_body}" \
       || buc_die_now "Failed to write ${z_set_body}"
 
@@ -317,6 +333,15 @@ rbgi_add_repo_iam_role() {
   local -r z_repository="${5:-}"
   local -r z_role="${6:-}"
 
+  buc_doc_brief "Add a repository-scoped IAM role binding for a service account, waiting out propagation delay"
+  buc_doc_param "token"         "OAuth bearer token"
+  buc_doc_param "project_id"    "Project holding the repository"
+  buc_doc_param "account_email" "Service account email, no prefix"
+  buc_doc_param "location"      "Repository location"
+  buc_doc_param "repository"    "Repository name"
+  buc_doc_param "role"          "IAM role"
+  buc_doc_shown || return 0
+
   test -n "${zSECRET_token}"         || buc_die_now "Token required"
   test -n "${z_project_id}"    || buc_die_now "Project ID required"
   test -n "${z_account_email}" || buc_die_now "Service account email required"
@@ -346,10 +371,12 @@ rbgi_add_repo_iam_role() {
   local z_prop_attempt=0
 
   local z_prop_succeeded=0
+  local z_get_infix=""
+  local z_repo_set_body=""
 
   while :; do
     z_prop_attempt=$((z_prop_attempt + 1))
-    local z_get_infix="${ZRBGI_INFIX_REPO_ROLE}-${z_prop_elapsed}s"
+    z_get_infix="${ZRBGI_INFIX_REPO_ROLE}-${z_prop_elapsed}s"
 
     buc_log_args "1) GET repo IAM policy (v3) [attempt ${z_prop_attempt}]"
     rbuh_json "GET" "${z_get_url}" "${zSECRET_token}" "${z_get_infix}"
@@ -386,7 +413,7 @@ rbgi_add_repo_iam_role() {
       || buc_die_now "Failed to update policy JSON"
 
     buc_log_args '3) setIamPolicy (fatal on 409 — etag mismatch)'
-    local z_repo_set_body="${BURD_TEMP_DIR}/rbgi_repo_set_policy_body.json"
+    z_repo_set_body="${ZRBGI_PREFIX}repo_set_policy_body.json"
     printf '{"policy":%s}\n' "${z_updated_policy_json}" > "${z_repo_set_body}" \
       || buc_die_now "Failed to build repo setIamPolicy body"
 
@@ -444,6 +471,13 @@ rbgi_add_sa_iam_role() {
   local -r z_member_email="${3:-}"  # email only; function adds serviceAccount: prefix
   local -r z_role="${4:-}"
 
+  buc_doc_brief "Add an IAM role binding on one service account for another, waiting out propagation delay"
+  buc_doc_param "token"           "OAuth bearer token"
+  buc_doc_param "target_sa_email" "Service account the policy belongs to"
+  buc_doc_param "member_email"    "Member service account email, no prefix"
+  buc_doc_param "role"            "IAM role"
+  buc_doc_shown || return 0
+
   test -n "${zSECRET_token}" || buc_die_now "Token required"
 
   buc_log_args "Using admin token (value not logged)"
@@ -457,10 +491,10 @@ rbgi_add_sa_iam_role() {
   z_target_encoded=$(rbuh_urlencode_capture "${z_target_sa_email}") \
     || buc_die_now "Failed to encode SA email"
 
-  local z_verify_code
   rbuh_json "GET" \
     "${RBGC_API_ROOT_IAM}${RBGC_IAM_V1}/projects/-/serviceAccounts/${z_target_encoded}" \
                             "${zSECRET_token}" "${ZRBGI_INFIX_SA_IAM_VERIFY}"
+  local z_verify_code
   z_verify_code=$(rbuh_code_capture "${ZRBGI_INFIX_SA_IAM_VERIFY}") || buc_die_now "No HTTP code from SA verify"
   test "${z_verify_code}" = "200" || \
     buc_die_now "Target service account not accessible: ${z_target_sa_email} (HTTP ${z_verify_code})"
@@ -480,10 +514,12 @@ rbgi_add_sa_iam_role() {
   local z_prop_attempt=0
 
   local z_prop_succeeded=0
+  local z_get_infix=""
+  local z_set_body=""
 
   while :; do
     z_prop_attempt=$((z_prop_attempt + 1))
-    local z_get_infix="${ZRBGI_INFIX_ROLE}-${z_prop_elapsed}s"
+    z_get_infix="${ZRBGI_INFIX_ROLE}-${z_prop_elapsed}s"
 
     buc_log_args "1) GET SA IAM policy (v3) [attempt ${z_prop_attempt}]"
     rbuh_json "POST" "${z_sa_resource}:getIamPolicy" "${zSECRET_token}" \
@@ -521,7 +557,7 @@ rbgi_add_sa_iam_role() {
       || buc_die_now "Failed to update SA IAM policy"
 
     buc_log_args '3) setIamPolicy (fatal on 409 — etag mismatch)'
-    local z_set_body="${BURD_TEMP_DIR}/rbgi_sa_set_policy_body.json"
+    z_set_body="${ZRBGI_PREFIX}sa_set_policy_body.json"
     printf '{"policy":%s}\n' "${z_updated_policy_json}" > "${z_set_body}" \
       || buc_die_now "Failed to build SA setIamPolicy body"
 
@@ -588,6 +624,13 @@ rbgi_add_sa_principal_iam_role() {
   local -r z_member_principal="${3:-}"  # full principal://… member, passed verbatim
   local -r z_role="${4:-}"
 
+  buc_doc_brief "Add an IAM role binding on a service account for a federated workforce principal, waiting out propagation delay"
+  buc_doc_param "token"            "OAuth bearer token"
+  buc_doc_param "target_sa_email"  "Service account the policy belongs to"
+  buc_doc_param "member_principal" "Workforce principal, passed verbatim"
+  buc_doc_param "role"             "IAM role"
+  buc_doc_shown || return 0
+
   test -n "${zSECRET_token}"            || buc_die_now "Token required"
   test -n "${z_target_sa_email}"  || buc_die_now "Target SA email required"
   test -n "${z_member_principal}" || buc_die_now "Member principal required"
@@ -601,10 +644,10 @@ rbgi_add_sa_principal_iam_role() {
   z_target_encoded=$(rbuh_urlencode_capture "${z_target_sa_email}") \
     || buc_die_now "Failed to encode SA email"
 
-  local z_verify_code
   rbuh_json "GET" \
     "${RBGC_API_ROOT_IAM}${RBGC_IAM_V1}/projects/-/serviceAccounts/${z_target_encoded}" \
                             "${zSECRET_token}" "${ZRBGI_INFIX_SA_PRIN_VERIFY}"
+  local z_verify_code
   z_verify_code=$(rbuh_code_capture "${ZRBGI_INFIX_SA_PRIN_VERIFY}") || buc_die_now "No HTTP code from SA verify"
   test "${z_verify_code}" = "200" || \
     buc_die_now "Target service account not accessible: ${z_target_sa_email} (HTTP ${z_verify_code})"
@@ -624,10 +667,12 @@ rbgi_add_sa_principal_iam_role() {
   local z_prop_attempt=0
 
   local z_prop_succeeded=0
+  local z_get_infix=""
+  local z_set_body=""
 
   while :; do
     z_prop_attempt=$((z_prop_attempt + 1))
-    local z_get_infix="${ZRBGI_INFIX_SA_PRIN_ROLE}-${z_prop_elapsed}s"
+    z_get_infix="${ZRBGI_INFIX_SA_PRIN_ROLE}-${z_prop_elapsed}s"
 
     buc_log_args "1) GET SA IAM policy (v3) [attempt ${z_prop_attempt}]"
     rbuh_json "POST" "${z_sa_resource}:getIamPolicy" "${zSECRET_token}" \
@@ -663,7 +708,7 @@ rbgi_add_sa_principal_iam_role() {
       || buc_die_now "Failed to update SA IAM policy"
 
     buc_log_args '3) setIamPolicy (fatal on 409 — etag mismatch)'
-    local z_set_body="${BURD_TEMP_DIR}/rbgi_sa_prin_set_policy_body.json"
+    z_set_body="${ZRBGI_PREFIX}sa_prin_set_policy_body.json"
     printf '{"policy":%s}\n' "${z_updated_policy_json}" > "${z_set_body}" \
       || buc_die_now "Failed to build SA setIamPolicy body"
 
@@ -731,6 +776,13 @@ rbgi_poll_sa_iam_binding() {
   local -r z_member_email="${3:-}"  # email only; function adds serviceAccount: prefix
   local -r z_role="${4:-}"
 
+  buc_doc_brief "Poll the IAM policy of a service account until a role binding is visible"
+  buc_doc_param "token"           "OAuth bearer token"
+  buc_doc_param "target_sa_email" "Service account the policy belongs to"
+  buc_doc_param "member_email"    "Member service account email, no prefix"
+  buc_doc_param "role"            "IAM role"
+  buc_doc_shown || return 0
+
   test -n "${zSECRET_token}"           || buc_die_now "Token required"
   test -n "${z_target_sa_email}" || buc_die_now "Target SA email required"
   test -n "${z_member_email}"    || buc_die_now "Member email required"
@@ -745,8 +797,12 @@ rbgi_poll_sa_iam_binding() {
   buc_log_args "Read-back: waiting for ${z_role} on ${z_target_sa_email} to show ${z_member}"
 
   local z_elapsed=0
+  local z_poll_infix=""
+  local z_resp_file=""
+  local z_hits_file=""
+  local z_hits_stderr=""
   while :; do
-    local z_poll_infix="${ZRBGI_INFIX_SA_BINDING_POLL}-${z_elapsed}s"
+    z_poll_infix="${ZRBGI_INFIX_SA_BINDING_POLL}-${z_elapsed}s"
     # Non-fatal by grant: one failed read inside the poll is retried, and the loop's deadline is the gate
     rbuh_json "POST" "${z_sa_resource}:getIamPolicy" "${zSECRET_token}" \
       "${z_poll_infix}" "${ZRBGI_VERSION3_BODY}" \
@@ -758,9 +814,9 @@ rbgi_poll_sa_iam_binding() {
     test "${z_code_status}" -eq 0 || z_code=""
 
     if test "${z_code}" = "200"; then
-      local z_resp_file="${ZRBUH_PREFIX}${z_poll_infix}${ZRBUH_POSTFIX_JSON}"
-      local z_hits_file="${ZRBGI_PREFIX}${z_poll_infix}_binding_hits.txt"
-      local z_hits_stderr="${ZRBGI_PREFIX}${z_poll_infix}_binding_stderr.txt"
+      z_resp_file="${ZRBUH_PREFIX}${z_poll_infix}${ZRBUH_POSTFIX_JSON}"
+      z_hits_file="${ZRBGI_PREFIX}${z_poll_infix}_binding_hits.txt"
+      z_hits_stderr="${ZRBGI_PREFIX}${z_poll_infix}_binding_stderr.txt"
       jq -r --arg role "${z_role}" --arg member "${z_member}" \
         '[.bindings[]? | select(.role == $role) | .members[]? | select(. == $member)] | length' \
         "${z_resp_file}" > "${z_hits_file}" 2>"${z_hits_stderr}" \
@@ -792,6 +848,13 @@ rbgi_add_bucket_iam_role() {
   local -r z_account_email="${3:-}"
   local -r z_role="${4:-}"
 
+  buc_doc_brief "Add a bucket-scoped IAM role binding for a service account, waiting out propagation delay"
+  buc_doc_param "token"         "OAuth bearer token"
+  buc_doc_param "bucket_name"   "Bucket name"
+  buc_doc_param "account_email" "Service account email, no prefix"
+  buc_doc_param "role"          "IAM role"
+  buc_doc_shown || return 0
+
   test -n "${zSECRET_token}" || buc_die_now "Token required"
 
   buc_log_args "Using admin token (value not logged)"
@@ -812,10 +875,12 @@ rbgi_add_bucket_iam_role() {
   local z_prop_attempt=0
 
   local z_prop_succeeded=0
+  local z_get_infix=""
+  local z_bucket_set_body=""
 
   while :; do
     z_prop_attempt=$((z_prop_attempt + 1))
-    local z_get_infix="${ZRBGI_INFIX_BUCKET_IAM}-${z_prop_elapsed}s"
+    z_get_infix="${ZRBGI_INFIX_BUCKET_IAM}-${z_prop_elapsed}s"
 
     buc_log_args "1) GET bucket IAM policy (v3) [attempt ${z_prop_attempt}]"
     rbuh_json "GET" "${z_iam_url}?optionsRequestedPolicyVersion=3" "${zSECRET_token}" "${z_get_infix}"
@@ -852,7 +917,7 @@ rbgi_add_bucket_iam_role() {
       || buc_die_now "Failed to update bucket IAM policy"
 
     buc_log_args '3) setIamPolicy (fatal on 412 — etag mismatch; Storage uses 412 not 409)'
-    local z_bucket_set_body="${BURD_TEMP_DIR}/rbgi_bucket_set_policy_body.json"
+    z_bucket_set_body="${ZRBGI_PREFIX}bucket_set_policy_body.json"
     printf '%s\n' "${z_updated_policy_json}" > "${z_bucket_set_body}" \
       || buc_die_now "Failed to write bucket policy body"
 
@@ -917,6 +982,14 @@ rbgi_add_managed_folder_iam_role() {
   local -r z_account_email="${4:-}"
   local -r z_role="${5:-}"
 
+  buc_doc_brief "Grant an IAM role binding on a managed folder for a service account, waiting out propagation delay"
+  buc_doc_param "token"          "OAuth bearer token"
+  buc_doc_param "bucket_name"    "Bucket name"
+  buc_doc_param "managed_folder" "Managed folder name, a slash-terminated prefix"
+  buc_doc_param "account_email"  "Service account email, no prefix"
+  buc_doc_param "role"           "IAM role"
+  buc_doc_shown || return 0
+
   test -n "${zSECRET_token}"          || buc_die_now "Token required"
   test -n "${z_bucket_name}"    || buc_die_now "Bucket name required"
   test -n "${z_managed_folder}" || buc_die_now "Managed folder required"
@@ -943,10 +1016,12 @@ rbgi_add_managed_folder_iam_role() {
   local z_prop_attempt=0
 
   local z_prop_succeeded=0
+  local z_get_infix=""
+  local z_mf_set_body=""
 
   while :; do
     z_prop_attempt=$((z_prop_attempt + 1))
-    local z_get_infix="${ZRBGI_INFIX_MF_IAM}-${z_prop_elapsed}s"
+    z_get_infix="${ZRBGI_INFIX_MF_IAM}-${z_prop_elapsed}s"
 
     buc_log_args "1) GET managed-folder IAM policy (v3) [attempt ${z_prop_attempt}]"
     rbuh_json "GET" "${z_iam_url}?optionsRequestedPolicyVersion=3" "${zSECRET_token}" "${z_get_infix}"
@@ -983,7 +1058,7 @@ rbgi_add_managed_folder_iam_role() {
       || buc_die_now "Failed to update managed-folder IAM policy"
 
     buc_log_args '3) setIamPolicy (fatal on 412 — etag mismatch; Storage uses 412 not 409)'
-    local z_mf_set_body="${BURD_TEMP_DIR}/rbgi_managed_folder_set_policy_body.json"
+    z_mf_set_body="${ZRBGI_PREFIX}managed_folder_set_policy_body.json"
     printf '%s\n' "${z_updated_policy_json}" > "${z_mf_set_body}" \
       || buc_die_now "Failed to write managed-folder policy body"
 
@@ -1044,6 +1119,14 @@ rbgi_grant_secret_iam() {
   local -r z_role="${4:-}"
   local -r z_parent_infix="${5:-}"
 
+  buc_doc_brief "Grant an IAM role binding on a secret, waiting out propagation delay"
+  buc_doc_param "token"                "OAuth bearer token"
+  buc_doc_param "secret_resource_path" "Resource path of the secret"
+  buc_doc_param "member"               "IAM member, its type prefix included"
+  buc_doc_param "role"                 "IAM role"
+  buc_doc_param "parent_infix"         "Temp-file infix the responses register under"
+  buc_doc_shown || return 0
+
   test -n "${zSECRET_token}"                || buc_die_now "Token required"
   test -n "${z_secret_resource_path}" || buc_die_now "Secret resource path required"
   test -n "${z_member}"               || buc_die_now "Member required"
@@ -1069,10 +1152,12 @@ rbgi_grant_secret_iam() {
   local z_prop_attempt=0
 
   local z_prop_succeeded=0
+  local z_get_infix=""
+  local z_set_body=""
 
   while :; do
     z_prop_attempt=$((z_prop_attempt + 1))
-    local z_get_infix="${z_parent_infix}-get-${z_prop_elapsed}s"
+    z_get_infix="${z_parent_infix}-get-${z_prop_elapsed}s"
 
     buc_log_args "1) GET secret IAM policy (v3) [attempt ${z_prop_attempt}]"
     rbuh_json "GET" "${z_get_url}" "${zSECRET_token}" "${z_get_infix}"
@@ -1109,7 +1194,7 @@ rbgi_grant_secret_iam() {
       || buc_die_now "Failed to update secret IAM policy"
 
     buc_log_args '3) setIamPolicy (fatal on 409 — etag mismatch)'
-    local z_set_body="${ZRBGI_PREFIX}${z_parent_infix}_set_body.json"
+    z_set_body="${ZRBGI_PREFIX}${z_parent_infix}_set_body.json"
     printf '{"policy":%s}\n' "${z_updated_policy_json}" > "${z_set_body}" \
       || buc_die_now "Failed to build secret setIamPolicy body"
 
@@ -1191,6 +1276,15 @@ rbgi_revoke_project_member() {
   local -r z_member="${5:-}"
   local -r z_parent_infix="${6:-}"
 
+  buc_doc_brief "Revoke a project-scoped IAM member binding, an absent member being success"
+  buc_doc_param "token"        "OAuth bearer token"
+  buc_doc_param "label"        "Name of the operation, for its messages"
+  buc_doc_param "resource"     "Base resource path of the project or organization"
+  buc_doc_param "role"         "IAM role"
+  buc_doc_param "member"       "IAM member, its type prefix included"
+  buc_doc_param "parent_infix" "Temp-file infix the responses register under"
+  buc_doc_shown || return 0
+
   test -n "${zSECRET_token}"    || buc_die_now "Token required"
   test -n "${z_resource}" || buc_die_now "resource required"
   test -n "${z_role}"     || buc_die_now "role required"
@@ -1259,6 +1353,15 @@ rbgi_revoke_repo_member() {
   local -r z_repository="${5:-}"
   local -r z_role="${6:-}"
 
+  buc_doc_brief "Revoke a repository-scoped IAM member binding, an absent member being success"
+  buc_doc_param "token"         "OAuth bearer token"
+  buc_doc_param "project_id"    "Project holding the repository"
+  buc_doc_param "account_email" "Service account email, no prefix"
+  buc_doc_param "location"      "Repository location"
+  buc_doc_param "repository"    "Repository name"
+  buc_doc_param "role"          "IAM role"
+  buc_doc_shown || return 0
+
   test -n "${zSECRET_token}"         || buc_die_now "Token required"
   test -n "${z_project_id}"    || buc_die_now "Project ID required"
   test -n "${z_account_email}" || buc_die_now "Service account email required"
@@ -1292,7 +1395,7 @@ rbgi_revoke_repo_member() {
 
     if zrbgi_propagation_error_predicate "${z_get_infix}" "${z_get_code}" "${z_tolerance[@]}"; then
       test "${z_prop_elapsed}" -lt "${RBGC_PROPAGATION_DEADLINE_SEC}" \
-        || buc_die_now "Repo IAM: governor empowerment propagation timeout after ${z_prop_elapsed}s (last HTTP ${z_get_code})"
+        || buc_die_now "Repo IAM: ${RBCG_GOVERNOR_BASE} empowerment propagation timeout after ${z_prop_elapsed}s (last HTTP ${z_get_code})"
       buc_log_args "Repo getIamPolicy ${z_get_code} (caller-empowerment propagating); retry at ${z_prop_elapsed}s"
       sleep "${z_prop_delay}" || buc_die_now "Sleep failed during propagation backoff"
       z_prop_elapsed=$((z_prop_elapsed + z_prop_delay))
@@ -1313,7 +1416,7 @@ rbgi_revoke_repo_member() {
   z_updated_policy_json=$(rbgi_jq_remove_member_from_role_capture "${z_get_infix}" "${z_role}" "serviceAccount:${z_account_email}" "${z_etag}") \
     || buc_die_now "Failed to update policy JSON"
 
-  local -r z_set_body="${BURD_TEMP_DIR}/rbgi_repo_revoke_set_policy_body.json"
+  local -r z_set_body="${ZRBGI_PREFIX}repo_revoke_set_policy_body.json"
   printf '{"policy":%s}\n' "${z_updated_policy_json}" > "${z_set_body}" || buc_die_now "Failed to write repo setIamPolicy body"
 
   buc_log_args '2) setIamPolicy (409 fatal — single-writer invariant; transient retried)'
@@ -1352,6 +1455,13 @@ rbgi_revoke_sa_member() {
   local -r z_member_email="${3:-}"
   local -r z_role="${4:-}"
 
+  buc_doc_brief "Revoke an IAM member binding on a service account, an absent member being success"
+  buc_doc_param "token"           "OAuth bearer token"
+  buc_doc_param "target_sa_email" "Service account the policy belongs to"
+  buc_doc_param "member_email"    "Member service account email, no prefix"
+  buc_doc_param "role"            "IAM role"
+  buc_doc_shown || return 0
+
   test -n "${zSECRET_token}"           || buc_die_now "Token required"
   test -n "${z_target_sa_email}" || buc_die_now "Target SA email required"
   test -n "${z_member_email}"    || buc_die_now "Member email required"
@@ -1382,7 +1492,7 @@ rbgi_revoke_sa_member() {
 
     if zrbgi_propagation_error_predicate "${z_get_infix}" "${z_get_code}" "${z_tolerance[@]}"; then
       test "${z_prop_elapsed}" -lt "${RBGC_PROPAGATION_DEADLINE_SEC}" \
-        || buc_die_now "SA IAM: governor empowerment propagation timeout after ${z_prop_elapsed}s (last HTTP ${z_get_code})"
+        || buc_die_now "SA IAM: ${RBCG_GOVERNOR_BASE} empowerment propagation timeout after ${z_prop_elapsed}s (last HTTP ${z_get_code})"
       buc_log_args "SA getIamPolicy ${z_get_code} (caller-empowerment propagating); retry at ${z_prop_elapsed}s"
       sleep "${z_prop_delay}" || buc_die_now "Sleep failed during propagation backoff"
       z_prop_elapsed=$((z_prop_elapsed + z_prop_delay))
@@ -1403,7 +1513,7 @@ rbgi_revoke_sa_member() {
   z_updated_policy_json=$(rbgi_jq_remove_member_from_role_capture "${z_get_infix}" "${z_role}" "serviceAccount:${z_member_email}" "${z_etag}") \
     || buc_die_now "Failed to update SA IAM policy"
 
-  local -r z_set_body="${BURD_TEMP_DIR}/rbgi_sa_revoke_set_policy_body.json"
+  local -r z_set_body="${ZRBGI_PREFIX}sa_revoke_set_policy_body.json"
   printf '{"policy":%s}\n' "${z_updated_policy_json}" > "${z_set_body}" || buc_die_now "Failed to write SA setIamPolicy body"
 
   buc_log_args '2) setIamPolicy (409 fatal — single-writer invariant; transient retried)'
@@ -1445,6 +1555,13 @@ rbgi_revoke_sa_principal_member() {
   local -r z_member_principal="${3:-}"
   local -r z_role="${4:-}"
 
+  buc_doc_brief "Revoke an IAM binding on a service account from a federated workforce principal, an absent member being success"
+  buc_doc_param "token"            "OAuth bearer token"
+  buc_doc_param "target_sa_email"  "Service account the policy belongs to"
+  buc_doc_param "member_principal" "Workforce principal, passed verbatim"
+  buc_doc_param "role"             "IAM role"
+  buc_doc_shown || return 0
+
   test -n "${zSECRET_token}"            || buc_die_now "Token required"
   test -n "${z_target_sa_email}"  || buc_die_now "Target SA email required"
   test -n "${z_member_principal}" || buc_die_now "Member principal required"
@@ -1475,7 +1592,7 @@ rbgi_revoke_sa_principal_member() {
 
     if zrbgi_propagation_error_predicate "${z_get_infix}" "${z_get_code}" "${z_tolerance[@]}"; then
       test "${z_prop_elapsed}" -lt "${RBGC_PROPAGATION_DEADLINE_SEC}" \
-        || buc_die_now "SA IAM: governor empowerment propagation timeout after ${z_prop_elapsed}s (last HTTP ${z_get_code})"
+        || buc_die_now "SA IAM: ${RBCG_GOVERNOR_BASE} empowerment propagation timeout after ${z_prop_elapsed}s (last HTTP ${z_get_code})"
       buc_log_args "SA getIamPolicy ${z_get_code} (caller-empowerment propagating); retry at ${z_prop_elapsed}s"
       sleep "${z_prop_delay}" || buc_die_now "Sleep failed during propagation backoff"
       z_prop_elapsed=$((z_prop_elapsed + z_prop_delay))
@@ -1496,7 +1613,7 @@ rbgi_revoke_sa_principal_member() {
   z_updated_policy_json=$(rbgi_jq_remove_member_from_role_capture "${z_get_infix}" "${z_role}" "${z_member_principal}" "${z_etag}") \
     || buc_die_now "Failed to update SA IAM policy"
 
-  local -r z_set_body="${BURD_TEMP_DIR}/rbgi_sa_prin_revoke_set_policy_body.json"
+  local -r z_set_body="${ZRBGI_PREFIX}sa_prin_revoke_set_policy_body.json"
   printf '{"policy":%s}\n' "${z_updated_policy_json}" > "${z_set_body}" || buc_die_now "Failed to write SA setIamPolicy body"
 
   buc_log_args '2) setIamPolicy (409 fatal — single-writer invariant; transient retried)'
@@ -1562,7 +1679,7 @@ rbgi_jq_add_member_to_role_capture() {
   test -n "${z_role}"        || return 1
   test -n "${z_member}"      || return 1
 
-  local z_jq_filter='
+  local -r z_jq_filter='
       # Enforce RBGU standard: version=3 for all IAM policies
       .version = 3 |
       .bindings = (.bindings // []) |
@@ -1607,7 +1724,7 @@ rbgi_jq_remove_member_from_role_capture() {
   test -n "${z_role}"        || return 1
   test -n "${z_member}"      || return 1
 
-  local z_jq_filter='
+  local -r z_jq_filter='
       # Enforce RBGU standard: version=3 for all IAM policies
       .version = 3 |
       .bindings = (.bindings // []) |
@@ -1637,6 +1754,12 @@ rbgi_provision_service_agent() {
   local -r z_project_id="${2:-}"
   local -r zSECRET_token="${3:-}"
 
+  buc_doc_brief "Provision the service agent of an enabled API, noting its email"
+  buc_doc_param "api_service" "API service name"
+  buc_doc_param "project_id"  "Project that owns the agent"
+  buc_doc_param "token"       "OAuth bearer token"
+  buc_doc_shown || return 0
+
   test -n "${z_api_service}" || buc_die_now "rbgi_provision_service_agent: API service name required"
   test -n "${z_project_id}" || buc_die_now "rbgi_provision_service_agent: project ID required"
   test -n "${zSECRET_token}" || buc_die_now "rbgi_provision_service_agent: access token required"
@@ -1649,8 +1772,8 @@ rbgi_provision_service_agent() {
   rbuh_json "POST" "${z_url}" "${zSECRET_token}" "${z_infix}" ""
   rbuh_require_ok "Provision service agent ${z_api_service}" "${z_infix}"
 
-  local z_done
   local z_done_status=0
+  local z_done
   z_done=$(rbuh_json_field_capture "${z_infix}" ".done") || z_done_status=$?
   test "${z_done_status}" -eq 0 || z_done=""
 
@@ -1668,8 +1791,8 @@ rbgi_provision_service_agent() {
       z_final_infix="${z_infix}-poll-${z_elapsed}s"
       rbuh_json "GET" "${z_poll_url}" "${zSECRET_token}" "${z_final_infix}"
 
-      local z_code
       local z_code_status=0
+      local z_code
       z_code=$(rbuh_code_capture "${z_final_infix}") || z_code_status=$?
       test "${z_code_status}" -eq 0 || z_code=""
       test "${z_code}" = "200" || buc_die_now "Provision ${z_api_service}: poll failed (HTTP ${z_code})"
@@ -1685,8 +1808,8 @@ rbgi_provision_service_agent() {
     done
   fi
 
-  local z_email
   local z_email_status=0
+  local z_email
   z_email=$(rbuh_json_field_capture "${z_final_infix}" ".response.email") || z_email_status=$?
   test "${z_email_status}" -eq 0 || z_email=""
   test -n "${z_email}" || buc_die_now "Provision service agent ${z_api_service}: no email in response"

@@ -21,11 +21,16 @@
 # sourced by rbfd0_director): rbfdb_build — direct builds.create conjure
 # submission — with the support that partitions to it alone: the quota
 # preflight, the builds.create JSON stitcher, and the pouch (build-context)
-# push. Reads the entry's ZRBFD0_STITCH_PREFIX / ZRBFD0_CONTEXT_PREFIX /
-# ZRBFD0_RBGJB_STEPS_DIR kindle constants and the RBFD0_hallmark_echo_step_id
-# tinder; the anchor and registry preflights it calls live in rbfdp_preflight.sh.
+# push. Reads the entry's ZRBFD0_TEMP_PREFIX / ZRBFD0_STITCH_PREFIX /
+# ZRBFD0_CONTEXT_PREFIX / ZRBFD0_RBGJB_STEPS_DIR kindle constants and the
+# RBFD0_hallmark_echo_step_id tinder; the anchor and registry preflights it
+# calls live in rbfdp_preflight.sh.
 
 set -euo pipefail
+
+# The governed words this file prints, from rb's generated constants. The sourced
+# file carries its own inclusion guard, so a sibling sourcing it costs nothing.
+source "${BASH_SOURCE[0]%/*}/../rbc0/rbcg_breviary.sh" || buc_die_now "Failed to source rbcg_breviary.sh"
 
 ######################################################################
 # Internal Functions (zrbfdb_*)
@@ -99,7 +104,7 @@ zrbfdb_quota_preflight() {
 
   if test "${z_max_concurrent}" -lt "${RBRR_GCB_MIN_CONCURRENT_BUILDS}"; then
     buc_warn "Build quota insufficient: ${z_limit} vCPU quota / ${z_vcpus} vCPUs per build = ${z_max_concurrent} concurrent (need ${RBRR_GCB_MIN_CONCURRENT_BUILDS})"
-    buc_warn "Fresh depots start with a low quota. After some build activity, the Edit Quotas option becomes available."
+    buc_warn "Fresh ${RBCG_DEPOT_PLURAL} start with a low quota. After some build activity, the Edit Quotas option becomes available."
     buc_tabtarget "${RBZ_QUOTA_BUILD}"
   else
     buc_info "Quota OK: ${z_limit} vCPU / ${z_vcpus} per build = ${z_max_concurrent} concurrent (need ${RBRR_GCB_MIN_CONCURRENT_BUILDS})"
@@ -109,20 +114,23 @@ zrbfdb_quota_preflight() {
 zrbfdb_stitch_build_json() {
   zrbfd0_sentinel
 
-  local -r z_output_path="${1:?Output path required}"
-  local -r z_hallmark="${2:?Hallmark required}"
-  local -r z_context_tag="${3:?Context image tag required}"
+  local -r z_output_path="${1:-}"
+  local -r z_hallmark="${2:-}"
+  local -r z_context_tag="${3:-}"
+  test -n "${z_output_path}" || buc_die_now "zrbfdb_stitch_build_json: output path required"
+  test -n "${z_hallmark}"    || buc_die_now "zrbfdb_stitch_build_json: ${RBCG_HALLMARK_BASE} required"
+  test -n "${z_context_tag}" || buc_die_now "zrbfdb_stitch_build_json: context image tag required"
 
   buc_log_args "Stitching builds.create JSON to ${z_output_path}"
 
   # Preconditions: vessel loaded and git state captured
-  test -s "${ZRBFC0_VESSEL_SIGIL_FILE}" || buc_die_now "Vessel not loaded — call rbfcv_load_vessel first"
+  test -s "${ZRBFC0_VESSEL_SIGIL_FILE}" || buc_die_now "${RBCG_VESSEL_BASE_LETTRINE} not loaded — call rbfcv_load_vessel first"
   test -s "${ZRBFC0_GIT_INFO_FILE}"     || buc_die_now "Git info not captured — ensure git metadata is captured before stitch"
 
   buc_log_args 'Read vessel state for substitutions'
   local z_sigil
   z_sigil=$(<"${ZRBFC0_VESSEL_SIGIL_FILE}") || buc_die_now "Failed to read: ${ZRBFC0_VESSEL_SIGIL_FILE}"
-  test -n "${z_sigil}" || buc_die_now "Empty vessel sigil"
+  test -n "${z_sigil}" || buc_die_now "Empty ${RBCG_VESSEL_BASE} sigil"
   local -r z_dockerfile_name="${RBRV_CONJURE_DOCKERFILE##*/}"
   local -r z_platforms="${RBRV_CONJURE_PLATFORMS// /,}"
 
@@ -132,9 +140,17 @@ zrbfdb_stitch_build_json() {
   # Locator captures (z_image_locator_n) feed _RBGR_BASE_LOCATOR_n substitutions
   # for the in-pool preflight step, which HEAD-checks every populated slot.
   local -r z_gar_repo_base="${RBGD_GAR_LOCATION}${RBGC_GAR_HOST_SUFFIX}/${RBGD_GAR_PROJECT_ID}/${RBDC_GAR_REPOSITORY}"
-  local z_image_ref_1="" z_image_ref_2="" z_image_ref_3=""
-  local z_image_locator_1="" z_image_locator_2="" z_image_locator_3=""
-  local z_ri_n="" z_ri_origin_var="" z_ri_anchor_var="" z_ri_origin="" z_ri_anchor=""
+  local z_image_ref_1=""
+  local z_image_ref_2=""
+  local z_image_ref_3=""
+  local z_image_locator_1=""
+  local z_image_locator_2=""
+  local z_image_locator_3=""
+  local z_ri_n=""
+  local z_ri_origin_var=""
+  local z_ri_anchor_var=""
+  local z_ri_origin=""
+  local z_ri_anchor=""
   local z_ri_pkg_path=""
   local z_ri_tag=""
   local z_ri_ref=""
@@ -180,7 +196,7 @@ zrbfdb_stitch_build_json() {
     test "${z_remaining_count}" != "${z_p_count}" || break
     z_remaining_count="${z_remaining_count#*,}"
   done
-  buc_log_args "Vessel platforms: ${z_platform_count} (${z_platforms})"
+  buc_log_args "${RBCG_VESSEL_BASE_LETTRINE} platforms: ${z_platform_count} (${z_platforms})"
 
   buc_log_args 'Extract git state for substitutions'
   local -r z_stitch_git_commit_file="${ZRBFD0_STITCH_PREFIX}git_commit.txt"
@@ -412,8 +428,8 @@ zrbfdb_stitch_build_json() {
   # images: field — one per-platform attest tag per platform for SLSA provenance via CB images: push
   # These are durable provenance-carrying tags on the single attest package
   # (rbi_hm/<H>/attest); deleted only by abjure.
-  local z_images_file="${ZRBFD0_STITCH_PREFIX}images.json"
-  local z_attest_pkg="${RBGD_GAR_LOCATION}${RBGC_GAR_HOST_SUFFIX}/${RBGD_GAR_PROJECT_ID}/${RBDC_GAR_REPOSITORY}/${RBGL_HALLMARKS_ROOT}/${z_hallmark}/attest"
+  local -r z_images_file="${ZRBFD0_STITCH_PREFIX}images.json"
+  local -r z_attest_pkg="${RBGD_GAR_LOCATION}${RBGC_GAR_HOST_SUFFIX}/${RBGD_GAR_PROJECT_ID}/${RBDC_GAR_REPOSITORY}/${RBGL_HALLMARKS_ROOT}/${z_hallmark}/attest"
   local z_remaining_suffixes="${z_platform_suffixes_csv}"
   local z_img_suffix=""
   echo "[]" > "${z_images_file}" || buc_die_now "Failed to initialize images JSON"
@@ -690,7 +706,7 @@ rbfdb_build() {
   # Mint hallmark on host — same pattern as annex/graft: inscribe + realized
   buc_step "Minting hallmark on host"
   local -r z_inscribe_ts="${RBGC_HALLMARK_PREFIX_CONJURE}${BURD_NOW_STAMP:2:6}${BURD_NOW_STAMP:9:6}"
-  local -r z_realized_ts_file="${BURD_TEMP_DIR}/rbfd_realized_ts.txt"
+  local -r z_realized_ts_file="${ZRBFD0_TEMP_PREFIX}realized_ts.txt"
   date -u +%y%m%d%H%M%S > "${z_realized_ts_file}" \
     || buc_die_now "Failed to generate realized timestamp"
   local z_realized_ts
@@ -754,8 +770,8 @@ rbfdb_build() {
   test -n "${z_step_output}" \
     || buc_die_now "Build echoed no hallmark (buildStepOutputs[${z_step_index}] empty) — cannot corroborate host-minted hallmark"
 
-  local -r z_step_b64_file="${BURD_TEMP_DIR}/rbfd_step_b64.txt"
-  local -r z_step_decoded_file="${BURD_TEMP_DIR}/rbfd_step_decoded.txt"
+  local -r z_step_b64_file="${ZRBFD0_TEMP_PREFIX}step_b64.txt"
+  local -r z_step_decoded_file="${ZRBFD0_TEMP_PREFIX}step_decoded.txt"
   printf '%s\n' "${z_step_output}" > "${z_step_b64_file}" \
     || buc_die_now "Failed to write step output for decoding"
   rbgo_base64_decode_file_to_file "${z_step_b64_file}" "${z_step_decoded_file}" \
