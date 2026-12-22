@@ -34,6 +34,8 @@ zrbvz_kindle() {
 
   buz_enroll RBVZ_EPOPTEIA "rbvw-l" "rbve_cli.sh" "rbve_epopteia" "imprint" "Reads where each link the kit prints comes to rest, in a headless browser with a positive and a negative control on every page; the world is the imprint, the ref the one argument."
 
+  buz_enroll RBVZ_PARCEL "rbvw-R" "rbve_cli.sh" "rbve_parcel" "param1" "Forms a parcel for one target from this tree's committed kits, into an empty directory, and publishes it nowhere."
+
   # The Qualification Regime's doors: each takes the values file as its one
   # optional argument, rbrq.env beside the station file when given none.
   buz_enroll RBVZ_RBVQ_RENDER   "rbvw-qr" "rbvq_cli.sh" "rbvq_render"   "param1" "Displays every Qualification field as the file holds it, before any check, so a broken value stands visible beside the rest."

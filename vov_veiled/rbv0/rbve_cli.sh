@@ -25,6 +25,10 @@
 # Beside them the practice seat, a chore beside the ceremony that the practice
 # imprint alone carries, is handed the practice home behind the folio, and the maintainer
 # station's file and tool store, which the binary does not inherit.
+#
+# The parcel door alone drives another crate's binary, the parcel engine's: it
+# hands that engine this tree's own ground and the caller's two paths, and every
+# refusal of the call is the engine's.
 
 set -euo pipefail
 
@@ -40,6 +44,11 @@ source "${BURD_BUK_DIR}/buy0/buym_yelp.sh"
 # reaches its workers by tabtarget, needing no generated colophon constants.
 readonly ZRBVE_APP_COLLAR="rbvn_app"
 readonly ZRBVE_SUITE_COLLAR="rbvn_suite"
+
+# The parcel engine's app collar, weaned beside them, and the verb that engine
+# forms a parcel under.
+readonly ZRBVE_PARCEL_COLLAR="bpen_app"
+readonly ZRBVE_PARCEL_VERB="truss"
 
 # The kennel stands and is current, or refuse naming the whistle. THE KENNEL
 # BINARY IS DRIVEN, never a nested kennel tabtarget, so this dispatch stays the
@@ -149,6 +158,41 @@ rbve_epopteia() {
     "${z_rbve_binary}" epopteia "${BUZ_FOLIO:-}" "$@"
 }
 
+# Forms a parcel for one target from this tree's committed kits, into an empty directory, and publishes it nowhere.
+rbve_parcel() {
+  buc_doc_brief "Forms a parcel for one target from this tree's committed kits, into an empty directory, and publishes it nowhere."
+  buc_doc_shown || return 0
+
+  zrbve_kennel_or_die
+  buc_step "Building the parcel engine"
+  "${z_rbve_kennel}" heel "${ZRBVE_PARCEL_COLLAR}" || buc_die_now "The kennel's heel of ${ZRBVE_PARCEL_COLLAR} failed"
+  local -r z_engine="${BURD_TOOLS_DIR}/brk/bpe/target/release/bpx"
+  test -x "${z_engine}" || buc_die_now "Parcel engine binary not found: ${z_engine}"
+
+  local z_args=("${ZRBVE_PARCEL_VERB}" --forge "${BURD_REGIME_FILE}")
+
+  # The engine takes an empty path as the current directory, so an argument is
+  # named only where it has a value, and the engine refuses the one missing.
+  if test -n "${BUZ_FOLIO:-}"; then z_args+=(--burc "${BUZ_FOLIO}"); fi
+  if test -n "${1:-}"; then z_args+=(--into "${1}"); fi
+  test "$#" -eq 0 || shift
+
+  # The kits this tree may carry, read off the tools directory: a kit's name is
+  # its prefix and the letter k.
+  local z_dir=""
+  local z_kit=""
+  for z_dir in "${BURD_TOOLS_DIR}"/*k; do
+    test -d "${z_dir}" || continue
+    z_kit="${z_dir##*/}"
+    z_args+=(--kit "${z_kit}=${z_kit%k}")
+  done
+  z_args+=(--slash "c-" --hooks "h-" "$@")
+
+  buc_step "Forming a parcel"
+  buc_log_args "${z_args[@]}"
+  "${z_engine}" "${z_args[@]}"
+}
+
 rbve_test() {
   buc_doc_brief "Run the hierophant crate tests — the cut's self-proofs (totality, planted-leak sweep)"
   buc_doc_shown || return 0
@@ -166,6 +210,7 @@ zrbve_furnish() {
   buc_doc_env_row "BURD_BUK_DIR          " "BUK module directory (dispatch-provided)"
   buc_doc_env_row "BURD_TEMP_DIR         " "Temp directory (dispatch-provided)"
   buc_doc_env_row "BURD_TOOLS_DIR        " "Project tools root directory (dispatch-provided; the kennel's home)"
+  buc_doc_env_row "BURD_REGIME_FILE      " "This tree's burc.env (dispatch-provided; the parcel door names it as the forge's)"
   buc_doc_env_row "BURD_TACKROOM         " "The station's shared toolchain and registry store (dispatch-provided)"
   buc_doc_env_row "BURD_STATION_FILE     " "The BURS file the dispatch sourced (dispatch-provided; the practice seat copies from it)"
   buc_doc_env_row "BURD_OUTPUT_DIR       " "Output directory (dispatch-provided; the landing reading writes its report there)"
