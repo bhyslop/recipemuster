@@ -32,7 +32,7 @@ source "${BASH_SOURCE[0]%/*}/../rbc0/rbcg_breviary.sh" || buc_die_now "Failed to
 rbhodf_director_first_build() {
   zrbho0_sentinel
 
-  buc_doc_brief "${RBHO0_TRACK_FIRST_BUILD} — conclave, conjure, tour, summon, abjure"
+  buc_doc_brief "${RBHO0_TRACK_FIRST_BUILD} — ${RBCG_LODE_CONCLAVE_BASE}, ${RBCG_ARK_CONJURE_BASE}, tour, ${RBCG_ARK_SUMMON_BASE}, ${RBCG_ARK_ABJURE_BASE}"
   buc_doc_shown || return 0
 
   local -r z_vessel="rbev_sentry_deb_tether"
@@ -141,7 +141,7 @@ rbhodf_director_first_build() {
 
   buh_step_style "Step " " — "
 
-  buh_step1 "Conclave the ${RBYC_RELIQUARY}"
+  buh_step1 "${RBCG_LODE_CONCLAVE_BASE_LETTRINE} the ${RBYC_RELIQUARY}"
   buh_e
   buh_line "The ${RBYC_RELIQUARY} is a set of seven builder tool images (gcloud,"
   buh_line "docker, alpine, syft, binfmt, buildkit, gcrane) that Cloud Build uses during"
@@ -149,18 +149,18 @@ rbhodf_director_first_build() {
   buh_line "check fails."
   buh_e
   buh_line "Think of it as installing the toolchain before your first build."
-  buh_line "This is a one-time operation — once conclaved, the ${RBYC_RELIQUARY}"
+  buh_line "This is a one-time operation — once ${RBCG_LODE_CONCLAVE_PAST}, the ${RBYC_RELIQUARY}"
   buh_line "stays in the ${RBYC_DEPOT} until you choose to refresh it."
   buh_e
-  buh_line "Periodically re-conclave to pick up newer tool versions. All ${RBYC_VESSELS}"
-  buh_line "share the same ${RBYC_RELIQUARY} — one conclave updates the toolchain"
+  buh_line "Periodically re-${RBCG_LODE_CONCLAVE_BASE} to pick up newer tool versions. All ${RBYC_VESSELS}"
+  buh_line "share the same ${RBYC_RELIQUARY} — one ${RBCG_LODE_CONCLAVE_BASE} updates the toolchain"
   buh_line "for every build."
   buh_e
   buh_line "If you have uncommitted changes, commit them first — capture and"
   buh_line "build commands refuse on a dirty working tree, so every artifact"
   buh_line "traces to a committed state."
   buh_e
-  buh_line "Conclave:"
+  buh_line "${RBCG_LODE_CONCLAVE_BASE_LETTRINE}:"
   buh_e
   buh_tt "   " "${RBZ_CONCLAVE_RELIQUARY}"
   buh_e
@@ -169,18 +169,18 @@ rbhodf_director_first_build() {
   buh_line "all its images). Takes 2-5 minutes depending on network speed."
   buh_e
   buym_cmd_yawp "r260324193326";                   local -r z_ds_example="${z_buym_yelp}"
-  buh_line "When conclave completes, it prints a ${RBYC_RELIQUARY} touchmark"
-  buh_line "(e.g., ${z_ds_example}). Yoke wildcard-fans that touchmark into every"
+  buh_line "When ${RBCG_LODE_CONCLAVE_BASE} completes, it prints a ${RBYC_RELIQUARY} touchmark"
+  buh_line "(e.g., ${z_ds_example}). ${RBCG_DIRECTOR_YOKE_BASE_LETTRINE} wildcard-fans that touchmark into every"
   buh_line "${RBYC_VESSEL}'s ${RBYC_REGIME} under \${RBRR_VESSEL_DIR} in one pass —"
   buh_line "there is no per-vessel argument:"
   buh_e
   buh_tt "   " "${RBZ_YOKE_RELIQUARY}" "" " <touchmark>"
   buh_e
-  buh_line "Yoke validates the touchmark once against GAR, then rewrites RBRV_RELIQUARY"
+  buh_line "${RBCG_DIRECTOR_YOKE_BASE_LETTRINE} validates the touchmark once against GAR, then rewrites RBRV_RELIQUARY"
   buh_line "in every ${RBYC_VESSEL}'s rbrv.env. Commit the changes — ${RBYC_ORDAIN}"
   buh_line "refuses to build from an uncommitted tree."
   buh_e
-  buh_line "Reminder: yoking links the new ${RBYC_RELIQUARY} into the ${RBYC_VESSEL}"
+  buh_line "Reminder: ${RBCG_DIRECTOR_YOKE_PROGRESSIVE} links the new ${RBYC_RELIQUARY} into the ${RBYC_VESSEL}"
   buh_line "${RBYC_REGIME}, but existing ${RBYC_VESSEL} images still embed the old tool"
   buh_line "versions until you rebuild them via ${RBYC_ORDAIN}."
   buh_e
@@ -264,7 +264,7 @@ rbhodf_director_first_build() {
   buh_e
   buh_line "While it runs, a status line ticks every few seconds — QUEUED,"
   buh_line "then WORKING, then SUCCESS, once per build phase. Success runs"
-  buh_line "${RBYC_VOUCH} automatically and ends with 'Vouch complete' plus a"
+  buh_line "${RBYC_VOUCH} automatically and ends with '${RBCG_ARK_VOUCH_BASE_LETTRINE} complete' plus a"
   buh_line "'This hallmark feeds:' roster of follow-on commands, each shown"
   buh_line "with your new ${RBYC_HALLMARK} already filled in."
   buh_e
@@ -335,7 +335,7 @@ rbhodf_director_first_build() {
   buh_e
   buh_tt "   " "${RBZ_TALLY_HALLMARKS}"
   buh_e
-  buh_line "Look for your ${RBYC_HALLMARK} with health state 'vouched' — that"
+  buh_line "Look for your ${RBYC_HALLMARK} with health state '${RBCG_ARK_VOUCH_PAST}' — that"
   buh_line "means SLSA ${RBYC_PROVENANCE} was verified."
   buh_e
 

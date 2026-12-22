@@ -24,10 +24,15 @@ set -euo pipefail
 test -z "${ZRBHOCC_SOURCED:-}" || return 0
 ZRBHOCC_SOURCED=1
 
+# The surface forms of the governed words this module speaks. Each sourced file
+# carries its own inclusion guard, so a sibling sourcing one costs nothing.
+source "${BASH_SOURCE[0]%/*}/../../buk/bub0/bubg_breviary.sh" || exit 1
+source "${BASH_SOURCE[0]%/*}/../rbc0/rbcg_breviary.sh" || exit 1
+
 rbhocc_crash_course() {
   zrbho0_sentinel
 
-  buc_doc_brief "Configure your Repo's Environment — tabtargets, regimes, station setup, logs"
+  buc_doc_brief "Configure your Repo's Environment — ${BUBG_TABTARGET_PLURAL}, regimes, ${BUBG_STATION_BASE} setup, logs"
   buc_doc_shown || return 0
 
   local z_rbrd_moniker=""
@@ -48,7 +53,7 @@ rbhocc_crash_course() {
     test "${z_log_dir_status}" -eq 0 || z_log_dir=""
   fi
 
-  buh_section "Recipe Bottle — Configure your Repo's Environment"
+  buh_section "Recipe ${RBCG_BOTTLE_BASE_LETTRINE} — Configure your Repo's Environment"
   buh_e
   buh_step_style "Step " " — "
 
@@ -74,16 +79,16 @@ rbhocc_crash_course() {
   buh_e
   buh_line "${RBYC_BURC} is checked into git — shared project settings that every"
   buh_line "clone gets. It tells the launcher where to find tools and where"
-  buh_line "to look for your personal station file."
+  buh_line "to look for your personal ${BUBG_STATION_BASE} file."
   buh_e
 
-  buh_step1 "View your personal station"
+  buh_step1 "View your personal ${BUBG_STATION_BASE}"
   buh_e
-  buh_line "${RBYC_BURS} is your per-developer station file: it stands outside your"
+  buh_line "${RBYC_BURS} is your per-developer ${BUBG_STATION_BASE} file: it stands outside your"
   buh_line "clone, where no ignore rule reaches it, and holds things that vary per machine."
   buh_e
-  buh_line "On a genuinely fresh clone there is no station file yet. Create one"
-  buh_line "with the fresh-station bootstrap:"
+  buh_line "On a genuinely fresh clone there is no ${BUBG_STATION_BASE} file yet. Create one"
+  buh_line "with the fresh-${BUBG_STATION_BASE} bootstrap:"
   buh_e
   buh_tt   "   " "buw-SI"
   buh_e
@@ -97,10 +102,10 @@ rbhocc_crash_course() {
   buh_line "The repo-vs-personal split is deliberate: ${RBYC_BURC} travels with the code; ${RBYC_BURS} stays on your machine."
   buh_e
 
-  buh_step1 "Validate your station"
+  buh_step1 "Validate your ${BUBG_STATION_BASE}"
   buh_e
-  buh_line "Every ${RBYC_REGIME} has a validate tabtarget that checks the file against"
-  buh_line "its schema. This may fail if your station file is missing fields"
+  buh_line "Every ${RBYC_REGIME} has a validate ${BUBG_TABTARGET_BASE} that checks the file against"
+  buh_line "its schema. This may fail if your ${BUBG_STATION_BASE} file is missing fields"
   buh_line "beyond the minimum the launcher required — that is expected."
   buh_line "Run it:"
   buh_e
@@ -114,9 +119,9 @@ rbhocc_crash_course() {
   if test "${z_station_present}" = "1"; then
     buym_cmd_yawp " [*] ";              local -r z_mark="${z_buym_yelp}"
     buym_cmd_yawp "${BURD_STATION_FILE}"; local -r z_path="${z_buym_yelp}"
-    buh_line "${z_mark} Station file present at ${z_path}"
+    buh_line "${z_mark} ${BUBG_STATION_BASE_LETTRINE} file present at ${z_path}"
   else
-    zrbho0_po_status 0 "Station file not found"
+    zrbho0_po_status 0 "${BUBG_STATION_BASE_LETTRINE} file not found"
   fi
   buh_e
 
@@ -149,7 +154,7 @@ rbhocc_crash_course() {
   buh_line "Either way, read the output — it tells you exactly what state you're in."
   buh_e
   buh_line "A blank ${RBYC_RBRD} does not block local ${RBYC_CRUCIBLE} work — the next track"
-  buh_line "on the start menu kludges and charges the ${RBYC_CCYOLO} ${RBYC_NAMEPLATE} entirely"
+  buh_line "on the start menu ${RBCG_ARK_KLUDGE_THIRD_SINGULAR} and ${RBCG_CHARGE_THIRD_SINGULAR} the ${RBYC_CCYOLO} ${RBYC_NAMEPLATE} entirely"
   buh_line "on Docker, no cloud identity required. ${RBYC_RBRD} only gates ${RBYC_DEPOT}-backed"
   buh_line "builds (Cloud Build, GAR-hosted images) — the ${RBYC_PAYOR} track further down."
   buh_e
@@ -199,7 +204,7 @@ rbhocc_crash_course() {
 
   buh_step1 "The pattern"
   buh_e
-  buh_line "Every ${RBYC_REGIME} has a render and a validate tabtarget."
+  buh_line "Every ${RBYC_REGIME} has a render and a validate ${BUBG_TABTARGET_BASE}."
   buh_line "The letter after \`r\` is all that changes:"
   buh_e
   buym_tt_yawp "${BUWZ_RC_RENDER}";       local -r z_rc_r="${z_buym_yelp}"
@@ -248,7 +253,7 @@ rbhocc_crash_course() {
   buh_e
   buh_line "Learn the letter — you can find any regime's tools from it."
   buh_line "One wrinkle: ${RBYC_BURC}/${RBYC_BURS} tools carry the buw- prefix, the Recipe"
-  buh_line "Bottle regimes rbw- — the letter rule holds within each family."
+  buh_line "${RBCG_BOTTLE_BASE_LETTRINE} regimes rbw- — the letter rule holds within each family."
   buh_e
 
   buh_step1 "Next steps"

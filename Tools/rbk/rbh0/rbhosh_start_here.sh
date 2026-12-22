@@ -24,6 +24,10 @@ set -euo pipefail
 test -z "${ZRBHOSH_SOURCED:-}" || return 0
 ZRBHOSH_SOURCED=1
 
+# The surface forms of the governed words this module speaks. The sourced file
+# carries its own inclusion guard, so a sibling sourcing it costs nothing.
+source "${BASH_SOURCE[0]%/*}/../../buk/bub0/bubg_breviary.sh" || buc_die_now "Failed to source bubg_breviary.sh"
+
 # The vessel-mode words this module prints, from rb's generated constants. The
 # sourced file carries its own inclusion guard, so a sibling sourcing it costs
 # nothing.
@@ -41,7 +45,7 @@ rbhosh_start_here() {
   buym_link_yawp "${RBYC_DOCS_BASE}/${RBCG_RBSCP_CCYOLO_PROSOPON_PAGE}" "${RBCG_RBSCP_CCYOLO_PROSOPON_FRAGMENT}" "${RBCG_RBSCP_CCYOLO_PROSOPON}"; local -r z_ccyolo="${z_buym_yelp}"
   buym_link_yawp "${RBYC_DOCS_BASE}/${RBCG_RBSCP_TADMOR_PROSOPON_PAGE}" "${RBCG_RBSCP_TADMOR_PROSOPON_FRAGMENT}" "${RBCG_RBSCP_TADMOR_PROSOPON}"; local -r z_tadmor="${z_buym_yelp}"
 
-  buh_section "Recipe Bottle — Onboarding Start"
+  buh_section "Recipe ${RBCG_BOTTLE_BASE_LETTRINE} — Onboarding Start"
   buh_e
   buh_line "  ${RBYC_RECIPE_BOTTLE} builds container images with supply-chain provenance"
   buh_line "  and runs untrusted containers behind enforced network isolation."
@@ -54,14 +58,14 @@ rbhosh_start_here() {
   buh_line "  directory that every other track relies on, the ${RBYC_PAYOR} track among"
   buh_line "  them. Not sure it was done on this clone? Show it again: showing a"
   buh_line "  track changes nothing, and its live probes report what already stands."
-  buh_line "  Then pick Kludged ${RBYC_CRUCIBLES} (local, no cloud) or Director subtracks"
+  buh_line "  Then pick ${RBCG_ARK_KLUDGE_PAST_LETTRINE} ${RBYC_CRUCIBLES} (local, no cloud) or Director subtracks"
   buh_line "  (requires ${RBYC_PAYOR} + ${RBYC_DEPOT})."
   buh_e
 
   buh_section "Foundation"
   buh_e
   buh_line "  Foundation sets up two things on your workstation: the repository"
-  buh_line "  ${RBYC_REGIME} (${RBYC_RBRR}, shared project settings) and the station ${RBYC_REGIME}"
+  buh_line "  ${RBYC_REGIME} (${RBYC_RBRR}, shared project settings) and the ${BUBG_STATION_BASE} ${RBYC_REGIME}"
   buh_line "  (${RBYC_BURS}, per-developer local settings). Local-only — no cloud ceremony yet."
   buh_e
   buh_line "    Configure your Repo's Environment (~5 min)"
@@ -70,7 +74,7 @@ rbhosh_start_here() {
   buh_tt   "        " "${RBZ_ONBOARD_CRASH_COURSE}"
   buh_e
 
-  buh_section "Kludged ${RBYC_CRUCIBLES}"
+  buh_section "${RBCG_ARK_KLUDGE_PAST_LETTRINE} ${RBYC_CRUCIBLES}"
   buh_e
   buh_line "  A ${RBYC_CRUCIBLE} is this project's container sandbox: a ${RBYC_BOTTLE} runs"
   buh_line "  the workload, a ${RBYC_SENTRY} gates egress, and a ${RBYC_PENTACLE} owns their"
@@ -112,13 +116,13 @@ rbhosh_start_here() {
   buh_section "Director Subtracks"
   buh_e
   buh_line "  All tracks below require a provisioned ${RBYC_DEPOT} and a citizen"
-  buh_line "  brevetted onto the ${RBYC_DIRECTOR} mantle, and onto the ${RBYC_RETRIEVER} mantle"
-  buh_line "  that ${RBYC_TALLY}, ${RBYC_PLUMB} and ${RBYC_SUMMON} wear — donned at sign-in, no key file."
+  buh_line "  ${RBCG_CITIZEN_BREVET_PAST} onto the ${RBYC_DIRECTOR} mantle, and onto the ${RBYC_RETRIEVER} mantle"
+  buh_line "  that ${RBYC_TALLY}, ${RBYC_PLUMB} and ${RBYC_SUMMON} wear — ${RBCG_DON_PAST} at sign-in, no key file."
   buh_e
   buh_line "    ${RBHO0_TRACK_FIRST_BUILD} (~30 min, under 10 of which is Cloud Build wall-clock)"
   buh_line "      Build your first image in the cloud with verified provenance."
   buh_line "      Steps:"
-  buh_line "        * Provision the builder toolchain (Conclave the ${RBYC_RELIQUARY})"
+  buh_line "        * Provision the builder toolchain (${RBCG_LODE_CONCLAVE_BASE_LETTRINE} the ${RBYC_RELIQUARY})"
   buh_line "        * Capture the base image          (${RBCG_LODE_ENSCONCE_BASE_LETTRINE} into the ${RBYC_DEPOT}, ${RBCG_DIRECTOR_FEOFF_BASE_LETTRINE} the ${RBYC_SENTRY})"
   buh_line "        * Run your first tethered build   (${RBYC_CONJURE} a ${RBYC_SENTRY})"
   buh_line "        * Inspect images and SLSA         (${RBYC_TALLY}, ${RBYC_VOUCH}, ${RBYC_PLUMB}, ${RBYC_POUCH})"
@@ -158,14 +162,14 @@ rbhosh_start_here() {
   buh_e
   buh_line "    ${RBYC_GRAFT} — Local Image Publishing (~10 min)"
   buh_line "      Push a locally-built image to the Depot. The ${RBYC_DIRECTOR} owns"
-  buh_line "      the entire build — SLSA cannot vouch for this image. The Vouch"
-  buh_line "      verdict reads GRAFTED: an explicit signal that provenance stops"
+  buh_line "      the entire build — SLSA cannot ${RBCG_ARK_VOUCH_BASE} for this image. The ${RBCG_ARK_VOUCH_BASE_LETTRINE}"
+  buh_line "      verdict reads ${RBCG_ARK_GRAFT_PAST_VERSAL}: an explicit signal that provenance stops"
   buh_line "      at the local machine. Development and prototyping workflow, not"
   buh_line "      the enterprise path for production supply chain."
   buh_line "      Steps:"
   buh_line "        * Tag a local image            (busybox, pulled and tagged on your machine)"
   buh_line "        * Publish the local image      (${RBYC_GRAFT} it to the ${RBYC_DEPOT})"
-  buh_line "        * Check the provenance verdict (${RBYC_PLUMB} reads GRAFTED, no chain)"
+  buh_line "        * Check the provenance verdict (${RBYC_PLUMB} reads ${RBCG_ARK_GRAFT_PAST_VERSAL}, no chain)"
   buh_tt   "        " "${RBZ_ONBOARD_DIR_GRAFT}"
   buh_e
 

@@ -73,7 +73,7 @@ zrbldw_underpin_submit() {
   local -r z_url="${2:?URL required}"
   local -r z_stamp="${3:?Stamp required}"
 
-  buc_step "Constructing underpin capture recipe"
+  buc_step "Constructing ${RBCG_LODE_UNDERPIN_BASE} capture recipe"
   local -r z_gar_host="${RBGD_GAR_LOCATION}${RBGC_GAR_HOST_SUFFIX}"
   local -r z_gar_path="${RBGD_GAR_PROJECT_ID}/${RBDC_GAR_REPOSITORY}"
 
@@ -83,12 +83,12 @@ zrbldw_underpin_submit() {
   # substrate-reliquary cohort (z_rbfc_tool_*), never a floating bootstrap — bole's
   # pattern, extended to the vessel-less substrate captures (RBr_p7c).
   local -r z_recipe=(
-    "${ZRBLD0_RBGJL_STEPS_DIR}/rbgjl04-underpin-capture.sh|${z_rbfc_tool_docker}|underpin-fetch|bash"
-    "${ZRBLD0_RBGJL_STEPS_DIR}/rbgjl05-underpin-append.sh|${z_rbfc_tool_gcrane}|underpin-append|busybox"
-    "${ZRBLD0_RBGJL_STEPS_DIR}/rbgjl02-assemble-push-vouch.sh|${z_rbfc_tool_gcrane}|assemble-push-vouch|busybox"
+    "${ZRBLD0_RBGJL_STEPS_DIR}/rbgjl04-underpin-capture.sh|${z_rbfc_tool_docker}|${RBCG_LODE_UNDERPIN_BASE}-fetch|bash"
+    "${ZRBLD0_RBGJL_STEPS_DIR}/rbgjl05-underpin-append.sh|${z_rbfc_tool_gcrane}|${RBCG_LODE_UNDERPIN_BASE}-append|busybox"
+    "${ZRBLD0_RBGJL_STEPS_DIR}/rbgjl02-assemble-push-vouch.sh|${z_rbfc_tool_gcrane}|assemble-push-${RBCG_ARK_VOUCH_BASE}|busybox"
   )
 
-  buc_log_args "Composing underpin substitutions blob"
+  buc_log_args "Composing ${RBCG_LODE_UNDERPIN_BASE} substitutions blob"
   local -r z_subs_file="${ZRBLD0_UNDERPIN_PREFIX}subs.json"
   jq -n \
     --arg zjq_gar_host     "${z_gar_host}" \
@@ -115,14 +115,14 @@ zrbldw_underpin_submit() {
       _RBGL_WSL_URL:      $zjq_wsl_url,
       _RBGL_WSL_KEY_FPR:  $zjq_wsl_key_fpr
     }' > "${z_subs_file}" \
-    || buc_die_now "Failed to compose underpin substitutions blob"
+    || buc_die_now "Failed to compose ${RBCG_LODE_UNDERPIN_BASE} substitutions blob"
 
   local -r z_recipe_file="${ZRBLD0_UNDERPIN_PREFIX}recipe.txt"
   printf '%s\n' "${z_recipe[@]}" > "${z_recipe_file}" \
     || buc_die_now "Failed to write the capture recipe: ${z_recipe_file}"
 
   zrblds_spine_dispatch \
-    "${zSECRET_token}" "${RBGD_MASON_EMAIL}" "Underpin" "${ZRBFC0_BUILD_POLL_CEILING_CAPTURE_HEAVY}" \
+    "${zSECRET_token}" "${RBGD_MASON_EMAIL}" "${RBCG_LODE_UNDERPIN_BASE_LETTRINE}" "${ZRBFC0_BUILD_POLL_CEILING_CAPTURE_HEAVY}" \
     "${z_subs_file}" "${ZRBLD0_UNDERPIN_PREFIX}" \
     "${z_recipe_file}"
 }
@@ -133,7 +133,7 @@ zrbldw_underpin_submit() {
 rbldw_underpin() {
   zrbld0_sentinel
 
-  buc_doc_brief "Underpin a vendor-published WSL rootfs into a Lode (wsl kind, rbi_ld capture)"
+  buc_doc_brief "${RBCG_LODE_UNDERPIN_BASE_LETTRINE} a vendor-published WSL rootfs into a Lode (wsl kind, rbi_ld capture)"
   buc_doc_param "release" "Ubuntu release series — the cdimage path segment (e.g. 24.04)"
   buc_doc_param "point"   "Point-release number — assembles the full version (e.g. 4 -> 24.04.4)"
   buc_doc_shown || return 0
@@ -156,7 +156,7 @@ rbldw_underpin() {
   local z_url=""
   printf -v z_url "${RBGC_LODE_WSL_URL_TEMPLATE}" "${z_release}" "${z_fullver}" "${z_arch}" \
     || buc_die_now "Failed to render the WSL rootfs URL from RBGC_LODE_WSL_URL_TEMPLATE"
-  buc_info "Underpin source: ${z_url}"
+  buc_info "${RBCG_LODE_UNDERPIN_BASE_LETTRINE} source: ${z_url}"
 
   # Resolve build tools from the repo-elected substrate reliquary. underpin is
   # vessel-less — it carries no RBRV_RELIQUARY — so it resolves the pinned cohort
@@ -165,7 +165,7 @@ rbldw_underpin() {
   # rather than silently floating on a mutable tag; seise one with rbfls_seise.
   local -r z_substrate_reliquary="${RBRR_SUBSTRATE_RELIQUARY:-}"
   test -n "${z_substrate_reliquary}" \
-    || buc_reject "${RBCG_UNSEISED_DENTIL}" "RBRR_SUBSTRATE_RELIQUARY is unseised — capture a reliquary conclave and seise it (rbw-rrs) before an underpin substrate capture"
+    || buc_reject "${RBCG_UNSEISED_DENTIL}" "RBRR_SUBSTRATE_RELIQUARY is unseised — capture a reliquary ${RBCG_LODE_CONCLAVE_BASE} and ${RBCG_DIRECTOR_SEISE_BASE} it (rbw-rrs) before an ${RBCG_LODE_UNDERPIN_BASE} substrate capture"
   rbfca_resolve_tool_images_from "${z_substrate_reliquary}"
 
   buc_step "Authenticating as Director"
@@ -182,9 +182,9 @@ rbldw_underpin() {
   zrbldw_underpin_submit "${zSECRET_token}" "${z_url}" "${z_stamp}"
   # Shared single-slot extract (rblds_): the fetch step (step 0) authors the
   # output; the append and vouch-push steps write none.
-  zrblds_spine_extract_single "${ZRBLD0_UNDERPIN_PREFIX}" "${RBGC_LODE_BRAND_WSL}" "Underpin"
+  zrblds_spine_extract_single "${ZRBLD0_UNDERPIN_PREFIX}" "${RBGC_LODE_BRAND_WSL}" "${RBCG_LODE_UNDERPIN_BASE_LETTRINE}"
 
-  buc_success "Underpin complete: ${z_url} -> ${RBGL_LODES_ROOT}/${z_stamp}"
+  buc_success "${RBCG_LODE_UNDERPIN_BASE_LETTRINE} complete: ${z_url} -> ${RBGL_LODES_ROOT}/${z_stamp}"
 }
 
 # eof
