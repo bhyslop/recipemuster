@@ -218,9 +218,17 @@ fn rbtchs_rbrr_bad_vessel_dir(dir: &Path) -> rbtcee_Verdict {
         dir,
         RBTGEC_VALIDATE_REPO,
         &[],
-        "RBRR_VESSEL_DIR=/tmp/nonexistent-rbtdrs-vessel-dir",
+        concat!(
+            "RBRR_VESSEL_DIR=/tmp/nonexistent-rbtdrs-",
+            crate::rbtgeb_breviary::rbtgeb_vessel_base!(),
+            "-dir", //
+        ),
         RBTGEB_BUSX_REGIME_DENTIL,
-        "rbrr-bad-vessel-dir",
+        concat!(
+            "rbrr-bad-",
+            crate::rbtgeb_breviary::rbtgeb_vessel_base!(),
+            "-dir", //
+        ),
     )
 }
 
@@ -376,9 +384,17 @@ fn rbtchs_rbrp_bad_payor_project(dir: &Path) -> rbtcee_Verdict {
         dir,
         RBTGEC_VALIDATE_PAYOR,
         &[],
-        "RBRP_PAYOR_PROJECT_ID=not-a-payor-project",
+        concat!(
+            "RBRP_PAYOR_PROJECT_ID=not-a-",
+            crate::rbtgeb_breviary::rbtgeb_payor_base!(),
+            "-project", //
+        ),
         RBTGEB_BUSX_REGIME_DENTIL,
-        "rbrp-bad-payor-project",
+        concat!(
+            "rbrp-bad-",
+            crate::rbtgeb_breviary::rbtgeb_payor_base!(),
+            "-project", //
+        ),
     )
 }
 
@@ -615,7 +631,10 @@ const RBTCHS_ANCHOR_VAR: &str = "RBRV_IMAGE_1_ANCHOR";
 
 /// The director's sign-in step as rbfdb_build announces it; a refusal ahead of
 /// authentication leaves it out of the capture.
-const RBTCHS_DIRECTOR_AUTH_STEP: &str = "Authenticating as Director";
+const RBTCHS_DIRECTOR_AUTH_STEP: &str = concat!(
+    "Authenticating as ",
+    crate::rbtgeb_breviary::rbtgeb_director_base_lettrine!(), //
+);
 
 /// Whether the capture holds a directive line naming `colophon`'s tabtarget
 /// with `folio` as its argument, as buc_tabtarget prints one.
