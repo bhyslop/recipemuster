@@ -27,7 +27,6 @@ ZRBZ_SOURCED=1
 
 # The surface forms of the governed words this module speaks. Each sourced file
 # carries its own inclusion guard, so a sibling sourcing one costs nothing.
-source "${BASH_SOURCE[0]%/*}/../../bkk/bk0/bkv_breviary.sh" || buc_die_now "Failed to source bkv_breviary.sh"
 source "${BASH_SOURCE[0]%/*}/../../buk/bub0/bubg_breviary.sh" || buc_die_now "Failed to source bubg_breviary.sh"
 
 # The vessel-mode words this module prints, from rb's generated constants. The
@@ -173,7 +172,7 @@ zrbz_kindle() {
   buz_group RBZ__GROUP_ONBOARDING "rbw-o"   "Onboarding — Handbook restart"
   z_mod="rbh0/rbho0_cli.sh"
   buz_enroll RBZ_ONBOARD_START_HERE    "rbw-o"   "${z_mod}" "rbhosh_start_here"            ""  "Onboarding start — probe-aware menu into handbook tracks"
-  buz_enroll RBZ_ONBOARD_CRASH_COURSE  "rbw-Occ" "${z_mod}" "rbhocc_crash_course"          ""  "Crash ${BKV_COURSE_BASE_LETTRINE} — universal prerequisite: ${BUBG_TABTARGET_PLURAL}, regimes, diagnostic failure"
+  buz_enroll RBZ_ONBOARD_CRASH_COURSE  "rbw-Occ" "${z_mod}" "rbhocc_crash_course"          ""  "Crash Course — universal prerequisite: ${BUBG_TABTARGET_PLURAL}, regimes, diagnostic failure"
   buz_enroll RBZ_ONBOARD_FIRST_CRUCIBLE "rbw-Ofc" "${z_mod}" "rbhofc_first_crucible"       ""  "Start a Crucible using local builds — ${RBCG_ARK_KLUDGE_BASE}, ${RBCG_CHARGE_BASE}, SSH, verify containment"
   buz_enroll RBZ_ONBOARD_TADMOR_SECURITY "rbw-Ots" "${z_mod}" "rbhots_tadmor_security"     ""  "Verify Crucible containment under attack — ${RBCG_CHARGE_BASE} tadmor and run the adversarial suite"
   buz_enroll RBZ_ONBOARD_DIR_FIRST_BUILD "rbw-Odf" "${z_mod}" "rbhodf_director_first_build" "" "Your First Cloud Build — ${RBCG_LODE_CONCLAVE_BASE}, ${RBCG_ARK_CONJURE_BASE}, tour, ${RBCG_ARK_SUMMON_BASE}, ${RBCG_ARK_ABJURE_BASE}"
