@@ -37,13 +37,13 @@ use rbv::rbvcew_world;
 use rbv::rbvgeb_breviary;
 
 /// The essai subcommand token.
-const RBVM_CMD_ESSAI: &str = "essai";
+const RBVM_CMD_ESSAI: &str = rbv::rbvgeb_breviary::RBVGEB_ESSAI_BASE;
 
 /// The docimasy subcommand token.
-const RBVM_CMD_DOCIMASY: &str = "docimasy";
+const RBVM_CMD_DOCIMASY: &str = rbv::rbvgeb_breviary::RBVGEB_DOCIMASY_BASE;
 
 /// The ostend subcommand token.
-const RBVM_CMD_OSTEND: &str = "ostend";
+const RBVM_CMD_OSTEND: &str = rbv::rbvgeb_breviary::RBVGEB_OSTEND_BASE;
 
 /// The practice seat's subcommand token — a chore beside the ceremony, not a
 /// ceremony act: it encamps a practice seat.
