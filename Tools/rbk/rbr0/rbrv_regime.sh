@@ -43,7 +43,7 @@ zrbrv_kindle() {
 
   buv_regime_enroll RBRV
 
-  buv_group_enroll "Core Vessel Identity"
+  buv_group_enroll "Core ${RBCG_VESSEL_BASE_LETTRINE} Identity"
   buv_xname_enroll  RBRV_SIGIL             1   64  "Unique identifier (must match directory name)"
   buv_string_enroll RBRV_DESCRIPTION       0  512  "Human-readable description"
   buv_string_enroll RBRV_USER              0   64  "Container runtime user (unset means image default)"
@@ -51,7 +51,7 @@ zrbrv_kindle() {
                     rbnve_annex rbnve_conjure rbnve_graft
 
   buv_group_enroll "Tool Image Reliquary"
-  buv_string_enroll RBRV_RELIQUARY             0   14  "Reliquary Lode touchmark (e.g., r260324193326) — identifies the ${RBCG_LODE_CONCLAVE_BASE} tool-image Lode in GAR; legal-empty until ${RBCG_DIRECTOR_YOKE_PAST}, and an ${RBCG_ARK_ORDAIN_BASE} against an empty one rejects at use time"
+  buv_string_enroll RBRV_RELIQUARY             0   14  "Reliquary ${RBCG_LODE_BASE_LETTRINE} touchmark (e.g., r260324193326) — identifies the ${RBCG_LODE_CONCLAVE_BASE} tool-image ${RBCG_LODE_BASE_LETTRINE} in GAR; legal-empty until ${RBCG_DIRECTOR_YOKE_PAST}, and an ${RBCG_ARK_ORDAIN_BASE} against an empty one rejects at use time"
 
   buv_group_enroll "Egress Mode"
   buv_enum_enroll   RBRV_EGRESS_MODE                   "Pool routing for primary build operation" \
@@ -71,11 +71,11 @@ zrbrv_kindle() {
   buv_group_enroll "Image Group"
   buv_gate_enroll   RBRV_VESSEL_MODE  rbnve_conjure
   buv_string_enroll RBRV_IMAGE_1_ORIGIN   0  512  "Upstream base image tag slot 1 (e.g., python:3.11-slim)"
-  buv_string_enroll RBRV_IMAGE_1_ANCHOR   0  512  "GAR base locator slot 1 (package-path:tag: rbi_ld/<touchmark>:rbi_bole, elected by ${RBCG_DIRECTOR_FEOFF_BASE} from the touchmark of an ${RBCG_LODE_ENSCONCE_BASE}, or rbi_hm/<hallmark>/image:<hallmark>, set by hand)"
+  buv_string_enroll RBRV_IMAGE_1_ANCHOR   0  512  "GAR base locator slot 1 (package-path:tag: rbi_ld/<touchmark>:rbi_bole, elected by ${RBCG_DIRECTOR_FEOFF_BASE} from the touchmark of an ${RBCG_LODE_ENSCONCE_BASE}, or rbi_hm/<${RBCG_HALLMARK_BASE}>/image:<${RBCG_HALLMARK_BASE}>, set by hand)"
   buv_string_enroll RBRV_IMAGE_2_ORIGIN   0  512  "Upstream base image tag slot 2"
-  buv_string_enroll RBRV_IMAGE_2_ANCHOR   0  512  "GAR base locator slot 2 (package-path:tag: rbi_ld/<touchmark>:rbi_bole, elected by ${RBCG_DIRECTOR_FEOFF_BASE} from the touchmark of an ${RBCG_LODE_ENSCONCE_BASE}, or rbi_hm/<hallmark>/image:<hallmark>, set by hand)"
+  buv_string_enroll RBRV_IMAGE_2_ANCHOR   0  512  "GAR base locator slot 2 (package-path:tag: rbi_ld/<touchmark>:rbi_bole, elected by ${RBCG_DIRECTOR_FEOFF_BASE} from the touchmark of an ${RBCG_LODE_ENSCONCE_BASE}, or rbi_hm/<${RBCG_HALLMARK_BASE}>/image:<${RBCG_HALLMARK_BASE}>, set by hand)"
   buv_string_enroll RBRV_IMAGE_3_ORIGIN   0  512  "Upstream base image tag slot 3"
-  buv_string_enroll RBRV_IMAGE_3_ANCHOR   0  512  "GAR base locator slot 3 (package-path:tag: rbi_ld/<touchmark>:rbi_bole, elected by ${RBCG_DIRECTOR_FEOFF_BASE} from the touchmark of an ${RBCG_LODE_ENSCONCE_BASE}, or rbi_hm/<hallmark>/image:<hallmark>, set by hand)"
+  buv_string_enroll RBRV_IMAGE_3_ANCHOR   0  512  "GAR base locator slot 3 (package-path:tag: rbi_ld/<touchmark>:rbi_bole, elected by ${RBCG_DIRECTOR_FEOFF_BASE} from the touchmark of an ${RBCG_LODE_ENSCONCE_BASE}, or rbi_hm/<${RBCG_HALLMARK_BASE}>/image:<${RBCG_HALLMARK_BASE}>, set by hand)"
 
   buv_group_enroll "${RBCG_ARK_GRAFT_PROGRESSIVE_LETTRINE} Configuration"
   buv_gate_enroll   RBRV_VESSEL_MODE  rbnve_graft
@@ -108,7 +108,7 @@ zrbrv_enforce() {
   if test "${RBRV_VESSEL_MODE}" = "rbnve_annex"; then
     local -r z_annex_digest_re='@sha256:[0-9a-f]{64}$'
     [[ "${RBRV_ANNEX_IMAGE}" =~ ${z_annex_digest_re} ]] \
-      || buc_reject "${BUBG_REGIME_DENTIL}" "RBRV_ANNEX_IMAGE must be digest-pinned (name@sha256:<64-hex>), not a bare tag, for an ${RBCG_VESSEL_MODE_ANNEX_BASE} vessel; got '${RBRV_ANNEX_IMAGE}'"
+      || buc_reject "${BUBG_REGIME_DENTIL}" "RBRV_ANNEX_IMAGE must be digest-pinned (name@sha256:<64-hex>), not a bare tag, for an ${RBCG_VESSEL_MODE_ANNEX_BASE} ${RBCG_VESSEL_BASE}; got '${RBRV_ANNEX_IMAGE}'"
   fi
 }
 
