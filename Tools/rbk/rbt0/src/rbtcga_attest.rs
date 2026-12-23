@@ -141,7 +141,9 @@ fn rbtcga_check_nameplate_hallmarks(root: &Path, violations: &mut Vec<String>) {
             if let Some(value) = rbtcgf_read_env_value(&rbrn, field) {
                 if !value.is_empty() {
                     violations.push(format!(
-                        "nameplate hallmark non-blank: {}={} (in {})",
+                        "{} {} non-blank: {}={} (in {})",
+                        crate::rbtgeb_breviary::RBTGEB_NAMEPLATE_BASE,
+                        crate::rbtgeb_breviary::RBTGEB_HALLMARK_BASE,
                         field,
                         value,
                         rbrn.display(), //
@@ -156,7 +158,10 @@ fn rbtcga_check_nameplate_hallmarks(root: &Path, violations: &mut Vec<String>) {
 /// RBRV_IMAGE_*_ANCHOR field blank, and any RBRV_GRAFT_IMAGE blank.
 fn rbtcga_check_vessel_depot_fields(root: &Path, vessel_dir: &str, violations: &mut Vec<String>) {
     if vessel_dir.is_empty() {
-        violations.push("RBRR_VESSEL_DIR is blank — cannot scan vessels".to_string());
+        violations.push(concat!(
+            "RBRR_VESSEL_DIR is blank — cannot scan ",
+            crate::rbtgeb_breviary::rbtgeb_vessel_plural!(), //
+        ).to_string());
         return;
     }
     let vroot = rbtcgf_resolve(root, vessel_dir);
@@ -212,7 +217,9 @@ fn rbtcga_scan_rbrv_file(rbrv: &Path, violations: &mut Vec<String>) {
         let is_graft_image = key == "RBRV_GRAFT_IMAGE";
         if (is_reliquary || is_anchor || is_graft_image) && !value.is_empty() {
             violations.push(format!(
-                "vessel depot-scoped field non-blank: {}={} (in {})",
+                "{} {}-scoped field non-blank: {}={} (in {})",
+                crate::rbtgeb_breviary::RBTGEB_VESSEL_BASE,
+                crate::rbtgeb_breviary::RBTGEB_DEPOT_BASE,
                 key,
                 value,
                 rbrv.display(), //
