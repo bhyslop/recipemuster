@@ -290,24 +290,24 @@ zrbz_kindle() {
   # Build/Test carry the imprint channel solely to forward the caller's
   # args ("$@"); the 2-segment filename leaves BURD_TOKEN_3 empty, so no folio
   # is consumed. (Empty channel would drop the args; param1 would eat the first.)
-  buz_enroll RBZ_THEURGE_BUILD    "rbw-tb"  "${z_mod}" "rbte_build"   "imprint"  "Build the theurge crate"
-  buz_enroll RBZ_THEURGE_TEST     "rbw-tt"  "${z_mod}" "rbte_test"    "imprint"  "Run theurge unit tests"
+  buz_enroll RBZ_THEURGE_BUILD    "rbw-tb"  "${z_mod}" "rbte_build"   "imprint"  "Builds the Theurge crate, first regenerating the files derived from the door registry, so the test engine every other door here runs is current."
+  buz_enroll RBZ_THEURGE_TEST     "rbw-tt"  "${z_mod}" "rbte_test"    "imprint"  "Runs the unit tests of the Theurge crate itself, the engine's own checks, which need no container runtime and no cloud credential."
   buz_enroll RBZ_THEURGE_LINT     "rbw-tm"  "${z_mod}" "rbte_lint"    ""         "Lints the test engine's crate with every lint held to a warning, refusing only on a call the repository's lint list bars."
   buz_enroll RBZ_THEURGE_CLEAN    "rbw-tx"  "${z_mod}" "rbte_clean"   ""         "Removes the test engine's build output, so the next door that builds starts from nothing."
   buz_enroll RBZ_THEURGE_FORMAT_CHECK "rbw-tk" "${z_mod}" "rbte_format_check" "" "Checks every crate this repository tracks against rustfmt, changing nothing."
   buz_enroll RBZ_THEURGE_FORMAT   "rbw-tK"  "${z_mod}" "rbte_format"  ""         "Formats every crate this repository tracks in place under rustfmt, refusing an uncommitted tree."
-  buz_enroll RBZ_THEURGE_SUITE    "rbw-ts"  "${z_mod}" "rbte_suite"   "imprint"  "Run a named test suite"
-  buz_enroll RBZ_THEURGE_FIXTURE  "rbw-tf"  "${z_mod}" "rbte_run"     "param1"   "Run a single named test fixture"
-  buz_enroll RBZ_THEURGE_CASE     "rbw-tc"  "${z_mod}" "rbte_single"  "param1"   "Run one case against a ${RBCG_CHARGE_PAST} Crucible (omit to list fixtures/cases)"
-  buz_enroll RBZ_THEURGE_DOWSE    "rbw-td"  "${z_mod}" "rbte_dowse"   ""         "Dowse observed tariff history — per-suite and per-fixture durations from the ${BUBG_STATION_POSSESSIVE} logs-buk self-logs (read-only)"
+  buz_enroll RBZ_THEURGE_SUITE    "rbw-ts"  "${z_mod}" "rbte_suite"   "imprint"  "Runs one named suite of fixtures, the suite chosen by the ${BUBG_TABTARGET_POSSESSIVE} file name, building the Theurge first; each Stratum of suites asks more of the ${BUBG_STATION_BASE} than the one beneath it."
+  buz_enroll RBZ_THEURGE_FIXTURE  "rbw-tf"  "${z_mod}" "rbte_run"     "param1"   "Runs one named fixture whole: the setup its wrapper declares, every Case in it, and the teardown."
+  buz_enroll RBZ_THEURGE_CASE     "rbw-tc"  "${z_mod}" "rbte_single"  "param1"   "Runs one Case of a fixture against a Crucible that already stands ${RBCG_CHARGE_PAST_LETTRINE}, setting up and tearing down nothing; named with less, it lists the fixtures, or one fixture's cases."
+  buz_enroll RBZ_THEURGE_DOWSE    "rbw-td"  "${z_mod}" "rbte_dowse"   ""         "Reads the ${BUBG_STATION_POSSESSIVE} own run logs and reports how long each suite and each fixture has taken, so a run can be budgeted before it starts. It changes nothing."
   # Nihil does nothing by design — theurge-internal, zero cloud/filesystem side
   # effects. Sole consumer: the calibrant-coverage-* fixtures, which need a real
   # colophon to declare and invoke so the census enforcement has a subject.
-  buz_enroll RBZ_THEURGE_NIHIL    "rbw-tn"  "${z_mod}" "rbte_nihil"   ""         "Nihil — synthetic colophon that does nothing, for the calibrant census coverage cases (no side effects)"
+  buz_enroll RBZ_THEURGE_NIHIL    "rbw-tn"  "${z_mod}" "rbte_nihil"   ""         "Does nothing at all and exits clean; it exists so the calibrant cases that check door coverage have a door with no side effect to count."
   z_mod="rbq0/rbq_cli.sh"
-  buz_enroll RBZ_QUALIFY_FAST       "rbw-tq"   "${z_mod}" "rbq_fast"        ""        "Fast qualify: ${BUBG_TABTARGET_PLURAL}, colophons, ${RBCG_NAMEPLATE_BASE} health"
-  buz_enroll RBZ_QUALIFY_RELEASE    "rbw-tr"   "${z_mod}" "rbq_release"     ""        "Release qualify: + shellcheck, full test suite"
-  buz_enroll RBZ_QUALIFY_SHELLCHECK "rbw-tl"   "${z_mod}" "rbq_shellcheck"  ""        "Shellcheck only: static analysis, no test suite"
+  buz_enroll RBZ_QUALIFY_FAST       "rbw-tq"   "${z_mod}" "rbq_fast"        ""        "The quick health check: every ${BUBG_TABTARGET_BASE}, every enrolled colophon and every ${RBCG_NAMEPLATE_BASE_LETTRINE} in order, and the generated files current."
+  buz_enroll RBZ_QUALIFY_RELEASE    "rbw-tr"   "${z_mod}" "rbq_release"     ""        "The full check owed before a release: everything the quick health check covers, then the shell lint over the whole tree and the full test suite."
+  buz_enroll RBZ_QUALIFY_SHELLCHECK "rbw-tl"   "${z_mod}" "rbq_shellcheck"  ""        "Runs the shell lint over the tree's bash under the project's own suppressions, and nothing more."
 
   # Voorloper — the two doors a fresh clone carries for a newcomer (rbw-v):
   # prepare (UPPER: writes the station file, run before any station stands, so
