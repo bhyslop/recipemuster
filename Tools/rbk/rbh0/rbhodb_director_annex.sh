@@ -35,10 +35,12 @@ ZRBHODB_SOURCED=1
 # nothing.
 source "${BASH_SOURCE[0]%/*}/../rbc0/rbcg_breviary.sh" || buc_die_now "Failed to source rbcg_breviary.sh"
 
+# Pins an upstream image by its digest rather than building it, and brings up
+# the pluml Crucible, whose images mix the build modes.
 rbhodb_director_annex() {
   zrbho0_sentinel
 
-  buc_doc_brief "${RBCG_VESSEL_MODE_ANNEX_BASE_LETTRINE} Cloud Build — pin upstream image by digest, mode-mixture pluml Crucible"
+  buc_doc_brief "Pins an upstream image by its digest rather than building it, and brings up the pluml Crucible, whose images mix the build modes."
   buc_doc_shown || return 0
 
   local -r z_moniker="pluml"
