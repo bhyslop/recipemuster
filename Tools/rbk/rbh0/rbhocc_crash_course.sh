@@ -125,11 +125,11 @@ rbhocc_crash_course() {
   fi
   buh_e
 
-  buh_step1 "Validate the repo and depot regimes"
+  buh_step1 "Validate the repo and ${RBCG_DEPOT_BASE} regimes"
   buh_e
   buh_line "The repository regime (${RBYC_RBRR}) holds installation-wide settings —"
-  buh_line "runtime container prefix, vessel directory, Cloud Build timeouts."
-  buh_line "The depot regime (${RBYC_RBRD}) holds your team's ${RBYC_DEPOT} identity —"
+  buh_line "runtime container prefix, ${RBCG_VESSEL_BASE} directory, Cloud Build timeouts."
+  buh_line "The ${RBCG_DEPOT_BASE} regime (${RBYC_RBRD}) holds your team's ${RBYC_DEPOT} identity —"
   buh_line "the GCP project where container images are built and stored, frozen at ${RBYC_LEVY}."
   buh_e
   buh_line "${RBYC_RBRR} names a secrets directory, RBRR_SECRETS_DIR, kept outside"
@@ -159,9 +159,9 @@ rbhocc_crash_course() {
   buh_line "builds (Cloud Build, GAR-hosted images) — the ${RBYC_PAYOR} track further down."
   buh_e
   if test "${z_rbrd_populated}" = "1"; then
-    zrbho0_po_status 1 "${RBYC_RBRD} populated — depot moniker: ${z_rbrd_moniker}"
+    zrbho0_po_status 1 "${RBYC_RBRD} populated — ${RBCG_DEPOT_BASE} moniker: ${z_rbrd_moniker}"
   else
-    zrbho0_po_status 0 "${RBYC_RBRD} not populated — depot identity fields are blank"
+    zrbho0_po_status 0 "${RBYC_RBRD} not populated — ${RBCG_DEPOT_BASE} identity fields are blank"
   fi
   buh_e
 
@@ -194,7 +194,7 @@ rbhocc_crash_course() {
   buh_line "marked for its own reason. The ${RBYC_BURC} and ${RBYC_BURS} ${RBYC_REGIME} commands can run"
   buh_line "before a ${BUBG_STATION_BASE} file stands, and so can the onboarding"
   buh_line "${RBYC_TABTARGETS}, this one among them, whose teaching output is ephemeral."
-  buh_line "The payor install takes a secret, the SSH door needs its terminal, and"
+  buh_line "The ${RBCG_PAYOR_BASE} install takes a secret, the SSH door needs its terminal, and"
   buh_line "the ${RBYC_NAMEPLATE} listing was held not worth a ${RBYC_LOG}. Every other command"
   buh_line "keeps ${RBYC_LOGS}, a command that reads a secret included, and so do the ${RBYC_PAYOR} guides."
   buh_line "The ${RBYC_BURC} and ${RBYC_BURS} commands you ran in Steps 2 to 4 wrote none,"
@@ -235,7 +235,7 @@ rbhocc_crash_course() {
   buh_line "${RBYC_TABTARGETS} refuse naming the ${RBYC_PAYOR}'s credential file,"
   buh_line "not yet written: the ${RBYC_PAYOR} track fills the fields and writes the file."
   buh_e
-  buh_line "These take a target name after the command, a vessel or a nameplate:"
+  buh_line "These take a target name after the command, a ${RBCG_VESSEL_BASE} or a ${RBCG_NAMEPLATE_BASE}:"
   buh_e
   buh_line "   v  ${RBYC_RBRV}  ${z_rv_r}     ${z_rv_v}"
   buh_line "   n  ${RBYC_RBRN}  ${z_rn_r}  ${z_rn_v}"
@@ -245,7 +245,7 @@ rbhocc_crash_course() {
   buh_tt   "   " "${RBZ_LIST_VESSELS}"
   buh_tt   "   " "${RBZ_LIST_NAMEPLATES}"
   buh_e
-  buh_line "Then hand one to the ${RBYC_TABTARGET}, as here for the vessel and"
+  buh_line "Then hand one to the ${RBYC_TABTARGET}, as here for the ${RBCG_VESSEL_BASE} and"
   buh_line "${RBYC_NAMEPLATE} of ${RBYC_CCYOLO}, the ${RBYC_CRUCIBLE} the next track uses:"
   buh_e
   buh_tt   "   " "${RBZ_VALIDATE_VESSEL}" "" " rbev_bottle_ccyolo"
@@ -263,7 +263,7 @@ rbhocc_crash_course() {
     buh_line "themselves, and ${RBYC_LOGS} land where you told them to."
   else
     buh_line "Your local tooling is configured — the tools work, errors explain"
-    buh_line "themselves, and ${RBYC_LOGS} land where you told them to. The depot"
+    buh_line "themselves, and ${RBYC_LOGS} land where you told them to. The ${RBCG_DEPOT_BASE}"
     buh_line "probe above found ${RBYC_RBRD} blank, so team-facing builds stay out"
     buh_line "of reach until the ${RBYC_PAYOR} establishes a ${RBYC_MANOR} and a ${RBYC_DEPOT} —"
     buh_line "that is the ${RBYC_PAYOR} track on the start menu."
