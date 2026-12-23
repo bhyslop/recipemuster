@@ -94,7 +94,11 @@ pub const RBVCEX_FRESH_CLONE_PLACE: &str = "«an absolute path for a new directo
 /// The subject of the freshness re-cut's single commit. The freshness matcher
 /// compares trees, never commits, so its re-cut carries this fixed subject and
 /// no prepared text; the regulus essai cuts carries the prepared text.
-const RBVCEX_REGULUS_SUBJECT: &str = "Recipe Bottle release candidate";
+const RBVCEX_REGULUS_SUBJECT: &str = concat!(
+    "Recipe ",
+    crate::rbvgeb_breviary::rbvgeb_bottle_base_lettrine!(),
+    " release candidate", //
+);
 
 /// The prepared text's shape (operator, 261210): a brief, a blank line, then
 /// three to five bullets, no line wider than a pull request shows unwrapped.
@@ -624,7 +628,11 @@ pub fn rbvcex_cut(
     let clone_dir = target_dir.join(rbvcep_repo::RBVCEP_REGULUS_SUBDIR);
     let clone = rbvcep_repo::rbvcep_as_str(&clone_dir);
 
-    rbvcel_log::rbvcel_section("The cut — build the regulus by addition (RBSHE step 3)");
+    rbvcel_log::rbvcel_section(concat!(
+        "The cut — build the ",
+        crate::rbvgeb_breviary::rbvgeb_regulus_base!(),
+        " by addition (RBSHE step 3)", //
+    ));
     rbvcel_log::rbvcel_line(&format!(
         "Source commit:        {}",
         head, //
@@ -638,11 +646,13 @@ pub fn rbvcex_cut(
         fetch_url, //
     ));
     rbvcel_log::rbvcel_line(&format!(
-        "Regulus clone:      {}",
+        "{} clone:      {}",
+        crate::rbvgeb_breviary::RBVGEB_REGULUS_BASE_LETTRINE,
         clone_dir.display(), //
     ));
     rbvcel_log::rbvcel_line(&format!(
-        "Regulus branch:     {}",
+        "{} branch:     {}",
+        crate::rbvgeb_breviary::RBVGEB_REGULUS_BASE_LETTRINE,
         RBVCEX_REGULUS_BRANCH, //
     ));
     rbvcel_log::rbvcel_line(&format!(
@@ -672,7 +682,11 @@ pub fn rbvcex_cut(
     rbvcel_log::rbvcel_line("the cut refuses unless the two, staged, are one git tree.");
     rbvcel_log::rbvcel_blank();
     rbvcel_log::rbvcel_line("The clone receives NO station and NO secrets directory, and it is");
-    rbvcel_log::rbvcel_line("SEVERED from its origin: the finished regulus holds zero remotes,");
+    rbvcel_log::rbvcel_line(concat!(
+        "SEVERED from its origin: the finished ",
+        crate::rbvgeb_breviary::rbvgeb_regulus_base!(),
+        " holds zero remotes,", //
+    ));
     rbvcel_log::rbvcel_line("so the cut cannot push it anywhere. The reveal is ostend's.");
     rbvcel_log::rbvcel_blank();
 
@@ -747,7 +761,11 @@ pub fn rbvcex_cut(
             Some(sha)
         } else {
             rbvcel_log::rbvcel_line(
-                "Public base commit:   (none — the base is empty; this regulus is a root commit)",
+                concat!(
+                    "Public base commit:   (none — the base is empty; this ",
+                    crate::rbvgeb_breviary::rbvgeb_regulus_base!(),
+                    " is a root commit)", //
+                ),
             );
             None
         }
@@ -772,14 +790,19 @@ pub fn rbvcex_cut(
     // fan-out push (--all) could name nothing but POSTULANT_LOCAL, never
     // main. On an empty base the unborn branch is simply renamed.
     rbvcel_log::rbvcel_step(&format!(
-        "Opening the regulus branch {}",
+        "Opening the {} branch {}",
+        crate::rbvgeb_breviary::RBVGEB_REGULUS_BASE,
         RBVCEX_REGULUS_BRANCH, //
     ));
     zrbvcex_git_capture(
         &clone,
         &["checkout", "-b", RBVCEX_REGULUS_BRANCH],
         top,
-        "open the regulus branch",
+        concat!(
+            "open the ",
+            crate::rbvgeb_breviary::rbvgeb_regulus_base!(),
+            " branch", //
+        ),
     );
     let heads = rbvcer_run::rbvcer_capture(
         "git",
@@ -859,8 +882,14 @@ pub fn rbvcex_cut(
     zrbvcex_lay_paths(top, &head, &shipped, &copier_clone_dir, &copier_scratch_dir);
     zrbvcex_name_and_sterilize(top, &copier_clone_dir, &copier_scratch_dir, name);
 
-    rbvcel_log::rbvcel_step("Committing the regulus");
-    zrbvcex_git_capture(&clone, &["add", "--all"], top, "stage the regulus");
+    rbvcel_log::rbvcel_step(concat!(
+        "Committing the ",
+        crate::rbvgeb_breviary::rbvgeb_regulus_base!(), //
+    ));
+    zrbvcex_git_capture(&clone, &["add", "--all"], top, concat!(
+        "stage the ",
+        crate::rbvgeb_breviary::rbvgeb_regulus_base!(), //
+    ));
     let staged = zrbvcex_staged_reads(&clone, top);
     if let Err(refusal) = zrbvcex_staged_verdict(&staged) {
         crate::rbvcel_fatal!(
@@ -907,7 +936,10 @@ pub fn rbvcex_cut(
         &clone,
         &["commit", "--cleanup=verbatim", "-m", message],
         top,
-        "commit the regulus",
+        concat!(
+            "commit the ",
+            crate::rbvgeb_breviary::rbvgeb_regulus_base!(), //
+        ),
     );
 
     // One commit. Not a convention — the property that makes the regulus
@@ -938,8 +970,12 @@ pub fn rbvcex_cut(
     // base must carry no withheld path. This is the assertion the base
     // inventory is not: the base's already-disclosed history is tolerated,
     // but THIS cut adds nothing withheld, and a leak here is fatal.
-    rbvcel_log::rbvcel_step("Sweeping the regulus delta");
-    let delta_graph = zrbvcex_graph_paths(&clone_dir, &[range.as_str()], "regulus");
+    rbvcel_log::rbvcel_step(concat!(
+        "Sweeping the ",
+        crate::rbvgeb_breviary::rbvgeb_regulus_base!(),
+        " delta", //
+    ));
+    let delta_graph = zrbvcex_graph_paths(&clone_dir, &[range.as_str()], crate::rbvgeb_breviary::RBVGEB_REGULUS_BASE);
     let leaks = rbvcem_perambulation::rbvcem_sweep(&delta_graph);
     if !leaks.is_empty() {
         for path in &leaks {
@@ -953,14 +989,21 @@ pub fn rbvcex_cut(
             leaks.len(), //
         );
     }
-    rbvcel_log::rbvcel_line("Regulus delta clean: this cut adds no withheld path");
+    rbvcel_log::rbvcel_line(concat!(
+        crate::rbvgeb_breviary::rbvgeb_regulus_base_lettrine!(),
+        " delta clean: this cut adds no withheld path", //
+    ));
 
     // Zero remotes, asserted as the finished regulus's standing property.
     // The clone was severed above; this proves the sever held and nothing
     // re-wired a remote. With no remote, no bare command in the clone can
     // reach the public target: only a push naming the address outright does,
     // and ostend's three are the only such pushes.
-    rbvcel_log::rbvcel_step("Asserting the regulus holds zero remotes");
+    rbvcel_log::rbvcel_step(concat!(
+        "Asserting the ",
+        crate::rbvgeb_breviary::rbvgeb_regulus_base!(),
+        " holds zero remotes", //
+    ));
     let remotes = rbvcer_run::rbvcer_capture("git", &["-C", &clone, "remote"], top);
     if remotes.code != 0 {
         crate::rbvcel_fatal!(
@@ -977,7 +1020,8 @@ pub fn rbvcex_cut(
 
     rbvcel_log::rbvcel_blank();
     rbvcel_log::rbvcel_line(&format!(
-        "Regulus:  {}",
+        "{}:  {}",
+        crate::rbvgeb_breviary::RBVGEB_REGULUS_BASE_LETTRINE,
         clone_dir.display(), //
     ));
     rbvcel_log::rbvcel_line(&format!(
@@ -993,7 +1037,10 @@ pub fn rbvcex_cut(
     rbvcel_log::rbvcel_line("Commits:    1");
     rbvcel_log::rbvcel_line("Remotes:    0 (severed — the cut can reach nothing)");
     rbvcel_log::rbvcel_blank();
-    rbvcel_log::rbvcel_success("Regulus expedited — one commit atop the public base, zero remotes, no withheld path in the delta");
+    rbvcel_log::rbvcel_success(concat!(
+        crate::rbvgeb_breviary::rbvgeb_regulus_base_lettrine!(),
+        " expedited — one commit atop the public base, zero remotes, no withheld path in the delta", //
+    ));
 
     clone_dir
 }
@@ -1642,7 +1689,10 @@ pub fn rbvcex_assert_narthex_private(top: &Path, world: rbvcew_world::rbvcew_Wor
             narthex_https, status.stdout.trim(), RBVCEX_NARTHEX_PRIVATE_STATUS, //
         );
     }
-    rbvcel_log::rbvcel_line("narthex reads anonymous-404: private (or absent), never public");
+    rbvcel_log::rbvcel_line(concat!(
+        crate::rbvgeb_breviary::rbvgeb_narthex_base!(),
+        " reads anonymous-404: private (or absent), never public", //
+    ));
 }
 
 // ── The freshness matcher ───────────────────────────────────
@@ -1678,7 +1728,10 @@ pub fn rbvcex_assert_fresh(
     let freshness_parent = parent.join(freshness_dirname);
     rbvcep_repo::rbvcep_guard_disposable(&freshness_parent, freshness_dirname, top);
     if !rbvcep_repo::rbvcep_sepose(&freshness_parent, top) {
-        rbvcel_log::rbvcel_line("no prior freshness scratch to sepose");
+        rbvcel_log::rbvcel_line(concat!(
+            "no prior freshness scratch to ",
+            crate::rbvgeb_breviary::rbvgeb_sepose_base!(), //
+        ));
     }
 
     rbvcel_log::rbvcel_step(
@@ -1700,7 +1753,9 @@ pub fn rbvcex_assert_fresh(
         );
     }
     rbvcel_log::rbvcel_line(&format!(
-        "regulus fresh: re-cut tree {} matches the standing regulus",
-        standing_tree, //
+        "{} fresh: re-cut tree {} matches the standing {}",
+        crate::rbvgeb_breviary::RBVGEB_REGULUS_BASE,
+        standing_tree,
+        crate::rbvgeb_breviary::RBVGEB_REGULUS_BASE, //
     ));
 }
