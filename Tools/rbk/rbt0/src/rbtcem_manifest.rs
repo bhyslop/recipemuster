@@ -48,7 +48,10 @@ pub const RBTCEM_FIXTURE_MORIAH: &str = "moriah";
 pub const RBTCEM_FIXTURE_SRJCL: &str = "srjcl";
 pub const RBTCEM_FIXTURE_PLUML: &str = "pluml";
 // Bare fixtures (GCP credentials, no container runtime)
-pub const RBTCEM_FIXTURE_HALLMARK_LIFECYCLE: &str = "hallmark-lifecycle";
+pub const RBTCEM_FIXTURE_HALLMARK_LIFECYCLE: &str = concat!(
+    crate::rbtgeb_breviary::rbtgeb_hallmark_base!(),
+    "-lifecycle", //
+);
 pub const RBTCEM_FIXTURE_BATCH_VOUCH: &str = concat!(
     "batch-",
     crate::rbtgeb_breviary::rbtgeb_ark_vouch_base!(), //
@@ -66,7 +69,10 @@ pub const RBTCEM_FIXTURE_ACCESS_PROBE: &str = "access-probe";
 pub const RBTCEM_FIXTURE_CREDENTIAL_READINESS: &str = "credential-readiness";
 // Lode-lifecycle fixture — fetched-side base capture against live GAR:
 // ensconce -> divine (enumerate + inspect) -> banish, registry restored.
-pub const RBTCEM_FIXTURE_LODE_LIFECYCLE: &str = "lode-lifecycle";
+pub const RBTCEM_FIXTURE_LODE_LIFECYCLE: &str = concat!(
+    crate::rbtgeb_breviary::rbtgeb_lode_base!(),
+    "-lifecycle", //
+);
 // Reliquary-lifecycle fixture — fetched-side cohort capture against live GAR:
 // conclave -> divine (enumerate + inspect members) -> banish, registry restored.
 pub const RBTCEM_FIXTURE_RELIQUARY_LIFECYCLE: &str = "reliquary-lifecycle";
@@ -82,7 +88,10 @@ pub const RBTCEM_FIXTURE_PODVM_LIFECYCLE: &str = "podvm-lifecycle";
 // pools hold the 100-per-org cap ~30 days), so operator-invoked only — registered
 // for discovery, a member of no suite. The payor-credential gate fails loud, never
 // skips: this fixture is never a suite passenger (see the pace docket).
-pub const RBTCEM_FIXTURE_FOEDUS_LIFECYCLE: &str = "foedus-lifecycle";
+pub const RBTCEM_FIXTURE_FOEDUS_LIFECYCLE: &str = concat!(
+    crate::rbtgeb_breviary::rbtgeb_foedus_base!(),
+    "-lifecycle", //
+);
 // Foedus-reuse fixture — the standing-freehold REUSE credential leg the release
 // ladders (skirmish/dogfight/blockade) assume but no fixture established. Probes
 // the standing foedus (descry), reuses it cap-flat when healthy (affiance only on
@@ -90,7 +99,10 @@ pub const RBTCEM_FIXTURE_FOEDUS_LIFECYCLE: &str = "foedus-lifecycle";
 // (avow + don governor/director/retriever). No pool churn on the reuse path, so —
 // unlike foedus-lifecycle — it is quota-neutral; still operator-invoked (human-
 // present avow, live mantle dons), a member of no suite, payor-gate fails loud.
-pub const RBTCEM_FIXTURE_FOEDUS_REUSE: &str = "foedus-reuse";
+pub const RBTCEM_FIXTURE_FOEDUS_REUSE: &str = concat!(
+    crate::rbtgeb_breviary::rbtgeb_foedus_base!(),
+    "-reuse", //
+);
 // Polity-denial fixture — proves the polity verbs reject with the exact precision
 // band across their failure surface. Admission arc: a governor-wielded verb's don is
 // refused when the citizen is not brevetted onto the mantle (RBTGEB_ADMISSION_DENTIL) —
@@ -180,7 +192,10 @@ pub const RBTCEM_FIXTURE_DAMNATIO: &str = "damnatio";
 // Depot-lifecycle fixture (marshal-zero gate + ephemeral create→destroy arc).
 // Shares the freehold scheme with the durable fixtures; tears down only the
 // fresh leasehold it mints, never the standing freehold.
-pub const RBTCEM_FIXTURE_DEPOT_LIFECYCLE: &str = "depot-lifecycle";
+pub const RBTCEM_FIXTURE_DEPOT_LIFECYCLE: &str = concat!(
+    crate::rbtgeb_breviary::rbtgeb_depot_base!(),
+    "-lifecycle", //
+);
 // Gauntlet freehold-establish fixture (§2: freehold ensure (reuse-or-levy) +
 // federation-persona admission — avow, gird, brevet+don director/retriever,
 // recognosce — with per-case precondition probes)

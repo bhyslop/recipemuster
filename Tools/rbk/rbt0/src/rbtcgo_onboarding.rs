@@ -637,10 +637,11 @@ fn rbtcgo_kludge_nameplate(
         &root,
         &[nameplate],
         &format!(
-            "{}-{}: {} hallmark",
+            "{}-{}: {} {}",
             RBTGEC_VERB_KLUDGE,
             nameplate,
-            RBTGEC_CONTAINER_SENTRY, //
+            RBTGEC_CONTAINER_SENTRY,
+            crate::rbtgeb_breviary::RBTGEB_HALLMARK_BASE, //
         ),
     )
     .map_err(rbtcee_Verdict::Fail)?;
@@ -669,10 +670,11 @@ fn rbtcgo_kludge_nameplate(
         &root,
         &[nameplate],
         &format!(
-            "{}-{}: {} hallmark",
+            "{}-{}: {} {}",
             RBTGEC_VERB_KLUDGE,
             nameplate,
-            RBTGEC_CONTAINER_BOTTLE, //
+            RBTGEC_CONTAINER_BOTTLE,
+            crate::rbtgeb_breviary::RBTGEB_HALLMARK_BASE, //
         ),
     )
     .map_err(rbtcee_Verdict::Fail)?;
@@ -725,9 +727,10 @@ fn zrbtcgo_conclave_reliquary_impl(ctx: &mut rbtcei_Context, dir: &Path) -> rbtc
     if let Err(e) = rbtcee_commit_vessels_all(
         &root,
         &format!(
-            "{}-reliquary: {} touchmark across all vessels",
+            "{}-reliquary: {} touchmark across all {}",
             crate::rbtgeb_breviary::RBTGEB_LODE_CONCLAVE_BASE,
-            RBTGEC_VERB_YOKE, //
+            RBTGEC_VERB_YOKE,
+            crate::rbtgeb_breviary::RBTGEB_VESSEL_PLURAL, //
         ),
     ) {
         return rbtcee_Verdict::Fail(e);
@@ -987,7 +990,14 @@ fn zrbtcgo_kludge_origin_vessel_base_refused_impl(
             ));
         }
     };
-    zrbtcgo_kludge_origin_keep(dir, "vessel-base", &result);
+    zrbtcgo_kludge_origin_keep(
+        dir,
+        concat!(
+            crate::rbtgeb_breviary::rbtgeb_vessel_base!(),
+            "-base", //
+        ),
+        &result,
+    );
 
     let capture = format!(
         "{}{}",
@@ -1192,8 +1202,9 @@ fn zrbtcgo_ordain_conjure_sentry_impl(ctx: &mut rbtcei_Context, dir: &Path) -> r
     for ark_ref in [&image_ref, &about_ref, &vouch_ref] {
         if !rbtcgp_docker_inspect(ark_ref) {
             return rbtcee_Verdict::Fail(format!(
-                "{}: ark not local after pull: {}",
+                "{}: {} not local after pull: {}",
                 crate::rbtgeb_breviary::RBTGEB_ARK_SUMMON_BASE,
+                crate::rbtgeb_breviary::RBTGEB_ARK_BASE,
                 ark_ref, //
             ));
         }
@@ -1275,7 +1286,9 @@ fn zrbtcgo_ordain_conjure_sentry_impl(ctx: &mut rbtcei_Context, dir: &Path) -> r
             crate::rbtgeb_breviary::rbtgeb_ark_conjure_base!(),
             ": ",
             crate::rbtgeb_breviary::rbtgeb_sentry_base!(),
-            "-tether hallmark + propagate to consumers", //
+            "-tether ",
+            crate::rbtgeb_breviary::rbtgeb_hallmark_base!(),
+            " + propagate to consumers", //
         ),
     ) {
         return rbtcee_Verdict::Fail(e);
@@ -1330,7 +1343,9 @@ fn zrbtcgo_ordain_conjure_jupyter_impl(ctx: &mut rbtcei_Context, dir: &Path) -> 
             crate::rbtgeb_breviary::rbtgeb_ark_conjure_base!(),
             "-srjcl: jupyter-",
             crate::rbtgeb_breviary::rbtgeb_bottle_base!(),
-            " hallmark + propagate to srjcl", //
+            " ",
+            crate::rbtgeb_breviary::rbtgeb_hallmark_base!(),
+            " + propagate to srjcl", //
         ),
     ) {
         return rbtcee_Verdict::Fail(e);
@@ -1409,7 +1424,9 @@ fn zrbtcgo_ordain_airgap_chain_impl(ctx: &mut rbtcei_Context, dir: &Path) -> rbt
         &[RBTCGO_VESSEL_DIR_AIRGAP_BOTTLE],
         concat!(
             crate::rbtgeb_breviary::rbtgeb_ark_ordain_base!(),
-            "-airgap: write forge-hallmark locator into airgap-",
+            "-airgap: write forge-",
+            crate::rbtgeb_breviary::rbtgeb_hallmark_base!(),
+            " locator into airgap-",
             crate::rbtgeb_breviary::rbtgeb_bottle_base!(),
             " base anchor", //
         ),
@@ -1450,7 +1467,9 @@ fn zrbtcgo_ordain_airgap_chain_impl(ctx: &mut rbtcei_Context, dir: &Path) -> rbt
             crate::rbtgeb_breviary::rbtgeb_ark_ordain_base!(),
             "-airgap: airgap-",
             crate::rbtgeb_breviary::rbtgeb_bottle_base!(),
-            " hallmark + propagate to moriah", //
+            " ",
+            crate::rbtgeb_breviary::rbtgeb_hallmark_base!(),
+            " + propagate to moriah", //
         ),
     ) {
         return rbtcee_Verdict::Fail(e);
@@ -1532,18 +1551,22 @@ fn zrbtcgo_ordain_annex_plantuml_impl(ctx: &mut rbtcei_Context, dir: &Path) -> r
     };
     if !plumb_compact.stdout.contains(&hallmark) {
         return rbtcee_Verdict::Fail(format!(
-            "plumb_compact: hallmark '{}' not in stdout",
+            "plumb_compact: {} '{}' not in stdout",
+            crate::rbtgeb_breviary::RBTGEB_HALLMARK_BASE,
             hallmark, //
         ));
     }
     if !plumb_compact.stdout.contains(concat!(
-        "HALLMARK ",
+        crate::rbtgeb_breviary::rbtgeb_hallmark_base_versal!(),
+        " ",
         crate::rbtgeb_breviary::rbtgeb_ark_plumb_base_versal!(),
         ":", //
     )) {
         return rbtcee_Verdict::Fail(
             concat!(
-                "plumb_compact: expected 'HALLMARK ",
+                "plumb_compact: expected '",
+                crate::rbtgeb_breviary::rbtgeb_hallmark_base_versal!(),
+                " ",
                 crate::rbtgeb_breviary::rbtgeb_ark_plumb_base_versal!(),
                 ":' marker in stdout", //
             )
@@ -1621,7 +1644,9 @@ fn zrbtcgo_ordain_annex_plantuml_impl(ctx: &mut rbtcei_Context, dir: &Path) -> r
             crate::rbtgeb_breviary::rbtgeb_vessel_mode_annex_base!(),
             ": plantuml-",
             crate::rbtgeb_breviary::rbtgeb_bottle_base!(),
-            " hallmark + propagate to pluml", //
+            " ",
+            crate::rbtgeb_breviary::rbtgeb_hallmark_base!(),
+            " + propagate to pluml", //
         ),
     ) {
         return rbtcee_Verdict::Fail(e);

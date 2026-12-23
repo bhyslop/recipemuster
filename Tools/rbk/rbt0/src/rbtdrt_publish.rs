@@ -739,7 +739,11 @@ const ZRBTDRT_GUARD_REFUSALS_ENDLESS: usize = 1000;
 /// `rbgp_manor_instaurate`, its audience gate — same literals.
 const ZRBTDRT_GUARD_READ: &str = "GET ";
 const ZRBTDRT_GUARD_BRANDS_URL: &str = "/brands";
-const ZRBTDRT_GUARD_BRANDS_REFUSED_FRAGMENT: &str = "List payor OAuth brands (HTTP 403): ";
+const ZRBTDRT_GUARD_BRANDS_REFUSED_FRAGMENT: &str = concat!(
+    "List ",
+    crate::rbtgeb_breviary::rbtgeb_payor_base!(),
+    " OAuth brands (HTTP 403): ", //
+);
 
 /// The console line the watch says once it waits. Mirror: rbge_rest.sh
 /// `rbge_api_first_read` — same literal.
