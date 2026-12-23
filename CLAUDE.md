@@ -86,21 +86,21 @@ The supply chain runs in that order: conclave captures the reliquary, ensconce c
 | --- | --- |
 | **Establish** | Stand up the manor, its GCP project, billing link, OAuth consent screen and OAuth client, by the one manual procedure, guided through the Google Cloud Console. |
 | **Instaurate** | Found the manor's identity substrate: the workforce pool every depot's sign-in trusts, and the terrier that records who holds what. |
-| **Affiance** | Seat an external identity provider under the manor's pool as a foedus. |
-| **Jilt** | Dissolve one foedus, leaving the pool standing. |
+| **Affiance** | Seat an external identity provider under the manor's pool as a Foedus. |
+| **Jilt** | Dissolve one Foedus, leaving the pool standing. |
 | **Levy** | Provision a depot: its GCP project, artifact registry, build worker pools and three mantle service accounts. |
 | **Unmake** | Destroy a depot; its project enters Google's thirty-day deletion retention, recoverable only within that window. |
 
 ### Admitting people and signing in
 
 Nobody holds a long-lived key.
-An operator is a citizen of a foedus, and a role is a mantle the citizen is admitted to wear.
+An operator is a citizen of a Foedus, and a role is a mantle the citizen is admitted to wear.
 Signing in opens a Sederunt, a time-bounded session, and each privileged call mints a short-lived token for one mantle.
 Novate is the one way to sign in: a cloud command finding no live Sederunt never signs in on its own, but refuses and names `tt/rbw-aN.NovateSederunt.sh`, so run that before cloud work.
 
 | Verb | What it does |
 | --- | --- |
-| **Avow** | The federated sign-in against the active foedus that opens a Sederunt; only Novate performs it. |
+| **Avow** | The federated sign-in against the active Foedus that opens a Sederunt; only Novate performs it. |
 | **Novate** | Open a fresh full-window Sederunt, extinguishing any standing one. |
 | **Espy** | Report whether a Sederunt stands and how much runway is left, from the local cache and with no network. |
 | **Don** | Mint a short-lived token for one mantle. |
@@ -122,7 +122,7 @@ The payor stands apart; the other three roles are mantles worn by federated citi
 | **Retriever** | Federated Sederunt, retriever mantle | Pulls images for local use |
 
 The payor is the only role needing manual console work.
-Every other role signs in against the foedus and dons its mantle per call, so authority is short-lived by construction and each use traces to the person who wore it.
+Every other role signs in against the Foedus and dons its mantle per call, so authority is short-lived by construction and each use traces to the person who wore it.
 Each role, as the project defines it:
 
 <a id="rbsfr_payor"></a>
@@ -130,7 +130,7 @@ Each role, as the project defines it:
 
 An RB Role that enables an Operator to manage billing accounts and create depot projects using OAuth user authentication rather than service accounts.
 The [Payor Role](#rbsfr_payor) operates through OAuth 2.0 desktop application flow.
-Everyday depot-side management requires no organization-level permissions; the payor's one org-scoped authority is exercising the Manor's command of its GCP Organization: founding the manor's workforce pool at manor setup and pledging or dissolving foedus providers (Affiance, Jilt).
+Everyday depot-side management requires no organization-level permissions; the payor's one org-scoped authority is exercising the Manor's command of its GCP Organization: founding the manor's workforce pool at manor setup and pledging or dissolving Foedus providers (Affiance, Jilt).
 That asymmetry keeps every RB Depot org-blind.
 
 <a id="rbsfr_governor"></a>
@@ -165,11 +165,11 @@ Its tabtargets follow one pattern, `rbw-r` and the regime's code, then `r` to re
 | Code | Regime | Holds | Render | Validate |
 | --- | --- | --- | --- | --- |
 | `rp` | RBRP | Manor identity: billing account, OAuth client, operator email, the payor's project | `rbw-rpr` | `rbw-rpv` |
-| `rr` | RBRR | Repository settings: runtime prefix, vessel and secrets directories, Cloud Build limits, the active foedus | `rbw-rrr` | `rbw-rrv` |
+| `rr` | RBRR | Repository settings: runtime prefix, vessel and secrets directories, Cloud Build limits, the active Foedus | `rbw-rrr` | `rbw-rrv` |
 | `rd` | RBRD | Depot identity: cloud prefix, moniker, region, build machine type | `rbw-rdr` | `rbw-rdv` |
 | `rn` | RBRN | One nameplate: its sentry and bottle vessels, runtime and hallmarks | `rbw-rnr` | `rbw-rnv` |
 | `rv` | RBRV | One vessel: how its image is built | `rbw-rvr` | `rbw-rvv` |
-| `rf` | RBRF | One foedus: the identity provider's trust values | `rbw-rfr` | `rbw-rfv` |
+| `rf` | RBRF | One Foedus: the identity provider's trust values | `rbw-rfr` | `rbw-rfv` |
 | `rw` | RBRW | The manor's workforce pool | `rbw-rwr` | `rbw-rwv` |
 | `ro` | RBRO | The payor's OAuth credential | `rbw-ror` | `rbw-rov` |
 
@@ -246,7 +246,7 @@ For crucible testing work, editing test cases, adding security probes or debuggi
 - **A regime fails validation**: its validate command names the first faulty field, and its render refuses the same way; fix the `.env` file and retry.
 - **The payor's OAuth token is dead**: re-run payor install with the saved client-secret file, `tt/rbw-gPI.PayorInstall.sh «secrets-dir»/client_secrets/«client-secret-file»`, naming that one file by its full name, its path written from the root of your clone or in full from `/`; a dead token needs no new file.
 - **A command refuses for want of authority**: check the Sederunt with `tt/rbw-as.EspySederunt.sh` and open a fresh one with `tt/rbw-aN.NovateSederunt.sh`; if the Sederunt is healthy, the command has already retried the mantle's token for about seven minutes, saying on the terminal each time it retries, so you hold no Brevet onto that mantle or a fresh one is still taking effect: a governor can Brevet you with `tt/rbw-pB.GovernorBrevetsCitizen.sh`, another governor where the governor mantle was refused, and for any other mantle `tt/rbw-pr.GovernorRehearsesTerrier.sh` shows who holds what.
-- **Federated sign-in fails outright**: Descry the active foedus with `tt/rbw-jd.FoedusDescry.sh «foedus»`, naming the foedus `RBRR_ACTIVE_FOEDUS` holds, which reports its provider's health under the manor's pool or names the deficit.
+- **Federated sign-in fails outright**: Descry the active Foedus with `tt/rbw-jd.FoedusDescry.sh «foedus»`, naming the Foedus `RBRR_ACTIVE_FOEDUS` holds, which reports its provider's health under the manor's pool or names the deficit.
 - **A tabtarget is not found**: `tt/rbw-tq.QualifyFast.sh` checks tabtarget and colophon health.
 - **A build fails**: `tt/rbw-ft.RetrieverTalliesHallmarks.sh` shows which hallmarks are vouched, pending or incomplete, and the build's own logs stand in the Google Cloud Console under the depot's project.
 - **"Already exists" right after a delete**: almost always Google's post-delete read flap rather than stale local state, so wait a few seconds and retry.

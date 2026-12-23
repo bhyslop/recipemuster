@@ -82,7 +82,7 @@ Once every act above is done, confirm each of these, and report what each showed
 - `tt/rbw-as.EspySederunt.sh` reports a Sederunt standing, with runway left.
 - `tt/rbw-dl.PayorListsDepots.sh` lists the depot this walk levied, under the cloud prefix the clone's depot settings name.
 - `tt/rbw-rdc.CollateDepotRegime.sh` reports the clone's depot settings level with what the depot was levied with.
-- `tt/rbw-jd.FoedusDescry.sh`, naming the federation directory the Affiance named, reports the foedus healthy under the manor's workforce pool.
+- `tt/rbw-jd.FoedusDescry.sh`, naming the federation directory the Affiance named, reports the Foedus healthy under the manor's workforce pool.
 - `tt/rbw-pr.GovernorRehearsesTerrier.sh` shows the attendant's user holding the governor mantle in this depot.
 - `git status --short`, run in the clone, prints nothing: every change the track had you make stands committed.
 - Name to the attendant what this walk and the payor walk before it founded outside the clone beyond the depot, since no check of the clone asks after any of it and each is theirs to account for by hand: the workforce pool and the federation's provider seated under it, the terrier bucket and the governor's entry in it, the payor project, by the Project ID the payor settings carry, with its consent screen and OAuth client, and the Entra application registration.
