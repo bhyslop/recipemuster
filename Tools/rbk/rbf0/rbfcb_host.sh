@@ -55,9 +55,11 @@ source "${BASH_SOURCE[0]%/*}/../../buk/bub0/bubg_breviary.sh" || buc_die_now "Fa
 # state (callees guard their own kindles) — so the lapse branch stays
 # unit-testable without a live build.
 zrbfcb_redon_tick() {
-  local -r z_label="${1:?zrbfcb_redon_tick: label required}"
-  local -r z_poll_tag="${2:?zrbfcb_redon_tick: poll tag required}"
+  local -r z_label="${1:-}"
+  local -r z_poll_tag="${2:-}"
   local -r z_don_rc="${3:-}"
+  test -n "${z_label}" || buc_die_now "zrbfcb_redon_tick: label required"
+  test -n "${z_poll_tag}" || buc_die_now "zrbfcb_redon_tick: poll tag required"
   test -n "${z_don_rc}" || buc_die_now "zrbfcb_redon_tick: status required"
 
   if test "${z_don_rc}" -eq 0; then
@@ -86,9 +88,11 @@ zrbfcb_redon_tick() {
 # caller's status die to stand. Emits through buc, the stream the caller's die
 # rides. Reads ZRBFC0_BUILD_STATUS_FILE, registered by the caller.
 zrbfcb_failure_tail() {
-  local -r z_label="${1:?zrbfcb_failure_tail: label required}"
-  local -r z_build_id="${2:?zrbfcb_failure_tail: build id required}"
+  local -r z_label="${1:-}"
+  local -r z_build_id="${2:-}"
   local -r zSECRET_token="${3:-}"
+  test -n "${z_label}" || buc_die_now "zrbfcb_failure_tail: label required"
+  test -n "${z_build_id}" || buc_die_now "zrbfcb_failure_tail: build id required"
   test -n "${zSECRET_token}" || buc_die_now "zrbfcb_failure_tail: token required"
 
   local -r z_page_size=40
@@ -216,8 +220,10 @@ rbfcb_wait_build_completion() {
   buc_doc_param "label" "Label naming the build in messages"
   buc_doc_shown || return 0
 
-  local z_max_polls="${1:?rbfcb_wait_build_completion: max_polls required}"
-  local z_label="${2:?rbfcb_wait_build_completion: label required}"
+  local -r z_max_polls="${1:-}"
+  local -r z_label="${2:-}"
+  test -n "${z_max_polls}" || buc_die_now "rbfcb_wait_build_completion: max_polls required"
+  test -n "${z_label}" || buc_die_now "rbfcb_wait_build_completion: label required"
 
   buc_step "${z_label}: Waiting for build completion"
 
@@ -486,7 +492,7 @@ rbfcb_write_script_body() {
   local -r z_dst="${2:-}"
   test -n "${z_src}" || buc_die_now "rbfcb_write_script_body: src required"
   test -n "${z_dst}" || buc_die_now "rbfcb_write_script_body: dst required"
-  local z_line
+  local z_line=""
   local z_seen_shebang=""
   test -r "${z_src}" || buc_die_now "Script not readable: ${z_src}"
   : > "${z_dst}"     || buc_die_now "Failed to truncate script body file: ${z_dst}"
