@@ -624,16 +624,16 @@ zrbgp_pool_build_submit_await() {
   case "${z_submit_code}" in
     200|201) : ;;
     *)
-      local z_err
       local z_err_status=0
+      local z_err
       z_err=$(rbuh_json_field_capture "${z_infix}" '.error.message') || z_err_status=$?
       test "${z_err_status}" -eq 0 || z_err="HTTP ${z_submit_code}"
       buc_die_now "${z_operation_label} submission failed for ${z_pool_variant}: ${z_err}"
       ;;
   esac
 
-  local z_build_id
   local z_build_id_status=0
+  local z_build_id
   z_build_id=$(rbuh_json_field_capture "${z_infix}" '.metadata.build.id') || z_build_id_status=$?
   test "${z_build_id_status}" -eq 0 || z_build_id=""
   test -n "${z_build_id}" \
@@ -779,11 +779,17 @@ zrbgp_pool_build_cancel_die() {
 zrbgp_pool_probe_submit() {
   zrbgp_sentinel
 
-  local -r zSECRET_token="${1}"
-  local -r z_pool_variant="${2}"
-  local -r z_pool_id="${3}"
-  local -r z_mason_email="${4}"
-  local -r z_posture_check_file="${5}"
+  local -r zSECRET_token="${1:-}"
+  local -r z_pool_variant="${2:-}"
+  local -r z_pool_id="${3:-}"
+  local -r z_mason_email="${4:-}"
+  local -r z_posture_check_file="${5:-}"
+
+  test -n "${zSECRET_token}"        || buc_die_now "zrbgp_pool_probe_submit: token required"
+  test -n "${z_pool_variant}"       || buc_die_now "zrbgp_pool_probe_submit: pool_variant required"
+  test -n "${z_pool_id}"            || buc_die_now "zrbgp_pool_probe_submit: pool_id required"
+  test -n "${z_mason_email}"        || buc_die_now "zrbgp_pool_probe_submit: mason_email required"
+  test -n "${z_posture_check_file}" || buc_die_now "zrbgp_pool_probe_submit: posture_check_file required"
 
   local -r z_region="${RBRD_GCP_REGION}"
   local -r z_pool_resource="projects/${RBDC_DEPOT_PROJECT_ID}/locations/${z_region}/workerPools/${z_pool_id}"
@@ -1215,8 +1221,8 @@ zrbgp_enable_ar_audit_logs() {
   # Artifact Registry auditConfigs entry. A masked write that silently dropped
   # auditConfigs still returns HTTP 200, so the status check is not sufficient — this
   # confirms the entry actually landed.
+  local -r z_audit_service_filter='.auditConfigs[]? | select(.service=="artifactregistry.googleapis.com") | .service'
   local z_audit_service
-  local z_audit_service_filter='.auditConfigs[]? | select(.service=="artifactregistry.googleapis.com") | .service'
   z_audit_service=$(rbuh_json_field_capture "depot_audit_set" "${z_audit_service_filter}") || buc_die_now "setIamPolicy returned without the Artifact Registry auditConfigs entry"
   buc_log_args "Confirmed Data-Access audit config on ${z_audit_service}"
 }
@@ -1266,8 +1272,8 @@ rbgp_manor_affiance() {
 
   case "${z_pool_code}" in
     200)
-      local z_pool_state
       local z_pool_state_status=0
+      local z_pool_state
       z_pool_state=$(rbuh_json_field_capture "affiance_pool_get" ".state // \"${RBGC_STATE_UNSPECIFIED}\"") || z_pool_state_status=$?
       test "${z_pool_state_status}" -eq 0 || z_pool_state="${RBGC_STATE_UNSPECIFIED}"
       test "${z_pool_state}" != "${RBGC_STATE_DELETED}" \
@@ -1298,8 +1304,8 @@ rbgp_manor_affiance() {
       # restores the provider's LAST uploaded key snapshot, so under the programmatic
       # mechanism only the re-sync patch converges the ephemeral JWKS — a
       # delete/undelete cycle alone cannot (re-sync-arm NOTE).
-      local z_provider_state
       local z_provider_state_status=0
+      local z_provider_state
       z_provider_state=$(rbuh_json_field_capture "affiance_provider_get" '.state // "UNKNOWN"') || z_provider_state_status=$?
       test "${z_provider_state_status}" -eq 0 || z_provider_state="UNKNOWN"
       if test "${z_provider_state}" = "${RBGC_STATE_DELETED}"; then
@@ -1486,8 +1492,8 @@ rbgp_manor_jilt() {
       return 0
       ;;
     200)
-      local z_provider_state
       local z_provider_state_status=0
+      local z_provider_state
       z_provider_state=$(rbuh_json_field_capture "jilt_provider_get" '.state // "UNKNOWN"') || z_provider_state_status=$?
       test "${z_provider_state_status}" -eq 0 || z_provider_state="UNKNOWN"
       if test "${z_provider_state}" = "${RBGC_STATE_DELETED}"; then
@@ -1600,8 +1606,8 @@ rbgp_manor_raze() {
       return 0
       ;;
     200)
-      local z_pool_state
       local z_pool_state_status=0
+      local z_pool_state
       z_pool_state=$(rbuh_json_field_capture "raze_pool_get" '.state // "UNKNOWN"') || z_pool_state_status=$?
       test "${z_pool_state_status}" -eq 0 || z_pool_state="UNKNOWN"
       if test "${z_pool_state}" = "${RBGC_STATE_DELETED}"; then
@@ -1639,14 +1645,15 @@ rbgp_manor_raze() {
   buc_step 'Verify razing'
   local z_raze_elapsed=0
   local z_raze_dissolved=""
+  local z_verify_infix=""
   while :; do
     sleep "${RBGC_EVENTUAL_CONSISTENCY_SEC}" || buc_die_now "Poll wait interrupted"
     z_raze_elapsed=$((z_raze_elapsed + RBGC_EVENTUAL_CONSISTENCY_SEC))
 
-    local z_verify_infix="raze_pool_verify_${z_raze_elapsed}s"
+    z_verify_infix="raze_pool_verify_${z_raze_elapsed}s"
     rbuh_json "GET" "${z_pool_url}" "${zSECRET_token}" "${z_verify_infix}" || buc_die_now "HTTP GET request failed (${z_verify_infix})"
-    local z_verify_code
     local z_verify_code_status=0
+    local z_verify_code
     z_verify_code=$(rbuh_code_capture "${z_verify_infix}") || z_verify_code_status=$?
     test "${z_verify_code_status}" -eq 0 || z_verify_code=""
 
@@ -1655,8 +1662,8 @@ rbgp_manor_raze() {
       break
     fi
     if test "${z_verify_code}" = "200"; then
-      local z_verify_state
       local z_verify_state_status=0
+      local z_verify_state
       z_verify_state=$(rbuh_json_field_capture "${z_verify_infix}" '.state // "UNKNOWN"') || z_verify_state_status=$?
       test "${z_verify_state_status}" -eq 0 || z_verify_state="UNKNOWN"
       if test "${z_verify_state}" = "${RBGC_STATE_DELETED}"; then
@@ -1740,16 +1747,16 @@ rbgp_manor_instaurate() {
   local -r z_brands_url="${RBGC_API_ROOT_IAP}${RBGC_IAP_V1}/projects/${RBRP_PAYOR_PROJECT_ID}/brands"
   rbge_api_first_read "List ${RBCG_PAYOR_BASE} OAuth brands" "${z_brands_url}" "${zSECRET_token}" "instaurate_brands_list"
   rbuh_require_ok "List ${RBCG_PAYOR_BASE} OAuth brands" "instaurate_brands_list"
-  local z_brand_count
   local z_brand_count_status=0
+  local z_brand_count
   z_brand_count=$(rbuh_json_field_capture "instaurate_brands_list" '.brands // [] | length') || z_brand_count_status=$?
   test "${z_brand_count_status}" -eq 0 || z_brand_count=0
   if test "${z_brand_count}" = "0"; then
     buc_info "No OAuth brand means the consent screen was never configured — the establish guide (rbw-gPE) walks that founding"
     buc_die_now "No OAuth brand on ${RBCG_PAYOR_BASE} project ${RBRP_PAYOR_PROJECT_ID} — establish the ${RBCG_MANOR_BASE} first, then re-run"
   fi
-  local z_brand_internal
   local z_brand_internal_status=0
+  local z_brand_internal
   z_brand_internal=$(rbuh_json_field_capture "instaurate_brands_list" '.brands[0].orgInternalOnly // false') || z_brand_internal_status=$?
   test "${z_brand_internal_status}" -eq 0 || z_brand_internal="false"
   if test "${z_brand_internal}" = "true"; then
@@ -1771,8 +1778,8 @@ rbgp_manor_instaurate() {
   rbuh_require_ok "Read ${RBCG_PAYOR_BASE} billing info" "instaurate_billing_read"
   # An unlinked project reads back an absent/empty billingAccountName; the capture
   # helper signals empty-or-null as nonzero, so fold that to "" (not linked) here.
-  local z_billing_live
   local z_billing_live_status=0
+  local z_billing_live
   z_billing_live=$(rbuh_json_field_capture "instaurate_billing_read" '.billingAccountName') || z_billing_live_status=$?
   test "${z_billing_live_status}" -eq 0 || z_billing_live=""
   local -r z_billing_want="billingAccounts/${RBRP_BILLING_ACCOUNT_ID}"
@@ -2438,13 +2445,13 @@ rbgp_depot_levy() {
   # cause. Surface the violation and the remedy; the project shell already
   # exists at this point, so name it for disposal. Any other failure falls
   # through to the uniform require_ok die unchanged.
-  local z_billing_code
   local z_billing_code_status=0
+  local z_billing_code
   z_billing_code=$(rbuh_code_capture "depot_billing_link") || z_billing_code_status=$?
   test "${z_billing_code_status}" -eq 0 || z_billing_code=""
   local z_billing_quota=""
   if test "${z_billing_code}" = "400"; then
-    local z_billing_quota_filter='[.error.details[]? | select(."@type" | endswith("QuotaFailure")) | .violations[]?.description] | join("; ")'
+    local -r z_billing_quota_filter='[.error.details[]? | select(."@type" | endswith("QuotaFailure")) | .violations[]?.description] | join("; ")'
     local z_billing_quota_status=0
     z_billing_quota=$(rbuh_json_field_capture "depot_billing_link" "${z_billing_quota_filter}") || z_billing_quota_status=$?
     test "${z_billing_quota_status}" -eq 0 || z_billing_quota=""
@@ -2465,8 +2472,8 @@ rbgp_depot_levy() {
   rbuh_json "GET" "${z_project_info_url}" "${zSECRET_token}" "depot_project_info"
   rbuh_require_ok "Get project info" "depot_project_info"
 
-  local z_project_number
   # CRM v3 returns project number in name field as "projects/{number}"
+  local z_project_number
   z_project_number=$(rbuh_json_field_capture "depot_project_info" '.name | sub("projects/"; "")') || buc_die_now "Failed to get project number"
   test -n "${z_project_number}" || buc_die_now "Project number is empty"
 
@@ -2886,11 +2893,12 @@ rbgp_depot_unmake() {
 
     local z_lien_i=0
     local z_lien_name=""
+    local z_delete_lien_url=""
     for z_lien_i in "${!z_lien_list[@]}"; do
       z_lien_name="${z_lien_list[${z_lien_i}]}"
       if test -n "${z_lien_name}"; then
         buc_log_args "Removing lien: ${z_lien_name}" || buc_die_now "Failed to write transcript line"
-        local z_delete_lien_url="${RBGC_API_ROOT_CRM}${RBGC_CRM_V1}/liens/${z_lien_name}"
+        z_delete_lien_url="${RBGC_API_ROOT_CRM}${RBGC_CRM_V1}/liens/${z_lien_name}"
         rbuh_json "DELETE" "${z_delete_lien_url}" "${zSECRET_token}" "depot_destroy_lien_delete" || buc_die_now "HTTP DELETE request failed (depot_destroy_lien_delete)"
         rbuh_require_ok "Delete lien" "depot_destroy_lien_delete" || buc_die_now "Response check failed: Delete lien"
       fi
@@ -2904,8 +2912,8 @@ rbgp_depot_unmake() {
   local -r z_billing_unlink_url="${RBGC_API_ROOT_CLOUDBILLING}${RBGC_CLOUDBILLING_V1}/projects/${z_project_id}/billingInfo"
   rbuh_json "PUT" "${z_billing_unlink_url}" "${zSECRET_token}" "depot_destroy_billing_unlink" "${z_billing_unlink_body}"
 
-  local z_billing_unlink_code
   local z_billing_unlink_code_status=0
+  local z_billing_unlink_code
   z_billing_unlink_code=$(rbuh_code_capture "depot_destroy_billing_unlink") || z_billing_unlink_code_status=$?
   test "${z_billing_unlink_code_status}" -eq 0 || z_billing_unlink_code=""
   if test "${z_billing_unlink_code}" = "200"; then
@@ -2922,8 +2930,8 @@ rbgp_depot_unmake() {
   local -r z_tether_del_id="${z_pool_stem}${RBGC_POOL_SUFFIX_TETHER}"
   local -r z_tether_del_url="${RBGC_API_ROOT_CLOUDBUILD}${RBGC_CLOUDBUILD_V1}/projects/${z_project_id}/locations/${RBRD_GCP_REGION}${RBGC_PATH_WORKER_POOLS}/${z_tether_del_id}"
   rbuh_json "DELETE" "${z_tether_del_url}" "${zSECRET_token}" "depot_destroy_pool_tether"
-  local z_tether_del_code
   local z_tether_del_code_status=0
+  local z_tether_del_code
   z_tether_del_code=$(rbuh_code_capture "depot_destroy_pool_tether") || z_tether_del_code_status=$?
   test "${z_tether_del_code_status}" -eq 0 || z_tether_del_code=""
   # Non-fatal by grant (both pools): a worker pool is a resource of the project
@@ -2938,8 +2946,8 @@ rbgp_depot_unmake() {
   local -r z_airgap_del_id="${z_pool_stem}${RBGC_POOL_SUFFIX_AIRGAP}"
   local -r z_airgap_del_url="${RBGC_API_ROOT_CLOUDBUILD}${RBGC_CLOUDBUILD_V1}/projects/${z_project_id}/locations/${RBRD_GCP_REGION}${RBGC_PATH_WORKER_POOLS}/${z_airgap_del_id}"
   rbuh_json "DELETE" "${z_airgap_del_url}" "${zSECRET_token}" "depot_destroy_pool_airgap"
-  local z_airgap_del_code
   local z_airgap_del_code_status=0
+  local z_airgap_del_code
   z_airgap_del_code=$(rbuh_code_capture "depot_destroy_pool_airgap") || z_airgap_del_code_status=$?
   test "${z_airgap_del_code_status}" -eq 0 || z_airgap_del_code=""
   case "${z_airgap_del_code}" in
@@ -2957,8 +2965,8 @@ rbgp_depot_unmake() {
   if test "${z_delete_response}" = "200" || test "${z_delete_response}" = "204"; then
     buc_log_args "Project deletion initiated successfully"
   else
-    local z_error_msg
     local z_error_msg_status=0
+    local z_error_msg
     z_error_msg=$(rbuh_json_field_capture "depot_destroy_delete" '.error.message // "Unknown error"') || z_error_msg_status=$?
     test "${z_error_msg_status}" -eq 0 || z_error_msg="HTTP ${z_delete_response}"
     buc_die_now "Failed to initiate project deletion: ${z_error_msg}"
@@ -2975,8 +2983,8 @@ rbgp_depot_unmake() {
     
     rbuh_json "GET" "${z_project_info_url}" "${zSECRET_token}" "depot_destroy_state_check" || buc_die_now "HTTP GET request failed (depot_destroy_state_check)"
 
-    local z_state_check_code
     local z_state_check_code_status=0
+    local z_state_check_code
     z_state_check_code=$(rbuh_code_capture "depot_destroy_state_check") || z_state_check_code_status=$?
     test "${z_state_check_code_status}" -eq 0 || z_state_check_code=""
     if test "${z_state_check_code}" = "200"; then
@@ -3319,7 +3327,7 @@ zrbgp_recognosce_require_binding() {
   test -n "${z_member}" || buc_die_now "zrbgp_recognosce_require_binding: member required"
 
   local z_hit=""
-  local z_hit_filter=".bindings[]? | select(.role==\"${z_role}\") | .members[]? | select(.==\"${z_member}\")"
+  local -r z_hit_filter=".bindings[]? | select(.role==\"${z_role}\") | .members[]? | select(.==\"${z_member}\")"
   local z_hit_status=0
   z_hit=$(rbuh_json_field_capture "${z_infix}" "${z_hit_filter}") || z_hit_status=$?
   test "${z_hit_status}" -eq 0 || z_hit=""
@@ -3380,13 +3388,13 @@ rbgp_depot_recognosce() {
   buc_step 'Require Artifact Registry Data-Access audit config'
   local z_audit_admin=""
   local z_audit_data=""
-  local z_audit_admin_filter='.auditConfigs[]? | select(.service=="artifactregistry.googleapis.com") | .auditLogConfigs[]? | select(.logType=="ADMIN_READ") | .logType'
+  local -r z_audit_admin_filter='.auditConfigs[]? | select(.service=="artifactregistry.googleapis.com") | .auditLogConfigs[]? | select(.logType=="ADMIN_READ") | .logType'
   local z_audit_admin_status=0
   z_audit_admin=$(rbuh_json_field_capture "recognosce_project" "${z_audit_admin_filter}") || z_audit_admin_status=$?
   test "${z_audit_admin_status}" -eq 0 || z_audit_admin=""
   test -n "${z_audit_admin}" \
     || buc_die_now "${RBCG_DEPOT_RECOGNOSCE_BASE}: founding incomplete — artifactregistry.googleapis.com audit config missing ADMIN_READ"
-  local z_audit_data_filter='.auditConfigs[]? | select(.service=="artifactregistry.googleapis.com") | .auditLogConfigs[]? | select(.logType=="DATA_READ") | .logType'
+  local -r z_audit_data_filter='.auditConfigs[]? | select(.service=="artifactregistry.googleapis.com") | .auditLogConfigs[]? | select(.logType=="DATA_READ") | .logType'
   local z_audit_data_status=0
   z_audit_data=$(rbuh_json_field_capture "recognosce_project" "${z_audit_data_filter}") || z_audit_data_status=$?
   test "${z_audit_data_status}" -eq 0 || z_audit_data=""
@@ -3725,8 +3733,8 @@ rbgp_attribution_trail() {
       buc_die_now "Attribution read denied (HTTP 403): the ${RBCG_PAYOR_BASE_LETTRINE} lacks roles/logging.privateLogViewer on ${z_depot}. Data-Access audit entries are private — grant the ${RBCG_PAYOR_BASE_LETTRINE} that role on the ${RBCG_DEPOT_BASE}, then re-run."
       ;;
     *)
-      local z_err
       local z_err_status=0
+      local z_err
       z_err=$(rbge_error_message_capture "attribution_list") || z_err_status=$?
       test "${z_err_status}" -eq 0 || z_err="(no error message)"
       buc_die_now "Attribution read failed (HTTP ${z_code}): ${z_err}"
