@@ -318,6 +318,9 @@ zrbz_kindle() {
   buz_enroll RBZ_VOORLOPER_PREPARE    "rbw-vP"  "${z_mod}" "rblm_voorloper_prepare"    ""  "Prepares a fresh clone for a newcomer: writes its ${BUBG_STATION_BASE} file, sets the fixed tincture, and validates the ${BUBG_STATION_BASE}."
   buz_enroll RBZ_VOORLOPER_LEFTOVERS  "rbw-vl"  "${z_mod}" "rblm_voorloper_leftovers"  ""  "Asks, through this ${BUBG_STATION_POSSESSIVE} ${RBCG_PAYOR_BASE} credential, whether any ${RBCG_DEPOT_BASE} under this tree's cloud prefix still stands, answering by its exit: 0 where none stands, ${BUBG_BARRED_PSEPHOS} where one does, 1 where it could not ask."
 
+  # Temp paths this module composes: the rest of the file name is appended on use.
+  readonly ZRBZ_TEMP_PREFIX="${BURD_TEMP_DIR}/rbz_"
+
   readonly ZRBZ_KINDLED=1
 }
 
@@ -351,6 +354,9 @@ ZRBZ_CONSTS_TOME_ROLL=("rbz" "buwz")
 rbz_emit_consts() {
   zrbz_sentinel
 
+  buc_doc_brief "Prints the whole generated constants file to standard output, writing nothing."
+  buc_doc_shown || return 0
+
   (( ${#ZRBZ_CONSTS_TOME_ROLL[@]} )) || buc_die_now "rbz_emit_consts: tome roll is empty"
   local z_tome=""
   for z_tome in "${ZRBZ_CONSTS_TOME_ROLL[@]}"; do
@@ -380,9 +386,14 @@ rbz_generate_consts() {
   zrbz_sentinel
 
   local -r z_target="${1:-}"
+
+  buc_doc_brief "Writes the generated constants file, touching it only where its content has changed."
+  buc_doc_param "target_path" "The constants file to write"
+  buc_doc_shown || return 0
+
   test -n "${z_target}" || buc_die_now "rbz_generate_consts: target path required"
 
-  local -r z_tmp="${BURD_TEMP_DIR}/rbz_generate_consts.rs"
+  local -r z_tmp="${ZRBZ_TEMP_PREFIX}generate_consts.rs"
   rbz_emit_consts > "${z_tmp}" || buc_die_now "rbz_generate_consts: emit failed"
 
   local z_tmp_content
@@ -414,10 +425,16 @@ rbz_generate_context() {
 
   local -r z_tt_dir="${1:-}"
   local -r z_target="${2:-}"
+
+  buc_doc_brief "Writes the generated command reference, touching it only where its content has changed."
+  buc_doc_param "tt_dir" "The directory whose file names the reference reads"
+  buc_doc_param "target_path" "The command reference to write"
+  buc_doc_shown || return 0
+
   test -n "${z_tt_dir}" || buc_die_now "rbz_generate_context: ${BUBG_TABTARGET_BASE} dir required"
   test -n "${z_target}" || buc_die_now "rbz_generate_context: target path required"
 
-  local -r z_tmp="${BURD_TEMP_DIR}/rbz_generate_context.md"
+  local -r z_tmp="${ZRBZ_TEMP_PREFIX}generate_context.md"
   buz_emit_context "rbz" "${z_tt_dir}" > "${z_tmp}" || buc_die_now "rbz_generate_context: emit failed"
 
   local z_tmp_content
