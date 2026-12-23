@@ -124,7 +124,11 @@ const ZRBTDRZ_STANDING_STATION: &str =
 const ZRBTDRZ_TINCTURE_FIELD: &str = "BURS_TINCTURE=";
 
 /// The planted payor credential's body: present, never usable.
-const ZRBTDRZ_PLANTED_CREDENTIAL: &str = "# planted payor credential, never read\n";
+const ZRBTDRZ_PLANTED_CREDENTIAL: &str = concat!(
+    "# planted ",
+    crate::rbtgeb_breviary::rbtgeb_payor_base!(),
+    " credential, never read\n", //
+);
 
 /// The identity a prepare case commits its clone's new shape under.
 const ZRBTDRZ_COMMIT_NAME: &str = "user.name=pennow";
@@ -162,15 +166,34 @@ const ZRBTDRZ_BLANKED_FIELD: &str = "RBRR_RUNTIME_PREFIX";
 const ZRBTDRZ_STATION_STANDS_FRAGMENT: &str = "file already stands at";
 const ZRBTDRZ_SHAPE_FRAGMENT: &str = "This tree is not in its delivered shape: ";
 const ZRBTDRZ_NO_CREDENTIAL_FRAGMENT: &str = "holds no credential, so it founded nothing";
-const ZRBTDRZ_COULD_NOT_ASK_FRAGMENT: &str = "the payor's ask ended with exit";
-const ZRBTDRZ_STANDS_FRAGMENT: &str = "Depot stands: ";
-const ZRBTDRZ_NONE_FRAGMENT: &str = "No depot stands under cloud prefix";
+const ZRBTDRZ_COULD_NOT_ASK_FRAGMENT: &str = concat!(
+    "the ",
+    crate::rbtgeb_breviary::rbtgeb_payor_possessive!(),
+    " ask ended with exit", //
+);
+const ZRBTDRZ_STANDS_FRAGMENT: &str = concat!(
+    crate::rbtgeb_breviary::rbtgeb_depot_base_lettrine!(),
+    " stands: ", //
+);
+const ZRBTDRZ_NONE_FRAGMENT: &str = concat!(
+    "No ",
+    crate::rbtgeb_breviary::rbtgeb_depot_base!(),
+    " stands under cloud prefix", //
+);
 
 /// What the vessel doors say. Mirror: rbrv_cli.sh `rbrv_list` and
 /// `rbrv_validate`, and buc_command.sh `buc_doc_env_row`, whose warning on an
 /// unset variable a door must not print — same literals.
-const ZRBTDRZ_VESSELS_LISTED_FRAGMENT: &str = "Available vessels:";
-const ZRBTDRZ_VESSEL_VALID_FRAGMENT: &str = "RBRV vessel valid";
+const ZRBTDRZ_VESSELS_LISTED_FRAGMENT: &str = concat!(
+    "Available ",
+    crate::rbtgeb_breviary::rbtgeb_vessel_plural!(),
+    ":", //
+);
+const ZRBTDRZ_VESSEL_VALID_FRAGMENT: &str = concat!(
+    "RBRV ",
+    crate::rbtgeb_breviary::rbtgeb_vessel_base!(),
+    " valid", //
+);
 const ZRBTDRZ_UNSET_FRAGMENT: &str = "is not set";
 
 /// The depot field the depot's validate is refused on in the delivered shape:
@@ -1122,7 +1145,10 @@ fn zrbtdrz_listed_sigils(said: &str) -> Vec<String> {
 /// blank cloud prefix.
 fn rbtdrz_vessel_doors_fresh_clone(dir: &Path) -> rbtcee_Verdict {
     zrbtdrz_verdict((|| {
-        let label = "vessel-doors-fresh-clone";
+        let label = concat!(
+            crate::rbtgeb_breviary::rbtgeb_vessel_base!(),
+            "-doors-fresh-clone", //
+        );
         let clone = zrbtdrz_clone(dir)?;
         zrbtdrz_deliver_clone(dir, &clone, label)?;
         zrbtdrz_lay_station(dir, &clone)?;
@@ -1144,8 +1170,9 @@ fn rbtdrz_vessel_doors_fresh_clone(dir: &Path) -> rbtcee_Verdict {
         let sigils = zrbtdrz_listed_sigils(&said);
         if sigils.is_empty() {
             return Err(format!(
-                "{}: the listing printed no vessel\n{}",
+                "{}: the listing printed no {}\n{}",
                 list_label,
+                crate::rbtgeb_breviary::RBTGEB_VESSEL_BASE,
                 said, //
             ));
         }
@@ -1184,14 +1211,16 @@ fn rbtdrz_vessel_doors_fresh_clone(dir: &Path) -> rbtcee_Verdict {
             )?;
         }
         let depot_label = format!(
-            "{}-depot",
-            label, //
+            "{}-{}",
+            label,
+            crate::rbtgeb_breviary::RBTGEB_DEPOT_BASE, //
         );
         let (code, said) = zrbtdrz_drive(dir, &clone, RBTGEC_VALIDATE_DEPOT, &depot_label, &[])?;
         if code == 0 {
             return Err(format!(
-                "{}: exited 0 over a blank depot\n{}",
+                "{}: exited 0 over a blank {}\n{}",
                 depot_label,
+                crate::rbtgeb_breviary::RBTGEB_DEPOT_BASE,
                 said, //
             ));
         }
