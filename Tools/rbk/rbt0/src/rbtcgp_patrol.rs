@@ -1474,14 +1474,14 @@ fn rbtcgp_lode_collision(dir: &Path) -> rbtcee_Verdict {
                 crate::rbtgeb_breviary::RBTGEB_LODE_ENSCONCE_BASE,
                 r.exit_code,
                 r.stderr, //
-            ))
+            ));
             }
             Err(e) => {
                 return rbtcee_Verdict::Fail(format!(
                     "idempotent {} invocation: {}",
                     crate::rbtgeb_breviary::RBTGEB_LODE_ENSCONCE_BASE,
                     e, //
-                ))
+                ));
             }
         };
         let _ = std::fs::write(dir.join("03-ensconce-idempotent-stdout.txt"), &idem.stdout);
@@ -1847,14 +1847,14 @@ fn zrbtcgp_chaining_livery_body(ctx: &mut rbtcei_Context, dir: &Path) -> rbtcee_
                 crate::rbtgeb_breviary::RBTGEB_LODE_ENSCONCE_BASE,
                 crate::rbtgeb_breviary::RBTGEB_DIRECTOR_FEOFF_BASE,
                 r.stderr, //
-            ))
+            ));
         }
         Err(e) => {
             return rbtcee_Verdict::Fail(format!(
                 "{} invocation: {}",
                 crate::rbtgeb_breviary::RBTGEB_DIRECTOR_FEOFF_BASE,
                 e, //
-            ))
+            ));
         }
     };
     let _ = std::fs::write(dir.join("03-feoff-stdout.txt"), &feoff.stdout);
