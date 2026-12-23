@@ -26,6 +26,10 @@
 
 set -euo pipefail
 
+# The surface forms of the governed words this module speaks. The sourced file
+# carries its own inclusion guard, so a sibling sourcing it costs nothing.
+source "${BASH_SOURCE[0]%/*}/../rbc0/rbcg_breviary.sh" || buc_die_now "Failed to source rbcg_breviary.sh"
+
 ######################################################################
 # External Functions (rbfvv_*)
 
@@ -35,31 +39,31 @@ rbfvv_vouch() {
   local -r z_vessel_dir="${1:-}"
   local -r z_hallmark="${2:-}"
 
-  buc_doc_brief "Vouch for an ark by mode-aware verification in Cloud Build"
-  buc_doc_param "vessel_dir" "Path to vessel directory containing rbrv.env"
-  buc_doc_param "hallmark" "Full hallmark (e.g., c260305133650-r260305160530)"
+  buc_doc_brief "${RBCG_ARK_VOUCH_BASE_LETTRINE} for an ${RBCG_ARK_BASE} by mode-aware verification in Cloud Build"
+  buc_doc_param "vessel_dir" "Path to ${RBCG_VESSEL_BASE} directory containing rbrv.env"
+  buc_doc_param "${RBCG_HALLMARK_BASE}" "Full ${RBCG_HALLMARK_BASE} (e.g., c260305133650-r260305160530)"
   buc_doc_shown || return 0
 
   if test -z "${z_vessel_dir}"; then
     local z_sigils
-    z_sigils=$(rbrv_list_flint_capture "${RBRR_VESSEL_DIR}") || buc_die_now "No vessels found"
+    z_sigils=$(rbrv_list_flint_capture "${RBRR_VESSEL_DIR}") || buc_die_now "No ${RBCG_VESSEL_PLURAL} found"
     local z_sigil_roll=()
-    read -r -a z_sigil_roll <<< "${z_sigils}" || buc_die_now "Failed to split the vessel listing"
-    buc_step "Available vessels:"
+    read -r -a z_sigil_roll <<< "${z_sigils}" || buc_die_now "Failed to split the ${RBCG_VESSEL_BASE} listing"
+    buc_step "Available ${RBCG_VESSEL_PLURAL}:"
     local z_i=0
     for z_i in "${!z_sigil_roll[@]}"; do
       buc_bare "        ${RBRR_VESSEL_DIR}/${z_sigil_roll[${z_i}]}"
     done
-    buc_die_now "Vessel directory required"
+    buc_die_now "${RBCG_VESSEL_BASE_LETTRINE} directory required"
   fi
 
   rbfcv_load_vessel "${z_vessel_dir}"
-  test -n "${z_hallmark}" || buc_die_now "Hallmark parameter required"
+  test -n "${z_hallmark}" || buc_die_now "${RBCG_HALLMARK_BASE_LETTRINE} parameter required"
 
   # Resolve tool images from reliquary (vouch steps use tool images)
   rbfca_resolve_tool_images
 
-  buc_step "Authenticating as Director"
+  buc_step "Authenticating as ${RBCG_DIRECTOR_BASE_LETTRINE}"
   local zSECRET_token=""
   zSECRET_token=$(rbau_token_capture "${RBCC_mantle_director}") \
     || rbau_don_die "${RBCC_mantle_director}"
@@ -83,7 +87,7 @@ rbfvv_vouch() {
   z_about_http_code=$(<"${z_about_gate_status}") || buc_die_now "Failed to read: ${z_about_gate_status}"
   test -n "${z_about_http_code}" || buc_die_now "HTTP status code is empty for about"
   test "${z_about_http_code}" = "200" \
-    || buc_die_now "About artifact not found (HTTP ${z_about_http_code}) — about must complete before vouch"
+    || buc_die_now "About artifact not found (HTTP ${z_about_http_code}) — about must complete before ${RBCG_ARK_VOUCH_BASE}"
 
   buc_info "About artifact confirmed: ${z_hallmark_subtree}/${RBGC_ARK_BASENAME_ABOUT}:${z_hallmark}"
 
@@ -96,20 +100,20 @@ rbfvv_vouch() {
       "${z_vouch_gate_response}" "${z_vouch_gate_status}" "${z_vouch_gate_stderr}" "" "Accept: ${ZRBFC0_ACCEPT_MANIFEST_MTYPES}" "" \
     || z_curl_status=$?
   test "${z_curl_status}" -eq 0 \
-    || buc_die_now "HEAD request failed for vouch artifact (curl exit ${z_curl_status}) — see ${z_vouch_gate_stderr}"
+    || buc_die_now "HEAD request failed for ${RBCG_ARK_VOUCH_BASE} artifact (curl exit ${z_curl_status}) — see ${z_vouch_gate_stderr}"
 
   local z_vouch_http_code
   z_vouch_http_code=$(<"${z_vouch_gate_status}") || buc_die_now "Failed to read: ${z_vouch_gate_status}"
-  test -n "${z_vouch_http_code}" || buc_die_now "HTTP status code is empty for vouch"
+  test -n "${z_vouch_http_code}" || buc_die_now "HTTP status code is empty for ${RBCG_ARK_VOUCH_BASE}"
   if test "${z_vouch_http_code}" = "200"; then
-    buc_warn "Re-vouch in progress: ${z_hallmark_subtree}/${RBGC_ARK_BASENAME_VOUCH}:${z_hallmark} already exists"
+    buc_warn "Re-${RBCG_ARK_VOUCH_BASE} in progress: ${z_hallmark_subtree}/${RBGC_ARK_BASENAME_VOUCH}:${z_hallmark} already exists"
   fi
 
   # All modes use Cloud Build for vouch (mode-aware verification inside the build)
   zrbfvv_vouch_submit "${z_hallmark}" "${zSECRET_token}"
 
-  buc_success "Vouch complete: ${z_hallmark}"
-  buc_info "Vouch artifact: ${z_hallmark_subtree}/${RBGC_ARK_BASENAME_VOUCH}:${z_hallmark}"
+  buc_success "${RBCG_ARK_VOUCH_BASE_LETTRINE} complete: ${z_hallmark}"
+  buc_info "${RBCG_ARK_VOUCH_BASE_LETTRINE} artifact: ${z_hallmark_subtree}/${RBGC_ARK_BASENAME_VOUCH}:${z_hallmark}"
 }
 
 ######################################################################
@@ -125,10 +129,10 @@ zrbfvv_vouch_submit() {
 
   local -r z_hallmark="${1:-}"
   local -r zSECRET_token="${2:-}"
-  test -n "${z_hallmark}" || buc_die_now "zrbfvv_vouch_submit: hallmark required"
+  test -n "${z_hallmark}" || buc_die_now "zrbfvv_vouch_submit: ${RBCG_HALLMARK_BASE} required"
   test -n "${zSECRET_token}" || buc_die_now "zrbfvv_vouch_submit: token required"
 
-  buc_step "Constructing vouch Cloud Build resource"
+  buc_step "Constructing ${RBCG_ARK_VOUCH_BASE} Cloud Build resource"
   local -r z_gar_host="${RBGD_GAR_LOCATION}${RBGC_GAR_HOST_SUFFIX}"
   local -r z_gar_path="${RBGD_GAR_PROJECT_ID}/${RBDC_GAR_REPOSITORY}"
   local -r z_mason_sa="projects/${RBDC_DEPOT_PROJECT_ID}/serviceAccounts/${RBGD_MASON_EMAIL}"
@@ -141,7 +145,7 @@ zrbfvv_vouch_submit() {
     rbnve_conjure) : ;;  # DSSE verification uses embedded keys, no extra substitutions
     rbnve_annex)    z_annex_source="${RBRV_ANNEX_IMAGE:-}" ;;
     rbnve_graft)   z_graft_source="${RBRV_GRAFT_IMAGE:-}" ;;
-    *)             buc_die_now "Unknown vessel mode: ${RBRV_VESSEL_MODE}" ;;
+    *)             buc_die_now "Unknown ${RBCG_VESSEL_BASE} mode: ${RBRV_VESSEL_MODE}" ;;
   esac
 
   # Resolve base image provenance (for vouch summary recording)
@@ -190,7 +194,7 @@ zrbfvv_vouch_submit() {
   local -r z_vouch_steps_accumulator="${ZRBFV0_VOUCH_PREFIX}steps.json"
   rbfca_assemble_vouch_steps "${z_vouch_steps_accumulator}" "${ZRBFV0_VOUCH_PREFIX}"
 
-  buc_log_args "Composing vouch Build resource JSON"
+  buc_log_args "Composing ${RBCG_ARK_VOUCH_BASE} Build resource JSON"
   local -r z_vouch_build_file="${ZRBFV0_VOUCH_PREFIX}build.json"
 
   jq -n \
@@ -244,16 +248,16 @@ zrbfvv_vouch_submit() {
       },
       timeout: $zjq_timeout
     }' > "${z_vouch_build_file}" \
-    || buc_die_now "Failed to compose vouch build JSON"
+    || buc_die_now "Failed to compose ${RBCG_ARK_VOUCH_BASE} build JSON"
 
-  buc_log_args "Vouch build JSON: ${z_vouch_build_file}"
+  buc_log_args "${RBCG_ARK_VOUCH_BASE_LETTRINE} build JSON: ${z_vouch_build_file}"
 
   rbndb_check "${zSECRET_token}"
 
-  buc_step "Submitting vouch Cloud Build"
+  buc_step "Submitting ${RBCG_ARK_VOUCH_BASE} Cloud Build"
   rbuh_json "POST" "${ZRBFC0_GCB_PROJECT_BUILDS_URL}" "${zSECRET_token}" \
     "vouch_build_create" "${z_vouch_build_file}"
-  rbuh_require_ok "Vouch build submission" "vouch_build_create"
+  rbuh_require_ok "${RBCG_ARK_VOUCH_BASE_LETTRINE} build submission" "vouch_build_create"
 
   local z_build_id=""
   local z_build_id_status=0
@@ -263,10 +267,10 @@ zrbfvv_vouch_submit() {
   echo "${z_build_id}" > "${ZRBFC0_BUILD_ID_FILE}" || buc_die_now "Failed to persist build ID"
 
   local -r z_console_url="${ZRBFC0_CLOUD_QUERY_BASE};region=${RBGD_GCB_REGION}/${z_build_id}?project=${RBGD_GCB_PROJECT_ID}"
-  buc_info "Vouch build submitted: ${z_build_id}"
+  buc_info "${RBCG_ARK_VOUCH_BASE_LETTRINE} build submitted: ${z_build_id}"
   buc_link "Open build in Cloud Console: " "${z_console_url}" "${z_console_url}"
 
-  rbfcb_wait_build_completion "${ZRBFC0_BUILD_POLL_CEILING_VOUCH}" "Vouch"
+  rbfcb_wait_build_completion "${ZRBFC0_BUILD_POLL_CEILING_VOUCH}" "${RBCG_ARK_VOUCH_BASE_LETTRINE}"
 }
 
 # eof
