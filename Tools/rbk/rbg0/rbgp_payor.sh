@@ -3251,10 +3251,15 @@ zrbgp_depot_leftovers_read() {
   buc_info "No ${RBCG_DEPOT_BASE} stands under cloud prefix ${z_prefix}"
 }
 
+# Checks the egress posture of the live RB Depot: as the Payor Role, it
+# submits a probe to each of the two build worker pools, Tethered and Airgap,
+# and reports whether each answers the two addresses the probe asks as its
+# posture predicts: example.com reached from the Tethered pool and refused
+# from the Airgap one, and Google's storage reached from both.
 rbgp_depot_info() {
   zrbgp_sentinel
 
-  buc_doc_brief "Run egress posture checks against the live ${RBCG_DEPOT_POSSESSIVE} tether and airgap worker pools"
+  buc_doc_brief "Checks the egress posture of the live RB ${RBCG_DEPOT_BASE_LETTRINE}: as the ${RBCG_PAYOR_BASE_LETTRINE} Role, it submits a probe to each of the two build worker pools, ${RBCG_RBSGI_TETHERED_PROSOPON} and ${RBCG_RBSGI_AIRGAP_PROSOPON}, and reports whether each answers the two addresses the probe asks as its posture predicts: example.com reached from the ${RBCG_RBSGI_TETHERED_PROSOPON} pool and refused from the ${RBCG_RBSGI_AIRGAP_PROSOPON} one, and Google's storage reached from both."
   buc_doc_shown || return 0
 
   buc_step 'Authenticate as Payor'
@@ -3289,10 +3294,13 @@ rbgp_depot_info() {
 # The library seam (rbndb_base.sh) stays token-first; self-authentication
 # lives here alone.
 
+# Writes the RBRD Tripwire image into the registry on its own, the recovery
+# for a RB Depot whose tripwire is missing; it authenticates as the Payor Role
+# itself, needing no credential in hand.
 rbgp_incuse() {
   zrbgp_sentinel
 
-  buc_doc_brief "Incuse the RBRD tripwire standalone — recover a ${RBCG_DEPOT_BASE} left live but un-inscribed"
+  buc_doc_brief "Writes the RBRD Tripwire image into the registry on its own, the recovery for a RB ${RBCG_DEPOT_BASE_LETTRINE} whose tripwire is missing; it authenticates as the ${RBCG_PAYOR_BASE_LETTRINE} Role itself, needing no credential in hand."
   buc_doc_shown || return 0
 
   buc_step 'Authenticate as Payor'
@@ -3302,10 +3310,14 @@ rbgp_incuse() {
   rbndb_inscribe "${zSECRET_token}"
 }
 
+# Compares the local RBRD Regime file against the RBRD Tripwire standing in
+# the registry and prints its verdict, a match on a line of its own where the
+# two agree, the drift and its recovery where they part, authenticating as the
+# Payor Role itself and changing neither.
 rbgp_collate() {
   zrbgp_sentinel
 
-  buc_doc_brief "Collate local rbrd.env against the incused tripwire standalone (drift detector)"
+  buc_doc_brief "Compares the local RBRD ${RBCG_RBSUW_REGIME_PROSOPON} file against the RBRD Tripwire standing in the registry and prints its verdict, a match on a line of its own where the two agree, the drift and its recovery where they part, authenticating as the ${RBCG_PAYOR_BASE_LETTRINE} Role itself and changing neither."
   buc_doc_shown || return 0
 
   buc_step 'Authenticate as Payor'
@@ -3694,27 +3706,27 @@ rbgp_rehearse() {
   fi
 }
 
-# rbgp_attribution_trail — print the depot's Artifact Registry Data-Access
-# attribution trail: the recent audit entries that name WHO acted. Payor-
-# credentialed because Cloud Logging Data-Access entries are private-read
-# (roles/logging.privateLogViewer) — the mantles deliberately cannot read them.
-# Per entry it surfaces the acting principalEmail (the mantle SA) and the
-# serviceAccountDelegationInfo[].principalSubject (the human federate, by
-# immutable IdP claim — spike V3). Both hops are shown so the spike's quirk is
-# visible on screen: the iamcredentials mint hop names the SA with NO subject
-# (always-on, correct — never a failure); the artifactregistry use hop carries
-# the subject. MVP dumps the most recent entries; time-window and principal
-# filters are deferred (docket: someday parameterize).
+# Prints the recent Data-Access audit entries of the RB Depot registry, each
+# naming the Mantle service account that acted and the federated Citizen
+# behind it, so an access can be traced to a person.
 rbgp_attribution_trail() {
   zrbgp_sentinel
 
-  buc_doc_brief "Print the ${RBCG_DEPOT_POSSESSIVE} AR Data-Access attribution trail — recent audit entries naming the acting ${RBCG_MANTLE_BASE} SA and the human federate subject"
+  buc_doc_brief "Prints the recent Data-Access audit entries of the RB ${RBCG_DEPOT_BASE_LETTRINE} registry, each naming the ${RBCG_MANTLE_BASE_LETTRINE} service account that acted and the federated ${RBCG_CITIZEN_BASE_LETTRINE} behind it, so an access can be traced to a person."
   buc_doc_shown || return 0
 
   buc_step 'Authenticate as Payor'
   local zSECRET_token
   zSECRET_token=$(rbgp_authenticate_capture) || rbgp_authenticate_die "${zSECRET_token}"
 
+  # Payor-credentialed because Cloud Logging Data-Access entries are
+  # private-read (roles/logging.privateLogViewer), which the mantles
+  # deliberately cannot do. Each entry surfaces the acting principalEmail (the
+  # mantle SA) and the serviceAccountDelegationInfo[].principalSubject (the human
+  # federate, by immutable IdP claim). Both hops are shown: the iamcredentials
+  # mint hop names the SA with no subject (always-on, correct, never a failure);
+  # the artifactregistry use hop carries the subject. The most recent entries are
+  # printed; no time-window or principal filter is offered.
   local -r z_depot="${RBDC_DEPOT_PROJECT_ID}"
   test -n "${z_depot}" || buc_die_now "RBDC_DEPOT_PROJECT_ID is empty — set RBRD_CLOUD_PREFIX and RBRD_DEPOT_MONIKER in rbrd.env"
 
