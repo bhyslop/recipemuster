@@ -161,7 +161,7 @@ rbhodb_director_annex() {
   buym_cmd_yawp "r260324193326"; local -r z_ds_example="${z_buym_yelp}"
   buh_line "${RBCG_LODE_CONCLAVE_BASE_LETTRINE} prints a stamp (e.g., ${z_ds_example}). ${RBCG_DIRECTOR_YOKE_BASE_LETTRINE} wildcard-fans the"
   buh_line "stamp into every ${RBYC_VESSEL}'s ${RBYC_RBRV} under \${RBRR_VESSEL_DIR}"
-  buh_line "in one pass — there is no per-vessel argument:"
+  buh_line "in one pass — there is no per-${RBCG_VESSEL_BASE} argument:"
   buh_e
   buh_tt "   " "${RBZ_YOKE_RELIQUARY}" "" " <stamp>"
   buh_e
@@ -249,7 +249,7 @@ rbhodb_director_annex() {
   buh_e
   buh_code "   export ${RBYC_HANDBOOK_HALLMARK_NAME}=\$(cat ${BURD_OUTPUT_DIR}/${RBF_FACT_HALLMARK})"
   buh_e
-  buh_line "${RBCG_NAMEPLATE_MITRE_BASE_LETTRINE} it into ${z_lk_pluml}'s ${RBYC_BOTTLE} hallmark — ${RBCG_NAMEPLATE_MITRE_NOMINALIZATION} writes the ${RBYC_RBRN} for you:"
+  buh_line "${RBCG_NAMEPLATE_MITRE_BASE_LETTRINE} it into ${z_lk_pluml}'s ${RBYC_BOTTLE} ${RBCG_HALLMARK_BASE} — ${RBCG_NAMEPLATE_MITRE_NOMINALIZATION} writes the ${RBYC_RBRN} for you:"
   buh_e
   buh_tt "   " "${RBZ_MITRE_HALLMARK}" "" " ${z_moniker} ${RBCG_BOTTLE_BASE} ${RBYC_HANDBOOK_HALLMARK_REF}"
   buh_e
@@ -271,7 +271,7 @@ rbhodb_director_annex() {
   buh_e
   buh_line "The ${RBYC_ORDAIN} above ran the ${RBYC_VOUCH} at its end, so nothing is left"
   buh_line "to ${RBCG_ARK_VOUCH_BASE}. This door is for a build interrupted before its ${RBYC_VOUCH};"
-  buh_line "otherwise it reports 0 hallmarks processed:"
+  buh_line "otherwise it reports 0 ${RBCG_HALLMARK_PLURAL} processed:"
   buh_e
   buh_tt "   " "${RBZ_VOUCH_HALLMARKS}"
   buh_e
