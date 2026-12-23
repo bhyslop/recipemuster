@@ -3087,12 +3087,12 @@ rbgp_depot_list() {
   buc_info "Delete-requested: ${z_delete_requested_count}"
 }
 
-# Lists the projects linked to the GCP Billing Account of the Payor Role and
-# counts them, linking and unlinking none.
+# Lists the projects linked to the GCP Billing Account of the Payor and counts
+# them, linking and unlinking none.
 rbgp_billing_links() {
   zrbgp_sentinel
 
-  buc_doc_brief "Lists the projects linked to the GCP Billing Account of the ${RBCG_PAYOR_BASE_LETTRINE} Role and counts them, linking and unlinking none."
+  buc_doc_brief "Lists the projects linked to the GCP Billing Account of the ${RBCG_PAYOR_BASE_LETTRINE} and counts them, linking and unlinking none."
   buc_doc_shown || return 0
 
   test -n "${RBRP_BILLING_ACCOUNT_ID:-}" \
@@ -3251,7 +3251,7 @@ zrbgp_depot_leftovers_read() {
   buc_info "No ${RBCG_DEPOT_BASE} stands under cloud prefix ${z_prefix}"
 }
 
-# Checks the egress posture of the live RB Depot: as the Payor Role, it
+# Checks the egress posture of the live Depot: as the Payor, it
 # submits a probe to each of the two build worker pools, Tethered and Airgap,
 # and reports whether each answers the two addresses the probe asks as its
 # posture predicts: example.com reached from the Tethered pool and refused
@@ -3259,7 +3259,7 @@ zrbgp_depot_leftovers_read() {
 rbgp_depot_info() {
   zrbgp_sentinel
 
-  buc_doc_brief "Checks the egress posture of the live RB ${RBCG_DEPOT_BASE_LETTRINE}: as the ${RBCG_PAYOR_BASE_LETTRINE} Role, it submits a probe to each of the two build worker pools, ${RBCG_RBSGI_TETHERED_PROSOPON} and ${RBCG_RBSGI_AIRGAP_PROSOPON}, and reports whether each answers the two addresses the probe asks as its posture predicts: example.com reached from the ${RBCG_RBSGI_TETHERED_PROSOPON} pool and refused from the ${RBCG_RBSGI_AIRGAP_PROSOPON} one, and Google's storage reached from both."
+  buc_doc_brief "Checks the egress posture of the live ${RBCG_DEPOT_BASE_LETTRINE}: as the ${RBCG_PAYOR_BASE_LETTRINE}, it submits a probe to each of the two build worker pools, ${RBCG_RBSGI_TETHERED_PROSOPON} and ${RBCG_RBSGI_AIRGAP_PROSOPON}, and reports whether each answers the two addresses the probe asks as its posture predicts: example.com reached from the ${RBCG_RBSGI_TETHERED_PROSOPON} pool and refused from the ${RBCG_RBSGI_AIRGAP_PROSOPON} one, and Google's storage reached from both."
   buc_doc_shown || return 0
 
   buc_step 'Authenticate as Payor'
@@ -3295,12 +3295,12 @@ rbgp_depot_info() {
 # lives here alone.
 
 # Writes the RBRD Tripwire image into the registry on its own, the recovery
-# for a RB Depot whose tripwire is missing; it authenticates as the Payor Role
+# for a Depot whose tripwire is missing; it authenticates as the Payor
 # itself, needing no credential in hand.
 rbgp_incuse() {
   zrbgp_sentinel
 
-  buc_doc_brief "Writes the RBRD Tripwire image into the registry on its own, the recovery for a RB ${RBCG_DEPOT_BASE_LETTRINE} whose tripwire is missing; it authenticates as the ${RBCG_PAYOR_BASE_LETTRINE} Role itself, needing no credential in hand."
+  buc_doc_brief "Writes the RBRD Tripwire image into the registry on its own, the recovery for a ${RBCG_DEPOT_BASE_LETTRINE} whose tripwire is missing; it authenticates as the ${RBCG_PAYOR_BASE_LETTRINE} itself, needing no credential in hand."
   buc_doc_shown || return 0
 
   buc_step 'Authenticate as Payor'
@@ -3313,11 +3313,11 @@ rbgp_incuse() {
 # Compares the local RBRD Regime file against the RBRD Tripwire standing in
 # the registry and prints its verdict, a match on a line of its own where the
 # two agree, the drift and its recovery where they part, authenticating as the
-# Payor Role itself and changing neither.
+# Payor itself and changing neither.
 rbgp_collate() {
   zrbgp_sentinel
 
-  buc_doc_brief "Compares the local RBRD ${RBCG_RBSUW_REGIME_PROSOPON} file against the RBRD Tripwire standing in the registry and prints its verdict, a match on a line of its own where the two agree, the drift and its recovery where they part, authenticating as the ${RBCG_PAYOR_BASE_LETTRINE} Role itself and changing neither."
+  buc_doc_brief "Compares the local RBRD ${RBCG_RBSUW_REGIME_PROSOPON} file against the RBRD Tripwire standing in the registry and prints its verdict, a match on a line of its own where the two agree, the drift and its recovery where they part, authenticating as the ${RBCG_PAYOR_BASE_LETTRINE} itself and changing neither."
   buc_doc_shown || return 0
 
   buc_step 'Authenticate as Payor'
@@ -3706,13 +3706,13 @@ rbgp_rehearse() {
   fi
 }
 
-# Prints the recent Data-Access audit entries of the RB Depot registry, each
+# Prints the recent Data-Access audit entries of the Depot registry, each
 # naming the Mantle service account that acted and the federated Citizen
 # behind it, so an access can be traced to a person.
 rbgp_attribution_trail() {
   zrbgp_sentinel
 
-  buc_doc_brief "Prints the recent Data-Access audit entries of the RB ${RBCG_DEPOT_BASE_LETTRINE} registry, each naming the ${RBCG_MANTLE_BASE_LETTRINE} service account that acted and the federated ${RBCG_CITIZEN_BASE_LETTRINE} behind it, so an access can be traced to a person."
+  buc_doc_brief "Prints the recent Data-Access audit entries of the ${RBCG_DEPOT_BASE_LETTRINE} registry, each naming the ${RBCG_MANTLE_BASE_LETTRINE} service account that acted and the federated ${RBCG_CITIZEN_BASE_LETTRINE} behind it, so an access can be traced to a person."
   buc_doc_shown || return 0
 
   buc_step 'Authenticate as Payor'

@@ -83,7 +83,7 @@ tt/rbw-o.ONBOARDING.sh
 **Foundry**
 
 Recipe Bottle's remote build orchestration system for producing, attesting, and distributing container images via Google Cloud Build and Google Artifact Registry.
-The [foundry](#rb.foundry) encompasses [RB Depots](#rb.depot), [vessels](#rb.vessel), and [hallmark](#rb.hallmark) tracking.
+The [foundry](#rb.foundry) encompasses [depots](#rb.depot), [vessels](#rb.vessel), and [hallmark](#rb.hallmark) tracking.
 Three vessel modes determine how images enter the [depot](#rb.depot): conjure (build from source with SLSA provenance, with or without public egress as each vessel elects), annex (digest-pinned upstream mirror), and graft (local push).
 Peer to [crucible](#rb.crucible), which handles local runtime containment.
 

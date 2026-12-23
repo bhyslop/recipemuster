@@ -45,10 +45,10 @@ The Folio column shows how each tabtarget receives it:
 | `rbw-dL` | PayorLeviesDepot | — | Provision GCP depot project |
 | `rbw-dU` | PayorUnmakesDepot | param1 | Permanently remove a depot (operator supplies depot project ID) |
 | `rbw-dl` | PayorListsDepots | — | List all active depots |
-| `rbw-db` | PayorListsBillingLinks | — | Lists the projects linked to the GCP Billing Account of the Payor Role and counts them, linking and unlinking none. |
-| `rbw-di` | DepotInfo | — | Checks the egress posture of the live RB Depot: as the Payor Role, it submits a probe to each of the two build worker pools, Tethered and Airgap, and reports whether each answers the two addresses the probe asks as its posture predicts: example.com reached from the Tethered pool and refused from the Airgap one, and Google's storage reached from both. |
+| `rbw-db` | PayorListsBillingLinks | — | Lists the projects linked to the GCP Billing Account of the Payor and counts them, linking and unlinking none. |
+| `rbw-di` | DepotInfo | — | Checks the egress posture of the live Depot: as the Payor, it submits a probe to each of the two build worker pools, Tethered and Airgap, and reports whether each answers the two addresses the probe asks as its posture predicts: example.com reached from the Tethered pool and refused from the Airgap one, and Google's storage reached from both. |
 | `rbw-dr` | DepotRecognosce | — | Recognosce a depot's founding — confirm mantle SAs, capability-sets, and AR audit config against live GCP |
-| `rbw-da` | DepotAttribution | — | Prints the recent Data-Access audit entries of the RB Depot registry, each naming the Mantle service account that acted and the federated Citizen behind it, so an access can be traced to a person. |
+| `rbw-da` | DepotAttribution | — | Prints the recent Data-Access audit entries of the Depot registry, each naming the Mantle service account that acted and the federated Citizen behind it, so an access can be traced to a person. |
 
 ### Manor — IdP federation founding (`rbw-m`)
 
@@ -116,11 +116,11 @@ The Folio column shows how each tabtarget receives it:
 | `rbw-Occ` | OnboardingConfigureEnvironment | — | The track every other one assumes: how tabtargets are named and run, what a regime is and where its files live, and how to read a failure the tools report. |
 | `rbw-Ofc` | OnboardingFirstCrucible | — | Walks a newcomer through a first Crucible built from local images alone: a Kludge of each image, a Charge, a login into the Bottle Container, and a look at the containment the Sentry Container enforces. |
 | `rbw-Ots` | OnboardingTadmorSecurity | — | Shows the containment holding under attack: it brings up the tadmor Crucible and runs the Ifrit suite against it, explaining what each result means. |
-| `rbw-Odf` | OnboardingDirectorFirstBuild | — | A first cloud build at the Director Role tier: a Conclave of the build tools, an Ensconce of the image's upstream base and a Feoff that elects it into the vessel's anchor, committed before the build, a Conjure of the image, a look at what the build recorded, a Summon of the image to the Station, and finally the Abjure that removes it again. |
+| `rbw-Odf` | OnboardingDirectorFirstBuild | — | A first cloud build at the Director tier: a Conclave of the build tools, an Ensconce of the image's upstream base and a Feoff that elects it into the vessel's anchor, committed before the build, a Conjure of the image, a look at what the build recorded, a Summon of the image to the Station, and finally the Abjure that removes it again. |
 | `rbw-Oda` | OnboardingDirectorAirgap | — | Builds an image on the Airgap pool from inputs held in the depot: an Ensconce of its upstream base and a Feoff that elects it into the toolchain's anchor, committed before the build, a Conjure of that toolchain and then of the airgapped image above it, a Kludge of the moriah Sentry, a teaching shortcut, and a Charge of the moriah Crucible, and a comparison of what the two builds recorded. |
 | `rbw-Odb` | OnboardingDirectorAnnex | — | Pins an upstream image by its digest rather than building it, and brings up the pluml Crucible, whose images mix the build modes. |
 | `rbw-Odg` | OnboardingDirectorGraft | — | Graft Cloud Build — push locally-built image, inspect GRAFTED Vouch verdict |
-| `rbw-Op` | OnboardingPayor | — | The Payor Role track: establishing the Manor that pays for everything, and provisioning the first RB Depot beneath it. |
+| `rbw-Op` | OnboardingPayor | — | The Payor track: establishing the Manor that pays for everything, and provisioning the first Depot beneath it. |
 
 ### Foundry — Registry artifact lifecycle (`rbw-f`)
 
@@ -147,7 +147,7 @@ The Folio column shows how each tabtarget receives it:
 
 | Colophon | Frontispiece | Folio | Purpose |
 |----------|-------------|-------|---------|
-| `rbw-il` | DirectorListsRegistry | param1 | Lists what the Artifact Registry holds by raw path, as the Director Role: with no path, the top namespaces; with a prefix, its children; with a whole package, its tags and versions. It assumes no kind of content, so leftovers and legacy paths read as readily as current ones, and it refuses an image reference, which rbflw_wrest and rbfld_jettison take instead. |
+| `rbw-il` | DirectorListsRegistry | param1 | Lists what the Artifact Registry holds by raw path, as the Director: with no path, the top namespaces; with a prefix, its children; with a whole package, its tags and versions. It assumes no kind of content, so leftovers and legacy paths read as readily as current ones, and it refuses an image reference, which Wrest and Jettison take instead. |
 | `rbw-iw` | DirectorWrestsImage | param1 | Wrest any image from registry by raw ref (path-polymorphic) |
 | `rbw-iJ` | DirectorJettisonsImage | param1 | Jettison any image tag/version from registry by raw ref (path-polymorphic) |
 | `rbw-irh` | DirectorRekonsHallmark | param1 | List ark basenames present under a hallmark's GAR subtree |
@@ -159,7 +159,7 @@ The Folio column shows how each tabtarget receives it:
 
 | Colophon | Frontispiece | Folio | Purpose |
 |----------|-------------|-------|---------|
-| `rbw-MZ` | MarshalZeroes | param1 | Returns this tree's regimes to their blank template, the starting state the release qualification ladder expects. It takes the intended tree's directory name and refuses, before asking for any confirmation, wherever that is not the tree it runs in; it leaves the Payor Role identity standing. |
+| `rbw-MZ` | MarshalZeroes | param1 | Returns this tree's regimes to their blank template, the starting state the release qualification ladder expects. It takes the intended tree's directory name and refuses, before asking for any confirmation, wherever that is not the tree it runs in; it leaves the Payor identity standing. |
 | `rbw-MF` | MarshalFeigns | — | Writes visibly false stand-ins over the site fields a lustrated tree left blank, on the probe branch only, so the candidate can validate and run its own tests from a consumer's seat. Every value is invented, never borrowed from a live station. |
 
 ### Nameplate — Cross-nameplate operations (`rbw-n`)
@@ -188,7 +188,7 @@ The Folio column shows how each tabtarget receives it:
 | `rbw-rrs` | DirectorSeisesSubstrateReliquary | param1 | Seise the repo substrate reliquary - elect the reliquary the vessel-less substrate captures (underpin, immure) resolve tools from (express-or-chain) |
 | `rbw-rdr` | RenderDepotRegime | — | The RBK Render of the RBRD Regime: validates first, refusing a file that fails as its RBK Validate refuses it, then displays every field as the repository holds it. |
 | `rbw-rdv` | ValidateDepotRegime | — | The RBK Validate of the RBRD Regime: checks every field against its declared type and constraints, and fails where one does not hold. |
-| `rbw-rdi` | IncuseDepotRegime | — | Writes the RBRD Tripwire image into the registry on its own, the recovery for a RB Depot whose tripwire is missing; it authenticates as the Payor Role itself, needing no credential in hand. |
+| `rbw-rdi` | IncuseDepotRegime | — | Writes the RBRD Tripwire image into the registry on its own, the recovery for a Depot whose tripwire is missing; it authenticates as the Payor itself, needing no credential in hand. |
 | `rbw-rdc` | CollateDepotRegime | — | Collate local rbrd.env against the incused tripwire standalone (self-authenticates as Payor) |
 | `rbw-rpr` | RenderPayorRegime | — | The RBK Render of the RBRP Regime: validates first, refusing a file that fails as its RBK Validate refuses it, then displays every field as the repository holds it. |
 | `rbw-rpv` | ValidatePayorRegime | — | The RBK Validate of the RBRP Regime: checks every field against its declared type and constraints, and fails where one does not hold. |
