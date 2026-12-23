@@ -31,6 +31,10 @@ set -euo pipefail
 test -z "${ZRBGW_SOURCED:-}" || buc_die_now "Module rbgw multiply sourced - check sourcing hierarchy"
 ZRBGW_SOURCED=1
 
+# The surface forms of the governed words this module speaks. The sourced file
+# carries its own inclusion guard, so a sibling sourcing it costs nothing.
+source "${BASH_SOURCE[0]%/*}/../rbc0/rbcg_breviary.sh" || buc_die_now "Failed to source rbcg_breviary.sh"
+
 ######################################################################
 # Internal Functions (zrbgw_*)
 
@@ -75,7 +79,7 @@ rbgw_grant_retriever_capabilities() {
     "${RBGD_PROJECT_RESOURCE}"              \
     "${RBGC_ROLE_ARTIFACTREGISTRY_READER}"  \
     "serviceAccount:${z_member_email}"      \
-    "retriever-reader"
+    "${RBCG_RETRIEVER_BASE}-reader"
 
   buc_step 'Adding Container Analysis Occurrences Viewer role'
   rbgi_add_project_iam_role                              \
@@ -84,7 +88,7 @@ rbgw_grant_retriever_capabilities() {
     "${RBGD_PROJECT_RESOURCE}"                           \
     "${RBGC_ROLE_CONTAINERANALYSIS_OCCURRENCES_VIEWER}"  \
     "serviceAccount:${z_member_email}"                   \
-    "retriever-analysis"
+    "${RBCG_RETRIEVER_BASE}-analysis"
 }
 
 # Director capability-set — the role's resource-grant list as named code.
@@ -108,7 +112,7 @@ rbgw_grant_director_capabilities() {
     "${RBGD_PROJECT_RESOURCE}"              \
     "${RBGC_ROLE_CLOUDBUILD_BUILDS_EDITOR}" \
     "serviceAccount:${z_member_email}"      \
-    "director-cb"
+    "${RBCG_DIRECTOR_BASE}-cb"
 
   rbgi_add_project_iam_role                 \
     "${zSECRET_token}"                            \
@@ -116,7 +120,7 @@ rbgw_grant_director_capabilities() {
     "${RBGD_PROJECT_RESOURCE}"              \
     "roles/viewer"                          \
     "serviceAccount:${z_member_email}"      \
-    "director-viewer"
+    "${RBCG_DIRECTOR_BASE}-viewer"
 
   rbgi_add_project_iam_role                 \
     "${zSECRET_token}"                            \
@@ -124,7 +128,7 @@ rbgw_grant_director_capabilities() {
     "${RBGD_PROJECT_RESOURCE}"              \
     "roles/cloudbuild.workerPoolUser"       \
     "serviceAccount:${z_member_email}"      \
-    "director-pool"
+    "${RBCG_DIRECTOR_BASE}-pool"
 
   buc_step 'Grant serviceAccountUser on Mason'
   rbgi_add_sa_iam_role "${zSECRET_token}" "${RBGD_MASON_EMAIL}" "${z_member_email}" "roles/iam.serviceAccountUser"
@@ -196,7 +200,7 @@ rbgw_grant_director_capabilities() {
     # Build complete expected policy: Director repoAdmin + Mason writer
     local z_gar_partial
     z_gar_partial=$(rbgi_jq_add_member_to_role_capture "${z_gar_get_infix}" "roles/artifactregistry.repoAdmin" "serviceAccount:${z_member_email}" "") \
-      || buc_die_now "Failed to add Director repoAdmin to GAR IAM policy"
+      || buc_die_now "Failed to add ${RBCG_DIRECTOR_BASE_LETTRINE} repoAdmin to GAR IAM policy"
 
     local z_gar_intermediate="${BURD_TEMP_DIR}/rbuh_director_gar_complete_iam_u_resp.json"
     printf '%s\n' "${z_gar_partial}" > "${z_gar_intermediate}" \
@@ -247,11 +251,11 @@ rbgw_grant_governor_capabilities() {
   buc_step 'Grant roles/owner on depot project'
   rbgi_add_project_iam_role \
     "${zSECRET_token}" \
-    "Grant Governor Owner" \
+    "Grant ${RBCG_GOVERNOR_BASE_LETTRINE} Owner" \
     "projects/${RBDC_DEPOT_PROJECT_ID}" \
     "roles/owner" \
     "serviceAccount:${z_member_email}" \
-    "governor-owner"
+    "${RBCG_GOVERNOR_BASE}-owner"
 }
 
 # eof
