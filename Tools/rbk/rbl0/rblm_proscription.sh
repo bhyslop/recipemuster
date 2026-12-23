@@ -700,6 +700,9 @@ zrblm_vet_hardpoint() {
 rblm_lustrate_apply() {
   zrblm_sentinel
 
+  buc_doc_brief "Write every site-scoped field and constant of this tree to the value a delivered tree carries"
+  buc_doc_shown || return 0
+
   local z_i=0
   for z_i in "${!z_rblm_home_file_roll[@]}"; do
     zrblm_scrub_regime \
@@ -750,6 +753,9 @@ rblm_lustrate_vet() {
 # it.
 rblm_feign_apply() {
   zrblm_sentinel
+
+  buc_doc_brief "Write every site-scoped field of this tree to its false, shape-valid stand-in"
+  buc_doc_shown || return 0
 
   local z_i=0
   for z_i in "${!z_rblm_home_file_roll[@]}"; do
