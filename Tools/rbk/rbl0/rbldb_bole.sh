@@ -27,6 +27,10 @@
 
 set -euo pipefail
 
+# The surface forms of the governed words this module speaks. The sourced file
+# carries its own inclusion guard, so a sibling sourcing it costs nothing.
+source "${BASH_SOURCE[0]%/*}/../rbc0/rbcg_breviary.sh" || buc_die_now "Failed to source rbcg_breviary.sh"
+
 # Ensconce is capture-pure: it writes no consumer config. It hands the captured
 # bole touchmark to feoff (the conjure ANCHOR election) through one bare
 # single-form chaining fact (RBF_FACT_LODE_TOUCHMARK) via the depth-1
@@ -47,11 +51,13 @@ zrbldb_ensconce_submit() {
   zrbld0_sentinel
 
   local -r zSECRET_token="${1:-}"
+  local -r z_origin="${2:-}"
+  local -r z_stamp="${3:-}"
   test -n "${zSECRET_token}" || buc_die_now "Token required"
-  local -r z_origin="${2:?Origin required}"
-  local -r z_stamp="${3:?Stamp required}"
+  test -n "${z_origin}" || buc_die_now "Origin required"
+  test -n "${z_stamp}" || buc_die_now "Stamp required"
 
-  buc_step "Constructing ensconce capture recipe"
+  buc_step "Constructing ${RBCG_LODE_ENSCONCE_BASE} capture recipe"
   local -r z_gar_host="${RBGD_GAR_LOCATION}${RBGC_GAR_HOST_SUFFIX}"
   local -r z_gar_path="${RBGD_GAR_PROJECT_ID}/${RBDC_GAR_REPOSITORY}"
 
@@ -60,11 +66,11 @@ zrbldb_ensconce_submit() {
   # bole is a sealed-reliquary consumer: BOTH steps ride the PINNED reliquary gcrane
   # (z_rbfc_tool_gcrane), never the floating bootstrap — zero unpinned aspects.
   local -r z_recipe=(
-    "${ZRBLD0_RBGJL_STEPS_DIR}/rbgjl01-ensconce-capture.sh|${z_rbfc_tool_gcrane}|ensconce-capture|busybox"
-    "${ZRBLD0_RBGJL_STEPS_DIR}/rbgjl02-assemble-push-vouch.sh|${z_rbfc_tool_gcrane}|assemble-push-vouch|busybox"
+    "${ZRBLD0_RBGJL_STEPS_DIR}/rbgjl01-ensconce-capture.sh|${z_rbfc_tool_gcrane}|${RBCG_LODE_ENSCONCE_BASE}-capture|busybox"
+    "${ZRBLD0_RBGJL_STEPS_DIR}/rbgjl02-assemble-push-vouch.sh|${z_rbfc_tool_gcrane}|assemble-push-${RBCG_ARK_VOUCH_BASE}|busybox"
   )
 
-  buc_log_args "Composing ensconce substitutions blob"
+  buc_log_args "Composing ${RBCG_LODE_ENSCONCE_BASE} substitutions blob"
   local -r z_subs_file="${ZRBLD0_ENSCONCE_PREFIX}subs.json"
   jq -n \
     --arg zjq_gar_host     "${z_gar_host}" \
@@ -95,14 +101,14 @@ zrbldb_ensconce_submit() {
       _RBGL_LODE_2_STAMP:      "",
       _RBGL_LODE_3_STAMP:      ""
     }' > "${z_subs_file}" \
-    || buc_die_now "Failed to compose ensconce substitutions blob"
+    || buc_die_now "Failed to compose ${RBCG_LODE_ENSCONCE_BASE} substitutions blob"
 
   local -r z_recipe_file="${ZRBLD0_ENSCONCE_PREFIX}recipe.txt"
   printf '%s\n' "${z_recipe[@]}" > "${z_recipe_file}" \
     || buc_die_now "Failed to write the capture recipe: ${z_recipe_file}"
 
   zrblds_spine_dispatch \
-    "${zSECRET_token}" "${RBGD_MASON_EMAIL}" "Ensconce" "${ZRBFC0_BUILD_POLL_CEILING_CAPTURE_LIGHT}" \
+    "${zSECRET_token}" "${RBGD_MASON_EMAIL}" "${RBCG_LODE_ENSCONCE_BASE_LETTRINE}" "${ZRBFC0_BUILD_POLL_CEILING_CAPTURE_LIGHT}" \
     "${z_subs_file}" "${ZRBLD0_ENSCONCE_PREFIX}" \
     "${z_recipe_file}"
 }
@@ -124,7 +130,7 @@ zrbldb_ensconce_extract() {
   local -r z_output_file="${ZRBLD0_ENSCONCE_PREFIX}output.json"
   zrblds_spine_extract 0 "${z_output_file}"
 
-  buc_log_args "Ensconce output:"
+  buc_log_args "${RBCG_LODE_ENSCONCE_BASE_LETTRINE} output:"
   buc_log_pipe < "${z_output_file}"
 
   local z_n=""
@@ -141,7 +147,7 @@ zrbldb_ensconce_extract() {
 
     buf_write_fact_single "${RBF_FACT_LODE_TOUCHMARK}" "${z_stamp}" \
       || buc_die_now "Failed to write touchmark fact for ${z_stamp}"
-    buc_success "Ensconced Lode ${z_stamp} — touchmark fact emitted (${RBGC_LODE_BRAND_BOLE})"
+    buc_success "${RBCG_LODE_ENSCONCE_PAST_LETTRINE} ${RBCG_LODE_BASE_LETTRINE} ${z_stamp} — touchmark fact emitted (${RBGC_LODE_BRAND_BOLE})"
   done
 }
 
@@ -151,8 +157,8 @@ zrbldb_ensconce_extract() {
 rbldb_ensconce() {
   zrbld0_sentinel
 
-  buc_doc_brief "Ensconce an upstream base image into a Lode (parallel rbi_ld capture)"
-  buc_doc_param "vessel" "Vessel sigil or path to vessel directory declaring the base ORIGIN"
+  buc_doc_brief "${RBCG_LODE_ENSCONCE_BASE_LETTRINE} an upstream base image into a ${RBCG_LODE_BASE_LETTRINE} (parallel rbi_ld capture)"
+  buc_doc_param "${RBCG_VESSEL_BASE}" "${RBCG_VESSEL_BASE_LETTRINE} sigil or path to ${RBCG_VESSEL_BASE} directory declaring the base ORIGIN"
   buc_doc_shown || return 0
 
   # Dirty-tree guard — capture composes its cloud step bodies from the working
@@ -163,7 +169,7 @@ rbldb_ensconce() {
   rbfcv_resolve_vessel "${BUZ_FOLIO:-}"
   local z_vessel_dir
   z_vessel_dir=$(<"${ZRBFC0_VESSEL_RESOLVED_DIR_FILE}") || buc_die_now "Failed to read: ${ZRBFC0_VESSEL_RESOLVED_DIR_FILE}"
-  test -n "${z_vessel_dir}" || buc_die_now "Empty resolved vessel path"
+  test -n "${z_vessel_dir}" || buc_die_now "Empty resolved ${RBCG_VESSEL_BASE} path"
   rbfcv_load_vessel "${z_vessel_dir}"
 
   # Resolve the single base ORIGIN. Base-kind ensconce captures one base per
@@ -186,16 +192,16 @@ rbldb_ensconce() {
   done
 
   test "${z_origin_count}" -ne 0 \
-    || buc_die_now "Vessel '${RBRV_SIGIL}' declares no upstream base-image slot (RBRV_IMAGE_n_ORIGIN)"
+    || buc_die_now "${RBCG_VESSEL_BASE_LETTRINE} '${RBRV_SIGIL}' declares no upstream base-image slot (RBRV_IMAGE_n_ORIGIN)"
   test "${z_origin_count}" -eq 1 \
-    || buc_die_now "Vessel '${RBRV_SIGIL}' declares ${z_origin_count} base slots; base-kind ensconce captures one base per Lode — invoke per base"
+    || buc_die_now "${RBCG_VESSEL_BASE_LETTRINE} '${RBRV_SIGIL}' declares ${z_origin_count} base slots; base-kind ${RBCG_LODE_ENSCONCE_BASE} captures one base per ${RBCG_LODE_BASE_LETTRINE} — invoke per base"
 
   # Reject producer-vessel pins: an origin naming a local vessel directory is a
   # made-side hallmark-pin (annex/airgap), not an upstream base to capture.
   test ! -d "${RBRR_VESSEL_DIR}/${z_origin}" \
-    || buc_die_now "Origin '${z_origin}' names a producer vessel — base-Lode capture is for upstream bases, not hallmark-pins"
+    || buc_die_now "Origin '${z_origin}' names a producer ${RBCG_VESSEL_BASE} — base-${RBCG_LODE_BASE_LETTRINE} capture is for upstream bases, not ${RBCG_HALLMARK_BASE}-pins"
 
-  buc_info "Ensconce base: ${z_origin}"
+  buc_info "${RBCG_LODE_ENSCONCE_BASE_LETTRINE} base: ${z_origin}"
 
   # Resolve tool images from the reliquary. bole is a sealed-reliquary consumer, so
   # both steps ride the pinned reliquary gcrane (z_rbfc_tool_gcrane) (RBr_p7c). The
@@ -203,7 +209,7 @@ rbldb_ensconce() {
   # gcr.io or our AR.
   rbfca_resolve_tool_images
 
-  buc_step "Authenticating as Director"
+  buc_step "Authenticating as ${RBCG_DIRECTOR_BASE_LETTRINE}"
   local zSECRET_token=""
   zSECRET_token=$(rbau_token_capture "${RBCC_mantle_director}") \
     || rbau_don_die "${RBCC_mantle_director}"
@@ -221,12 +227,12 @@ rbldb_ensconce() {
   local -r z_ensconce_stamp_tweak_name="buorb_ensconce_stamp"
   test "${BURE_TWEAK_NAME:-}" != "${z_ensconce_stamp_tweak_name}" || z_stamp="${BURE_TWEAK_VALUE}"
 
-  buc_info "Lode: ${RBGL_LODES_ROOT}/${z_stamp}"
+  buc_info "${RBCG_LODE_BASE_LETTRINE}: ${RBGL_LODES_ROOT}/${z_stamp}"
 
   zrbldb_ensconce_submit "${zSECRET_token}" "${z_origin}" "${z_stamp}"
   zrbldb_ensconce_extract
 
-  buc_success "Ensconce complete: ${z_origin} -> ${RBGL_LODES_ROOT}/${z_stamp}"
+  buc_success "${RBCG_LODE_ENSCONCE_BASE_LETTRINE} complete: ${z_origin} -> ${RBGL_LODES_ROOT}/${z_stamp}"
 }
 
 # eof

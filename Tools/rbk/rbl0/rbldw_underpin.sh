@@ -69,9 +69,11 @@ zrbldw_underpin_submit() {
   zrbld0_sentinel
 
   local -r zSECRET_token="${1:-}"
+  local -r z_url="${2:-}"
+  local -r z_stamp="${3:-}"
   test -n "${zSECRET_token}" || buc_die_now "Token required"
-  local -r z_url="${2:?URL required}"
-  local -r z_stamp="${3:?Stamp required}"
+  test -n "${z_url}" || buc_die_now "URL required"
+  test -n "${z_stamp}" || buc_die_now "Stamp required"
 
   buc_step "Constructing ${RBCG_LODE_UNDERPIN_BASE} capture recipe"
   local -r z_gar_host="${RBGD_GAR_LOCATION}${RBGC_GAR_HOST_SUFFIX}"
@@ -133,7 +135,7 @@ zrbldw_underpin_submit() {
 rbldw_underpin() {
   zrbld0_sentinel
 
-  buc_doc_brief "${RBCG_LODE_UNDERPIN_BASE_LETTRINE} a vendor-published WSL rootfs into a Lode (wsl kind, rbi_ld capture)"
+  buc_doc_brief "${RBCG_LODE_UNDERPIN_BASE_LETTRINE} a vendor-published WSL rootfs into a ${RBCG_LODE_BASE_LETTRINE} (wsl kind, rbi_ld capture)"
   buc_doc_param "release" "Ubuntu release series — the cdimage path segment (e.g. 24.04)"
   buc_doc_param "point"   "Point-release number — assembles the full version (e.g. 4 -> 24.04.4)"
   buc_doc_shown || return 0
@@ -168,7 +170,7 @@ rbldw_underpin() {
     || buc_reject "${RBCG_UNSEISED_DENTIL}" "RBRR_SUBSTRATE_RELIQUARY is unseised — capture a reliquary ${RBCG_LODE_CONCLAVE_BASE} and ${RBCG_DIRECTOR_SEISE_BASE} it (rbw-rrs) before an ${RBCG_LODE_UNDERPIN_BASE} substrate capture"
   rbfca_resolve_tool_images_from "${z_substrate_reliquary}"
 
-  buc_step "Authenticating as Director"
+  buc_step "Authenticating as ${RBCG_DIRECTOR_BASE_LETTRINE}"
   local zSECRET_token=""
   zSECRET_token=$(rbau_token_capture "${RBCC_mantle_director}") \
     || rbau_don_die "${RBCC_mantle_director}"
@@ -177,7 +179,7 @@ rbldw_underpin() {
   # the stamp so the touchmark is known before the build for the capture-file.
   local -r z_stamp="${RBGC_LODE_KIND_WSL}${BURD_NOW_STAMP:2:6}${BURD_NOW_STAMP:9:6}"
 
-  buc_info "Lode: ${RBGL_LODES_ROOT}/${z_stamp}"
+  buc_info "${RBCG_LODE_BASE_LETTRINE}: ${RBGL_LODES_ROOT}/${z_stamp}"
 
   zrbldw_underpin_submit "${zSECRET_token}" "${z_url}" "${z_stamp}"
   # Shared single-slot extract (rblds_): the fetch step (step 0) authors the

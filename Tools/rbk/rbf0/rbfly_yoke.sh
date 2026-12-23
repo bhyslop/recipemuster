@@ -36,8 +36,8 @@ rbfly_yoke() {
 
   local -r z_express="${BUZ_FOLIO:-}"
 
-  buc_doc_brief "${RBCG_DIRECTOR_YOKE_BASE_LETTRINE} a reliquary touchmark into every vessel's rbrv.env — pre-validate the ${RBCG_LODE_CONCLAVE_BASE} Lode once against GAR, then rewrite RBRV_RELIQUARY across all vessels under \${RBRR_VESSEL_DIR}"
-  buc_doc_param "touchmark" "Reliquary Lode touchmark (e.g., r260327172456); optional — absent, falls back to the reliquary touchmark a ${RBCG_LODE_CONCLAVE_BASE} chained forward"
+  buc_doc_brief "${RBCG_DIRECTOR_YOKE_BASE_LETTRINE} a reliquary touchmark into every ${RBCG_VESSEL_POSSESSIVE} rbrv.env — pre-validate the ${RBCG_LODE_CONCLAVE_BASE} ${RBCG_LODE_BASE_LETTRINE} once against GAR, then rewrite RBRV_RELIQUARY across all ${RBCG_VESSEL_PLURAL} under \${RBRR_VESSEL_DIR}"
+  buc_doc_param "touchmark" "Reliquary ${RBCG_LODE_BASE_LETTRINE} touchmark (e.g., r260327172456); optional — absent, falls back to the reliquary touchmark a ${RBCG_LODE_CONCLAVE_BASE} chained forward"
   buc_doc_shown || return 0
 
   # Relay-then-read (RBr_3e7): forward the chain baton before any read or failure point.
@@ -61,29 +61,29 @@ rbfly_yoke() {
   local z_kind_status=0
   z_kind=$(rbldk_decode_touchmark_kind_capture "${z_stamp}") || z_kind_status=$?
   test "${z_kind_status}" -eq 0 \
-    || buc_reject "${RBCG_CHAIN_DENTIL}" "Touchmark '${z_stamp}' has no recognizable Lode kind prefix"
+    || buc_reject "${RBCG_CHAIN_DENTIL}" "Touchmark '${z_stamp}' has no recognizable ${RBCG_LODE_BASE_LETTRINE} kind prefix"
   test "${z_kind}" = "${RBGC_LODE_KIND_RELIQUARY}" \
-    || buc_reject "${RBCG_CHAIN_DENTIL}" "Touchmark '${z_stamp}' is kind '${z_kind}', not a reliquary — ${RBCG_DIRECTOR_YOKE_BASE} requires a reliquary Lode (run a reliquary ${RBCG_LODE_CONCLAVE_BASE})"
+    || buc_reject "${RBCG_CHAIN_DENTIL}" "Touchmark '${z_stamp}' is kind '${z_kind}', not a reliquary — ${RBCG_DIRECTOR_YOKE_BASE} requires a reliquary ${RBCG_LODE_BASE_LETTRINE} (run a reliquary ${RBCG_LODE_CONCLAVE_BASE})"
 
-  buc_step "Authenticating as Director"
+  buc_step "Authenticating as ${RBCG_DIRECTOR_BASE_LETTRINE}"
   local zSECRET_token=""
   zSECRET_token=$(rbau_token_capture "${RBCC_mantle_director}") \
     || rbau_don_die "${RBCC_mantle_director}"
 
-  buc_step "Validating reliquary Lode: ${z_stamp}"
+  buc_step "Validating reliquary ${RBCG_LODE_BASE_LETTRINE}: ${z_stamp}"
   local -r z_pkg="${RBGL_LODES_ROOT}/${z_stamp}"
   local -r z_pkg_encoded="${z_pkg//\//%2F}"
   local -r z_tags_url="${ZRBFC0_GAR_API_BASE}/${ZRBFC0_GAR_PACKAGE_BASE}/packages/${z_pkg_encoded}/tags?pageSize=1000"
   local -r z_list_infix="rbfl_yoke_list"
 
   rbuh_json "GET" "${z_tags_url}" "${zSECRET_token}" "${z_list_infix}"
-  rbuh_require_ok "List ${RBCG_LODE_CONCLAVE_BASE} Lode tags" "${z_list_infix}"
+  rbuh_require_ok "List ${RBCG_LODE_CONCLAVE_BASE} ${RBCG_LODE_BASE_LETTRINE} tags" "${z_list_infix}"
 
   local -r z_resp_file="${ZRBUH_PREFIX}${z_list_infix}${ZRBUH_POSTFIX_JSON}"
   local -r z_present_file="${BURD_TEMP_DIR}/rbfl_yoke_present.txt"
 
   jq -r '.tags[]?.name | sub(".*/tags/"; "")' "${z_resp_file}" > "${z_present_file}" \
-    || buc_die_now "Failed to extract ${RBCG_LODE_CONCLAVE_BASE} Lode member tags"
+    || buc_die_now "Failed to extract ${RBCG_LODE_CONCLAVE_BASE} ${RBCG_LODE_BASE_LETTRINE} member tags"
 
   local z_present=()
   local z_line=""
@@ -131,10 +131,10 @@ rbfly_yoke() {
   # via the tt yawp — never a hardcoded tt/<colophon>.<frontispiece>.sh literal, which
   # rots on rename. buc_die_now resolves the diastema-wrapped yelp through buym_format_yawp.
   buym_tt_yawp "${RBZ_CONCLAVE_RELIQUARY}"; local -r z_conclave_tt="${z_buym_yelp}"
-  test -z "${z_missing}" || buc_die_now "Reliquary Lode '${z_stamp}' incomplete in Depot — expected ${#z_expected[@]} tool member tags on ${z_pkg}; missing: ${z_missing}. Re-run ${z_conclave_tt} to capture a fresh reliquary Lode, or verify the touchmark spelling."
-  buc_info "Reliquary Lode valid — all ${#z_expected[@]} tool member tags present (${z_roster})"
+  test -z "${z_missing}" || buc_die_now "Reliquary ${RBCG_LODE_BASE_LETTRINE} '${z_stamp}' incomplete in ${RBCG_DEPOT_BASE_LETTRINE} — expected ${#z_expected[@]} tool member tags on ${z_pkg}; missing: ${z_missing}. Re-run ${z_conclave_tt} to capture a fresh reliquary ${RBCG_LODE_BASE_LETTRINE}, or verify the touchmark spelling."
+  buc_info "Reliquary ${RBCG_LODE_BASE_LETTRINE} valid — all ${#z_expected[@]} tool member tags present (${z_roster})"
 
-  buc_step "${RBCG_DIRECTOR_YOKE_PROGRESSIVE_LETTRINE} ${z_stamp} into all vessels under ${RBRR_VESSEL_DIR}"
+  buc_step "${RBCG_DIRECTOR_YOKE_PROGRESSIVE_LETTRINE} ${z_stamp} into all ${RBCG_VESSEL_PLURAL} under ${RBRR_VESSEL_DIR}"
 
   local z_written=()
   local z_vessel_dir=""
@@ -191,12 +191,12 @@ rbfly_yoke() {
   done
 
   test "${#z_written[@]}" -gt 0 \
-    || buc_die_now "No vessels found under ${RBRR_VESSEL_DIR} — nothing ${RBCG_DIRECTOR_YOKE_PAST}"
+    || buc_die_now "No ${RBCG_VESSEL_PLURAL} found under ${RBRR_VESSEL_DIR} — nothing ${RBCG_DIRECTOR_YOKE_PAST}"
 
-  buc_success "${RBCG_DIRECTOR_YOKE_PAST_LETTRINE} ${#z_written[@]} vessel(s) to reliquary ${z_stamp}"
-  buc_info "Vessels: ${z_written[*]}"
+  buc_success "${RBCG_DIRECTOR_YOKE_PAST_LETTRINE} ${#z_written[@]} ${RBCG_VESSEL_BASE}(s) to reliquary ${z_stamp}"
+  buc_info "${RBCG_VESSEL_PLURAL_LETTRINE}: ${z_written[*]}"
   buc_info "Commit the rbrv.env changes with your usual git workflow."
-  buc_info "Reminder: the reliquary tool images are now linked, but vessel images must be rebuilt (${RBCG_ARK_ORDAIN_BASE}) to pick up the new tool versions."
+  buc_info "Reminder: the reliquary tool images are now linked, but ${RBCG_VESSEL_BASE} images must be rebuilt (${RBCG_ARK_ORDAIN_BASE}) to pick up the new tool versions."
 }
 
 # eof

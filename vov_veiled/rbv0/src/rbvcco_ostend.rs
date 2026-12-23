@@ -50,7 +50,12 @@ const RBVCCO_READING_DIRNAME: &str = "narthex_main.git";
 pub fn rbvcco_ostend_conduct(world: rbvcew_world::rbvcew_World) -> ExitCode {
     rbvcel_log::rbvcel_elect(world);
     let bundle = rbvcew_world::rbvcew_bundle(world);
-    rbvcel_log::rbvcel_section("Hierophant Ostend — the reveal's irreversible showing (RBSHO)");
+    rbvcel_log::rbvcel_section(concat!(
+        crate::rbvgeb_breviary::rbvgeb_hierophant_base_lettrine!(),
+        " ",
+        crate::rbvgeb_breviary::rbvgeb_ostend_base_lettrine!(),
+        " — the reveal's irreversible showing (RBSHO)", //
+    ));
 
     let top = rbvcep_repo::rbvcep_toplevel();
     let parent = rbvcep_repo::rbvcep_parent(&top);
@@ -69,7 +74,8 @@ pub fn rbvcco_ostend_conduct(world: rbvcew_world::rbvcew_World) -> ExitCode {
     }
     let regulus_tip = rbvcep_repo::rbvcep_commit_sha(&regulus_clone, &top);
     rbvcel_log::rbvcel_line(&format!(
-        "Standing regulus: {} (tip {})",
+        "Standing {}: {} (tip {})",
+        crate::rbvgeb_breviary::RBVGEB_REGULUS_BASE,
         regulus_clone.display(),
         regulus_tip, //
     ));
@@ -117,7 +123,11 @@ fn zrbvcco_require_cachet(
     top: &Path,
     world: rbvcew_world::rbvcew_World,
 ) {
-    rbvcel_log::rbvcel_section("Require the cachet (RBSHO step 1)");
+    rbvcel_log::rbvcel_section(concat!(
+        "Require the ",
+        crate::rbvgeb_breviary::rbvgeb_cachet_base!(),
+        " (RBSHO step 1)", //
+    ));
     rbvcet_cachet::rbvcet_require(regulus_parent, regulus_clone, top, world);
 }
 
@@ -151,7 +161,13 @@ fn zrbvcco_reassert_ground(
             branch, regulus_tip, //
         );
     }
-    rbvcel_log::rbvcel_line("preview stands: narthex tip equals the regulus tip");
+    rbvcel_log::rbvcel_line(concat!(
+        "preview stands: ",
+        crate::rbvgeb_breviary::rbvgeb_narthex_base!(),
+        " tip equals the ",
+        crate::rbvgeb_breviary::rbvgeb_regulus_base!(),
+        " tip", //
+    ));
 
     zrbvcco_reading_merged(top, regulus_parent, regulus_clone, bundle);
 
@@ -301,7 +317,11 @@ fn zrbvcco_file_list_review(top: &Path, regulus_clone: &Path, name: &str) {
     rbvcel_log::rbvcel_line(
         "no machine judgment substitutes for the maintainer reading what they are about to publish",
     );
-    rbvcel_log::rbvcel_confirm("reviewed the regulus's file list, message and public name above?");
+    rbvcel_log::rbvcel_confirm(concat!(
+        "reviewed the ",
+        crate::rbvgeb_breviary::rbvgeb_regulus_possessive!(),
+        " file list, message and public name above?", //
+    ));
 }
 
 // ── The three public pushes ─────────────────────────────────
@@ -376,7 +396,11 @@ fn zrbvcco_kerygma(
     world: rbvcew_world::rbvcew_World,
     bundle: &rbvcew_world::rbvcew_Bundle,
 ) {
-    rbvcel_log::rbvcel_section("The kerygma (RBSHO step 4) — IRREVERSIBLE");
+    rbvcel_log::rbvcel_section(concat!(
+        "The ",
+        crate::rbvgeb_breviary::rbvgeb_kerygma_base!(),
+        " (RBSHO step 4) — IRREVERSIBLE", //
+    ));
     let public_url = bundle.base_url;
     let branch = rbvcex_expede::RBVCEX_REGULUS_BRANCH;
     let branch_ref = format!(

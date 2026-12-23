@@ -72,7 +72,12 @@ pub(crate) const RBVCCD_TT_SUBDIR: &str = "tt";
 pub fn rbvccd_docimasy_conduct(world: rbvcew_world::rbvcew_World) -> ExitCode {
     rbvcel_log::rbvcel_elect(world);
     let bundle = rbvcew_world::rbvcew_bundle(world);
-    rbvcel_log::rbvcel_section("Hierophant Docimasy — the reveal's reversible proving act (RBSHD)");
+    rbvcel_log::rbvcel_section(concat!(
+        crate::rbvgeb_breviary::rbvgeb_hierophant_base_lettrine!(),
+        " ",
+        crate::rbvgeb_breviary::rbvgeb_docimasy_base_lettrine!(),
+        " — the reveal's reversible proving act (RBSHD)", //
+    ));
 
     let top = rbvcep_repo::rbvcep_toplevel();
     let parent = rbvcep_repo::rbvcep_parent(&top);
@@ -91,7 +96,8 @@ pub fn rbvccd_docimasy_conduct(world: rbvcew_world::rbvcew_World) -> ExitCode {
     }
     let regulus_tip = rbvcep_repo::rbvcep_commit_sha(&regulus_clone, &top);
     rbvcel_log::rbvcel_line(&format!(
-        "Standing regulus: {} (tip {})",
+        "Standing {}: {} (tip {})",
+        crate::rbvgeb_breviary::RBVGEB_REGULUS_BASE,
         regulus_clone.display(),
         regulus_tip, //
     ));
@@ -126,13 +132,19 @@ pub fn rbvccd_docimasy_conduct(world: rbvcew_world::rbvcew_World) -> ExitCode {
         }
     }
 
-    rbvcel_log::rbvcel_section("Grant the cachet (RBSHD grant step)");
+    rbvcel_log::rbvcel_section(concat!(
+        "Grant the ",
+        crate::rbvgeb_breviary::rbvgeb_cachet_base!(),
+        " (RBSHD grant step)", //
+    ));
     rbvcet_cachet::rbvcet_grant(&regulus_parent, &regulus_clone, &top, world);
 
     rbvcel_log::rbvcel_blank();
-    rbvcel_log::rbvcel_line(
-        "Hand-off: the reveal's irreversible act is now admissible — run ostend.",
-    );
+    rbvcel_log::rbvcel_line(concat!(
+        "Hand-off: the reveal's irreversible act is now admissible — run ",
+        crate::rbvgeb_breviary::rbvgeb_ostend_base!(),
+        ".", //
+    ));
     if world == rbvcew_world::rbvcew_World::Palaestra {
         rbvcel_log::rbvcel_success(&format!(
             "{} complete in the {} — {} previewed, practice {} in hand (RBSHD completion).",
@@ -143,9 +155,14 @@ pub fn rbvccd_docimasy_conduct(world: rbvcew_world::rbvcew_World) -> ExitCode {
         ));
         return ExitCode::SUCCESS;
     }
-    rbvcel_log::rbvcel_success(
-        "Docimasy complete — regulus previewed, gauntlet green, cachet granted (RBSHD completion).",
-    );
+    rbvcel_log::rbvcel_success(concat!(
+        crate::rbvgeb_breviary::rbvgeb_docimasy_base_lettrine!(),
+        " complete — ",
+        crate::rbvgeb_breviary::rbvgeb_regulus_base!(),
+        " previewed, gauntlet green, ",
+        crate::rbvgeb_breviary::rbvgeb_cachet_base!(),
+        " granted (RBSHD completion).", //
+    ));
 
     ExitCode::SUCCESS
 }
@@ -158,7 +175,11 @@ fn zrbvccd_gate_narthex(
     regulus_base: Option<&str>,
     world: rbvcew_world::rbvcew_World,
 ) {
-    rbvcel_log::rbvcel_section("Gate the narthex (RBSHD step 1)");
+    rbvcel_log::rbvcel_section(concat!(
+        "Gate the ",
+        crate::rbvgeb_breviary::rbvgeb_narthex_base!(),
+        " (RBSHD step 1)", //
+    ));
 
     rbvcex_expede::rbvcex_assert_narthex_private(top, world);
 
@@ -229,7 +250,8 @@ pub(crate) fn zrbvccd_narthex_refusal(
     world: rbvcew_world::rbvcew_World,
 ) -> String {
     let listing = format!(
-        "the narthex is not fresh — of its {} ref(s), some are not this cut's own {}, its base or its pull request: an undispositioned prior cut the operator must dispose of:\n{}",
+        "the {} is not fresh — of its {} ref(s), some are not this cut's own {}, its base or its pull request: an undispositioned prior cut the operator must dispose of:\n{}",
+        crate::rbvgeb_breviary::RBVGEB_NARTHEX_BASE,
         refs.len(),
         rbvcex_expede::RBVCEX_REGULUS_BRANCH,
         refs.iter().map(|(sha, name)| format!("  {} {}", sha, name, //
@@ -265,7 +287,11 @@ fn zrbvccd_preview(
     regulus_base: Option<&str>,
     bundle: &rbvcew_world::rbvcew_Bundle,
 ) {
-    rbvcel_log::rbvcel_section("Preview into the narthex, the base beside it (RBSHD step 3)");
+    rbvcel_log::rbvcel_section(concat!(
+        "Preview into the ",
+        crate::rbvgeb_breviary::rbvgeb_narthex_base!(),
+        ", the base beside it (RBSHD step 3)", //
+    ));
     let branch = rbvcex_expede::RBVCEX_REGULUS_BRANCH;
     let branch_ref = format!(
         "refs/heads/{}",
@@ -349,7 +375,12 @@ fn zrbvccd_preview(
             rbvgeb_breviary::RBVGEB_REGULUS_POSSESSIVE, //
         ));
     }
-    rbvcel_log::rbvcel_line("narthex previews the regulus: tip verified by remote read");
+    rbvcel_log::rbvcel_line(concat!(
+        crate::rbvgeb_breviary::rbvgeb_narthex_base!(),
+        " previews the ",
+        crate::rbvgeb_breviary::rbvgeb_regulus_base!(),
+        ": tip verified by remote read", //
+    ));
 }
 
 /// The two pushes into the narthex, as their prompts name them.
@@ -566,18 +597,28 @@ fn zrbvccd_credential_preflight(top: &Path) {
     let check = zrbvccd_find_tt(&tt, RBVCCD_COL_PAYOR_CHECK, None);
     zrbvccd_require(
         rbvcer_run::rbvcer_stream(&check, &[], top, &[]),
-        "payor credential check",
+        concat!(
+            crate::rbvgeb_breviary::rbvgeb_payor_base!(),
+            " credential check", //
+        ),
     );
 
     let novate = zrbvccd_find_tt(&tt, RBVCCD_COL_NOVATE_SEDERUNT, None);
     zrbvccd_require(
         rbvcer_run::rbvcer_stream(&novate, &[], top, &[]),
-        "sederunt novation",
+        concat!(
+            crate::rbvgeb_breviary::rbvgeb_sederunt_base!(),
+            " ",
+            crate::rbvgeb_breviary::rbvgeb_sederunt_novate_nominalization!(), //
+        ),
     );
 
-    rbvcel_log::rbvcel_line(
-        "payor credential live, sederunt fresh — the gauntlet's build verbs are runway-gated",
-    );
+    rbvcel_log::rbvcel_line(concat!(
+        crate::rbvgeb_breviary::rbvgeb_payor_base!(),
+        " credential live, ",
+        crate::rbvgeb_breviary::rbvgeb_sederunt_base!(),
+        " fresh — the gauntlet's build verbs are runway-gated", //
+    ));
 }
 
 // ── Step 6: run the gauntlet stage (the real world alone) ─
