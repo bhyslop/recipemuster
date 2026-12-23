@@ -69,9 +69,11 @@ zrbldw_underpin_submit() {
   zrbld0_sentinel
 
   local -r zSECRET_token="${1:-}"
+  local -r z_url="${2:-}"
+  local -r z_stamp="${3:-}"
   test -n "${zSECRET_token}" || buc_die_now "Token required"
-  local -r z_url="${2:?URL required}"
-  local -r z_stamp="${3:?Stamp required}"
+  test -n "${z_url}" || buc_die_now "URL required"
+  test -n "${z_stamp}" || buc_die_now "Stamp required"
 
   buc_step "Constructing ${RBCG_LODE_UNDERPIN_BASE} capture recipe"
   local -r z_gar_host="${RBGD_GAR_LOCATION}${RBGC_GAR_HOST_SUFFIX}"
