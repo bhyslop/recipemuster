@@ -2331,7 +2331,7 @@ rbgp_manor_escheat() {
     test "${z_action}" = "sweep" || continue
     test "${z_kind}" = "object"  || continue
     rbgft_escheat_expunge_raw "${zSECRET_token}" "${z_bucket}" "${z_name}" \
-      || buc_die_now "${RBCG_MANOR_ESCHEAT_BASE_LETTRINE}: raw ${RBCG_EXPUNGE_BASE} failed for ${z_name}"
+      || buc_die_now "${RBCG_MANOR_ESCHEAT_BASE_LETTRINE}: raw delete failed for ${z_name}"
   done
   for z_i in "${!z_plan_lines[@]}"; do
     IFS=$'\t' read -r z_action z_kind z_reason z_name <<<"${z_plan_lines[${z_i}]}" || buc_die_now "Malformed plan line"
