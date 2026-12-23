@@ -782,7 +782,7 @@ The ceremony is [ensconce](#rb.ensconce), [feoff](#rb.feoff), commit, [ordain](#
 **Foedus**
 
 One standing trust between the [manor](#rb.manor) and an identity provider: a provider seated under the [manor's](#rb.manor) one workforce pool, with the attribute mapping that names trusted principals.
-Each [foedus](#rb.foedus) is configured in its own federation [regime](#rb.regime) file ([RBRF](#rb.rbrf)) in the foedera library, and the repository selects the active one; several foedera can stand under the same pool at once.
+Each [foedus](#rb.foedus) is configured in its own federation [regime](#rb.regime) file ([RBRF](#rb.rbrf)) in the [foedera](#rb.foedus) library, and the repository selects the active one; several [foedera](#rb.foedus) can stand under the same pool at once.
 Founded by [affiance](#rb.affiance), dissolved by [jilt](#rb.jilt).
 
 **[Foundry](#rb.foundry)**: Recipe Bottle's remote build orchestration system.
@@ -853,7 +853,7 @@ Used for cleanup of individual registry entries.
 **Jilt**
 
 The inverse of [affiance](#rb.affiance): dissolve one [foedus](#rb.foedus), deleting its provider while the shared workforce pool stands and ending federated access for every [citizen](#rb.citizen) asserted through that trust.
-A [payor](#rb.payor) ceremony, founding-rare and deliberately confirmed; [depots](#rb.depot) drawing on other foedera are untouched, [mantle](#rb.mantle) service accounts and their bindings are left in place, and admission records in the [terrier](#rb.terrier) are never erased by [jilt](#rb.jilt) churn.
+A [payor](#rb.payor) ceremony, founding-rare and deliberately confirmed; [depots](#rb.depot) drawing on other [foedera](#rb.foedus) are untouched, [mantle](#rb.mantle) service accounts and their bindings are left in place, and admission records in the [terrier](#rb.terrier) are never erased by [jilt](#rb.jilt) churn.
 Tearing down the pool itself is a manor-teardown act, deliberately not [jilt](#rb.jilt).
 
 <a id="rb.kludge"></a>
@@ -998,7 +998,7 @@ Shell into a [bottle](#rb.bottle) container.
 **RBRF**
 
 [Per-Foedus](#rb.foedus) federation trust: issuer, client ID, attribute mapping, and acquisition mechanism for one identity provider.
-One file per standing [foedus](#rb.foedus) in the foedera library; carries no secrets.
+One file per standing [foedus](#rb.foedus) in the [foedera](#rb.foedus) library; carries no secrets.
 
 <a id="rb.rbrn"></a>
 **RBRN**

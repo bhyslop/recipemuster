@@ -18,6 +18,10 @@ set -euo pipefail
 test -z "${ZRBVQ_SOURCED:-}" || buc_die_now "Module rbvq multiply sourced - check sourcing hierarchy"
 ZRBVQ_SOURCED=1
 
+# The surface forms of the governed words this module speaks. The sourced file
+# carries its own inclusion guard, so a sibling sourcing it costs nothing.
+source "${BASH_SOURCE[0]%/*}/../../Tools/rbk/rbc0/rbcg_breviary.sh" || buc_die_now "Failed to source rbcg_breviary.sh"
+
 ######################################################################
 # Internal Functions (zrbvq_*)
 
@@ -54,7 +58,7 @@ zrbvq_kindle() {
 
   buv_group_enroll "For this try"
   buv_string_enroll  RBRQ_CLOUD_PREFIX        1  512  "Cloud prefix"
-  buv_string_enroll  RBRQ_MONIKER_STEM        1  512  "Depot moniker"
+  buv_string_enroll  RBRQ_MONIKER_STEM        1  512  "${RBCG_DEPOT_BASE_LETTRINE} moniker"
   buv_string_enroll  RBRQ_PROVIDER_STEM       1  512  "Federation provider ID"
   buv_decimal_enroll RBRQ_INDEX            1000 9999  "Try index"
 
