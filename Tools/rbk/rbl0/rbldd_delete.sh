@@ -41,6 +41,10 @@ set -euo pipefail
 test -z "${ZRBLDD_SOURCED:-}" || buc_die_now "Module rbldd multiply sourced - check sourcing hierarchy"
 ZRBLDD_SOURCED=1
 
+# The surface forms of the governed words this module speaks. The sourced file
+# carries its own inclusion guard, so a sibling sourcing it costs nothing.
+source "${BASH_SOURCE[0]%/*}/../rbc0/rbcg_breviary.sh" || buc_die_now "Failed to source rbcg_breviary.sh"
+
 ######################################################################
 # Cloud delete dispatch (zrbldd_*)
 
@@ -73,7 +77,7 @@ rbldd_cloud_delete_dispatch() {
   test -n "${z_temp_prefix}" || buc_die_now "Temp prefix required"
   test -n "${z_packages}"    || buc_die_now "rbldd_cloud_delete_dispatch: at least one package required"
 
-  buc_log_args "Deriving Director mantle service-account email for the delete build run-as identity"
+  buc_log_args "Deriving ${RBCG_DIRECTOR_BASE_LETTRINE} ${RBCG_MANTLE_BASE} service-account email for the delete build run-as identity"
   local -r z_director_sa="${RBCC_account_mantle_director}@${RBDC_DEPOT_PROJECT_ID}.${RBGC_SA_EMAIL_DOMAIN}"
 
   local -r z_step_path="${BASH_SOURCE[0]%/*}/../rbgjl0/rbgjl06-package-delete.py"

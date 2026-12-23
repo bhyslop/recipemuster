@@ -65,9 +65,9 @@ zrbga_sentinel() {
 rbga_repo_create() {
   zrbga_sentinel
 
-  local z_repo_name="${1:-}"
-  local z_location="${2:-${RBGC_GAR_LOCATION}}"
-  local z_format="${3:-DOCKER}"
+  local -r z_repo_name="${1:-}"
+  local -r z_location="${2:-${RBGC_GAR_LOCATION}}"
+  local -r z_format="${3:-DOCKER}"
 
   buc_doc_brief "Create an Artifact Registry repository"
   buc_doc_param "repo_name" "Name of the repository to create"
@@ -84,10 +84,10 @@ rbga_repo_create() {
   local zSECRET_token
   zSECRET_token=$(rbau_token_capture "${RBCC_mantle_governor}") || rbau_don_die "${RBCC_mantle_governor}"
 
-  local z_parent="projects/${RBDC_DEPOT_PROJECT_ID}${RBGC_PATH_LOCATIONS}/${z_location}"
-  local z_resource="${z_parent}${RBGC_PATH_REPOSITORIES}/${z_repo_name}"
-  local z_create_url="${RBGC_API_ROOT_ARTIFACTREGISTRY}${RBGC_ARTIFACTREGISTRY_V1}/${z_parent}${RBGC_PATH_REPOSITORIES}?repositoryId=${z_repo_name}"
-  local z_create_body="${BURD_TEMP_DIR}/rbga_create_repo_body.json"
+  local -r z_parent="projects/${RBDC_DEPOT_PROJECT_ID}${RBGC_PATH_LOCATIONS}/${z_location}"
+  local -r z_resource="${z_parent}${RBGC_PATH_REPOSITORIES}/${z_repo_name}"
+  local -r z_create_url="${RBGC_API_ROOT_ARTIFACTREGISTRY}${RBGC_ARTIFACTREGISTRY_V1}/${z_parent}${RBGC_PATH_REPOSITORIES}?repositoryId=${z_repo_name}"
+  local -r z_create_body="${ZRBGA_PREFIX}create_repo_body.json"
 
   jq -n --arg format "${z_format}" '{format: $format}' > "${z_create_body}" || buc_die_now "Failed to build create-repo body"
 
@@ -110,8 +110,8 @@ rbga_repo_create() {
 rbga_repo_get() {
   zrbga_sentinel
 
-  local z_repo_name="${1:-}"
-  local z_location="${2:-${RBGC_GAR_LOCATION}}"
+  local -r z_repo_name="${1:-}"
+  local -r z_location="${2:-${RBGC_GAR_LOCATION}}"
 
   buc_doc_brief "Get Artifact Registry repository details"
   buc_doc_param "repo_name" "Name of the repository to retrieve"
@@ -127,8 +127,8 @@ rbga_repo_get() {
   local zSECRET_token
   zSECRET_token=$(rbau_token_capture "${RBCC_mantle_governor}") || rbau_don_die "${RBCC_mantle_governor}"
 
-  local z_resource="projects/${RBDC_DEPOT_PROJECT_ID}${RBGC_PATH_LOCATIONS}/${z_location}${RBGC_PATH_REPOSITORIES}/${z_repo_name}"
-  local z_get_url="${RBGC_API_ROOT_ARTIFACTREGISTRY}${RBGC_ARTIFACTREGISTRY_V1}/${z_resource}"
+  local -r z_resource="projects/${RBDC_DEPOT_PROJECT_ID}${RBGC_PATH_LOCATIONS}/${z_location}${RBGC_PATH_REPOSITORIES}/${z_repo_name}"
+  local -r z_get_url="${RBGC_API_ROOT_ARTIFACTREGISTRY}${RBGC_ARTIFACTREGISTRY_V1}/${z_resource}"
 
   buc_step 'Get repository via REST API'
   rbuh_json "GET" "${z_get_url}" "${zSECRET_token}" "${ZRBGA_INFIX_GET_REPO}"
@@ -139,8 +139,8 @@ rbga_repo_get() {
   test "${z_http_code}" != "404" || buc_die_now "Repository not found: ${z_repo_name} in ${z_location}"
 
   buc_log_args 'Verify repository format'
-  local z_format
   local z_format_status=0
+  local z_format
   z_format=$(rbuh_json_field_capture "${ZRBGA_INFIX_GET_REPO}" '.format') || z_format_status=$?
   test "${z_format_status}" -eq 0 || z_format="UNKNOWN"
   buc_success "Repository found: ${z_repo_name} (format: ${z_format}) in ${z_location}"
@@ -149,9 +149,9 @@ rbga_repo_get() {
 rbga_repo_set_iam() {
   zrbga_sentinel
 
-  local z_repo_name="${1:-}"
-  local z_location="${2:-${RBGC_GAR_LOCATION}}"
-  local z_policy_json="${3:-}"
+  local -r z_repo_name="${1:-}"
+  local -r z_location="${2:-${RBGC_GAR_LOCATION}}"
+  local -r z_policy_json="${3:-}"
 
   buc_doc_brief "Set IAM policy on an Artifact Registry repository"
   buc_doc_param "repo_name" "Name of the repository"
@@ -169,9 +169,9 @@ rbga_repo_set_iam() {
   local zSECRET_token
   zSECRET_token=$(rbau_token_capture "${RBCC_mantle_governor}") || rbau_don_die "${RBCC_mantle_governor}"
 
-  local z_resource="projects/${RBDC_DEPOT_PROJECT_ID}${RBGC_PATH_LOCATIONS}/${z_location}${RBGC_PATH_REPOSITORIES}/${z_repo_name}"
-  local z_set_url="${RBGC_API_ROOT_ARTIFACTREGISTRY}${RBGC_ARTIFACTREGISTRY_V1}/${z_resource}:setIamPolicy"
-  local z_policy_file="${BURD_TEMP_DIR}/rbga_repo_set_iam.json"
+  local -r z_resource="projects/${RBDC_DEPOT_PROJECT_ID}${RBGC_PATH_LOCATIONS}/${z_location}${RBGC_PATH_REPOSITORIES}/${z_repo_name}"
+  local -r z_set_url="${RBGC_API_ROOT_ARTIFACTREGISTRY}${RBGC_ARTIFACTREGISTRY_V1}/${z_resource}:setIamPolicy"
+  local -r z_policy_file="${ZRBGA_PREFIX}repo_set_iam.json"
 
   if test -f "${z_policy_json}"; then
     jq -n --slurpfile policy "${z_policy_json}" '{ policy: $policy[0] }' > "${z_policy_file}" \
@@ -191,10 +191,10 @@ rbga_repo_set_iam() {
 rbga_repo_add_iam_role() {
   zrbga_sentinel
 
-  local z_repo_name="${1:-}"
-  local z_location="${2:-${RBGC_GAR_LOCATION}}"
-  local z_member="${3:-}"
-  local z_role="${4:-}"
+  local -r z_repo_name="${1:-}"
+  local -r z_location="${2:-${RBGC_GAR_LOCATION}}"
+  local -r z_member="${3:-}"
+  local -r z_role="${4:-}"
 
   buc_doc_brief "Add IAM role to a member on an Artifact Registry repository"
   buc_doc_param "repo_name" "Name of the repository"
@@ -229,8 +229,8 @@ rbga_repo_add_iam_role() {
 rbga_repo_delete() {
   zrbga_sentinel
 
-  local z_repo_name="${1:-}"
-  local z_location="${2:-${RBGC_GAR_LOCATION}}"
+  local -r z_repo_name="${1:-}"
+  local -r z_location="${2:-${RBGC_GAR_LOCATION}}"
 
   buc_doc_brief "Delete an Artifact Registry repository"
   buc_doc_param "repo_name" "Name of the repository to delete"
@@ -246,21 +246,21 @@ rbga_repo_delete() {
   local zSECRET_token
   zSECRET_token=$(rbau_token_capture "${RBCC_mantle_governor}") || rbau_don_die "${RBCC_mantle_governor}"
 
-  local z_resource="projects/${RBDC_DEPOT_PROJECT_ID}${RBGC_PATH_LOCATIONS}/${z_location}${RBGC_PATH_REPOSITORIES}/${z_repo_name}"
+  local -r z_resource="projects/${RBDC_DEPOT_PROJECT_ID}${RBGC_PATH_LOCATIONS}/${z_location}${RBGC_PATH_REPOSITORIES}/${z_repo_name}"
   buc_log_args "Delete Artifact Registry repo '${z_repo_name}' in ${z_location}"
-  local z_delete_code
   rbuh_json "DELETE"                                                           \
     "${RBGC_API_ROOT_ARTIFACTREGISTRY}${RBGC_ARTIFACTREGISTRY_V1}/${z_resource}"    \
                             "${zSECRET_token}" "${ZRBGA_INFIX_DELETE_REPO}"
   local z_delete_code_status=0
+  local z_delete_code
   z_delete_code=$(rbuh_code_capture "${ZRBGA_INFIX_DELETE_REPO}") || z_delete_code_status=$?
   test "${z_delete_code_status}" -eq 0 || z_delete_code="000"
   case "${z_delete_code}" in
     200|204) buc_success "Repository ${z_repo_name} deleted" ;;
     404)     buc_info "Repository ${z_repo_name} not found (already deleted)" ;;
     *)
-      local z_err
       local z_err_status=0
+      local z_err
       z_err=$(rbuh_json_field_capture "${ZRBGA_INFIX_DELETE_REPO}" '.error.message') || z_err_status=$?
       test "${z_err_status}" -eq 0 || z_err="Unknown error"
       buc_die_now "Failed to delete repository: ${z_err}"

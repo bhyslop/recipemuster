@@ -134,9 +134,10 @@ fn rbtcgl_probe_depot_levied() -> Result<(), String> {
     let moniker = rbtcgf_read_env_value(&rbrd, RBTCGF_FIELD_RBRD_DEPOT_MONIKER).unwrap_or_default();
     if moniker.is_empty() {
         return Err(format!(
-            "{} blank in {} — depot stand-up did not run",
+            "{} blank in {} — {} stand-up did not run",
             RBTCGF_FIELD_RBRD_DEPOT_MONIKER,
-            rbrd.display(), //
+            rbrd.display(),
+            crate::rbtgeb_breviary::RBTGEB_DEPOT_BASE, //
         ));
     }
 
@@ -196,7 +197,8 @@ fn zrbtcgl_depot_stand_up_impl(ctx: &mut rbtcei_Context, dir: &Path) -> rbtcee_V
         Ok(r) => r,
         Err(e) => {
             return rbtcee_Verdict::Fail(format!(
-                "depot list (pre-{}): {}",
+                "{} list (pre-{}): {}",
+                crate::rbtgeb_breviary::RBTGEB_DEPOT_BASE,
                 crate::rbtgeb_breviary::RBTGEB_DEPOT_LEVY_BASE,
                 e, //
             ));
@@ -204,7 +206,8 @@ fn zrbtcgl_depot_stand_up_impl(ctx: &mut rbtcei_Context, dir: &Path) -> rbtcee_V
     };
     if list_pre.exit_code != 0 {
         return rbtcee_Verdict::Fail(format!(
-            "depot list (pre-{}) exit {}\n{}",
+            "{} list (pre-{}) exit {}\n{}",
+            crate::rbtgeb_breviary::RBTGEB_DEPOT_BASE,
             crate::rbtgeb_breviary::RBTGEB_DEPOT_LEVY_BASE,
             list_pre.exit_code,
             list_pre.stderr, //
@@ -232,7 +235,8 @@ fn zrbtcgl_depot_stand_up_impl(ctx: &mut rbtcei_Context, dir: &Path) -> rbtcee_V
     };
     if let Err(e) = rbtcgf_install_depot_moniker(&root, &moniker) {
         return rbtcee_Verdict::Fail(format!(
-            "install depot moniker: {}",
+            "install {} moniker: {}",
+            crate::rbtgeb_breviary::RBTGEB_DEPOT_BASE,
             e, //
         ));
     }
@@ -255,7 +259,8 @@ fn zrbtcgl_depot_stand_up_impl(ctx: &mut rbtcei_Context, dir: &Path) -> rbtcee_V
         Ok(r) => r,
         Err(e) => {
             return rbtcee_Verdict::Fail(format!(
-                "depot {}: {}",
+                "{} {}: {}",
+                crate::rbtgeb_breviary::RBTGEB_DEPOT_BASE,
                 crate::rbtgeb_breviary::RBTGEB_DEPOT_LEVY_BASE,
                 e, //
             ));
@@ -263,8 +268,9 @@ fn zrbtcgl_depot_stand_up_impl(ctx: &mut rbtcei_Context, dir: &Path) -> rbtcee_V
     };
     if levy.exit_code != RBTGEB_BUSX_CLEAN_DENTIL {
         return rbtcee_Verdict::Fail(format!(
-            "depot {} exit {} — expected the clean-tree band {} from the \
+            "{} {} exit {} — expected the clean-tree band {} from the \
              tripwire inscription refusal at the {} tail\n{}",
+            crate::rbtgeb_breviary::RBTGEB_DEPOT_BASE,
             crate::rbtgeb_breviary::RBTGEB_DEPOT_LEVY_BASE,
             levy.exit_code,
             RBTGEB_BUSX_CLEAN_DENTIL,
@@ -278,7 +284,8 @@ fn zrbtcgl_depot_stand_up_impl(ctx: &mut rbtcei_Context, dir: &Path) -> rbtcee_V
             Ok(r) => r,
             Err(e) => {
                 return rbtcee_Verdict::Fail(format!(
-                    "depot list (after {}): {}",
+                    "{} list (after {}): {}",
+                    crate::rbtgeb_breviary::RBTGEB_DEPOT_BASE,
                     crate::rbtgeb_breviary::RBTGEB_DEPOT_LEVY_BASE,
                     e, //
                 ));
@@ -286,7 +293,8 @@ fn zrbtcgl_depot_stand_up_impl(ctx: &mut rbtcei_Context, dir: &Path) -> rbtcee_V
         };
     if list_present.exit_code != 0 {
         return rbtcee_Verdict::Fail(format!(
-            "depot list (after {}) exit {}\n{}",
+            "{} list (after {}) exit {}\n{}",
+            crate::rbtgeb_breviary::RBTGEB_DEPOT_BASE,
             crate::rbtgeb_breviary::RBTGEB_DEPOT_LEVY_BASE,
             list_present.exit_code,
             list_present.stderr, //
@@ -321,7 +329,8 @@ fn zrbtcgl_depot_stand_up_impl(ctx: &mut rbtcei_Context, dir: &Path) -> rbtcee_V
 fn rbtcgl_tripwire_recover(dir: &Path) -> rbtcee_Verdict {
     let probe = rbtccp_Probe {
         name: concat!(
-            "depot ",
+            crate::rbtgeb_breviary::rbtgeb_depot_base!(),
+            " ",
             crate::rbtgeb_breviary::rbtgeb_depot_levy_past!(),
             " (RBRD_CLOUD_PREFIX + RBRD_DEPOT_MONIKER set)", //
         ),
@@ -340,7 +349,10 @@ fn zrbtcgl_tripwire_recover_impl(ctx: &mut rbtcei_Context, dir: &Path) -> rbtcee
     if let Err(e) = rbtcee_commit_regime(
         &root,
         &[rbtcee_RegimeFile::Rbrd],
-        "depot-lifecycle: commit tripwire probe line before standalone inscription",
+        concat!(
+            crate::rbtgeb_breviary::rbtgeb_depot_base!(),
+            "-lifecycle: commit tripwire probe line before standalone inscription", //
+        ),
     ) {
         return rbtcee_Verdict::Fail(format!(
             "commit tripwire probe: {}",
@@ -375,7 +387,8 @@ fn zrbtcgl_tripwire_recover_impl(ctx: &mut rbtcei_Context, dir: &Path) -> rbtcee
 fn rbtcgl_tripwire_confirm(dir: &Path) -> rbtcee_Verdict {
     let probe = rbtccp_Probe {
         name: concat!(
-            "depot ",
+            crate::rbtgeb_breviary::rbtgeb_depot_base!(),
+            " ",
             crate::rbtgeb_breviary::rbtgeb_depot_levy_past!(),
             " (RBRD_CLOUD_PREFIX + RBRD_DEPOT_MONIKER set)", //
         ),
@@ -427,7 +440,8 @@ const RBTCGL_LIVE_DISQUALIFY_RECOVERY: &str = "RBRD_DEPOT_MONIKER";
 fn rbtcgl_depot_live_disqualify(dir: &Path) -> rbtcee_Verdict {
     let probe = rbtccp_Probe {
         name: concat!(
-            "depot ",
+            crate::rbtgeb_breviary::rbtgeb_depot_base!(),
+            " ",
             crate::rbtgeb_breviary::rbtgeb_depot_levy_past!(),
             " (RBRD_CLOUD_PREFIX + RBRD_DEPOT_MONIKER set)", //
         ),
@@ -564,7 +578,10 @@ fn zrbtcgl_depot_tear_down_impl(ctx: &mut rbtcei_Context, dir: &Path) -> rbtcee_
     if let Err(e) = rbtcee_commit_regime(
         &root,
         &[rbtcee_RegimeFile::Rbrd],
-        "depot-lifecycle: strip tripwire probe line before tear-down",
+        concat!(
+            crate::rbtgeb_breviary::rbtgeb_depot_base!(),
+            "-lifecycle: strip tripwire probe line before tear-down", //
+        ),
     ) {
         return rbtcee_Verdict::Fail(format!(
             "commit tripwire probe strip: {}",
@@ -600,7 +617,8 @@ fn zrbtcgl_depot_tear_down_impl(ctx: &mut rbtcei_Context, dir: &Path) -> rbtcee_
         Ok(s) => s.trim().to_string(),
         Err(e) => {
             return rbtcee_Verdict::Fail(format!(
-                "read depot fact '{}': {}",
+                "read {} fact '{}': {}",
+                crate::rbtgeb_breviary::RBTGEB_DEPOT_BASE,
                 outcome.state_fact.display(),
                 e, //
             ));
@@ -612,8 +630,9 @@ fn zrbtcgl_depot_tear_down_impl(ctx: &mut rbtcei_Context, dir: &Path) -> rbtcee_
     }
 
     rbtcee_Verdict::Fail(format!(
-        "depot '{}' (project '{}') still present with unexpected state '{}' after {} \
+        "{} '{}' (project '{}') still present with unexpected state '{}' after {} \
          (expected absent or '{}')",
+        crate::rbtgeb_breviary::RBTGEB_DEPOT_BASE,
         outcome.moniker,
         outcome.project_id,
         depot_state,
