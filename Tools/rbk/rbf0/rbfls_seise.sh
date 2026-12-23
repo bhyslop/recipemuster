@@ -39,8 +39,8 @@ rbfls_seise() {
 
   local -r z_express="${BUZ_FOLIO:-}"
 
-  buc_doc_brief "${RBCG_DIRECTOR_SEISE_BASE_LETTRINE} the repo's substrate reliquary — resolve a reliquary Lode touchmark (express-or-chain), then rewrite RBRR_SUBSTRATE_RELIQUARY in rbrr.env for the vessel-less substrate captures (${RBCG_LODE_UNDERPIN_BASE}, ${RBCG_LODE_IMMURE_BASE})"
-  buc_doc_param "touchmark" "Reliquary Lode touchmark (e.g., r260327172456); optional — absent, falls back to the reliquary touchmark a ${RBCG_LODE_CONCLAVE_BASE} chained forward"
+  buc_doc_brief "${RBCG_DIRECTOR_SEISE_BASE_LETTRINE} the repo's substrate reliquary — resolve a reliquary ${RBCG_LODE_BASE_LETTRINE} touchmark (express-or-chain), then rewrite RBRR_SUBSTRATE_RELIQUARY in rbrr.env for the ${RBCG_VESSEL_BASE}-less substrate captures (${RBCG_LODE_UNDERPIN_BASE}, ${RBCG_LODE_IMMURE_BASE})"
+  buc_doc_param "touchmark" "Reliquary ${RBCG_LODE_BASE_LETTRINE} touchmark (e.g., r260327172456); optional — absent, falls back to the reliquary touchmark a ${RBCG_LODE_CONCLAVE_BASE} chained forward"
   buc_doc_shown || return 0
 
   # Relay-then-read (RBr_3e7): forward the chain baton before any read or failure point.
@@ -66,7 +66,7 @@ rbfls_seise() {
   local z_kind_status=0
   z_kind=$(rbldk_decode_touchmark_kind_capture "${z_touchmark}") || z_kind_status=$?
   test "${z_kind_status}" -eq 0 \
-    || buc_reject "${RBCG_CHAIN_DENTIL}" "Touchmark '${z_touchmark}' has no recognizable Lode kind prefix"
+    || buc_reject "${RBCG_CHAIN_DENTIL}" "Touchmark '${z_touchmark}' has no recognizable ${RBCG_LODE_BASE_LETTRINE} kind prefix"
   test "${z_kind}" = "${RBGC_LODE_KIND_RELIQUARY}" \
     || buc_reject "${RBCG_CHAIN_DENTIL}" "Touchmark '${z_touchmark}' is kind '${z_kind}', not a reliquary — ${RBCG_DIRECTOR_SEISE_BASE} elects the substrate-capture tool cohort, which only a reliquary ${RBCG_LODE_CONCLAVE_BASE} carries"
 

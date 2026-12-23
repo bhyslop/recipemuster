@@ -37,15 +37,15 @@ source "${BASH_SOURCE[0]%/*}/../rbc0/rbcg_breviary.sh" || buc_die_now "Failed to
 rbfdo_ordain() {
   zrbfd0_sentinel
 
-  buc_doc_brief "${RBCG_ARK_ORDAIN_BASE_LETTRINE} a hallmark from a vessel (${RBCG_ARK_CONJURE_BASE}, ${RBCG_VESSEL_MODE_ANNEX_BASE}, or ${RBCG_ARK_GRAFT_BASE} based on vessel mode)"
-  buc_doc_param "vessel" "Vessel sigil or path to vessel directory"
+  buc_doc_brief "${RBCG_ARK_ORDAIN_BASE_LETTRINE} a ${RBCG_HALLMARK_BASE} from a ${RBCG_VESSEL_BASE} (${RBCG_ARK_CONJURE_BASE}, ${RBCG_VESSEL_MODE_ANNEX_BASE}, or ${RBCG_ARK_GRAFT_BASE} based on ${RBCG_VESSEL_BASE} mode)"
+  buc_doc_param "${RBCG_VESSEL_BASE}" "${RBCG_VESSEL_BASE_LETTRINE} sigil or path to ${RBCG_VESSEL_BASE} directory"
   buc_doc_shown || return 0
 
   # Resolve vessel argument (sigil or path)
   rbfcv_resolve_vessel "${BUZ_FOLIO:-}"
   local z_vessel_dir
   z_vessel_dir=$(<"${ZRBFC0_VESSEL_RESOLVED_DIR_FILE}") || buc_die_now "Failed to read: ${ZRBFC0_VESSEL_RESOLVED_DIR_FILE}"
-  test -n "${z_vessel_dir}" || buc_die_now "Empty resolved vessel path"
+  test -n "${z_vessel_dir}" || buc_die_now "Empty resolved ${RBCG_VESSEL_BASE} path"
 
   # Peek at vessel mode without sourcing (sourcing makes vars readonly,
   # and the downstream function will source again via rbfcv_load_vessel)
@@ -66,15 +66,15 @@ rbfdo_ordain() {
     rbnve_conjure) rbfdb_build "${z_vessel_dir}" ;;
     rbnve_annex)    rbfdm_mirror "${z_vessel_dir}" ;;
     rbnve_graft)   rbfdg_graft "${z_vessel_dir}" ;;
-    *)             buc_die_now "Unknown vessel mode: ${z_mode}" ;;
+    *)             buc_die_now "Unknown ${RBCG_VESSEL_BASE} mode: ${z_mode}" ;;
   esac
 
   # Chaining: read hallmark persisted by mode dispatch
-  buc_step "Reading hallmark from mode dispatch output"
+  buc_step "Reading ${RBCG_HALLMARK_BASE} from mode dispatch output"
   local z_hallmark=""
   z_hallmark=$(<"${BURD_OUTPUT_DIR}/${RBF_FACT_HALLMARK}") \
-    || buc_die_now "Failed to read hallmark from output"
-  test -n "${z_hallmark}" || buc_die_now "Empty hallmark in output"
+    || buc_die_now "Failed to read ${RBCG_HALLMARK_BASE} from output"
+  test -n "${z_hallmark}" || buc_die_now "Empty ${RBCG_HALLMARK_BASE} in output"
 
   # Metadata pipeline: graft uses combined about+vouch; conjure/annex already have about, need standalone vouch
   case "${z_mode}" in
@@ -90,7 +90,7 @@ rbfdo_ordain() {
       rbfvv_vouch "${z_vessel_dir}" "${z_hallmark}"
       ;;
     *)
-      buc_die_now "Unknown vessel mode in chaining: ${z_mode}"
+      buc_die_now "Unknown ${RBCG_VESSEL_BASE} mode in chaining: ${z_mode}"
       ;;
   esac
 
