@@ -223,7 +223,7 @@ rbndb_inscribe() {
   zrbndb_sentinel
 
   buc_doc_brief "Inscribe RBRD tripwire image to GAR (host-side, at end of ${RBCG_DEPOT_LEVY_BASE})"
-  buc_doc_param "bearer_token" "OAuth access token with GAR write (Payor)"
+  buc_doc_param "bearer_token" "OAuth access token with GAR write (${RBCG_PAYOR_BASE_LETTRINE})"
   buc_doc_shown || return 0
 
   # Dirty-tree guard — the tripwire image ships the tracked rbrd.env bytes, and
@@ -278,9 +278,9 @@ rbndb_inscribe() {
     zrbndb_docker_logout_predicate \
       || buc_warn "Docker logout from ${ZRBNDB_REGISTRY_HOST} failed on a path already dying — the credential may still stand in docker's store — see the transcript"
     buc_warn "Tripwire image already inscribed: ${ZRBNDB_TRIPWIRE_IMAGE}"
-    buc_info "RBRD is depot-time-immutable. To refresh the tripwire, the depot"
+    buc_info "RBRD is ${RBCG_DEPOT_BASE}-time-immutable. To refresh the tripwire, the ${RBCG_DEPOT_BASE}"
     buc_info "must be ${RBCG_DEPOT_UNMAKE_PAST} and relevied:"
-    buc_info "  rbw-dU \$(rbw-dl)        # ${RBCG_DEPOT_UNMAKE_BASE} the depot"
+    buc_info "  rbw-dU \$(rbw-dl)        # ${RBCG_DEPOT_UNMAKE_BASE} the ${RBCG_DEPOT_BASE}"
     buc_info "  rbw-dL                  # relevy with new rbrd.env"
     buc_die_now "Cannot inscribe over existing tripwire (would mask drift)"
   fi
@@ -306,7 +306,7 @@ rbndb_check() {
   zrbndb_sentinel
 
   buc_doc_brief "Check local rbrd.env against inscribed tripwire image (drift detector)"
-  buc_doc_param "bearer_token" "OAuth access token with GAR read (any role: Payor, Director, Retriever)"
+  buc_doc_param "bearer_token" "OAuth access token with GAR read (any role: ${RBCG_PAYOR_BASE_LETTRINE}, ${RBCG_DIRECTOR_BASE_LETTRINE}, ${RBCG_RETRIEVER_BASE_LETTRINE})"
   buc_doc_shown || return 0
 
   local -r zSECRET_token="${1:-}"
@@ -339,13 +339,13 @@ rbndb_check() {
         || buc_warn "Docker logout from ${ZRBNDB_REGISTRY_HOST} failed on a path already dying — the credential may still stand in docker's store — see the transcript"
       buc_warn "Tripwire image absent or unreachable: ${ZRBNDB_TRIPWIRE_IMAGE}"
       buc_info "Manifest-inspect stderr: ${z_manifest_stderr}"
-      buc_info "A live depot missing its tripwire (${RBCG_DEPOT_LEVY_BASE}-tail refusal, or the"
+      buc_info "A live ${RBCG_DEPOT_BASE} missing its tripwire (${RBCG_DEPOT_LEVY_BASE}-tail refusal, or the"
       buc_info "tripwire was jettisoned) recovers standalone from a committed tree:"
-      buc_info "  rbw-rdi                 # incuse tripwire (self-authenticates as Payor)"
-      buc_info "If the depot itself must be replaced, escalate to ${RBCG_DEPOT_UNMAKE_BASE}-and-relevy:"
-      buc_info "  rbw-dU \$(rbw-dl)        # ${RBCG_DEPOT_UNMAKE_BASE} the depot"
+      buc_info "  rbw-rdi                 # incuse tripwire (self-authenticates as ${RBCG_PAYOR_BASE_LETTRINE})"
+      buc_info "If the ${RBCG_DEPOT_BASE} itself must be replaced, escalate to ${RBCG_DEPOT_UNMAKE_BASE}-and-relevy:"
+      buc_info "  rbw-dU \$(rbw-dl)        # ${RBCG_DEPOT_UNMAKE_BASE} the ${RBCG_DEPOT_BASE}"
       buc_info "  rbw-dL                  # relevy + inscribe tripwire"
-      buc_die_now "Cannot proceed without tripwire — depot regime drift cannot be detected"
+      buc_die_now "Cannot proceed without tripwire — ${RBCG_DEPOT_BASE} regime drift cannot be detected"
     }
 
   # Pull the canonical build-runner platform explicitly: the tripwire is
@@ -413,18 +413,18 @@ rbndb_check() {
   test -n "${z_local_digest}" || buc_die_now "Failed to read or empty: ${z_local_digest_temp}"
   if test "${z_inscribed_digest}" != "${z_local_digest}"; then
     buc_warn "RBRD drift detected"
-    buc_info "Local ${RBCC_rbrd_file} differs from the depot-inscribed copy (sha256 mismatch)."
+    buc_info "Local ${RBCC_rbrd_file} differs from the ${RBCG_DEPOT_BASE}-inscribed copy (sha256 mismatch)."
     buc_info "Inscribed copy: ${z_inscribed_file}"
     buc_info "Local copy:     ${RBCC_rbrd_file}"
     buc_info "Recovery options:"
-    buc_info "  (a) Restore ${RBCC_rbrd_file} to match the inscribed copy (preserves depot)."
-    buc_info "  (b) ${RBCG_DEPOT_UNMAKE_BASE_LETTRINE} and re-${RBCG_DEPOT_LEVY_BASE} the depot if rbrd.env genuinely needs to change:"
+    buc_info "  (a) Restore ${RBCC_rbrd_file} to match the inscribed copy (preserves ${RBCG_DEPOT_BASE})."
+    buc_info "  (b) ${RBCG_DEPOT_UNMAKE_BASE_LETTRINE} and re-${RBCG_DEPOT_LEVY_BASE} the ${RBCG_DEPOT_BASE} if rbrd.env genuinely needs to change:"
     buc_info "        rbw-dU \$(rbw-dl)"
     buc_info "        rbw-dL"
-    buc_die_now "Refusing to submit cloud work against drifted depot regime"
+    buc_die_now "Refusing to submit cloud work against drifted ${RBCG_DEPOT_BASE} regime"
   fi
 
-  buc_log_args "Tripwire match — depot regime aligned"
+  buc_log_args "Tripwire match — ${RBCG_DEPOT_BASE} regime aligned"
 }
 
 # eof
