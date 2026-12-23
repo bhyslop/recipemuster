@@ -47,6 +47,10 @@ readonly RBGP_refusal_expired="expired"
 readonly RBGP_refusal_tokenless="tokenless"
 readonly RBGP_refusal_fault="fault"
 
+# The surface forms of the governed words this module speaks. The sourced file
+# carries its own inclusion guard, so a sibling sourcing it costs nothing.
+source "${BASH_SOURCE[0]%/*}/../../buk/bub0/bubg_breviary.sh" || buc_die_now "Failed to source bubg_breviary.sh"
+
 ######################################################################
 # Internal Functions (zrbgp_*)
 
@@ -83,8 +87,8 @@ zrbgp_kindle() {
   # manor; durable, UBLA-enabled. Constant home is here (rbgp kindle runs after
   # the RBRP regime is enforced; rbdc_derived runs before it and is depot-facet).
   test -n "${RBRP_PAYOR_PROJECT_ID:-}" \
-    || buc_die_now "RBRP_PAYOR_PROJECT_ID not set — terrier bucket name cannot be derived"
-  readonly RBGP_TERRIER_BUCKET="${RBRP_PAYOR_PROJECT_ID}-terrier"
+    || buc_die_now "RBRP_PAYOR_PROJECT_ID not set — ${RBCG_TERRIER_BASE} bucket name cannot be derived"
+  readonly RBGP_TERRIER_BUCKET="${RBRP_PAYOR_PROJECT_ID}-${RBCG_TERRIER_BASE}"
 
   readonly ZRBGP_KINDLED=1
 }
@@ -168,7 +172,7 @@ zrbgp_refresh_capture() {
   test -n "${RBRP_OAUTH_CLIENT_ID:-}" || { buc_log_args "RBRP_OAUTH_CLIENT_ID not set in environment"; return 1; }
 
   # Presence and readability first: a failed source on bash 3.2 exits before its guard
-  test -f "${RBDC_PAYOR_RBRO_FILE}" || { buc_log_args "RBRO credentials missing (${RBDC_PAYOR_RBRO_FILE}) - run the payor install"; return 1; }
+  test -f "${RBDC_PAYOR_RBRO_FILE}" || { buc_log_args "RBRO credentials missing (${RBDC_PAYOR_RBRO_FILE}) - run the ${RBCG_PAYOR_BASE} install"; return 1; }
   test -r "${RBDC_PAYOR_RBRO_FILE}" || { buc_log_args "RBRO credentials not readable (${RBDC_PAYOR_RBRO_FILE}) - check permissions"; return 1; }
   source "${RBDC_PAYOR_RBRO_FILE}" || return 1
   local -r zSECRET_stored_client="${RBRO_zSECRET_CLIENT_SECRET:-}"
@@ -206,13 +210,13 @@ rbgp_authenticate_capture() {
   local z_status=0
 
   if test "${BURE_TWEAK_NAME:-}" = "${RBCC_tweak_credless_guard}"; then
-    buc_log_args "Credless guard: Payor OAuth token mint refused - this run carries the reveille-tier guard"
+    buc_log_args "Credless guard: ${RBCG_PAYOR_BASE_LETTRINE} OAuth token mint refused - this run carries the reveille-tier guard"
     z_refusal="${RBGP_refusal_credless}"
   fi
 
   local zSECRET_response=""
   if test -z "${z_refusal}"; then
-    buc_log_args "Establishing Payor OAuth authentication context"
+    buc_log_args "Establishing ${RBCG_PAYOR_BASE_LETTRINE} OAuth authentication context"
     zSECRET_response=$(zrbgp_refresh_capture) || z_status=$?
     test "${z_status}" -eq 0 || { buc_log_args "OAuth refresh request failed - its cause stands above"; z_refusal="${RBGP_refusal_fault}"; }
   fi
@@ -260,7 +264,7 @@ rbgp_authenticate_capture() {
     zSECRET_emit="${z_refusal}"
     z_return=1
   else
-    buc_log_args "Payor OAuth authentication successful"
+    buc_log_args "${RBCG_PAYOR_BASE_LETTRINE} OAuth authentication successful"
   fi
 
   echo "${zSECRET_emit}"
@@ -280,14 +284,14 @@ rbgp_authenticate_die() {
   zrbgp_sentinel
 
   test "${zSECRET_refusal}" != "${RBGP_refusal_credless}" \
-    || buc_reject "${RBCG_CREDLESS_DENTIL}" "Credless guard: Payor OAuth token mint refused — this run carries the reveille-tier guard (reveille cases must never reach credentials)"
+    || buc_reject "${RBCG_CREDLESS_DENTIL}" "Credless guard: ${RBCG_PAYOR_BASE_LETTRINE} OAuth token mint refused — this run carries the reveille-tier guard (reveille cases must never reach credentials)"
   test "${zSECRET_refusal}" != "${RBGP_refusal_lapsed}" \
-    || buc_die_now "Payor sign-in session lapsed under your organization's sign-in policy - re-run the Install tabtarget with the saved client-secret JSON (Google's description stands in the transcript)"
+    || buc_die_now "${RBCG_PAYOR_BASE_LETTRINE} sign-in session lapsed under your organization's sign-in policy - re-run the Install ${BUBG_TABTARGET_BASE} with the saved client-secret JSON (Google's description stands in the transcript)"
   test "${zSECRET_refusal}" != "${RBGP_refusal_expired}" \
-    || buc_die_now "OAuth credentials expired or invalid - reinstall payor credentials (Google's description stands in the transcript)"
+    || buc_die_now "OAuth credentials expired or invalid - reinstall ${RBCG_PAYOR_BASE} credentials (Google's description stands in the transcript)"
   test "${zSECRET_refusal}" != "${RBGP_refusal_tokenless}" \
     || buc_die_now "OAuth response missing access_token"
-  buc_die_now "Payor OAuth authentication failed - its cause stands in the transcript: ${BURD_TRANSCRIPT:-}"
+  buc_die_now "${RBCG_PAYOR_BASE_LETTRINE} OAuth authentication failed - its cause stands in the transcript: ${BURD_TRANSCRIPT:-}"
 }
 
 # zrbgp_depot_cloud_prefix_capture PROJECT_ID MONIKER — the cloud prefix a depot
@@ -444,7 +448,7 @@ zrbgp_depot_state_emit() {
           z_crm_state=$(rbuh_json_field_capture "${z_get_infix}" '.state') || z_crm_state_status=$?
           if test "${z_crm_state_status}" -ne 0; then
             test "${z_crm_state}" = "${RBUH_refusal_absent}" \
-              || buc_die_now "Depot listing: failed to read ${z_project_id}'s state"
+              || buc_die_now "${RBCG_DEPOT_BASE_LETTRINE} listing: failed to read ${z_project_id}'s state"
           fi
           ;;
         404)
@@ -453,7 +457,7 @@ zrbgp_depot_state_emit() {
           continue
           ;;
         *)
-          buc_die_now "Depot listing: unexpected HTTP ${z_get_code} from projects.get for ${z_project_id} — a depot's state is never guessed"
+          buc_die_now "${RBCG_DEPOT_BASE_LETTRINE} listing: unexpected HTTP ${z_get_code} from projects.get for ${z_project_id} — a ${RBCG_DEPOT_POSSESSIVE} state is never guessed"
           ;;
       esac
 
@@ -474,8 +478,8 @@ zrbgp_depot_state_emit() {
         || buc_die_now "Failed to mkdir output cloud_prefix subdir: ${z_prefix_dir}"
       mkdir -p "${BURD_TEMP_DIR}/${z_prefix_dir}" \
         || buc_die_now "Failed to mkdir temp cloud_prefix subdir: ${z_prefix_dir}"
-      buf_write_fact_multi "${z_prefix_dir}/${z_moniker}" "${RBCC_fact_ext_depot}"         "${z_state}" || buc_die_now "Failed to write depot fact for ${z_moniker}"
-      buf_write_fact_multi "${z_prefix_dir}/${z_moniker}" "${RBCC_fact_ext_depot_project}" "${z_project_id}" || buc_die_now "Failed to write depot fact for ${z_moniker}"
+      buf_write_fact_multi "${z_prefix_dir}/${z_moniker}" "${RBCC_fact_ext_depot}"         "${z_state}" || buc_die_now "Failed to write ${RBCG_DEPOT_BASE} fact for ${z_moniker}"
+      buf_write_fact_multi "${z_prefix_dir}/${z_moniker}" "${RBCC_fact_ext_depot_project}" "${z_project_id}" || buc_die_now "Failed to write ${RBCG_DEPOT_BASE} fact for ${z_moniker}"
 
       z_index=$((z_index + 1))
     done
@@ -498,7 +502,7 @@ zrbgp_depot_state_emit() {
 zrbgp_depot_list_update() {
   zrbgp_sentinel
 
-  buc_log_args "Refreshing per-moniker depot fact files"
+  buc_log_args "Refreshing per-moniker ${RBCG_DEPOT_BASE} fact files"
 
   local zSECRET_token
   zSECRET_token=$(rbgp_authenticate_capture) || rbgp_authenticate_die "${zSECRET_token}"
@@ -798,7 +802,7 @@ zrbgp_pool_probe_submit() {
     'RecipeBottle depot levy probe' \
     "pool:    ${z_pool_id}" \
     "variant: ${z_pool_variant}" \
-    "depot:   ${RBDC_DEPOT_PROJECT_ID}" \
+    "${RBCG_DEPOT_BASE}:   ${RBDC_DEPOT_PROJECT_ID}" \
     'MARKER' \
     'cat > /workspace/probe/Dockerfile <<DF' \
     'FROM scratch' \
@@ -906,10 +910,10 @@ rbgp_install() {
 
   local -r z_oauth_json_file="${BUZ_FOLIO:-}"
 
-  buc_doc_brief "Install Payor OAuth credentials from client JSON file following RBAGS specification"
+  buc_doc_brief "Install ${RBCG_PAYOR_BASE_LETTRINE} OAuth credentials from client JSON file following RBAGS specification"
   buc_doc_param "oauth_json_file" "Path to downloaded OAuth client JSON file from establish procedure"
-  buc_doc_lines "REQUIREMENT: OAuth consent-screen audience must be Internal (instaurate gates it)"
-  buc_doc_lines "            (nothing need be enabled on the Payor project by hand)"
+  buc_doc_lines "REQUIREMENT: OAuth consent-screen audience must be Internal (${RBCG_MANOR_INSTAURATE_BASE} gates it)"
+  buc_doc_lines "            (nothing need be enabled on the ${RBCG_PAYOR_BASE_LETTRINE} project by hand)"
   buc_doc_lines "REQUIREMENT: RBRP_BILLING_ACCOUNT_ID must be set in environment"
   buc_doc_lines "REQUIREMENT: RBRP_OPERATOR_EMAIL must name the Google account that authorizes"
   buc_doc_shown || return 0
@@ -943,7 +947,7 @@ rbgp_install() {
   # saved file passed where the payor's own client stands, and either would
   # otherwise be taken silently, whichever road it came by.
   test "${z_project_id}" = "${RBRP_PAYOR_PROJECT_ID}" \
-    || buc_die_now "OAuth JSON ${z_oauth_json_file} is a client of project '${z_project_id}', not of RBRP_PAYOR_PROJECT_ID '${RBRP_PAYOR_PROJECT_ID}': if the payor project's own client stands and another saved file was passed, pass that client's own file instead, downloading it again from the client's page if that page still offers it; otherwise, the client being another payor project's, create a new OAuth client inside the payor project (the establish guide's client step) and install that one"
+    || buc_die_now "OAuth JSON ${z_oauth_json_file} is a client of project '${z_project_id}', not of RBRP_PAYOR_PROJECT_ID '${RBRP_PAYOR_PROJECT_ID}': if the ${RBCG_PAYOR_BASE} project's own client stands and another saved file was passed, pass that client's own file instead, downloading it again from the client's page if that page still offers it; otherwise, the client being another ${RBCG_PAYOR_BASE} project's, create a new OAuth client inside the ${RBCG_PAYOR_BASE} project (the establish guide's client step) and install that one"
 
   buc_step 'Validate public configuration'
   buc_log_args "Validating RBRP_OAUTH_CLIENT_ID matches OAuth JSON"
@@ -994,13 +998,13 @@ rbgp_install() {
   buym_ui_yawp "${RBRP_OPERATOR_EMAIL}"; local -r z_yelp_operator_email="${z_buym_yelp}"
   buh_line "  1. ${z_yelp_choose} - Select ${z_yelp_operator_email}, the RBRP_OPERATOR_EMAIL of ${RBCC_rbrp_file}"
   buh_line "     (install refuses any other account, storing nothing)"
-  buym_ui_yawp "Sign in to Recipe Bottle Payor"; local -r z_yelp_signin="${z_buym_yelp}"
+  buym_ui_yawp "Sign in to Recipe ${RBCG_BOTTLE_BASE_LETTRINE} ${RBCG_PAYOR_BASE_LETTRINE}"; local -r z_yelp_signin="${z_buym_yelp}"
   buym_ui_yawp "Continue"; local -r z_yelp_continue="${z_buym_yelp}"
   buh_line "  2. ${z_yelp_signin} - Confirms account selection and previews the email-address scope; click ${z_yelp_continue}"
   buym_ui_yawp "Google hasn't verified this app"; local -r z_yelp_unverified="${z_buym_yelp}"
   buh_line "  3. If screen says ${z_yelp_unverified}, click ${z_yelp_continue}"
   buh_line "     Otherwise, proceed to next step"
-  buym_ui_yawp "Recipe Bottle Payor wants access"; local -r z_yelp_access="${z_buym_yelp}"
+  buym_ui_yawp "Recipe ${RBCG_BOTTLE_BASE_LETTRINE} ${RBCG_PAYOR_BASE_LETTRINE} wants access"; local -r z_yelp_access="${z_buym_yelp}"
   buh_line "  4. ${z_yelp_access} - Review the requested permissions"
   buh_line "     Check the permission checkboxes to grant access, then click ${z_yelp_continue}"
   buh_line "  5. The browser then shows 'This site can't be reached / localhost refused to connect'"
@@ -1062,7 +1066,7 @@ rbgp_install() {
   if test "${z_authorized_email}" != "${RBRP_OPERATOR_EMAIL}"; then
     buc_info "Nothing was stored, and a credential standing at ${z_rbro_file} is untouched."
     buc_info "Either run the install again and choose ${RBRP_OPERATOR_EMAIL} at the account screen,"
-    buc_info "or, if ${z_authorized_email} is the account meant to authorize the payor, set"
+    buc_info "or, if ${z_authorized_email} is the account meant to authorize the ${RBCG_PAYOR_BASE}, set"
     buc_code "RBRP_OPERATOR_EMAIL=${z_authorized_email}"
     buc_info "in ${RBCC_rbrp_file} and run the install again."
     buc_info "The consent ${z_authorized_email} gave stands at Google until its owner removes it there."
@@ -1104,9 +1108,9 @@ rbgp_install() {
   buc_step 'Verify payor project access'
   local -r z_service_url="${RBGC_API_ROOT_SERVICEUSAGE}${RBGC_SERVICEUSAGE_V1}/projects/${z_project_id}${RBGC_SERVICEUSAGE_PATH_SERVICES}/serviceusage.googleapis.com"
   rbuh_json "GET" "${z_service_url}" "${zSECRET_access_token}" "payor_verify"
-  rbuh_require_ok "Verify payor project" "payor_verify"
+  rbuh_require_ok "Verify ${RBCG_PAYOR_BASE} project" "payor_verify"
 
-  buc_success "Payor OAuth installation completed successfully"
+  buc_success "${RBCG_PAYOR_BASE_LETTRINE} OAuth installation completed successfully"
   buc_info "Credentials stored: ${z_rbro_file}"
   buc_info ""
   buc_info "Checked in ${RBCC_rbrp_file} against the client file and the authorizing account:"
@@ -1115,13 +1119,13 @@ rbgp_install() {
   buc_info "  RBRP_OPERATOR_EMAIL=${z_authorized_email}"
   buc_info "  RBRP_BILLING_ACCOUNT_ID=${RBRP_BILLING_ACCOUNT_ID}"
   buc_info ""
-  buc_info "If this install renewed a lapsed credential on a manor already standing, nothing further is owed:"
+  buc_info "If this install renewed a lapsed credential on a ${RBCG_MANOR_BASE} already standing, nothing further is owed:"
   buc_info "re-run the command that refused."
   buc_info ""
-  buc_info "If this was the first install, instaurate the manor — idempotently enables payor-project APIs, links billing, and founds the manor substrate"
-  buc_info "(set RBRD_DEPOT_MONIKER and RBRD_GCP_REGION in rbrd.env first — the depot regime is enforced and the terrier bucket's region rides RBRD_GCP_REGION):"
+  buc_info "If this was the first install, ${RBCG_MANOR_INSTAURATE_BASE} the ${RBCG_MANOR_BASE} — idempotently enables ${RBCG_PAYOR_BASE}-project APIs, links billing, and founds the ${RBCG_MANOR_BASE} substrate"
+  buc_info "(set RBRD_DEPOT_MONIKER and RBRD_GCP_REGION in rbrd.env first — the ${RBCG_DEPOT_BASE} regime is enforced and the ${RBCG_TERRIER_BASE} bucket's region rides RBRD_GCP_REGION):"
   buc_tabtarget "${RBZ_INSTAURATE_MANOR}"
-  buc_info "Then levy the depot:"
+  buc_info "Then ${RBCG_DEPOT_LEVY_BASE} the ${RBCG_DEPOT_BASE}:"
   buc_tabtarget "${RBZ_LEVY_DEPOT}"
 }
 
@@ -1140,8 +1144,8 @@ zrbgp_establish_mantle_sa() {
   test -n "${z_account_id}" || buc_die_now "zrbgp_establish_mantle_sa: account id required"
   test -n "${z_role}"       || buc_die_now "zrbgp_establish_mantle_sa: role required"
 
-  buc_step "Create ${z_role} mantle service account: ${z_account_id}"
-  local -r z_display_name="${RBGC_DEPOT_DISPLAY_PREFIX} mantle ${z_role} ${RBRD_DEPOT_MONIKER}"
+  buc_step "Create ${z_role} ${RBCG_MANTLE_BASE} service account: ${z_account_id}"
+  local -r z_display_name="${RBGC_DEPOT_DISPLAY_PREFIX} ${RBCG_MANTLE_BASE} ${z_role} ${RBRD_DEPOT_MONIKER}"
   local -r z_create_body="${BURD_TEMP_DIR}/rbgp_create_mantle_${z_role}.json"
 
   jq -n \
@@ -1152,16 +1156,16 @@ zrbgp_establish_mantle_sa() {
       serviceAccount: {
         displayName: $displayName
       }
-    }' > "${z_create_body}" || buc_die_now "Failed to build ${z_role} mantle creation body"
+    }' > "${z_create_body}" || buc_die_now "Failed to build ${z_role} ${RBCG_MANTLE_BASE} creation body"
 
   local -r z_create_url="${RBGC_API_ROOT_IAM}${RBGC_IAM_V1}/projects/${RBDC_DEPOT_PROJECT_ID}/serviceAccounts"
   rbuh_json "POST" "${z_create_url}" "${zSECRET_token}" "mantle_${z_role}_create" "${z_create_body}"
-  rbuh_require_ok "Create ${z_role} mantle service account" "mantle_${z_role}_create"
+  rbuh_require_ok "Create ${z_role} ${RBCG_MANTLE_BASE} service account" "mantle_${z_role}_create"
 
-  buc_step "Verify ${z_role} mantle service account propagation"
+  buc_step "Verify ${z_role} ${RBCG_MANTLE_BASE} service account propagation"
   local -r z_sa_email="${z_account_id}@${RBGD_SA_EMAIL_FULL}"
   local -r z_sa_url="${RBGC_API_ROOT_IAM}${RBGC_IAM_V1}/projects/${RBDC_DEPOT_PROJECT_ID}/serviceAccounts/${z_sa_email}"
-  rbuh_poll_until_ok "${z_role} mantle SA" "${z_sa_url}" "${zSECRET_token}" "mantle_${z_role}_preflight"
+  rbuh_poll_until_ok "${z_role} ${RBCG_MANTLE_BASE} SA" "${z_sa_url}" "${zSECRET_token}" "mantle_${z_role}_preflight"
 }
 
 # Enable Artifact Registry Data-Access audit logs on the depot project (spike V3):
@@ -1220,7 +1224,7 @@ zrbgp_enable_ar_audit_logs() {
 rbgp_manor_affiance() {
   zrbgp_sentinel
 
-  buc_doc_brief "Affiance the manor to its external OIDC IdP — seat this foedus's provider and attribute mapping under the manor's standing workforce pool"
+  buc_doc_brief "${RBCG_MANOR_AFFIANCE_BASE_LETTRINE} the ${RBCG_MANOR_BASE} to its external OIDC IdP — seat this ${RBCG_FOEDUS_POSSESSIVE} provider and attribute mapping under the ${RBCG_MANOR_POSSESSIVE} standing workforce pool"
   buc_doc_shown || return 0
 
   # Dirty-tree guard — affiance's provider id is the committed RBRF value, and
@@ -1267,11 +1271,11 @@ rbgp_manor_affiance() {
       z_pool_state=$(rbuh_json_field_capture "affiance_pool_get" ".state // \"${RBGC_STATE_UNSPECIFIED}\"") || z_pool_state_status=$?
       test "${z_pool_state_status}" -eq 0 || z_pool_state="${RBGC_STATE_UNSPECIFIED}"
       test "${z_pool_state}" != "${RBGC_STATE_DELETED}" \
-        || buc_die_now "Workforce pool ${z_pool_id} is soft-deleted (state DELETED) — affiance founds no pool; run the manor-setup finisher first: ${z_finisher_tt}"
-      buc_info "Manor workforce pool ${z_pool_id} standing (state ${z_pool_state})"
+        || buc_die_now "Workforce pool ${z_pool_id} is soft-deleted (state DELETED) — ${RBCG_MANOR_AFFIANCE_BASE} founds no pool; run the ${RBCG_MANOR_BASE}-setup finisher first: ${z_finisher_tt}"
+      buc_info "${RBCG_MANOR_BASE_LETTRINE} workforce pool ${z_pool_id} standing (state ${z_pool_state})"
       ;;
     404)
-      buc_die_now "Workforce pool ${z_pool_id} absent under ${z_org} — affiance founds no pool; run the manor-setup finisher first: ${z_finisher_tt}"
+      buc_die_now "Workforce pool ${z_pool_id} absent under ${z_org} — ${RBCG_MANOR_AFFIANCE_BASE} founds no pool; run the ${RBCG_MANOR_BASE}-setup finisher first: ${z_finisher_tt}"
       ;;
     *)
       rbuh_require_ok "Workforce pool get" "affiance_pool_get"
@@ -1430,17 +1434,17 @@ rbgp_manor_affiance() {
   esac
 
   buc_step 'Manor affianced'
-  buc_info "Manor affianced: provider=${z_provider_id} under pool=${z_pool_id} org=${z_org}"
+  buc_info "${RBCG_MANOR_BASE_LETTRINE} ${RBCG_MANOR_AFFIANCE_PAST}: provider=${z_provider_id} under pool=${z_pool_id} org=${z_org}"
   buym_tt_yawp "${RBZ_NOVATE_SEDERUNT}"; local -r z_novate_tt="${z_buym_yelp}"
   buym_tt_yawp "${RBZ_CHECK_AVOWAL}"; local -r z_acf_tt="${z_buym_yelp}"
-  buc_info "The trust is proven by the first sign-in through it: once RBRR_ACTIVE_FOEDUS names this foedus,"
+  buc_info "The trust is proven by the first sign-in through it: once RBRR_ACTIVE_FOEDUS names this ${RBCG_FOEDUS_BASE},"
   buc_info "${z_novate_tt} opens a ${RBCG_SEDERUNT_BASE} through it, and ${z_acf_tt} then reports that ${RBCG_SEDERUNT_BASE} live"
 }
 
 rbgp_manor_jilt() {
   zrbgp_sentinel
 
-  buc_doc_brief "Jilt one foedus — delete its provider from the manor's standing workforce pool, dissolving that trust"
+  buc_doc_brief "${RBCG_MANOR_JILT_BASE_LETTRINE} one ${RBCG_FOEDUS_BASE} — delete its provider from the ${RBCG_MANOR_POSSESSIVE} standing workforce pool, dissolving that trust"
   buc_doc_shown || return 0
 
   # Affiance's structural inverse — provider-grain: jilt deletes exactly
@@ -1462,7 +1466,7 @@ rbgp_manor_jilt() {
   # for citizens asserted through this foedus; the operator types the provider id
   # to confirm. buc_require honors BURE_CONFIRM=skip for non-interactive test runs.
   buc_step 'Safety confirmation required'
-  buc_require "Dissolve foedus provider ${z_provider_id} under pool ${z_pool_id} — ends federated access for citizens asserted through this foedus (the pool stands)" "${z_provider_id}"
+  buc_require "Dissolve ${RBCG_FOEDUS_BASE} provider ${z_provider_id} under pool ${z_pool_id} — ends federated access for ${RBCG_CITIZEN_PLURAL} asserted through this ${RBCG_FOEDUS_BASE} (the pool stands)" "${z_provider_id}"
 
   buc_step 'Authenticate as Payor'
   local zSECRET_token
@@ -1488,7 +1492,7 @@ rbgp_manor_jilt() {
       test "${z_provider_state_status}" -eq 0 || z_provider_state="UNKNOWN"
       if test "${z_provider_state}" = "${RBGC_STATE_DELETED}"; then
         buc_success "Provider ${z_provider_id} already soft-deleted (state DELETED) — already dissolved (no-op)"
-        buc_info "A fresh affiance re-seats the provider under the standing pool"
+        buc_info "A fresh ${RBCG_MANOR_AFFIANCE_BASE} re-seats the provider under the standing pool"
         return 0
       fi
       ;;
@@ -1540,20 +1544,20 @@ rbgp_manor_jilt() {
     fi
 
     test "${z_jilt_elapsed}" -lt "${RBGC_MAX_CONSISTENCY_SEC}" \
-      || buc_die_now "Jilt: provider ${z_provider_id} did not reach a dissolved state within ${RBGC_MAX_CONSISTENCY_SEC}s (last HTTP ${z_verify_code})"
+      || buc_die_now "${RBCG_MANOR_JILT_BASE_LETTRINE}: provider ${z_provider_id} did not reach a dissolved state within ${RBGC_MAX_CONSISTENCY_SEC}s (last HTTP ${z_verify_code})"
     buc_log_args "Provider still present at ${z_jilt_elapsed}s (HTTP ${z_verify_code}) — polling" || buc_die_now "Failed to write transcript line"
   done
 
   buc_step 'Foedus jilted'
-  buc_success "Foedus jilted: provider ${z_provider_id} dissolved (${z_jilt_dissolved}) under pool ${z_pool_id} of ${z_org}"
-  buc_info "The pool and every other foedus's provider stand; depot-scoped mantle bindings untouched"
-  buc_info "A fresh affiance recreates the provider under the standing pool"
+  buc_success "${RBCG_FOEDUS_BASE_LETTRINE} ${RBCG_MANOR_JILT_PAST}: provider ${z_provider_id} dissolved (${z_jilt_dissolved}) under pool ${z_pool_id} of ${z_org}"
+  buc_info "The pool and every other ${RBCG_FOEDUS_POSSESSIVE} provider stand; ${RBCG_DEPOT_BASE}-scoped ${RBCG_MANTLE_BASE} bindings untouched"
+  buc_info "A fresh ${RBCG_MANOR_AFFIANCE_BASE} recreates the provider under the standing pool"
 }
 
 rbgp_manor_raze() {
   zrbgp_sentinel
 
-  buc_doc_brief "Raze the manor — force-delete its workforce pool to start from a clean manor"
+  buc_doc_brief "${RBCG_MANOR_RAZE_BASE_LETTRINE} the ${RBCG_MANOR_BASE} — force-delete its workforce pool to start from a clean ${RBCG_MANOR_BASE}"
   buc_doc_shown || return 0
 
   # The deliberate inverse of the ensure-exists manor finisher: a dangerous,
@@ -1575,7 +1579,7 @@ rbgp_manor_raze() {
   # under the manor; the operator types the pool id to confirm. buc_require honors
   # BURE_CONFIRM=skip for non-interactive test runs.
   buc_step 'Safety confirmation required'
-  buc_require "DANGER: Force-delete workforce pool ${z_pool_id} under ${z_org} — re-enrolls EVERY citizen under the manor" "${z_pool_id}"
+  buc_require "DANGER: Force-delete workforce pool ${z_pool_id} under ${z_org} — re-enrolls EVERY ${RBCG_CITIZEN_BASE} under the ${RBCG_MANOR_BASE}" "${z_pool_id}"
 
   buc_step 'Authenticate as Payor'
   local zSECRET_token
@@ -1592,7 +1596,7 @@ rbgp_manor_raze() {
 
   case "${z_pool_code}" in
     404)
-      buc_success "Workforce pool ${z_pool_id} absent under ${z_org} — already razed (no-op)"
+      buc_success "Workforce pool ${z_pool_id} absent under ${z_org} — already ${RBCG_MANOR_RAZE_PAST} (no-op)"
       return 0
       ;;
     200)
@@ -1601,8 +1605,8 @@ rbgp_manor_raze() {
       z_pool_state=$(rbuh_json_field_capture "raze_pool_get" '.state // "UNKNOWN"') || z_pool_state_status=$?
       test "${z_pool_state_status}" -eq 0 || z_pool_state="UNKNOWN"
       if test "${z_pool_state}" = "${RBGC_STATE_DELETED}"; then
-        buc_success "Workforce pool ${z_pool_id} already soft-deleted (state DELETED) — already razed (no-op)"
-        buc_info "The razed id stays burned for the ~30-day purge window — a fresh trust takes a fresh id: set RBRW_WORKFORCE_POOL_ID to a new id, commit, then run the manor-setup finisher and re-affiance the foedera"
+        buc_success "Workforce pool ${z_pool_id} already soft-deleted (state DELETED) — already ${RBCG_MANOR_RAZE_PAST} (no-op)"
+        buc_info "The ${RBCG_MANOR_RAZE_PAST} id stays burned for the ~30-day purge window — a fresh trust takes a fresh id: set RBRW_WORKFORCE_POOL_ID to a new id, commit, then run the ${RBCG_MANOR_BASE}-setup finisher and re-${RBCG_MANOR_AFFIANCE_BASE} the ${RBCG_FOEDUS_PLURAL}"
         return 0
       fi
       ;;
@@ -1662,14 +1666,14 @@ rbgp_manor_raze() {
     fi
 
     test "${z_raze_elapsed}" -lt "${RBGC_MAX_CONSISTENCY_SEC}" \
-      || buc_die_now "Raze: pool ${z_pool_id} did not reach a dissolved state within ${RBGC_MAX_CONSISTENCY_SEC}s (last HTTP ${z_verify_code})"
+      || buc_die_now "${RBCG_MANOR_RAZE_BASE_LETTRINE}: pool ${z_pool_id} did not reach a dissolved state within ${RBGC_MAX_CONSISTENCY_SEC}s (last HTTP ${z_verify_code})"
     buc_log_args "Pool still present at ${z_raze_elapsed}s (HTTP ${z_verify_code}) — polling" || buc_die_now "Failed to write transcript line"
   done
 
   buc_step 'Manor razed'
-  buc_success "Manor razed: workforce pool ${z_pool_id} force-deleted (${z_raze_dissolved}) under ${z_org}"
-  buc_info "Provider cascaded with the pool; the razed id stays burned for the ~30-day purge window"
-  buc_info "Re-found under a fresh id: set RBRW_WORKFORCE_POOL_ID to a new id, commit, then run the manor-setup finisher and re-affiance the foedera"
+  buc_success "${RBCG_MANOR_BASE_LETTRINE} ${RBCG_MANOR_RAZE_PAST}: workforce pool ${z_pool_id} force-deleted (${z_raze_dissolved}) under ${z_org}"
+  buc_info "Provider cascaded with the pool; the ${RBCG_MANOR_RAZE_PAST} id stays burned for the ~30-day purge window"
+  buc_info "Re-found under a fresh id: set RBRW_WORKFORCE_POOL_ID to a new id, commit, then run the ${RBCG_MANOR_BASE}-setup finisher and re-${RBCG_MANOR_AFFIANCE_BASE} the ${RBCG_FOEDUS_PLURAL}"
 }
 
 # The manor-setup finisher: one idempotent, payor-credentialed verb that founds
@@ -1689,7 +1693,7 @@ rbgp_manor_raze() {
 rbgp_manor_instaurate() {
   zrbgp_sentinel
 
-  buc_doc_brief "Instaurate the manor — idempotently ensure the workforce pool and terrier bucket (post-payor-guide manor-setup finisher)"
+  buc_doc_brief "${RBCG_MANOR_INSTAURATE_BASE_LETTRINE} the ${RBCG_MANOR_BASE} — idempotently ensure the workforce pool and ${RBCG_TERRIER_BASE} bucket (post-${RBCG_PAYOR_BASE}-guide ${RBCG_MANOR_BASE}-setup finisher)"
   buc_doc_shown || return 0
 
   local -r z_org="organizations/${RBRW_ORG_ID}"
@@ -1721,7 +1725,7 @@ rbgp_manor_instaurate() {
   local z_api_i=0
   for z_api_i in "${!z_payor_api_services[@]}"; do
     rbge_api_enable "${z_payor_api_services[${z_api_i}]}" "${RBRP_PAYOR_PROJECT_ID}" "${zSECRET_token}" \
-      || buc_die_now "Failed to enable payor-project API: ${z_payor_api_services[${z_api_i}]}"
+      || buc_die_now "Failed to enable ${RBCG_PAYOR_BASE}-project API: ${z_payor_api_services[${z_api_i}]}"
   done
 
   # === Gate the consent-screen audience (Internal-only manor law) ===
@@ -1734,15 +1738,15 @@ rbgp_manor_instaurate() {
   # enablement.
   buc_step 'Gate the consent-screen audience (Internal-only)'
   local -r z_brands_url="${RBGC_API_ROOT_IAP}${RBGC_IAP_V1}/projects/${RBRP_PAYOR_PROJECT_ID}/brands"
-  rbge_api_first_read "List payor OAuth brands" "${z_brands_url}" "${zSECRET_token}" "instaurate_brands_list"
-  rbuh_require_ok "List payor OAuth brands" "instaurate_brands_list"
+  rbge_api_first_read "List ${RBCG_PAYOR_BASE} OAuth brands" "${z_brands_url}" "${zSECRET_token}" "instaurate_brands_list"
+  rbuh_require_ok "List ${RBCG_PAYOR_BASE} OAuth brands" "instaurate_brands_list"
   local z_brand_count
   local z_brand_count_status=0
   z_brand_count=$(rbuh_json_field_capture "instaurate_brands_list" '.brands // [] | length') || z_brand_count_status=$?
   test "${z_brand_count_status}" -eq 0 || z_brand_count=0
   if test "${z_brand_count}" = "0"; then
     buc_info "No OAuth brand means the consent screen was never configured — the establish guide (rbw-gPE) walks that founding"
-    buc_die_now "No OAuth brand on payor project ${RBRP_PAYOR_PROJECT_ID} — establish the manor first, then re-run"
+    buc_die_now "No OAuth brand on ${RBCG_PAYOR_BASE} project ${RBRP_PAYOR_PROJECT_ID} — establish the ${RBCG_MANOR_BASE} first, then re-run"
   fi
   local z_brand_internal
   local z_brand_internal_status=0
@@ -1751,7 +1755,7 @@ rbgp_manor_instaurate() {
   if test "${z_brand_internal}" = "true"; then
     buc_info "Consent-screen audience is Internal — conformant"
   else
-    buc_warn "Consent-screen audience is External on payor project ${RBRP_PAYOR_PROJECT_ID} — the test-user gate and 7-day token expiry stay in force"
+    buc_warn "Consent-screen audience is External on ${RBCG_PAYOR_BASE} project ${RBRP_PAYOR_PROJECT_ID} — the test-user gate and 7-day token expiry stay in force"
     buc_info "Remedy: Console > Google Auth Platform > Audience > 'Make internal', then re-run (the brands API cannot flip this)"
     buc_die_now "Consent-screen audience must be Internal"
   fi
@@ -1761,10 +1765,10 @@ rbgp_manor_instaurate() {
   # link. GET-then-PUT: a matching link is a no-op; absent links; drifted reconciles
   # to the committed record (RBRP is authoritative) with a warning — the same
   # reconcile posture as the pool's session-duration.
-  buc_step "Ensure billing linked to payor project ${RBRP_PAYOR_PROJECT_ID}"
+  buc_step "Ensure billing linked to ${RBCG_PAYOR_BASE} project ${RBRP_PAYOR_PROJECT_ID}"
   local -r z_billing_url="${RBGC_API_ROOT_CLOUDBILLING}${RBGC_CLOUDBILLING_V1}/projects/${RBRP_PAYOR_PROJECT_ID}/billingInfo"
-  rbge_api_first_read "Read payor billing info" "${z_billing_url}" "${zSECRET_token}" "instaurate_billing_read"
-  rbuh_require_ok "Read payor billing info" "instaurate_billing_read"
+  rbge_api_first_read "Read ${RBCG_PAYOR_BASE} billing info" "${z_billing_url}" "${zSECRET_token}" "instaurate_billing_read"
+  rbuh_require_ok "Read ${RBCG_PAYOR_BASE} billing info" "instaurate_billing_read"
   # An unlinked project reads back an absent/empty billingAccountName; the capture
   # helper signals empty-or-null as nonzero, so fold that to "" (not linked) here.
   local z_billing_live
@@ -1776,13 +1780,13 @@ rbgp_manor_instaurate() {
     buc_log_args "Billing already linked: ${z_billing_want}"
   else
     if test -n "${z_billing_live}"; then
-      buc_warn "Reconciling payor billing from ${z_billing_live} to ${z_billing_want} (RBRP is the committed record)"
+      buc_warn "Reconciling ${RBCG_PAYOR_BASE} billing from ${z_billing_live} to ${z_billing_want} (RBRP is the committed record)"
     fi
     local -r z_billing_body="${BURD_TEMP_DIR}/rbgp_instaurate_billing.json"
     jq -n --arg billingAccountName "${z_billing_want}" '{billingAccountName: $billingAccountName}' \
       > "${z_billing_body}" || buc_die_now "Failed to build billing link body"
     rbuh_json "PUT" "${z_billing_url}" "${zSECRET_token}" "instaurate_billing_link" "${z_billing_body}"
-    rbuh_require_ok "Link billing to payor project" "instaurate_billing_link"
+    rbuh_require_ok "Link billing to ${RBCG_PAYOR_BASE} project" "instaurate_billing_link"
   fi
 
   # Spike Finding F1: pool creation 403s until the payor holds
@@ -1790,12 +1794,12 @@ rbgp_manor_instaurate() {
   # Idempotent (etag read-modify-write) — a payor already holding it passes straight
   # through. Affiance assumes the finisher already seated this (F1 NOTE).
   buc_step 'Seat org-level workforcePoolAdmin (spike F1 — must precede pool founding)'
-  rbge_api_first_read "Read payor project" \
+  rbge_api_first_read "Read ${RBCG_PAYOR_BASE} project" \
     "${RBGC_API_ROOT_CRM}${RBGC_CRM_V3}/projects/${RBRP_PAYOR_PROJECT_ID}" \
     "${zSECRET_token}" "instaurate_crm_first_read"
   rbgi_add_project_iam_role \
     "${zSECRET_token}" \
-    "Instaurate: seat workforcePoolAdmin" \
+    "${RBCG_MANOR_INSTAURATE_BASE_LETTRINE}: seat workforcePoolAdmin" \
     "${z_org}" \
     "roles/iam.workforcePoolAdmin" \
     "user:${RBRP_OPERATOR_EMAIL}" \
@@ -1931,7 +1935,7 @@ rbgp_manor_instaurate() {
     fi
   elif test -n "${z_other_live_id}"; then
     # A live RB pool stands under a different id — refuse rather than found a second.
-    buc_warn "A live Recipe Bottle workforce pool stands under id '${z_other_live_id}', but RBRW_WORKFORCE_POOL_ID is '${z_pool_id}' (coordinate drift)"
+    buc_warn "A live Recipe ${RBCG_BOTTLE_BASE_LETTRINE} workforce pool stands under id '${z_other_live_id}', but RBRW_WORKFORCE_POOL_ID is '${z_pool_id}' (coordinate drift)"
     buc_info "The finisher refuses to found a second pool. Reconcile RBRW_WORKFORCE_POOL_ID with the standing pool's id (org+pool-id are pool-time-immutable)."
     buc_die_now "Workforce pool coordinate drift: configured id '${z_pool_id}' does not match the standing RB pool '${z_other_live_id}'"
   else
@@ -1969,14 +1973,14 @@ rbgp_manor_instaurate() {
   # === Ensure the terrier bucket (manor-grain, in the payor project) ===
   # Bucket only: the per-polity managed folder inside it is depot-grain — named by
   # a depot, granted to that depot's governor mantle — and is founded at depot levy.
-  buc_step "Ensure terrier bucket ${RBGP_TERRIER_BUCKET} in payor project ${RBRP_PAYOR_PROJECT_ID}"
-  rbge_api_first_read "Read terrier bucket" "${RBGC_API_BASE_GCS}/b/${RBGP_TERRIER_BUCKET}" \
+  buc_step "Ensure ${RBCG_TERRIER_BASE} bucket ${RBGP_TERRIER_BUCKET} in ${RBCG_PAYOR_BASE} project ${RBRP_PAYOR_PROJECT_ID}"
+  rbge_api_first_read "Read ${RBCG_TERRIER_BASE} bucket" "${RBGC_API_BASE_GCS}/b/${RBGP_TERRIER_BUCKET}" \
     "${zSECRET_token}" "instaurate_storage_first_read"
   rbgb_bucket_ensure "${zSECRET_token}" "${RBRP_PAYOR_PROJECT_ID}" "${RBGP_TERRIER_BUCKET}" "${RBRD_GCP_REGION}"
 
-  buc_step "Manor ${RBCG_MANOR_INSTAURATE_PAST}"
-  buc_success "Manor ${RBCG_MANOR_INSTAURATE_PAST}: ${z_pool_outcome}; terrier bucket ${RBGP_TERRIER_BUCKET}"
-  buc_info "A foedus is now affianceable under the standing pool (rbw-mA); raze (rbw-mR) is the inverse teardown"
+  buc_step "${RBCG_MANOR_BASE_LETTRINE} ${RBCG_MANOR_INSTAURATE_PAST}"
+  buc_success "${RBCG_MANOR_BASE_LETTRINE} ${RBCG_MANOR_INSTAURATE_PAST}: ${z_pool_outcome}; ${RBCG_TERRIER_BASE} bucket ${RBGP_TERRIER_BUCKET}"
+  buc_info "A ${RBCG_FOEDUS_BASE} is now affianceable under the standing pool (rbw-mA); ${RBCG_MANOR_RAZE_BASE} (rbw-mR) is the inverse teardown"
 }
 
 # Escheat helper — derive the distinct depot candidates the liveness probe must
@@ -2019,7 +2023,7 @@ zrbgp_escheat_depots() {
       *) : ;;
     esac
     z_seen="${z_seen}${z_cand}|"
-    printf '%s\n' "${z_cand}" || buc_die_now "Failed to emit depot candidate"
+    printf '%s\n' "${z_cand}" || buc_die_now "Failed to emit ${RBCG_DEPOT_BASE} candidate"
   done
 }
 
@@ -2043,7 +2047,7 @@ zrbgp_escheat_liveness() {
   local -r z_depots_file="${2:-}"
   local -r z_out="${3:-}"
   test -n "${zSECRET_token}"       || buc_die_now "Token required"
-  test -f "${z_depots_file}" || buc_die_now "Depots file required: ${z_depots_file}"
+  test -f "${z_depots_file}" || buc_die_now "${RBCG_DEPOT_PLURAL_LETTRINE} file required: ${z_depots_file}"
   test -n "${z_out}"         || buc_die_now "Liveness output file required"
   : > "${z_out}" || buc_die_now "Failed to open liveness output: ${z_out}"
 
@@ -2079,7 +2083,7 @@ zrbgp_escheat_liveness() {
         z_state=$(rbuh_json_field_capture "${z_infix}" '.state') || z_state_status=$?
         if test "${z_state_status}" -ne 0; then
           test "${z_state}" = "${RBUH_refusal_absent}" \
-            || buc_die_now "Depot liveness: failed to read ${z_depot}'s state — a liveness verdict is never guessed"
+            || buc_die_now "${RBCG_DEPOT_BASE_LETTRINE} liveness: failed to read ${z_depot}'s state — a liveness verdict is never guessed"
         fi
         if test "${z_state}" != "${RBGC_STATE_ACTIVE}"; then
           printf '%s\tdead\t%s\n' "${z_depot}" "${z_state}" >> "${z_out}" || buc_die_now "Failed to emit liveness line"
@@ -2107,7 +2111,7 @@ zrbgp_escheat_liveness() {
             buc_die_now "${RBCG_MANOR_ESCHEAT_BASE_LETTRINE} liveness: HTTP 403 from projects.get for ${z_depot}, reason ${z_reason} — enable the service Google's answer names (response: ${ZRBUH_PREFIX}${z_infix}${ZRBUH_POSTFIX_JSON}) and re-run — a liveness verdict is never guessed"
             ;;
           ACCESS_TOKEN_SCOPE_INSUFFICIENT)
-            buc_die_now "${RBCG_MANOR_ESCHEAT_BASE_LETTRINE} liveness: HTTP 403 from projects.get for ${z_depot}, reason ${z_reason} — the payor's token lacks the scope this read needs; reinstall the payor credential and re-run — a liveness verdict is never guessed"
+            buc_die_now "${RBCG_MANOR_ESCHEAT_BASE_LETTRINE} liveness: HTTP 403 from projects.get for ${z_depot}, reason ${z_reason} — the ${RBCG_PAYOR_POSSESSIVE} token lacks the scope this read needs; reinstall the ${RBCG_PAYOR_BASE} credential and re-run — a liveness verdict is never guessed"
             ;;
           *) : ;;
         esac
@@ -2117,7 +2121,7 @@ zrbgp_escheat_liveness() {
         printf '%s\tdead\thttp-%s\n' "${z_depot}" "${z_code}" >> "${z_out}" || buc_die_now "Failed to emit liveness line"
         ;;
       *)
-        buc_die_now "Escheat liveness: unexpected HTTP ${z_code} from projects.get for ${z_depot} — a liveness verdict is never guessed"
+        buc_die_now "${RBCG_MANOR_ESCHEAT_BASE_LETTRINE} liveness: unexpected HTTP ${z_code} from projects.get for ${z_depot} — a liveness verdict is never guessed"
         ;;
     esac
   done
@@ -2181,7 +2185,7 @@ zrbgp_escheat_plan() {
       z_found_detail="${z_lv_details[${z_j}]}"
       break
     done
-    test -n "${z_found_verdict}" || buc_die_now "No liveness verdict for depot ${z_detail} — a liveness verdict is never guessed"
+    test -n "${z_found_verdict}" || buc_die_now "No liveness verdict for ${RBCG_DEPOT_BASE} ${z_detail} — a liveness verdict is never guessed"
     case "${z_found_verdict}" in
       live)    printf 'keep\tobject\tlive\t%s\n' "${z_name}" || buc_die_now "Failed to emit plan line" ;;
       anomaly) printf 'flag\tobject\t%s\t%s\n' "${z_found_detail}" "${z_name}" || buc_die_now "Failed to emit plan line" ;;
@@ -2209,7 +2213,7 @@ zrbgp_escheat_plan() {
       z_found_detail="${z_lv_details[${z_j}]}"
       break
     done
-    test -n "${z_found_verdict}" || buc_die_now "No liveness verdict for folder depot ${z_depot}"
+    test -n "${z_found_verdict}" || buc_die_now "No liveness verdict for folder ${RBCG_DEPOT_BASE} ${z_depot}"
     case "${z_found_verdict}" in
       live)    printf 'keep\tfolder\tlive\t%s\n' "${z_folder}" || buc_die_now "Failed to emit plan line" ;;
       anomaly) printf 'flag\tfolder\t%s\t%s\n' "${z_found_detail}" "${z_folder}" || buc_die_now "Failed to emit plan line" ;;
@@ -2232,7 +2236,7 @@ zrbgp_escheat_plan() {
 rbgp_manor_escheat() {
   zrbgp_sentinel
 
-  buc_doc_brief "Escheat the terrier — sweep orphaned polity slices and dead-schema strays from the manor terrier (plan-then-confirm)"
+  buc_doc_brief "${RBCG_MANOR_ESCHEAT_BASE_LETTRINE} the ${RBCG_TERRIER_BASE} — sweep orphaned polity slices and dead-schema strays from the ${RBCG_MANOR_BASE} ${RBCG_TERRIER_BASE} (plan-then-confirm)"
   buc_doc_shown || return 0
 
   local -r z_bucket="${RBGP_TERRIER_BUCKET}"
@@ -2243,7 +2247,7 @@ rbgp_manor_escheat() {
 
   local -r z_survey_file="${ZRBGP_PREFIX}escheat_survey_plan.txt"
   rbgft_escheat_survey "${zSECRET_token}" "${z_bucket}" "${z_survey_file}" \
-    || buc_die_now "Escheat survey failed"
+    || buc_die_now "${RBCG_MANOR_ESCHEAT_BASE_LETTRINE} survey failed"
 
   buc_step 'List the polity managed folders'
   local -r z_folders_file="${ZRBGP_PREFIX}escheat_folders_plan.txt"
@@ -2251,22 +2255,22 @@ rbgp_manor_escheat() {
   local z_folders
   z_folders=$(rbgb_managed_folders_capture "${zSECRET_token}" "${z_bucket}") || z_folders_status=$?
   test "${z_folders_status}" -eq 0 \
-    || buc_reject "${RBCG_MANOR_ESCHEAT_DENTIL}" "Escheat: failed to list managed folders in ${z_bucket}"
+    || buc_reject "${RBCG_MANOR_ESCHEAT_DENTIL}" "${RBCG_MANOR_ESCHEAT_BASE_LETTRINE}: failed to list managed folders in ${z_bucket}"
   printf '%s\n' "${z_folders}" > "${z_folders_file}" || buc_die_now "Failed to write: ${z_folders_file}"
 
   local -r z_depots_file="${ZRBGP_PREFIX}escheat_depots.txt"
   zrbgp_escheat_depots "${z_survey_file}" "${z_folders_file}" > "${z_depots_file}" \
-    || buc_die_now "Failed to derive depot candidates"
+    || buc_die_now "Failed to derive ${RBCG_DEPOT_BASE} candidates"
 
   buc_step 'Probe depot liveness'
   local -r z_liveness_file="${ZRBGP_PREFIX}escheat_liveness.txt"
   zrbgp_escheat_liveness "${zSECRET_token}" "${z_depots_file}" "${z_liveness_file}" \
-    || buc_die_now "Failed to probe depot liveness"
+    || buc_die_now "Failed to probe ${RBCG_DEPOT_BASE} liveness"
 
   buc_step 'Escheat plan — every disposition'
   local -r z_plan_file="${ZRBGP_PREFIX}escheat_plan.txt"
   zrbgp_escheat_plan "${z_survey_file}" "${z_folders_file}" "${z_liveness_file}" > "${z_plan_file}" \
-    || buc_die_now "Failed to compose escheat plan"
+    || buc_die_now "Failed to compose ${RBCG_MANOR_ESCHEAT_BASE} plan"
 
   local z_plan_lines=()
   local z_line=""
@@ -2302,12 +2306,12 @@ rbgp_manor_escheat() {
   done
 
   if test "$((z_sweep_objects + z_sweep_folders))" -eq 0; then
-    buc_success "Terrier clean — nothing to escheat (${z_keep_count} kept, ${z_flag_count} flagged)"
+    buc_success "${RBCG_TERRIER_BASE_LETTRINE} clean — nothing to ${RBCG_MANOR_ESCHEAT_BASE} (${z_keep_count} kept, ${z_flag_count} flagged)"
     return 0
   fi
 
   buc_step 'Safety confirmation required'
-  buc_require "DANGER: escheat strikes ${z_sweep_objects} object(s) and ${z_sweep_folders} folder(s) from the terrier record permanently" "${z_bucket}"
+  buc_require "DANGER: ${RBCG_MANOR_ESCHEAT_BASE} strikes ${z_sweep_objects} object(s) and ${z_sweep_folders} folder(s) from the ${RBCG_TERRIER_BASE} record permanently" "${z_bucket}"
 
   buc_step 'Execute the sweep (objects, then dead polity folders)'
   for z_i in "${!z_plan_lines[@]}"; do
@@ -2315,7 +2319,7 @@ rbgp_manor_escheat() {
     test "${z_action}" = "sweep" || continue
     test "${z_kind}" = "object"  || continue
     rbgft_escheat_expunge_raw "${zSECRET_token}" "${z_bucket}" "${z_name}" \
-      || buc_die_now "Escheat: raw expunge failed for ${z_name}"
+      || buc_die_now "${RBCG_MANOR_ESCHEAT_BASE_LETTRINE}: raw ${RBCG_EXPUNGE_BASE} failed for ${z_name}"
   done
   for z_i in "${!z_plan_lines[@]}"; do
     IFS=$'\t' read -r z_action z_kind z_reason z_name <<<"${z_plan_lines[${z_i}]}" || buc_die_now "Malformed plan line"
@@ -2327,18 +2331,18 @@ rbgp_manor_escheat() {
   buc_step 'Verify the sweep (re-survey; the re-plan must hold no strike)'
   local -r z_survey_verify_file="${ZRBGP_PREFIX}escheat_survey_verify.txt"
   rbgft_escheat_survey "${zSECRET_token}" "${z_bucket}" "${z_survey_verify_file}" \
-    || buc_die_now "Escheat verify survey failed"
+    || buc_die_now "${RBCG_MANOR_ESCHEAT_BASE_LETTRINE} verify survey failed"
   local -r z_folders_verify_file="${ZRBGP_PREFIX}escheat_folders_verify.txt"
   local z_folders_verify_status=0
   local z_folders_verify
   z_folders_verify=$(rbgb_managed_folders_capture "${zSECRET_token}" "${z_bucket}") || z_folders_verify_status=$?
   test "${z_folders_verify_status}" -eq 0 \
-    || buc_reject "${RBCG_MANOR_ESCHEAT_DENTIL}" "Escheat verify: failed to re-list managed folders in ${z_bucket}"
+    || buc_reject "${RBCG_MANOR_ESCHEAT_DENTIL}" "${RBCG_MANOR_ESCHEAT_BASE_LETTRINE} verify: failed to re-list managed folders in ${z_bucket}"
   printf '%s\n' "${z_folders_verify}" > "${z_folders_verify_file}" || buc_die_now "Failed to write: ${z_folders_verify_file}"
 
   local -r z_replan_file="${ZRBGP_PREFIX}escheat_replan.txt"
   zrbgp_escheat_plan "${z_survey_verify_file}" "${z_folders_verify_file}" "${z_liveness_file}" > "${z_replan_file}" \
-    || buc_die_now "Failed to compose escheat verify plan"
+    || buc_die_now "Failed to compose ${RBCG_MANOR_ESCHEAT_BASE} verify plan"
 
   local z_replan_lines=()
   while IFS= read -r z_line || test -n "${z_line}"; do
@@ -2358,10 +2362,10 @@ rbgp_manor_escheat() {
     fi
   done
   test "${z_residual}" -eq 0 \
-    || buc_die_now "Escheat verify: ${z_residual} sweepable item(s) still standing after the sweep — see ${z_replan_file}"
+    || buc_die_now "${RBCG_MANOR_ESCHEAT_BASE_LETTRINE} verify: ${z_residual} sweepable item(s) still standing after the sweep — see ${z_replan_file}"
 
   buc_step 'Escheated'
-  buc_success "Escheat complete: struck ${z_sweep_objects} object(s) and ${z_sweep_folders} folder(s); ${z_standing} sound muniment(s) stand, every roll line naming a live depot in the current schema"
+  buc_success "${RBCG_MANOR_ESCHEAT_BASE_LETTRINE} complete: struck ${z_sweep_objects} object(s) and ${z_sweep_folders} folder(s); ${z_standing} sound muniment(s) stand, every roll line naming a live ${RBCG_DEPOT_BASE} in the current schema"
 }
 
 rbgp_depot_levy() {
@@ -2369,7 +2373,7 @@ rbgp_depot_levy() {
 
   local -r z_region="${RBRD_GCP_REGION}"
 
-  buc_doc_brief "Create new depot infrastructure following RBAGS specification"
+  buc_doc_brief "Create new ${RBCG_DEPOT_BASE} infrastructure following RBAGS specification"
   buc_doc_shown || return 0
 
   buc_step 'Authenticate as Payor'
@@ -2403,7 +2407,7 @@ rbgp_depot_levy() {
 
   local -r z_create_project_url="${RBGC_API_ROOT_CRM}${RBGC_CRM_V3}/projects"
   rbge_lro_ok \
-    "Create depot project" \
+    "Create ${RBCG_DEPOT_BASE} project" \
     "${zSECRET_token}" \
     "${z_create_project_url}" \
     "depot_project_create" \
@@ -2414,9 +2418,9 @@ rbgp_depot_levy() {
     "${RBGC_EVENTUAL_CONSISTENCY_SEC}" \
     "${RBGC_MAX_CONSISTENCY_SEC}"
 
-  buc_info "Depot project ID: ${RBDC_DEPOT_PROJECT_ID}"
+  buc_info "${RBCG_DEPOT_BASE_LETTRINE} project ID: ${RBDC_DEPOT_PROJECT_ID}"
   local -r z_depot_console_url="${RBGC_CONSOLE_URL}cloud-build/builds?project=${RBDC_DEPOT_PROJECT_ID}"
-  buc_link "Open depot Cloud Build console: " "${z_depot_console_url}" "${z_depot_console_url}"
+  buc_link "Open ${RBCG_DEPOT_BASE} Cloud Build console: " "${z_depot_console_url}" "${z_depot_console_url}"
 
   buc_step 'Link billing account'
   local -r z_billing_body="${BURD_TEMP_DIR}/rbgp_billing_link.json"
@@ -2447,9 +2451,9 @@ rbgp_depot_levy() {
   fi
   if test -n "${z_billing_quota}"; then
     buc_warn "Billing account billingAccounts/${RBRP_BILLING_ACCOUNT_ID} refused a new project link: ${z_billing_quota}"
-    buc_warn "The depot project ${RBDC_DEPOT_PROJECT_ID} was created but stands unlinked — unmake it before retrying:"
+    buc_warn "The ${RBCG_DEPOT_BASE} project ${RBDC_DEPOT_PROJECT_ID} was created but stands unlinked — ${RBCG_DEPOT_UNMAKE_BASE} it before retrying:"
     buc_tabtarget "${RBZ_UNMAKE_DEPOT}" "${RBDC_DEPOT_PROJECT_ID}"
-    buc_warn "Free a link slot by unmaking a stranded depot (unmake unlinks billing; list candidates):"
+    buc_warn "Free a link slot by ${RBCG_DEPOT_UNMAKE_PROGRESSIVE} a stranded ${RBCG_DEPOT_BASE} (${RBCG_DEPOT_UNMAKE_BASE} unlinks billing; list candidates):"
     buc_tabtarget "${RBZ_LIST_DEPOT}"
     buc_warn "Or request a billing-account quota increase: https://support.google.com/code/contact/billing_quota_increase"
     buc_die_now "Link billing account: billing-account project-link quota exhausted"
@@ -2478,7 +2482,7 @@ rbgp_depot_levy() {
 
   # The pool create is cloudbuild's first call since its enable, so a watched
   # read of the same API stands ahead of it (RBr_a5m / RBr_m50).
-  rbge_api_first_read "List depot worker pools" "${z_pool_parent}" "${zSECRET_token}" "depot_cloudbuild_first_read"
+  rbge_api_first_read "List ${RBCG_DEPOT_BASE} worker pools" "${z_pool_parent}" "${zSECRET_token}" "depot_cloudbuild_first_read"
 
   # Tether pool (no egress option, which Google states leaves public egress enabled)
   local -r z_tether_id="${RBDC_GCB_POOL_STEM}${RBGC_POOL_SUFFIX_TETHER}"
@@ -2648,13 +2652,13 @@ rbgp_depot_levy() {
   local -r z_dir_mantle_email="${RBCC_account_mantle_director}@${RBGD_SA_EMAIL_FULL}"
   local -r z_ret_mantle_email="${RBCC_account_mantle_retriever}@${RBGD_SA_EMAIL_FULL}"
 
-  zrbgp_establish_mantle_sa "${zSECRET_token}" "${RBCC_account_mantle_governor}" "governor"
+  zrbgp_establish_mantle_sa "${zSECRET_token}" "${RBCC_account_mantle_governor}" "${RBCG_GOVERNOR_BASE}"
   rbgw_grant_governor_capabilities "${zSECRET_token}" "${z_gov_mantle_email}"
 
-  zrbgp_establish_mantle_sa "${zSECRET_token}" "${RBCC_account_mantle_director}" "director"
+  zrbgp_establish_mantle_sa "${zSECRET_token}" "${RBCC_account_mantle_director}" "${RBCG_DIRECTOR_BASE}"
   rbgw_grant_director_capabilities "${zSECRET_token}" "${z_dir_mantle_email}"
 
-  zrbgp_establish_mantle_sa "${zSECRET_token}" "${RBCC_account_mantle_retriever}" "retriever"
+  zrbgp_establish_mantle_sa "${zSECRET_token}" "${RBCC_account_mantle_retriever}" "${RBCG_RETRIEVER_BASE}"
   rbgw_grant_retriever_capabilities "${zSECRET_token}" "${z_ret_mantle_email}"
 
   # === Found the polity terrier folder + grain IAM (depot-grain, ensure-only) ===
@@ -2681,21 +2685,21 @@ rbgp_depot_levy() {
   rbuh_json "GET" \
     "${RBGC_API_BASE_GCS}/b/${RBGP_TERRIER_BUCKET}/iam?optionsRequestedPolicyVersion=3" \
     "${zSECRET_token}" "levy_terrier_bucket_iam"
-  rbuh_require_ok "Read terrier bucket IAM policy" "levy_terrier_bucket_iam"
+  rbuh_require_ok "Read ${RBCG_TERRIER_BASE} bucket IAM policy" "levy_terrier_bucket_iam"
   zrbgp_recognosce_require_binding "levy_terrier_bucket_iam" \
     "${RBGC_ROLE_STORAGE_OBJECT_VIEWER}" "serviceAccount:${z_gov_mantle_email}" \
-    "terrier bucket (governor manor-wide read)"
+    "${RBCG_TERRIER_BASE} bucket (${RBCG_GOVERNOR_BASE} ${RBCG_MANOR_BASE}-wide read)"
 
   buc_step 'Verify folder-scoped write via getIamPolicy read-back'
   local z_terrier_folder_enc
-  z_terrier_folder_enc=$(rbuh_urlencode_capture "${z_terrier_folder}") || buc_die_now "Failed to encode terrier folder"
+  z_terrier_folder_enc=$(rbuh_urlencode_capture "${z_terrier_folder}") || buc_die_now "Failed to encode ${RBCG_TERRIER_BASE} folder"
   rbuh_json "GET" \
     "${RBGC_API_BASE_GCS}/b/${RBGP_TERRIER_BUCKET}/managedFolders/${z_terrier_folder_enc}/iam?optionsRequestedPolicyVersion=3" \
     "${zSECRET_token}" "levy_terrier_folder_iam"
-  rbuh_require_ok "Read terrier folder IAM policy" "levy_terrier_folder_iam"
+  rbuh_require_ok "Read ${RBCG_TERRIER_BASE} folder IAM policy" "levy_terrier_folder_iam"
   zrbgp_recognosce_require_binding "levy_terrier_folder_iam" \
     "${RBGC_ROLE_STORAGE_OBJECT_ADMIN}" "serviceAccount:${z_gov_mantle_email}" \
-    "terrier folder (governor own-polity write)"
+    "${RBCG_TERRIER_BASE} folder (${RBCG_GOVERNOR_BASE} own-polity write)"
 
   buc_step 'Settle gate — depot resource IAM frozen'
   # Every resource binding the depot will carry is now written and self-confirmed —
@@ -2717,13 +2721,13 @@ rbgp_depot_levy() {
   zrbgp_pool_probe_submit "${zSECRET_token}" "airgap" "${z_airgap_id}" "${z_mason_sa_email}" "${z_airgap_posture_check}"
 
   buc_step 'Update depot tracking'
-  zrbgp_depot_list_update || buc_die_now "Failed to update depot tracking after creation"
+  zrbgp_depot_list_update || buc_die_now "Failed to update ${RBCG_DEPOT_BASE} tracking after creation"
 
   buc_step 'Inscribe RBRD tripwire image'
   rbndb_inscribe "${zSECRET_token}"
 
   buc_success 'Depot creation successful'
-  buc_info "Next: gird the first Governor for this depot, naming the citizen's subject at your identity provider:"
+  buc_info "Next: ${RBCG_GOVERNOR_GIRD_BASE} the first ${RBCG_GOVERNOR_BASE_LETTRINE} for this ${RBCG_DEPOT_BASE}, naming the ${RBCG_CITIZEN_POSSESSIVE} subject at your identity provider:"
   buc_tabtarget "${RBZ_GIRD_POLITY}" "<subject>"
 }
 
@@ -2736,8 +2740,8 @@ rbgp_depot_unmake() {
   # from $@, so reading $1 here would always be empty.
   local -r z_project_id="${BUZ_FOLIO:-}"
 
-  buc_doc_brief "DANGER: Permanently destroy an entire depot infrastructure"
-  buc_doc_param "depot_project_id" "Full GCP project ID of the depot to destroy (matches what rbw-dl displays)"
+  buc_doc_brief "DANGER: Permanently destroy an entire ${RBCG_DEPOT_BASE} infrastructure"
+  buc_doc_param "depot_project_id" "Full GCP project ID of the ${RBCG_DEPOT_BASE} to destroy (matches what rbw-dl displays)"
   buc_doc_shown || return 0
 
   # Refusal ordering (cheapest first per BBAA9 docket):
@@ -2747,20 +2751,20 @@ rbgp_depot_unmake() {
   #   4. projects.get + state=ACTIVE + displayName discriminator
 
   if test -z "${z_project_id}"; then
-    buc_warn "rbgp_depot_unmake requires a depot project ID argument"
-    buc_info "Run the depot list to view candidate depots:"
+    buc_warn "rbgp_depot_unmake requires a ${RBCG_DEPOT_BASE} project ID argument"
+    buc_info "Run the ${RBCG_DEPOT_BASE} list to view candidate ${RBCG_DEPOT_PLURAL}:"
     buc_tabtarget "${RBZ_LIST_DEPOT}"
-    buc_die_now "Depot project ID required as first argument"
+    buc_die_now "${RBCG_DEPOT_BASE_LETTRINE} project ID required as first argument"
   fi
 
   if test "${z_project_id}" = "${RBDC_DEPOT_PROJECT_ID}"; then
-    buc_warn "Refusing to unmake the live RBRD-selected depot: ${z_project_id}"
-    buc_info "Recovery: rename RBRD_DEPOT_MONIKER in ${RBCC_rbrd_file} and retry, setting it back after if this tree must stand as committed; or run this from another tree that holds the same payor sign-in and whose settings name another depot."
-    buc_die_now "Live depot cannot be unmade — would orphan local regime state"
+    buc_warn "Refusing to ${RBCG_DEPOT_UNMAKE_BASE} the live RBRD-selected ${RBCG_DEPOT_BASE}: ${z_project_id}"
+    buc_info "Recovery: rename RBRD_DEPOT_MONIKER in ${RBCC_rbrd_file} and retry, setting it back after if this tree must stand as committed; or run this from another tree that holds the same ${RBCG_PAYOR_BASE} sign-in and whose settings name another ${RBCG_DEPOT_BASE}."
+    buc_die_now "Live ${RBCG_DEPOT_BASE} cannot be ${RBCG_DEPOT_UNMAKE_PAST} — would orphan local regime state"
   fi
 
   buc_step 'Safety confirmation required'
-  buc_require "DANGER: Permanently destroy depot ${z_project_id} and ALL resources" "${z_project_id}"
+  buc_require "DANGER: Permanently destroy ${RBCG_DEPOT_BASE} ${z_project_id} and ALL resources" "${z_project_id}"
 
   buc_step 'Authenticate as Payor'
   local zSECRET_token
@@ -2769,7 +2773,7 @@ rbgp_depot_unmake() {
   buc_step 'Validate target depot'
   local -r z_project_info_url="${RBGC_API_ROOT_CRM}${RBGC_CRM_V3}/projects/${z_project_id}"
   rbuh_json "GET" "${z_project_info_url}" "${zSECRET_token}" "depot_destroy_validate"
-  rbuh_require_ok "Validate depot project" "depot_destroy_validate"
+  rbuh_require_ok "Validate ${RBCG_DEPOT_BASE} project" "depot_destroy_validate"
 
   local z_lifecycle_state
   z_lifecycle_state=$(rbuh_json_field_capture "depot_destroy_validate" '.state // "UNKNOWN"') || buc_die_now "Failed to parse project state"
@@ -2792,10 +2796,10 @@ rbgp_depot_unmake() {
   case "${z_display_name}" in
     "${z_display_prefix}"*) ;;
     *)
-      buc_warn "Project displayName does not match depot anchor: ${z_display_name}"
-      buc_info "Run the depot list to view candidate depots:"
+      buc_warn "Project displayName does not match ${RBCG_DEPOT_BASE} anchor: ${z_display_name}"
+      buc_info "Run the ${RBCG_DEPOT_BASE} list to view candidate ${RBCG_DEPOT_PLURAL}:"
       buc_tabtarget "${RBZ_LIST_DEPOT}"
-      buc_die_now "Refusing to unmake non-depot project: ${z_project_id}"
+      buc_die_now "Refusing to ${RBCG_DEPOT_UNMAKE_BASE} non-${RBCG_DEPOT_BASE} project: ${z_project_id}"
       ;;
   esac
 
@@ -2845,11 +2849,11 @@ rbgp_depot_unmake() {
       test "${z_unmake_sa_email_status}" -eq 0 || { z_unmake_sa_index=$((z_unmake_sa_index + 1)); continue; }
       case "${z_unmake_sa_email}" in
         "${RBCC_account_unhewn_governor}"-*)
-          buc_log_args "Deleting governor SA: ${z_unmake_sa_email}" || buc_die_now "Failed to write transcript line"
+          buc_log_args "Deleting ${RBCG_GOVERNOR_BASE} SA: ${z_unmake_sa_email}" || buc_die_now "Failed to write transcript line"
           z_unmake_gov_delete_infix="depot_unmake_gov_delete_${z_governor_sa_count}"
           rbuh_json "DELETE" "${z_unmake_sa_url_base}/${z_unmake_sa_email}" "${zSECRET_token}" "${z_unmake_gov_delete_infix}" || buc_die_now "HTTP DELETE request failed (${z_unmake_gov_delete_infix})"
-          rbuh_require_ok "Delete governor SA ${z_unmake_sa_email}" "${z_unmake_gov_delete_infix}" \
-            404 "not found (already deleted)" || buc_die_now "Response check failed: Delete governor SA ${z_unmake_sa_email}"
+          rbuh_require_ok "Delete ${RBCG_GOVERNOR_BASE} SA ${z_unmake_sa_email}" "${z_unmake_gov_delete_infix}" \
+            404 "not found (already deleted)" || buc_die_now "Response check failed: Delete ${RBCG_GOVERNOR_BASE} SA ${z_unmake_sa_email}"
           z_governor_sa_count=$((z_governor_sa_count + 1))
           ;;
       esac
@@ -2862,7 +2866,7 @@ rbgp_depot_unmake() {
     test -n "${z_unmake_sa_page_token}" || break
     z_unmake_sa_page=$((z_unmake_sa_page + 1))
   done
-  buc_info "Governor SA cleanup: removed ${z_governor_sa_count} account(s)"
+  buc_info "${RBCG_GOVERNOR_BASE_LETTRINE} SA cleanup: removed ${z_governor_sa_count} account(s)"
 
   buc_step 'Check for and remove liens'
   local -r z_liens_url="${RBGC_API_ROOT_CRM}${RBGC_CRM_V1}/liens?parent=projects%2F${z_project_id}"
@@ -2993,10 +2997,10 @@ rbgp_depot_unmake() {
   fi
 
   buc_step 'Update depot tracking'
-  zrbgp_depot_list_update || buc_die_now "Failed to update depot tracking after deletion"
+  zrbgp_depot_list_update || buc_die_now "Failed to update ${RBCG_DEPOT_BASE} tracking after deletion"
 
   # Success
-  buc_success "Depot ${z_project_id} successfully marked for deletion"
+  buc_success "${RBCG_DEPOT_BASE_LETTRINE} ${z_project_id} successfully marked for deletion"
   buc_info "Project Status: DELETE_REQUESTED"
   buc_info "Billing: Unlinked (quota released immediately)"
   buc_info "Grace period: Up to 30 days before permanent removal"
@@ -3006,7 +3010,7 @@ rbgp_depot_unmake() {
 rbgp_depot_list() {
   zrbgp_sentinel
 
-  buc_doc_brief "List all depot instances and their status"
+  buc_doc_brief "List all ${RBCG_DEPOT_BASE} instances and their status"
   buc_doc_shown || return 0
 
   buc_step 'Authenticate as Payor'
@@ -3022,8 +3026,8 @@ rbgp_depot_list() {
   local z_delete_requested_count=0
 
   buc_info ""
-  buc_info "=== DEPOT SUMMARY ==="
-  printf "%-40s %s\n" "PROJECT_ID" "STATUS" || buc_die_now "Failed to print the depot summary header"
+  buc_info "=== ${RBCG_DEPOT_BASE_VERSAL} SUMMARY ==="
+  printf "%-40s %s\n" "PROJECT_ID" "STATUS" || buc_die_now "Failed to print the ${RBCG_DEPOT_BASE} summary header"
 
   # Per-iteration synthesized locals
   local z_fact_path=""
@@ -3045,11 +3049,11 @@ rbgp_depot_list() {
     z_project_fact_path="${z_dir_path}/${z_moniker}.${RBCC_fact_ext_depot_project}"
     z_state=$(<"${z_fact_path}") || buc_die_now "Failed to read: ${z_fact_path}"
     test -n "${z_state}" || buc_die_now "Empty state in fact file: ${z_fact_path}"
-    test -f "${z_project_fact_path}" || buc_die_now "Missing depot-project fact file: ${z_project_fact_path}"
+    test -f "${z_project_fact_path}" || buc_die_now "Missing ${RBCG_DEPOT_BASE}-project fact file: ${z_project_fact_path}"
     z_project_id=$(<"${z_project_fact_path}") || buc_die_now "Failed to read: ${z_project_fact_path}"
     test -n "${z_project_id}" || buc_die_now "Empty project_id in fact file: ${z_project_fact_path}"
 
-    printf "%-40s %s\n" "${z_project_id}" "${z_state}" || buc_die_now "Failed to print depot row for ${z_project_id}"
+    printf "%-40s %s\n" "${z_project_id}" "${z_state}" || buc_die_now "Failed to print ${RBCG_DEPOT_BASE} row for ${z_project_id}"
     z_total_count=$((z_total_count + 1))
     case "${z_state}" in
       "${RBGP_DEPOT_STATE_COMPLETE}")          z_complete_count=$((z_complete_count + 1)) ;;
@@ -3059,13 +3063,13 @@ rbgp_depot_list() {
   shopt -u nullglob
 
   if test "${z_total_count}" -eq 0; then
-    buc_info "No depot projects found"
+    buc_info "No ${RBCG_DEPOT_BASE} projects found"
     return 0
   fi
 
   buc_info ""
   buc_info "=== SUMMARY ==="
-  buc_info "Total depots:     ${z_total_count}"
+  buc_info "Total ${RBCG_DEPOT_PLURAL}:     ${z_total_count}"
   buc_info "Complete:         ${z_complete_count}"
   buc_info "Delete-requested: ${z_delete_requested_count}"
 }
@@ -3075,7 +3079,7 @@ rbgp_depot_list() {
 rbgp_billing_links() {
   zrbgp_sentinel
 
-  buc_doc_brief "Lists the projects linked to the GCP Billing Account of the Payor Role and counts them, linking and unlinking none."
+  buc_doc_brief "Lists the projects linked to the GCP Billing Account of the ${RBCG_PAYOR_BASE_LETTRINE} Role and counts them, linking and unlinking none."
   buc_doc_shown || return 0
 
   test -n "${RBRP_BILLING_ACCOUNT_ID:-}" \
@@ -3159,11 +3163,11 @@ rbgp_billing_links() {
 rbgp_depot_leftovers() {
   zrbgp_sentinel
 
-  buc_doc_brief "Ask which depots under this tree's own cloud prefix still stand: 0 where none does, ${BUBG_BARRED_PSEPHOS} where one does"
+  buc_doc_brief "Ask which ${RBCG_DEPOT_PLURAL} under this tree's own cloud prefix still stand: 0 where none does, ${BUBG_BARRED_PSEPHOS} where one does"
   buc_doc_shown || return 0
 
   test -n "${RBRD_CLOUD_PREFIX:-}" \
-    || buc_die_now "${RBCC_rbrd_file} names no RBRD_CLOUD_PREFIX, so the ask cannot be scoped to this tree's own depots"
+    || buc_die_now "${RBCC_rbrd_file} names no RBRD_CLOUD_PREFIX, so the ask cannot be scoped to this tree's own ${RBCG_DEPOT_PLURAL}"
 
   buc_step 'Authenticate as Payor'
   local zSECRET_token
@@ -3172,7 +3176,7 @@ rbgp_depot_leftovers() {
   buc_step 'Probe depot states and emit per-moniker fact files'
   zrbgp_depot_state_emit "${zSECRET_token}"
 
-  buc_step "Read the depots under cloud prefix ${RBRD_CLOUD_PREFIX}"
+  buc_step "Read the ${RBCG_DEPOT_PLURAL} under cloud prefix ${RBRD_CLOUD_PREFIX}"
   local z_read_status=0
   zrbgp_depot_leftovers_read "${BURD_OUTPUT_DIR}" "${RBRD_CLOUD_PREFIX}" || z_read_status=$?
   return "${z_read_status}"
@@ -3209,35 +3213,35 @@ zrbgp_depot_leftovers_read() {
     z_moniker="${z_basename%."${RBCC_fact_ext_depot}"}"
     z_project_fact_path="${z_dir}/${z_moniker}.${RBCC_fact_ext_depot_project}"
     z_state=$(<"${z_fact_path}") || buc_die_now "Failed to read: ${z_fact_path}"
-    test -f "${z_project_fact_path}" || buc_die_now "Missing depot-project fact file: ${z_project_fact_path}"
+    test -f "${z_project_fact_path}" || buc_die_now "Missing ${RBCG_DEPOT_BASE}-project fact file: ${z_project_fact_path}"
     z_project_id=$(<"${z_project_fact_path}") || buc_die_now "Failed to read: ${z_project_fact_path}"
     test -n "${z_project_id}" || buc_die_now "Empty project_id in fact file: ${z_project_fact_path}"
     case "${z_state}" in
       "${RBGP_DEPOT_STATE_COMPLETE}")
-        buc_warn "Depot stands: ${z_project_id}"
+        buc_warn "${RBCG_DEPOT_BASE_LETTRINE} stands: ${z_project_id}"
         z_standing=$((z_standing + 1))
         ;;
       "${RBGP_DEPOT_STATE_DELETE_REQUESTED}")
-        buc_info "Depot ${RBCG_DEPOT_UNMAKE_PAST}, its deletion pending in Google's retention: ${z_project_id}"
+        buc_info "${RBCG_DEPOT_BASE_LETTRINE} ${RBCG_DEPOT_UNMAKE_PAST}, its deletion pending in Google's retention: ${z_project_id}"
         ;;
       *)
-        buc_die_now "Unrecognized depot state '${z_state}' in ${z_fact_path}"
+        buc_die_now "Unrecognized ${RBCG_DEPOT_BASE} state '${z_state}' in ${z_fact_path}"
         ;;
     esac
   done
   shopt -u nullglob
 
   if test "${z_standing}" -ne 0; then
-    buc_warn "${z_standing} depot(s) stand under cloud prefix ${z_prefix}"
+    buc_warn "${z_standing} ${RBCG_DEPOT_BASE}(s) stand under cloud prefix ${z_prefix}"
     return "${BUBG_BARRED_PSEPHOS}"
   fi
-  buc_info "No depot stands under cloud prefix ${z_prefix}"
+  buc_info "No ${RBCG_DEPOT_BASE} stands under cloud prefix ${z_prefix}"
 }
 
 rbgp_depot_info() {
   zrbgp_sentinel
 
-  buc_doc_brief "Run egress posture checks against the live depot's tether and airgap worker pools"
+  buc_doc_brief "Run egress posture checks against the live ${RBCG_DEPOT_POSSESSIVE} tether and airgap worker pools"
   buc_doc_shown || return 0
 
   buc_step 'Authenticate as Payor'
@@ -3275,7 +3279,7 @@ rbgp_depot_info() {
 rbgp_incuse() {
   zrbgp_sentinel
 
-  buc_doc_brief "Incuse the RBRD tripwire standalone — recover a depot left live but un-inscribed"
+  buc_doc_brief "Incuse the RBRD tripwire standalone — recover a ${RBCG_DEPOT_BASE} left live but un-inscribed"
   buc_doc_shown || return 0
 
   buc_step 'Authenticate as Payor'
@@ -3320,7 +3324,7 @@ zrbgp_recognosce_require_binding() {
   z_hit=$(rbuh_json_field_capture "${z_infix}" "${z_hit_filter}") || z_hit_status=$?
   test "${z_hit_status}" -eq 0 || z_hit=""
   test -n "${z_hit}" \
-    || buc_die_now "recognosce: founding incomplete — ${z_member} missing ${z_role} on ${z_where}"
+    || buc_die_now "${RBCG_DEPOT_RECOGNOSCE_BASE}: founding incomplete — ${z_member} missing ${z_role} on ${z_where}"
 }
 
 # Recognosce the depot founding: a read-only inspection that confirms,
@@ -3333,7 +3337,7 @@ zrbgp_recognosce_require_binding() {
 rbgp_depot_recognosce() {
   zrbgp_sentinel
 
-  buc_doc_brief "Recognosce the depot founding — confirm the three mantle SAs, their capability-sets, and the Artifact Registry Data-Access audit config against live GCP (read-only)"
+  buc_doc_brief "${RBCG_DEPOT_RECOGNOSCE_BASE_LETTRINE} the ${RBCG_DEPOT_BASE} founding — confirm the three ${RBCG_MANTLE_BASE} SAs, their capability-sets, and the Artifact Registry Data-Access audit config against live GCP (read-only)"
   buc_doc_shown || return 0
 
   buc_step 'Authenticate as Payor'
@@ -3346,32 +3350,32 @@ rbgp_depot_recognosce() {
 
   buc_step 'Confirm the three mantle service accounts exist'
   rbuh_json "GET" "${RBGD_API_BASE_IAM_PROJECT}/serviceAccounts/${z_gov_email}" "${zSECRET_token}" "recognosce_mantle_governor"
-  rbuh_require_ok "recognosce: governor mantle SA (${z_gov_email})" "recognosce_mantle_governor"
+  rbuh_require_ok "${RBCG_DEPOT_RECOGNOSCE_BASE}: ${RBCG_GOVERNOR_BASE} ${RBCG_MANTLE_BASE} SA (${z_gov_email})" "recognosce_mantle_governor"
   rbuh_json "GET" "${RBGD_API_BASE_IAM_PROJECT}/serviceAccounts/${z_dir_email}" "${zSECRET_token}" "recognosce_mantle_director"
-  rbuh_require_ok "recognosce: director mantle SA (${z_dir_email})" "recognosce_mantle_director"
+  rbuh_require_ok "${RBCG_DEPOT_RECOGNOSCE_BASE}: ${RBCG_DIRECTOR_BASE} ${RBCG_MANTLE_BASE} SA (${z_dir_email})" "recognosce_mantle_director"
   rbuh_json "GET" "${RBGD_API_BASE_IAM_PROJECT}/serviceAccounts/${z_ret_email}" "${zSECRET_token}" "recognosce_mantle_retriever"
-  rbuh_require_ok "recognosce: retriever mantle SA (${z_ret_email})" "recognosce_mantle_retriever"
+  rbuh_require_ok "${RBCG_DEPOT_RECOGNOSCE_BASE}: ${RBCG_RETRIEVER_BASE} ${RBCG_MANTLE_BASE} SA (${z_ret_email})" "recognosce_mantle_retriever"
 
   buc_step 'Read project IAM policy (v3) and require project-scoped capability-set bindings'
   local -r z_v3body="${BURD_TEMP_DIR}/rbgp_recognosce_v3body.json"
   printf '%s\n' '{"options":{"requestedPolicyVersion":3}}' > "${z_v3body}" \
-    || buc_die_now "Failed to write recognosce getIamPolicy body"
+    || buc_die_now "Failed to write ${RBCG_DEPOT_RECOGNOSCE_BASE} getIamPolicy body"
 
   rbuh_json "POST" "${RBGD_API_CRM_GET_IAM_POLICY}" "${zSECRET_token}" "recognosce_project" "${z_v3body}"
-  rbuh_require_ok "recognosce: read project IAM policy" "recognosce_project"
+  rbuh_require_ok "${RBCG_DEPOT_RECOGNOSCE_BASE}: read project IAM policy" "recognosce_project"
 
   zrbgp_recognosce_require_binding "recognosce_project" "roles/owner" \
-    "serviceAccount:${z_gov_email}" "project (governor capability-set)"
+    "serviceAccount:${z_gov_email}" "project (${RBCG_GOVERNOR_BASE} capability-set)"
   zrbgp_recognosce_require_binding "recognosce_project" "${RBGC_ROLE_ARTIFACTREGISTRY_READER}" \
-    "serviceAccount:${z_ret_email}" "project (retriever capability-set)"
+    "serviceAccount:${z_ret_email}" "project (${RBCG_RETRIEVER_BASE} capability-set)"
   zrbgp_recognosce_require_binding "recognosce_project" "${RBGC_ROLE_CONTAINERANALYSIS_OCCURRENCES_VIEWER}" \
-    "serviceAccount:${z_ret_email}" "project (retriever capability-set)"
+    "serviceAccount:${z_ret_email}" "project (${RBCG_RETRIEVER_BASE} capability-set)"
   zrbgp_recognosce_require_binding "recognosce_project" "${RBGC_ROLE_CLOUDBUILD_BUILDS_EDITOR}" \
-    "serviceAccount:${z_dir_email}" "project (director capability-set)"
+    "serviceAccount:${z_dir_email}" "project (${RBCG_DIRECTOR_BASE} capability-set)"
   zrbgp_recognosce_require_binding "recognosce_project" "roles/viewer" \
-    "serviceAccount:${z_dir_email}" "project (director capability-set)"
+    "serviceAccount:${z_dir_email}" "project (${RBCG_DIRECTOR_BASE} capability-set)"
   zrbgp_recognosce_require_binding "recognosce_project" "roles/cloudbuild.workerPoolUser" \
-    "serviceAccount:${z_dir_email}" "project (director capability-set)"
+    "serviceAccount:${z_dir_email}" "project (${RBCG_DIRECTOR_BASE} capability-set)"
 
   buc_step 'Require Artifact Registry Data-Access audit config'
   local z_audit_admin=""
@@ -3381,37 +3385,37 @@ rbgp_depot_recognosce() {
   z_audit_admin=$(rbuh_json_field_capture "recognosce_project" "${z_audit_admin_filter}") || z_audit_admin_status=$?
   test "${z_audit_admin_status}" -eq 0 || z_audit_admin=""
   test -n "${z_audit_admin}" \
-    || buc_die_now "recognosce: founding incomplete — artifactregistry.googleapis.com audit config missing ADMIN_READ"
+    || buc_die_now "${RBCG_DEPOT_RECOGNOSCE_BASE}: founding incomplete — artifactregistry.googleapis.com audit config missing ADMIN_READ"
   local z_audit_data_filter='.auditConfigs[]? | select(.service=="artifactregistry.googleapis.com") | .auditLogConfigs[]? | select(.logType=="DATA_READ") | .logType'
   local z_audit_data_status=0
   z_audit_data=$(rbuh_json_field_capture "recognosce_project" "${z_audit_data_filter}") || z_audit_data_status=$?
   test "${z_audit_data_status}" -eq 0 || z_audit_data=""
   test -n "${z_audit_data}" \
-    || buc_die_now "recognosce: founding incomplete — artifactregistry.googleapis.com audit config missing DATA_READ"
+    || buc_die_now "${RBCG_DEPOT_RECOGNOSCE_BASE}: founding incomplete — artifactregistry.googleapis.com audit config missing DATA_READ"
 
   buc_step 'Read GAR repository IAM policy and require director repoAdmin'
   local -r z_repo_resource="projects/${RBDC_DEPOT_PROJECT_ID}/locations/${RBRD_GCP_REGION}/repositories/${RBDC_GAR_REPOSITORY}"
   local -r z_repo_url="${RBGC_API_ROOT_ARTIFACTREGISTRY}${RBGC_ARTIFACTREGISTRY_V1}/${z_repo_resource}:getIamPolicy?options.requestedPolicyVersion=3"
   rbuh_json "GET" "${z_repo_url}" "${zSECRET_token}" "recognosce_repo"
-  rbuh_require_ok "recognosce: read GAR repository IAM policy" "recognosce_repo"
+  rbuh_require_ok "${RBCG_DEPOT_RECOGNOSCE_BASE}: read GAR repository IAM policy" "recognosce_repo"
   zrbgp_recognosce_require_binding "recognosce_repo" "roles/artifactregistry.repoAdmin" \
-    "serviceAccount:${z_dir_email}" "GAR repository (director capability-set)"
+    "serviceAccount:${z_dir_email}" "GAR repository (${RBCG_DIRECTOR_BASE} capability-set)"
 
   buc_step 'Read Mason SA IAM policy and require director actAs on Mason'
   rbuh_json "POST" "${RBGD_API_BASE_IAM_PROJECT}/serviceAccounts/${RBGD_MASON_EMAIL}:getIamPolicy" \
     "${zSECRET_token}" "recognosce_mason_policy" "${z_v3body}"
-  rbuh_require_ok "recognosce: read Mason SA IAM policy" "recognosce_mason_policy"
+  rbuh_require_ok "${RBCG_DEPOT_RECOGNOSCE_BASE}: read Mason SA IAM policy" "recognosce_mason_policy"
   zrbgp_recognosce_require_binding "recognosce_mason_policy" "roles/iam.serviceAccountUser" \
-    "serviceAccount:${z_dir_email}" "Mason SA (director actAs)"
+    "serviceAccount:${z_dir_email}" "Mason SA (${RBCG_DIRECTOR_BASE} actAs)"
 
   buc_step 'Read director SA IAM policy and require director self-actAs'
   rbuh_json "POST" "${RBGD_API_BASE_IAM_PROJECT}/serviceAccounts/${z_dir_email}:getIamPolicy" \
     "${zSECRET_token}" "recognosce_director_policy" "${z_v3body}"
-  rbuh_require_ok "recognosce: read director SA IAM policy" "recognosce_director_policy"
+  rbuh_require_ok "${RBCG_DEPOT_RECOGNOSCE_BASE}: read ${RBCG_DIRECTOR_BASE} SA IAM policy" "recognosce_director_policy"
   zrbgp_recognosce_require_binding "recognosce_director_policy" "roles/iam.serviceAccountUser" \
-    "serviceAccount:${z_dir_email}" "director SA (self-actAs)"
+    "serviceAccount:${z_dir_email}" "${RBCG_DIRECTOR_BASE} SA (self-actAs)"
 
-  buc_success "Depot founding recognosced whole: three mantles, capability-sets, and AR Data-Access audit config confirmed against live GCP"
+  buc_success "${RBCG_DEPOT_BASE_LETTRINE} founding ${RBCG_DEPOT_RECOGNOSCE_PAST} whole: three ${RBCG_MANTLE_PLURAL}, capability-sets, and AR Data-Access audit config confirmed against live GCP"
 }
 
 # Polity admission verbs (rbgp_brevet / rbgp_unseat / rbgp_attaint /
@@ -3460,18 +3464,18 @@ zrbgp_brevet_core() {
   local -r z_subject="${3:-}"
 
   test -n "${zSECRET_token}"   || buc_die_now "Token required"
-  test -n "${z_mantle}"  || buc_die_now "Mantle required"
+  test -n "${z_mantle}"  || buc_die_now "${RBCG_MANTLE_BASE_LETTRINE} required"
   test -n "${z_subject}" || buc_die_now "Subject required"
 
   local -r z_bucket="${RBGP_TERRIER_BUCKET}"
   local -r z_depot="${RBDC_DEPOT_PROJECT_ID}"
   local z_mantle_email
   z_mantle_email=$(zrbgp_mantle_sa_email_capture "${z_mantle}") \
-    || buc_die_now "Unknown mantle '${z_mantle}' (expected governor | director | retriever)"
+    || buc_die_now "Unknown ${RBCG_MANTLE_BASE} '${z_mantle}' (expected ${RBCG_GOVERNOR_BASE} | ${RBCG_DIRECTOR_BASE} | ${RBCG_RETRIEVER_BASE})"
   local z_principal
   z_principal=$(zrbgp_principal_member_capture "${z_subject}") || buc_die_now "Failed to compose principal member"
 
-  buc_step "Brevet ${z_subject} onto the ${z_mantle} mantle"
+  buc_step "${RBCG_CITIZEN_BREVET_BASE_LETTRINE} ${z_subject} onto the ${z_mantle} ${RBCG_MANTLE_BASE}"
 
   buc_log_args 'Intent-first: write the muniment before any binding'
   rbgft_engross "${zSECRET_token}" "${z_bucket}" "${z_depot}" "${z_mantle}" "${z_subject}"
@@ -3481,7 +3485,7 @@ zrbgp_brevet_core() {
     "${RBGC_ROLE_IAM_SERVICE_ACCOUNT_TOKEN_CREATOR}"
 
   buc_log_args 'Ensure serviceUsageConsumer on the depot project (Leg-3 quota project)'
-  rbgi_add_project_iam_role "${zSECRET_token}" "Brevet serviceUsageConsumer for ${z_subject}" \
+  rbgi_add_project_iam_role "${zSECRET_token}" "${RBCG_CITIZEN_BREVET_BASE_LETTRINE} serviceUsageConsumer for ${z_subject}" \
     "projects/${z_depot}" "${RBGC_ROLE_SERVICEUSAGE_SERVICE_USAGE_CONSUMER}" \
     "${z_principal}" "polity_brevet_suc"
 }
@@ -3497,18 +3501,18 @@ zrbgp_unseat_core() {
   local -r z_subject="${3:-}"
 
   test -n "${zSECRET_token}"   || buc_die_now "Token required"
-  test -n "${z_mantle}"  || buc_die_now "Mantle required"
+  test -n "${z_mantle}"  || buc_die_now "${RBCG_MANTLE_BASE_LETTRINE} required"
   test -n "${z_subject}" || buc_die_now "Subject required"
 
   local -r z_bucket="${RBGP_TERRIER_BUCKET}"
   local -r z_depot="${RBDC_DEPOT_PROJECT_ID}"
   local z_mantle_email
   z_mantle_email=$(zrbgp_mantle_sa_email_capture "${z_mantle}") \
-    || buc_die_now "Unknown mantle '${z_mantle}' (expected governor | director | retriever)"
+    || buc_die_now "Unknown ${RBCG_MANTLE_BASE} '${z_mantle}' (expected ${RBCG_GOVERNOR_BASE} | ${RBCG_DIRECTOR_BASE} | ${RBCG_RETRIEVER_BASE})"
   local z_principal
   z_principal=$(zrbgp_principal_member_capture "${z_subject}") || buc_die_now "Failed to compose principal member"
 
-  buc_step "Unseat ${z_subject} from the ${z_mantle} mantle"
+  buc_step "${RBCG_CITIZEN_UNSEAT_BASE_LETTRINE} ${z_subject} from the ${z_mantle} ${RBCG_MANTLE_BASE}"
 
   buc_log_args 'Intent-first: withdraw the muniment before removing the binding'
   rbgft_expunge "${zSECRET_token}" "${z_bucket}" "${z_depot}" "${z_mantle}" "${z_subject}"
@@ -3534,16 +3538,16 @@ zrbgp_attaint_core() {
   local z_principal
   z_principal=$(zrbgp_principal_member_capture "${z_subject}") || buc_die_now "Failed to compose principal member"
 
-  buc_step "Attaint ${z_subject} — whole-person expulsion from ${z_depot}"
+  buc_step "${RBCG_CITIZEN_ATTAINT_BASE_LETTRINE} ${z_subject} — whole-person expulsion from ${z_depot}"
 
   buc_log_args 'Unseat every mantle (idempotent — an unheld mantle is a no-op)'
   local z_mantle=""
   for z_mantle in governor director retriever; do
-    zrbgp_unseat_core "${zSECRET_token}" "${z_mantle}" "${z_subject}" || buc_die_now "Mantle ${z_mantle} removal failed for ${z_subject}"
+    zrbgp_unseat_core "${zSECRET_token}" "${z_mantle}" "${z_subject}" || buc_die_now "${RBCG_MANTLE_BASE_LETTRINE} ${z_mantle} removal failed for ${z_subject}"
   done
 
   buc_log_args 'Sweep the depot-scoped serviceUsageConsumer — attaint alone does this'
-  rbgi_revoke_project_member "${zSECRET_token}" "Attaint sweep serviceUsageConsumer for ${z_subject}" \
+  rbgi_revoke_project_member "${zSECRET_token}" "${RBCG_CITIZEN_ATTAINT_BASE_LETTRINE} sweep serviceUsageConsumer for ${z_subject}" \
     "projects/${z_depot}" "${RBGC_ROLE_SERVICEUSAGE_SERVICE_USAGE_CONSUMER}" \
     "${z_principal}" "polity_attaint_suc"
 
@@ -3558,8 +3562,8 @@ rbgp_gird() {
 
   local -r z_subject="${BUZ_FOLIO:-}"
 
-  buc_doc_brief "Gird the first governor — the payor seats a citizen as this depot's founding governor (payor-wielded founding admission)"
-  buc_doc_param "subject" "The citizen's federated workforce subject (the IdP-asserted identity) to seat as the first governor"
+  buc_doc_brief "${RBCG_GOVERNOR_GIRD_BASE_LETTRINE} the first ${RBCG_GOVERNOR_BASE} — the ${RBCG_PAYOR_BASE} seats a ${RBCG_CITIZEN_BASE} as this ${RBCG_DEPOT_POSSESSIVE} founding ${RBCG_GOVERNOR_BASE} (${RBCG_PAYOR_BASE}-wielded founding admission)"
+  buc_doc_param "subject" "The ${RBCG_CITIZEN_POSSESSIVE} federated workforce subject (the IdP-asserted identity) to seat as the first ${RBCG_GOVERNOR_BASE}"
   buc_doc_shown || return 0
 
   test -n "${z_subject}" || buc_die_now "Subject required as the first argument"
@@ -3568,9 +3572,9 @@ rbgp_gird() {
   local zSECRET_token
   zSECRET_token=$(rbgp_authenticate_capture) || rbgp_authenticate_die "${zSECRET_token}"
 
-  zrbgp_brevet_core "${zSECRET_token}" "governor" "${z_subject}"
+  zrbgp_brevet_core "${zSECRET_token}" "${RBCG_GOVERNOR_BASE}" "${z_subject}"
 
-  buc_success "Girded ${z_subject} onto the governor mantle in ${RBDC_DEPOT_PROJECT_ID}"
+  buc_success "${RBCG_GOVERNOR_GIRD_PAST_LETTRINE} ${z_subject} onto the ${RBCG_GOVERNOR_BASE} ${RBCG_MANTLE_BASE} in ${RBDC_DEPOT_PROJECT_ID}"
 }
 
 # rbgp_brevet <subject> <mantle> — admit an avowed citizen onto a mantle in this
@@ -3581,13 +3585,13 @@ rbgp_brevet() {
   local -r z_subject="${BUZ_FOLIO:-}"
   local -r z_mantle="${1:-}"
 
-  buc_doc_brief "Brevet a citizen onto a mantle in this depot (governor-wielded admission)"
-  buc_doc_param "subject" "The citizen's federated workforce subject (the IdP-asserted identity)"
-  buc_doc_param "mantle"  "Which mantle to admit onto: governor | director | retriever"
+  buc_doc_brief "${RBCG_CITIZEN_BREVET_BASE_LETTRINE} a ${RBCG_CITIZEN_BASE} onto a ${RBCG_MANTLE_BASE} in this ${RBCG_DEPOT_BASE} (${RBCG_GOVERNOR_BASE}-wielded admission)"
+  buc_doc_param "subject" "The ${RBCG_CITIZEN_POSSESSIVE} federated workforce subject (the IdP-asserted identity)"
+  buc_doc_param "${RBCG_MANTLE_BASE}"  "Which ${RBCG_MANTLE_BASE} to admit onto: ${RBCG_GOVERNOR_BASE} | ${RBCG_DIRECTOR_BASE} | ${RBCG_RETRIEVER_BASE}"
   buc_doc_shown || return 0
 
   test -n "${z_subject}" || buc_die_now "Subject required as the first argument"
-  test -n "${z_mantle}"  || buc_die_now "Mantle required as the second argument (governor | director | retriever)"
+  test -n "${z_mantle}"  || buc_die_now "${RBCG_MANTLE_BASE_LETTRINE} required as the second argument (${RBCG_GOVERNOR_BASE} | ${RBCG_DIRECTOR_BASE} | ${RBCG_RETRIEVER_BASE})"
 
   # Don the governor mantle — avow runs outside the capture, so a missing or
   # short sederunt rejects this command in its own band naming novate; only the
@@ -3599,7 +3603,7 @@ rbgp_brevet() {
 
   zrbgp_brevet_core "${zSECRET_token}" "${z_mantle}" "${z_subject}"
 
-  buc_success "Breveted ${z_subject} onto the ${z_mantle} mantle in ${RBDC_DEPOT_PROJECT_ID}"
+  buc_success "Breveted ${z_subject} onto the ${z_mantle} ${RBCG_MANTLE_BASE} in ${RBDC_DEPOT_PROJECT_ID}"
 }
 
 # rbgp_unseat <subject> <mantle> — remove a citizen from one mantle (suspension —
@@ -3610,13 +3614,13 @@ rbgp_unseat() {
   local -r z_subject="${BUZ_FOLIO:-}"
   local -r z_mantle="${1:-}"
 
-  buc_doc_brief "Unseat a citizen from one mantle in this depot (suspension, not erasure)"
-  buc_doc_param "subject" "The citizen's federated workforce subject"
-  buc_doc_param "mantle"  "Which mantle to remove: governor | director | retriever"
+  buc_doc_brief "${RBCG_CITIZEN_UNSEAT_BASE_LETTRINE} a ${RBCG_CITIZEN_BASE} from one ${RBCG_MANTLE_BASE} in this ${RBCG_DEPOT_BASE} (suspension, not erasure)"
+  buc_doc_param "subject" "The ${RBCG_CITIZEN_POSSESSIVE} federated workforce subject"
+  buc_doc_param "${RBCG_MANTLE_BASE}"  "Which ${RBCG_MANTLE_BASE} to remove: ${RBCG_GOVERNOR_BASE} | ${RBCG_DIRECTOR_BASE} | ${RBCG_RETRIEVER_BASE}"
   buc_doc_shown || return 0
 
   test -n "${z_subject}" || buc_die_now "Subject required as the first argument"
-  test -n "${z_mantle}"  || buc_die_now "Mantle required as the second argument (governor | director | retriever)"
+  test -n "${z_mantle}"  || buc_die_now "${RBCG_MANTLE_BASE_LETTRINE} required as the second argument (${RBCG_GOVERNOR_BASE} | ${RBCG_DIRECTOR_BASE} | ${RBCG_RETRIEVER_BASE})"
 
   rbau_avow
   local zSECRET_token
@@ -3625,7 +3629,7 @@ rbgp_unseat() {
 
   zrbgp_unseat_core "${zSECRET_token}" "${z_mantle}" "${z_subject}"
 
-  buc_success "Unseated ${z_subject} from the ${z_mantle} mantle — still standing in ${RBDC_DEPOT_PROJECT_ID} (suspended, not erased)"
+  buc_success "${RBCG_CITIZEN_UNSEAT_PAST_LETTRINE} ${z_subject} from the ${z_mantle} ${RBCG_MANTLE_BASE} — still standing in ${RBDC_DEPOT_PROJECT_ID} (suspended, not erased)"
 }
 
 # rbgp_attaint <subject> — expel a citizen wholly from this depot (every mantle,
@@ -3635,8 +3639,8 @@ rbgp_attaint() {
 
   local -r z_subject="${BUZ_FOLIO:-}"
 
-  buc_doc_brief "Attaint a citizen — whole-person expulsion from this depot"
-  buc_doc_param "subject" "The citizen's federated workforce subject"
+  buc_doc_brief "${RBCG_CITIZEN_ATTAINT_BASE_LETTRINE} a ${RBCG_CITIZEN_BASE} — whole-person expulsion from this ${RBCG_DEPOT_BASE}"
+  buc_doc_param "subject" "The ${RBCG_CITIZEN_POSSESSIVE} federated workforce subject"
   buc_doc_shown || return 0
 
   test -n "${z_subject}" || buc_die_now "Subject required as the first argument"
@@ -3648,7 +3652,7 @@ rbgp_attaint() {
 
   zrbgp_attaint_core "${zSECRET_token}" "${z_subject}"
 
-  buc_success "Attainted ${z_subject} from ${RBDC_DEPOT_PROJECT_ID}"
+  buc_success "${RBCG_CITIZEN_ATTAINT_PAST_LETTRINE} ${z_subject} from ${RBDC_DEPOT_PROJECT_ID}"
 }
 
 # rbgp_rehearse — recount the manor-wide muniment roll (pure read, mutates
@@ -3656,7 +3660,7 @@ rbgp_attaint() {
 rbgp_rehearse() {
   zrbgp_sentinel
 
-  buc_doc_brief "Rehearse the manor terrier — recount every muniment (who holds what), read-only"
+  buc_doc_brief "${RBCG_TERRIER_REHEARSE_BASE_LETTRINE} the ${RBCG_MANOR_BASE} ${RBCG_TERRIER_BASE} — recount every muniment (who holds what), read-only"
   buc_doc_shown || return 0
 
   rbau_avow
@@ -3671,7 +3675,7 @@ rbgp_rehearse() {
   z_muniments=$(<"${z_muniments_file}") || buc_die_now "Failed to read: ${z_muniments_file}"
 
   if test -z "${z_muniments}"; then
-    buc_info "No muniments — the manor terrier holds no standing citizens"
+    buc_info "No muniments — the ${RBCG_MANOR_BASE} ${RBCG_TERRIER_BASE} holds no standing ${RBCG_CITIZEN_PLURAL}"
   else
     printf '%s\n' "${z_muniments}" || buc_die_now "Failed to print the muniment roll"
   fi
@@ -3691,7 +3695,7 @@ rbgp_rehearse() {
 rbgp_attribution_trail() {
   zrbgp_sentinel
 
-  buc_doc_brief "Print the depot's AR Data-Access attribution trail — recent audit entries naming the acting mantle SA and the human federate subject"
+  buc_doc_brief "Print the ${RBCG_DEPOT_POSSESSIVE} AR Data-Access attribution trail — recent audit entries naming the acting ${RBCG_MANTLE_BASE} SA and the human federate subject"
   buc_doc_shown || return 0
 
   buc_step 'Authenticate as Payor'
@@ -3718,7 +3722,7 @@ rbgp_attribution_trail() {
   case "${z_code}" in
     200) : ;;
     403)
-      buc_die_now "Attribution read denied (HTTP 403): the Payor lacks roles/logging.privateLogViewer on ${z_depot}. Data-Access audit entries are private — grant the Payor that role on the depot, then re-run."
+      buc_die_now "Attribution read denied (HTTP 403): the ${RBCG_PAYOR_BASE_LETTRINE} lacks roles/logging.privateLogViewer on ${z_depot}. Data-Access audit entries are private — grant the ${RBCG_PAYOR_BASE_LETTRINE} that role on the ${RBCG_DEPOT_BASE}, then re-run."
       ;;
     *)
       local z_err
@@ -3734,8 +3738,8 @@ rbgp_attribution_trail() {
     || buc_die_now "Failed to count attribution entries"
 
   test "${z_count}" -gt 0 || {
-    buym_tt_yawp "${RBZ_CHECK_MANTLE}" "" " retriever"; local -r z_am_tt="${z_buym_yelp}"
-    buc_warn "No Data-Access audit entries on ${z_depot} yet. Has a mantle made an Artifact Registry call? Run ${z_am_tt} (avow + don + AR call) first, allow a few seconds for log ingestion, then re-run."
+    buym_tt_yawp "${RBZ_CHECK_MANTLE}" "" " ${RBCG_RETRIEVER_BASE}"; local -r z_am_tt="${z_buym_yelp}"
+    buc_warn "No Data-Access audit entries on ${z_depot} yet. Has a ${RBCG_MANTLE_BASE} made an Artifact Registry call? Run ${z_am_tt} (${RBCG_AVOW_BASE} + ${RBCG_DON_BASE} + AR call) first, allow a few seconds for log ingestion, then re-run."
     return 0
   }
 
