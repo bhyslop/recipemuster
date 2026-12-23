@@ -136,7 +136,7 @@ rbhodf_director_first_build() {
   buh_tt "   " "${RBZ_NOVATE_SEDERUNT}"
   buh_e
   buh_line "${RBYC_TALLY}, ${RBYC_PLUMB} and ${RBYC_SUMMON} below sign in as ${RBYC_RETRIEVER}, and the rest"
-  buh_line "as ${RBYC_DIRECTOR}, so your citizen needs both mantles."
+  buh_line "as ${RBYC_DIRECTOR}, so your ${RBCG_CITIZEN_BASE} needs both ${RBCG_MANTLE_PLURAL}."
   buh_e
 
   buh_step_style "Step " " — "
@@ -172,7 +172,7 @@ rbhodf_director_first_build() {
   buh_line "When ${RBCG_LODE_CONCLAVE_BASE} completes, it prints a ${RBYC_RELIQUARY} touchmark"
   buh_line "(e.g., ${z_ds_example}). ${RBCG_DIRECTOR_YOKE_BASE_LETTRINE} wildcard-fans that touchmark into every"
   buh_line "${RBYC_VESSEL}'s ${RBYC_REGIME} under \${RBRR_VESSEL_DIR} in one pass —"
-  buh_line "there is no per-vessel argument:"
+  buh_line "there is no per-${RBCG_VESSEL_BASE} argument:"
   buh_e
   buh_tt "   " "${RBZ_YOKE_RELIQUARY}" "" " <touchmark>"
   buh_e
@@ -198,8 +198,8 @@ rbhodf_director_first_build() {
   buh_line "Capture the base before you build, so the cloud build takes it from your"
   buh_line "${RBYC_DEPOT} rather than from the public registry."
   buh_e
-  buh_line "${RBCG_LODE_ENSCONCE_BASE_LETTRINE} captures an upstream image into a bole Lode in your"
-  buh_line "${RBYC_DEPOT}, recording the digest it captured, and names the Lode by a"
+  buh_line "${RBCG_LODE_ENSCONCE_BASE_LETTRINE} captures an upstream image into a bole ${RBCG_LODE_BASE_LETTRINE} in your"
+  buh_line "${RBYC_DEPOT}, recording the digest it captured, and names the ${RBCG_LODE_BASE_LETTRINE} by a"
   buh_line "touchmark: a stamp of the capture's time, such as b261201070619."
   buh_line "${RBCG_LODE_ENSCONCE_BASE_LETTRINE} refuses on a dirty working tree, so commit the ${RBCG_DIRECTOR_YOKE_BASE}"
   buh_line "above first. Then ${RBCG_LODE_ENSCONCE_BASE} the ${RBYC_SENTRY}'s base:"
@@ -215,7 +215,7 @@ rbhodf_director_first_build() {
   buh_e
   buh_line "If you ran anything else in between, give it the touchmark the"
   buh_line "${RBCG_LODE_ENSCONCE_BASE} printed as a second argument instead. Success is a line"
-  buh_line "opening ${RBCG_DIRECTOR_FEOFF_PAST_LETTRINE} ${z_vessel}: RBRV_IMAGE_1_ANCHOR= and the Lode's locator."
+  buh_line "opening ${RBCG_DIRECTOR_FEOFF_PAST_LETTRINE} ${z_vessel}: RBRV_IMAGE_1_ANCHOR= and the ${RBCG_LODE_POSSESSIVE_LETTRINE} locator."
   buh_e
   buh_line "Commit the ${RBYC_RBRV} change — ${RBYC_ORDAIN} below refuses on an uncommitted tree."
   buh_e
@@ -246,7 +246,7 @@ rbhodf_director_first_build() {
   buh_tt "   " "${RBZ_ORDAIN_HALLMARK}" "" " ${RBYC_HANDBOOK_VESSEL_REF}"
   buh_e
   buh_line "This builds on the ${RBYC_TETHERED} pool, which can reach the public"
-  buh_line "internet while it builds. Its base comes from the Lode you elected"
+  buh_line "internet while it builds. Its base comes from the ${RBCG_LODE_BASE_LETTRINE} you elected"
   buh_line "above. (The ${RBYC_AIRGAP} track builds on a pool with no public egress.)"
   buh_e
   buh_line "The pipeline:"
@@ -265,7 +265,7 @@ rbhodf_director_first_build() {
   buh_line "While it runs, a status line ticks every few seconds — QUEUED,"
   buh_line "then WORKING, then SUCCESS, once per build phase. Success runs"
   buh_line "${RBYC_VOUCH} automatically and ends with '${RBCG_ARK_VOUCH_BASE_LETTRINE} complete' plus a"
-  buh_line "'This hallmark feeds:' roster of follow-on commands, each shown"
+  buh_line "'This ${RBCG_HALLMARK_BASE} feeds:' roster of follow-on commands, each shown"
   buh_line "with your new ${RBYC_HALLMARK} already filled in."
   buh_e
   buh_line "On failure, the command stops with a red ERROR naming the phase"
@@ -288,15 +288,15 @@ rbhodf_director_first_build() {
 
   buh_step1 "Tour the ${RBYC_HALLMARK} artifacts"
   buh_e
-  buh_line "Every ${RBYC_CONJURED} ${RBYC_HALLMARK} produces a set of arks"
-  buh_line "in GAR under ${RBGC_GAR_CATEGORY_HALLMARKS}/{hallmark}/. Each basename serves a specific role:"
+  buh_line "Every ${RBYC_CONJURED} ${RBYC_HALLMARK} produces a set of ${RBCG_ARK_PLURAL}"
+  buh_line "in GAR under ${RBGC_GAR_CATEGORY_HALLMARKS}/{${RBCG_HALLMARK_BASE}}/. Each basename serves a specific role:"
   buh_e
-  buym_cmd_yawp "${RBGC_GAR_CATEGORY_HALLMARKS}/{hallmark}/${RBGC_ARK_BASENAME_POUCH}:{hallmark}";        local -r z_sfx_pouch="${z_buym_yelp}"
-  buym_cmd_yawp "${RBGC_GAR_CATEGORY_HALLMARKS}/{hallmark}/${RBGC_ARK_BASENAME_IMAGE}:{hallmark}";        local -r z_sfx_image="${z_buym_yelp}"
-  buym_cmd_yawp "${RBGC_GAR_CATEGORY_HALLMARKS}/{hallmark}/${RBGC_ARK_BASENAME_ATTEST}:{hallmark}-{arch}"; local -r z_sfx_attest="${z_buym_yelp}"
-  buym_cmd_yawp "${RBGC_GAR_CATEGORY_HALLMARKS}/{hallmark}/${RBGC_ARK_BASENAME_ABOUT}:{hallmark}";        local -r z_sfx_about="${z_buym_yelp}"
-  buym_cmd_yawp "${RBGC_GAR_CATEGORY_HALLMARKS}/{hallmark}/${RBGC_ARK_BASENAME_VOUCH}:{hallmark}";        local -r z_sfx_vouch="${z_buym_yelp}"
-  buym_cmd_yawp "${RBGC_GAR_CATEGORY_HALLMARKS}/{hallmark}/${RBGC_ARK_BASENAME_DIAGS}:{hallmark}";        local -r z_sfx_diags="${z_buym_yelp}"
+  buym_cmd_yawp "${RBGC_GAR_CATEGORY_HALLMARKS}/{${RBCG_HALLMARK_BASE}}/${RBGC_ARK_BASENAME_POUCH}:{${RBCG_HALLMARK_BASE}}";        local -r z_sfx_pouch="${z_buym_yelp}"
+  buym_cmd_yawp "${RBGC_GAR_CATEGORY_HALLMARKS}/{${RBCG_HALLMARK_BASE}}/${RBGC_ARK_BASENAME_IMAGE}:{${RBCG_HALLMARK_BASE}}";        local -r z_sfx_image="${z_buym_yelp}"
+  buym_cmd_yawp "${RBGC_GAR_CATEGORY_HALLMARKS}/{${RBCG_HALLMARK_BASE}}/${RBGC_ARK_BASENAME_ATTEST}:{${RBCG_HALLMARK_BASE}}-{arch}"; local -r z_sfx_attest="${z_buym_yelp}"
+  buym_cmd_yawp "${RBGC_GAR_CATEGORY_HALLMARKS}/{${RBCG_HALLMARK_BASE}}/${RBGC_ARK_BASENAME_ABOUT}:{${RBCG_HALLMARK_BASE}}";        local -r z_sfx_about="${z_buym_yelp}"
+  buym_cmd_yawp "${RBGC_GAR_CATEGORY_HALLMARKS}/{${RBCG_HALLMARK_BASE}}/${RBGC_ARK_BASENAME_VOUCH}:{${RBCG_HALLMARK_BASE}}";        local -r z_sfx_vouch="${z_buym_yelp}"
+  buym_cmd_yawp "${RBGC_GAR_CATEGORY_HALLMARKS}/{${RBCG_HALLMARK_BASE}}/${RBGC_ARK_BASENAME_DIAGS}:{${RBCG_HALLMARK_BASE}}";        local -r z_sfx_diags="${z_buym_yelp}"
   buh_line "   ${z_sfx_pouch}"
   buh_line "      A FROM SCRATCH OCI image pushed from host to GAR before"
   buh_line "      the build. Contains the Dockerfile, scripts, and"
@@ -312,10 +312,10 @@ rbhodf_director_first_build() {
   buh_line "      Per-platform ${RBYC_PROVENANCE}-carrying image (one per platform)."
   buh_line "      Shares all layers with -image — only the manifest differs."
   buh_line "      These carry the GCB-attested digests used by ${RBYC_VOUCH} —"
-  buh_line "      and they are the only arks that do: the classic Docker image"
+  buh_line "      and they are the only ${RBCG_ARK_PLURAL} that do: the classic Docker image"
   buh_line "      store re-serializes manifests, so a pulled image's digest no"
   buh_line "      longer matches what GCB attested. Durable — they persist"
-  buh_line "      alongside the other arks until ${RBYC_ABJURE} deletes the ${RBYC_HALLMARK}."
+  buh_line "      alongside the other ${RBCG_ARK_PLURAL} until ${RBYC_ABJURE} deletes the ${RBYC_HALLMARK}."
   buh_e
   buh_line "   ${z_sfx_about}"
   buh_line "      ${RBYC_SBOM} (software bill of materials) + build info."
@@ -374,7 +374,7 @@ rbhodf_director_first_build() {
   buh_e
   buh_tt "   " "${RBZ_SUMMON_HALLMARK}" "" " ${RBYC_HANDBOOK_HALLMARK_REF}"
   buh_e
-  buym_cmd_yawp "${RBGC_GAR_CATEGORY_HALLMARKS}/{hallmark}/${RBGC_ARK_BASENAME_IMAGE}:{hallmark}"; local -r z_sfx_img2="${z_buym_yelp}"
+  buym_cmd_yawp "${RBGC_GAR_CATEGORY_HALLMARKS}/{${RBCG_HALLMARK_BASE}}/${RBGC_ARK_BASENAME_IMAGE}:{${RBCG_HALLMARK_BASE}}"; local -r z_sfx_img2="${z_buym_yelp}"
   buh_line "   ${z_sfx_img2}"
   buh_line "   is a multiplatform manifest list."
   buh_line "   Docker resolves it to the image matching your host"
@@ -391,13 +391,13 @@ rbhodf_director_first_build() {
 
   buh_step1 "${RBYC_ABJURE} and ${RBYC_REKON} — ${RBYC_HALLMARK} lifecycle"
   buh_e
-  buh_line "${RBYC_REKON} lists the ark basenames present under a"
+  buh_line "${RBYC_REKON} lists the ${RBCG_ARK_BASE} basenames present under a"
   buh_line "${RBYC_HALLMARK}'s GAR subtree. Run it before and after ${RBYC_ABJURE}"
   buh_line "to see the full lifecycle:"
   buh_e
   buh_tt "   " "${RBZ_REKON_HALLMARK}" "" " ${RBYC_HANDBOOK_HALLMARK_REF}"
   buh_e
-  buh_line "You should see all six durable arks for your ${RBYC_HALLMARK}:"
+  buh_line "You should see all six durable ${RBCG_ARK_PLURAL} for your ${RBYC_HALLMARK}:"
   buym_cmd_yawp "${RBGC_ARK_BASENAME_POUCH}, ${RBGC_ARK_BASENAME_IMAGE}, ${RBGC_ARK_BASENAME_ATTEST}, ${RBGC_ARK_BASENAME_ABOUT}, ${RBGC_ARK_BASENAME_VOUCH}, ${RBGC_ARK_BASENAME_DIAGS}"; local -r z_sfx_list="${z_buym_yelp}"
   buh_line "   ${z_sfx_list}"
   buh_e
@@ -419,8 +419,8 @@ rbhodf_director_first_build() {
 
   buh_step1 "The pattern"
   buh_e
-  buh_line "Every ${RBYC_CONJURED} ${RBYC_HALLMARK} is a structured bundle of six arks in"
-  buh_line "GAR under ${RBGC_GAR_CATEGORY_HALLMARKS}/{hallmark}/. Know the six basenames"
+  buh_line "Every ${RBYC_CONJURED} ${RBYC_HALLMARK} is a structured bundle of six ${RBCG_ARK_PLURAL} in"
+  buh_line "GAR under ${RBGC_GAR_CATEGORY_HALLMARKS}/{${RBCG_HALLMARK_BASE}}/. Know the six basenames"
   buh_line "and you can tour any ${RBYC_HALLMARK} by hand."
   buh_e
   buh_line "   ${RBGC_ARK_BASENAME_POUCH}    build context pushed to GAR before the build"
@@ -432,7 +432,7 @@ rbhodf_director_first_build() {
   buh_e
   buym_tt_yawp "${RBZ_PLUMB_FULL}";     local -r z_tt_plumb_full="${z_buym_yelp}"
   buym_tt_yawp "${RBZ_PLUMB_COMPACT}";  local -r z_tt_plumb_compact="${z_buym_yelp}"
-  buh_line "${RBYC_PLUMB} reads a ${RBYC_HALLMARK}'s ${RBGC_ARK_BASENAME_ABOUT} and ${RBGC_ARK_BASENAME_VOUCH} arks — ${z_tt_plumb_full}"
+  buh_line "${RBYC_PLUMB} reads a ${RBYC_HALLMARK}'s ${RBGC_ARK_BASENAME_ABOUT} and ${RBGC_ARK_BASENAME_VOUCH} ${RBCG_ARK_PLURAL} — ${z_tt_plumb_full}"
   buh_line "shows everything in them, ${z_tt_plumb_compact} its trust posture alone."
   buh_e
 
