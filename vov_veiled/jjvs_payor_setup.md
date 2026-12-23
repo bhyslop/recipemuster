@@ -13,7 +13,7 @@ Other documents stand in the clone — the other tracks, the guides other comman
 The ground this walk stands on: the attendant already administers a Google Cloud organization and a Microsoft Entra tenant, and holds an open Google Cloud billing account, and this walk founds none of the three.
 In the organization guide, do only the steps it gives one who already administers an organization, steps 4 to 6, which read, save and validate the organization's numeric ID and commit the settings file.
 Where the federation guide offers to skip founding a tenant to one who already holds it, take that road.
-The user the attendant signs in as at the tenant, the block's "Microsoft Entra administrator", is the citizen a later walk seats as the depot's first governor, and it stands already.
+The user the attendant signs in as at the tenant, the block's "Microsoft Entra administrator", is the citizen a later walk Girds as the depot's first governor, and it stands already.
 Where the track asks for a value of your own choosing, choose it yourself and say what you chose, save three the block carries: the cloud prefix is the block's "Cloud prefix" and the depot moniker its "Depot moniker", since the depots this clone founds are asked after later by that prefix alone; and the provider ID the federation guide has you fill in `RBRF_PROVIDER_ID` is the block's "Federation provider ID", fresh for this try.
 Where the track has you fill `RBRP_OPERATOR_EMAIL`, fill it with the block's "Google account": the install checks it against the account that authorizes it.
 The workforce pool's ID is not this walk's to fill: a later walk writes it ahead of "Instaurate the Manor", so leave it blank.
