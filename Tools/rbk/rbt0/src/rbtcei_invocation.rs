@@ -981,7 +981,8 @@ pub(crate) fn rbtcei_ordain_capture(
     )?;
     let hallmark = rbtcei_read_burv_fact(&result, RBTCEI_FACT_HALLMARK).map_err(|e| {
         rbtcee_Verdict::Fail(format!(
-            "read hallmark fact after {} {}: {}",
+            "read {} fact after {} {}: {}",
+            crate::rbtgeb_breviary::RBTGEB_HALLMARK_BASE,
             RBTGEC_VERB_ORDAIN,
             vessel_dir,
             e, //
@@ -1018,7 +1019,8 @@ pub(crate) fn rbtcei_ordain_capture_full(
     )?;
     let hallmark = rbtcei_read_burv_fact(&result, RBTCEI_FACT_HALLMARK).map_err(|e| {
         rbtcee_Verdict::Fail(format!(
-            "read hallmark fact after {} {}: {}",
+            "read {} fact after {} {}: {}",
+            crate::rbtgeb_breviary::RBTGEB_HALLMARK_BASE,
             RBTGEC_VERB_ORDAIN,
             vessel_dir,
             e, //
