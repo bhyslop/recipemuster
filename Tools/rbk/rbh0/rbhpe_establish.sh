@@ -31,16 +31,16 @@ ZRBHPE_SOURCED=1
 rbhpe_establish() {
   zrbhp0_sentinel
 
-  buc_doc_brief "Display the manual Payor Establishment procedure for OAuth authentication"
+  buc_doc_brief "Display the manual ${RBCG_PAYOR_BASE_LETTRINE} Establishment procedure for OAuth authentication"
   buc_doc_shown || return 0
 
   # Yawped once and reused at every site below; readonly capture survives later
   # buym_cmd_yawp calls overwriting the shared z_buym_yelp scratch.
   buym_cmd_yawp "${RBGC_PAYOR_APP_NAME}"; local -r z_cmd_app_name="${z_buym_yelp}"
 
-  buh_section  "Manual Payor OAuth Establishment Procedure"
-  buh_line     "${RBGC_PAYOR_APP_NAME} authorizes its payor through OAuth 2.0, under a Google account of"
-  buh_line     "your organization: the payor project made below stands inside the GCP organization"
+  buh_section  "Manual ${RBCG_PAYOR_BASE_LETTRINE} OAuth Establishment Procedure"
+  buh_line     "${RBGC_PAYOR_APP_NAME} authorizes its ${RBCG_PAYOR_BASE} through OAuth 2.0, under a Google account of"
+  buh_line     "your organization: the ${RBCG_PAYOR_BASE} project made below stands inside the GCP organization"
   buh_line     "the organization guide founded."
   buh_e
   buh_section  "Key:"
@@ -51,13 +51,13 @@ rbhpe_establish() {
   buym_href_yawp "https://example.com/" "EXAMPLE DOT COM"; local -r z_href_key_example="${z_buym_yelp}"
   buh_line     "   Clickable links look like ${z_href_key_example} (often, ${ZRBHP0_CLICK_MOD} + mouse click)"
   buh_e
-  buh_section  "1. Confirm Payor Regime:"
+  buh_section  "1. Confirm ${RBCG_PAYOR_BASE_LETTRINE} Regime:"
   buym_cmd_yawp "${ZRBHP0_RBRP_FILE}"; local -r z_cmd_rbrp_file="${z_buym_yelp}"
   buh_line     "   File: ${z_cmd_rbrp_file}"
   if ! [[ "${RBRP_PAYOR_PROJECT_ID}" =~ ${RBGC_GLOBAL_PAYOR_REGEX} ]]; then
     if test -n "${RBRP_PAYOR_PROJECT_ID}"; then
       buym_cmd_yawp "${RBRP_PAYOR_PROJECT_ID}"; local -r z_cmd_malformed_id="${z_buym_yelp}"
-      buh_line   "   RBRP_PAYOR_PROJECT_ID is ${z_cmd_malformed_id}, which is not a payor project ID."
+      buh_line   "   RBRP_PAYOR_PROJECT_ID is ${z_cmd_malformed_id}, which is not a ${RBCG_PAYOR_BASE} project ID."
     else
       buh_line   "   RBRP_PAYOR_PROJECT_ID is blank: first time setup sets it here."
     fi
@@ -93,7 +93,7 @@ rbhpe_establish() {
   buh_line     "      ${z_cmd_rbrp_file} and re-display this procedure for a fresh ID"
   buh_line     "   4. If you don't find it, proceed to step 3 to create it"
   buh_e
-  buh_section  "3. Create Payor Project:"
+  buh_section  "3. Create ${RBCG_PAYOR_BASE_LETTRINE} Project:"
   buym_href_yawp "https://console.cloud.google.com/projectcreate" "https://console.cloud.google.com/projectcreate"; local -r z_href_project_create="${z_buym_yelp}"
   buh_line     "   1. Open browser to: ${z_href_project_create}"
   buh_line     "   2. Ensure signed in with intended Google account (check top-right avatar)"
@@ -106,7 +106,7 @@ rbhpe_establish() {
   buh_line     "      - ${z_ui_organization} and ${z_ui_parent_resource}: set both to the organization founded"
   buh_line     "        in the organization guide — NOT ${z_ui_no_organization}. The consent screen's Internal"
   buh_line     "        audience (step 6) is only offered on an org-hosted project, and the"
-  buh_line     "        manor-setup finisher gates on it."
+  buh_line     "        ${RBCG_MANOR_BASE}-setup finisher gates on it."
   buym_ui_yawp "Edit"; local -r z_ui_edit="${z_buym_yelp}"
   buh_line     "   4. Click ${z_ui_edit} next to the auto-generated Project ID"
   buym_cmd_yawp "${RBRP_PAYOR_PROJECT_ID}"; local -r z_cmd_payor_project_id_edit="${z_buym_yelp}"
@@ -132,11 +132,11 @@ rbhpe_establish() {
   buh_line     "      GCP IAM changes are eventually consistent: ${z_href_access_propagation}"
   buh_e
   buh_section  "5. Configure Billing Account:"
-  buh_line     "   A billing account is required: the payor project and every depot are funded"
-  buh_line     "   under it. Your new payor project is linked to no account yet, and here you"
+  buh_line     "   A billing account is required: the ${RBCG_PAYOR_BASE} project and every ${RBCG_DEPOT_BASE} are funded"
+  buh_line     "   under it. Your new ${RBCG_PAYOR_BASE} project is linked to no account yet, and here you"
   buh_line     "   only choose the account and copy its ID; you need not link it by hand. The"
-  buh_line     "   manor-setup finisher links it to the payor project, and each depot is"
-  buh_line     "   linked to it as the depot is provisioned."
+  buh_line     "   ${RBCG_MANOR_BASE}-setup finisher links it to the ${RBCG_PAYOR_BASE} project, and each ${RBCG_DEPOT_BASE} is"
+  buh_line     "   linked to it as the ${RBCG_DEPOT_BASE} is provisioned."
   buym_href_yawp "https://console.cloud.google.com/billing" "https://console.cloud.google.com/billing"; local -r z_href_billing="${z_buym_yelp}"
   buh_line     "   1. Go to: ${z_href_billing}"
   buh_line     "      If no billing accounts exist:"
@@ -150,8 +150,8 @@ rbhpe_establish() {
   buym_ui_yawp "Account ID"; local -r z_ui_account_id_single="${z_buym_yelp}"
   buh_line     "          a. Copy the ${z_ui_account_id_single} value"
   buh_line     "      else if multiple ${z_ui_active} accounts exist:"
-  buh_line     "          a. Choose the one to fund Recipe ${RBCG_BOTTLE_BASE_LETTRINE}: the payor project and"
-  buh_line     "             every depot bill to it"
+  buh_line     "          a. Choose the one to fund Recipe ${RBCG_BOTTLE_BASE_LETTRINE}: the ${RBCG_PAYOR_BASE} project and"
+  buh_line     "             every ${RBCG_DEPOT_BASE} bill to it"
   buym_ui_yawp "Account ID"; local -r z_ui_account_id_chosen="${z_buym_yelp}"
   buh_line     "          b. Copy chosen ${z_ui_account_id_chosen} value"
   buh_line     "   2. Save the billing account ID to ${z_cmd_rbrp_file}"
@@ -175,7 +175,7 @@ rbhpe_establish() {
   buh_line     "        - Click ${z_ui_next_step1}"
   buh_line     "      Step 2 - Audience:"
   buym_ui_yawp "Internal"; local -r z_ui_internal="${z_buym_yelp}"
-  buh_line     "        - Select ${z_ui_internal} (the manor-setup finisher gates on it;"
+  buh_line     "        - Select ${z_ui_internal} (the ${RBCG_MANOR_BASE}-setup finisher gates on it;"
   buh_line     "          your GCP organization makes it available - External leaves"
   buh_line     "          the test-user gate and 7-day token expiry in force)"
   buym_ui_yawp "Next"; local -r z_ui_next_step2="${z_buym_yelp}"
@@ -195,10 +195,10 @@ rbhpe_establish() {
   buh_e
   buh_section  "7. Create OAuth 2.0 Client ID:"
   buym_href_yawp "https://console.cloud.google.com/apis/credentials?project=${RBRP_PAYOR_PROJECT_ID}" "https://console.cloud.google.com/apis/credentials?project=${RBRP_PAYOR_PROJECT_ID}"; local -r z_href_credentials="${z_buym_yelp}"
-  buym_warn_yawp "Create a NEW client here, inside this payor project. Never reuse one:"; local -r z_warn_new_client="${z_buym_yelp}"
+  buym_warn_yawp "Create a NEW client here, inside this ${RBCG_PAYOR_BASE} project. Never reuse one:"; local -r z_warn_new_client="${z_buym_yelp}"
   buh_line     "   ${z_warn_new_client}"
   buh_line     "   a client_secret_*.json copied from another installation's secrets directory"
-  buh_line     "   belongs to another payor project, and install refuses a client whose"
+  buh_line     "   belongs to another ${RBCG_PAYOR_BASE} project, and install refuses a client whose"
   buh_line     "   project is not ${z_cmd_payor_project_id}."
   buh_line     "   Go to: ${z_href_credentials}"
   buym_ui_yawp "APIs & Services"; local -r z_ui_apis_services="${z_buym_yelp}"
@@ -248,10 +248,10 @@ rbhpe_establish() {
   buh_line     "   root of your clone (or in full from /), whatever folder you run it from:"
   buh_tt       "      " "${RBZ_PAYOR_INSTALL}" "" " «secrets-dir»/client_secrets/«client-secret-file»"
   buh_line     "   This will guide you through OAuth authorization, store the credential,"
-  buh_line     "   and check that it reaches the payor project. You enable no API by hand"
+  buh_line     "   and check that it reaches the ${RBCG_PAYOR_BASE} project. You enable no API by hand"
   buh_line     "   for it."
-  buh_line     "   Install then points you at the manor-setup finisher, which enables"
-  buh_line     "   the payor project's APIs and links billing automatically."
+  buh_line     "   Install then points you at the ${RBCG_MANOR_BASE}-setup finisher, which enables"
+  buh_line     "   the ${RBCG_PAYOR_BASE} project's APIs and links billing automatically."
 
 }
 
