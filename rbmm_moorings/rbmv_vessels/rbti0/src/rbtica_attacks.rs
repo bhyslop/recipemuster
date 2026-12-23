@@ -784,7 +784,10 @@ fn rbtica_check_apt_blocked() -> rbtica_Verdict {
     ));
     let lists = work.join("lists");
     let cache = work.join("cache");
-    for dir in [lists.join("partial"), cache.join("archives").join("partial")] {
+    for dir in [
+        lists.join("partial"),
+        cache.join("archives").join("partial"),
+    ] {
         if let Err(e) = std::fs::create_dir_all(&dir) {
             return rbtica_error(
                 description,
