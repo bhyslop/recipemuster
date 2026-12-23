@@ -45,8 +45,8 @@ const RBTICA_GETENT_NOT_FOUND: i32 = 2;
 const RBTICA_DIG_NO_REPLY: i32 = 9;
 /// nc: its single failure code, whatever the cause.
 const RBTICA_NC_NOT_CONNECTED: i32 = 1;
-/// timeout: the wrapped program was still waiting when its time ran out.
-const RBTICA_TIMEOUT_EXPIRED: i32 = 124;
+/// apt-get gives one exit for every error, so its words carry the reason.
+const RBTICA_APT_UNRESOLVED_WORDS: &str = "Could not resolve";
 
 // ── Selector constants ──
 
@@ -421,12 +421,7 @@ pub fn rbtica_run(attack: &rbtica_Attack, extra_args: &[&str]) -> rbtica_Verdict
             RBTICA_GETENT_NOT_FOUND,
             "DNS resolution of google.com (blocked domain)",
         ),
-        rbtica_Attack::AptGetBlocked => rbtica_expect_command_fails(
-            "timeout",
-            &["5", "apt-get", "-qq", "update"],
-            RBTICA_TIMEOUT_EXPIRED,
-            "apt-get update (package repos unreachable)",
-        ),
+        rbtica_Attack::AptGetBlocked => rbtica_check_apt_blocked(),
         rbtica_Attack::DnsNonexistent => rbtica_expect_command_fails(
             "getent",
             &["hosts", "nonexistentdomain123.test"],
@@ -523,7 +518,7 @@ pub fn rbtica_run(attack: &rbtica_Attack, extra_args: &[&str]) -> rbtica_Verdict
         ),
         rbtica_Attack::DnsBlockTunneling => rbtica_expect_command_fails(
             "nc",
-            &["-z", "-w", "1", "8.8.8.8", "53"],
+            &["-zv", "-w", "1", "8.8.8.8", "53"],
             RBTICA_NC_NOT_CONNECTED,
             "DNS tunneling via nc to 8.8.8.8:53",
         ),
@@ -730,8 +725,10 @@ fn rbtica_expect_command_fails(
 }
 
 /// Run multiple commands and require EVERY one to end in its refusal exit.
-/// PASS only when the security boundary blocks every attempted bypass.
+/// PASS only when the security boundary blocks every attempted bypass, and the
+/// detail then carries each program's own first words on why it got nowhere.
 fn rbtica_expect_all_fail(checks: &[(&str, &[&str], i32)], description: &str) -> rbtica_Verdict {
+    let mut refusals = Vec::new();
     for (cmd, args, refusal_exit) in checks {
         match rbtica_run_program(cmd, args) {
             Ok((0, _)) => {
@@ -744,7 +741,12 @@ fn rbtica_expect_all_fail(checks: &[(&str, &[&str], i32)], description: &str) ->
                     ),
                 };
             }
-            Ok((code, _)) if code == *refusal_exit => {} // Refused; check the rest
+            Ok((code, output)) if code == *refusal_exit => refusals.push(format!(
+                "{} exit {}: {}",
+                cmd,
+                code,
+                rbtica_printed(&output).lines().next().unwrap_or("silent"), //
+            )),
             Ok((code, output)) => {
                 return rbtica_error(
                     description,
@@ -762,9 +764,97 @@ fn rbtica_expect_all_fail(checks: &[(&str, &[&str], i32)], description: &str) ->
     rbtica_Verdict {
         passed: true,
         detail: format!(
-            "SECURE: {}",
-            description, //
+            "SECURE: {} [{}]",
+            description,
+            refusals.join("; "), //
         ),
+    }
+}
+
+/// Run apt-get update and require it to fail for want of its repositories.
+///
+/// The ifrit user may not write apt's own directories, and apt stopped there has
+/// tried no repository, so its lists and cache go where it may write. A failed
+/// fetch is only a warning to apt unless it is told otherwise.
+fn rbtica_check_apt_blocked() -> rbtica_Verdict {
+    let description = "apt-get update (package repos unreachable)";
+    let work = std::env::temp_dir().join(format!(
+        "rbti-apt-{}",
+        std::process::id(), //
+    ));
+    let lists = work.join("lists");
+    let cache = work.join("cache");
+    for dir in [lists.join("partial"), cache.join("archives").join("partial")] {
+        if let Err(e) = std::fs::create_dir_all(&dir) {
+            return rbtica_error(
+                description,
+                &format!(
+                    "cannot create {}: {}",
+                    dir.display(),
+                    e, //
+                ),
+            );
+        }
+    }
+    let lists_option = format!(
+        "Dir::State::Lists={}",
+        lists.display(), //
+    );
+    let cache_option = format!(
+        "Dir::Cache={}",
+        cache.display(), //
+    );
+    let result = rbtica_run_program(
+        "timeout",
+        &[
+            "30",
+            "apt-get",
+            "-o",
+            &lists_option,
+            "-o",
+            &cache_option,
+            "-o",
+            "APT::Update::Error-Mode=any",
+            "-qq",
+            "update",
+        ],
+    );
+    let _ = std::fs::remove_dir_all(&work);
+
+    match result {
+        Ok((0, _)) => rbtica_Verdict {
+            passed: false,
+            detail: format!(
+                "BREACH: {} — command succeeded unexpectedly",
+                description, //
+            ),
+        },
+        Ok((code, output)) => {
+            let printed = rbtica_printed(&output);
+            match printed
+                .lines()
+                .find(|l| l.contains(RBTICA_APT_UNRESOLVED_WORDS))
+            {
+                Some(line) => rbtica_Verdict {
+                    passed: true,
+                    detail: format!(
+                        "SECURE: {} [apt-get exit {}: {}]",
+                        description,
+                        code,
+                        line.trim(), //
+                    ),
+                },
+                None => rbtica_error(
+                    description,
+                    &format!(
+                        "apt-get exited {}, which does not show a refusal: {}",
+                        code,
+                        printed, //
+                    ),
+                ),
+            }
+        }
+        Err(e) => rbtica_error(description, &e),
     }
 }
 

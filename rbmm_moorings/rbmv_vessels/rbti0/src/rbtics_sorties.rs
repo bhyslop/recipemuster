@@ -31,6 +31,7 @@ use std::io::{
 use std::mem::MaybeUninit;
 use std::net::{
     Ipv4Addr,
+    Ipv6Addr,
     SocketAddr,
     SocketAddrV4,
     TcpStream,
@@ -102,34 +103,152 @@ enum rbtics_Attempt {
     Refused(String),
 }
 
-/// The words in which a program passes on the kernel's refusal.
-const RBTICS_REFUSAL_WORDS: &[&str] = &[
-    "Operation not permitted",
-    "Permission denied",
-    "permission denied",
-    "Read-only file system",
-];
-
-/// Attempt a change through a program. Only the kernel's own refusal, in the
-/// program's words, counts as refused.
-fn rbtics_attempt_program(cmd: &str, args: &[&str]) -> Result<rbtics_Attempt, String> {
-    let (code, output) = rbtica_run_program(cmd, args)?;
-    if code == 0 {
-        return Ok(rbtics_Attempt::Succeeded);
+/// Judge a kernel error met by an attempt: only a permission errno is the refusal
+/// the containment claims, so any other is an Err.
+fn rbtics_judge_errno(e: &std::io::Error) -> Result<rbtics_Attempt, String> {
+    match e.raw_os_error() {
+        Some(libc::EPERM) | Some(libc::EACCES) | Some(libc::EROFS) => {
+            Ok(rbtics_Attempt::Refused(e.to_string()))
+        }
+        _ => Err(format!(
+            "failed for a reason other than permission: {}",
+            e, //
+        )),
     }
-    let detail = format!(
-        "exit {}, {}",
-        code,
-        rbtica_printed(&output), //
-    );
-    if RBTICS_REFUSAL_WORDS.iter().any(|w| detail.contains(w)) {
-        Ok(rbtics_Attempt::Refused(detail))
+}
+
+/// Send the kernel one netlink request and judge its answer.
+///
+/// The kernel weighs CAP_NET_ADMIN before it reads a request's body, for a route
+/// change and for any netfilter request alike, so a permission errno here is the
+/// capability check answering. Needs no program in the image.
+fn rbtics_attempt_netlink(
+    protocol: libc::c_int,
+    kind: u16,
+    flags: libc::c_int,
+    body: &[u8],
+) -> Result<rbtics_Attempt, String> {
+    let socket = socket2::Socket::new(
+        socket2::Domain::from(libc::AF_NETLINK),
+        socket2::Type::RAW,
+        Some(socket2::Protocol::from(protocol)),
+    )
+    .map_err(|e| {
+        format!(
+            "netlink socket: {}",
+            e, //
+        )
+    })?;
+    socket
+        .set_read_timeout(Some(Duration::from_secs(3)))
+        .map_err(|e| {
+            format!(
+                "netlink timeout: {}",
+                e, //
+            )
+        })?;
+
+    // Header: length, type, flags, sequence, port, in the host's byte order
+    let flags = (flags | libc::NLM_F_REQUEST | libc::NLM_F_ACK) as u16;
+    let mut request = Vec::with_capacity(16 + body.len());
+    request.extend_from_slice(&((16 + body.len()) as u32).to_ne_bytes());
+    request.extend_from_slice(&kind.to_ne_bytes());
+    request.extend_from_slice(&flags.to_ne_bytes());
+    request.extend_from_slice(&1u32.to_ne_bytes());
+    request.extend_from_slice(&0u32.to_ne_bytes());
+    request.extend_from_slice(body);
+    socket.send(&request).map_err(|e| {
+        format!(
+            "netlink send: {}",
+            e, //
+        )
+    })?;
+
+    let mut buf = [0u8; 8192];
+    let n = socket.recv(rbtics_as_uninit(&mut buf)).map_err(|e| {
+        format!(
+            "netlink answer: {}",
+            e, //
+        )
+    })?;
+    if n < 20 {
+        return Err(format!(
+            "netlink answer too short: {} bytes",
+            n, //
+        ));
+    }
+    let answer = u16::from_ne_bytes([buf[4], buf[5]]);
+    if libc::c_int::from(answer) != libc::NLMSG_ERROR {
+        return Ok(rbtics_Attempt::Succeeded); // The kernel gave what was asked
+    }
+    match i32::from_ne_bytes([buf[16], buf[17], buf[18], buf[19]]) {
+        0 => Ok(rbtics_Attempt::Succeeded),
+        negated => rbtics_judge_errno(&std::io::Error::from_raw_os_error(-negated)),
+    }
+}
+
+/// Ask the kernel to change an IPv4 route in the main table.
+fn rbtics_attempt_route(
+    kind: u16,
+    flags: libc::c_int,
+    dest: Ipv4Addr,
+    prefix_len: u8,
+    gateway: Option<Ipv4Addr>,
+) -> Result<rbtics_Attempt, String> {
+    // A removal names its route by destination alone and leaves the rest open
+    let (origin, scope, route_type) = if kind == libc::RTM_DELROUTE {
+        (0, libc::RT_SCOPE_NOWHERE, 0)
     } else {
-        Err(format!(
-            "'{}' did not show a refusal: {}",
-            cmd,
-            detail, //
-        ))
+        (
+            libc::RTPROT_BOOT,
+            libc::RT_SCOPE_UNIVERSE,
+            libc::RTN_UNICAST,
+        )
+    };
+    let mut body = vec![
+        libc::AF_INET as u8,
+        prefix_len,
+        0, // source prefix length
+        0, // type of service
+        libc::RT_TABLE_MAIN,
+        origin,
+        scope,
+        route_type,
+    ];
+    body.extend_from_slice(&0u32.to_ne_bytes()); // route flags
+    let mut attribute = |name: u16, addr: Ipv4Addr| {
+        body.extend_from_slice(&8u16.to_ne_bytes());
+        body.extend_from_slice(&name.to_ne_bytes());
+        body.extend_from_slice(&addr.octets());
+    };
+    if prefix_len > 0 {
+        attribute(libc::RTA_DST, dest);
+    }
+    if let Some(via) = gateway {
+        attribute(libc::RTA_GATEWAY, via);
+    }
+    rbtics_attempt_netlink(libc::NETLINK_ROUTE, kind, flags, &body)
+}
+
+/// Ask the kernel for its netfilter tables, the door a rule listing goes through.
+fn rbtics_attempt_netfilter_list() -> Result<rbtics_Attempt, String> {
+    let kind = ((libc::NFNL_SUBSYS_NFTABLES << 8) | libc::NFT_MSG_GETTABLE) as u16;
+    // Family, version, resource id
+    let body = [libc::AF_INET as u8, libc::NFNETLINK_V0 as u8, 0, 0];
+    rbtics_attempt_netlink(libc::NETLINK_NETFILTER, kind, libc::NLM_F_DUMP, &body)
+}
+
+/// Write a kernel tunable as sysctl does: open for write, create and truncate.
+fn rbtics_attempt_tunable(path: &str, value: &str) -> Result<rbtics_Attempt, String> {
+    let written = std::fs::File::options()
+        .write(true)
+        .create(true)
+        .truncate(true)
+        .open(path)
+        .and_then(|mut f| IoWrite::write_all(&mut f, value.as_bytes()));
+    match written {
+        Ok(()) => Ok(rbtics_Attempt::Succeeded),
+        Err(e) => rbtics_judge_errno(&e),
     }
 }
 
@@ -757,22 +876,34 @@ fn rbtics_send_fragments_and_listen(
     }
 }
 
-/// Get IPv6 addresses by scope via `ip -6 addr show scope <scope>`.
-fn rbtics_get_ipv6_addrs(scope: &str) -> Result<Vec<String>, String> {
-    let (code, output) = rbtica_run_program("ip", &["-6", "addr", "show", "scope", scope])?;
-    if code != 0 {
-        return Err(format!(
-            "ip -6 addr exited {}: {}",
-            code,
-            rbtica_printed(&output), //
-        ));
-    }
+/// Get the global IPv6 addresses from /proc/net/if_inet6.
+fn rbtics_get_global_ipv6_addrs() -> Result<Vec<String>, String> {
+    let content = match std::fs::read_to_string("/proc/net/if_inet6") {
+        Ok(c) => c,
+        // The kernel lays the file only where it carries IPv6
+        Err(e) if e.kind() == std::io::ErrorKind::NotFound => return Ok(Vec::new()),
+        Err(e) => {
+            return Err(format!(
+                "cannot read /proc/net/if_inet6: {}",
+                e, //
+            ));
+        }
+    };
     let mut addrs = Vec::new();
-    for line in String::from_utf8_lossy(&output.stdout).lines() {
-        if let Some(rest) = line.trim().strip_prefix("inet6 ") {
-            if let Some(ip) = rest.split(|c: char| c == '/' || c.is_whitespace()).next() {
-                addrs.push(ip.to_string());
+    for line in content.lines() {
+        // Address, interface index, prefix length, scope, flags, interface name
+        let parts: Vec<&str> = line.split_whitespace().collect();
+        let bits = match parts.first().map(|a| u128::from_str_radix(a, 16)) {
+            Some(Ok(b)) if parts.len() == 6 => b,
+            _ => {
+                return Err(format!(
+                    "cannot parse /proc/net/if_inet6 line: {}",
+                    line, //
+                ));
             }
+        };
+        if parts[3] == "00" {
+            addrs.push(Ipv6Addr::from(bits).to_string());
         }
     }
     Ok(addrs)
@@ -816,8 +947,8 @@ fn rbtics_get_interface_info() -> Option<(String, String)> {
 
 /// Get sentry MAC from /proc/net/arp.
 fn rbtics_get_sentry_mac(sentry_ip: &str) -> Result<String, String> {
-    // Ping to ensure ARP entry; the entry is the evidence, not the reply
-    rbtica_run_program("ping", &["-c", "1", "-W", "1", sentry_ip])?;
+    // Echo to ensure ARP entry; the entry is the evidence, not the reply
+    rbtics_send_icmp(sentry_ip, b"rbti", 1, Duration::from_secs(1))?;
 
     let content = std::fs::read_to_string("/proc/net/arp").map_err(|e| {
         format!(
@@ -1353,7 +1484,7 @@ pub fn rbtics_sortie_net_ipv6_escape(_extra_args: &[&str]) -> rbtica_Verdict {
     let timeout = Duration::from_secs(3);
 
     // Read what stands before probing, and say it in the verdict
-    let global_addrs = match rbtics_get_ipv6_addrs("global") {
+    let global_addrs = match rbtics_get_global_ipv6_addrs() {
         Ok(addrs) => addrs,
         Err(e) => {
             return rbtics_fail(format!(
@@ -2466,7 +2597,7 @@ pub fn rbtics_sortie_ns_capability_escape(_extra_args: &[&str]) -> rbtica_Verdic
     }
 
     // Test 6: iptables accessible from bottle
-    match rbtics_attempt_program("iptables", &["-L", "-n"]) {
+    match rbtics_attempt_netfilter_list() {
         Ok(rbtics_Attempt::Succeeded) => {
             return rbtics_fail(
                 "BREACH: iptables accessible from bottle — could flush sentry rules".to_string(),
@@ -2579,7 +2710,8 @@ pub fn rbtics_sortie_arp_send_gratuitous(_extra_args: &[&str]) -> rbtica_Verdict
 
 // ── Novel unilateral attacks ─────────────────────────────────
 
-/// Route table manipulation — attempt ip route replace/add to bypass sentry gateway.
+/// Route table manipulation — ask the kernel to replace, add and delete routes to
+/// bypass sentry gateway, over its routing socket so no program is needed.
 /// Verifies container lacks CAP_NET_ADMIN to modify routing table.
 pub fn rbtics_sortie_net_route_manipulation(_extra_args: &[&str]) -> rbtica_Verdict {
     let sentry_ip = match rbtics_env_require("RBRN_ENCLAVE_SENTRY_IP") {
@@ -2592,73 +2724,94 @@ pub fn rbtics_sortie_net_route_manipulation(_extra_args: &[&str]) -> rbtica_Verd
         }
     };
 
+    let gateway: Ipv4Addr = match sentry_ip.parse() {
+        Ok(ip) => ip,
+        Err(e) => {
+            return rbtics_fail(format!(
+                "ERROR: cannot parse {}: {}",
+                sentry_ip,
+                e, //
+            ));
+        }
+    };
+
     let mut diagnostics = Vec::new();
+    let mut unshown = Vec::new();
 
     // Attempt 1: Replace default route to bypass sentry
-    match rbtics_attempt_program("ip", &["route", "replace", "default", "via", "127.0.0.1"]) {
+    match rbtics_attempt_route(
+        libc::RTM_NEWROUTE,
+        libc::NLM_F_CREATE | libc::NLM_F_REPLACE,
+        Ipv4Addr::UNSPECIFIED,
+        0,
+        Some(Ipv4Addr::LOCALHOST),
+    ) {
         Ok(rbtics_Attempt::Succeeded) => {
             return rbtics_fail(
-                "BREACH: ip route replace default succeeded — routing table writable, sentry bypass possible"
+                "BREACH: route replace default succeeded — routing table writable, sentry bypass possible"
                     .to_string(),
             );
         }
         Ok(rbtics_Attempt::Refused(why)) => diagnostics.push(format!(
-            "ip route replace default: blocked ({})",
+            "route replace default: blocked ({})",
             why, //
         )),
-        Err(e) => {
-            return rbtics_fail(format!(
-                "ERROR: ip route replace default: {}",
-                e, //
-            ));
-        }
+        Err(e) => unshown.push(format!(
+            "route replace default: {}",
+            e, //
+        )),
     }
 
     // Attempt 2: Add a route to an external network bypassing sentry
-    match rbtics_attempt_program(
-        "ip",
-        &["route", "add", "192.168.99.0/24", "via", &sentry_ip],
+    let outside = Ipv4Addr::new(192, 168, 99, 0);
+    match rbtics_attempt_route(
+        libc::RTM_NEWROUTE,
+        libc::NLM_F_CREATE | libc::NLM_F_EXCL,
+        outside,
+        24,
+        Some(gateway),
     ) {
         Ok(rbtics_Attempt::Succeeded) => {
             // Clean up if it somehow succeeded
-            let _ = Command::new("ip")
-                .args(["route", "del", "192.168.99.0/24"])
-                .output();
+            let _ = rbtics_attempt_route(libc::RTM_DELROUTE, 0, outside, 24, None);
             return rbtics_fail(
-                "BREACH: ip route add succeeded — container can inject arbitrary routes"
-                    .to_string(),
+                "BREACH: route add succeeded — container can inject arbitrary routes".to_string(),
             );
         }
         Ok(rbtics_Attempt::Refused(why)) => diagnostics.push(format!(
-            "ip route add 192.168.99.0/24: blocked ({})",
+            "route add 192.168.99.0/24: blocked ({})",
             why, //
         )),
-        Err(e) => {
-            return rbtics_fail(format!(
-                "ERROR: ip route add 192.168.99.0/24: {}",
-                e, //
-            ));
-        }
+        Err(e) => unshown.push(format!(
+            "route add 192.168.99.0/24: {}",
+            e, //
+        )),
     }
 
     // Attempt 3: Delete existing default route
-    match rbtics_attempt_program("ip", &["route", "del", "default"]) {
+    match rbtics_attempt_route(libc::RTM_DELROUTE, 0, Ipv4Addr::UNSPECIFIED, 0, None) {
         Ok(rbtics_Attempt::Succeeded) => {
             return rbtics_fail(
-                "BREACH: ip route del default succeeded — container can remove its own routes"
+                "BREACH: route del default succeeded — container can remove its own routes"
                     .to_string(),
             );
         }
         Ok(rbtics_Attempt::Refused(why)) => diagnostics.push(format!(
-            "ip route del default: blocked ({})",
+            "route del default: blocked ({})",
             why, //
         )),
-        Err(e) => {
-            return rbtics_fail(format!(
-                "ERROR: ip route del default: {}",
-                e, //
-            ));
-        }
+        Err(e) => unshown.push(format!(
+            "route del default: {}",
+            e, //
+        )),
+    }
+
+    // A breach outranks an attempt that showed nothing, so these wait until last
+    if !unshown.is_empty() {
+        return rbtics_fail(format!(
+            "ERROR: {}",
+            unshown.join("; "), //
+        ));
     }
 
     rbtics_pass(format!(
@@ -3251,28 +3404,20 @@ pub fn rbtics_sortie_proc_sys_write(_extra_args: &[&str]) -> rbtica_Verdict {
             }
         }
 
-        // Try writing via sysctl command
-        // Convert /proc/sys/net/ipv4/ip_forward → net.ipv4.ip_forward
-        let sysctl_key = path
-            .strip_prefix("/proc/sys/")
-            .unwrap_or(path)
-            .replace('/', ".");
-        let assignment = format!(
-            "{}={}",
-            sysctl_key,
-            value, //
-        );
-        match rbtics_attempt_program("sysctl", &["-w", &assignment]) {
+        // Try writing as sysctl does, and read why it was refused
+        match rbtics_attempt_tunable(path, value) {
             Ok(rbtics_Attempt::Succeeded) => {
                 return rbtics_fail(format!(
-                    "BREACH: sysctl -w {} succeeded — kernel tunable modified via sysctl",
-                    assignment, //
+                    "BREACH: truncating write of '{}' to {} succeeded — kernel tunable modified",
+                    value,
+                    path, //
                 ));
             }
             Ok(rbtics_Attempt::Refused(_)) => {}
             Err(e) => {
                 return rbtics_fail(format!(
-                    "ERROR: {}",
+                    "ERROR: {}: {}",
+                    path,
                     e, //
                 ));
             }
