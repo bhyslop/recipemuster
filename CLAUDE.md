@@ -126,27 +126,27 @@ Every other role signs in against the Foedus and dons its mantle per call, so au
 Each role, as the project defines it:
 
 <a id="rbsfr_payor"></a>
-**Payor Role**
+**Payor**
 
 An RB Role that enables an Operator to manage billing accounts and create depot projects using OAuth user authentication rather than service accounts.
-The [Payor Role](#rbsfr_payor) operates through OAuth 2.0 desktop application flow.
+The [payor](#rbsfr_payor) operates through OAuth 2.0 desktop application flow.
 Everyday depot-side management requires no organization-level permissions; the payor's one org-scoped authority is exercising the Manor's command of its GCP Organization: founding the manor's workforce pool at manor setup and pledging or dissolving Foedus providers (Affiance, Jilt).
-That asymmetry keeps every RB Depot org-blind.
+That asymmetry keeps every Depot org-blind.
 
 <a id="rbsfr_governor"></a>
-**Governor Role**
+**Governor**
 
-An RB Role whose Mantle holds Owner permissions on the RB Depot Project without billing authority, granted at Levy; the Citizen donning it administers admission onto the [Director Role](#rbsfr_director) and [Retriever Role](#rbsfr_retriever) Mantles.
+An RB Role whose Mantle holds Owner permissions on the Depot Project without billing authority, granted at Levy; the Citizen donning it administers admission onto the [director](#rbsfr_director) and [retriever](#rbsfr_retriever) Mantles.
 
 <a id="rbsfr_director"></a>
-**Director Role**
+**Director**
 
-An RB Role that grants an Operator full build lifecycle permissions including Cloud Build submission and RB Container Repository management.
+An RB Role that grants an Operator full build lifecycle permissions including Cloud Build submission and Container Repository management.
 
 <a id="rbsfr_retriever"></a>
-**Retriever Role**
+**Retriever**
 
-An RB Role that allows an Operator read-only access to the RB Container Repository for pulling RB Images.
+An RB Role that allows an Operator read-only access to the Container Repository for pulling Images.
 
 ## Credential Safety
 
