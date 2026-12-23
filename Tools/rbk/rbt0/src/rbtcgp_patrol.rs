@@ -805,14 +805,17 @@ fn rbtcgp_hallmark_lifecycle(dir: &Path) -> rbtcee_Verdict {
                 ));
             }
         };
-        if let Some(v) =
-            zrbtcgp_expect_vacant(&summon, concat!(
+        if let Some(v) = zrbtcgp_expect_vacant(
+            &summon,
+            concat!(
                 "post-",
                 crate::rbtgeb_breviary::rbtgeb_ark_abjure_base!(),
                 " ",
                 crate::rbtgeb_breviary::rbtgeb_ark_summon_base!(), //
-            ), dir, "06b-summon-vacant.txt")
-        {
+            ),
+            dir,
+            "06b-summon-vacant.txt",
+        ) {
             return v;
         }
         let plumb = match rbtcei_invoke_global(ctx, RBTGEC_PLUMB_FULL, &[&hallmark], &[]) {
@@ -826,14 +829,17 @@ fn rbtcgp_hallmark_lifecycle(dir: &Path) -> rbtcee_Verdict {
                 ));
             }
         };
-        if let Some(v) =
-            zrbtcgp_expect_vacant(&plumb, concat!(
+        if let Some(v) = zrbtcgp_expect_vacant(
+            &plumb,
+            concat!(
                 "post-",
                 crate::rbtgeb_breviary::rbtgeb_ark_abjure_base!(),
                 " ",
                 crate::rbtgeb_breviary::rbtgeb_ark_plumb_base!(), //
-            ), dir, "06c-plumb-vacant.txt")
-        {
+            ),
+            dir,
+            "06c-plumb-vacant.txt",
+        ) {
             return v;
         }
 
@@ -1021,7 +1027,10 @@ fn zrbtcgp_banish_and_verify_gone(
     dir: &Path,
     touchmark: &str,
 ) -> Option<rbtcee_Verdict> {
-    let _ = std::fs::write(dir.join("05-banish.txt"), crate::rbtgeb_breviary::RBTGEB_LODE_BANISH_PROGRESSIVE);
+    let _ = std::fs::write(
+        dir.join("05-banish.txt"),
+        crate::rbtgeb_breviary::RBTGEB_LODE_BANISH_PROGRESSIVE,
+    );
     match rbtcei_invoke_global(
         ctx,
         RBTGEC_BANISH_LODE,
@@ -1203,10 +1212,13 @@ fn rbtcgp_lode_lifecycle(dir: &Path) -> rbtcee_Verdict {
         }
 
         // Step 1: ensconce the busybox base into a fresh Lode.
-        let _ = std::fs::write(dir.join("01-ensconce.txt"), concat!(
-            crate::rbtgeb_breviary::rbtgeb_lode_ensconce_progressive!(),
-            " busybox base", //
-        ));
+        let _ = std::fs::write(
+            dir.join("01-ensconce.txt"),
+            concat!(
+                crate::rbtgeb_breviary::rbtgeb_lode_ensconce_progressive!(),
+                " busybox base", //
+            ),
+        );
         let ensconce = match rbtcei_invoke_global(ctx, RBTGEC_ENSCONCE_BOLE, &[vessel_dir], &[]) {
             Ok(r) if r.exit_code == 0 => r,
             Ok(r) => {
@@ -1234,7 +1246,12 @@ fn rbtcgp_lode_lifecycle(dir: &Path) -> rbtcee_Verdict {
         };
 
         // Step 2: divine enumerate shows the new Lode.
-        if let Err(v) = zrbtcgp_divine_contains(ctx, dir, &touchmark, crate::rbtgeb_breviary::RBTGEB_LODE_ENSCONCE_BASE) {
+        if let Err(v) = zrbtcgp_divine_contains(
+            ctx,
+            dir,
+            &touchmark,
+            crate::rbtgeb_breviary::RBTGEB_LODE_ENSCONCE_BASE,
+        ) {
             return v;
         }
 
@@ -1451,17 +1468,21 @@ fn rbtcgp_lode_collision(dir: &Path) -> rbtcee_Verdict {
         );
         let idem = match rbtcei_invoke_global(ctx, RBTGEC_ENSCONCE_BOLE, &[busybox_dir], pin) {
             Ok(r) if r.exit_code == 0 => r,
-            Ok(r) => return rbtcee_Verdict::Fail(format!(
+            Ok(r) => {
+                return rbtcee_Verdict::Fail(format!(
                 "idempotent {} (same base, same touchmark) should pass but failed (exit {})\n{}",
                 crate::rbtgeb_breviary::RBTGEB_LODE_ENSCONCE_BASE,
                 r.exit_code,
                 r.stderr, //
-            )),
-            Err(e) => return rbtcee_Verdict::Fail(format!(
-                "idempotent {} invocation: {}",
-                crate::rbtgeb_breviary::RBTGEB_LODE_ENSCONCE_BASE,
-                e, //
-            )),
+            ))
+            }
+            Err(e) => {
+                return rbtcee_Verdict::Fail(format!(
+                    "idempotent {} invocation: {}",
+                    crate::rbtgeb_breviary::RBTGEB_LODE_ENSCONCE_BASE,
+                    e, //
+                ))
+            }
         };
         let _ = std::fs::write(dir.join("03-ensconce-idempotent-stdout.txt"), &idem.stdout);
 
@@ -1503,7 +1524,10 @@ fn rbtcgp_lode_collision(dir: &Path) -> rbtcee_Verdict {
 
         // Step 4: banish S — cleanup (removes the busybox Lode steps 1-2 left;
         // the collision step wrote nothing, dying before the GAR copy).
-        let _ = std::fs::write(dir.join("05-banish.txt"), crate::rbtgeb_breviary::RBTGEB_LODE_BANISH_PROGRESSIVE);
+        let _ = std::fs::write(
+            dir.join("05-banish.txt"),
+            crate::rbtgeb_breviary::RBTGEB_LODE_BANISH_PROGRESSIVE,
+        );
         match rbtcei_invoke_global(
             ctx,
             RBTGEC_BANISH_LODE,
@@ -1815,19 +1839,23 @@ fn zrbtcgp_chaining_livery_body(ctx: &mut rbtcei_Context, dir: &Path) -> rbtcee_
         &[(RBTCEI_BURE_CONFIRM_KEY, RBTCEI_BURE_CONFIRM_SKIP)],
     ) {
         Ok(r) if r.exit_code == 0 => r,
-        Ok(r) => return rbtcee_Verdict::Fail(format!(
-            "{} failed (exit {}) — the {}->{} chain may not have carried the touchmark\n{}",
-            crate::rbtgeb_breviary::RBTGEB_DIRECTOR_FEOFF_BASE,
-            r.exit_code,
-            crate::rbtgeb_breviary::RBTGEB_LODE_ENSCONCE_BASE,
-            crate::rbtgeb_breviary::RBTGEB_DIRECTOR_FEOFF_BASE,
-            r.stderr, //
-        )),
-        Err(e) => return rbtcee_Verdict::Fail(format!(
-            "{} invocation: {}",
-            crate::rbtgeb_breviary::RBTGEB_DIRECTOR_FEOFF_BASE,
-            e, //
-        )),
+        Ok(r) => {
+            return rbtcee_Verdict::Fail(format!(
+                "{} failed (exit {}) — the {}->{} chain may not have carried the touchmark\n{}",
+                crate::rbtgeb_breviary::RBTGEB_DIRECTOR_FEOFF_BASE,
+                r.exit_code,
+                crate::rbtgeb_breviary::RBTGEB_LODE_ENSCONCE_BASE,
+                crate::rbtgeb_breviary::RBTGEB_DIRECTOR_FEOFF_BASE,
+                r.stderr, //
+            ))
+        }
+        Err(e) => {
+            return rbtcee_Verdict::Fail(format!(
+                "{} invocation: {}",
+                crate::rbtgeb_breviary::RBTGEB_DIRECTOR_FEOFF_BASE,
+                e, //
+            ))
+        }
     };
     let _ = std::fs::write(dir.join("03-feoff-stdout.txt"), &feoff.stdout);
 
@@ -1874,10 +1902,13 @@ pub static RBTCGP_CASES_CHAINING_LIVERY: &[rbtcee_Case] = &[rbtcee_case!(rbtcgp_
 fn rbtcgp_reliquary_lifecycle(dir: &Path) -> rbtcee_Verdict {
     rbtccc_with_ctx(|ctx| {
         // Step 1: conclave the build-tool cohort into a fresh Lode.
-        let _ = std::fs::write(dir.join("01-conclave.txt"), concat!(
-            crate::rbtgeb_breviary::rbtgeb_lode_conclave_progressive!(),
-            " build-tool cohort", //
-        ));
+        let _ = std::fs::write(
+            dir.join("01-conclave.txt"),
+            concat!(
+                crate::rbtgeb_breviary::rbtgeb_lode_conclave_progressive!(),
+                " build-tool cohort", //
+            ),
+        );
         let conclave = match rbtcei_invoke_global(ctx, RBTGEC_CONCLAVE_RELIQUARY, &[], &[]) {
             Ok(r) if r.exit_code == 0 => r,
             Ok(r) => {
@@ -1905,7 +1936,12 @@ fn rbtcgp_reliquary_lifecycle(dir: &Path) -> rbtcee_Verdict {
         };
 
         // Step 2: divine enumerate shows the new Lode.
-        if let Err(v) = zrbtcgp_divine_contains(ctx, dir, &touchmark, crate::rbtgeb_breviary::RBTGEB_LODE_CONCLAVE_BASE) {
+        if let Err(v) = zrbtcgp_divine_contains(
+            ctx,
+            dir,
+            &touchmark,
+            crate::rbtgeb_breviary::RBTGEB_LODE_CONCLAVE_BASE,
+        ) {
             return v;
         }
 
@@ -2003,11 +2039,14 @@ fn zrbtcgp_payor_gate(
     fixture: &str,
     policy: zrbtcgp_PayorGatePolicy,
 ) -> Option<rbtcee_Verdict> {
-    let _ = std::fs::write(dir.join("01-payor-probe.txt"), concat!(
-        "probing ",
-        crate::rbtgeb_breviary::rbtgeb_payor_base!(),
-        " credential", //
-    ));
+    let _ = std::fs::write(
+        dir.join("01-payor-probe.txt"),
+        concat!(
+            "probing ",
+            crate::rbtgeb_breviary::rbtgeb_payor_base!(),
+            " credential", //
+        ),
+    );
     match rbtcei_invoke_global(ctx, RBTGEC_CHECK_PAYOR, &[], &[]) {
         Ok(r) if r.exit_code == 0 => None,
         Ok(r) => Some(match policy {
@@ -2605,7 +2644,10 @@ fn rbtcgp_foedus_reuse(dir: &Path) -> rbtcee_Verdict {
                 ));
             }
         }
-        let _ = std::fs::write(dir.join("05-avow.txt"), crate::rbtgeb_breviary::RBTGEB_AVOW_PAST);
+        let _ = std::fs::write(
+            dir.join("05-avow.txt"),
+            crate::rbtgeb_breviary::RBTGEB_AVOW_PAST,
+        );
 
         // Don each mantle and reach Artifact Registry — proves the
         // standing freehold's mantle credentials are LIVE (the assertion the
@@ -2927,11 +2969,16 @@ fn rbtcgp_polity_denial(dir: &Path) -> rbtcee_Verdict {
         // Step 1: positive baseline — the freehold subject is presumed already
         // brevetted onto retriever (freehold-establish's job), so the don must
         // succeed before this fixture touches anything.
-        match zrbtcgp_mantle_don_status(ctx, dir, RBTGEC_MANTLE_RETRIEVER, concat!(
-            "01-",
-            crate::rbtgeb_breviary::rbtgeb_don_base!(),
-            "-baseline", //
-        )) {
+        match zrbtcgp_mantle_don_status(
+            ctx,
+            dir,
+            RBTGEC_MANTLE_RETRIEVER,
+            concat!(
+                "01-",
+                crate::rbtgeb_breviary::rbtgeb_don_base!(),
+                "-baseline", //
+            ),
+        ) {
             Ok(0) => {}
             Ok(status) => {
                 return rbtcee_Verdict::Fail(format!(
@@ -3108,11 +3155,15 @@ fn rbtcgp_polity_denial(dir: &Path) -> rbtcee_Verdict {
         // drives the same real verb under the http-fault seam and asserts the exact
         // terrier band. Pre-clean any muniment a prior failed run left behind, so the
         // engross drive's REAL create is a fresh write, not a 412-present.
-        zrbtcgp_terrier_poison_sweep(ctx, dir, concat!(
-            "06-",
-            crate::rbtgeb_breviary::rbtgeb_terrier_base!(),
-            "-preclean", //
-        ));
+        zrbtcgp_terrier_poison_sweep(
+            ctx,
+            dir,
+            concat!(
+                "06-",
+                crate::rbtgeb_breviary::rbtgeb_terrier_base!(),
+                "-preclean", //
+            ),
+        );
 
         // engross band — brevet's first act is the muniment engross; the fault forces
         // the create's captured code, rejecting before any IAM binding runs.
@@ -3217,11 +3268,15 @@ fn rbtcgp_polity_denial(dir: &Path) -> rbtcee_Verdict {
         }
 
         // Final sweep — leave the terrier exactly as found (no synthetic muniment).
-        zrbtcgp_terrier_poison_sweep(ctx, dir, concat!(
-            "10-",
-            crate::rbtgeb_breviary::rbtgeb_terrier_base!(),
-            "-final-sweep", //
-        ));
+        zrbtcgp_terrier_poison_sweep(
+            ctx,
+            dir,
+            concat!(
+                "10-",
+                crate::rbtgeb_breviary::rbtgeb_terrier_base!(),
+                "-final-sweep", //
+            ),
+        );
 
         let _ = std::fs::write(dir.join("11-passed.txt"), "passed");
         rbtcee_Verdict::Pass
@@ -3369,11 +3424,15 @@ fn rbtcgp_parley(dir: &Path) -> rbtcee_Verdict {
         // onto retriever (freehold-establish's job), so rehearse must show the
         // muniment before this fixture touches anything. This is parley's positive
         // baseline — the roll analogue of polity-denial's baseline don.
-        let baseline = match zrbtcgp_rehearse_roll(ctx, dir, concat!(
-            "02-",
-            crate::rbtgeb_breviary::rbtgeb_terrier_rehearse_base!(),
-            "-baseline", //
-        )) {
+        let baseline = match zrbtcgp_rehearse_roll(
+            ctx,
+            dir,
+            concat!(
+                "02-",
+                crate::rbtgeb_breviary::rbtgeb_terrier_rehearse_base!(),
+                "-baseline", //
+            ),
+        ) {
             Ok(r) => r,
             Err(v) => return v,
         };
@@ -3434,12 +3493,16 @@ fn rbtcgp_parley(dir: &Path) -> rbtcee_Verdict {
         // leaves the subject unseated (which would fail every downstream picket
         // fixture that dons retriever), so best-effort restore before surfacing. This
         // is the sole window between the unseat and the restore brevet.
-        let after_unseat = match zrbtcgp_rehearse_roll(ctx, dir, concat!(
-            "04-",
-            crate::rbtgeb_breviary::rbtgeb_terrier_rehearse_base!(),
-            "-",
-            crate::rbtgeb_breviary::rbtgeb_citizen_unseat_past!(), //
-        )) {
+        let after_unseat = match zrbtcgp_rehearse_roll(
+            ctx,
+            dir,
+            concat!(
+                "04-",
+                crate::rbtgeb_breviary::rbtgeb_terrier_rehearse_base!(),
+                "-",
+                crate::rbtgeb_breviary::rbtgeb_citizen_unseat_past!(), //
+            ),
+        ) {
             Ok(r) => r,
             Err(v) => {
                 let _ = crate::rbtcgf_freehold::rbtcgf_invoke_logged(
@@ -3519,11 +3582,15 @@ fn rbtcgp_parley(dir: &Path) -> rbtcee_Verdict {
         // Step 5: roll after restore — the muniment STANDS again (engross is immediate
         // in the terrier). The subject is brevetted from step 4, so no restore needed
         // on failure past here.
-        let after_restore = match zrbtcgp_rehearse_roll(ctx, dir, concat!(
-            "06-",
-            crate::rbtgeb_breviary::rbtgeb_terrier_rehearse_base!(),
-            "-restored", //
-        )) {
+        let after_restore = match zrbtcgp_rehearse_roll(
+            ctx,
+            dir,
+            concat!(
+                "06-",
+                crate::rbtgeb_breviary::rbtgeb_terrier_rehearse_base!(),
+                "-restored", //
+            ),
+        ) {
             Ok(r) => r,
             Err(v) => return v,
         };
@@ -3636,10 +3703,13 @@ fn zrbtcgp_assert_unseised(
 fn rbtcgp_wsl_lifecycle(dir: &Path) -> rbtcee_Verdict {
     rbtccc_with_ctx(|ctx| {
         // Step 1: underpin the pinned Ubuntu rootfs version into a fresh Lode.
-        let _ = std::fs::write(dir.join("01-underpin.txt"), concat!(
-            crate::rbtgeb_breviary::rbtgeb_lode_underpin_progressive!(),
-            " wsl rootfs", //
-        ));
+        let _ = std::fs::write(
+            dir.join("01-underpin.txt"),
+            concat!(
+                crate::rbtgeb_breviary::rbtgeb_lode_underpin_progressive!(),
+                " wsl rootfs", //
+            ),
+        );
         let underpin = match rbtcei_invoke_global(
             ctx,
             RBTGEC_UNDERPIN_WSL,
@@ -3672,7 +3742,12 @@ fn rbtcgp_wsl_lifecycle(dir: &Path) -> rbtcee_Verdict {
         };
 
         // Step 2: divine enumerate shows the new Lode.
-        if let Err(v) = zrbtcgp_divine_contains(ctx, dir, &touchmark, crate::rbtgeb_breviary::RBTGEB_LODE_UNDERPIN_BASE) {
+        if let Err(v) = zrbtcgp_divine_contains(
+            ctx,
+            dir,
+            &touchmark,
+            crate::rbtgeb_breviary::RBTGEB_LODE_UNDERPIN_BASE,
+        ) {
             return v;
         }
 
@@ -3774,10 +3849,13 @@ const RBTCGP_PODVM_TRUST_POSTURE_FRAGMENT: &str = "attests only the digest obser
 fn rbtcgp_podvm_lifecycle(dir: &Path) -> rbtcee_Verdict {
     rbtccc_with_ctx(|ctx| {
         // Step 1: immure the podvm-wsl family + version into a fresh Lode.
-        let _ = std::fs::write(dir.join("01-immure.txt"), concat!(
-            crate::rbtgeb_breviary::rbtgeb_lode_immure_progressive!(),
-            " podvm-wsl disk leaves", //
-        ));
+        let _ = std::fs::write(
+            dir.join("01-immure.txt"),
+            concat!(
+                crate::rbtgeb_breviary::rbtgeb_lode_immure_progressive!(),
+                " podvm-wsl disk leaves", //
+            ),
+        );
         let immure = match rbtcei_invoke_global(
             ctx,
             RBTGEC_IMMURE_PODVM,
@@ -3810,7 +3888,12 @@ fn rbtcgp_podvm_lifecycle(dir: &Path) -> rbtcee_Verdict {
         };
 
         // Step 2: divine enumerate shows the new Lode as a cohort.
-        let after = match zrbtcgp_divine_contains(ctx, dir, &touchmark, crate::rbtgeb_breviary::RBTGEB_LODE_IMMURE_BASE) {
+        let after = match zrbtcgp_divine_contains(
+            ctx,
+            dir,
+            &touchmark,
+            crate::rbtgeb_breviary::RBTGEB_LODE_IMMURE_BASE,
+        ) {
             Ok(s) => s,
             Err(v) => return v,
         };
@@ -4049,19 +4132,28 @@ fn rbtcgp_batch_vouch_lifecycle(dir: &Path) -> rbtcee_Verdict {
             return v;
         }
 
-        let hallmark = match rbtcei_ordain_capture(ctx, dir, vessel_dir, &[], concat!(
-            "01-",
-            crate::rbtgeb_breviary::rbtgeb_ark_ordain_base!(), //
-        )) {
+        let hallmark = match rbtcei_ordain_capture(
+            ctx,
+            dir,
+            vessel_dir,
+            &[],
+            concat!(
+                "01-",
+                crate::rbtgeb_breviary::rbtgeb_ark_ordain_base!(), //
+            ),
+        ) {
             Ok(h) => h,
             Err(v) => return v,
         };
 
         // Plant pending state: jettison the vouch ark, leaving image+about.
-        let _ = std::fs::write(dir.join("02-plant-jettison.txt"), concat!(
-            "jettisoning ",
-            crate::rbtgeb_breviary::rbtgeb_ark_vouch_base!(), //
-        ));
+        let _ = std::fs::write(
+            dir.join("02-plant-jettison.txt"),
+            concat!(
+                "jettisoning ",
+                crate::rbtgeb_breviary::rbtgeb_ark_vouch_base!(), //
+            ),
+        );
         let jettison_locator = rbtcei_gar_ref_categorical(
             RBTCGP_GAR_CATEGORY_HALLMARKS,
             RBTCGP_ARK_BASENAME_VOUCH,
@@ -4090,10 +4182,13 @@ fn rbtcgp_batch_vouch_lifecycle(dir: &Path) -> rbtcee_Verdict {
         }
 
         // Tally — expect pending classification on our hallmark.
-        let _ = std::fs::write(dir.join("03-tally-pending.txt"), concat!(
-            crate::rbtgeb_breviary::rbtgeb_hallmark_tally_progressive!(),
-            " for pending", //
-        ));
+        let _ = std::fs::write(
+            dir.join("03-tally-pending.txt"),
+            concat!(
+                crate::rbtgeb_breviary::rbtgeb_hallmark_tally_progressive!(),
+                " for pending", //
+            ),
+        );
         let tally_pending = match rbtcei_invoke_global(ctx, RBTGEC_TALLY_HALLMARKS, &[], &[]) {
             Ok(r) if r.exit_code == 0 => r,
             Ok(r) => {
@@ -4140,10 +4235,13 @@ fn rbtcgp_batch_vouch_lifecycle(dir: &Path) -> rbtcee_Verdict {
         }
 
         // Batch vouch — should detect the pending hallmark and re-create vouch.
-        let _ = std::fs::write(dir.join("04-batch-vouch.txt"), concat!(
-            "running batch ",
-            crate::rbtgeb_breviary::rbtgeb_ark_vouch_base!(), //
-        ));
+        let _ = std::fs::write(
+            dir.join("04-batch-vouch.txt"),
+            concat!(
+                "running batch ",
+                crate::rbtgeb_breviary::rbtgeb_ark_vouch_base!(), //
+            ),
+        );
         match rbtcei_invoke_global(ctx, RBTGEC_VOUCH_HALLMARKS, &[], &[]) {
             Ok(r) if r.exit_code == 0 => {}
             Ok(r) => {
@@ -4162,11 +4260,14 @@ fn rbtcgp_batch_vouch_lifecycle(dir: &Path) -> rbtcee_Verdict {
         }
 
         // Tally — expect vouched after batch_vouch.
-        let _ = std::fs::write(dir.join("05-tally-vouched.txt"), concat!(
-            crate::rbtgeb_breviary::rbtgeb_hallmark_tally_progressive!(),
-            " for ",
-            crate::rbtgeb_breviary::rbtgeb_ark_vouch_past!(), //
-        ));
+        let _ = std::fs::write(
+            dir.join("05-tally-vouched.txt"),
+            concat!(
+                crate::rbtgeb_breviary::rbtgeb_hallmark_tally_progressive!(),
+                " for ",
+                crate::rbtgeb_breviary::rbtgeb_ark_vouch_past!(), //
+            ),
+        );
         let tally_vouched = match rbtcei_invoke_global(ctx, RBTGEC_TALLY_HALLMARKS, &[], &[]) {
             Ok(r) if r.exit_code == 0 => r,
             Ok(r) => {
@@ -4400,7 +4501,10 @@ fn zrbtcgp_sederunt_ready_arc(ctx: &mut rbtcei_Context, dir: &Path) -> Result<()
             )));
         }
     }
-    let _ = std::fs::write(dir.join("01-avow-baseline.txt"), crate::rbtgeb_breviary::RBTGEB_AVOW_PAST);
+    let _ = std::fs::write(
+        dir.join("01-avow-baseline.txt"),
+        crate::rbtgeb_breviary::RBTGEB_AVOW_PAST,
+    );
     Ok(())
 }
 
