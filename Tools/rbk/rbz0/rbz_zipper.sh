@@ -65,16 +65,16 @@ zrbz_kindle() {
   z_mod="rbo0/rbob_cli.sh"
   buz_enroll RBZ_CRUCIBLE_CHARGE  "rbw-cC"  "${z_mod}" "rbob_charge"       "imprint"  "${RBCG_CHARGE_BASE_LETTRINE} Crucible (${RBCG_SENTRY_BASE_LETTRINE} + Pentacle + ${RBCG_BOTTLE_BASE_LETTRINE} containers)"
   buz_enroll RBZ_CRUCIBLE_QUENCH  "rbw-cQ"  "${z_mod}" "rbob_quench"       "imprint"  "${RBCG_QUENCH_BASE_LETTRINE} Crucible"
-  buz_enroll RBZ_CRUCIBLE_SSH     "rbw-cS"  "${z_mod}" "rbob_ssh"          "imprint"  "SSH into the ${RBCG_BOTTLE_BASE_LETTRINE} container"
+  buz_enroll RBZ_CRUCIBLE_SSH     "rbw-cS"  "${z_mod}" "rbob_ssh"          "imprint"  "Opens a terminal login by ssh into the ${RBCG_BOTTLE_BASE_LETTRINE} Container of a running Crucible, entering through the ${BUBG_STATION_BASE_LETTRINE} port the ${RBCG_NAMEPLATE_BASE_LETTRINE} publishes and passing the ${RBCG_SENTRY_BASE_LETTRINE} Container on the way in, as an outside client would."
   buz_enroll RBZ_CRUCIBLE_HAIL    "rbw-ch"  "${z_mod}" "rbob_hail"         "param1"   "Shell into the ${RBCG_SENTRY_BASE_LETTRINE} container"
   buz_enroll RBZ_CRUCIBLE_RACK    "rbw-cr"  "${z_mod}" "rbob_rack"         "param1"   "Shell into the ${RBCG_BOTTLE_BASE_LETTRINE} container"
   buz_enroll RBZ_CRUCIBLE_SCRY    "rbw-cs"  "${z_mod}" "rbob_scry"         "param1"   "Observe network traffic on Crucible containers"
-  buz_enroll RBZ_CRUCIBLE_WRIT    "rbw-cw"  "${z_mod}" "rbob_writ"         "imprint"  "Non-interactive exec in ${RBCG_SENTRY_BASE_LETTRINE} container"
-  buz_enroll RBZ_CRUCIBLE_FIAT    "rbw-cf"  "${z_mod}" "rbob_fiat"         "imprint"  "Non-interactive exec in Pentacle container"
-  buz_enroll RBZ_CRUCIBLE_BARK    "rbw-cb"  "${z_mod}" "rbob_bark"         "imprint"  "Non-interactive exec in ${RBCG_BOTTLE_BASE_LETTRINE} container"
-  buz_enroll RBZ_CRUCIBLE_ACTIVE  "rbw-cic" "${z_mod}" "rbob_charged"      "param1"   "Check whether the Crucible is ${RBCG_CHARGE_PAST} (compose project has running containers)"
-  buz_enroll RBZ_CRUCIBLE_KLUDGE_BOTTLE "rbw-cKB" "${z_mod}" "rbob_kludge_bottle" "param1" "${RBCG_ARK_KLUDGE_BASE_LETTRINE} ${RBCG_BOTTLE_BASE_LETTRINE} ${RBCG_VESSEL_BASE} and ${RBCG_NAMEPLATE_MITRE_BASE} ${RBCG_HALLMARK_BASE} into ${RBCG_NAMEPLATE_BASE}"
-  buz_enroll RBZ_CRUCIBLE_KLUDGE_SENTRY "rbw-cKS" "${z_mod}" "rbob_kludge_sentry" "param1" "${RBCG_ARK_KLUDGE_BASE_LETTRINE} ${RBCG_SENTRY_BASE_LETTRINE} ${RBCG_VESSEL_BASE} and ${RBCG_NAMEPLATE_MITRE_BASE} ${RBCG_HALLMARK_BASE} into ${RBCG_NAMEPLATE_BASE}"
+  buz_enroll RBZ_CRUCIBLE_WRIT    "rbw-cw"  "${z_mod}" "rbob_writ"         "imprint"  "Runs one command inside the ${RBCG_SENTRY_BASE_LETTRINE} Container of a running Crucible, with no terminal, passing it the arguments given and answering with that command's own exit status."
+  buz_enroll RBZ_CRUCIBLE_FIAT    "rbw-cf"  "${z_mod}" "rbob_fiat"         "imprint"  "Runs one command inside the Pentacle Container of a running Crucible, with no terminal, passing it the arguments given and answering with that command's own exit status."
+  buz_enroll RBZ_CRUCIBLE_BARK    "rbw-cb"  "${z_mod}" "rbob_bark"         "imprint"  "Runs one command inside the ${RBCG_BOTTLE_BASE_LETTRINE} Container of a running Crucible, with no terminal, passing it the arguments given and answering with that command's own exit status."
+  buz_enroll RBZ_CRUCIBLE_ACTIVE  "rbw-cic" "${z_mod}" "rbob_charged"      "param1"   "Answers whether the Crucible a ${RBCG_NAMEPLATE_BASE_LETTRINE} names stands ${RBCG_CHARGE_PAST_LETTRINE}, judged by whether its compose project holds running containers: it succeeds when one does and fails quietly when none does, so a script can branch on it."
+  buz_enroll RBZ_CRUCIBLE_KLUDGE_BOTTLE "rbw-cKB" "${z_mod}" "rbob_kludge_bottle" "param1" "Performs a ${RBCG_ARK_KLUDGE_BASE_LETTRINE} of the ${RBCG_BOTTLE_BASE} ${RBCG_VESSEL_BASE_LETTRINE} a ${RBCG_NAMEPLATE_BASE_LETTRINE} names, then writes the resulting ${RBCG_HALLMARK_BASE_LETTRINE} into that ${RBCG_NAMEPLATE_BASE_LETTRINE} at once, so a local build reaches the next ${RBCG_CHARGE_BASE_LETTRINE} in one step."
+  buz_enroll RBZ_CRUCIBLE_KLUDGE_SENTRY "rbw-cKS" "${z_mod}" "rbob_kludge_sentry" "param1" "Performs a ${RBCG_ARK_KLUDGE_BASE_LETTRINE} of the ${RBCG_SENTRY_BASE} ${RBCG_VESSEL_BASE_LETTRINE} a ${RBCG_NAMEPLATE_BASE_LETTRINE} names, then writes the resulting ${RBCG_HALLMARK_BASE_LETTRINE} into that ${RBCG_NAMEPLATE_BASE_LETTRINE} at once, so a local build reaches the next ${RBCG_CHARGE_BASE_LETTRINE} in one step."
 
   # Depot — GCP project infrastructure (rbw-d, UPPER=mutates, lower=read)
   buz_group RBZ__GROUP_DEPOT      "rbw-d"   "${RBCG_DEPOT_BASE_LETTRINE} — GCP project infrastructure"
@@ -83,9 +83,9 @@ zrbz_kindle() {
   buz_enroll RBZ_UNMAKE_DEPOT           "rbw-dU"  "${z_mod}" "rbgp_depot_unmake"  "param1"  "Permanently remove a ${RBCG_DEPOT_BASE} (operator supplies ${RBCG_DEPOT_BASE} project ID)"
   buz_enroll RBZ_LIST_DEPOT             "rbw-dl"  "${z_mod}" "rbgp_depot_list"    ""  "List all active ${RBCG_DEPOT_PLURAL}"
   buz_enroll RBZ_LIST_BILLING_LINKS     "rbw-db"  "${z_mod}" "rbgp_billing_links" ""  "Lists the projects linked to the GCP Billing Account of the ${RBCG_PAYOR_BASE_LETTRINE} Role and counts them, linking and unlinking none."
-  buz_enroll RBZ_INFO_DEPOT             "rbw-di"  "${z_mod}" "rbgp_depot_info"    ""  "Run egress posture checks against the live ${RBCG_DEPOT_POSSESSIVE} worker pools"
+  buz_enroll RBZ_INFO_DEPOT             "rbw-di"  "${z_mod}" "rbgp_depot_info"    ""  "Checks the egress posture of the live RB ${RBCG_DEPOT_BASE_LETTRINE}: as the ${RBCG_PAYOR_BASE_LETTRINE} Role, it submits a probe to each of the two build worker pools, Tethered and Airgap, and reports whether each answers the two addresses the probe asks as its posture predicts: example.com reached from the Tethered pool and refused from the Airgap one, and Google's storage reached from both."
   buz_enroll RBZ_RECOGNOSCE_DEPOT       "rbw-dr"  "${z_mod}" "rbgp_depot_recognosce"  ""  "${RBCG_DEPOT_RECOGNOSCE_BASE_LETTRINE} a ${RBCG_DEPOT_POSSESSIVE} founding — confirm ${RBCG_MANTLE_BASE} SAs, capability-sets, and AR audit config against live GCP"
-  buz_enroll RBZ_ATTRIBUTION_DEPOT      "rbw-da"  "${z_mod}" "rbgp_attribution_trail" ""  "Print the ${RBCG_DEPOT_POSSESSIVE} AR Data-Access attribution trail — recent audit entries naming the acting ${RBCG_MANTLE_BASE} SA and the human federate subject"
+  buz_enroll RBZ_ATTRIBUTION_DEPOT      "rbw-da"  "${z_mod}" "rbgp_attribution_trail" ""  "Prints the recent Data-Access audit entries of the RB ${RBCG_DEPOT_BASE_LETTRINE} registry, each naming the ${RBCG_MANTLE_BASE_LETTRINE} service account that acted and the federated ${RBCG_CITIZEN_BASE_LETTRINE} behind it, so an access can be traced to a person."
 
   # Manor — IdP federation founding (rbw-m). The payor founding trio —
   # affiance / jilt / gird (gird seats a fresh depot's first governor, the one
@@ -144,8 +144,8 @@ zrbz_kindle() {
   # tabtargets — it never reimplements the composed verbs.
   buz_group RBZ__GROUP_FACILITY   "rbw-q"   "Facility — synthetic-federation test-bed lifecycle"
   z_mod="rbx0/rbxk_cli.sh"
-  buz_enroll RBZ_SETUP_KEYCLOAK         "rbw-qjK" "${z_mod}" "rbxk_setup"    ""        "Stand up the Keycloak programmatic test facility — ${RBCG_CHARGE_BASE} fdkyclk, render its ephemeral JWKS into the ignored live regime, ${RBCG_MANOR_AFFIANCE_BASE} rbef_keycloak (mutates cloud via ${RBCG_MANOR_AFFIANCE_BASE})"
-  buz_enroll RBZ_TEARDOWN_KEYCLOAK      "rbw-qjQ" "${z_mod}" "rbxk_teardown" ""        "Tear down the Keycloak test facility — ${RBCG_MANOR_JILT_BASE} rbef_keycloak, then ${RBCG_QUENCH_BASE} fdkyclk (idempotent)"
+  buz_enroll RBZ_SETUP_KEYCLOAK         "rbw-qjK" "${z_mod}" "rbxk_setup"    ""        "Stands up the Keycloak facility that exercises federation without a real identity provider: it brings up the fdkyclk Crucible, writes the facility's short-lived signing keys into the local RBRF Regime, which is never committed, and seats the rbef_keycloak ${RBCG_FOEDUS_BASE_LETTRINE} through ${RBCG_MANOR_AFFIANCE_BASE_LETTRINE}, so it changes cloud state."
+  buz_enroll RBZ_TEARDOWN_KEYCLOAK      "rbw-qjQ" "${z_mod}" "rbxk_teardown" ""        "Takes the Keycloak facility down again: ${RBCG_MANOR_JILT_BASE_LETTRINE} removes the rbef_keycloak ${RBCG_FOEDUS_BASE_LETTRINE}, then the fdkyclk Crucible is brought down. Run where nothing stands, it does no harm."
 
   # Lode — fetched-side universal capture (rbw-l, UPPER=mutates GAR/cost, lower=read-only)
   buz_group RBZ__GROUP_LODE       "rbw-l"   "${RBCG_LODE_BASE_LETTRINE} — Fetched-side universal capture"
@@ -156,7 +156,7 @@ zrbz_kindle() {
   buz_enroll RBZ_IMMURE_PODVM           "rbw-lI"  "${z_mod}" "rbldv_immure"        "param1"  "${RBCG_LODE_IMMURE_BASE_LETTRINE} podman-machine disk leaves of one quay family into a ${RBCG_LODE_BASE_LETTRINE} (capture; args: family version)"
   buz_enroll RBZ_DIVINE_LODES           "rbw-ld"  "${z_mod}" "rbldl_divine"        ""        "${RBCG_LODE_DIVINE_BASE_LETTRINE} ${RBCG_LODE_PLURAL_LETTRINE} — enumerate every ${RBCG_LODE_BASE_LETTRINE} by touchmark (read-only)"
   buz_enroll RBZ_AUGUR_LODE             "rbw-la"  "${z_mod}" "rbldl_augur"         "param1"  "${RBCG_LODE_AUGUR_BASE_LETTRINE} a ${RBCG_LODE_BASE_LETTRINE} — inspect member tags and decode its rbi_vouch envelope (read-only)"
-  buz_enroll RBZ_PRESAGE_IMMURE         "rbw-lp"  "${z_mod}" "rbldv_presage"       "param1"  "Presage an ${RBCG_LODE_IMMURE_BASE} — show what it would capture for one quay family (read-only; args: family [version])"
+  buz_enroll RBZ_PRESAGE_IMMURE         "rbw-lp"  "${z_mod}" "rbldv_presage"       "param1"  "Shows what an ${RBCG_LODE_IMMURE_BASE_LETTRINE} would capture for one quay family, and optionally one version of it, without capturing anything: the disk leaves it would select and where each one comes from."
   buz_enroll RBZ_BANISH_LODE            "rbw-lB"  "${z_mod}" "rbldl_banish"        "param1"  "${RBCG_LODE_BANISH_BASE_LETTRINE} a ${RBCG_LODE_BASE_LETTRINE} — delete the whole rbi_ld/<touchmark> package"
 
   # Guide — human-directed procedures (rbw-g)
