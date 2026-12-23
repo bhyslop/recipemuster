@@ -25,6 +25,10 @@ set -euo pipefail
 test -z "${ZRBRD_SOURCED:-}" || buc_die_now "Module rbrd multiply sourced - check sourcing hierarchy"
 ZRBRD_SOURCED=1
 
+# The surface forms of the governed words this module speaks. The sourced file
+# carries its own inclusion guard, so a sibling sourcing it costs nothing.
+source "${BASH_SOURCE[0]%/*}/../rbc0/rbcg_breviary.sh" || buc_die_now "Failed to source rbcg_breviary.sh"
+
 ######################################################################
 # Internal Functions (zrbrd_*)
 
@@ -38,9 +42,9 @@ zrbrd_kindle() {
 
   buv_regime_enroll RBRD
 
-  buv_group_enroll "Depot Identity"
-  buv_string_enroll  RBRD_CLOUD_PREFIX         2   11  "Prefix for cloud-visible resource names (depot project, GAR repo, pool stem)"
-  buv_string_enroll  RBRD_DEPOT_MONIKER        1   26  "Depot moniker — paired with CLOUD_PREFIX to derive depot project ID, GAR repo, and pool stem"
+  buv_group_enroll "${RBCG_DEPOT_BASE_LETTRINE} Identity"
+  buv_string_enroll  RBRD_CLOUD_PREFIX         2   11  "Prefix for cloud-visible resource names (${RBCG_DEPOT_BASE} project, GAR repo, pool stem)"
+  buv_string_enroll  RBRD_DEPOT_MONIKER        1   26  "${RBCG_DEPOT_BASE_LETTRINE} moniker — paired with CLOUD_PREFIX to derive ${RBCG_DEPOT_BASE} project ID, GAR repo, and pool stem"
 
   buv_group_enroll "GCP Region"
   buv_gname_enroll   RBRD_GCP_REGION           1   32  "GCP region"

@@ -25,6 +25,10 @@ set -euo pipefail
 test -z "${ZRBRP_SOURCED:-}" || buc_die_now "Module rbrp multiply sourced - check sourcing hierarchy"
 ZRBRP_SOURCED=1
 
+# The surface forms of the governed words this module speaks. The sourced file
+# carries its own inclusion guard, so a sibling sourcing it costs nothing.
+source "${BASH_SOURCE[0]%/*}/../rbc0/rbcg_breviary.sh" || buc_die_now "Failed to source rbcg_breviary.sh"
+
 ######################################################################
 # Internal Functions (zrbrp_*)
 
@@ -38,11 +42,11 @@ zrbrp_kindle() {
 
   buv_regime_enroll RBRP
 
-  buv_group_enroll "Payor Project Identity"
+  buv_group_enroll "${RBCG_PAYOR_BASE_LETTRINE} Project Identity"
   buv_string_enroll  RBRP_PAYOR_PROJECT_ID  1  128  "GCP project hosting OAuth client"
 
   buv_group_enroll "Billing Configuration"
-  buv_string_enroll  RBRP_BILLING_ACCOUNT_ID  0  20  "Billing account for depot projects"
+  buv_string_enroll  RBRP_BILLING_ACCOUNT_ID  0  20  "Billing account for ${RBCG_DEPOT_BASE} projects"
 
   buv_group_enroll "OAuth Configuration"
   # min=0 deliberate — not every operator has a Payor identity (Retriever-only
@@ -75,7 +79,7 @@ zrbrp_enforce() {
   # Custom format checks beyond buv_ type system
   zrbgc_sentinel
   [[ "${RBRP_PAYOR_PROJECT_ID}" =~ ${RBGC_GLOBAL_PAYOR_REGEX} ]] \
-    || buc_reject "${BUBG_REGIME_DENTIL}" "RBRP_PAYOR_PROJECT_ID does not match payor project pattern"
+    || buc_reject "${BUBG_REGIME_DENTIL}" "RBRP_PAYOR_PROJECT_ID does not match ${RBCG_PAYOR_BASE} project pattern"
 
   if test -n "${RBRP_BILLING_ACCOUNT_ID}"; then
     [[ "${RBRP_BILLING_ACCOUNT_ID}" =~ ^[A-Z0-9]{6}-[A-Z0-9]{6}-[A-Z0-9]{6}$ ]] \

@@ -70,7 +70,7 @@ rbhpq_quota_build() {
   buh_line     "   It computes: quota_vCPUs / machine_vCPUs >= RBRR_GCB_MIN_CONCURRENT_BUILDS"
   buh_e
   buh_section  "2. Check CPU Quota:"
-  buh_line     "   Private pool quota is tracked under the depot project."
+  buh_line     "   Private pool quota is tracked under the ${RBCG_DEPOT_BASE} project."
   buh_e
   buym_href_yawp "https://console.cloud.google.com/iam-admin/quotas?project=${RBDC_DEPOT_PROJECT_ID}" "https://console.cloud.google.com/iam-admin/quotas?project=${RBDC_DEPOT_PROJECT_ID}"; local -r z_href_check_quotas="${z_buym_yelp}"
   buh_line     "   Go to: ${z_href_check_quotas}"
