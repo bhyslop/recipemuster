@@ -29,6 +29,9 @@ ZRBHOCC_SOURCED=1
 source "${BASH_SOURCE[0]%/*}/../../buk/bub0/bubg_breviary.sh" || exit 1
 source "${BASH_SOURCE[0]%/*}/../rbc0/rbcg_breviary.sh" || exit 1
 
+# The track every other one assumes: how tabtargets are named and run, what a
+# regime is and where its files live, and how to read a failure the tools
+# report.
 rbhocc_crash_course() {
   zrbho0_sentinel
 
