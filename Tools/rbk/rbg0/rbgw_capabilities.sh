@@ -50,6 +50,10 @@ zrbgw_kindle() {
   zrbgi_sentinel
   zrbuh_sentinel
 
+  # The stem names the governor module this file was cut from, and stands so the
+  # file a run leaves behind keeps its name.
+  readonly ZRBGW_PREFIX="${BURD_TEMP_DIR}/rbgg_"
+
   readonly ZRBGW_KINDLED=1
 }
 
@@ -68,6 +72,11 @@ rbgw_grant_retriever_capabilities() {
 
   local -r zSECRET_token="${1:-}"
   local -r z_member_email="${2:-}"
+
+  buc_doc_brief "Grant the ${RBCG_RETRIEVER_BASE} role's complete set of resource grants to one service account"
+  buc_doc_param "token"        "OAuth bearer token authorized to grant on the project"
+  buc_doc_param "member_email" "Service account the grants are made to"
+  buc_doc_shown || return 0
 
   test -n "${zSECRET_token}"        || buc_die_now "rbgw_grant_retriever_capabilities: token required"
   test -n "${z_member_email}" || buc_die_now "rbgw_grant_retriever_capabilities: member email required"
@@ -101,6 +110,11 @@ rbgw_grant_director_capabilities() {
 
   local -r zSECRET_token="${1:-}"
   local -r z_member_email="${2:-}"
+
+  buc_doc_brief "Grant the ${RBCG_DIRECTOR_BASE} role's complete set of resource grants to one service account"
+  buc_doc_param "token"        "OAuth bearer token authorized to grant on the project and its registry repository"
+  buc_doc_param "member_email" "Service account the grants are made to"
+  buc_doc_shown || return 0
 
   test -n "${zSECRET_token}"        || buc_die_now "rbgw_grant_director_capabilities: token required"
   test -n "${z_member_email}" || buc_die_now "rbgw_grant_director_capabilities: member email required"
@@ -172,6 +186,11 @@ rbgw_grant_director_capabilities() {
   local z_gar_set_infix=""
   local z_gar_get_code=""
 
+  # The writer-add below reads its policy back from the file this infix names
+  local -r z_gar_complete_infix="director_gar_complete_iam"
+  local -r z_gar_intermediate="${ZRBUH_PREFIX}${z_gar_complete_infix}${ZRBUH_POSTFIX_JSON}"
+  local -r z_gar_set_body="${ZRBGW_PREFIX}gar_complete_policy_body.json"
+
   while :; do
     z_gar_prop_attempt=$((z_gar_prop_attempt + 1))
     z_gar_get_infix="director_gar_get_iam-${z_gar_prop_elapsed}s"
@@ -202,15 +221,13 @@ rbgw_grant_director_capabilities() {
     z_gar_partial=$(rbgi_jq_add_member_to_role_capture "${z_gar_get_infix}" "roles/artifactregistry.repoAdmin" "serviceAccount:${z_member_email}" "") \
       || buc_die_now "Failed to add ${RBCG_DIRECTOR_BASE_LETTRINE} repoAdmin to GAR IAM policy"
 
-    local z_gar_intermediate="${BURD_TEMP_DIR}/rbuh_director_gar_complete_iam_u_resp.json"
     printf '%s\n' "${z_gar_partial}" > "${z_gar_intermediate}" \
       || buc_die_now "Failed to write intermediate GAR IAM policy"
 
     local z_gar_complete
-    z_gar_complete=$(rbgi_jq_add_member_to_role_capture "director_gar_complete_iam" "roles/artifactregistry.writer" "serviceAccount:${RBGD_MASON_EMAIL}" "") \
+    z_gar_complete=$(rbgi_jq_add_member_to_role_capture "${z_gar_complete_infix}" "roles/artifactregistry.writer" "serviceAccount:${RBGD_MASON_EMAIL}" "") \
       || buc_die_now "Failed to add Mason writer to GAR IAM policy"
 
-    local z_gar_set_body="${BURD_TEMP_DIR}/rbgg_gar_complete_policy_body.json"
     printf '{"policy":%s}\n' "${z_gar_complete}" > "${z_gar_set_body}" \
       || buc_die_now "Failed to write GAR setIamPolicy body"
     rbuh_json "POST" "${z_gar_set_url}" "${zSECRET_token}" "${z_gar_set_infix}" "${z_gar_set_body}"
@@ -244,6 +261,11 @@ rbgw_grant_governor_capabilities() {
 
   local -r zSECRET_token="${1:-}"
   local -r z_member_email="${2:-}"
+
+  buc_doc_brief "Grant the ${RBCG_GOVERNOR_BASE} role's complete set of resource grants to one service account"
+  buc_doc_param "token"        "OAuth bearer token authorized to grant on the project"
+  buc_doc_param "member_email" "Service account the grants are made to"
+  buc_doc_shown || return 0
 
   test -n "${zSECRET_token}"        || buc_die_now "rbgw_grant_governor_capabilities: token required"
   test -n "${z_member_email}" || buc_die_now "rbgw_grant_governor_capabilities: member email required"
