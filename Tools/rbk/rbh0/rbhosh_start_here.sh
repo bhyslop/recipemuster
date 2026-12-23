@@ -58,7 +58,7 @@ rbhosh_start_here() {
   buh_line "  directory that every other track relies on, the ${RBYC_PAYOR} track among"
   buh_line "  them. Not sure it was done on this clone? Show it again: showing a"
   buh_line "  track changes nothing, and its live probes report what already stands."
-  buh_line "  Then pick ${RBCG_ARK_KLUDGE_PAST_LETTRINE} ${RBYC_CRUCIBLES} (local, no cloud) or Director subtracks"
+  buh_line "  Then pick ${RBCG_ARK_KLUDGE_PAST_LETTRINE} ${RBYC_CRUCIBLES} (local, no cloud) or ${RBCG_DIRECTOR_BASE_LETTRINE} subtracks"
   buh_line "  (requires ${RBYC_PAYOR} + ${RBYC_DEPOT})."
   buh_e
 
@@ -104,7 +104,7 @@ rbhosh_start_here() {
   buh_tt   "        " "${RBZ_ONBOARD_TADMOR_SECURITY}"
   buh_e
 
-  buh_section "Create Payor and Depot"
+  buh_section "Create ${RBCG_PAYOR_BASE_LETTRINE} and ${RBCG_DEPOT_BASE_LETTRINE}"
   buh_e
   buh_line "  A ${RBYC_DEPOT} is the facility where the team's container images are"
   buh_line "  built and stored — the ground truth other tracks rest on."
@@ -113,10 +113,10 @@ rbhosh_start_here() {
   buh_tt   "        " "${RBZ_ONBOARD_PAYOR_HB}"
   buh_e
 
-  buh_section "Director Subtracks"
+  buh_section "${RBCG_DIRECTOR_BASE_LETTRINE} Subtracks"
   buh_e
-  buh_line "  All tracks below require a provisioned ${RBYC_DEPOT} and a citizen"
-  buh_line "  ${RBCG_CITIZEN_BREVET_PAST} onto the ${RBYC_DIRECTOR} mantle, and onto the ${RBYC_RETRIEVER} mantle"
+  buh_line "  All tracks below require a provisioned ${RBYC_DEPOT} and a ${RBCG_CITIZEN_BASE}"
+  buh_line "  ${RBCG_CITIZEN_BREVET_PAST} onto the ${RBYC_DIRECTOR} ${RBCG_MANTLE_BASE}, and onto the ${RBYC_RETRIEVER} ${RBCG_MANTLE_BASE}"
   buh_line "  that ${RBYC_TALLY}, ${RBYC_PLUMB} and ${RBYC_SUMMON} wear — ${RBCG_DON_PAST} at sign-in, no key file."
   buh_e
   buh_line "    ${RBHO0_TRACK_FIRST_BUILD} (~30 min, under 10 of which is Cloud Build wall-clock)"
@@ -161,7 +161,7 @@ rbhosh_start_here() {
   buh_tt   "        " "${RBZ_ONBOARD_DIR_ANNEX}"
   buh_e
   buh_line "    ${RBYC_GRAFT} — Local Image Publishing (~10 min)"
-  buh_line "      Push a locally-built image to the Depot. The ${RBYC_DIRECTOR} owns"
+  buh_line "      Push a locally-built image to the ${RBCG_DEPOT_BASE_LETTRINE}. The ${RBYC_DIRECTOR} owns"
   buh_line "      the entire build — SLSA cannot ${RBCG_ARK_VOUCH_BASE} for this image. The ${RBCG_ARK_VOUCH_BASE_LETTRINE}"
   buh_line "      verdict reads ${RBCG_ARK_GRAFT_PAST_VERSAL}: an explicit signal that provenance stops"
   buh_line "      at the local machine. Development and prototyping workflow, not"
