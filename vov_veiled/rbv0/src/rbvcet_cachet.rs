@@ -28,7 +28,10 @@ use crate::rbvgeb_breviary;
 
 /// The cachet's fixed basename, a sibling of the regulus clone. Interior —
 /// hearting, minted at this pace's mount under the crate's rbvce_ pattern.
-const RBVCET_CACHET_FILE: &str = "cachet.env";
+const RBVCET_CACHET_FILE: &str = concat!(
+    crate::rbvgeb_breviary::rbvgeb_cachet_base!(),
+    ".env", //
+);
 
 const RBVCET_CACHET_KEY_TREE: &str = "RBTHDR_CACHET_TREE";
 const RBVCET_CACHET_KEY_TIP: &str = "RBTHDR_CACHET_TIP";
@@ -84,7 +87,8 @@ pub fn rbvcet_parse(content: &str) -> Result<rbvcet_Cachet, String> {
         }
         let (key, value) = line.split_once('=').ok_or_else(|| {
             format!(
-                "cachet line is not key=value: '{}'",
+                "{} line is not key=value: '{}'",
+                crate::rbvgeb_breviary::RBVGEB_CACHET_BASE,
                 line, //
             )
         })?;
@@ -96,7 +100,8 @@ pub fn rbvcet_parse(content: &str) -> Result<rbvcet_Cachet, String> {
             RBVCET_CACHET_KEY_WORLD => world = Some(value.to_string()),
             other => {
                 return Err(format!(
-                    "cachet carries an unknown key: '{}'",
+                    "{} carries an unknown key: '{}'",
+                    crate::rbvgeb_breviary::RBVGEB_CACHET_BASE,
                     other, //
                 ));
             }
@@ -104,25 +109,29 @@ pub fn rbvcet_parse(content: &str) -> Result<rbvcet_Cachet, String> {
     }
     let tree = tree.filter(|v| !v.is_empty()).ok_or_else(|| {
         format!(
-            "cachet missing {}",
+            "{} missing {}",
+            crate::rbvgeb_breviary::RBVGEB_CACHET_BASE,
             RBVCET_CACHET_KEY_TREE, //
         )
     })?;
     let tip = tip.filter(|v| !v.is_empty()).ok_or_else(|| {
         format!(
-            "cachet missing {}",
+            "{} missing {}",
+            crate::rbvgeb_breviary::RBVGEB_CACHET_BASE,
             RBVCET_CACHET_KEY_TIP, //
         )
     })?;
     let maintainer_head = maintainer_head.filter(|v| !v.is_empty()).ok_or_else(|| {
         format!(
-            "cachet missing {}",
+            "{} missing {}",
+            crate::rbvgeb_breviary::RBVGEB_CACHET_BASE,
             RBVCET_CACHET_KEY_MAINTAINER_HEAD, //
         )
     })?;
     let stamp = stamp.filter(|v| !v.is_empty()).ok_or_else(|| {
         format!(
-            "cachet missing {}",
+            "{} missing {}",
+            crate::rbvgeb_breviary::RBVGEB_CACHET_BASE,
             RBVCET_CACHET_KEY_STAMP, //
         )
     })?;
@@ -168,8 +177,13 @@ pub(crate) fn zrbvcet_check(
     }
     if cachet.tree != standing_tree {
         return Err(format!(
-            "cachet tree {} does not match the standing regulus's tree {} — a re-cut regulus carries no cachet",
-            cachet.tree, standing_tree, //
+            "{} tree {} does not match the standing {} tree {} — a re-cut {} carries no {}",
+            crate::rbvgeb_breviary::RBVGEB_CACHET_BASE,
+            cachet.tree,
+            crate::rbvgeb_breviary::RBVGEB_REGULUS_POSSESSIVE,
+            standing_tree,
+            crate::rbvgeb_breviary::RBVGEB_REGULUS_BASE,
+            crate::rbvgeb_breviary::RBVGEB_CACHET_BASE, //
         ));
     }
     Ok(())
@@ -204,7 +218,8 @@ pub fn rbvcet_grant(
         )
     });
     rbvcel_log::rbvcel_line(&format!(
-        "cachet granted: {} (tree {})",
+        "{} granted: {} (tree {})",
+        crate::rbvgeb_breviary::RBVGEB_CACHET_BASE,
         path.display(),
         cachet.tree, //
     ));
@@ -242,7 +257,8 @@ pub fn rbvcet_require(
         );
     }
     rbvcel_log::rbvcel_line(&format!(
-        "cachet required and verified: {} (tree {})",
+        "{} required and verified: {} (tree {})",
+        crate::rbvgeb_breviary::RBVGEB_CACHET_BASE,
         path.display(),
         cachet.tree, //
     ));

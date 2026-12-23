@@ -16,6 +16,10 @@ set -euo pipefail
 test -z "${ZRBVZ_SOURCED:-}" || return 0
 ZRBVZ_SOURCED=1
 
+# The surface forms of the governed words this module speaks. The sourced file
+# carries its own inclusion guard, so a sibling sourcing it costs nothing.
+source "${BASH_SOURCE[0]%/*}/../../Tools/rbk/rbc0/rbcg_breviary.sh" || buc_die_now "Failed to source rbcg_breviary.sh"
+
 ######################################################################
 # Colophon registry initialization
 
@@ -24,12 +28,12 @@ zrbvz_kindle() {
 
   zbuz_sentinel
 
-  buz_group RBVZ__GROUP_CEREMONY "rbvw-" "Hierophant — delivery-ceremony conductor (veiled)"
-  buz_enroll RBVZ_BUILD "rbvw-b" "rbve_cli.sh" "rbve_build" "" "Build the hierophant crate"
-  buz_enroll RBVZ_TEST  "rbvw-t" "rbve_cli.sh" "rbve_test"  "" "Run the hierophant crate tests — the cut's self-proofs"
-  buz_enroll RBVZ_ESSAI "rbvw-e" "rbve_cli.sh" "rbve_essai" "imprint" "Essai — the reversible repair cohobation (gate, cut, prove; zero remote acts; the world is the imprint)"
-  buz_enroll RBVZ_DOCIMASY "rbvw-d" "rbve_cli.sh" "rbve_docimasy" "imprint" "Docimasy — the reveal's reversible proving act (grants the cachet; the world is the imprint)"
-  buz_enroll RBVZ_OSTEND "rbvw-o" "rbve_cli.sh" "rbve_ostend" "imprint" "Ostend — the reveal's irreversible showing (the world is the imprint)"
+  buz_group RBVZ__GROUP_CEREMONY "rbvw-" "${RBCG_HIEROPHANT_BASE_LETTRINE} — delivery-ceremony conductor (veiled)"
+  buz_enroll RBVZ_BUILD "rbvw-b" "rbve_cli.sh" "rbve_build" "" "Build the ${RBCG_HIEROPHANT_BASE} crate"
+  buz_enroll RBVZ_TEST  "rbvw-t" "rbve_cli.sh" "rbve_test"  "" "Run the ${RBCG_HIEROPHANT_BASE} crate tests — the cut's self-proofs"
+  buz_enroll RBVZ_ESSAI "rbvw-e" "rbve_cli.sh" "rbve_essai" "imprint" "${RBCG_ESSAI_BASE_LETTRINE} — the reversible repair cohobation (gate, cut, prove; zero remote acts; the world is the imprint)"
+  buz_enroll RBVZ_DOCIMASY "rbvw-d" "rbve_cli.sh" "rbve_docimasy" "imprint" "${RBCG_DOCIMASY_BASE_LETTRINE} — the reveal's reversible proving act (grants the ${RBCG_CACHET_BASE}; the world is the imprint)"
+  buz_enroll RBVZ_OSTEND "rbvw-o" "rbve_cli.sh" "rbve_ostend" "imprint" "${RBCG_OSTEND_BASE_LETTRINE} — the reveal's irreversible showing (the world is the imprint)"
   buz_enroll RBVZ_ENCAMP "rbvw-p" "rbve_cli.sh" "rbve_encamp" "imprint" "Stands up a practice seat beneath an absolute practice home: a clone of the tree it runs in, the settings file and the empty secrets directory that clone needs, and its kennel built; it contacts no remote and refuses a home where a seat already stands."
 
   buz_enroll RBVZ_EPOPTEIA "rbvw-l" "rbve_cli.sh" "rbve_epopteia" "imprint" "Reads where each link the kit prints comes to rest, in a headless browser with a positive and a negative control on every page; the world is the imprint, the ref the one argument."

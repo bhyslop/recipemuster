@@ -163,7 +163,8 @@ fn zrbtcgd_build_run_lifecycle_impl(ctx: &mut rbtcei_Context, dir: &Path) -> rbt
     let vessel_dir = RBTCGP_BUSYBOX_VESSEL_DIR;
     if !ctx.rbtcei_project_root().join(vessel_dir).is_dir() {
         return rbtcee_Verdict::Fail(format!(
-            "vessel directory not found: {}",
+            "{} directory not found: {}",
+            crate::rbtgeb_breviary::RBTGEB_VESSEL_BASE,
             vessel_dir, //
         ));
     }
@@ -217,8 +218,9 @@ fn zrbtcgd_build_run_lifecycle_impl(ctx: &mut rbtcei_Context, dir: &Path) -> rbt
     }
     if !rbtcgp_docker_inspect(&image_ref) {
         return rbtcee_Verdict::Fail(format!(
-            "{}: image ark not local after pull: {}",
+            "{}: image {} not local after pull: {}",
             crate::rbtgeb_breviary::RBTGEB_ARK_SUMMON_BASE,
+            crate::rbtgeb_breviary::RBTGEB_ARK_BASE,
             image_ref, //
         ));
     }
