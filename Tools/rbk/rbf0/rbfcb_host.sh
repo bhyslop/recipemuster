@@ -36,6 +36,10 @@ source "${BASH_SOURCE[0]%/*}/../rbc0/rbcg_breviary.sh" || buc_die_now "Failed to
 test -z "${ZRBFCB_SOURCED:-}" || return 0
 ZRBFCB_SOURCED=1
 
+# The surface forms of the governed words this module speaks. The sourced file
+# carries its own inclusion guard, so a sibling sourcing it costs nothing.
+source "${BASH_SOURCE[0]%/*}/../../buk/bub0/bubg_breviary.sh" || buc_die_now "Failed to source bubg_breviary.sh"
+
 # zrbfcb_redon_tick — judge one mid-flight re-don attempt, on the poll's
 # cadence, by the status of the don its caller just ran: the don alone, never
 # the avow-folding accessor, so a lapsed sederunt fails loud here instead of
@@ -51,25 +55,27 @@ ZRBFCB_SOURCED=1
 # state (callees guard their own kindles) — so the lapse branch stays
 # unit-testable without a live build.
 zrbfcb_redon_tick() {
-  local -r z_label="${1:?zrbfcb_redon_tick: label required}"
-  local -r z_poll_tag="${2:?zrbfcb_redon_tick: poll tag required}"
+  local -r z_label="${1:-}"
+  local -r z_poll_tag="${2:-}"
   local -r z_don_rc="${3:-}"
+  test -n "${z_label}" || buc_die_now "zrbfcb_redon_tick: label required"
+  test -n "${z_poll_tag}" || buc_die_now "zrbfcb_redon_tick: poll tag required"
   test -n "${z_don_rc}" || buc_die_now "zrbfcb_redon_tick: status required"
 
   if test "${z_don_rc}" -eq 0; then
-    buc_info "${z_label}: Re-${RBCG_DON_PAST} the director mantle mid-flight (${z_poll_tag})"
+    buc_info "${z_label}: Re-${RBCG_DON_PAST} the ${RBCG_DIRECTOR_BASE} ${RBCG_MANTLE_BASE} mid-flight (${z_poll_tag})"
     return 0
   fi
 
   test "${z_don_rc}" -ne "${RBCG_ADMISSION_DENTIL}" \
-    || buc_reject "${RBCG_ADMISSION_DENTIL}" "${z_label}: re-${RBCG_DON_BASE} still denied mid-build after bounded mint retries; check director admission and service access. The build was already submitted; inspect its status before running another build"
+    || buc_reject "${RBCG_ADMISSION_DENTIL}" "${z_label}: re-${RBCG_DON_BASE} still denied mid-build after bounded mint retries; check ${RBCG_DIRECTOR_BASE} admission and service access. The build was already submitted; inspect its status before running another build"
 
   if zrbau_sederunt_live_predicate; then
     buc_warn "${z_label}: mid-flight re-${RBCG_DON_BASE} failed transiently (${z_poll_tag}) — keeping the prior token; retrying next poll"
     return 0
   fi
 
-  buc_die_now "${z_label}: ${RBCG_SEDERUNT_BASE} lapsed mid-build — the mantle cannot be re-${RBCG_DON_PAST}; open a fresh ${RBCG_SEDERUNT_BASE} with rbw-aN, then re-run"
+  buc_die_now "${z_label}: ${RBCG_SEDERUNT_BASE} lapsed mid-build — the ${RBCG_MANTLE_BASE} cannot be re-${RBCG_DON_PAST}; open a fresh ${RBCG_SEDERUNT_BASE} with rbw-aN, then re-run"
 }
 
 # zrbfcb_failure_tail — best-effort view of why a build ended short of SUCCESS:
@@ -82,9 +88,11 @@ zrbfcb_redon_tick() {
 # caller's status die to stand. Emits through buc, the stream the caller's die
 # rides. Reads ZRBFC0_BUILD_STATUS_FILE, registered by the caller.
 zrbfcb_failure_tail() {
-  local -r z_label="${1:?zrbfcb_failure_tail: label required}"
-  local -r z_build_id="${2:?zrbfcb_failure_tail: build id required}"
+  local -r z_label="${1:-}"
+  local -r z_build_id="${2:-}"
   local -r zSECRET_token="${3:-}"
+  test -n "${z_label}" || buc_die_now "zrbfcb_failure_tail: label required"
+  test -n "${z_build_id}" || buc_die_now "zrbfcb_failure_tail: build id required"
   test -n "${zSECRET_token}" || buc_die_now "zrbfcb_failure_tail: token required"
 
   local -r z_page_size=40
@@ -165,7 +173,7 @@ zrbfcb_failure_tail() {
     test "${z_code_status}" -eq 0 || z_code=""
     case "${z_code}" in
       200) : ;;
-      403) buc_warn "${z_label}: the build log read was denied (HTTP 403) — the director cannot read Cloud Logging on ${RBGD_GCB_PROJECT_ID}; no step log tail"
+      403) buc_warn "${z_label}: the build log read was denied (HTTP 403) — the ${RBCG_DIRECTOR_BASE} cannot read Cloud Logging on ${RBGD_GCB_PROJECT_ID}; no step log tail"
            return 0 ;;
       *)   buc_warn "${z_label}: the build log read failed (HTTP ${z_code:-none}; see ${z_resp_file}) — no step log tail"
            return 0 ;;
@@ -212,8 +220,10 @@ rbfcb_wait_build_completion() {
   buc_doc_param "label" "Label naming the build in messages"
   buc_doc_shown || return 0
 
-  local z_max_polls="${1:?rbfcb_wait_build_completion: max_polls required}"
-  local z_label="${2:?rbfcb_wait_build_completion: label required}"
+  local -r z_max_polls="${1:-}"
+  local -r z_label="${2:-}"
+  test -n "${z_max_polls}" || buc_die_now "rbfcb_wait_build_completion: max_polls required"
+  test -n "${z_label}" || buc_die_now "rbfcb_wait_build_completion: label required"
 
   buc_step "${z_label}: Waiting for build completion"
 
@@ -232,8 +242,8 @@ rbfcb_wait_build_completion() {
   if test "${BURE_TWEAK_NAME:-}" = "${RBCC_tweak_redon_cadence}"; then
     z_redon_cadence="${BURE_TWEAK_VALUE:-}"
     [[ "${z_redon_cadence}" =~ ^[1-9][0-9]*$ ]] \
-      || buc_die_now "redon cadence tweak: BURE_TWEAK_VALUE must be a positive poll count, got '${z_redon_cadence}'"
-    buc_log_args "redon cadence tweak: cadence forced to ${z_redon_cadence} polls"
+      || buc_die_now "redon cadence ${BUBG_TWEAK_BASE}: BURE_TWEAK_VALUE must be a positive poll count, got '${z_redon_cadence}'"
+    buc_log_args "redon cadence ${BUBG_TWEAK_BASE}: cadence forced to ${z_redon_cadence} polls"
   fi
 
   local z_status="PENDING"
@@ -482,7 +492,7 @@ rbfcb_write_script_body() {
   local -r z_dst="${2:-}"
   test -n "${z_src}" || buc_die_now "rbfcb_write_script_body: src required"
   test -n "${z_dst}" || buc_die_now "rbfcb_write_script_body: dst required"
-  local z_line
+  local z_line=""
   local z_seen_shebang=""
   test -r "${z_src}" || buc_die_now "Script not readable: ${z_src}"
   : > "${z_dst}"     || buc_die_now "Failed to truncate script body file: ${z_dst}"

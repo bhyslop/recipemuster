@@ -31,6 +31,10 @@ set -euo pipefail
 test -z "${ZRBGW_SOURCED:-}" || buc_die_now "Module rbgw multiply sourced - check sourcing hierarchy"
 ZRBGW_SOURCED=1
 
+# The surface forms of the governed words this module speaks. The sourced file
+# carries its own inclusion guard, so a sibling sourcing it costs nothing.
+source "${BASH_SOURCE[0]%/*}/../rbc0/rbcg_breviary.sh" || buc_die_now "Failed to source rbcg_breviary.sh"
+
 ######################################################################
 # Internal Functions (zrbgw_*)
 
@@ -45,6 +49,10 @@ zrbgw_kindle() {
   zrbgd_sentinel
   zrbgi_sentinel
   zrbuh_sentinel
+
+  # The stem names the governor module this file was cut from, and stands so the
+  # file a run leaves behind keeps its name.
+  readonly ZRBGW_PREFIX="${BURD_TEMP_DIR}/rbgg_"
 
   readonly ZRBGW_KINDLED=1
 }
@@ -65,6 +73,11 @@ rbgw_grant_retriever_capabilities() {
   local -r zSECRET_token="${1:-}"
   local -r z_member_email="${2:-}"
 
+  buc_doc_brief "Grant the ${RBCG_RETRIEVER_BASE} role's complete set of resource grants to one service account"
+  buc_doc_param "token"        "OAuth bearer token authorized to grant on the project"
+  buc_doc_param "member_email" "Service account the grants are made to"
+  buc_doc_shown || return 0
+
   test -n "${zSECRET_token}"        || buc_die_now "rbgw_grant_retriever_capabilities: token required"
   test -n "${z_member_email}" || buc_die_now "rbgw_grant_retriever_capabilities: member email required"
 
@@ -75,7 +88,7 @@ rbgw_grant_retriever_capabilities() {
     "${RBGD_PROJECT_RESOURCE}"              \
     "${RBGC_ROLE_ARTIFACTREGISTRY_READER}"  \
     "serviceAccount:${z_member_email}"      \
-    "retriever-reader"
+    "${RBCG_RETRIEVER_BASE}-reader"
 
   buc_step 'Adding Container Analysis Occurrences Viewer role'
   rbgi_add_project_iam_role                              \
@@ -84,7 +97,7 @@ rbgw_grant_retriever_capabilities() {
     "${RBGD_PROJECT_RESOURCE}"                           \
     "${RBGC_ROLE_CONTAINERANALYSIS_OCCURRENCES_VIEWER}"  \
     "serviceAccount:${z_member_email}"                   \
-    "retriever-analysis"
+    "${RBCG_RETRIEVER_BASE}-analysis"
 }
 
 # Director capability-set — the role's resource-grant list as named code.
@@ -98,6 +111,11 @@ rbgw_grant_director_capabilities() {
   local -r zSECRET_token="${1:-}"
   local -r z_member_email="${2:-}"
 
+  buc_doc_brief "Grant the ${RBCG_DIRECTOR_BASE} role's complete set of resource grants to one service account"
+  buc_doc_param "token"        "OAuth bearer token authorized to grant on the project and its registry repository"
+  buc_doc_param "member_email" "Service account the grants are made to"
+  buc_doc_shown || return 0
+
   test -n "${zSECRET_token}"        || buc_die_now "rbgw_grant_director_capabilities: token required"
   test -n "${z_member_email}" || buc_die_now "rbgw_grant_director_capabilities: member email required"
 
@@ -108,7 +126,7 @@ rbgw_grant_director_capabilities() {
     "${RBGD_PROJECT_RESOURCE}"              \
     "${RBGC_ROLE_CLOUDBUILD_BUILDS_EDITOR}" \
     "serviceAccount:${z_member_email}"      \
-    "director-cb"
+    "${RBCG_DIRECTOR_BASE}-cb"
 
   rbgi_add_project_iam_role                 \
     "${zSECRET_token}"                            \
@@ -116,7 +134,7 @@ rbgw_grant_director_capabilities() {
     "${RBGD_PROJECT_RESOURCE}"              \
     "roles/viewer"                          \
     "serviceAccount:${z_member_email}"      \
-    "director-viewer"
+    "${RBCG_DIRECTOR_BASE}-viewer"
 
   rbgi_add_project_iam_role                 \
     "${zSECRET_token}"                            \
@@ -124,7 +142,7 @@ rbgw_grant_director_capabilities() {
     "${RBGD_PROJECT_RESOURCE}"              \
     "roles/cloudbuild.workerPoolUser"       \
     "serviceAccount:${z_member_email}"      \
-    "director-pool"
+    "${RBCG_DIRECTOR_BASE}-pool"
 
   buc_step 'Grant serviceAccountUser on Mason'
   rbgi_add_sa_iam_role "${zSECRET_token}" "${RBGD_MASON_EMAIL}" "${z_member_email}" "roles/iam.serviceAccountUser"
@@ -168,6 +186,11 @@ rbgw_grant_director_capabilities() {
   local z_gar_set_infix=""
   local z_gar_get_code=""
 
+  # The writer-add below reads its policy back from the file this infix names
+  local -r z_gar_complete_infix="director_gar_complete_iam"
+  local -r z_gar_intermediate="${ZRBUH_PREFIX}${z_gar_complete_infix}${ZRBUH_POSTFIX_JSON}"
+  local -r z_gar_set_body="${ZRBGW_PREFIX}gar_complete_policy_body.json"
+
   while :; do
     z_gar_prop_attempt=$((z_gar_prop_attempt + 1))
     z_gar_get_infix="director_gar_get_iam-${z_gar_prop_elapsed}s"
@@ -196,17 +219,15 @@ rbgw_grant_director_capabilities() {
     # Build complete expected policy: Director repoAdmin + Mason writer
     local z_gar_partial
     z_gar_partial=$(rbgi_jq_add_member_to_role_capture "${z_gar_get_infix}" "roles/artifactregistry.repoAdmin" "serviceAccount:${z_member_email}" "") \
-      || buc_die_now "Failed to add Director repoAdmin to GAR IAM policy"
+      || buc_die_now "Failed to add ${RBCG_DIRECTOR_BASE_LETTRINE} repoAdmin to GAR IAM policy"
 
-    local z_gar_intermediate="${BURD_TEMP_DIR}/rbuh_director_gar_complete_iam_u_resp.json"
     printf '%s\n' "${z_gar_partial}" > "${z_gar_intermediate}" \
       || buc_die_now "Failed to write intermediate GAR IAM policy"
 
     local z_gar_complete
-    z_gar_complete=$(rbgi_jq_add_member_to_role_capture "director_gar_complete_iam" "roles/artifactregistry.writer" "serviceAccount:${RBGD_MASON_EMAIL}" "") \
+    z_gar_complete=$(rbgi_jq_add_member_to_role_capture "${z_gar_complete_infix}" "roles/artifactregistry.writer" "serviceAccount:${RBGD_MASON_EMAIL}" "") \
       || buc_die_now "Failed to add Mason writer to GAR IAM policy"
 
-    local z_gar_set_body="${BURD_TEMP_DIR}/rbgg_gar_complete_policy_body.json"
     printf '{"policy":%s}\n' "${z_gar_complete}" > "${z_gar_set_body}" \
       || buc_die_now "Failed to write GAR setIamPolicy body"
     rbuh_json "POST" "${z_gar_set_url}" "${zSECRET_token}" "${z_gar_set_infix}" "${z_gar_set_body}"
@@ -241,17 +262,22 @@ rbgw_grant_governor_capabilities() {
   local -r zSECRET_token="${1:-}"
   local -r z_member_email="${2:-}"
 
+  buc_doc_brief "Grant the ${RBCG_GOVERNOR_BASE} role's complete set of resource grants to one service account"
+  buc_doc_param "token"        "OAuth bearer token authorized to grant on the project"
+  buc_doc_param "member_email" "Service account the grants are made to"
+  buc_doc_shown || return 0
+
   test -n "${zSECRET_token}"        || buc_die_now "rbgw_grant_governor_capabilities: token required"
   test -n "${z_member_email}" || buc_die_now "rbgw_grant_governor_capabilities: member email required"
 
   buc_step 'Grant roles/owner on depot project'
   rbgi_add_project_iam_role \
     "${zSECRET_token}" \
-    "Grant Governor Owner" \
+    "Grant ${RBCG_GOVERNOR_BASE_LETTRINE} Owner" \
     "projects/${RBDC_DEPOT_PROJECT_ID}" \
     "roles/owner" \
     "serviceAccount:${z_member_email}" \
-    "governor-owner"
+    "${RBCG_GOVERNOR_BASE}-owner"
 }
 
 # eof

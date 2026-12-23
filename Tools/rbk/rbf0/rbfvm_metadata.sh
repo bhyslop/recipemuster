@@ -26,6 +26,10 @@
 
 set -euo pipefail
 
+# The surface forms of the governed words this module speaks. The sourced file
+# carries its own inclusion guard, so a sibling sourcing it costs nothing.
+source "${BASH_SOURCE[0]%/*}/../rbc0/rbcg_breviary.sh" || buc_die_now "Failed to source rbcg_breviary.sh"
+
 ######################################################################
 # Internal Functions (zrbfvm_*)
 
@@ -36,9 +40,9 @@ set -euo pipefail
 rbfvm_graft_metadata_submit() {
   zrbfv0_sentinel
 
-  buc_doc_brief "Submit the one Cloud Build that writes a hallmark's about and verification artifacts together"
-  buc_doc_param "vessel_dir" "Directory holding the vessel's configuration file"
-  buc_doc_param "hallmark" "Hallmark the build writes for"
+  buc_doc_brief "Submit the one Cloud Build that writes a ${RBCG_HALLMARK_POSSESSIVE} about and verification artifacts together"
+  buc_doc_param "vessel_dir" "Directory holding the ${RBCG_VESSEL_POSSESSIVE} configuration file"
+  buc_doc_param "${RBCG_HALLMARK_BASE}" "${RBCG_HALLMARK_BASE_LETTRINE} the build writes for"
   buc_doc_shown || return 0
 
   local -r z_vessel_dir="${1:-}"
@@ -47,14 +51,14 @@ rbfvm_graft_metadata_submit() {
 
   # Load vessel (follows reload pattern used by rbfva_about/rbfvv_vouch)
   rbfcv_load_vessel "${z_vessel_dir}"
-  test -n "${z_hallmark}" || buc_die_now "Hallmark parameter required"
+  test -n "${z_hallmark}" || buc_die_now "${RBCG_HALLMARK_BASE_LETTRINE} parameter required"
 
-  buc_step "Authenticating as Director"
+  buc_step "Authenticating as ${RBCG_DIRECTOR_BASE_LETTRINE}"
   local zSECRET_token=""
   zSECRET_token=$(rbau_token_capture "${RBCC_mantle_director}") \
     || rbau_don_die "${RBCC_mantle_director}"
 
-  buc_step "Constructing combined about+vouch Cloud Build resource"
+  buc_step "Constructing combined about+${RBCG_ARK_VOUCH_BASE} Cloud Build resource"
   local -r z_gar_host="${RBGD_GAR_LOCATION}${RBGC_GAR_HOST_SUFFIX}"
   local -r z_gar_path="${RBGD_GAR_PROJECT_ID}/${RBDC_GAR_REPOSITORY}"
   local -r z_mason_sa="projects/${RBDC_DEPOT_PROJECT_ID}/serviceAccounts/${RBGD_MASON_EMAIL}"
@@ -77,7 +81,7 @@ rbfvm_graft_metadata_submit() {
   z_image_http_code=$(<"${z_image_gate_status}") || buc_die_now "Failed to read: ${z_image_gate_status}"
   test -n "${z_image_http_code}" || buc_die_now "HTTP status code is empty for image"
   test "${z_image_http_code}" = "200" \
-    || buc_die_now "Image artifact not found (HTTP ${z_image_http_code}) — graft push must complete before about+vouch"
+    || buc_die_now "Image artifact not found (HTTP ${z_image_http_code}) — ${RBCG_ARK_GRAFT_BASE} push must complete before about+${RBCG_ARK_VOUCH_BASE}"
 
   buc_info "Image artifact confirmed: ${z_hallmark_subtree}/${RBGC_ARK_BASENAME_IMAGE}:${z_hallmark}"
 
@@ -109,9 +113,19 @@ rbfvm_graft_metadata_submit() {
   # === Resolve base image provenance (for vouch summary) ===
   # ANCHOR carries a locator (package-path:tag); cloud prefix applied at use-site.
   local -r z_vi_gar_repo_base="${z_gar_host}/${z_gar_path}"
-  local z_vi_ref_1="" z_vi_ref_2="" z_vi_ref_3=""
-  local z_vi_prov_1="" z_vi_prov_2="" z_vi_prov_3=""
-  local z_vi_n="" z_vi_origin_var="" z_vi_anchor_var="" z_vi_origin="" z_vi_anchor=""
+  local z_vi_ref_1=""
+  local z_vi_ref_2=""
+  local z_vi_ref_3=""
+  local z_vi_prov_1=""
+  local z_vi_prov_2=""
+  local z_vi_prov_3=""
+  local z_vi_n=""
+  local z_vi_origin_var=""
+  local z_vi_anchor_var=""
+  local z_vi_origin=""
+  local z_vi_anchor=""
+  local z_vi_ref=""
+  local z_vi_prov=""
   local z_vi_pkg_path=""
   local z_vi_tag=""
   local -r z_name_lead="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz_"
@@ -125,7 +139,6 @@ rbfvm_graft_metadata_submit() {
     z_vi_origin="${!z_vi_origin_var:-}"
     z_vi_anchor="${!z_vi_anchor_var:-}"
     test -n "${z_vi_origin}" || continue
-    local z_vi_ref="" z_vi_prov=""
     if test -n "${z_vi_anchor}"; then
       case "${z_vi_anchor}" in
         *:*) : ;;
@@ -159,10 +172,10 @@ rbfvm_graft_metadata_submit() {
   # === Combine: preflight + about steps + vouch steps ===
   local -r z_combined_steps="${ZRBFV0_GRAFT_META_PREFIX}combined_steps.json"
   jq -s '.[0] + .[1] + .[2]' "${z_preflight_step_file}" "${z_about_steps_file}" "${z_vouch_steps_file}" \
-    > "${z_combined_steps}" || buc_die_now "Failed to combine preflight, about, and vouch steps"
+    > "${z_combined_steps}" || buc_die_now "Failed to combine preflight, about, and ${RBCG_ARK_VOUCH_BASE} steps"
 
   # Compose Build resource JSON with both _RBGA_ and _RBGV_ substitutions
-  buc_log_args "Composing combined about+vouch Build resource JSON"
+  buc_log_args "Composing combined about+${RBCG_ARK_VOUCH_BASE} Build resource JSON"
   local -r z_build_file="${ZRBFV0_GRAFT_META_PREFIX}build.json"
 
   jq -n \
@@ -248,16 +261,16 @@ rbfvm_graft_metadata_submit() {
       },
       timeout: $zjq_timeout
     }' > "${z_build_file}" \
-    || buc_die_now "Failed to compose combined about+vouch build JSON"
+    || buc_die_now "Failed to compose combined about+${RBCG_ARK_VOUCH_BASE} build JSON"
 
-  buc_log_args "Combined about+vouch build JSON: ${z_build_file}"
+  buc_log_args "Combined about+${RBCG_ARK_VOUCH_BASE} build JSON: ${z_build_file}"
 
   rbndb_check "${zSECRET_token}"
 
-  buc_step "Submitting combined about+vouch Cloud Build"
+  buc_step "Submitting combined about+${RBCG_ARK_VOUCH_BASE} Cloud Build"
   rbuh_json "POST" "${ZRBFC0_GCB_PROJECT_BUILDS_URL}" "${zSECRET_token}" \
     "graft_meta_build_create" "${z_build_file}"
-  rbuh_require_ok "Combined about+vouch build submission" "graft_meta_build_create"
+  rbuh_require_ok "Combined about+${RBCG_ARK_VOUCH_BASE} build submission" "graft_meta_build_create"
 
   local z_build_id=""
   local z_build_id_status=0
@@ -267,14 +280,14 @@ rbfvm_graft_metadata_submit() {
   echo "${z_build_id}" > "${ZRBFC0_BUILD_ID_FILE}" || buc_die_now "Failed to persist build ID"
 
   local -r z_console_url="${ZRBFC0_CLOUD_QUERY_BASE};region=${RBGD_GCB_REGION}/${z_build_id}?project=${RBGD_GCB_PROJECT_ID}"
-  buc_info "Combined about+vouch build submitted: ${z_build_id}"
+  buc_info "Combined about+${RBCG_ARK_VOUCH_BASE} build submitted: ${z_build_id}"
   buc_link "Open build in Cloud Console: " "${z_console_url}" "${z_console_url}"
 
-  rbfcb_wait_build_completion "${ZRBFC0_BUILD_POLL_CEILING_ABOUT_VOUCH}" "About+Vouch"
+  rbfcb_wait_build_completion "${ZRBFC0_BUILD_POLL_CEILING_ABOUT_VOUCH}" "About+${RBCG_ARK_VOUCH_BASE_LETTRINE}"
 
-  buc_success "About+Vouch complete: ${z_hallmark}"
+  buc_success "About+${RBCG_ARK_VOUCH_BASE_LETTRINE} complete: ${z_hallmark}"
   buc_info "About artifact: ${RBGL_HALLMARKS_ROOT}/${z_hallmark}/${RBGC_ARK_BASENAME_ABOUT}:${z_hallmark}"
-  buc_info "Vouch artifact: ${RBGL_HALLMARKS_ROOT}/${z_hallmark}/${RBGC_ARK_BASENAME_VOUCH}:${z_hallmark}"
+  buc_info "${RBCG_ARK_VOUCH_BASE_LETTRINE} artifact: ${RBGL_HALLMARKS_ROOT}/${z_hallmark}/${RBGC_ARK_BASENAME_VOUCH}:${z_hallmark}"
 }
 
 # eof
