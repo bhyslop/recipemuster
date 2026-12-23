@@ -115,7 +115,11 @@ fn rbtcgk_freehold_ensure(dir: &Path) -> rbtcee_Verdict {
     let probe = rbtccp_Probe {
         name: "rbrr.env present",
         check: rbtcgf_probe_rbrr_present,
-        remediation: "ensure regime is initialized — rerun depot-lifecycle if needed",
+        remediation: concat!(
+            "ensure regime is initialized — rerun ",
+            crate::rbtgeb_breviary::rbtgeb_depot_base!(),
+            "-lifecycle if needed", //
+        ),
     };
     if let Err(v) = rbtccp_assert(&probe) {
         return v;
@@ -137,7 +141,8 @@ fn rbtcgk_freehold_ensure_impl(ctx: &mut rbtcei_Context, dir: &Path) -> rbtcee_V
         Ok(r) => r,
         Err(e) => {
             return rbtcee_Verdict::Fail(format!(
-                "depot list (pre-{}): {}",
+                "{} list (pre-{}): {}",
+                crate::rbtgeb_breviary::RBTGEB_DEPOT_BASE,
                 crate::rbtgeb_breviary::RBTGEB_DEPOT_LEVY_BASE,
                 e, //
             ));
@@ -145,7 +150,8 @@ fn rbtcgk_freehold_ensure_impl(ctx: &mut rbtcei_Context, dir: &Path) -> rbtcee_V
     };
     if list_pre.exit_code != 0 {
         return rbtcee_Verdict::Fail(format!(
-            "depot list (pre-{}) exit {}\n{}",
+            "{} list (pre-{}) exit {}\n{}",
+            crate::rbtgeb_breviary::RBTGEB_DEPOT_BASE,
             crate::rbtgeb_breviary::RBTGEB_DEPOT_LEVY_BASE,
             list_pre.exit_code,
             list_pre.stderr, //
@@ -209,7 +215,8 @@ fn rbtcgk_freehold_ensure_impl(ctx: &mut rbtcei_Context, dir: &Path) -> rbtcee_V
         };
         if let Err(e) = rbtcgf_install_depot_moniker(&root, &m) {
             return rbtcee_Verdict::Fail(format!(
-                "install depot moniker: {}",
+                "install {} moniker: {}",
+                crate::rbtgeb_breviary::RBTGEB_DEPOT_BASE,
                 e, //
             ));
         }
@@ -224,7 +231,8 @@ fn rbtcgk_freehold_ensure_impl(ctx: &mut rbtcei_Context, dir: &Path) -> rbtcee_V
             Ok(r) => r,
             Err(e) => {
                 return rbtcee_Verdict::Fail(format!(
-                    "depot {}: {}",
+                    "{} {}: {}",
+                    crate::rbtgeb_breviary::RBTGEB_DEPOT_BASE,
                     crate::rbtgeb_breviary::RBTGEB_DEPOT_LEVY_BASE,
                     e, //
                 ));
@@ -232,7 +240,8 @@ fn rbtcgk_freehold_ensure_impl(ctx: &mut rbtcei_Context, dir: &Path) -> rbtcee_V
         };
         if levy.exit_code != 0 {
             return rbtcee_Verdict::Fail(format!(
-                "depot {} exit {}\n{}",
+                "{} {} exit {}\n{}",
+                crate::rbtgeb_breviary::RBTGEB_DEPOT_BASE,
                 crate::rbtgeb_breviary::RBTGEB_DEPOT_LEVY_BASE,
                 levy.exit_code,
                 levy.stderr, //
@@ -259,7 +268,8 @@ fn rbtcgk_freehold_ensure_impl(ctx: &mut rbtcei_Context, dir: &Path) -> rbtcee_V
             Ok(r) if r.exit_code == 0 => r,
             Ok(r) => {
                 return rbtcee_Verdict::Fail(format!(
-                    "depot list (after {}) exit {}\n{}",
+                    "{} list (after {}) exit {}\n{}",
+                    crate::rbtgeb_breviary::RBTGEB_DEPOT_BASE,
                     crate::rbtgeb_breviary::RBTGEB_DEPOT_LEVY_BASE,
                     r.exit_code,
                     r.stderr, //
@@ -267,7 +277,8 @@ fn rbtcgk_freehold_ensure_impl(ctx: &mut rbtcei_Context, dir: &Path) -> rbtcee_V
             }
             Err(e) => {
                 return rbtcee_Verdict::Fail(format!(
-                    "depot list (after {}): {}",
+                    "{} list (after {}): {}",
+                    crate::rbtgeb_breviary::RBTGEB_DEPOT_BASE,
                     crate::rbtgeb_breviary::RBTGEB_DEPOT_LEVY_BASE,
                     e, //
                 ));
@@ -289,7 +300,11 @@ fn rbtcgk_freehold_ensure_impl(ctx: &mut rbtcei_Context, dir: &Path) -> rbtcee_V
 /// this case asserts only that it exits 0 — founding whole.
 fn rbtcgk_depot_recognosce(dir: &Path) -> rbtcee_Verdict {
     let probe = rbtccp_Probe {
-        name: "freehold depot moniker installed",
+        name: concat!(
+            "freehold ",
+            crate::rbtgeb_breviary::rbtgeb_depot_base!(),
+            " moniker installed", //
+        ),
         check: rbtcgf_probe_freehold_moniker,
         remediation: "rerun rbtcgk_freehold_ensure or the full freehold-establish fixture",
     };
@@ -311,7 +326,8 @@ fn rbtcgk_depot_recognosce_impl(ctx: &mut rbtcei_Context, dir: &Path) -> rbtcee_
         Ok(r) => r,
         Err(e) => {
             return rbtcee_Verdict::Fail(format!(
-                "depot {}: {}",
+                "{} {}: {}",
+                crate::rbtgeb_breviary::RBTGEB_DEPOT_BASE,
                 crate::rbtgeb_breviary::RBTGEB_DEPOT_RECOGNOSCE_BASE,
                 e, //
             ));
@@ -319,7 +335,8 @@ fn rbtcgk_depot_recognosce_impl(ctx: &mut rbtcei_Context, dir: &Path) -> rbtcee_
     };
     if recognosce.exit_code != 0 {
         return rbtcee_Verdict::Fail(format!(
-            "depot {} exit {} — founding not whole\n{}",
+            "{} {} exit {} — founding not whole\n{}",
+            crate::rbtgeb_breviary::RBTGEB_DEPOT_BASE,
             crate::rbtgeb_breviary::RBTGEB_DEPOT_RECOGNOSCE_BASE,
             recognosce.exit_code,
             recognosce.stderr, //
@@ -336,7 +353,11 @@ fn rbtcgk_depot_recognosce_impl(ctx: &mut rbtcei_Context, dir: &Path) -> rbtcee_
 /// the create path.
 fn rbtcgk_depot_churn(dir: &Path) -> rbtcee_Verdict {
     let probe = rbtccp_Probe {
-        name: "freehold depot moniker installed",
+        name: concat!(
+            "freehold ",
+            crate::rbtgeb_breviary::rbtgeb_depot_base!(),
+            " moniker installed", //
+        ),
         check: rbtcgf_probe_freehold_moniker,
         remediation: "no freehold to churn — install one via freehold-establish first",
     };
@@ -396,7 +417,11 @@ fn rbtcgk_depot_churn_impl(ctx: &mut rbtcei_Context, dir: &Path) -> rbtcee_Verdi
 /// so the human clicks once at novation, not per case.
 fn rbtcgk_avow(dir: &Path) -> rbtcee_Verdict {
     let probe = rbtccp_Probe {
-        name: "freehold depot moniker installed",
+        name: concat!(
+            "freehold ",
+            crate::rbtgeb_breviary::rbtgeb_depot_base!(),
+            " moniker installed", //
+        ),
         check: rbtcgf_probe_freehold_moniker,
         remediation: "rerun rbtcgk_freehold_ensure or the full freehold-establish fixture",
     };
@@ -442,7 +467,11 @@ fn rbtcgk_avow(dir: &Path) -> rbtcee_Verdict {
 /// sederunt. Replaces the keyfile governor-enrobe's admin-credential step.
 fn rbtcgk_gird_governor(dir: &Path) -> rbtcee_Verdict {
     let probe = rbtccp_Probe {
-        name: "freehold depot moniker installed",
+        name: concat!(
+            "freehold ",
+            crate::rbtgeb_breviary::rbtgeb_depot_base!(),
+            " moniker installed", //
+        ),
         check: rbtcgf_probe_freehold_moniker,
         remediation: "rerun rbtcgk_freehold_ensure or the full freehold-establish fixture",
     };
@@ -458,22 +487,25 @@ fn rbtcgk_gird_governor(dir: &Path) -> rbtcee_Verdict {
             dir,
             concat!(
                 crate::rbtgeb_breviary::rbtgeb_governor_gird_base!(),
-                "-governor", //
+                "-",
+                crate::rbtgeb_breviary::rbtgeb_governor_base!(), //
             ),
         ) {
             Ok(r) => r,
             Err(e) => {
                 return rbtcee_Verdict::Fail(format!(
-                    "{} governor: {}",
+                    "{} {}: {}",
                     crate::rbtgeb_breviary::RBTGEB_GOVERNOR_GIRD_BASE,
+                    crate::rbtgeb_breviary::RBTGEB_GOVERNOR_BASE,
                     e, //
                 ));
             }
         };
         if gird.exit_code != 0 {
             return rbtcee_Verdict::Fail(format!(
-                "{} governor exit {}\n{}",
+                "{} {} exit {}\n{}",
                 crate::rbtgeb_breviary::RBTGEB_GOVERNOR_GIRD_BASE,
+                crate::rbtgeb_breviary::RBTGEB_GOVERNOR_BASE,
                 gird.exit_code,
                 gird.stderr, //
             ));
@@ -557,10 +589,11 @@ fn rbtcgk_brevet_don_impl(
     };
     if don.exit_code != 0 {
         return rbtcee_Verdict::Fail(format!(
-            "{} {} exit {} — mantle not donnable or AR unreachable\n{}",
+            "{} {} exit {} — {} not donnable or AR unreachable\n{}",
             crate::rbtgeb_breviary::RBTGEB_DON_BASE,
             mantle,
             don.exit_code,
+            crate::rbtgeb_breviary::RBTGEB_MANTLE_BASE,
             don.stderr, //
         ));
     }
@@ -570,7 +603,11 @@ fn rbtcgk_brevet_don_impl(
 /// Brevet + don the director mantle for the freehold subject.
 fn rbtcgk_brevet_don_director(dir: &Path) -> rbtcee_Verdict {
     let probe = rbtccp_Probe {
-        name: "freehold depot moniker installed",
+        name: concat!(
+            "freehold ",
+            crate::rbtgeb_breviary::rbtgeb_depot_base!(),
+            " moniker installed", //
+        ),
         check: rbtcgf_probe_freehold_moniker,
         remediation: concat!(
             "rerun the full freehold-establish fixture (ensure → ",
@@ -591,7 +628,11 @@ fn rbtcgk_brevet_don_director(dir: &Path) -> rbtcee_Verdict {
 /// Brevet + don the retriever mantle for the freehold subject.
 fn rbtcgk_brevet_don_retriever(dir: &Path) -> rbtcee_Verdict {
     let probe = rbtccp_Probe {
-        name: "freehold depot moniker installed",
+        name: concat!(
+            "freehold ",
+            crate::rbtgeb_breviary::rbtgeb_depot_base!(),
+            " moniker installed", //
+        ),
         check: rbtcgf_probe_freehold_moniker,
         remediation: concat!(
             "rerun the full freehold-establish fixture (ensure → ",
