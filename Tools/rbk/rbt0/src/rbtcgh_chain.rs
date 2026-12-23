@@ -160,7 +160,8 @@ fn rbtcgh_drive_feoff_shared(
     if stage_vessel {
         std::fs::create_dir_all(&vessel_dir).map_err(|e| {
             format!(
-                "stage vessel dir: {}",
+                "stage {} dir: {}",
+                crate::rbtgeb_breviary::RBTGEB_VESSEL_BASE,
                 e, //
             )
         })?;
@@ -259,7 +260,7 @@ fn rbtcgh_drive_feoff(
 ) -> Result<(i32, PathBuf, PathBuf), String> {
     let (code, rbrv) = rbtcgh_drive_feoff_shared(
         dir,
-        "vessel",
+        crate::rbtgeb_breviary::RBTGEB_VESSEL_BASE,
         true,
         seed_chain,
         express,
@@ -750,9 +751,10 @@ fn rbtcgh_anoint_broken_chain(dir: &Path) -> rbtcee_Verdict {
     let after = std::fs::read_to_string(&rbrv).unwrap_or_default();
     if after != before {
         return rbtcee_Verdict::Fail(format!(
-            "the tracked {} vessel rbrv.env was mutated under a band reject \
+            "the tracked {} {} rbrv.env was mutated under a band reject \
              (rejection must precede any write); after:\n{}",
             crate::rbtgeb_breviary::RBTGEB_ARK_GRAFT_BASE,
+            crate::rbtgeb_breviary::RBTGEB_VESSEL_BASE,
             after, //
         ));
     }
@@ -803,8 +805,9 @@ fn rbtcgh_mitre_broken_chain(dir: &Path) -> rbtcee_Verdict {
     let after = std::fs::read_to_string(&rbrn).unwrap_or_default();
     if after != before {
         return rbtcee_Verdict::Fail(format!(
-            "the tracked nameplate rbrn.env was mutated under a band reject \
+            "the tracked {} rbrn.env was mutated under a band reject \
              (rejection must precede any write); after:\n{}",
+            crate::rbtgeb_breviary::RBTGEB_NAMEPLATE_BASE,
             after, //
         ));
     }
@@ -978,7 +981,10 @@ fn rbtcgh_multi_consumer(dir: &Path) -> rbtcee_Verdict {
     // baton, so B's chain read still elects the same touchmark.
     let (code_a, rbrv_a) = match rbtcgh_drive_feoff_shared(
         dir,
-        "vessel-a",
+        concat!(
+            crate::rbtgeb_breviary::rbtgeb_vessel_base!(),
+            "-a", //
+        ),
         true,
         Some(RBTCGH_BOLE_TOUCHMARK),
         None,
@@ -1000,7 +1006,10 @@ fn rbtcgh_multi_consumer(dir: &Path) -> rbtcee_Verdict {
     }
     let (code_b, rbrv_b) = match rbtcgh_drive_feoff_shared(
         dir,
-        "vessel-b",
+        concat!(
+            crate::rbtgeb_breviary::rbtgeb_vessel_base!(),
+            "-b", //
+        ),
         true,
         None,
         None,
@@ -1030,7 +1039,8 @@ fn rbtcgh_multi_consumer(dir: &Path) -> rbtcee_Verdict {
         let content = std::fs::read_to_string(rbrv).unwrap_or_default();
         if !content.contains(&expected_locator) {
             return rbtcee_Verdict::Fail(format!(
-                "vessel {} rbrv.env lacks the elected anchor '{}':\n{}",
+                "{} {} rbrv.env lacks the elected anchor '{}':\n{}",
+                crate::rbtgeb_breviary::RBTGEB_VESSEL_BASE,
                 name,
                 expected_locator,
                 content, //
@@ -1046,7 +1056,10 @@ fn rbtcgh_retry_after_failure(dir: &Path) -> rbtcee_Verdict {
     // still finds the baton, because the relay preceded the failure point.
     let (code_fail, _) = match rbtcgh_drive_feoff_shared(
         dir,
-        "vessel-missing",
+        concat!(
+            crate::rbtgeb_breviary::rbtgeb_vessel_base!(),
+            "-missing", //
+        ),
         false,
         Some(RBTCGH_BOLE_TOUCHMARK),
         None,
@@ -1060,14 +1073,18 @@ fn rbtcgh_retry_after_failure(dir: &Path) -> rbtcee_Verdict {
     };
     if code_fail == 0 {
         return rbtcee_Verdict::Fail(format!(
-            "{} against a missing vessel exited 0 — expected a failure (artifacts in {})",
+            "{} against a missing {} exited 0 — expected a failure (artifacts in {})",
             crate::rbtgeb_breviary::RBTGEB_DIRECTOR_FEOFF_BASE,
+            crate::rbtgeb_breviary::RBTGEB_VESSEL_BASE,
             dir.display(), //
         ));
     }
     let (code_retry, rbrv) = match rbtcgh_drive_feoff_shared(
         dir,
-        "vessel-retry",
+        concat!(
+            crate::rbtgeb_breviary::rbtgeb_vessel_base!(),
+            "-retry", //
+        ),
         true,
         None,
         None,
@@ -1144,7 +1161,10 @@ fn rbtcgh_dies_at_non_chain_dispatch(dir: &Path) -> rbtcee_Verdict {
 
     let (code, rbrv) = match rbtcgh_drive_feoff_shared(
         dir,
-        "vessel-stale",
+        concat!(
+            crate::rbtgeb_breviary::rbtgeb_vessel_base!(),
+            "-stale", //
+        ),
         true,
         None,
         None,
