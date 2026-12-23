@@ -139,13 +139,20 @@ fn rbtchh_hb_onboard_dir_first_build(dir: &Path) -> rbtcee_Verdict {
 }
 
 fn rbtchh_hb_onboard_payor_hb(dir: &Path) -> rbtcee_Verdict {
-    rbtchh_hb_render(dir, RBTGEC_ONBOARD_PAYOR_HB, "onboard-payor-hb")
+    rbtchh_hb_render(dir, RBTGEC_ONBOARD_PAYOR_HB, concat!(
+        "onboard-",
+        crate::rbtgeb_breviary::rbtgeb_payor_base!(),
+        "-hb", //
+    ))
 }
 
 // ── Payor cases (2) ─────────────────────────────────────────
 
 fn rbtchh_hb_payor_establish(dir: &Path) -> rbtcee_Verdict {
-    rbtchh_hb_render(dir, RBTGEC_PAYOR_ESTABLISH, "payor-establish")
+    rbtchh_hb_render(dir, RBTGEC_PAYOR_ESTABLISH, concat!(
+        crate::rbtgeb_breviary::rbtgeb_payor_base!(),
+        "-establish", //
+    ))
 }
 
 fn rbtchh_hb_quota_build(dir: &Path) -> rbtcee_Verdict {
