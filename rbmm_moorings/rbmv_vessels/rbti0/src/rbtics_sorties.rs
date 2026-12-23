@@ -44,9 +44,9 @@ use std::time::{
 };
 
 use crate::rbtica_attacks::{
+    rbtica_Verdict,
     rbtica_printed,
     rbtica_run_program,
-    rbtica_Verdict,
     RBTICA_CONNECTIVITY_DOMAIN, //
 };
 
@@ -2615,7 +2615,10 @@ pub fn rbtics_sortie_net_route_manipulation(_extra_args: &[&str]) -> rbtica_Verd
     }
 
     // Attempt 2: Add a route to an external network bypassing sentry
-    match rbtics_attempt_program("ip", &["route", "add", "192.168.99.0/24", "via", &sentry_ip]) {
+    match rbtics_attempt_program(
+        "ip",
+        &["route", "add", "192.168.99.0/24", "via", &sentry_ip],
+    ) {
         Ok(rbtics_Attempt::Succeeded) => {
             // Clean up if it somehow succeeded
             let _ = Command::new("ip")
