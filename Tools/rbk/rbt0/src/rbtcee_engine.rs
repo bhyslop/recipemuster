@@ -364,7 +364,8 @@ pub fn rbtcee_commit_vessels_all(root: &Path, message: &str) -> Result<(), Strin
     let mut paths: Vec<String> = Vec::new();
     let entries = std::fs::read_dir(&vessels_abs).map_err(|e| {
         format!(
-            "read vessels dir {}: {}",
+            "read {} dir {}: {}",
+            crate::rbtgeb_breviary::RBTGEB_VESSEL_PLURAL,
             vessels_abs.display(),
             e, //
         )
@@ -372,7 +373,8 @@ pub fn rbtcee_commit_vessels_all(root: &Path, message: &str) -> Result<(), Strin
     for entry in entries {
         let entry = entry.map_err(|e| {
             format!(
-                "read vessels dir entry: {}",
+                "read {} dir entry: {}",
+                crate::rbtgeb_breviary::RBTGEB_VESSEL_PLURAL,
                 e, //
             )
         })?;
