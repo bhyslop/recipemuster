@@ -27,16 +27,16 @@ The Folio column shows how each tabtarget receives it:
 |----------|-------------|-------|---------|
 | `rbw-cC` | Charge | imprint | Charge Crucible (Sentry + Pentacle + Bottle containers) |
 | `rbw-cQ` | Quench | imprint | Quench Crucible |
-| `rbw-cS` | SshTo | imprint | SSH into the Bottle container |
+| `rbw-cS` | SshTo | imprint | Opens a terminal login by ssh into the Bottle Container of a running Crucible, entering through the Station port the Nameplate publishes and passing the Sentry Container on the way in, as an outside client would. |
 | `rbw-ch` | Hail | param1 | Shell into the Sentry container |
 | `rbw-cr` | Rack | param1 | Shell into the Bottle container |
 | `rbw-cs` | Scry | param1 | Observe network traffic on Crucible containers |
-| `rbw-cw` | Writ | imprint | Non-interactive exec in Sentry container |
-| `rbw-cf` | Fiat | imprint | Non-interactive exec in Pentacle container |
-| `rbw-cb` | Bark | imprint | Non-interactive exec in Bottle container |
-| `rbw-cic` | CrucibleIsCharged | param1 | Check whether the Crucible is charged (compose project has running containers) |
-| `rbw-cKB` | KludgeBottle | param1 | Kludge Bottle vessel and mitre hallmark into nameplate |
-| `rbw-cKS` | KludgeSentry | param1 | Kludge Sentry vessel and mitre hallmark into nameplate |
+| `rbw-cw` | Writ | imprint | Runs one command inside the Sentry Container of a running Crucible, with no terminal, passing it the arguments given and answering with that command's own exit status. |
+| `rbw-cf` | Fiat | imprint | Runs one command inside the Pentacle Container of a running Crucible, with no terminal, passing it the arguments given and answering with that command's own exit status. |
+| `rbw-cb` | Bark | imprint | Runs one command inside the Bottle Container of a running Crucible, with no terminal, passing it the arguments given and answering with that command's own exit status. |
+| `rbw-cic` | CrucibleIsCharged | param1 | Answers whether the Crucible a Nameplate names stands Charged, judged by whether its compose project holds running containers: it succeeds when one does and fails quietly when none does, so a script can branch on it. |
+| `rbw-cKB` | KludgeBottle | param1 | Performs a Kludge of the bottle Vessel a Nameplate names, then writes the resulting Hallmark into that Nameplate at once, so a local build reaches the next Charge in one step. |
+| `rbw-cKS` | KludgeSentry | param1 | Performs a Kludge of the sentry Vessel a Nameplate names, then writes the resulting Hallmark into that Nameplate at once, so a local build reaches the next Charge in one step. |
 
 ### Depot — GCP project infrastructure (`rbw-d`)
 
@@ -46,9 +46,9 @@ The Folio column shows how each tabtarget receives it:
 | `rbw-dU` | PayorUnmakesDepot | param1 | Permanently remove a depot (operator supplies depot project ID) |
 | `rbw-dl` | PayorListsDepots | — | List all active depots |
 | `rbw-db` | PayorListsBillingLinks | — | Lists the projects linked to the GCP Billing Account of the Payor Role and counts them, linking and unlinking none. |
-| `rbw-di` | DepotInfo | — | Run egress posture checks against the live depot's worker pools |
+| `rbw-di` | DepotInfo | — | Checks the egress posture of the live RB Depot: as the Payor Role, it submits a probe to each of the two build worker pools, Tethered and Airgap, and reports whether each answers the two addresses the probe asks as its posture predicts: example.com reached from the Tethered pool and refused from the Airgap one, and Google's storage reached from both. |
 | `rbw-dr` | DepotRecognosce | — | Recognosce a depot's founding — confirm mantle SAs, capability-sets, and AR audit config against live GCP |
-| `rbw-da` | DepotAttribution | — | Print the depot's AR Data-Access attribution trail — recent audit entries naming the acting mantle SA and the human federate subject |
+| `rbw-da` | DepotAttribution | — | Prints the recent Data-Access audit entries of the RB Depot registry, each naming the Mantle service account that acted and the federated Citizen behind it, so an access can be traced to a person. |
 
 ### Manor — IdP federation founding (`rbw-m`)
 
@@ -82,8 +82,8 @@ The Folio column shows how each tabtarget receives it:
 
 | Colophon | Frontispiece | Folio | Purpose |
 |----------|-------------|-------|---------|
-| `rbw-qjK` | KeycloakSetup | — | Stand up the Keycloak programmatic test facility — charge fdkyclk, render its ephemeral JWKS into the ignored live regime, affiance rbef_keycloak (mutates cloud via affiance) |
-| `rbw-qjQ` | KeycloakTeardown | — | Tear down the Keycloak test facility — jilt rbef_keycloak, then quench fdkyclk (idempotent) |
+| `rbw-qjK` | KeycloakSetup | — | Stands up the Keycloak facility that exercises federation without a real identity provider: it brings up the fdkyclk Crucible, writes the facility's short-lived signing keys into the local RBRF Regime, which is never committed, and seats the rbef_keycloak Foedus through Affiance, so it changes cloud state. |
+| `rbw-qjQ` | KeycloakTeardown | — | Takes the Keycloak facility down again: Jilt removes the rbef_keycloak Foedus, then the fdkyclk Crucible is brought down. Run where nothing stands, it does no harm. |
 
 ### Lode — Fetched-side universal capture (`rbw-l`)
 
@@ -95,7 +95,7 @@ The Folio column shows how each tabtarget receives it:
 | `rbw-lI` | DirectorImmuresPodvm | param1 | Immure podman-machine disk leaves of one quay family into a Lode (capture; args: family version) |
 | `rbw-ld` | DirectorDivinesLodes | — | Divine Lodes — enumerate every Lode by touchmark (read-only) |
 | `rbw-la` | DirectorAugursLode | param1 | Augur a Lode — inspect member tags and decode its rbi_vouch envelope (read-only) |
-| `rbw-lp` | DirectorPresagesImmure | param1 | Presage an immure — show what it would capture for one quay family (read-only; args: family [version]) |
+| `rbw-lp` | DirectorPresagesImmure | param1 | Shows what an Immure would capture for one quay family, and optionally one version of it, without capturing anything: the disk leaves it would select and where each one comes from. |
 | `rbw-lB` | DirectorBanishesLode | param1 | Banish a Lode — delete the whole rbi_ld/<touchmark> package |
 
 ### Guide — Human-directed procedures (`rbw-g`)
@@ -112,15 +112,15 @@ The Folio column shows how each tabtarget receives it:
 
 | Colophon | Frontispiece | Folio | Purpose |
 |----------|-------------|-------|---------|
-| `rbw-o` | ONBOARDING | — | Onboarding start — probe-aware menu into handbook tracks |
-| `rbw-Occ` | OnboardingConfigureEnvironment | — | Crash Course — universal prerequisite: tabtargets, regimes, diagnostic failure |
-| `rbw-Ofc` | OnboardingFirstCrucible | — | Start a Crucible using local builds — kludge, charge, SSH, verify containment |
-| `rbw-Ots` | OnboardingTadmorSecurity | — | Verify Crucible containment under attack — charge tadmor and run the adversarial suite |
-| `rbw-Odf` | OnboardingDirectorFirstBuild | — | Your First Cloud Build — conclave, conjure, tour, summon, abjure |
-| `rbw-Oda` | OnboardingDirectorAirgap | — | Airgap Cloud Build — ensconce, conjure base, conjure airgap, charge moriah, compare plumb |
-| `rbw-Odb` | OnboardingDirectorAnnex | — | Annex Cloud Build — pin upstream image by digest, mode-mixture pluml Crucible |
+| `rbw-o` | ONBOARDING | — | The way into the onboarding handbooks: it probes what this station already has in place and offers a menu of the tracks, marking where a newcomer should begin. |
+| `rbw-Occ` | OnboardingConfigureEnvironment | — | The track every other one assumes: how tabtargets are named and run, what a regime is and where its files live, and how to read a failure the tools report. |
+| `rbw-Ofc` | OnboardingFirstCrucible | — | Walks a newcomer through a first Crucible built from local images alone: a Kludge of each image, a Charge, a login into the Bottle Container, and a look at the containment the Sentry Container enforces. |
+| `rbw-Ots` | OnboardingTadmorSecurity | — | Shows the containment holding under attack: it brings up the tadmor Crucible and runs the Ifrit suite against it, explaining what each result means. |
+| `rbw-Odf` | OnboardingDirectorFirstBuild | — | A first cloud build at the Director Role tier: a Conclave of the build tools, an Ensconce of the image's upstream base and a Feoff that elects it into the vessel's anchor, committed before the build, a Conjure of the image, a look at what the build recorded, a Summon of the image to the Station, and finally the Abjure that removes it again. |
+| `rbw-Oda` | OnboardingDirectorAirgap | — | Builds an image on the Airgap pool from inputs held in the depot: an Ensconce of its upstream base and a Feoff that elects it into the toolchain's anchor, committed before the build, a Conjure of that toolchain and then of the airgapped image above it, a Kludge of the moriah Sentry, a teaching shortcut, and a Charge of the moriah Crucible, and a comparison of what the two builds recorded. |
+| `rbw-Odb` | OnboardingDirectorAnnex | — | Pins an upstream image by its digest rather than building it, and brings up the pluml Crucible, whose images mix the build modes. |
 | `rbw-Odg` | OnboardingDirectorGraft | — | Graft Cloud Build — push locally-built image, inspect GRAFTED Vouch verdict |
-| `rbw-Op` | OnboardingPayor | — | Payor — establish a Manor and provision the Depot |
+| `rbw-Op` | OnboardingPayor | — | The Payor Role track: establishing the Manor that pays for everything, and provisioning the first RB Depot beneath it. |
 
 ### Foundry — Registry artifact lifecycle (`rbw-f`)
 
@@ -134,20 +134,20 @@ The Folio column shows how each tabtarget receives it:
 | `rbw-fs` | RetrieverSummonsHallmark | param1 | Summon vouched hallmark image locally |
 | `rbw-fpf` | RetrieverPlumbsFull | param1 | Full provenance display (SBOM, build info, Dockerfile) |
 | `rbw-fpc` | RetrieverPlumbsCompact | param1 | Compact provenance summary |
-| `rbw-fhc` | HygieneCheck | param1 | Check a Dockerfile against the FROM-line hygiene contract |
+| `rbw-fhc` | HygieneCheck | param1 | Checks one Dockerfile, named by its path, against the FROM-line contract of rbfh_dockerfile_check, and fails where it does not hold. |
 | `rbw-fhv` | HygieneCheckVessel | param1 | Check a vessel's conjure Dockerfile against the FROM-line hygiene contract |
 
 ### Ifrit — Attack binary (`rbw-I`)
 
 | Colophon | Frontispiece | Folio | Purpose |
 |----------|-------------|-------|---------|
-| `rbw-Is` | IfritSortie | imprint | Run automated security test scripts inside the Bottle |
+| `rbw-Is` | IfritSortie | imprint | Runs the Ifrit adjutant inside the Bottle Container of a running Crucible, handing it the arguments it is given, so each Sortie on the roster is mounted against the Sentry Container from inside. It answers with the adjutant's own exit status. |
 
 ### Image — Container image operations (`rbw-i`)
 
 | Colophon | Frontispiece | Folio | Purpose |
 |----------|-------------|-------|---------|
-| `rbw-il` | DirectorListsRegistry | param1 | List GAR contents by raw path (type-blind; omit arg for top namespaces) |
+| `rbw-il` | DirectorListsRegistry | param1 | Lists what the Artifact Registry holds by raw path, as the Director Role: with no path, the top namespaces; with a prefix, its children; with a whole package, its tags and versions. It assumes no kind of content, so leftovers and legacy paths read as readily as current ones, and it refuses an image reference, which rbflw_wrest and rbfld_jettison take instead. |
 | `rbw-iw` | DirectorWrestsImage | param1 | Wrest any image from registry by raw ref (path-polymorphic) |
 | `rbw-iJ` | DirectorJettisonsImage | param1 | Jettison any image tag/version from registry by raw ref (path-polymorphic) |
 | `rbw-irh` | DirectorRekonsHallmark | param1 | List ark basenames present under a hallmark's GAR subtree |
@@ -159,8 +159,8 @@ The Folio column shows how each tabtarget receives it:
 
 | Colophon | Frontispiece | Folio | Purpose |
 |----------|-------------|-------|---------|
-| `rbw-MZ` | MarshalZeroes | param1 | Zero regime to blank template (args: the intended tree's basename) |
-| `rbw-MF` | MarshalFeigns | — | Feign a station on the probe branch — write shape-valid stand-ins over the lustrated site fields |
+| `rbw-MZ` | MarshalZeroes | param1 | Returns this tree's regimes to their blank template, the starting state the release qualification ladder expects. It takes the intended tree's directory name and refuses, before asking for any confirmation, wherever that is not the tree it runs in; it leaves the Payor Role identity standing. |
+| `rbw-MF` | MarshalFeigns | — | Writes visibly false stand-ins over the site fields a lustrated tree left blank, on the probe branch only, so the candidate can validate and run its own tests from a consumer's seat. Every value is invented, never borrowed from a live station. |
 
 ### Nameplate — Cross-nameplate operations (`rbw-n`)
 
@@ -175,48 +175,48 @@ The Folio column shows how each tabtarget receives it:
 
 | Colophon | Frontispiece | Folio | Purpose |
 |----------|-------------|-------|---------|
-| `rbw-rnr` | RenderNameplateRegime | param1 | Render nameplate regime |
-| `rbw-rnv` | ValidateNameplateRegime | param1 | Validate nameplate regime |
+| `rbw-rnr` | RenderNameplateRegime | param1 | The RBK Render of one Nameplate, named by its Moniker: validates its RBRN Regime first, refusing a file that fails as its RBK Validate refuses it, then displays every field. |
+| `rbw-rnv` | ValidateNameplateRegime | param1 | The RBK Validate of one Nameplate, named by its Moniker: checks every field of its RBRN Regime against its declared type and constraints, and fails where one does not hold. |
 | `rbw-rvl` | ListVesselRegime | — | List available vessel sigils |
-| `rbw-rvr` | RenderVesselRegime | param1 | Render vessel regime |
-| `rbw-rvv` | ValidateVesselRegime | param1 | Validate vessel regime |
+| `rbw-rvr` | RenderVesselRegime | param1 | The RBK Render of one Vessel, named by its sigil: validates its RBRV Regime first, refusing a file that fails as its RBK Validate refuses it, then displays every field. |
+| `rbw-rvv` | ValidateVesselRegime | param1 | The RBK Validate of one Vessel, named by its sigil: checks every field of its RBRV Regime against its declared type and constraints, and fails where one does not hold. |
 | `rbw-rvy` | DirectorYokesReliquaryAllVessels | param1 | Yoke a reliquary touchmark into every vessel's rbrv.env (wildcard fan-out) |
 | `rbw-rva` | DirectorAnointsGraftVessel | param1 | Anoint a graft vessel with the previous build's hallmark (rewrites RBRV_GRAFT_IMAGE from chained facts) |
 | `rbw-rvf` | DirectorFeoffsVessel | param1 | Feoff a conjure vessel - elect its base anchor from a bole Lode touchmark (express-or-chain) |
-| `rbw-rrr` | RenderRepoRegime | — | Render repo regime |
-| `rbw-rrv` | ValidateRepoRegime | — | Validate repo regime |
+| `rbw-rrr` | RenderRepoRegime | — | The RBK Render of the RBRR Regime: validates first, refusing a file that fails as its RBK Validate refuses it, then displays every field as the repository holds it. |
+| `rbw-rrv` | ValidateRepoRegime | — | The RBK Validate of the RBRR Regime: checks every field against its declared type and constraints, and fails where one does not hold. |
 | `rbw-rrs` | DirectorSeisesSubstrateReliquary | param1 | Seise the repo substrate reliquary - elect the reliquary the vessel-less substrate captures (underpin, immure) resolve tools from (express-or-chain) |
-| `rbw-rdr` | RenderDepotRegime | — | Render depot regime |
-| `rbw-rdv` | ValidateDepotRegime | — | Validate depot regime |
-| `rbw-rdi` | IncuseDepotRegime | — | Incuse the RBRD tripwire image into GAR standalone — the absent-tripwire recovery (self-authenticates as Payor) |
+| `rbw-rdr` | RenderDepotRegime | — | The RBK Render of the RBRD Regime: validates first, refusing a file that fails as its RBK Validate refuses it, then displays every field as the repository holds it. |
+| `rbw-rdv` | ValidateDepotRegime | — | The RBK Validate of the RBRD Regime: checks every field against its declared type and constraints, and fails where one does not hold. |
+| `rbw-rdi` | IncuseDepotRegime | — | Writes the RBRD Tripwire image into the registry on its own, the recovery for a RB Depot whose tripwire is missing; it authenticates as the Payor Role itself, needing no credential in hand. |
 | `rbw-rdc` | CollateDepotRegime | — | Collate local rbrd.env against the incused tripwire standalone (self-authenticates as Payor) |
-| `rbw-rpr` | RenderPayorRegime | — | Render payor regime |
-| `rbw-rpv` | ValidatePayorRegime | — | Validate payor regime |
-| `rbw-rfr` | RenderFederationRegime | — | Render federation regime |
-| `rbw-rfv` | ValidateFederationRegime | — | Validate federation regime |
-| `rbw-rwr` | RenderWorkforceRegime | — | Render workforce regime |
-| `rbw-rwv` | ValidateWorkforceRegime | — | Validate workforce regime |
-| `rbw-ror` | RenderOauthRegime | — | Render OAuth regime |
-| `rbw-rov` | ValidateOauthRegime | — | Validate OAuth regime |
+| `rbw-rpr` | RenderPayorRegime | — | The RBK Render of the RBRP Regime: validates first, refusing a file that fails as its RBK Validate refuses it, then displays every field as the repository holds it. |
+| `rbw-rpv` | ValidatePayorRegime | — | The RBK Validate of the RBRP Regime: checks every field against its declared type and constraints, and fails where one does not hold. |
+| `rbw-rfr` | RenderFederationRegime | — | The RBK Render of the RBRF Regime of the active Foedus: validates first, refusing a file that fails as its RBK Validate refuses it, then displays every field as the repository holds it. |
+| `rbw-rfv` | ValidateFederationRegime | — | The RBK Validate of the RBRF Regime of the active Foedus: checks every field against its declared type and constraints, and fails where one does not hold. |
+| `rbw-rwr` | RenderWorkforceRegime | — | The RBK Render of the RBRW Regime: validates first, refusing a file that fails as its RBK Validate refuses it, then displays every field as the repository holds it. |
+| `rbw-rwv` | ValidateWorkforceRegime | — | The RBK Validate of the RBRW Regime: checks every field against its declared type and constraints, and fails where one does not hold. |
+| `rbw-ror` | RenderOauthRegime | — | The RBK Render of the RBRO Regime: validates first, refusing a file that fails as its RBK Validate refuses it, then displays every field as the station holds it. |
+| `rbw-rov` | ValidateOauthRegime | — | The RBK Validate of the RBRO Regime: checks every field against its declared type and constraints, and fails where one does not hold. |
 
 ### Theurge — Test infrastructure (`rbw-t`)
 
 | Colophon | Frontispiece | Folio | Purpose |
 |----------|-------------|-------|---------|
-| `rbw-tb` | Build | imprint | Build the theurge crate |
-| `rbw-tt` | Test | imprint | Run theurge unit tests |
+| `rbw-tb` | Build | imprint | Builds the Theurge crate, first regenerating the files derived from the door registry, so the test engine every other door here runs is current. |
+| `rbw-tt` | Test | imprint | Runs the unit tests of the Theurge crate itself, the engine's own checks, which need no container runtime and no cloud credential. |
 | `rbw-tm` | Lint | — | Lints the test engine's crate with every lint held to a warning, refusing only on a call the repository's lint list bars. |
 | `rbw-tx` | Clean | — | Removes the test engine's build output, so the next door that builds starts from nothing. |
 | `rbw-tk` | FormatCheck | — | Checks every crate this repository tracks against rustfmt, changing nothing. |
 | `rbw-tK` | Format | — | Formats every crate this repository tracks in place under rustfmt, refusing an uncommitted tree. |
-| `rbw-ts` | TestSuite | imprint | Run a named test suite |
-| `rbw-tf` | FixtureRun | param1 | Run a single named test fixture |
-| `rbw-tc` | FixtureCase | param1 | Run one case against a charged Crucible (omit to list fixtures/cases) |
-| `rbw-td` | TariffDowse | — | Dowse observed tariff history — per-suite and per-fixture durations from the station's logs-buk self-logs (read-only) |
-| `rbw-tn` | Nihil | — | Nihil — synthetic colophon that does nothing, for the calibrant census coverage cases (no side effects) |
-| `rbw-tq` | QualifyFast | — | Fast qualify: tabtargets, colophons, nameplate health |
-| `rbw-tr` | QualifyRelease | — | Release qualify: + shellcheck, full test suite |
-| `rbw-tl` | Shellcheck | — | Shellcheck only: static analysis, no test suite |
+| `rbw-ts` | TestSuite | imprint | Runs one named suite of fixtures, the suite chosen by the tabtarget's file name, building the Theurge first; each Stratum of suites asks more of the station than the one beneath it. |
+| `rbw-tf` | FixtureRun | param1 | Runs one named fixture whole: the setup its wrapper declares, every Case in it, and the teardown. |
+| `rbw-tc` | FixtureCase | param1 | Runs one Case of a fixture against a Crucible that already stands Charged, setting up and tearing down nothing; named with less, it lists the fixtures, or one fixture's cases. |
+| `rbw-td` | TariffDowse | — | Reads the station's own run logs and reports how long each suite and each fixture has taken, so a run can be budgeted before it starts. It changes nothing. |
+| `rbw-tn` | Nihil | — | Does nothing at all and exits clean; it exists so the calibrant cases that check door coverage have a door with no side effect to count. |
+| `rbw-tq` | QualifyFast | — | The quick health check: every tabtarget, every enrolled colophon and every Nameplate in order, and the generated files current. |
+| `rbw-tr` | QualifyRelease | — | The full check owed before a release: everything the quick health check covers, then the shell lint over the whole tree and the full test suite. |
+| `rbw-tl` | Shellcheck | — | Runs the shell lint over the tree's bash under the project's own suppressions, and nothing more. |
 
 ### Voorloper — Doors that prepare a fresh clone for a newcomer and ask whether a depot under its cloud prefix still stands (`rbw-v`)
 
