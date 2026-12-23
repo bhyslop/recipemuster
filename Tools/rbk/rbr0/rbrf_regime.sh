@@ -58,7 +58,7 @@ zrbrf_kindle() {
   # per-foedus federation regime. RBRF now carries only the per-foedus provider-side
   # trust: this foedus IS a provider under the manor's one pool.
   buv_group_enroll "Provider Identity"
-  buv_string_enroll  RBRF_PROVIDER_ID          4   32  "Workforce pool provider ID — the external IdP trust root within the manor's one pool, and the per-foedus discriminator distinguishing one foedus from another"
+  buv_string_enroll  RBRF_PROVIDER_ID          4   32  "Workforce pool provider ID — the external IdP trust root within the ${RBCG_MANOR_POSSESSIVE} one pool, and the per-${RBCG_FOEDUS_BASE} discriminator distinguishing one ${RBCG_FOEDUS_BASE} from another"
 
   # RBRF_MECHANISM is the one discriminator that changes the required-field shape;
   # modeled on RBRV_VESSEL_MODE. The interactive group (device flow) and programmatic
