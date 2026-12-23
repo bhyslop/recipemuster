@@ -172,7 +172,7 @@ zrbz_kindle() {
   buz_group RBZ__GROUP_ONBOARDING "rbw-o"   "Onboarding — Handbook restart"
   z_mod="rbh0/rbho0_cli.sh"
   buz_enroll RBZ_ONBOARD_START_HERE    "rbw-o"   "${z_mod}" "rbhosh_start_here"            ""  "The way into the onboarding handbooks: it probes what this ${BUBG_STATION_BASE} already has in place and offers a menu of the tracks, marking where a newcomer should begin."
-  buz_enroll RBZ_ONBOARD_CRASH_COURSE  "rbw-Occ" "${z_mod}" "rbhocc_crash_course"          ""  "Crash Course — universal prerequisite: ${BUBG_TABTARGET_PLURAL}, regimes, diagnostic failure"
+  buz_enroll RBZ_ONBOARD_CRASH_COURSE  "rbw-Occ" "${z_mod}" "rbhocc_crash_course"          ""  "The track every other one assumes: how ${BUBG_TABTARGET_PLURAL} are named and run, what a regime is and where its files live, and how to read a failure the tools report."
   buz_enroll RBZ_ONBOARD_FIRST_CRUCIBLE "rbw-Ofc" "${z_mod}" "rbhofc_first_crucible"       ""  "Walks a newcomer through a first Crucible built from local images alone: a ${RBCG_ARK_KLUDGE_BASE_LETTRINE} of each image, a ${RBCG_CHARGE_BASE_LETTRINE}, a login into the ${RBCG_BOTTLE_BASE_LETTRINE} Container, and a look at the containment the ${RBCG_SENTRY_BASE_LETTRINE} Container enforces."
   buz_enroll RBZ_ONBOARD_TADMOR_SECURITY "rbw-Ots" "${z_mod}" "rbhots_tadmor_security"     ""  "Shows the containment holding under attack: it brings up the tadmor Crucible and runs the Ifrit suite against it, explaining what each result means."
   buz_enroll RBZ_ONBOARD_DIR_FIRST_BUILD "rbw-Odf" "${z_mod}" "rbhodf_director_first_build" "" "A first cloud build at the ${RBCG_DIRECTOR_BASE_LETTRINE} Role tier: a ${RBCG_LODE_CONCLAVE_BASE_LETTRINE} of the build tools, an ${RBCG_LODE_ENSCONCE_BASE_LETTRINE} of the image's upstream base and a ${RBCG_DIRECTOR_FEOFF_BASE_LETTRINE} that elects it into the ${RBCG_VESSEL_POSSESSIVE} anchor, committed before the build, a ${RBCG_ARK_CONJURE_BASE_LETTRINE} of the image, a look at what the build recorded, a ${RBCG_ARK_SUMMON_BASE_LETTRINE} of the image to the ${BUBG_STATION_BASE_LETTRINE}, and finally the ${RBCG_ARK_ABJURE_BASE_LETTRINE} that removes it again."
@@ -197,13 +197,13 @@ zrbz_kindle() {
   buz_enroll RBZ_PLUMB_FULL             "rbw-fpf" "${z_mod}" "rbfcp_plumb_full"      "param1"  "Full provenance display (SBOM, build info, Dockerfile)"
   buz_enroll RBZ_PLUMB_COMPACT          "rbw-fpc" "${z_mod}" "rbfcp_plumb_compact"   "param1"  "Compact provenance summary"
   z_mod="rbf0/rbfh_cli.sh"
-  buz_enroll RBZ_HYGIENE_CHECK_DOCKERFILE "rbw-fhc" "${z_mod}" "rbfh_check"         "param1"  "Check a Dockerfile against the FROM-line hygiene contract"
+  buz_enroll RBZ_HYGIENE_CHECK_DOCKERFILE "rbw-fhc" "${z_mod}" "rbfh_check"         "param1"  "Checks one Dockerfile, named by its path, against the FROM-line contract of rbfh_dockerfile_check, and fails where it does not hold."
   buz_enroll RBZ_HYGIENE_CHECK_VESSEL   "rbw-fhv" "${z_mod}" "rbfh_check_vessel"    "param1"  "Check a ${RBCG_VESSEL_POSSESSIVE} ${RBCG_ARK_CONJURE_BASE} Dockerfile against the FROM-line hygiene contract"
 
   # Ifrit — attack binary (rbw-I)
   buz_group RBZ__GROUP_IFRIT      "rbw-I"   "Ifrit — Attack binary"
   z_mod="rbo0/rbob_cli.sh"
-  buz_enroll RBZ_BOTTLE_SORTIE  "rbw-Is"  "${z_mod}" "rbob_ifrit_sortie"  "imprint"  "Run automated security test scripts inside the ${RBCG_BOTTLE_BASE_LETTRINE}"
+  buz_enroll RBZ_BOTTLE_SORTIE  "rbw-Is"  "${z_mod}" "rbob_ifrit_sortie"  "imprint"  "Runs the Ifrit adjutant inside the ${RBCG_BOTTLE_BASE_LETTRINE} Container of a running Crucible, handing it the arguments it is given, so each ${RBCG_SORTIE_BASE_LETTRINE} on the roster is mounted against the ${RBCG_SENTRY_BASE_LETTRINE} Container from inside. It answers with the adjutant's own exit status."
 
   # Image — container image operations (rbw-i, UPPER=mutates, lower=read)
   #
@@ -220,7 +220,7 @@ zrbz_kindle() {
   # (catalog-list), wrest (pull), Jettison (delete).
   buz_group RBZ__GROUP_IMAGE      "rbw-i"   "Image — Container image operations"
   z_mod="rbf0/rbfl0_cli.sh"
-  buz_enroll RBZ_LIST_IMAGES            "rbw-il"  "${z_mod}" "rbfln_list"                  "param1"  "List GAR contents by raw path (type-blind; omit arg for top namespaces)"
+  buz_enroll RBZ_LIST_IMAGES            "rbw-il"  "${z_mod}" "rbfln_list"                  "param1"  "Lists what the Artifact Registry holds by raw path, as the ${RBCG_DIRECTOR_BASE_LETTRINE} Role: with no path, the top namespaces; with a prefix, its children; with a whole package, its tags and versions. It assumes no kind of content, so leftovers and legacy paths read as readily as current ones, and it refuses an image reference, which rbflw_wrest and rbfld_jettison take instead."
   buz_enroll RBZ_WREST_IMAGE            "rbw-iw"  "${z_mod}" "rbflw_wrest"                 "param1"  "Wrest any image from registry by raw ref (path-polymorphic)"
   buz_enroll RBZ_JETTISON_IMAGE         "rbw-iJ"  "${z_mod}" "rbfld_jettison"             "param1"  "Jettison any image tag/version from registry by raw ref (path-polymorphic)"
   buz_enroll RBZ_REKON_HALLMARK         "rbw-irh" "${z_mod}" "rbfln_rekon_hallmark"        "param1"  "List ${RBCG_ARK_BASE} basenames present under a ${RBCG_HALLMARK_POSSESSIVE} GAR subtree"
@@ -230,8 +230,8 @@ zrbz_kindle() {
 
   # Marshal — lifecycle (rbw-M)
   buz_group RBZ__GROUP_MARSHAL    "rbw-M"   "Marshal — Lifecycle"
-  buz_enroll RBZ_MARSHAL_ZERO           "rbw-MZ"  "rbl0/rblm_cli.sh" "rblm_zero"      "param1"  "Zero regime to blank template (args: the intended tree's basename)"
-  buz_enroll RBZ_MARSHAL_FEIGN          "rbw-MF"  "rbl0/rblm_cli.sh" "rblm_feign"     ""  "Feign a ${BUBG_STATION_BASE} on the probe branch — write shape-valid stand-ins over the lustrated site fields"
+  buz_enroll RBZ_MARSHAL_ZERO           "rbw-MZ"  "rbl0/rblm_cli.sh" "rblm_zero"      "param1"  "Returns this tree's regimes to their blank template, the starting state the release qualification ladder expects. It takes the intended tree's directory name and refuses, before asking for any confirmation, wherever that is not the tree it runs in; it leaves the ${RBCG_PAYOR_BASE_LETTRINE} Role identity standing."
+  buz_enroll RBZ_MARSHAL_FEIGN          "rbw-MF"  "rbl0/rblm_cli.sh" "rblm_feign"     ""  "Writes visibly false stand-ins over the site fields a lustrated tree left blank, on the probe branch only, so the candidate can validate and run its own tests from a consumer's seat. Every value is invented, never borrowed from a live ${BUBG_STATION_BASE}."
 
   # Nameplate — cross-nameplate operations (rbw-n)
   buz_group RBZ__GROUP_NAMEPLATE  "rbw-n"   "${RBCG_NAMEPLATE_BASE_LETTRINE} — Cross-${RBCG_NAMEPLATE_BASE} operations"
@@ -244,42 +244,42 @@ zrbz_kindle() {
   # Regime — config files (rbw-r)
   buz_group RBZ__GROUP_REGIME     "rbw-r"   "Regime — Config files"
   z_mod="rbr0/rbrn_cli.sh"
-  buz_enroll RBZ_RENDER_NAMEPLATE       "rbw-rnr" "${z_mod}" "rbrn_render"    "param1"  "Render ${RBCG_NAMEPLATE_BASE} regime"
-  buz_enroll RBZ_VALIDATE_NAMEPLATE     "rbw-rnv" "${z_mod}" "rbrn_validate"  "param1"  "Validate ${RBCG_NAMEPLATE_BASE} regime"
+  buz_enroll RBZ_RENDER_NAMEPLATE       "rbw-rnr" "${z_mod}" "rbrn_render"    "param1"  "The RBK Render of one ${RBCG_NAMEPLATE_BASE_LETTRINE}, named by its Moniker: validates its RBRN Regime first, refusing a file that fails as its RBK Validate refuses it, then displays every field."
+  buz_enroll RBZ_VALIDATE_NAMEPLATE     "rbw-rnv" "${z_mod}" "rbrn_validate"  "param1"  "The RBK Validate of one ${RBCG_NAMEPLATE_BASE_LETTRINE}, named by its Moniker: checks every field of its RBRN Regime against its declared type and constraints, and fails where one does not hold."
   z_mod="rbr0/rbrv_cli.sh"
   buz_enroll RBZ_LIST_VESSELS           "rbw-rvl" "${z_mod}" "rbrv_list"      ""        "List available ${RBCG_VESSEL_BASE} sigils"
-  buz_enroll RBZ_RENDER_VESSEL          "rbw-rvr" "${z_mod}" "rbrv_render"    "param1"  "Render ${RBCG_VESSEL_BASE} regime"
-  buz_enroll RBZ_VALIDATE_VESSEL        "rbw-rvv" "${z_mod}" "rbrv_validate"  "param1"  "Validate ${RBCG_VESSEL_BASE} regime"
+  buz_enroll RBZ_RENDER_VESSEL          "rbw-rvr" "${z_mod}" "rbrv_render"    "param1"  "The RBK Render of one ${RBCG_VESSEL_BASE_LETTRINE}, named by its sigil: validates its RBRV Regime first, refusing a file that fails as its RBK Validate refuses it, then displays every field."
+  buz_enroll RBZ_VALIDATE_VESSEL        "rbw-rvv" "${z_mod}" "rbrv_validate"  "param1"  "The RBK Validate of one ${RBCG_VESSEL_BASE_LETTRINE}, named by its sigil: checks every field of its RBRV Regime against its declared type and constraints, and fails where one does not hold."
   z_mod="rbf0/rbfl0_cli.sh"
   buz_enroll RBZ_YOKE_RELIQUARY         "rbw-rvy" "${z_mod}" "rbfly_yoke"      "param1"  "${RBCG_DIRECTOR_YOKE_BASE_LETTRINE} a reliquary touchmark into every ${RBCG_VESSEL_POSSESSIVE} rbrv.env (wildcard fan-out)"
   buz_enroll RBZ_ANOINT_GRAFT           "rbw-rva" "${z_mod}" "rbfla_anoint"    "param1"  "${RBCG_DIRECTOR_ANOINT_BASE_LETTRINE} a ${RBCG_ARK_GRAFT_BASE} ${RBCG_VESSEL_BASE} with the previous build's ${RBCG_HALLMARK_BASE} (rewrites RBRV_GRAFT_IMAGE from chained facts)"
   buz_enroll RBZ_FEOFF_BOLE             "rbw-rvf" "${z_mod}" "rbflf_feoff"     "param1"  "${RBCG_DIRECTOR_FEOFF_BASE_LETTRINE} a ${RBCG_ARK_CONJURE_BASE} ${RBCG_VESSEL_BASE} - elect its base anchor from a bole ${RBCG_LODE_BASE_LETTRINE} touchmark (express-or-chain)"
   z_mod="rbr0/rbrr_cli.sh"
-  buz_enroll RBZ_RENDER_REPO            "rbw-rrr" "${z_mod}" "rbrr_render"    ""  "Render repo regime"
-  buz_enroll RBZ_VALIDATE_REPO          "rbw-rrv" "${z_mod}" "rbrr_validate"  ""  "Validate repo regime"
+  buz_enroll RBZ_RENDER_REPO            "rbw-rrr" "${z_mod}" "rbrr_render"    ""  "The RBK Render of the RBRR Regime: validates first, refusing a file that fails as its RBK Validate refuses it, then displays every field as the repository holds it."
+  buz_enroll RBZ_VALIDATE_REPO          "rbw-rrv" "${z_mod}" "rbrr_validate"  ""  "The RBK Validate of the RBRR Regime: checks every field against its declared type and constraints, and fails where one does not hold."
   z_mod="rbf0/rbfl0_cli.sh"
   buz_enroll RBZ_SEISE_SUBSTRATE        "rbw-rrs" "${z_mod}" "rbfls_seise"     "param1"  "${RBCG_DIRECTOR_SEISE_BASE_LETTRINE} the repo substrate reliquary - elect the reliquary the ${RBCG_VESSEL_BASE}-less substrate captures (${RBCG_LODE_UNDERPIN_BASE}, ${RBCG_LODE_IMMURE_BASE}) resolve tools from (express-or-chain)"
   z_mod="rbr0/rbrd_cli.sh"
-  buz_enroll RBZ_RENDER_DEPOT           "rbw-rdr" "${z_mod}" "rbrd_render"    ""        "Render ${RBCG_DEPOT_BASE} regime"
-  buz_enroll RBZ_VALIDATE_DEPOT         "rbw-rdv" "${z_mod}" "rbrd_validate"  ""        "Validate ${RBCG_DEPOT_BASE} regime"
+  buz_enroll RBZ_RENDER_DEPOT           "rbw-rdr" "${z_mod}" "rbrd_render"    ""        "The RBK Render of the RBRD Regime: validates first, refusing a file that fails as its RBK Validate refuses it, then displays every field as the repository holds it."
+  buz_enroll RBZ_VALIDATE_DEPOT         "rbw-rdv" "${z_mod}" "rbrd_validate"  ""        "The RBK Validate of the RBRD Regime: checks every field against its declared type and constraints, and fails where one does not hold."
   # The tripwire pair dispatches into the payor module — the standalone
   # absent-tripwire recovery self-authenticates as Payor (see rbgp_payor.sh),
   # so rbrd_cli.sh stays a pure local regime CLI.
   z_mod="rbg0/rbgp_cli.sh"
-  buz_enroll RBZ_INCUSE_DEPOT           "rbw-rdi" "${z_mod}" "rbgp_incuse"             ""  "Incuse the RBRD tripwire image into GAR standalone — the absent-tripwire recovery (self-authenticates as ${RBCG_PAYOR_BASE_LETTRINE})"
+  buz_enroll RBZ_INCUSE_DEPOT           "rbw-rdi" "${z_mod}" "rbgp_incuse"             ""  "Writes the RBRD Tripwire image into the registry on its own, the recovery for a RB ${RBCG_DEPOT_BASE_LETTRINE} whose tripwire is missing; it authenticates as the ${RBCG_PAYOR_BASE_LETTRINE} Role itself, needing no credential in hand."
   buz_enroll RBZ_COLLATE_DEPOT          "rbw-rdc" "${z_mod}" "rbgp_collate"            ""  "Collate local rbrd.env against the incused tripwire standalone (self-authenticates as ${RBCG_PAYOR_BASE_LETTRINE})"
   z_mod="rbr0/rbrp_cli.sh"
-  buz_enroll RBZ_RENDER_PAYOR           "rbw-rpr" "${z_mod}" "rbrp_render"    ""  "Render ${RBCG_PAYOR_BASE} regime"
-  buz_enroll RBZ_VALIDATE_PAYOR         "rbw-rpv" "${z_mod}" "rbrp_validate"  ""  "Validate ${RBCG_PAYOR_BASE} regime"
+  buz_enroll RBZ_RENDER_PAYOR           "rbw-rpr" "${z_mod}" "rbrp_render"    ""  "The RBK Render of the RBRP Regime: validates first, refusing a file that fails as its RBK Validate refuses it, then displays every field as the repository holds it."
+  buz_enroll RBZ_VALIDATE_PAYOR         "rbw-rpv" "${z_mod}" "rbrp_validate"  ""  "The RBK Validate of the RBRP Regime: checks every field against its declared type and constraints, and fails where one does not hold."
   z_mod="rbr0/rbrf_cli.sh"
-  buz_enroll RBZ_RENDER_FEDERATION      "rbw-rfr" "${z_mod}" "rbrf_render"    ""  "Render federation regime"
-  buz_enroll RBZ_VALIDATE_FEDERATION    "rbw-rfv" "${z_mod}" "rbrf_validate"  ""  "Validate federation regime"
+  buz_enroll RBZ_RENDER_FEDERATION      "rbw-rfr" "${z_mod}" "rbrf_render"    ""  "The RBK Render of the RBRF Regime of the active ${RBCG_FOEDUS_BASE_LETTRINE}: validates first, refusing a file that fails as its RBK Validate refuses it, then displays every field as the repository holds it."
+  buz_enroll RBZ_VALIDATE_FEDERATION    "rbw-rfv" "${z_mod}" "rbrf_validate"  ""  "The RBK Validate of the RBRF Regime of the active ${RBCG_FOEDUS_BASE_LETTRINE}: checks every field against its declared type and constraints, and fails where one does not hold."
   z_mod="rbr0/rbrw_cli.sh"
-  buz_enroll RBZ_RENDER_WORKFORCE       "rbw-rwr" "${z_mod}" "rbrw_render"    ""  "Render workforce regime"
-  buz_enroll RBZ_VALIDATE_WORKFORCE     "rbw-rwv" "${z_mod}" "rbrw_validate"  ""  "Validate workforce regime"
+  buz_enroll RBZ_RENDER_WORKFORCE       "rbw-rwr" "${z_mod}" "rbrw_render"    ""  "The RBK Render of the RBRW Regime: validates first, refusing a file that fails as its RBK Validate refuses it, then displays every field as the repository holds it."
+  buz_enroll RBZ_VALIDATE_WORKFORCE     "rbw-rwv" "${z_mod}" "rbrw_validate"  ""  "The RBK Validate of the RBRW Regime: checks every field against its declared type and constraints, and fails where one does not hold."
   z_mod="rbr0/rbro_cli.sh"
-  buz_enroll RBZ_RENDER_OAUTH           "rbw-ror" "${z_mod}" "rbro_render"    ""  "Render OAuth regime"
-  buz_enroll RBZ_VALIDATE_OAUTH         "rbw-rov" "${z_mod}" "rbro_validate"  ""  "Validate OAuth regime"
+  buz_enroll RBZ_RENDER_OAUTH           "rbw-ror" "${z_mod}" "rbro_render"    ""  "The RBK Render of the RBRO Regime: validates first, refusing a file that fails as its RBK Validate refuses it, then displays every field as the ${BUBG_STATION_BASE} holds it."
+  buz_enroll RBZ_VALIDATE_OAUTH         "rbw-rov" "${z_mod}" "rbro_validate"  ""  "The RBK Validate of the RBRO Regime: checks every field against its declared type and constraints, and fails where one does not hold."
 
   # Theurge — test infrastructure (rbw-t). One pipeline: the theurge engine
   # (build/test/run/suite/single) dispatches through rbw_workbench like every
