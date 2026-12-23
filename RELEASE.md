@@ -5,7 +5,7 @@ The [hierophant](#rb.hierophant) conducts three commands and stops wherever your
 The law behind it is the Marshal Operations branch of the spec: where the two disagree the law wins, and the disagreement is a finding to raise.
 The words in capitals are defined in the glossary at the end.
 
-Run every command from the maintainer repository, or in practice from the practice seat where one stands, with its tree committed and pushed: each [hierophant](#rb.hierophant) command refuses an uncommitted tree, [essai](#rb.essai) also refuses an unpushed one, and each builds itself before it runs.
+Run every command from the maintainer repository, or in practice from the Exedra where one stands, with its tree committed and pushed: each [hierophant](#rb.hierophant) command refuses an uncommitted tree, [essai](#rb.essai) also refuses an unpushed one, and each builds itself before it runs.
 Run the long commands inside a terminal multiplexer session, and keep a second pane open beside it for the lines you type.
 
 Some acts need your own hands: every console act, every answer to a prompt, those to the five pushes among them, the private reading of the candidate at its pull request in the [narthex](#rb.narthex), and ruling each finding.
@@ -86,12 +86,12 @@ Type each line as shown:
 - `git remote add PALAESTRA_UPSTREAM git@github.com:bhyslop/recipebottle-grandstand-practice.git`
 - `git remote set-url --push PALAESTRA_UPSTREAM DISABLED-PALAESTRA_UPSTREAM-IS-READ-ONLY`
 
-Or stand up a practice seat, a clone that keeps the practice rounds apart from the maintainer repository.
+Or stand up an Exedra, a clone that keeps the practice rounds apart from the maintainer repository.
 From the maintainer repository, run `tt/rbvw-p.PracticeSeat.palaestra.sh «practice home»`, naming the home by its absolute path.
-It clones the maintainer repository at its checked-out branch into `«practice home»/seat/rb`, adds the practice base remote there with its push side neutered, writes the seat's station file and an empty secrets directory under `«practice home»/seat/station-files`, the station file naming this station's own tool store, and builds the seat's kennel.
-It contacts no remote, and refuses a home where a seat already stands.
-A seat needs none of steps 2, 3 and 5: it builds its own kennel, the opening of each round reads the public repository, and no retired instrument ever stood beside it.
-Run the practice doors from the seat and never from the maintainer repository: its [regulus](#rb.regulus) lands inside the practice home.
+It clones the maintainer repository at its checked-out branch into `«practice home»/seat/rb`, adds the practice base remote there with its push side neutered, writes the Exedra's station file and an empty secrets directory under `«practice home»/seat/station-files`, the station file naming this station's own tool store, and builds the Exedra's kennel.
+It contacts no remote, and refuses a home where an Exedra already stands.
+An Exedra needs none of steps 2, 3 and 5: it builds its own kennel, the opening of each round reads the public repository, and no retired instrument ever stood beside it.
+Run the practice doors from the Exedra and never from the maintainer repository: its [regulus](#rb.regulus) lands inside the practice home.
 
 <a id="rb.practiceopening"></a>
 ### Opening a round
@@ -153,7 +153,7 @@ Run the three commands under their practice doors, reading each stop as the real
 
 1. Run `tt/rbvw-e.Essai.palaestra.sh «prepared text» «public name»`, naming a prepared text by its absolute path and a public name, as the cohobations below describe them.
    It cuts the [regulus](#rb.regulus) into `../palaestra_regulus/regulus` atop the stand-in.
-   Run from a practice seat, it also warns that the one-home corpus check stands down for want of a kraal register; a seat never stands beside one, and the warning costs the cohobation nothing.
+   Run from an Exedra, it also warns that the one-home corpus check stands down for want of a kraal register; an Exedra never stands beside one, and the warning costs the cohobation nothing.
 2. At the console, delete the stand-in's `POSTULANT_LOCAL` branch, as the reveal's preparation deletes the real one.
 3. Run `tt/rbvw-d.Docimasy.palaestra.sh`.
    It gates the practice [narthex](#rb.narthex), confirms the [regulus](#rb.regulus) still matches the maintainer tree, and stops twice, for the base push and then the preview push into the practice [narthex](#rb.narthex): answer `y` to each and it makes the push, then confirms both by remote read.
