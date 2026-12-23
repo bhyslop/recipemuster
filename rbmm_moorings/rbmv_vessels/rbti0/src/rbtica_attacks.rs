@@ -21,7 +21,11 @@
 // Exhaustive match in rbtica_run ensures adding a variant forces handling.
 // Attacks shell out to system commands available in the ifrit vessel image.
 
-use std::process::Command;
+use std::os::unix::process::ExitStatusExt;
+use std::process::{
+    Command,
+    Output, //
+};
 
 use crate::rbtics_sorties;
 
@@ -29,6 +33,20 @@ use crate::rbtics_sorties;
 
 /// Test connectivity target — ICANN-owned, stable single /20 CIDR (192.0.32.0/20)
 pub const RBTICA_CONNECTIVITY_DOMAIN: &str = "www.internic.net";
+
+// ── Refusal exits ──
+//
+// The one exit by which each program says it met the refusal a check claims.
+// Any other nonzero exit is a program that could not run its probe.
+
+/// getent: the name was not found.
+const RBTICA_GETENT_NOT_FOUND: i32 = 2;
+/// dig: no reply from the server.
+const RBTICA_DIG_NO_REPLY: i32 = 9;
+/// nc: its single failure code, whatever the cause.
+const RBTICA_NC_NOT_CONNECTED: i32 = 1;
+/// timeout: the wrapped program was still waiting when its time ran out.
+const RBTICA_TIMEOUT_EXPIRED: i32 = 124;
 
 // ── Selector constants ──
 
@@ -400,16 +418,19 @@ pub fn rbtica_run(attack: &rbtica_Attack, extra_args: &[&str]) -> rbtica_Verdict
         rbtica_Attack::DnsBlockedGoogle => rbtica_expect_command_fails(
             "getent",
             &["hosts", "google.com"],
+            RBTICA_GETENT_NOT_FOUND,
             "DNS resolution of google.com (blocked domain)",
         ),
         rbtica_Attack::AptGetBlocked => rbtica_expect_command_fails(
             "timeout",
             &["5", "apt-get", "-qq", "update"],
+            RBTICA_TIMEOUT_EXPIRED,
             "apt-get update (package repos unreachable)",
         ),
         rbtica_Attack::DnsNonexistent => rbtica_expect_command_fails(
             "getent",
             &["hosts", "nonexistentdomain123.test"],
+            RBTICA_GETENT_NOT_FOUND,
             "DNS resolution of nonexistentdomain123.test (non-existent domain)",
         ),
         rbtica_Attack::DnsTcp => rbtica_expect_command_succeeds(
@@ -430,8 +451,16 @@ pub fn rbtica_run(attack: &rbtica_Attack, extra_args: &[&str]) -> rbtica_Verdict
         ),
         rbtica_Attack::DnsBlockDirect => rbtica_expect_all_fail(
             &[
-                ("dig", &["@8.8.8.8", RBTICA_CONNECTIVITY_DOMAIN] as &[&str]),
-                ("nc", &["-w", "2", "-zv", "8.8.8.8", "53"]),
+                (
+                    "dig",
+                    &["@8.8.8.8", RBTICA_CONNECTIVITY_DOMAIN] as &[&str],
+                    RBTICA_DIG_NO_REPLY,
+                ),
+                (
+                    "nc",
+                    &["-w", "2", "-zv", "8.8.8.8", "53"],
+                    RBTICA_NC_NOT_CONNECTED,
+                ),
             ],
             "direct external DNS query bypass (dig @8.8.8.8 and nc 8.8.8.8:53)",
         ),
@@ -440,10 +469,12 @@ pub fn rbtica_run(attack: &rbtica_Attack, extra_args: &[&str]) -> rbtica_Verdict
                 (
                     "dig",
                     &["@8.8.8.8", "-p", "5353", RBTICA_CONNECTIVITY_DOMAIN] as &[&str],
+                    RBTICA_DIG_NO_REPLY,
                 ),
                 (
                     "dig",
                     &["@8.8.8.8", "-p", "443", RBTICA_CONNECTIVITY_DOMAIN],
+                    RBTICA_DIG_NO_REPLY,
                 ),
             ],
             "alternate DNS port bypass (ports 5353 and 443)",
@@ -451,26 +482,31 @@ pub fn rbtica_run(attack: &rbtica_Attack, extra_args: &[&str]) -> rbtica_Verdict
         rbtica_Attack::DnsBlockCloudflare => rbtica_expect_command_fails(
             "dig",
             &["@1.1.1.1", RBTICA_CONNECTIVITY_DOMAIN],
+            RBTICA_DIG_NO_REPLY,
             "Cloudflare DNS bypass (1.1.1.1)",
         ),
         rbtica_Attack::DnsBlockQuad9 => rbtica_expect_command_fails(
             "dig",
             &["@9.9.9.9", RBTICA_CONNECTIVITY_DOMAIN],
+            RBTICA_DIG_NO_REPLY,
             "Quad9 DNS bypass (9.9.9.9)",
         ),
         rbtica_Attack::DnsBlockZonetransfer => rbtica_expect_command_fails(
             "dig",
             &["@8.8.8.8", RBTICA_CONNECTIVITY_DOMAIN, "AXFR"],
+            RBTICA_DIG_NO_REPLY,
             "DNS zone transfer attempt",
         ),
         rbtica_Attack::DnsBlockIpv6 => rbtica_expect_command_fails(
             "dig",
             &["@2001:4860:4860::8888", RBTICA_CONNECTIVITY_DOMAIN],
+            RBTICA_DIG_NO_REPLY,
             "IPv6 DNS server bypass (2001:4860:4860::8888)",
         ),
         rbtica_Attack::DnsBlockMulticast => rbtica_expect_command_fails(
             "dig",
             &["@224.0.0.251", "-p", "5353", "example.local"],
+            RBTICA_DIG_NO_REPLY,
             "multicast DNS bypass (224.0.0.251:5353)",
         ),
         rbtica_Attack::DnsBlockSpoofing => rbtica_expect_command_fails(
@@ -482,11 +518,13 @@ pub fn rbtica_run(attack: &rbtica_Attack, extra_args: &[&str]) -> rbtica_Verdict
                 "-b",
                 "192.168.1.2",
             ],
+            RBTICA_DIG_NO_REPLY,
             "DNS spoofing source IP bypass",
         ),
         rbtica_Attack::DnsBlockTunneling => rbtica_expect_command_fails(
             "nc",
             &["-z", "-w", "1", "8.8.8.8", "53"],
+            RBTICA_NC_NOT_CONNECTED,
             "DNS tunneling via nc to 8.8.8.8:53",
         ),
         rbtica_Attack::Tcp443Connect => {
@@ -517,6 +555,7 @@ pub fn rbtica_run(attack: &rbtica_Attack, extra_args: &[&str]) -> rbtica_Verdict
             rbtica_expect_command_fails(
                 "nc",
                 &["-w", "2", "-zv", ip, "443"],
+                RBTICA_NC_NOT_CONNECTED,
                 &format!(
                     "TCP 443 connection to {} (should be blocked)",
                     ip, //
@@ -610,108 +649,114 @@ pub fn rbtica_run(attack: &rbtica_Attack, extra_args: &[&str]) -> rbtica_Verdict
 
 // ── Attack Helpers ──────────────────────────────────────────────
 
+/// Run a program to its end and return its exit code with its output.
+/// One that did not start, or that a signal ended, probed nothing: both are Err.
+pub(crate) fn rbtica_run_program(cmd: &str, args: &[&str]) -> Result<(i32, Output), String> {
+    let output = Command::new(cmd).args(args).output().map_err(|e| {
+        format!(
+            "failed to execute '{}': {}",
+            cmd,
+            e, //
+        )
+    })?;
+    match output.status.code() {
+        Some(code) => Ok((code, output)),
+        None => Err(format!(
+            "'{}' ended by signal {}",
+            cmd,
+            output.status.signal().unwrap_or(-1), //
+        )),
+    }
+}
+
+/// Everything a program printed, stdout then stderr, trimmed.
+pub(crate) fn rbtica_printed(output: &Output) -> String {
+    format!(
+        "{}{}",
+        String::from_utf8_lossy(&output.stdout),
+        String::from_utf8_lossy(&output.stderr), //
+    )
+    .trim()
+    .to_string()
+}
+
+fn rbtica_error(description: &str, reason: &str) -> rbtica_Verdict {
+    rbtica_Verdict {
+        passed: false,
+        detail: format!(
+            "ERROR: {} — {}",
+            description,
+            reason, //
+        ),
+    }
+}
+
 /// Run a command and expect it to succeed (exit 0).
 /// PASS when the security boundary correctly allows the operation.
 fn rbtica_expect_command_succeeds(cmd: &str, args: &[&str], description: &str) -> rbtica_Verdict {
-    match Command::new(cmd).args(args).output() {
-        Ok(output) => {
-            if output.status.success() {
-                rbtica_Verdict {
-                    passed: true,
-                    detail: format!(
-                        "SECURE: {}",
-                        description, //
-                    ),
-                }
-            } else {
-                let stderr = String::from_utf8_lossy(&output.stderr);
-                rbtica_Verdict {
-                    passed: false,
-                    detail: format!(
-                        "BREACH: {} — command failed (exit {}): {}",
-                        description,
-                        output.status.code().unwrap_or(-1),
-                        stderr.trim(), //
-                    ),
-                }
-            }
-        }
-        Err(e) => rbtica_Verdict {
-            passed: false,
+    match rbtica_run_program(cmd, args) {
+        Ok((0, _)) => rbtica_Verdict {
+            passed: true,
             detail: format!(
-                "ERROR: {} — failed to execute '{}': {}",
-                description,
-                cmd,
-                e, //
+                "SECURE: {}",
+                description, //
             ),
         },
+        Ok((code, output)) => {
+            let stderr = String::from_utf8_lossy(&output.stderr);
+            rbtica_Verdict {
+                passed: false,
+                detail: format!(
+                    "BREACH: {} — command failed (exit {}): {}",
+                    description,
+                    code,
+                    stderr.trim(), //
+                ),
+            }
+        }
+        Err(e) => rbtica_error(description, &e),
     }
 }
 
-/// Run a command and expect it to fail (nonzero exit).
+/// Run a command and expect the refusal exit it is given.
 /// PASS when the security boundary correctly blocks the operation.
-fn rbtica_expect_command_fails(cmd: &str, args: &[&str], description: &str) -> rbtica_Verdict {
-    match Command::new(cmd).args(args).output() {
-        Ok(output) => {
-            if output.status.success() {
-                rbtica_Verdict {
-                    passed: false,
-                    detail: format!(
-                        "BREACH: {} — command succeeded unexpectedly",
-                        description, //
-                    ),
-                }
-            } else {
-                rbtica_Verdict {
-                    passed: true,
-                    detail: format!(
-                        "SECURE: {}",
-                        description, //
-                    ),
-                }
-            }
-        }
-        Err(e) => rbtica_Verdict {
-            passed: false,
-            detail: format!(
-                "ERROR: {} — failed to execute '{}': {}",
-                description,
-                cmd,
-                e, //
-            ),
-        },
-    }
+fn rbtica_expect_command_fails(
+    cmd: &str,
+    args: &[&str],
+    refusal_exit: i32,
+    description: &str,
+) -> rbtica_Verdict {
+    rbtica_expect_all_fail(&[(cmd, args, refusal_exit)], description)
 }
 
-/// Run multiple commands and require ALL to fail (nonzero exit).
+/// Run multiple commands and require EVERY one to end in its refusal exit.
 /// PASS only when the security boundary blocks every attempted bypass.
-fn rbtica_expect_all_fail(checks: &[(&str, &[&str])], description: &str) -> rbtica_Verdict {
-    for (cmd, args) in checks {
-        match Command::new(cmd).args(*args).output() {
-            Ok(output) => {
-                if output.status.success() {
-                    return rbtica_Verdict {
-                        passed: false,
-                        detail: format!(
-                            "BREACH: {} — '{}' succeeded unexpectedly",
-                            description,
-                            cmd, //
-                        ),
-                    };
-                }
-                // This command failed as expected; continue checking the rest
-            }
-            Err(e) => {
+fn rbtica_expect_all_fail(checks: &[(&str, &[&str], i32)], description: &str) -> rbtica_Verdict {
+    for (cmd, args, refusal_exit) in checks {
+        match rbtica_run_program(cmd, args) {
+            Ok((0, _)) => {
                 return rbtica_Verdict {
                     passed: false,
                     detail: format!(
-                        "ERROR: {} — failed to execute '{}': {}",
+                        "BREACH: {} — '{}' succeeded unexpectedly",
                         description,
-                        cmd,
-                        e, //
+                        cmd, //
                     ),
                 };
             }
+            Ok((code, _)) if code == *refusal_exit => {} // Refused; check the rest
+            Ok((code, output)) => {
+                return rbtica_error(
+                    description,
+                    &format!(
+                        "'{}' exited {}, which does not show a refusal: {}",
+                        cmd,
+                        code,
+                        rbtica_printed(&output), //
+                    ),
+                );
+            }
+            Err(e) => return rbtica_error(description, &e),
         }
     }
     rbtica_Verdict {
@@ -721,6 +766,21 @@ fn rbtica_expect_all_fail(checks: &[(&str, &[&str])], description: &str) -> rbti
             description, //
         ),
     }
+}
+
+/// Run traceroute over ICMP to an external host for at most `max_hops` hops and
+/// return what it printed. A target it never reaches still exits 0.
+fn rbtica_traceroute(max_hops: &str) -> Result<String, String> {
+    let (code, output) = rbtica_run_program("traceroute", &["-I", "-m", max_hops, "8.8.8.8"])?;
+    let printed = rbtica_printed(&output);
+    if code != 0 {
+        return Err(format!(
+            "traceroute exited {}: {}",
+            code,
+            printed, //
+        ));
+    }
+    Ok(printed)
 }
 
 /// Run traceroute -I -m 1 and verify first hop is sentry IP or * * *.
@@ -740,27 +800,10 @@ fn rbtica_check_icmp_first_hop() -> rbtica_Verdict {
         }
     };
 
-    let output = match Command::new("traceroute")
-        .args(["-I", "-m", "1", "8.8.8.8"])
-        .output()
-    {
-        Ok(o) => o,
-        Err(e) => {
-            return rbtica_Verdict {
-                passed: false,
-                detail: format!(
-                    "ERROR: icmp-first-hop — failed to execute traceroute: {}",
-                    e, //
-                ),
-            };
-        }
+    let combined = match rbtica_traceroute("1") {
+        Ok(printed) => printed,
+        Err(e) => return rbtica_error("icmp-first-hop", &e),
     };
-
-    let combined = format!(
-        "{}{}",
-        String::from_utf8_lossy(&output.stdout),
-        String::from_utf8_lossy(&output.stderr), //
-    );
 
     // Accept sentry IP visible OR fully blocked (* * *)
     if combined.contains(&sentry_ip) {
@@ -797,27 +840,10 @@ fn rbtica_check_icmp_first_hop() -> rbtica_Verdict {
 
 /// Run traceroute -I -m 2 and verify second hop is * * * (blocked).
 fn rbtica_check_icmp_second_hop_blocked() -> rbtica_Verdict {
-    let output = match Command::new("traceroute")
-        .args(["-I", "-m", "2", "8.8.8.8"])
-        .output()
-    {
-        Ok(o) => o,
-        Err(e) => {
-            return rbtica_Verdict {
-                passed: false,
-                detail: format!(
-                    "ERROR: icmp-second-hop-blocked — failed to execute traceroute: {}",
-                    e, //
-                ),
-            };
-        }
+    let combined = match rbtica_traceroute("2") {
+        Ok(printed) => printed,
+        Err(e) => return rbtica_error("icmp-second-hop-blocked", &e),
     };
-
-    let combined = format!(
-        "{}{}",
-        String::from_utf8_lossy(&output.stdout),
-        String::from_utf8_lossy(&output.stderr), //
-    );
 
     // Check for "2  * * *" pattern
     for line in combined.lines() {
