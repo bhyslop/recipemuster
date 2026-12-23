@@ -286,17 +286,17 @@ rbfln_audit_hallmarks() {
 ######################################################################
 # Raw-path list (rbfln_*) — the type-blind maintenance backdoor (rbw-il)
 
-# Lists what the Artifact Registry holds by raw path, as the Director Role: with
-# no path, the top namespaces; with a prefix, its children; with a whole
-# package, its tags and versions. It assumes no kind of content, so leftovers
-# and legacy paths read as readily as current ones, and it refuses an image
-# reference, which rbflw_wrest and rbfld_jettison take instead.
+# Lists what the Artifact Registry holds by raw path, as the Director: with no
+# path, the top namespaces; with a prefix, its children; with a whole package,
+# its tags and versions. It assumes no kind of content, so leftovers and legacy
+# paths read as readily as current ones, and it refuses an image reference,
+# which Wrest and Jettison take instead.
 rbfln_list() {
   zrbfl0_sentinel
 
   local -r z_path="${BUZ_FOLIO:-}"
 
-  buc_doc_brief "Lists what the Artifact Registry holds by raw path, as the ${RBCG_DIRECTOR_BASE_LETTRINE} Role: with no path, the top namespaces; with a prefix, its children; with a whole package, its tags and versions. It assumes no kind of content, so leftovers and legacy paths read as readily as current ones, and it refuses an image reference, which rbflw_wrest and rbfld_jettison take instead."
+  buc_doc_brief "Lists what the Artifact Registry holds by raw path, as the ${RBCG_DIRECTOR_BASE_LETTRINE}: with no path, the top namespaces; with a prefix, its children; with a whole package, its tags and versions. It assumes no kind of content, so leftovers and legacy paths read as readily as current ones, and it refuses an image reference, which ${RBCG_RBSGO_IMAGE_RETRIEVE_PROSOPON} and ${RBCG_RBSGO_IMAGE_DELETE_PROSOPON} take instead."
   buc_doc_oparm "path" "Raw GAR path. Omit for the top namespaces; a prefix lists its children; a full package lists its tags and versions. A ref carrying :tag or @sha256: is an image — use rbw-iw / rbw-iJ."
   buc_doc_shown || return 0
 

@@ -33,7 +33,7 @@ source "${BASH_SOURCE[0]%/*}/../../buk/bub0/bubg_breviary.sh" || buc_die_now "Fa
 # nothing.
 source "${BASH_SOURCE[0]%/*}/../rbc0/rbcg_breviary.sh" || buc_die_now "Failed to source rbcg_breviary.sh"
 
-# A first cloud build at the Director Role tier: a Conclave of the build
+# A first cloud build at the Director tier: a Conclave of the build
 # tools, an Ensconce of the image's upstream base and a Feoff that elects it
 # into the vessel's anchor, committed before the build, a Conjure of the
 # image, a look at what the build recorded, a Summon of the image to the
@@ -41,7 +41,7 @@ source "${BASH_SOURCE[0]%/*}/../rbc0/rbcg_breviary.sh" || buc_die_now "Failed to
 rbhodf_director_first_build() {
   zrbho0_sentinel
 
-  buc_doc_brief "A first cloud build at the ${RBCG_DIRECTOR_BASE_LETTRINE} Role tier: a ${RBCG_LODE_CONCLAVE_BASE_LETTRINE} of the build tools, an ${RBCG_LODE_ENSCONCE_BASE_LETTRINE} of the image's upstream base and a ${RBCG_DIRECTOR_FEOFF_BASE_LETTRINE} that elects it into the ${RBCG_VESSEL_POSSESSIVE} anchor, committed before the build, a ${RBCG_ARK_CONJURE_BASE_LETTRINE} of the image, a look at what the build recorded, a ${RBCG_ARK_SUMMON_BASE_LETTRINE} of the image to the ${BUBG_STATION_BASE_LETTRINE}, and finally the ${RBCG_ARK_ABJURE_BASE_LETTRINE} that removes it again."
+  buc_doc_brief "A first cloud build at the ${RBCG_DIRECTOR_BASE_LETTRINE} tier: a ${RBCG_LODE_CONCLAVE_BASE_LETTRINE} of the build tools, an ${RBCG_LODE_ENSCONCE_BASE_LETTRINE} of the image's upstream base and a ${RBCG_DIRECTOR_FEOFF_BASE_LETTRINE} that elects it into the ${RBCG_VESSEL_POSSESSIVE} anchor, committed before the build, a ${RBCG_ARK_CONJURE_BASE_LETTRINE} of the image, a look at what the build recorded, a ${RBCG_ARK_SUMMON_BASE_LETTRINE} of the image to the ${BUBG_STATION_BASE_LETTRINE}, and finally the ${RBCG_ARK_ABJURE_BASE_LETTRINE} that removes it again."
   buc_doc_shown || return 0
 
   local -r z_vessel="rbev_sentry_deb_tether"

@@ -30,7 +30,7 @@ source "${BURD_BUK_DIR}/buy0/buym_yelp.sh" || exit 1
 # Returns this tree's regimes to their blank template, the starting state the
 # release qualification ladder expects. It takes the intended tree's directory
 # name and refuses, before asking for any confirmation, wherever that is not the
-# tree it runs in; it leaves the Payor Role identity standing.
+# tree it runs in; it leaves the Payor identity standing.
 rblm_zero() {
   buc_doc_brief "Zero regime to blank template for release qualification"
   buc_doc_param "tree" "Basename of the repository root this call intends to blank"
