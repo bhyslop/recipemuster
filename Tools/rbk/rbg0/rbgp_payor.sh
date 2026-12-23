@@ -64,6 +64,11 @@ zrbgp_kindle() {
   zrbgi_sentinel
 
   readonly ZRBGP_PREFIX="${BURD_TEMP_DIR}/rbgp_"
+
+  # Root of the temp copy buf_write_fact_multi lays of each fact, unstemmed so a
+  # subdirectory made here is the one that writer's own path names.
+  readonly ZRBGP_FACT_PREFIX="${BURD_TEMP_DIR}/"
+
   readonly ZRBGP_EMPTY_JSON="${ZRBGP_PREFIX}empty.json"
   printf '{}' > "${ZRBGP_EMPTY_JSON}" || buc_die_now "Failed to write empty JSON: ${ZRBGP_EMPTY_JSON}"
 
@@ -476,7 +481,7 @@ zrbgp_depot_state_emit() {
       z_prefix_dir="${z_cloud_prefix%-}"
       mkdir -p "${BURD_OUTPUT_DIR}/${z_prefix_dir}" \
         || buc_die_now "Failed to mkdir output cloud_prefix subdir: ${z_prefix_dir}"
-      mkdir -p "${BURD_TEMP_DIR}/${z_prefix_dir}" \
+      mkdir -p "${ZRBGP_FACT_PREFIX}${z_prefix_dir}" \
         || buc_die_now "Failed to mkdir temp cloud_prefix subdir: ${z_prefix_dir}"
       buf_write_fact_multi "${z_prefix_dir}/${z_moniker}" "${RBCC_fact_ext_depot}"         "${z_state}" || buc_die_now "Failed to write ${RBCG_DEPOT_BASE} fact for ${z_moniker}"
       buf_write_fact_multi "${z_prefix_dir}/${z_moniker}" "${RBCC_fact_ext_depot_project}" "${z_project_id}" || buc_die_now "Failed to write ${RBCG_DEPOT_BASE} fact for ${z_moniker}"
@@ -799,7 +804,7 @@ zrbgp_pool_probe_submit() {
   # Push script — pool-specific values baked in at host-side, so Cloud Build
   # sees a fully-resolved script with no substitutions. Heredocs inside this
   # file are cloud-side bash (executed by the build worker).
-  local -r z_push_script_file="${BURD_TEMP_DIR}/rbgp_probe_${z_pool_variant}_push.sh"
+  local -r z_push_script_file="${ZRBGP_PREFIX}probe_${z_pool_variant}_push.sh"
   printf '%s\n' \
     '#!/bin/bash' \
     'set -euo pipefail' \
@@ -820,7 +825,7 @@ zrbgp_pool_probe_submit() {
     > "${z_push_script_file}" \
     || buc_die_now "Failed to write probe push script for ${z_pool_variant}"
 
-  local -r z_build_file="${BURD_TEMP_DIR}/rbgp_probe_${z_pool_variant}_build.json"
+  local -r z_build_file="${ZRBGP_PREFIX}probe_${z_pool_variant}_build.json"
   jq -n \
     --arg     posture_image   "gcr.io/google.com/cloudsdktool/cloud-sdk:alpine" \
     --arg     docker_image    "gcr.io/cloud-builders/docker" \
@@ -881,7 +886,7 @@ zrbgp_pool_posture_submit() {
   local -r z_pool_resource="projects/${RBDC_DEPOT_PROJECT_ID}/locations/${z_region}/workerPools/${z_pool_id}"
   local -r z_mason_sa="projects/${RBDC_DEPOT_PROJECT_ID}/serviceAccounts/${z_mason_email}"
 
-  local -r z_build_file="${BURD_TEMP_DIR}/rbgp_posture_${z_pool_variant}_build.json"
+  local -r z_build_file="${ZRBGP_PREFIX}posture_${z_pool_variant}_build.json"
   jq -n \
     --arg     posture_image   "gcr.io/google.com/cloudsdktool/cloud-sdk:alpine" \
     --rawfile posture_check   "${z_posture_check_file}" \
@@ -1152,7 +1157,7 @@ zrbgp_establish_mantle_sa() {
 
   buc_step "Create ${z_role} ${RBCG_MANTLE_BASE} service account: ${z_account_id}"
   local -r z_display_name="${RBGC_DEPOT_DISPLAY_PREFIX} ${RBCG_MANTLE_BASE} ${z_role} ${RBRD_DEPOT_MONIKER}"
-  local -r z_create_body="${BURD_TEMP_DIR}/rbgp_create_mantle_${z_role}.json"
+  local -r z_create_body="${ZRBGP_PREFIX}create_mantle_${z_role}.json"
 
   jq -n \
     --arg accountId "${z_account_id}" \
@@ -1186,7 +1191,7 @@ zrbgp_enable_ar_audit_logs() {
   test -n "${zSECRET_token}" || buc_die_now "zrbgp_enable_ar_audit_logs: token required"
 
   buc_step 'Enable Artifact Registry Data-Access audit logs'
-  local -r z_get_body="${BURD_TEMP_DIR}/rbgp_audit_get.json"
+  local -r z_get_body="${ZRBGP_PREFIX}audit_get.json"
   printf '%s\n' '{"options":{"requestedPolicyVersion":3}}' > "${z_get_body}" \
     || buc_die_now "Failed to write audit getIamPolicy body"
   rbuh_json "POST" "${RBGD_API_CRM_GET_IAM_POLICY}" "${zSECRET_token}" "depot_audit_get" "${z_get_body}"
@@ -1196,7 +1201,7 @@ zrbgp_enable_ar_audit_logs() {
   z_etag=$(rbuh_json_field_capture "depot_audit_get" '.etag') || buc_die_now "Failed to read project policy etag"
   test -n "${z_etag}" || buc_die_now "Empty project policy etag"
 
-  local -r z_set_body="${BURD_TEMP_DIR}/rbgp_audit_set.json"
+  local -r z_set_body="${ZRBGP_PREFIX}audit_set.json"
   jq -n --arg etag "${z_etag}" \
     '{
       policy: {
@@ -1338,7 +1343,7 @@ rbgp_manor_affiance() {
       case "${RBRF_MECHANISM}" in
         rbnfe_programmatic)
           buc_step 'Re-sync programmatic provider JWKS'
-          local -r z_patch_body="${BURD_TEMP_DIR}/rbgp_affiance_jwks_patch.json"
+          local -r z_patch_body="${ZRBGP_PREFIX}affiance_jwks_patch.json"
           jq -n --arg jwks "${RBRF_IDP_JWKS_JSON}" \
             '{ oidc: { jwksJson: $jwks } }' > "${z_patch_body}" \
             || buc_die_now "Failed to build provider JWKS patch body"
@@ -1363,7 +1368,7 @@ rbgp_manor_affiance() {
       # an opaque regime value — it never reads realm contents (vendor-blind).
       # attributeMapping is parsed from the regime's comma-separated key=value
       # string inside jq (the validator guarantees it maps google.subject).
-      local -r z_provider_body="${BURD_TEMP_DIR}/rbgp_affiance_provider.json"
+      local -r z_provider_body="${ZRBGP_PREFIX}affiance_provider.json"
       case "${RBRF_MECHANISM}" in
         rbnfe_interactive)
           # webSsoConfig (ID_TOKEN / ONLY_ID_TOKEN_CLAIMS) is the spike-proven
@@ -1789,7 +1794,7 @@ rbgp_manor_instaurate() {
     if test -n "${z_billing_live}"; then
       buc_warn "Reconciling ${RBCG_PAYOR_BASE} billing from ${z_billing_live} to ${z_billing_want} (RBRP is the committed record)"
     fi
-    local -r z_billing_body="${BURD_TEMP_DIR}/rbgp_instaurate_billing.json"
+    local -r z_billing_body="${ZRBGP_PREFIX}instaurate_billing.json"
     jq -n --arg billingAccountName "${z_billing_want}" '{billingAccountName: $billingAccountName}' \
       > "${z_billing_body}" || buc_die_now "Failed to build billing link body"
     rbuh_json "PUT" "${z_billing_url}" "${zSECRET_token}" "instaurate_billing_link" "${z_billing_body}"
@@ -1930,7 +1935,7 @@ rbgp_manor_instaurate() {
       z_pool_outcome="took up standing workforce pool ${z_pool_id} under ${z_org}, already conformant"
     else
       buc_step "Reconcile pool ${z_pool_id} (updateMask=sessionDuration)"
-      local -r z_patch_body="${BURD_TEMP_DIR}/rbgp_instaurate_pool_patch.json"
+      local -r z_patch_body="${ZRBGP_PREFIX}instaurate_pool_patch.json"
       jq -n \
         --arg sessionDuration "${RBRW_SESSION_DURATION}" \
         '{ sessionDuration: $sessionDuration }' > "${z_patch_body}" \
@@ -1949,7 +1954,7 @@ rbgp_manor_instaurate() {
     # No RB-marked pool under the org -> create it at the configured id. The org is an
     # immutable body field (parent), never a query parameter (create-shape).
     buc_step "Create workforce identity pool ${z_pool_id} under ${z_org}"
-    local -r z_pool_body="${BURD_TEMP_DIR}/rbgp_instaurate_pool.json"
+    local -r z_pool_body="${ZRBGP_PREFIX}instaurate_pool.json"
     jq -n \
       --arg parent          "${z_org}" \
       --arg displayName     "${z_pool_id}" \
@@ -2401,7 +2406,7 @@ rbgp_depot_levy() {
   fi
 
   buc_step 'Create depot project'
-  local -r z_create_project_body="${BURD_TEMP_DIR}/rbgp_create_project.json"
+  local -r z_create_project_body="${ZRBGP_PREFIX}create_project.json"
 
   # OAuth users create projects without parent (per MPCR)
   jq -n \
@@ -2430,7 +2435,7 @@ rbgp_depot_levy() {
   buc_link "Open ${RBCG_DEPOT_BASE} Cloud Build console: " "${z_depot_console_url}" "${z_depot_console_url}"
 
   buc_step 'Link billing account'
-  local -r z_billing_body="${BURD_TEMP_DIR}/rbgp_billing_link.json"
+  local -r z_billing_body="${ZRBGP_PREFIX}billing_link.json"
   jq -n \
     --arg billingAccountName "billingAccounts/${RBRP_BILLING_ACCOUNT_ID}" \
     '{
@@ -2494,7 +2499,7 @@ rbgp_depot_levy() {
   # Tether pool (no egress option, which Google states leaves public egress enabled)
   local -r z_tether_id="${RBDC_GCB_POOL_STEM}${RBGC_POOL_SUFFIX_TETHER}"
   local -r z_tether_create_url="${z_pool_parent}?workerPoolId=${z_tether_id}"
-  local -r z_tether_create_body="${BURD_TEMP_DIR}/rbgp_pool_tether_create.json"
+  local -r z_tether_create_body="${ZRBGP_PREFIX}pool_tether_create.json"
 
   jq -n --arg machineType "${RBRD_GCB_MACHINE_TYPE}" \
     '{
@@ -2520,7 +2525,7 @@ rbgp_depot_levy() {
   # Airgap pool (NO_PUBLIC_EGRESS, which Google states removes public internet access)
   local -r z_airgap_id="${RBDC_GCB_POOL_STEM}${RBGC_POOL_SUFFIX_AIRGAP}"
   local -r z_airgap_create_url="${z_pool_parent}?workerPoolId=${z_airgap_id}"
-  local -r z_airgap_create_body="${BURD_TEMP_DIR}/rbgp_pool_airgap_create.json"
+  local -r z_airgap_create_body="${ZRBGP_PREFIX}pool_airgap_create.json"
 
   jq -n --arg machineType "${RBRD_GCB_MACHINE_TYPE}" \
     '{
@@ -2562,7 +2567,7 @@ rbgp_depot_levy() {
   buc_step 'Create container repository'
   local -r z_parent="projects/${RBDC_DEPOT_PROJECT_ID}/locations/${z_region}"
   local -r z_create_repo_url="${RBGC_API_ROOT_ARTIFACTREGISTRY}${RBGC_ARTIFACTREGISTRY_V1}/${z_parent}/repositories?repositoryId=${RBDC_GAR_REPOSITORY}"
-  local -r z_create_repo_body="${BURD_TEMP_DIR}/rbgp_create_repo.json"
+  local -r z_create_repo_body="${ZRBGP_PREFIX}create_repo.json"
   
   jq -n \
     --arg policy_id "${RBGC_GAR_CLEANUP_POLICY_ID}" \
@@ -2602,7 +2607,7 @@ rbgp_depot_levy() {
   buc_step 'Create Mason service account'
   local -r z_mason_name="${RBCC_account_unhewn_mason}-${RBRD_DEPOT_MONIKER}"
   local -r z_mason_display_name="${RBGC_DEPOT_DISPLAY_PREFIX} mason ${RBRD_DEPOT_MONIKER}"
-  local -r z_create_sa_body="${BURD_TEMP_DIR}/rbgp_create_mason.json"
+  local -r z_create_sa_body="${ZRBGP_PREFIX}create_mason.json"
 
   jq -n \
     --arg accountId "${z_mason_name}" \
@@ -2718,8 +2723,8 @@ rbgp_depot_levy() {
 
   buc_step 'Submit per-pool probe builds (populate quota rows + assert egress posture + GAR write)'
 
-  local -r z_tether_posture_check="${BURD_TEMP_DIR}/rbgp_tether_posture_check.sh"
-  local -r z_airgap_posture_check="${BURD_TEMP_DIR}/rbgp_airgap_posture_check.sh"
+  local -r z_tether_posture_check="${ZRBGP_PREFIX}tether_posture_check.sh"
+  local -r z_airgap_posture_check="${ZRBGP_PREFIX}airgap_posture_check.sh"
 
   zrbgp_write_posture_check tether "${z_tether_posture_check}"
   zrbgp_write_posture_check airgap "${z_airgap_posture_check}"
@@ -2906,7 +2911,7 @@ rbgp_depot_unmake() {
   fi
 
   buc_step 'Unlink billing account (releases quota immediately)'
-  local -r z_billing_unlink_body="${BURD_TEMP_DIR}/rbgp_billing_unlink.json"
+  local -r z_billing_unlink_body="${ZRBGP_PREFIX}billing_unlink.json"
   echo '{"billingAccountName":""}' > "${z_billing_unlink_body}" || buc_die_now "Failed to build billing unlink body"
 
   local -r z_billing_unlink_url="${RBGC_API_ROOT_CLOUDBILLING}${RBGC_CLOUDBILLING_V1}/projects/${z_project_id}/billingInfo"
@@ -3260,8 +3265,8 @@ rbgp_depot_info() {
   local -r z_tether_id="${RBDC_GCB_POOL_STEM}${RBGC_POOL_SUFFIX_TETHER}"
   local -r z_airgap_id="${RBDC_GCB_POOL_STEM}${RBGC_POOL_SUFFIX_AIRGAP}"
 
-  local -r z_tether_posture_check="${BURD_TEMP_DIR}/rbgp_tether_posture_check.sh"
-  local -r z_airgap_posture_check="${BURD_TEMP_DIR}/rbgp_airgap_posture_check.sh"
+  local -r z_tether_posture_check="${ZRBGP_PREFIX}tether_posture_check.sh"
+  local -r z_airgap_posture_check="${ZRBGP_PREFIX}airgap_posture_check.sh"
 
   buc_step 'Write posture-check scripts'
   zrbgp_write_posture_check tether "${z_tether_posture_check}"
@@ -3365,7 +3370,7 @@ rbgp_depot_recognosce() {
   rbuh_require_ok "${RBCG_DEPOT_RECOGNOSCE_BASE}: ${RBCG_RETRIEVER_BASE} ${RBCG_MANTLE_BASE} SA (${z_ret_email})" "recognosce_mantle_retriever"
 
   buc_step 'Read project IAM policy (v3) and require project-scoped capability-set bindings'
-  local -r z_v3body="${BURD_TEMP_DIR}/rbgp_recognosce_v3body.json"
+  local -r z_v3body="${ZRBGP_PREFIX}recognosce_v3body.json"
   printf '%s\n' '{"options":{"requestedPolicyVersion":3}}' > "${z_v3body}" \
     || buc_die_now "Failed to write ${RBCG_DEPOT_RECOGNOSCE_BASE} getIamPolicy body"
 
@@ -3715,7 +3720,7 @@ rbgp_attribution_trail() {
 
   buc_step "Read the Data-Access audit trail on ${z_depot}"
   local -r z_log_name="projects/${z_depot}/logs/${RBGC_AUDIT_LOG_DATA_ACCESS}"
-  local -r z_body_file="${BURD_TEMP_DIR}/rbgp_attribution_body.json"
+  local -r z_body_file="${ZRBGP_PREFIX}attribution_body.json"
   jq -n                                        \
      --arg proj   "projects/${z_depot}"        \
      --arg filter "logName=\"${z_log_name}\""  \
@@ -3763,7 +3768,7 @@ rbgp_attribution_trail() {
   # a keyfile credential), which carries no delegation and so no human — the very
   # gap federation closes. Only the first attributes a use to a human.
   local -r z_resp_file="${ZRBUH_PREFIX}attribution_list${ZRBUH_POSTFIX_JSON}"
-  local -r z_render_file="${BURD_TEMP_DIR}/rbgp_attribution_render.txt"
+  local -r z_render_file="${ZRBGP_PREFIX}attribution_render.txt"
   jq -r '
     .entries[]?
     | (.protoPayload.serviceName // "-") as $svc
