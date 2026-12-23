@@ -760,13 +760,11 @@ pub fn rbvcex_cut(
             ));
             Some(sha)
         } else {
-            rbvcel_log::rbvcel_line(
-                concat!(
-                    "Public base commit:   (none — the base is empty; this ",
-                    crate::rbvgeb_breviary::rbvgeb_regulus_base!(),
-                    " is a root commit)", //
-                ),
-            );
+            rbvcel_log::rbvcel_line(concat!(
+                "Public base commit:   (none — the base is empty; this ",
+                crate::rbvgeb_breviary::rbvgeb_regulus_base!(),
+                " is a root commit)", //
+            ));
             None
         }
     };
@@ -886,10 +884,15 @@ pub fn rbvcex_cut(
         "Committing the ",
         crate::rbvgeb_breviary::rbvgeb_regulus_base!(), //
     ));
-    zrbvcex_git_capture(&clone, &["add", "--all"], top, concat!(
-        "stage the ",
-        crate::rbvgeb_breviary::rbvgeb_regulus_base!(), //
-    ));
+    zrbvcex_git_capture(
+        &clone,
+        &["add", "--all"],
+        top,
+        concat!(
+            "stage the ",
+            crate::rbvgeb_breviary::rbvgeb_regulus_base!(), //
+        ),
+    );
     let staged = zrbvcex_staged_reads(&clone, top);
     if let Err(refusal) = zrbvcex_staged_verdict(&staged) {
         crate::rbvcel_fatal!(
@@ -975,7 +978,11 @@ pub fn rbvcex_cut(
         crate::rbvgeb_breviary::rbvgeb_regulus_base!(),
         " delta", //
     ));
-    let delta_graph = zrbvcex_graph_paths(&clone_dir, &[range.as_str()], crate::rbvgeb_breviary::RBVGEB_REGULUS_BASE);
+    let delta_graph = zrbvcex_graph_paths(
+        &clone_dir,
+        &[range.as_str()],
+        crate::rbvgeb_breviary::RBVGEB_REGULUS_BASE,
+    );
     let leaks = rbvcem_perambulation::rbvcem_sweep(&delta_graph);
     if !leaks.is_empty() {
         for path in &leaks {

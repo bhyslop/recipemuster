@@ -140,13 +140,11 @@ pub fn rbvccd_docimasy_conduct(world: rbvcew_world::rbvcew_World) -> ExitCode {
     rbvcet_cachet::rbvcet_grant(&regulus_parent, &regulus_clone, &top, world);
 
     rbvcel_log::rbvcel_blank();
-    rbvcel_log::rbvcel_line(
-        concat!(
-            "Hand-off: the reveal's irreversible act is now admissible — run ",
-            crate::rbvgeb_breviary::rbvgeb_ostend_base!(),
-            ".", //
-        ),
-    );
+    rbvcel_log::rbvcel_line(concat!(
+        "Hand-off: the reveal's irreversible act is now admissible — run ",
+        crate::rbvgeb_breviary::rbvgeb_ostend_base!(),
+        ".", //
+    ));
     if world == rbvcew_world::rbvcew_World::Palaestra {
         rbvcel_log::rbvcel_success(&format!(
             "{} complete in the {} — {} previewed, practice {} in hand (RBSHD completion).",
@@ -157,16 +155,14 @@ pub fn rbvccd_docimasy_conduct(world: rbvcew_world::rbvcew_World) -> ExitCode {
         ));
         return ExitCode::SUCCESS;
     }
-    rbvcel_log::rbvcel_success(
-        concat!(
-            crate::rbvgeb_breviary::rbvgeb_docimasy_base_lettrine!(),
-            " complete — ",
-            crate::rbvgeb_breviary::rbvgeb_regulus_base!(),
-            " previewed, gauntlet green, ",
-            crate::rbvgeb_breviary::rbvgeb_cachet_base!(),
-            " granted (RBSHD completion).", //
-        ),
-    );
+    rbvcel_log::rbvcel_success(concat!(
+        crate::rbvgeb_breviary::rbvgeb_docimasy_base_lettrine!(),
+        " complete — ",
+        crate::rbvgeb_breviary::rbvgeb_regulus_base!(),
+        " previewed, gauntlet green, ",
+        crate::rbvgeb_breviary::rbvgeb_cachet_base!(),
+        " granted (RBSHD completion).", //
+    ));
 
     ExitCode::SUCCESS
 }
@@ -617,14 +613,12 @@ fn zrbvccd_credential_preflight(top: &Path) {
         ),
     );
 
-    rbvcel_log::rbvcel_line(
-        concat!(
-            crate::rbvgeb_breviary::rbvgeb_payor_base!(),
-            " credential live, ",
-            crate::rbvgeb_breviary::rbvgeb_sederunt_base!(),
-            " fresh — the gauntlet's build verbs are runway-gated", //
-        ),
-    );
+    rbvcel_log::rbvcel_line(concat!(
+        crate::rbvgeb_breviary::rbvgeb_payor_base!(),
+        " credential live, ",
+        crate::rbvgeb_breviary::rbvgeb_sederunt_base!(),
+        " fresh — the gauntlet's build verbs are runway-gated", //
+    ));
 }
 
 // ── Step 6: run the gauntlet stage (the real world alone) ─

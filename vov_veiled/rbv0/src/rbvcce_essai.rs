@@ -802,11 +802,14 @@ fn zrbvcce_feign_probe(regulus_clone: &Path, tt: &Path, top: &Path) {
         &["-C", &clone, "rev-parse", "--abbrev-ref", "HEAD"],
         top,
     );
-    zrbvcce_require_regulus(head.code, concat!(
-        "read ",
-        crate::rbvgeb_breviary::rbvgeb_regulus_base!(),
-        " branch", //
-    ));
+    zrbvcce_require_regulus(
+        head.code,
+        concat!(
+            "read ",
+            crate::rbvgeb_breviary::rbvgeb_regulus_base!(),
+            " branch", //
+        ),
+    );
     let sterile_branch = head.stdout.trim().to_string();
 
     // The probe branch the feign door admits, read from the regulus clone's own
