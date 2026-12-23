@@ -130,7 +130,7 @@ Each role, as the project defines it:
 
 An RB Role that enables an Operator to manage billing accounts and create depot projects using OAuth user authentication rather than service accounts.
 The [Payor Role](#rbsfr_payor) operates through OAuth 2.0 desktop application flow.
-Everyday depot-side management requires no organization-level permissions; the payor's one org-scoped authority is exercising the Manor's command of its GCP Organization: founding the manor's workforce pool at manor setup and pledging or dissolving foedus providers (Affiance, Jilt).
+Everyday depot-side management requires no organization-level permissions; the payor's one org-scoped authority is exercising the Manor's command of its GCP Organization: founding the manor's workforce pool at manor setup and pledging or dissolving Foedus providers (Affiance, Jilt).
 That asymmetry keeps every RB Depot org-blind.
 
 <a id="rbsfr_governor"></a>
