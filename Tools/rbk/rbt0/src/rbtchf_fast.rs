@@ -1222,7 +1222,8 @@ fn rbtchf_rv_rbrv_all_vessels(dir: &Path) -> rbtcee_Verdict {
         Ok((0, stdout, _)) => stdout.trim().to_string(),
         Ok((code, _, _)) => {
             return rbtcee_Verdict::Fail(format!(
-                "vessel discovery failed (exit {})",
+                "{} discovery failed (exit {})",
+                crate::rbtgeb_breviary::RBTGEB_VESSEL_BASE,
                 code, //
             ));
         }
@@ -1263,7 +1264,8 @@ fn rbtchf_rv_rbrv_all_vessels(dir: &Path) -> rbtcee_Verdict {
 
     if !found {
         return rbtcee_Verdict::Fail(format!(
-            "no vessels found in {}",
+            "no {} found in {}",
+            crate::rbtgeb_breviary::RBTGEB_VESSEL_PLURAL,
             vessel_dir, //
         ));
     }
@@ -1321,7 +1323,8 @@ fn rbtchf_rv_rbrn_all_nameplates(dir: &Path) -> rbtcee_Verdict {
 
     if !found {
         return rbtcee_Verdict::Fail(format!(
-            "no nameplates found in {}/",
+            "no {} found in {}/",
+            crate::rbtgeb_breviary::RBTGEB_NAMEPLATE_PLURAL,
             crate::rbtgec_consts::RBTGEC_MOORINGS_DIR, //
         ));
     }
@@ -1443,7 +1446,8 @@ fn rbtchf_rs_rbrn(dir: &Path) -> rbtcee_Verdict {
 
     if !found {
         return rbtcee_Verdict::Fail(format!(
-            "no nameplates found in {}/",
+            "no {} found in {}/",
+            crate::rbtgeb_breviary::RBTGEB_NAMEPLATE_PLURAL,
             crate::rbtgec_consts::RBTGEC_MOORINGS_DIR, //
         ));
     }
@@ -1570,7 +1574,8 @@ fn rbtchf_rs_rbrv(dir: &Path) -> rbtcee_Verdict {
         Ok((0, stdout, _)) => stdout.trim().to_string(),
         Ok((code, _, _)) => {
             return rbtcee_Verdict::Fail(format!(
-                "vessel discovery failed (exit {})",
+                "{} discovery failed (exit {})",
+                crate::rbtgeb_breviary::RBTGEB_VESSEL_BASE,
                 code, //
             ));
         }
@@ -1623,7 +1628,8 @@ fn rbtchf_rs_rbrv(dir: &Path) -> rbtcee_Verdict {
 
     if !found {
         return rbtcee_Verdict::Fail(format!(
-            "no vessels found in {}",
+            "no {} found in {}",
+            crate::rbtgeb_breviary::RBTGEB_VESSEL_PLURAL,
             vessel_dir, //
         ));
     }
@@ -1960,7 +1966,11 @@ fn rbtchf_dh_all_vessels_pass(dir: &Path) -> rbtcee_Verdict {
         posix_root,
         moorings = crate::rbtgec_consts::RBTGEC_MOORINGS_DIR, //
     );
-    let vessel_dir = match rbtchf_run_bash(&root, &resolve_script, dir, "resolve-vessel-dir") {
+    let vessel_dir = match rbtchf_run_bash(&root, &resolve_script, dir, concat!(
+        "resolve-",
+        crate::rbtgeb_breviary::rbtgeb_vessel_base!(),
+        "-dir", //
+    )) {
         Ok((0, stdout, _)) => stdout,
         Ok((code, _, stderr)) => {
             return rbtcee_Verdict::Fail(format!(
@@ -2020,7 +2030,8 @@ fn rbtchf_dh_all_vessels_pass(dir: &Path) -> rbtcee_Verdict {
             &[&sigil],
             dir,
             &format!(
-                "vessel-{}",
+                "{}-{}",
+                crate::rbtgeb_breviary::RBTGEB_VESSEL_BASE,
                 sigil, //
             ),
         ) {
@@ -2031,7 +2042,8 @@ fn rbtchf_dh_all_vessels_pass(dir: &Path) -> rbtcee_Verdict {
 
     if count == 0 {
         return rbtcee_Verdict::Fail(format!(
-            "zero vessels iterated under {} — busted RBRR_VESSEL_DIR resolution",
+            "zero {} iterated under {} — busted RBRR_VESSEL_DIR resolution",
+            crate::rbtgeb_breviary::RBTGEB_VESSEL_PLURAL,
             vessel_dir, //
         ));
     }
@@ -2297,7 +2309,8 @@ fn rbtchf_rt_don_recovery(dir: &Path) -> rbtcee_Verdict {
          mock_retry_in='{retry_in}'\nmock_retry_budget='{retry_budget}'\n",
         retry_in = RBTCHF_RT_DON_RETRY_IN,
         retry_budget = RBTCHF_RT_DON_RETRY_BUDGET, //
-    ) + r#"
+    ) + concat!(
+        r#"
 source "${mock_rbk}/rba0/rbau_auth.sh"
 source "${mock_rbk}/rbg0/rbgc_constants.sh"
 zrbgc_kindle
@@ -2311,10 +2324,18 @@ buc_warn() { printf '%s\n' "${*}" >&2; }
 RBCC_mantle_governor=rbpa_governor
 RBCC_mantle_director=rbpa_director
 RBCC_mantle_retriever=rbpa_retriever
-RBCC_account_mantle_governor=rbma-governor
-RBCC_account_mantle_director=rbma-director
-RBCC_account_mantle_retriever=rbma-retriever
-RBDC_DEPOT_PROJECT_ID=mock-depot
+RBCC_account_mantle_governor=rbma-"#,
+        crate::rbtgeb_breviary::rbtgeb_governor_base!(),
+        r#"
+RBCC_account_mantle_director=rbma-"#,
+        crate::rbtgeb_breviary::rbtgeb_director_base!(),
+        r#"
+RBCC_account_mantle_retriever=rbma-"#,
+        crate::rbtgeb_breviary::rbtgeb_retriever_base!(),
+        r#"
+RBDC_DEPOT_PROJECT_ID=mock-"#,
+        crate::rbtgeb_breviary::rbtgeb_depot_base!(),
+        r#"
 
 zrbau_sederunt_read_capture() {
   local z_n
@@ -2331,7 +2352,9 @@ rbuh_request_capture() {
   printf '%s\n' "${z_n}" > "${mock_dir}/requests"
   test "${1}" = POST || return 99
   test "${3}" = mock-federated-secret || return 99
-  test "${4}" = $'x-goog-user-project: mock-depot\nContent-Type: application/json' || return 99
+  test "${4}" = $'x-goog-user-project: mock-"#,
+        crate::rbtgeb_breviary::rbtgeb_depot_base!(),
+        r#"\nContent-Type: application/json' || return 99
   jq -e --arg scope "${RBGC_SCOPE_CLOUD_PLATFORM}" '.scope == [$scope]' "${6}" > "${mock_dir}/scope-check" || return 99
   if test "${mock_mode}" = request_time && test "${z_n}" -eq 1; then command sleep 3; fi
   if test "${mock_mode}" = transport; then return 28; fi
@@ -2341,7 +2364,9 @@ rbuh_request_capture() {
       if test "${mock_mode}" = empty_token; then
         printf '%s\n%s' '{}' 200
       else
-        printf '%s\n%s' '{"accessToken":"mock-mantle-secret"}' 200
+        printf '%s\n%s' '{"accessToken":"mock-"#,
+        crate::rbtgeb_breviary::rbtgeb_mantle_base!(),
+        r#"-secret"}' 200
       fi ;;
     *) printf '{"error":{"message":"mock denial"}}\n%s' "${z_code}" ;;
   esac
@@ -2389,7 +2414,9 @@ for mock_case in success recover returning permanent unauthorized throttled serv
     esac
     if test "${mock_case}" = returning; then
       mock_first=$(rbau_don_capture "${mock_identity}")
-      test "${mock_first}" = mock-mantle-secret || exit 90
+      test "${mock_first}" = mock-"#,
+        crate::rbtgeb_breviary::rbtgeb_mantle_base!(),
+        r#"-secret || exit 90
     fi
     mock_status=0
     mock_result=$(rbau_don_capture "${mock_identity}" 2>"${mock_dir}/stderr") || mock_status=$?
@@ -2403,7 +2430,9 @@ for mock_case in success recover returning permanent unauthorized throttled serv
       exit 91
     }
     if test "${mock_status}" -eq 0; then
-      test "${mock_result}" = mock-mantle-secret || exit 92
+      test "${mock_result}" = mock-"#,
+        crate::rbtgeb_breviary::rbtgeb_mantle_base!(),
+        r#"-secret || exit 92
     else
       test -z "${mock_result}" || exit 93
     fi
@@ -2432,11 +2461,14 @@ for mock_case in success recover returning permanent unauthorized throttled serv
     if test "${mock_case}" = expired; then
       test "$(<"${mock_dir}/reads")" -eq 2 || exit 98
     fi
-    if grep -r -E 'mock-(federated|mantle)-secret' "${mock_dir}"; then exit 96; fi
+    if grep -r -E 'mock-(federated|"#,
+        crate::rbtgeb_breviary::rbtgeb_mantle_base!(),
+        r#")-secret' "${mock_dir}"; then exit 96; fi
     printf 'pass %s\n' "${mock_case}"
   ) || exit "${?}"
 done
-"#;
+"#, //
+    );
     match rbtchf_run_bash(&root, &script, dir, "rt-mint-recovery") {
         Ok((0, _, _)) => rbtcee_Verdict::Pass,
         Ok((code, stdout, stderr)) => rbtcee_Verdict::Fail(format!(
@@ -2463,7 +2495,9 @@ const RBTCHF_RT_DON_TRANSCRIPT: &str = "rbtdrf-don-transcript.txt";
 /// buc_reject — same literals.
 const RBTCHF_RT_DON_SETTLING: &str = "after its bounded mint retries";
 const RBTCHF_RT_DON_BREVET: &str = concat!(
-    "a governor must ",
+    "a ",
+    crate::rbtgeb_breviary::rbtgeb_governor_base!(),
+    " must ",
     crate::rbtgeb_breviary::rbtgeb_citizen_brevet_base!(),
     " you (rbw-pB)", //
 );
@@ -2471,7 +2505,9 @@ const RBTCHF_RT_DON_BREVET: &str = concat!(
 /// governor mantle to a door that dons it. Mirror: rbau_auth.sh
 /// `rbau_don_die` governor advice — same literals.
 const RBTCHF_RT_DON_GOVERNOR_BREVET: &str = concat!(
-    "another governor must ",
+    "another ",
+    crate::rbtgeb_breviary::rbtgeb_governor_base!(),
+    " must ",
     crate::rbtgeb_breviary::rbtgeb_citizen_brevet_base!(),
     " you (rbw-pB)", //
 );
@@ -2523,7 +2559,10 @@ fn rbtchf_rt_don_refusal_words(dir: &Path) -> rbtcee_Verdict {
             vec![],
         ),
         (
-            "admission-governor",
+            concat!(
+                "admission-",
+                crate::rbtgeb_breviary::rbtgeb_governor_base!(), //
+            ),
             "RBCC_mantle_governor",
             RBTGEB_ADMISSION_DENTIL,
             RBTGEB_ADMISSION_DENTIL,
@@ -2591,7 +2630,8 @@ fn rbtchf_rt_don_refusal_words(dir: &Path) -> rbtcee_Verdict {
             moorings = crate::rbtgec_consts::RBTGEC_MOORINGS_DIR, //
         );
         let trace = format!(
-            "rt-mantle-refusal-{}",
+            "rt-{}-refusal-{}",
+            crate::rbtgeb_breviary::RBTGEB_MANTLE_BASE,
             label, //
         );
         match rbtchf_run_bash(&root, &script, dir, &trace) {
@@ -2603,7 +2643,8 @@ fn rbtchf_rt_don_refusal_words(dir: &Path) -> rbtcee_Verdict {
                 );
                 if code != *expected {
                     return rbtcee_Verdict::Fail(format!(
-                        "rt-mantle-refusal: status {} ({}) left exit {}, expected {}:\n{}",
+                        "rt-{}-refusal: status {} ({}) left exit {}, expected {}:\n{}",
+                        crate::rbtgeb_breviary::RBTGEB_MANTLE_BASE,
                         status,
                         label,
                         code,
@@ -2614,7 +2655,8 @@ fn rbtchf_rt_don_refusal_words(dir: &Path) -> rbtcee_Verdict {
                 for fragment in fragments.iter() {
                     if !said.contains(fragment) {
                         return rbtcee_Verdict::Fail(format!(
-                            "rt-mantle-refusal: status {} ({}) printed no '{}':\n{}",
+                            "rt-{}-refusal: status {} ({}) printed no '{}':\n{}",
+                            crate::rbtgeb_breviary::RBTGEB_MANTLE_BASE,
                             status,
                             label,
                             fragment,
@@ -2625,10 +2667,12 @@ fn rbtchf_rt_don_refusal_words(dir: &Path) -> rbtcee_Verdict {
                 for fragment in forbidden.iter() {
                     if said.contains(fragment) {
                         return rbtcee_Verdict::Fail(format!(
-                            "rt-mantle-refusal: status {} ({}) printed '{}', a door wearing the very mantle refused:\n{}",
+                            "rt-{}-refusal: status {} ({}) printed '{}', a door wearing the very {} refused:\n{}",
+                            crate::rbtgeb_breviary::RBTGEB_MANTLE_BASE,
                             status,
                             label,
                             fragment,
+                            crate::rbtgeb_breviary::RBTGEB_MANTLE_BASE,
                             said, //
                         ));
                     }
@@ -2636,7 +2680,8 @@ fn rbtchf_rt_don_refusal_words(dir: &Path) -> rbtcee_Verdict {
             }
             Err(e) => {
                 return rbtcee_Verdict::Fail(format!(
-                    "rt-mantle-refusal: {}: {}",
+                    "rt-{}-refusal: {}: {}",
+                    crate::rbtgeb_breviary::RBTGEB_MANTLE_BASE,
                     label,
                     e, //
                 ));
@@ -2904,13 +2949,14 @@ fn rbtchf_bx_builder_named(dir: &Path) -> rbtcee_Verdict {
          RBRV_CONJURE_PLATFORMS='linux/amd64 linux/arm64'\n\
          RBRV_EGRESS_MODE='rbnve_airgap'\n\
          rbfca_resolve_tool_images_from \"${{RBRV_RELIQUARY}}\"\n\
-         printf '%s' 'bx-vessel' > \"${{ZRBFC0_VESSEL_SIGIL_FILE}}\"\n\
+         printf '%s' 'bx-{}' > \"${{ZRBFC0_VESSEL_SIGIL_FILE}}\"\n\
          printf '%s' '{{\"commit\":\"0\",\"branch\":\"b\",\"repo\":\"r\"}}' > \"${{ZRBFC0_GIT_INFO_FILE}}\"\n\
          zrbfdb_stitch_build_json \"${{BURD_TEMP_DIR}}/bx-stitch-b.json\" 'h260101000000-r0' 'bx-context:tag'\n\
          rbfca_assemble_vouch_steps \"${{BURD_TEMP_DIR}}/bx-steps-v.json\" \"${{BURD_TEMP_DIR}}/bx-v-\"\n\
          jq -r '.steps[].script // empty' \"${{BURD_TEMP_DIR}}/bx-stitch-b.json\" > \"${{BURD_TEMP_DIR}}/{stitch}\"\n\
          jq -r '.[].script // empty' \"${{BURD_TEMP_DIR}}/bx-steps-v.json\" > \"${{BURD_TEMP_DIR}}/{steps}\"\n\
          printf '%s' \"${{ZRBFC0_REGISTRY_HOST}}/${{ZRBFC0_REGISTRY_PATH}}/${{RBGL_LODES_ROOT}}/${{RBRV_RELIQUARY}}:${{RBGC_LODE_TAG_SPRUE}}\" > \"${{BURD_TEMP_DIR}}/{stem}\"\n",
+        crate::rbtgeb_breviary::RBTGEB_VESSEL_BASE,
         moorings = crate::rbtgec_consts::RBTGEC_MOORINGS_DIR,
         tt = RBTCHF_RT_TABTARGET_DIR,
         touchmark = RBTCHF_BX_TOUCHMARK,
@@ -3387,7 +3433,11 @@ fn zrbtchf_kc_stage(scratch: &Path) -> Result<String, String> {
         .join(crate::rbtgec_consts::RBTGEC_MOORINGS_DIR)
         .join(crate::rbtgec_consts::RBTGEC_VESSELS_SUBDIR);
     let shared = RBTCHF_KC_SHARED_CONTEXT;
-    zrbtchf_kc_write(&vessels, RBTCHF_KC_README, "scratch vessels readme\n")?;
+    zrbtchf_kc_write(&vessels, RBTCHF_KC_README, concat!(
+        "scratch ",
+        crate::rbtgeb_breviary::rbtgeb_vessel_plural!(),
+        " readme\n", //
+    ))?;
     zrbtchf_kc_write(
         &vessels,
         &format!(
@@ -3643,7 +3693,11 @@ fn rbtchf_kc_other_vessel_leaves_current(dir: &Path) -> rbtcee_Verdict {
         RBTCHF_KC_OTHER_VESSEL,
         RBTCHF_KC_DOCKERFILE, //
     );
-    zrbtchf_kc_run(dir, "kc-other-vessel-leaves-current", &edit, false)
+    zrbtchf_kc_run(dir, concat!(
+        "kc-other-",
+        crate::rbtgeb_breviary::rbtgeb_vessel_base!(),
+        "-leaves-current", //
+    ), &edit, false)
 }
 
 fn rbtchf_kc_shared_context_stales(dir: &Path) -> rbtcee_Verdict {
