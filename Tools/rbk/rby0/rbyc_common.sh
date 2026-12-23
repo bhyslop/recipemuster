@@ -50,6 +50,10 @@ set -euo pipefail
 test -z "${ZRBYC_SOURCED:-}" || buc_die_now "Module rbyc multiply sourced - check sourcing hierarchy"
 ZRBYC_SOURCED=1
 
+# The surface forms of the governed words this module speaks. The sourced file
+# carries its own inclusion guard, so a sibling sourcing it costs nothing.
+source "${BASH_SOURCE[0]%/*}/../../buk/bub0/bubg_breviary.sh" || buc_die_now "Failed to source bubg_breviary.sh"
+
 # rb's generated constants: the page and the fragment every link opens. The
 # sourced file carries its own inclusion guard, so a sibling sourcing it costs
 # nothing.
@@ -152,17 +156,17 @@ zrbyc_kindle() {
 
   # --- Variant forms (plural, possessive) ---
 
-  buym_link_yawp "${RBYC_DOCS_BASE}/${RBCG_RBSGA_HALLMARK_PROSOPON_PAGE}" "${RBCG_RBSGA_HALLMARK_PROSOPON_FRAGMENT}" "Hallmarks"; local -r z_hallmarks="${z_buym_yelp}"; readonly RBYC_HALLMARKS="${z_hallmarks}"
-  buym_link_yawp "${RBYC_DOCS_BASE}/${RBCG_RBSAT_NAMEPLATE_PROSOPON_PAGE}" "${RBCG_RBSAT_NAMEPLATE_PROSOPON_FRAGMENT}" "Nameplates"; local -r z_nameplates="${z_buym_yelp}"; readonly RBYC_NAMEPLATES="${z_nameplates}"
-  buym_link_yawp "${RBYC_DOCS_BASE}/${RBCG_RBSGA_VESSEL_PROSOPON_PAGE}" "${RBCG_RBSGA_VESSEL_PROSOPON_FRAGMENT}" "Vessels"; local -r z_vessels="${z_buym_yelp}"; readonly RBYC_VESSELS="${z_vessels}"
+  buym_link_yawp "${RBYC_DOCS_BASE}/${RBCG_RBSGA_HALLMARK_PROSOPON_PAGE}" "${RBCG_RBSGA_HALLMARK_PROSOPON_FRAGMENT}" "${RBCG_HALLMARK_PLURAL_LETTRINE}"; local -r z_hallmarks="${z_buym_yelp}"; readonly RBYC_HALLMARKS="${z_hallmarks}"
+  buym_link_yawp "${RBYC_DOCS_BASE}/${RBCG_RBSAT_NAMEPLATE_PROSOPON_PAGE}" "${RBCG_RBSAT_NAMEPLATE_PROSOPON_FRAGMENT}" "${RBCG_NAMEPLATE_PLURAL_LETTRINE}"; local -r z_nameplates="${z_buym_yelp}"; readonly RBYC_NAMEPLATES="${z_nameplates}"
+  buym_link_yawp "${RBYC_DOCS_BASE}/${RBCG_RBSGA_VESSEL_PROSOPON_PAGE}" "${RBCG_RBSGA_VESSEL_PROSOPON_FRAGMENT}" "${RBCG_VESSEL_PLURAL_LETTRINE}"; local -r z_vessels="${z_buym_yelp}"; readonly RBYC_VESSELS="${z_vessels}"
   buym_link_yawp "${RBYC_DOCS_BASE}/${RBCG_RBSCC_CRUCIBLE_PROSOPON_PAGE}" "${RBCG_RBSCC_CRUCIBLE_PROSOPON_FRAGMENT}" "Crucibles"; local -r z_crucibles="${z_buym_yelp}"; readonly RBYC_CRUCIBLES="${z_crucibles}"
-  buym_link_yawp "${RBYC_DOCS_BASE}/${RBCG_RBSFR_DIRECTOR_PROSOPON_PAGE}" "${RBCG_RBSFR_DIRECTOR_PROSOPON_FRAGMENT}" "Directors"; local -r z_directors="${z_buym_yelp}"; readonly RBYC_DIRECTORS="${z_directors}"
-  buym_link_yawp "${RBYC_DOCS_BASE}/${RBCG_RBSFR_RETRIEVER_PROSOPON_PAGE}" "${RBCG_RBSFR_RETRIEVER_PROSOPON_FRAGMENT}" "Retrievers"; local -r z_retrievers="${z_buym_yelp}"; readonly RBYC_RETRIEVERS="${z_retrievers}"
-  buym_link_yawp "${RBYC_DOCS_BASE}/${RBCG_RBSUW_TABTARGET_PROSOPON_PAGE}" "${RBCG_RBSUW_TABTARGET_PROSOPON_FRAGMENT}" "Tabtargets"; local -r z_tabtargets="${z_buym_yelp}"; readonly RBYC_TABTARGETS="${z_tabtargets}"
+  buym_link_yawp "${RBYC_DOCS_BASE}/${RBCG_RBSFR_DIRECTOR_PROSOPON_PAGE}" "${RBCG_RBSFR_DIRECTOR_PROSOPON_FRAGMENT}" "${RBCG_DIRECTOR_PLURAL_LETTRINE}"; local -r z_directors="${z_buym_yelp}"; readonly RBYC_DIRECTORS="${z_directors}"
+  buym_link_yawp "${RBYC_DOCS_BASE}/${RBCG_RBSFR_RETRIEVER_PROSOPON_PAGE}" "${RBCG_RBSFR_RETRIEVER_PROSOPON_FRAGMENT}" "${RBCG_RETRIEVER_PLURAL_LETTRINE}"; local -r z_retrievers="${z_buym_yelp}"; readonly RBYC_RETRIEVERS="${z_retrievers}"
+  buym_link_yawp "${RBYC_DOCS_BASE}/${RBCG_RBSUW_TABTARGET_PROSOPON_PAGE}" "${RBCG_RBSUW_TABTARGET_PROSOPON_FRAGMENT}" "${BUBG_TABTARGET_PLURAL_LETTRINE}"; local -r z_tabtargets="${z_buym_yelp}"; readonly RBYC_TABTARGETS="${z_tabtargets}"
   buym_link_yawp "${RBYC_DOCS_BASE}/${RBCG_RBSUW_REGIME_PROSOPON_PAGE}" "${RBCG_RBSUW_REGIME_PROSOPON_FRAGMENT}" "Regimes"; local -r z_regimes="${z_buym_yelp}"; readonly RBYC_REGIMES="${z_regimes}"
   buym_link_yawp "${RBYC_DOCS_BASE}/${RBCG_RBSOR_LOG_PROSOPON_PAGE}" "${RBCG_RBSOR_LOG_PROSOPON_FRAGMENT}" "Logs"; local -r z_logs="${z_buym_yelp}"; readonly RBYC_LOGS="${z_logs}"
-  buym_link_yawp "${RBYC_DOCS_BASE}/${RBCG_RBSGI_MANOR_PROSOPON_PAGE}" "${RBCG_RBSGI_MANOR_PROSOPON_FRAGMENT}" "Manor's"; local -r z_manors="${z_buym_yelp}"; readonly RBYC_MANORS="${z_manors}"
-  buym_link_yawp "${RBYC_DOCS_BASE}/${RBCG_RBSFR_PAYOR_PROSOPON_PAGE}" "${RBCG_RBSFR_PAYOR_PROSOPON_FRAGMENT}" "Payor's"; local -r z_payors="${z_buym_yelp}"; readonly RBYC_PAYORS="${z_payors}"
+  buym_link_yawp "${RBYC_DOCS_BASE}/${RBCG_RBSGI_MANOR_PROSOPON_PAGE}" "${RBCG_RBSGI_MANOR_PROSOPON_FRAGMENT}" "${RBCG_MANOR_POSSESSIVE_LETTRINE}"; local -r z_manors="${z_buym_yelp}"; readonly RBYC_MANORS="${z_manors}"
+  buym_link_yawp "${RBYC_DOCS_BASE}/${RBCG_RBSFR_PAYOR_PROSOPON_PAGE}" "${RBCG_RBSFR_PAYOR_PROSOPON_FRAGMENT}" "${RBCG_PAYOR_POSSESSIVE_LETTRINE}"; local -r z_payors="${z_buym_yelp}"; readonly RBYC_PAYORS="${z_payors}"
   buym_link_yawp "${RBYC_DOCS_BASE}/${RBCG_RBRV_VESSEL_MODE_CONJURE_PROSOPON_PAGE}" "${RBCG_RBRV_VESSEL_MODE_CONJURE_PROSOPON_FRAGMENT}" "${RBCG_ARK_CONJURE_PAST_LETTRINE}"; local -r z_conjured="${z_buym_yelp}"; readonly RBYC_CONJURED="${z_conjured}"
   buym_link_yawp "${RBYC_DOCS_BASE}/${RBCG_RBSGO_ARK_VOUCH_PROSOPON_PAGE}" "${RBCG_RBSGO_ARK_VOUCH_PROSOPON_FRAGMENT}" "${RBCG_ARK_VOUCH_PAST_LETTRINE}"; local -r z_vouched="${z_buym_yelp}"; readonly RBYC_VOUCHED="${z_vouched}"
 
@@ -179,13 +183,13 @@ zrbyc_kindle() {
 
   readonly RBYC_HANDBOOK_ENV_PREFIX="HANDBOOK_"
 
-  readonly RBYC_HANDBOOK_VESSEL_NAME="${RBYC_HANDBOOK_ENV_PREFIX}VESSEL"
+  readonly RBYC_HANDBOOK_VESSEL_NAME="${RBYC_HANDBOOK_ENV_PREFIX}${RBCG_VESSEL_BASE_VERSAL}"
   readonly RBYC_HANDBOOK_VESSEL_REF="\${${RBYC_HANDBOOK_VESSEL_NAME}}"
 
-  readonly RBYC_HANDBOOK_NAMEPLATE_NAME="${RBYC_HANDBOOK_ENV_PREFIX}NAMEPLATE"
+  readonly RBYC_HANDBOOK_NAMEPLATE_NAME="${RBYC_HANDBOOK_ENV_PREFIX}${RBCG_NAMEPLATE_BASE_VERSAL}"
   readonly RBYC_HANDBOOK_NAMEPLATE_REF="\${${RBYC_HANDBOOK_NAMEPLATE_NAME}}"
 
-  readonly RBYC_HANDBOOK_HALLMARK_NAME="${RBYC_HANDBOOK_ENV_PREFIX}HALLMARK"
+  readonly RBYC_HANDBOOK_HALLMARK_NAME="${RBYC_HANDBOOK_ENV_PREFIX}${RBCG_HALLMARK_BASE_VERSAL}"
   readonly RBYC_HANDBOOK_HALLMARK_REF="\${${RBYC_HANDBOOK_HALLMARK_NAME}}"
 
   readonly ZRBYC_KINDLED=1
