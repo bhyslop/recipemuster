@@ -88,8 +88,11 @@ const RBTCGF_FAMILY_NUMERIC_WIDTH: usize = 6;
 // `<cloud_prefix>/<moniker>.depot-project` (project_id). The cloud_prefix
 // subdir prevents collisions between same-moniker depots under different
 // cloud_prefixes.
-pub(crate) const RBTCGF_FACT_EXT_DEPOT: &str = "depot";
-pub(crate) const RBTCGF_FACT_EXT_DEPOT_PROJECT: &str = "depot-project";
+pub(crate) const RBTCGF_FACT_EXT_DEPOT: &str = crate::rbtgeb_breviary::RBTGEB_DEPOT_BASE;
+pub(crate) const RBTCGF_FACT_EXT_DEPOT_PROJECT: &str = concat!(
+    crate::rbtgeb_breviary::rbtgeb_depot_base!(),
+    "-project", //
+);
 /// Depot lifecycle state string rbw-dl emits into the `.depot` fact for an ACTIVE
 /// project (mirrors the bash RBGP_DEPOT_STATE_COMPLETE). The reuse gate compares
 /// the current freehold's state fact against this; anything else (DELETE_REQUESTED,
@@ -521,10 +524,11 @@ pub(crate) fn rbtcgf_probe_freehold_moniker() -> Result<(), String> {
     let moniker = rbtcgf_read_env_value(&rbrd, RBTCGF_FIELD_RBRD_DEPOT_MONIKER).unwrap_or_default();
     if !moniker.starts_with(&family_stem) {
         return Err(format!(
-            "{}={:?} does not begin with '{}' — freehold depot moniker not installed",
+            "{}={:?} does not begin with '{}' — freehold {} moniker not installed",
             RBTCGF_FIELD_RBRD_DEPOT_MONIKER,
             moniker,
-            family_stem, //
+            family_stem,
+            crate::rbtgeb_breviary::RBTGEB_DEPOT_BASE, //
         ));
     }
     Ok(())
@@ -567,7 +571,8 @@ pub(crate) fn rbtcgf_crosscheck_project_id(
         Ok(s) => s.trim().to_string(),
         Err(e) => {
             return Some(rbtcee_Verdict::Fail(format!(
-                "read depot-project fact '{}': {}",
+                "read {}-project fact '{}': {}",
+                crate::rbtgeb_breviary::RBTGEB_DEPOT_BASE,
                 fact_path.display(),
                 e, //
             )));
@@ -575,7 +580,8 @@ pub(crate) fn rbtcgf_crosscheck_project_id(
     };
     if fact_project_id.is_empty() {
         return Some(rbtcee_Verdict::Fail(format!(
-            "depot-project fact is empty: {}",
+            "{}-project fact is empty: {}",
+            crate::rbtgeb_breviary::RBTGEB_DEPOT_BASE,
             fact_path.display(), //
         )));
     }
@@ -592,10 +598,12 @@ pub(crate) fn rbtcgf_crosscheck_project_id(
     };
     if composed != fact_project_id {
         return Some(rbtcee_Verdict::Fail(format!(
-            "project_id mismatch: RBDC compose='{}' vs depot-list fact='{}' \
-             (RBDC kindle derivation diverged from payor creation)",
+            "project_id mismatch: RBDC compose='{}' vs {}-list fact='{}' \
+             (RBDC kindle derivation diverged from {} creation)",
             composed,
-            fact_project_id, //
+            crate::rbtgeb_breviary::RBTGEB_DEPOT_BASE,
+            fact_project_id,
+            crate::rbtgeb_breviary::RBTGEB_PAYOR_BASE, //
         )));
     }
     None
@@ -683,7 +691,8 @@ pub(crate) fn rbtcgf_unmake_preamble(
         Ok(r) => r,
         Err(e) => {
             return Err(rbtcee_Verdict::Fail(format!(
-                "depot {}: {}",
+                "{} {}: {}",
+                crate::rbtgeb_breviary::RBTGEB_DEPOT_BASE,
                 crate::rbtgeb_breviary::RBTGEB_DEPOT_UNMAKE_BASE,
                 e, //
             )));
@@ -691,7 +700,8 @@ pub(crate) fn rbtcgf_unmake_preamble(
     };
     if unmake.exit_code != 0 {
         return Err(rbtcee_Verdict::Fail(format!(
-            "depot {} exit {}\n{}",
+            "{} {} exit {}\n{}",
+            crate::rbtgeb_breviary::RBTGEB_DEPOT_BASE,
             crate::rbtgeb_breviary::RBTGEB_DEPOT_UNMAKE_BASE,
             unmake.exit_code,
             unmake.stderr, //
@@ -703,7 +713,8 @@ pub(crate) fn rbtcgf_unmake_preamble(
         Ok(r) if r.exit_code == 0 => r,
         Ok(r) => {
             return Err(rbtcee_Verdict::Fail(format!(
-                "depot list (after {}) exit {}\n{}",
+                "{} list (after {}) exit {}\n{}",
+                crate::rbtgeb_breviary::RBTGEB_DEPOT_BASE,
                 crate::rbtgeb_breviary::RBTGEB_DEPOT_UNMAKE_BASE,
                 r.exit_code,
                 r.stderr, //
@@ -711,7 +722,8 @@ pub(crate) fn rbtcgf_unmake_preamble(
         }
         Err(e) => {
             return Err(rbtcee_Verdict::Fail(format!(
-                "depot list (after {}): {}",
+                "{} list (after {}): {}",
+                crate::rbtgeb_breviary::RBTGEB_DEPOT_BASE,
                 crate::rbtgeb_breviary::RBTGEB_DEPOT_UNMAKE_BASE,
                 e, //
             )));
