@@ -158,10 +158,13 @@ fn rbtcga_check_nameplate_hallmarks(root: &Path, violations: &mut Vec<String>) {
 /// RBRV_IMAGE_*_ANCHOR field blank, and any RBRV_GRAFT_IMAGE blank.
 fn rbtcga_check_vessel_depot_fields(root: &Path, vessel_dir: &str, violations: &mut Vec<String>) {
     if vessel_dir.is_empty() {
-        violations.push(concat!(
-            "RBRR_VESSEL_DIR is blank — cannot scan ",
-            crate::rbtgeb_breviary::rbtgeb_vessel_plural!(), //
-        ).to_string());
+        violations.push(
+            concat!(
+                "RBRR_VESSEL_DIR is blank — cannot scan ",
+                crate::rbtgeb_breviary::rbtgeb_vessel_plural!(), //
+            )
+            .to_string(),
+        );
         return;
     }
     let vroot = rbtcgf_resolve(root, vessel_dir);

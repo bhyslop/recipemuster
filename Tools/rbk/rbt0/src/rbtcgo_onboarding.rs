@@ -990,10 +990,14 @@ fn zrbtcgo_kludge_origin_vessel_base_refused_impl(
             ));
         }
     };
-    zrbtcgo_kludge_origin_keep(dir, concat!(
-        crate::rbtgeb_breviary::rbtgeb_vessel_base!(),
-        "-base", //
-    ), &result);
+    zrbtcgo_kludge_origin_keep(
+        dir,
+        concat!(
+            crate::rbtgeb_breviary::rbtgeb_vessel_base!(),
+            "-base", //
+        ),
+        &result,
+    );
 
     let capture = format!(
         "{}{}",

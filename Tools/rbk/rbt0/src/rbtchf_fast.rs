@@ -1966,11 +1966,16 @@ fn rbtchf_dh_all_vessels_pass(dir: &Path) -> rbtcee_Verdict {
         posix_root,
         moorings = crate::rbtgec_consts::RBTGEC_MOORINGS_DIR, //
     );
-    let vessel_dir = match rbtchf_run_bash(&root, &resolve_script, dir, concat!(
-        "resolve-",
-        crate::rbtgeb_breviary::rbtgeb_vessel_base!(),
-        "-dir", //
-    )) {
+    let vessel_dir = match rbtchf_run_bash(
+        &root,
+        &resolve_script,
+        dir,
+        concat!(
+            "resolve-",
+            crate::rbtgeb_breviary::rbtgeb_vessel_base!(),
+            "-dir", //
+        ),
+    ) {
         Ok((0, stdout, _)) => stdout,
         Ok((code, _, stderr)) => {
             return rbtcee_Verdict::Fail(format!(
@@ -3433,11 +3438,15 @@ fn zrbtchf_kc_stage(scratch: &Path) -> Result<String, String> {
         .join(crate::rbtgec_consts::RBTGEC_MOORINGS_DIR)
         .join(crate::rbtgec_consts::RBTGEC_VESSELS_SUBDIR);
     let shared = RBTCHF_KC_SHARED_CONTEXT;
-    zrbtchf_kc_write(&vessels, RBTCHF_KC_README, concat!(
-        "scratch ",
-        crate::rbtgeb_breviary::rbtgeb_vessel_plural!(),
-        " readme\n", //
-    ))?;
+    zrbtchf_kc_write(
+        &vessels,
+        RBTCHF_KC_README,
+        concat!(
+            "scratch ",
+            crate::rbtgeb_breviary::rbtgeb_vessel_plural!(),
+            " readme\n", //
+        ),
+    )?;
     zrbtchf_kc_write(
         &vessels,
         &format!(
@@ -3693,11 +3702,16 @@ fn rbtchf_kc_other_vessel_leaves_current(dir: &Path) -> rbtcee_Verdict {
         RBTCHF_KC_OTHER_VESSEL,
         RBTCHF_KC_DOCKERFILE, //
     );
-    zrbtchf_kc_run(dir, concat!(
-        "kc-other-",
-        crate::rbtgeb_breviary::rbtgeb_vessel_base!(),
-        "-leaves-current", //
-    ), &edit, false)
+    zrbtchf_kc_run(
+        dir,
+        concat!(
+            "kc-other-",
+            crate::rbtgeb_breviary::rbtgeb_vessel_base!(),
+            "-leaves-current", //
+        ),
+        &edit,
+        false,
+    )
 }
 
 fn rbtchf_kc_shared_context_stales(dir: &Path) -> rbtcee_Verdict {
