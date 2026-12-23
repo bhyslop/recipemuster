@@ -178,6 +178,8 @@ zrbndb_registry_read() {
   test -n "${z_stdout_file}" || zrbndb_logged_out_die "zrbndb_registry_read: stdout_file required"
   test -n "${z_stderr_file}" || zrbndb_logged_out_die "zrbndb_registry_read: stderr_file required"
   shift 3 || zrbndb_logged_out_die "zrbndb_registry_read: status file, stdout file, stderr file and command required"
+  local -r z_read_command="${1:-}"
+  test -n "${z_read_command}" || zrbndb_logged_out_die "zrbndb_registry_read: command required"
 
   local z_attempt=0
   local z_rc=0
@@ -206,7 +208,7 @@ zrbndb_registry_read() {
     fi
 
     test "${z_attempt}" -lt "${RBGC_HTTP_TRANSIENT_RETRY_ATTEMPTS}" \
-      || zrbndb_logged_out_die "${1} registry read failed after ${RBGC_HTTP_TRANSIENT_RETRY_ATTEMPTS} attempts (transient daemon->registry timeout, moby#44350) — see ${z_stderr_file}"
+      || zrbndb_logged_out_die "${z_read_command} registry read failed after ${RBGC_HTTP_TRANSIENT_RETRY_ATTEMPTS} attempts (transient daemon->registry timeout, moby#44350) — see ${z_stderr_file}"
 
     buc_warn "Registry read transient (attempt ${z_attempt}/${RBGC_HTTP_TRANSIENT_RETRY_ATTEMPTS}, moby#44350 timeout) — retrying in ${RBGC_HTTP_TRANSIENT_RETRY_SLEEP_SEC}s"
     sleep "${RBGC_HTTP_TRANSIENT_RETRY_SLEEP_SEC}" || zrbndb_logged_out_die "Sleep failed before registry read retry"
@@ -399,8 +401,8 @@ rbndb_check() {
   # Byte-exact match via openssl sha256 digests (declared dependency; replaces
   # cmp). On drift, refuse to proceed and point the operator at both copies for
   # manual inspection — no diff dependency for the drift report.
-  local -r z_inscribed_digest_temp="${BURD_TEMP_DIR}/rbndb_check_inscribed_digest.txt"
-  local -r z_local_digest_temp="${BURD_TEMP_DIR}/rbndb_check_local_digest.txt"
+  local -r z_inscribed_digest_temp="${ZRBNDB_CHECK_PREFIX}inscribed_digest.txt"
+  local -r z_local_digest_temp="${ZRBNDB_CHECK_PREFIX}local_digest.txt"
   openssl dgst -sha256 -r < "${z_inscribed_file}" > "${z_inscribed_digest_temp}" \
     || buc_die_now "Failed to digest inscribed tripwire copy: ${z_inscribed_file}"
   openssl dgst -sha256 -r < "${RBCC_rbrd_file}" > "${z_local_digest_temp}" \
