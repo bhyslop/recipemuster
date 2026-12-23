@@ -113,9 +113,19 @@ rbfvm_graft_metadata_submit() {
   # === Resolve base image provenance (for vouch summary) ===
   # ANCHOR carries a locator (package-path:tag); cloud prefix applied at use-site.
   local -r z_vi_gar_repo_base="${z_gar_host}/${z_gar_path}"
-  local z_vi_ref_1="" z_vi_ref_2="" z_vi_ref_3=""
-  local z_vi_prov_1="" z_vi_prov_2="" z_vi_prov_3=""
-  local z_vi_n="" z_vi_origin_var="" z_vi_anchor_var="" z_vi_origin="" z_vi_anchor=""
+  local z_vi_ref_1=""
+  local z_vi_ref_2=""
+  local z_vi_ref_3=""
+  local z_vi_prov_1=""
+  local z_vi_prov_2=""
+  local z_vi_prov_3=""
+  local z_vi_n=""
+  local z_vi_origin_var=""
+  local z_vi_anchor_var=""
+  local z_vi_origin=""
+  local z_vi_anchor=""
+  local z_vi_ref=""
+  local z_vi_prov=""
   local z_vi_pkg_path=""
   local z_vi_tag=""
   local -r z_name_lead="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz_"
@@ -129,7 +139,6 @@ rbfvm_graft_metadata_submit() {
     z_vi_origin="${!z_vi_origin_var:-}"
     z_vi_anchor="${!z_vi_anchor_var:-}"
     test -n "${z_vi_origin}" || continue
-    local z_vi_ref="" z_vi_prov=""
     if test -n "${z_vi_anchor}"; then
       case "${z_vi_anchor}" in
         *:*) : ;;
