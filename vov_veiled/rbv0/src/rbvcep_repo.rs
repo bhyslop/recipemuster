@@ -24,7 +24,7 @@ use crate::rbvcer_run;
 
 /// The clone subdir the cut creates beneath its target dir (rbvcex_expede
 /// builds there; the cohobation finds what it built through this one name).
-pub const RBVCEP_REGULUS_SUBDIR: &str = "regulus";
+pub const RBVCEP_REGULUS_SUBDIR: &str = crate::rbvgeb_breviary::RBVGEB_REGULUS_BASE;
 
 /// The identity-free station tree the regulus gets, a sibling of the clone
 /// (RELEASE.md step 5, the expede step): {parent}/station-files/{burs.env,secrets/}.
@@ -107,8 +107,9 @@ pub fn rbvcep_sepose(dir: &Path, cwd: &Path) -> bool {
     });
     let stamp = rbvcer_run::rbvcer_timestamp(cwd);
     let seposed = dir.with_file_name(format!(
-        "{}.seposed-{}",
+        "{}.{}-{}",
         base,
+        crate::rbvgeb_breviary::RBVGEB_SEPOSE_PAST,
         stamp, //
     ));
     if seposed.exists() {
@@ -126,7 +127,8 @@ pub fn rbvcep_sepose(dir: &Path, cwd: &Path) -> bool {
         )
     });
     crate::rbvcel_log::rbvcel_line(&format!(
-        "seposed prior: {}",
+        "{} prior: {}",
+        crate::rbvgeb_breviary::RBVGEB_SEPOSE_PAST,
         seposed.display(), //
     ));
     true

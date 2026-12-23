@@ -465,7 +465,14 @@ pub(crate) fn zrbvceu_veil_self_proof_by(
 
     let negatives: &[&str] = &[
         "start with the README.md at the project root",
-        "the terrier records which citizens hold which mantles",
+        concat!(
+            "the ",
+            crate::rbvgeb_breviary::rbvgeb_terrier_base!(),
+            " records which ",
+            crate::rbvgeb_breviary::rbvgeb_citizen_plural!(),
+            " hold which ",
+            crate::rbvgeb_breviary::rbvgeb_mantle_plural!(), //
+        ),
         "ZZQ-Example.txt is not a withheld document",
     ];
     for probe in negatives {

@@ -83,7 +83,7 @@ const RBVCCE_FEIGN_TT: &str = "rbw-MF.MarshalFeigns.sh";
 
 /// The regulus's identity-free station (RELEASE.md step 5, the expede step) — the
 /// consumer's first onboarding act reproduced, never a leak.
-const RBVCCE_STATION_USER: &str = "regulus";
+const RBVCCE_STATION_USER: &str = crate::rbvgeb_breviary::RBVGEB_REGULUS_BASE;
 const RBVCCE_STATION_TINCTURE: &str = "cnd";
 
 /// The real repository's trunk branch, which the practice stand-in carries
@@ -148,7 +148,12 @@ pub fn rbvcce_essai_conduct(
 ) -> ExitCode {
     rbvcel_log::rbvcel_elect(world);
     let bundle = rbvcew_world::rbvcew_bundle(world);
-    rbvcel_log::rbvcel_section("Hierophant Essai — the reversible repair cohobation (RBSHE)");
+    rbvcel_log::rbvcel_section(concat!(
+        crate::rbvgeb_breviary::rbvgeb_hierophant_base_lettrine!(),
+        " ",
+        crate::rbvgeb_breviary::rbvgeb_essai_base_lettrine!(),
+        " — the reversible repair cohobation (RBSHE)", //
+    ));
     rbvcel_log::rbvcel_line("Gate, cut, prove — zero remote acts. A finding means re-cut.");
     rbvcel_log::rbvcel_line(&format!(
         "The {} public name: {}",
@@ -172,11 +177,23 @@ pub fn rbvcce_essai_conduct(
 
     rbvcel_log::rbvcel_blank();
     rbvcel_log::rbvcel_line(&format!(
-        "Proven regulus: {}",
+        "Proven {}: {}",
+        crate::rbvgeb_breviary::RBVGEB_REGULUS_BASE,
         regulus_clone.display(), //
     ));
-    rbvcel_log::rbvcel_success("Essai cohobation complete — a proven regulus stands.");
-    rbvcel_log::rbvcel_line("Dispose and re-cut, or hand the standing regulus to docimasy — the reveal's proving act (RBSHE completion).");
+    rbvcel_log::rbvcel_success(concat!(
+        crate::rbvgeb_breviary::rbvgeb_essai_base_lettrine!(),
+        " cohobation complete — a proven ",
+        crate::rbvgeb_breviary::rbvgeb_regulus_base!(),
+        " stands.", //
+    ));
+    rbvcel_log::rbvcel_line(concat!(
+        "Dispose and re-cut, or hand the standing ",
+        crate::rbvgeb_breviary::rbvgeb_regulus_base!(),
+        " to ",
+        crate::rbvgeb_breviary::rbvgeb_docimasy_base!(),
+        " — the reveal's proving act (RBSHE completion).", //
+    ));
 
     ExitCode::SUCCESS
 }
@@ -603,17 +620,27 @@ fn zrbvcce_cut(
     name: &str,
     text: &str,
 ) -> PathBuf {
-    rbvcel_log::rbvcel_section("Cut the regulus (RBSHE step 3)");
+    rbvcel_log::rbvcel_section(concat!(
+        "Cut the ",
+        crate::rbvgeb_breviary::rbvgeb_regulus_base!(),
+        " (RBSHE step 3)", //
+    ));
 
     let regulus_dirname = rbvcew_world::rbvcew_bundle(world).regulus_dirname;
     let regulus_parent = parent.join(regulus_dirname);
     rbvcep_repo::rbvcep_guard_disposable(&regulus_parent, regulus_dirname, top);
     rbvcel_log::rbvcel_step(&format!(
-        "Disposing any prior regulus: {}",
+        "Disposing any prior {}: {}",
+        crate::rbvgeb_breviary::RBVGEB_REGULUS_BASE,
         regulus_parent.display(), //
     ));
     if !rbvcep_repo::rbvcep_sepose(&regulus_parent, top) {
-        rbvcel_log::rbvcel_line("no prior regulus to sepose");
+        rbvcel_log::rbvcel_line(concat!(
+            "no prior ",
+            crate::rbvgeb_breviary::rbvgeb_regulus_base!(),
+            " to ",
+            crate::rbvgeb_breviary::rbvgeb_sepose_base!(), //
+        ));
     }
 
     // The absorbed cut (RBSHC "The cut, and the single matcher"): builds by
@@ -625,13 +652,15 @@ fn zrbvcce_cut(
     // the one matcher. Fatal on any deficit; a return
     // is the verdict.
     rbvcel_log::rbvcel_step(&format!(
-        "Expediting the regulus into {}",
+        "Expediting the {} into {}",
+        crate::rbvgeb_breviary::RBVGEB_REGULUS_BASE,
         regulus_parent.display(), //
     ));
     let regulus_clone = rbvcex_expede::rbvcex_cut(top, &regulus_parent, world, name, Some(text));
 
     rbvcel_log::rbvcel_line(&format!(
-        "regulus cut: {}",
+        "{} cut: {}",
+        crate::rbvgeb_breviary::RBVGEB_REGULUS_BASE,
         regulus_clone.display(), //
     ));
     regulus_clone
@@ -645,7 +674,11 @@ fn zrbvcce_prove(
     top: &Path,
     bundle: &rbvcew_world::rbvcew_Bundle,
 ) {
-    rbvcel_log::rbvcel_section("Prove the regulus — the battery (RBSHE step 4)");
+    rbvcel_log::rbvcel_section(concat!(
+        "Prove the ",
+        crate::rbvgeb_breviary::rbvgeb_regulus_base!(),
+        " — the battery (RBSHE step 4)", //
+    ));
     let regulus_parent = parent.join(bundle.regulus_dirname);
     let tt = regulus_clone.join(RBVCCD_TT_SUBDIR);
 
@@ -657,24 +690,36 @@ fn zrbvcce_prove(
     let qualify = zrbvccd_find_tt(&tt, RBVCCE_COL_QUALIFY_FAST, None);
     zrbvcce_require_regulus(
         rbvcer_run::rbvcer_stream(&qualify, &[], top, &[]),
-        "regulus fast-qualify",
+        concat!(
+            crate::rbvgeb_breviary::rbvgeb_regulus_base!(),
+            " fast-qualify", //
+        ),
     );
 
     let fixture = zrbvccd_find_tt(&tt, RBVCCE_COL_FIXTURE, None);
     zrbvcce_require_regulus(
         rbvcer_run::rbvcer_stream(&fixture, &[RBVCCE_FIX_CUPEL], top, &[]),
-        "regulus cupel",
+        concat!(
+            crate::rbvgeb_breviary::rbvgeb_regulus_base!(),
+            " cupel", //
+        ),
     );
     zrbvcce_require_regulus(
         rbvcer_run::rbvcer_stream(&fixture, &[RBVCCE_FIX_PYX], top, &[]),
-        "regulus pyx",
+        concat!(
+            crate::rbvgeb_breviary::rbvgeb_regulus_base!(),
+            " pyx", //
+        ),
     );
     // Damnatio on POSTULANT_LOCAL, BEFORE any feigning — the proof of erasure.
     // It reddens on feigned fields by construction, which is what keeps a probe
     // branch from ever being mistaken for a regulus.
     zrbvcce_require_regulus(
         rbvcer_run::rbvcer_stream(&fixture, &[RBVCCE_FIX_DAMNATIO], top, &[]),
-        "regulus damnatio",
+        concat!(
+            crate::rbvgeb_breviary::rbvgeb_regulus_base!(),
+            " damnatio", //
+        ),
     );
 
     // The regulus's root CLAUDE.md, shipped from the maintainer's committed
@@ -687,7 +732,8 @@ fn zrbvcce_prove(
     if !needles.is_empty() {
         for needle in &needles {
             rbvcel_log::rbvcel_line(&format!(
-                "regulus veil needle: {}",
+                "{} veil needle: {}",
+                crate::rbvgeb_breviary::RBVGEB_REGULUS_BASE,
                 needle, //
             ));
         }
@@ -702,7 +748,11 @@ fn zrbvcce_prove(
 
 /// Step 4a — write the regulus's identity-free station and empty secrets dir.
 fn zrbvcce_write_station(regulus_parent: &Path) {
-    rbvcel_log::rbvcel_step("Writing the regulus's identity-free station");
+    rbvcel_log::rbvcel_step(concat!(
+        "Writing the ",
+        crate::rbvgeb_breviary::rbvgeb_regulus_possessive!(),
+        " identity-free station", //
+    ));
     let station_dir = regulus_parent.join(rbvcep_repo::RBVCEP_STATION_SUBDIR);
     let secrets_dir = station_dir.join(rbvcep_repo::RBVCEP_SECRETS_SUBDIR);
     let logs_dir = regulus_parent.join(rbvcep_repo::RBVCEP_LOGS_SUBDIR);
@@ -752,7 +802,14 @@ fn zrbvcce_feign_probe(regulus_clone: &Path, tt: &Path, top: &Path) {
         &["-C", &clone, "rev-parse", "--abbrev-ref", "HEAD"],
         top,
     );
-    zrbvcce_require_regulus(head.code, "read regulus branch");
+    zrbvcce_require_regulus(
+        head.code,
+        concat!(
+            "read ",
+            crate::rbvgeb_breviary::rbvgeb_regulus_base!(),
+            " branch", //
+        ),
+    );
     let sterile_branch = head.stdout.trim().to_string();
 
     // The probe branch the feign door admits, read from the regulus clone's own
@@ -785,7 +842,10 @@ fn zrbvcce_feign_probe(regulus_clone: &Path, tt: &Path, top: &Path) {
     let build = zrbvccd_find_tt(tt, RBVCCE_COL_BUILD, None);
     zrbvcce_require_regulus(
         rbvcer_run::rbvcer_stream(&build, &[], top, &[]),
-        "regulus build (probe)",
+        concat!(
+            crate::rbvgeb_breviary::rbvgeb_regulus_base!(),
+            " build (probe)", //
+        ),
     );
     zrbvcce_git_stream(&clone, &["add", "-A"], top, "stage the probe seed");
     zrbvcce_git_stream(
@@ -800,12 +860,18 @@ fn zrbvcce_feign_probe(regulus_clone: &Path, tt: &Path, top: &Path) {
     let feign = tt.join(RBVCCE_FEIGN_TT);
     zrbvcce_require_regulus(
         rbvcer_run::rbvcer_stream(&feign, &[], top, &[("BURE_CONFIRM", "skip")]),
-        "regulus feign",
+        concat!(
+            crate::rbvgeb_breviary::rbvgeb_regulus_base!(),
+            " feign", //
+        ),
     );
     let reveille = zrbvccd_find_tt(tt, RBVCCD_COL_SUITE, Some(RBVCCE_SUITE_REVEILLE));
     zrbvcce_require_regulus(
         rbvcer_run::rbvcer_stream(&reveille, &[], top, &[]),
-        "regulus reveille (consumer seat)",
+        concat!(
+            crate::rbvgeb_breviary::rbvgeb_regulus_base!(),
+            " reveille (consumer seat)", //
+        ),
     );
 
     // Return to the sterile branch and drop the probe outright — it deliberately
@@ -825,7 +891,8 @@ fn zrbvcce_feign_probe(regulus_clone: &Path, tt: &Path, top: &Path) {
         "drop the probe branch",
     );
     rbvcel_log::rbvcel_line(&format!(
-        "consumer-seat reveille green; regulus back on {}",
+        "consumer-seat reveille green; {} back on {}",
+        crate::rbvgeb_breviary::RBVGEB_REGULUS_BASE,
         sterile_branch, //
     ));
 }
