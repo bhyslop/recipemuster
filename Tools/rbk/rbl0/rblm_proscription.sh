@@ -96,6 +96,10 @@ readonly RBLM_unset_subject="unset-freehold-subject"
 # with no setup.
 readonly RBLM_runtime_prefix_default="rb-"
 
+# The surface forms of the governed words this module speaks. The sourced file
+# carries its own inclusion guard, so a sibling sourcing it costs nothing.
+source "${BASH_SOURCE[0]%/*}/../rbc0/rbcg_breviary.sh" || buc_die_now "Failed to source rbcg_breviary.sh"
+
 ######################################################################
 # Internal Functions (zrblm_*)
 
@@ -202,14 +206,14 @@ zrblm_kindle() {
 
   # ── RBRW — workforce regime ──
   zrblm_enroll RBRW RBRW_ORG_ID                      "${z_site}"    "" "000000000000"
-  zrblm_enroll RBRW RBRW_WORKFORCE_POOL_ID           "${z_site}"    "" "feigned-manor"
+  zrblm_enroll RBRW RBRW_WORKFORCE_POOL_ID           "${z_site}"    "" "feigned-${RBCG_MANOR_BASE}"
   zrblm_enroll RBRW RBRW_SESSION_DURATION            "${z_common}"
 
   # ── RBRF — federation regime ──
   # The interactive fields name the operator's own IdP tenant and app
   # registration; the programmatic fields name only the caged Keycloak realm the
   # test facility ships, which is synthetic at every installation.
-  zrblm_enroll RBRF RBRF_PROVIDER_ID                 "${z_site}"    "" "feigned-foedus"
+  zrblm_enroll RBRF RBRF_PROVIDER_ID                 "${z_site}"    "" "feigned-${RBCG_FOEDUS_BASE}"
   zrblm_enroll RBRF RBRF_MECHANISM                   "${z_common}"
   zrblm_enroll RBRF RBRF_IDP_ISSUER                  "${z_site}"    "" "https://idp.example.invalid/feigned"
   zrblm_enroll RBRF RBRF_IDP_CLIENT_ID               "${z_site}"    "" "feigned-client"
@@ -250,7 +254,7 @@ zrblm_kindle() {
   zrblm_enroll RBRV RBRV_IMAGE_2_ANCHOR              "${z_site}"    "" ""
   zrblm_enroll RBRV RBRV_IMAGE_3_ORIGIN              "${z_common}"
   zrblm_enroll RBRV RBRV_IMAGE_3_ANCHOR              "${z_site}"    "" ""
-  zrblm_enroll RBRV RBRV_GRAFT_IMAGE                 "${z_site}"    "" "feigned-graft:feigned"
+  zrblm_enroll RBRV RBRV_GRAFT_IMAGE                 "${z_site}"    "" "feigned-${RBCG_ARK_GRAFT_BASE}:feigned"
   zrblm_enroll RBRV RBRV_GRAFT_OPTIONAL_DOCKERFILE   "${z_common}"
 
   # ── RBRN — nameplate regime ──
