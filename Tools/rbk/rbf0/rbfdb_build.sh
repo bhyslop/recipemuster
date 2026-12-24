@@ -105,7 +105,7 @@ zrbfdb_quota_preflight() {
   if test "${z_max_concurrent}" -lt "${RBRR_GCB_MIN_CONCURRENT_BUILDS}"; then
     buc_warn "Build quota insufficient: ${z_limit} vCPU quota / ${z_vcpus} vCPUs per build = ${z_max_concurrent} concurrent (need ${RBRR_GCB_MIN_CONCURRENT_BUILDS})"
     buc_warn "Fresh ${RBCG_DEPOT_PLURAL} start with a low quota. After some build activity, the Edit Quotas option becomes available."
-    buc_tabtarget "${RBZ_QUOTA_BUILD}"
+    buc_tabtarget "${RBCG_QUOTA_BUILD_PEDIMENT}"
   else
     buc_info "Quota OK: ${z_limit} vCPU / ${z_vcpus} per build = ${z_max_concurrent} concurrent (need ${RBRR_GCB_MIN_CONCURRENT_BUILDS})"
   fi

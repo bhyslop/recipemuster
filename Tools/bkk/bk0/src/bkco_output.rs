@@ -320,26 +320,29 @@ pub const BKCO_VERB_BLEACH: &str = crate::bkg_breviary::BKG_BLEACH_BASE;
 /// carries what the lookup must be able to resolve rather than what the binary
 /// dispatches. Rebed's word is also a subcommand of the binary, its bash half
 /// execing the binary's half once the kennel can be built.
-pub const BKCO_COLOPHON_MUSH: &str = "bkw-m";
-pub const BKCO_COLOPHON_DERBY: &str = "bkw-d";
-pub const BKCO_COLOPHON_FUTURITY: &str = "bkw-f";
-pub const BKCO_COLOPHON_LINEUP: &str = "bkw-l";
-pub const BKCO_COLOPHON_TATTOO: &str = "bkw-t";
-pub const BKCO_COLOPHON_HEEL: &str = "bkw-h";
-pub const BKCO_COLOPHON_MUZZLE: &str = "bkw-z";
-pub const BKCO_COLOPHON_GANGLINE: &str = "bkw-g";
-pub const BKCO_COLOPHON_SCOOP: &str = "bkw-s";
-pub const BKCO_COLOPHON_SCENT: &str = "bkw-c";
-pub const BKCO_COLOPHON_BLEACH: &str = "bkw-B";
-pub const BKCO_COLOPHON_DELOUSE: &str = "bkw-n";
-pub const BKCO_COLOPHON_WHISTLE: &str = "bkw-w";
-pub const BKCO_COLOPHON_KENNELMAN: &str = "bkw-k";
-pub const BKCO_COLOPHON_REBED: &str = "bkw-r";
+///
+/// Each value is the generated declaration its own definition renders, so a door
+/// re-lettered there moves here with the render and is spelled nowhere twice.
+pub const BKCO_COLOPHON_MUSH: &str = crate::bkg_breviary::BKG_MUSH_PEDIMENT;
+pub const BKCO_COLOPHON_DERBY: &str = crate::bkg_breviary::BKG_DERBY_PEDIMENT;
+pub const BKCO_COLOPHON_FUTURITY: &str = crate::bkg_breviary::BKG_FUTURITY_PEDIMENT;
+pub const BKCO_COLOPHON_LINEUP: &str = crate::bkg_breviary::BKG_LINEUP_PEDIMENT;
+pub const BKCO_COLOPHON_TATTOO: &str = crate::bkg_breviary::BKG_TATTOO_PEDIMENT;
+pub const BKCO_COLOPHON_HEEL: &str = crate::bkg_breviary::BKG_HEEL_PEDIMENT;
+pub const BKCO_COLOPHON_MUZZLE: &str = crate::bkg_breviary::BKG_BKCW_MUZZLE_PEDIMENT;
+pub const BKCO_COLOPHON_GANGLINE: &str = crate::bkg_breviary::BKG_GANGLINE_PEDIMENT;
+pub const BKCO_COLOPHON_SCOOP: &str = crate::bkg_breviary::BKG_SCOOP_PEDIMENT;
+pub const BKCO_COLOPHON_SCENT: &str = crate::bkg_breviary::BKG_BKCW_SCENT_PEDIMENT;
+pub const BKCO_COLOPHON_BLEACH: &str = crate::bkg_breviary::BKG_BKCW_BLEACH_PEDIMENT;
+pub const BKCO_COLOPHON_DELOUSE: &str = crate::bkg_breviary::BKG_DELOUSE_PEDIMENT;
+pub const BKCO_COLOPHON_WHISTLE: &str = crate::bkg_breviary::BKG_BKCW_KENNEL_PEDIMENT;
+pub const BKCO_COLOPHON_KENNELMAN: &str = crate::bkg_breviary::BKG_BKCK_SUITE_PEDIMENT;
+pub const BKCO_COLOPHON_REBED: &str = crate::bkg_breviary::BKG_BKCW_REBED_PEDIMENT;
 
 /// Verb beside colophon, which is the one pairing this kit does read
 /// positionally — and reads because a refusal naming a verb must hand its
 /// reader the file that performs it. The collar's strike and exergue lists are
-/// the opposite case and are documented as such at `bkcr_strike`.
+/// the opposite case and are documented as such at `bkcre_strike`.
 const ZBKCO_DOORS: &[(&str, &str)] = &[
     (BKCO_VERB_MUSH, BKCO_COLOPHON_MUSH),
     (BKCO_VERB_DERBY, BKCO_COLOPHON_DERBY),

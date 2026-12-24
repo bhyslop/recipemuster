@@ -129,7 +129,7 @@ rbhoda_director_airgap() {
     buh_line "${RBYC_PROBE_YES}${RBYC_DEPOT} configured (RBRD_DEPOT_MONIKER populated)"
   else
     buh_line "${RBYC_PROBE_NO}${RBYC_DEPOT} not configured — the ${RBYC_PAYOR} must establish the ${RBYC_DEPOT}:"
-    buh_tt "      " "${RBZ_ONBOARD_PAYOR_HB}"
+    buh_tt "      " "${RBCG_RBHOPW_PAYOR_HANDBOOK_PEDIMENT}"
   fi
   buh_e
   buh_line "This track assumes you have completed ${RBHO0_TRACK_FIRST_BUILD} —"
@@ -140,7 +140,7 @@ rbhoda_director_airgap() {
   if test "${z_has_depot}" = "0"; then
     buh_error "Complete the prerequisites above before continuing."
     buh_e
-    buh_tt "Return to start: " "${RBZ_ONBOARD_START_HERE}"
+    buh_tt "Return to start: " "${RBCG_RBHOSH_START_HERE_PEDIMENT}"
     buh_e
     return 0
   fi
@@ -166,7 +166,7 @@ rbhoda_director_airgap() {
   buh_line "${RBCG_LODE_ENSCONCE_BASE_LETTRINE} refuses on a dirty working tree, so commit anything"
   buh_line "pending first. Then ${RBCG_LODE_ENSCONCE_BASE} ${z_lk_forge}:"
   buh_e
-  buh_tt "   " "${RBZ_ENSCONCE_BOLE}" "" " ${z_forge_vessel}"
+  buh_tt "   " "${RBCG_LODE_ENSCONCE_PEDIMENT}" "" " ${z_forge_vessel}"
   buh_e
   buh_line "${RBCG_LODE_ENSCONCE_BASE_LETTRINE} inspects the current upstream image and captures it into"
   buh_line "a bole ${RBCG_LODE_BASE_LETTRINE} in your ${RBYC_DEPOT}. Re-${RBCG_LODE_ENSCONCE_PROGRESSIVE} captures current"
@@ -178,7 +178,7 @@ rbhoda_director_airgap() {
   buh_line "${RBCG_LODE_ENSCONCE_BASE}, before anything else from tt/, and it reads the touchmark the"
   buh_line "${RBCG_LODE_ENSCONCE_BASE} handed forward:"
   buh_e
-  buh_tt "   " "${RBZ_FEOFF_BOLE}" "" " ${z_forge_vessel}"
+  buh_tt "   " "${RBCG_DIRECTOR_FEOFF_PEDIMENT}" "" " ${z_forge_vessel}"
   buh_e
   buh_line "If you ran anything else in between, give it the touchmark the"
   buh_line "${RBCG_LODE_ENSCONCE_BASE} printed as a second argument instead. Success is a line"
@@ -208,7 +208,7 @@ rbhoda_director_airgap() {
   buh_e
   buh_line "${RBYC_ORDAIN} reads this and routes to the ${RBYC_TETHERED} pool:"
   buh_e
-  buh_tt "   " "${RBZ_ORDAIN_HALLMARK}" "" " ${z_forge_vessel}"
+  buh_tt "   " "${RBCG_ARK_ORDAIN_PEDIMENT}" "" " ${z_forge_vessel}"
   buh_e
   buh_line "Wall-clock: about 5-10 minutes across the declared platforms, the"
   buh_line "${RBYC_VOUCH} at its end included. This ${RBYC_VESSEL} is toolchain ${RBCG_ARK_PLUMB_PROGRESSIVE}"
@@ -267,7 +267,7 @@ rbhoda_director_airgap() {
   buh_e
   buh_line "${RBYC_ORDAIN}:"
   buh_e
-  buh_tt "   " "${RBZ_ORDAIN_HALLMARK}" "" " ${z_airgap_vessel}"
+  buh_tt "   " "${RBCG_ARK_ORDAIN_PEDIMENT}" "" " ${z_airgap_vessel}"
   buh_e
   buh_line "Another 5-10 minutes. The ${RBYC_VOUCH} at the end verifies the"
   buh_line "SLSA ${RBYC_PROVENANCE} chain; it says nothing of the pool the"
@@ -287,7 +287,7 @@ rbhoda_director_airgap() {
   buh_line "${z_lk_moriah}. ${RBYC_KLUDGE} refuses on a dirty working tree, so commit"
   buh_line "anything pending first:"
   buh_e
-  buh_tt "   " "${RBZ_CRUCIBLE_KLUDGE_SENTRY}" "" " ${z_moniker}"
+  buh_tt "   " "${RBCG_RBOB_KLUDGE_SENTRY_PEDIMENT}" "" " ${z_moniker}"
   buh_e
   buh_line "Commit the ${RBYC_RBRN} change — ${RBYC_CHARGE} refuses a ${RBYC_NAMEPLATE} with"
   buh_line "uncommitted changes."
@@ -316,7 +316,7 @@ rbhoda_director_airgap() {
   buh_line "${z_lk_moriah}'s ${RBYC_BOTTLE} ${RBCG_HALLMARK_BASE}, which stands blank until you do —"
   buh_line "${RBCG_NAMEPLATE_MITRE_NOMINALIZATION} writes the ${RBYC_RBRN} for you:"
   buh_e
-  buh_tt "   " "${RBZ_MITRE_HALLMARK}" "" " ${z_moniker} ${RBCG_BOTTLE_BASE} ${RBYC_HANDBOOK_HALLMARK_REF}"
+  buh_tt "   " "${RBCG_NAMEPLATE_MITRE_PEDIMENT}" "" " ${z_moniker} ${RBCG_BOTTLE_BASE} ${RBYC_HANDBOOK_HALLMARK_REF}"
   buh_e
   buh_line "Commit the change."
   buh_e
@@ -344,7 +344,7 @@ rbhoda_director_airgap() {
   buh_e
   buh_line "To bring ${z_lk_moriah} up for yourself afterwards, ${RBYC_CHARGE} it:"
   buh_e
-  buh_tt "   " "${RBZ_CRUCIBLE_CHARGE}" "${z_moniker}"
+  buh_tt "   " "${RBCG_CHARGE_PEDIMENT}" "${z_moniker}"
   buh_e
 
   buh_step1 "Compare ${RBYC_PLUMB} output — the ${RBYC_TETHERED} toolchain beside the ${RBYC_AIRGAP} ${RBYC_BOTTLE}"
@@ -356,11 +356,11 @@ rbhoda_director_airgap() {
   buh_e
   buh_line "Airgap ${RBYC_BOTTLE} — the ${RBYC_HALLMARK} you ${RBCG_NAMEPLATE_MITRE_PAST} into ${z_lk_moriah}:"
   buh_e
-  buh_tt "   " "${RBZ_PLUMB_FULL}" "" " ${RBYC_HANDBOOK_HALLMARK_REF}"
+  buh_tt "   " "${RBCG_ARK_PLUMB_FULL_PEDIMENT}" "" " ${RBYC_HANDBOOK_HALLMARK_REF}"
   buh_e
   buh_line "${RBYC_TETHERED} toolchain — the ${z_lk_forge} ${RBYC_HALLMARK} you captured as FORGE_HALLMARK:"
   buh_e
-  buh_tt "   " "${RBZ_PLUMB_FULL}" "" " \${FORGE_HALLMARK}"
+  buh_tt "   " "${RBCG_ARK_PLUMB_FULL_PEDIMENT}" "" " \${FORGE_HALLMARK}"
   buh_e
   buh_line "What to look for, side by side:"
   buh_e
@@ -380,7 +380,7 @@ rbhoda_director_airgap() {
   buh_e
   buh_line "For the same sections without the package inventory, licensing and Dockerfile:"
   buh_e
-  buh_tt "   " "${RBZ_PLUMB_COMPACT}" "" " ${RBYC_HANDBOOK_HALLMARK_REF}"
+  buh_tt "   " "${RBCG_ARK_PLUMB_COMPACT_PEDIMENT}" "" " ${RBYC_HANDBOOK_HALLMARK_REF}"
   buh_e
 
   buh_step1 "The pattern"
@@ -400,7 +400,7 @@ rbhoda_director_airgap() {
   buh_line "${RBYC_VOUCH} and cannot be ${RBCG_ARK_PLUMB_PAST}."
   buh_e
 
-  buh_tt "Return to start: " "${RBZ_ONBOARD_START_HERE}"
+  buh_tt "Return to start: " "${RBCG_RBHOSH_START_HERE_PEDIMENT}"
   buh_e
 }
 

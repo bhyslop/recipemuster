@@ -114,14 +114,14 @@ rbhodb_director_annex() {
     buh_line "${RBYC_PROBE_YES}${RBYC_DEPOT} configured (RBRD_DEPOT_MONIKER populated)"
   else
     buh_line "${RBYC_PROBE_NO}${RBYC_DEPOT} not configured — the ${RBYC_PAYOR} must establish the ${RBYC_DEPOT}:"
-    buh_tt "      " "${RBZ_ONBOARD_PAYOR_HB}"
+    buh_tt "      " "${RBCG_RBHOPW_PAYOR_HANDBOOK_PEDIMENT}"
   fi
   buh_e
 
   if test "${z_has_depot}" = "0"; then
     buh_error "Complete the prerequisites above before continuing."
     buh_e
-    buh_tt "Return to start: " "${RBZ_ONBOARD_START_HERE}"
+    buh_tt "Return to start: " "${RBCG_RBHOSH_START_HERE_PEDIMENT}"
     buh_e
     return 0
   fi
@@ -158,14 +158,14 @@ rbhodb_director_annex() {
   buh_line "${RBCG_LODE_CONCLAVE_PAST}. Otherwise ${RBCG_LODE_CONCLAVE_BASE} it now — once per ${RBYC_DEPOT}, shared"
   buh_line "across every ${RBYC_VESSEL}:"
   buh_e
-  buh_tt "   " "${RBZ_CONCLAVE_RELIQUARY}"
+  buh_tt "   " "${RBCG_LODE_CONCLAVE_PEDIMENT}"
   buh_e
   buym_cmd_yawp "r260324193326"; local -r z_ds_example="${z_buym_yelp}"
   buh_line "${RBCG_LODE_CONCLAVE_BASE_LETTRINE} prints a stamp (e.g., ${z_ds_example}). ${RBCG_DIRECTOR_YOKE_BASE_LETTRINE} wildcard-fans the"
   buh_line "stamp into every ${RBYC_VESSEL}'s ${RBYC_RBRV} under \${RBRR_VESSEL_DIR}"
   buh_line "in one pass — there is no per-${RBCG_VESSEL_BASE} argument:"
   buh_e
-  buh_tt "   " "${RBZ_YOKE_RELIQUARY}" "" " <stamp>"
+  buh_tt "   " "${RBCG_DIRECTOR_YOKE_PEDIMENT}" "" " <stamp>"
   buh_e
   buh_line "${RBCG_DIRECTOR_YOKE_BASE_LETTRINE} validates the stamp once against GAR, then rewrites RBRV_RELIQUARY"
   buh_line "in every ${RBYC_VESSEL}'s ${RBYC_RBRV}. Commit the changes."
@@ -194,7 +194,7 @@ rbhodb_director_annex() {
   buh_line "${RBYC_NAMEPLATE} automatically. ${RBYC_KLUDGE} refuses on a dirty working tree,"
   buh_line "so commit anything pending first:"
   buh_e
-  buh_tt "   " "${RBZ_CRUCIBLE_KLUDGE_SENTRY}" "" " ${z_moniker}"
+  buh_tt "   " "${RBCG_RBOB_KLUDGE_SENTRY_PEDIMENT}" "" " ${z_moniker}"
   buh_e
   buh_line "Commit the ${RBYC_RBRN} change — ${RBYC_CHARGE} below refuses a ${RBYC_NAMEPLATE}"
   buh_line "with uncommitted changes."
@@ -235,7 +235,7 @@ rbhodb_director_annex() {
   buh_line "${RBYC_ORDAIN} ${z_lk_vessel} — commit anything pending first; the"
   buh_line "mirror refuses on a dirty working tree:"
   buh_e
-  buh_tt "   " "${RBZ_ORDAIN_HALLMARK}" "" " ${z_vessel}"
+  buh_tt "   " "${RBCG_ARK_ORDAIN_PEDIMENT}" "" " ${z_vessel}"
   buh_e
   buh_line "Wall-clock: ~5-10 minutes — gcrane copy plus about/${RBCG_ARK_VOUCH_BASE} metadata."
   buh_line "Faster than ${RBYC_CONJURE} because there is no image build, just a"
@@ -253,7 +253,7 @@ rbhodb_director_annex() {
   buh_e
   buh_line "${RBCG_NAMEPLATE_MITRE_BASE_LETTRINE} it into ${z_lk_pluml}'s ${RBYC_BOTTLE} ${RBCG_HALLMARK_BASE} — ${RBCG_NAMEPLATE_MITRE_NOMINALIZATION} writes the ${RBYC_RBRN} for you:"
   buh_e
-  buh_tt "   " "${RBZ_MITRE_HALLMARK}" "" " ${z_moniker} ${RBCG_BOTTLE_BASE} ${RBYC_HANDBOOK_HALLMARK_REF}"
+  buh_tt "   " "${RBCG_NAMEPLATE_MITRE_PEDIMENT}" "" " ${z_moniker} ${RBCG_BOTTLE_BASE} ${RBYC_HANDBOOK_HALLMARK_REF}"
   buh_e
   buh_line "Success is a line opening ${RBCG_NAMEPLATE_MITRE_PAST_LETTRINE} ${z_moniker}: RBRN_BOTTLE_HALLMARK= and"
   buh_line "your ${RBYC_HALLMARK}. Anything else: stop. Both lines are safe to run twice."
@@ -275,16 +275,16 @@ rbhodb_director_annex() {
   buh_line "to ${RBCG_ARK_VOUCH_BASE}. This door is for a build interrupted before its ${RBYC_VOUCH};"
   buh_line "otherwise it reports 0 ${RBCG_HALLMARK_PLURAL} processed:"
   buh_e
-  buh_tt "   " "${RBZ_VOUCH_HALLMARKS}"
+  buh_tt "   " "${RBCG_DIRECTOR_VOUCH_PEDIMENT}"
   buh_e
   buh_line "${RBYC_TALLY} reads each ${RBYC_HALLMARK}'s health — look for the PlantUML"
   buh_line "${RBYC_HALLMARK} as ${RBCG_ARK_VOUCH_PAST}:"
   buh_e
-  buh_tt "   " "${RBZ_TALLY_HALLMARKS}"
+  buh_tt "   " "${RBCG_HALLMARK_TALLY_PEDIMENT}"
   buh_e
   buh_line "${RBYC_PLUMB} shows the verdict itself:"
   buh_e
-  buh_tt "   " "${RBZ_PLUMB_COMPACT}" "" " ${RBYC_HANDBOOK_HALLMARK_REF}"
+  buh_tt "   " "${RBCG_ARK_PLUMB_COMPACT_PEDIMENT}" "" " ${RBYC_HANDBOOK_HALLMARK_REF}"
   buh_e
   buh_line "Its ${RBYC_VOUCH} Results read Method digest-pin and Verdict DIGEST_PIN_VERIFIED."
   buh_line "The image is pinned by content hash, but the project did not build"
@@ -304,7 +304,7 @@ rbhodb_director_annex() {
   buh_line "in your ${RBYC_DEPOT}."
   buh_line "${RBYC_CHARGE} the ${RBYC_CRUCIBLE} to assemble them at runtime:"
   buh_e
-  buh_tt "   " "${RBZ_CRUCIBLE_CHARGE}" "${z_moniker}"
+  buh_tt "   " "${RBCG_CHARGE_PEDIMENT}" "${z_moniker}"
   buh_e
   buh_line "The ${RBYC_SENTRY} container starts first and installs the network"
   buh_line "policy. The ${RBYC_PENTACLE} starts next and holds the shared network"
@@ -325,7 +325,7 @@ rbhodb_director_annex() {
   buh_e
   buh_line "When you are done:"
   buh_e
-  buh_tt "   " "${RBZ_CRUCIBLE_QUENCH}" "${z_moniker}"
+  buh_tt "   " "${RBCG_QUENCH_PEDIMENT}" "${z_moniker}"
   buh_e
 
   buh_step1 "The pattern"
@@ -343,7 +343,7 @@ rbhodb_director_annex() {
   buh_line "containment is the ${RBYC_SENTRY}'s job, not the build chain's."
   buh_e
 
-  buh_tt "Return to start: " "${RBZ_ONBOARD_START_HERE}"
+  buh_tt "Return to start: " "${RBCG_RBHOSH_START_HERE_PEDIMENT}"
   buh_e
 }
 

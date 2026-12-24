@@ -229,7 +229,7 @@ rblm_zero() {
   buh_e
 
   buh_line "  Next: verify onboarding guide detects blank state:"
-  buc_tabtarget "${RBZ_ONBOARD_START_HERE}"
+  buc_tabtarget "${RBCG_RBHOSH_START_HERE_PEDIMENT}"
   buc_success "Regime zeroed to blank template"
 }
 
@@ -440,7 +440,7 @@ rblm_feign() {
   buh_e
 
   buh_line "  Next: run the consumer's credless suite against this tree:"
-  buc_tabtarget "${RBZ_THEURGE_SUITE}" "reveille"
+  buc_tabtarget "${RBCG_RBTE_SUITE_PEDIMENT}" "reveille"
   buc_success "Station feigned — the candidate can now validate"
 }
 
@@ -543,7 +543,7 @@ rblm_voorloper_leftovers() {
   fi
   if test "${z_ask_status}" -eq "${BUBG_BARRED_PSEPHOS}"; then
     buc_warn "Something stands: the depots named above stand under this tree's cloud prefix — ${RBCG_DEPOT_UNMAKE_BASE} each by its project ID, then ask again:"
-    buc_tabtarget "${RBZ_UNMAKE_DEPOT}" "<depot-project-id>"
+    buc_tabtarget "${RBCG_DEPOT_UNMAKE_PEDIMENT}" "<depot-project-id>"
     buc_warn "That door refuses the one depot this tree's own settings name. For that one, rename RBRD_DEPOT_MONIKER in ${RBCC_rbrd_file}, ${RBCG_DEPOT_UNMAKE_BASE} the depot by its project ID, then set the moniker back so this tree stands as committed"
     return "${BUBG_BARRED_PSEPHOS}"
   fi

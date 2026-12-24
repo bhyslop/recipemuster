@@ -42,14 +42,14 @@ use crate::rbtchf_fast::{
     rbtchf_run_bash,
     RBTCHF_RBK_ROOT, //
 };
-use crate::rbtgec_consts::{
-    RBTGEC_ONBOARD_CRASH_COURSE,
-    RBTGEC_ONBOARD_DIR_FIRST_BUILD,
-    RBTGEC_ONBOARD_FIRST_CRUCIBLE,
-    RBTGEC_ONBOARD_PAYOR_HB,
-    RBTGEC_ONBOARD_START_HERE,
-    RBTGEC_PAYOR_ESTABLISH,
-    RBTGEC_QUOTA_BUILD, //
+use crate::rbtgeb_breviary::{
+    RBTGEB_PAYOR_ESTABLISH_PEDIMENT,
+    RBTGEB_QUOTA_BUILD_PEDIMENT,
+    RBTGEB_RBHOCC_CRASH_COURSE_PEDIMENT,
+    RBTGEB_RBHODF_DIRECTOR_FIRST_BUILD_PEDIMENT,
+    RBTGEB_RBHOFC_FIRST_CRUCIBLE_PEDIMENT,
+    RBTGEB_RBHOPW_PAYOR_HANDBOOK_PEDIMENT,
+    RBTGEB_RBHOSH_START_HERE_PEDIMENT, //
 };
 
 // ── Helper ───────────────────────────────────────────────────
@@ -119,21 +119,29 @@ fn rbtchh_hb_render(dir: &Path, colophon: &str, label: &str) -> rbtcee_Verdict {
 // ── Onboarding cases (8) ────────────────────────────────────
 
 fn rbtchh_hb_onboard_start_here(dir: &Path) -> rbtcee_Verdict {
-    rbtchh_hb_render(dir, RBTGEC_ONBOARD_START_HERE, "onboard-start-here")
+    rbtchh_hb_render(dir, RBTGEB_RBHOSH_START_HERE_PEDIMENT, "onboard-start-here")
 }
 
 fn rbtchh_hb_onboard_crash_course(dir: &Path) -> rbtcee_Verdict {
-    rbtchh_hb_render(dir, RBTGEC_ONBOARD_CRASH_COURSE, "onboard-crash-course")
+    rbtchh_hb_render(
+        dir,
+        RBTGEB_RBHOCC_CRASH_COURSE_PEDIMENT,
+        "onboard-crash-course",
+    )
 }
 
 fn rbtchh_hb_onboard_first_crucible(dir: &Path) -> rbtcee_Verdict {
-    rbtchh_hb_render(dir, RBTGEC_ONBOARD_FIRST_CRUCIBLE, "onboard-first-crucible")
+    rbtchh_hb_render(
+        dir,
+        RBTGEB_RBHOFC_FIRST_CRUCIBLE_PEDIMENT,
+        "onboard-first-crucible",
+    )
 }
 
 fn rbtchh_hb_onboard_dir_first_build(dir: &Path) -> rbtcee_Verdict {
     rbtchh_hb_render(
         dir,
-        RBTGEC_ONBOARD_DIR_FIRST_BUILD,
+        RBTGEB_RBHODF_DIRECTOR_FIRST_BUILD_PEDIMENT,
         "onboard-dir-first-build",
     )
 }
@@ -141,7 +149,7 @@ fn rbtchh_hb_onboard_dir_first_build(dir: &Path) -> rbtcee_Verdict {
 fn rbtchh_hb_onboard_payor_hb(dir: &Path) -> rbtcee_Verdict {
     rbtchh_hb_render(
         dir,
-        RBTGEC_ONBOARD_PAYOR_HB,
+        RBTGEB_RBHOPW_PAYOR_HANDBOOK_PEDIMENT,
         concat!(
             "onboard-",
             crate::rbtgeb_breviary::rbtgeb_payor_base!(),
@@ -155,7 +163,7 @@ fn rbtchh_hb_onboard_payor_hb(dir: &Path) -> rbtcee_Verdict {
 fn rbtchh_hb_payor_establish(dir: &Path) -> rbtcee_Verdict {
     rbtchh_hb_render(
         dir,
-        RBTGEC_PAYOR_ESTABLISH,
+        RBTGEB_PAYOR_ESTABLISH_PEDIMENT,
         concat!(
             crate::rbtgeb_breviary::rbtgeb_payor_base!(),
             "-establish", //
@@ -164,7 +172,7 @@ fn rbtchh_hb_payor_establish(dir: &Path) -> rbtcee_Verdict {
 }
 
 fn rbtchh_hb_quota_build(dir: &Path) -> rbtcee_Verdict {
-    rbtchh_hb_render(dir, RBTGEC_QUOTA_BUILD, "quota-build")
+    rbtchh_hb_render(dir, RBTGEB_QUOTA_BUILD_PEDIMENT, "quota-build")
 }
 
 // ── Link address case (1) ───────────────────────────────────

@@ -19,6 +19,7 @@
 # The human-presentation surface forms of the governed words homed in BKK.
 # A string that spells one of these words in its own bytes has left the home.
 # Beside them, the colophons and exit codes attached at definitions, each named for the definition it is attached at.
+# Beside them, the public names this kit's documents give their terms, each named for the anchor it is given to, and for a term the glossary defines, the page and the fragment a link to that definition carries.
 
 test -z "${ZBKV_SOURCED:-}" || return 0
 ZBKV_SOURCED=1
@@ -106,5 +107,35 @@ readonly BKV_LINEUP_PEDIMENT="bkw-l"
 readonly BKV_MUSH_PEDIMENT="bkw-m"
 readonly BKV_SCOOP_PEDIMENT="bkw-s"
 readonly BKV_TATTOO_PEDIMENT="bkw-t"
+readonly BKV_BKSK_PLATFORM_BLIND_MASCARON="Platform-Blind Premise"
+readonly BKV_BKSK_PLATFORM_BLIND_MASCARON_PAGE="Tools/bkk/GLOSSARY.md"
+readonly BKV_BKSK_PLATFORM_BLIND_MASCARON_FRAGMENT="bk.platform-blind-premise"
+readonly BKV_BKSCL_COLLAR_MASCARON="Collar"
+readonly BKV_BKSCL_COLLAR_MASCARON_PAGE="Tools/bkk/GLOSSARY.md"
+readonly BKV_BKSCL_COLLAR_MASCARON_FRAGMENT="bk.collar"
+readonly BKV_BKSNC_LEASH_MASCARON="Leash"
+readonly BKV_BKSNC_LEASH_MASCARON_PAGE="Tools/bkk/GLOSSARY.md"
+readonly BKV_BKSNC_LEASH_MASCARON_FRAGMENT="bk.leash"
+readonly BKV_BKSNC_HURDLE_MASCARON="Hurdle"
+readonly BKV_BKSNC_HURDLE_MASCARON_PAGE="Tools/bkk/GLOSSARY.md"
+readonly BKV_BKSNC_HURDLE_MASCARON_FRAGMENT="bk.hurdle"
+readonly BKV_BKSNC_COURSE_MASCARON="Course"
+readonly BKV_BKSNC_COURSE_MASCARON_PAGE="Tools/bkk/GLOSSARY.md"
+readonly BKV_BKSNC_COURSE_MASCARON_FRAGMENT="bk.course"
+readonly BKV_BKSLR_LURE_MASCARON="Lure"
+readonly BKV_BKSLR_LURE_MASCARON_PAGE="Tools/bkk/GLOSSARY.md"
+readonly BKV_BKSLR_LURE_MASCARON_FRAGMENT="bk.lure"
+readonly BKV_BKSCL_TAMED_MASCARON="Tamed"
+readonly BKV_BKSCL_TAMED_MASCARON_PAGE="Tools/bkk/GLOSSARY.md"
+readonly BKV_BKSCL_TAMED_MASCARON_FRAGMENT="bk.tamed"
+readonly BKV_BKSCL_FERAL_MASCARON="Feral"
+readonly BKV_BKSCL_FERAL_MASCARON_PAGE="Tools/bkk/GLOSSARY.md"
+readonly BKV_BKSCL_FERAL_MASCARON_FRAGMENT="bk.feral"
+readonly BKV_BKSNC_UNHITCHED_MASCARON="Unhitched"
+readonly BKV_BKSNC_UNHITCHED_MASCARON_PAGE="Tools/bkk/GLOSSARY.md"
+readonly BKV_BKSNC_UNHITCHED_MASCARON_FRAGMENT="bk.unhitched"
+readonly BKV_BKSPY_LOOSEBOX_MASCARON="Loosebox"
+readonly BKV_BKSPY_LOOSEBOX_MASCARON_PAGE="Tools/bkk/GLOSSARY.md"
+readonly BKV_BKSPY_LOOSEBOX_MASCARON_FRAGMENT="bk.loosebox"
 
 # eof

@@ -205,7 +205,7 @@ fn butq_every_level_of_a_nested_chain_holds_its_hand_offs_alone() {
     let lure = bktu_Lure::bktu_compose("substrate-environment-census");
     // Each door is the seat's own, its configuration naming the seat's
     // coordinator by the word the seat composed.
-    let seat_door = lure.bktu_substrate_seat(BUTQ_COORDINATOR);
+    let seat_door = lure.bktrb_substrate_seat(BUTQ_COORDINATOR);
     let stub = std::fs::read_to_string(&seat_door).expect("the seat's door reads");
     for door in [BUTQ_OUTER, BUTQ_INNER] {
         brprs_program_write(&lure.bktu_root().join(door), &stub).unwrap_or_else(|err| {
@@ -217,7 +217,7 @@ fn butq_every_level_of_a_nested_chain_holds_its_hand_offs_alone() {
     }
     let override_logs = lure.bktu_root().join("burv-snorvel");
 
-    let out = lure.bktu_dispatch_stating(
+    let out = lure.bktrb_dispatch_stating(
         &lure.bktu_root().join(BUTQ_OUTER),
         &[],
         &[
@@ -372,14 +372,14 @@ fn zbutq_refused(said: &str, code: Option<i32>, name: &str, door: &str) {
 #[test]
 fn butq_a_regime_name_arriving_exported_is_refused_at_a_launchers_entry() {
     let lure = bktu_Lure::bktu_compose("substrate-refused-fendrel");
-    let door = lure.bktu_substrate_seat("#!/bin/bash\necho butq-reached\n");
+    let door = lure.bktrb_substrate_seat("#!/bin/bash\necho butq-reached\n");
     let named = door
         .file_name()
         .expect("the door has a name")
         .to_string_lossy()
         .into_owned();
 
-    let plain = lure.bktu_dispatch(&door, &[]);
+    let plain = lure.bktrb_dispatch(&door, &[]);
     assert_eq!(
         plain.status.code(),
         Some(0),
@@ -388,7 +388,7 @@ fn butq_a_regime_name_arriving_exported_is_refused_at_a_launchers_entry() {
     );
 
     for (name, value) in zbutq_planted(&lure) {
-        let out = lure.bktu_dispatch_stating(&door, &[], &[(name, value.as_os_str())]);
+        let out = lure.bktrb_dispatch_stating(&door, &[], &[(name, value.as_os_str())]);
         let said = zbutq_said(&out);
         zbutq_refused(&said, out.status.code(), name, &named);
         assert!(
@@ -411,7 +411,7 @@ const BUTQ_DIRECT: &str = "butq-c.Coordinator.sh";
 #[test]
 fn butq_a_regime_name_arriving_exported_is_refused_at_a_coordinators_entry() {
     let lure = bktu_Lure::bktu_compose("substrate-refused-coordinator");
-    let door = lure.bktu_substrate_seat(&format!(
+    let door = lure.bktrb_substrate_seat(&format!(
         "#!/bin/bash\n\
          set -euo pipefail\n\
          test \"$#\" -eq 0 || shift\n\
@@ -425,7 +425,7 @@ fn butq_a_regime_name_arriving_exported_is_refused_at_a_coordinators_entry() {
         direct = BUTQ_DIRECT, //
     ));
 
-    let plain = lure.bktu_dispatch(&door, &["QUOBQ_NOTHING=1"]);
+    let plain = lure.bktrb_dispatch(&door, &["QUOBQ_NOTHING=1"]);
     let said = zbutq_said(&plain);
     assert!(
         said.contains("butq-status=0") && said.contains("butq-reached"),
@@ -439,7 +439,7 @@ fn butq_a_regime_name_arriving_exported_is_refused_at_a_coordinators_entry() {
             name,
             value.to_string_lossy(), //
         );
-        let out = lure.bktu_dispatch(&door, &[&plant]);
+        let out = lure.bktrb_dispatch(&door, &[&plant]);
         let said = zbutq_said(&out);
         assert_eq!(
             out.status.code(),
@@ -621,7 +621,7 @@ fn butq_each_regime_kindle_refuses_an_exported_name_of_its_scope() {
 #[test]
 fn butq_a_set_form_poison_reads_the_gate_of_the_rule_it_breaks() {
     let lure = bktu_Lure::bktu_compose("substrate-poison-gates");
-    let door = lure.bktu_substrate_seat("#!/bin/bash\necho butq-reached\n");
+    let door = lure.bktrb_substrate_seat("#!/bin/bash\necho butq-reached\n");
 
     for (spec, code, carried) in [
         (
@@ -635,7 +635,7 @@ fn butq_a_set_form_poison_reads_the_gate_of_the_rule_it_breaks() {
             "BURC_TABTARGET_DELIMITER:",
         ),
     ] {
-        let out = lure.bktu_dispatch_stating(
+        let out = lure.bktrb_dispatch_stating(
             &door,
             &[],
             // The seam's name, the value `BUBC_tweak_regime_poison` declares, spelled
@@ -887,21 +887,21 @@ fn zbutq_coursed(names: &[(String, String)]) {
 #[test]
 fn butq_a_rust_course_is_handed_the_pointer_alone_and_the_tackroom_homes() {
     let lure = bktu_Lure::bktu_compose("quiet-rust-tremmock");
-    lure.bktu_collar_seat();
+    lure.bktrx_collar_seat();
     let record = lure.bktu_temp().join("rust-course-environment.txt");
     lure.bktu_write(
         "Tools/lure/src/lib.rs",
         &format!(
             "#[test]\nfn {}() {{\n    let mut said = String::new();\n    for (name, value) in std::env::vars_os() {{\n        said.push_str(&format!(\"{{}}={{}}\\n\", name.to_string_lossy(), value.to_string_lossy()));\n    }}\n    std::fs::write(\"{}\", said).expect(\"the case writes its environment\");\n}}\n",
-            bktu_Lure::BKTU_CASE,
+            bktu_Lure::BKTRX_CASE,
             record.display(), //
         ),
     );
     lure.bktu_commit("the case writes its environment");
 
-    let out = lure.bktu_drive_stating(
+    let out = lure.bktri_drive_stating(
         &zbutq_kennel(),
-        &["mush", bktu_Lure::BKTU_COLLAR_CARGO],
+        &["mush", bktu_Lure::BKTRX_COLLAR_CARGO],
         &[
             (BUTQ_CONTROL, std::ffi::OsStr::new("1")),
             ("CARGO_HOME", std::ffi::OsStr::new(BUTQ_DECOY_CARGO)),
@@ -922,7 +922,7 @@ fn butq_a_rust_course_is_handed_the_pointer_alone_and_the_tackroom_homes() {
     let names = zbutq_recorded(&record, &said);
     zbutq_coursed(&names);
 
-    let tackroom = bkk::bktu_lure::bktu_suite_tackroom();
+    let tackroom = bkk::bktri_drive::bktri_suite_tackroom();
     for (home, under) in [("CARGO_HOME", "cargo"), ("RUSTUP_HOME", "rustup")] {
         let held = names
             .iter()
@@ -982,10 +982,10 @@ fn zbutq_files(under: &std::path::Path, dir: &std::path::Path, into: &mut Vec<st
 /// and nothing committed.
 fn zbutq_exemplared(named: &str, case: &str) -> bktu_Lure {
     let lure = bktu_Lure::bktu_compose(named);
-    lure.bktu_project(
+    lure.bktrx_project(
         "project",
         BUTQ_PY_COLLAR,
-        &bkk::bktu_lure::bktu_Bent {
+        &bkk::bktrx_exemplar::bktrx_Bent {
             pin: BUTQ_PYTHON_PIN.to_string(),
             lockless: true,
             baked: "pytest".to_string(),
@@ -1006,7 +1006,7 @@ fn zbutq_exemplared(named: &str, case: &str) -> bktu_Lure {
         lure.bktu_write(&format!("project/{}", relative.display()), &text);
     }
     lure.bktu_write("project/bkep0/bkept_quiet.py", case);
-    lure.bktu_stationed().bktu_uv_seat(&lure);
+    lure.bktrq_stationed().bktrq_uv_seat(&lure);
     lure
 }
 
@@ -1019,18 +1019,18 @@ fn zbutq_exemplared(named: &str, case: &str) -> bktu_Lure {
 /// beside the command, where a hurdle reading only the command would leave a
 /// reader the spelling and nothing about why.
 fn zbutq_sealed(lure: &bktu_Lure) -> Result<(), String> {
-    let dispatch = bkk::bkcr_resolve::bkcr_Dispatch::bkcr_read(&lure.bktu_dispatch_file())
+    let dispatch = bkk::bkcrd_dispatch::bkcrd_Dispatch::bkcrd_read(&lure.bktri_dispatch_file())
         .expect("the lure's dispatch file reads");
     let collar = bkk::bkcx_python::bkcx_resolve(lure.bktu_root(), &dispatch, BUTQ_PY_COLLAR)
         .expect("the python collar resolves")
         .collar;
     let tackroom =
-        bkk::bkcl_leash::bkcl_fenced(&dispatch).expect("the dispatch states the tackroom");
-    let seat = bkk::bkcx_python::bkcx_seat_at(lure.bktu_loosebox(), &tackroom, &collar);
+        bkk::bkcrf_fence::bkcrf_fenced(&dispatch).expect("the dispatch states the tackroom");
+    let seat = bkk::bkcrs_seat::bkcrs_seat_at(lure.bktu_loosebox(), &tackroom, &collar);
     let project = lure.bktu_root().join(collar.bkcx_project());
 
-    let stated = bkk::bkcx_python::bkcx_stated(&seat, bkk::bkcx_python::bkcx_Posture::Sealed);
-    let recall = bkk::bkcl_leash::bkcl_uv_recall(
+    let stated = bkk::bkcrs_seat::bkcrs_stated(&seat, bkk::bkcrs_seat::bkcrs_Posture::Sealed);
+    let recall = bkk::bkcru_uv::bkcru_uv_recall(
         lure.bktu_root(),
         &dispatch,
         &project,
@@ -1040,7 +1040,7 @@ fn zbutq_sealed(lure: &bktu_Lure) -> Result<(), String> {
             "--project".into(),
             project.clone().into_os_string(),
         ],
-        &bkk::bkcx_python::bkcx_borne(&stated),
+        &bkk::bkcrs_seat::bkcrs_borne(&stated),
     )
     .expect("uv is reached");
 
@@ -1122,7 +1122,7 @@ fn butq_a_python_course_is_handed_the_pointer_alone() {
         ),
     );
 
-    let out = lure.bktu_drive_stating(
+    let out = lure.bktri_drive_stating(
         &zbutq_kennel(),
         &["mush", BUTQ_PY_COLLAR],
         &[(BUTQ_CONTROL, std::ffi::OsStr::new("1"))],

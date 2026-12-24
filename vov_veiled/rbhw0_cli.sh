@@ -9,7 +9,7 @@
 # Recipe Bottle Windows Handbook - Command Line Interface
 #
 # Furnish: handbook display procedures need buh_* display, buym yelp,
-# and zipper constants (BUWZ_*, RBZ_*) for tabtarget references.
+# and the breviary colophon constants for tabtarget references.
 # No regime, no OAuth, no IAM.
 
 set -euo pipefail

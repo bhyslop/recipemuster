@@ -41,7 +41,13 @@
 //! asked about. The election is over apps alone.
 
 use crate::bkcl_leash;
-use crate::bkcr_resolve::bkcr_Collar;
+use crate::bkcre_resolve::bkcre_Collar;
+use crate::bkcrj_journal;
+use crate::bkcro_tongue;
+use crate::bkcrs_seat;
+use crate::bkcrt_attend;
+use crate::bkcru_uv;
+use crate::bkcry_pytest;
 use crate::bkcv_voice;
 use crate::bkcx_python;
 use std::ffi::{
@@ -180,16 +186,16 @@ impl bkcm_Launch {
 /// omission — the roster's own `BKRR_FEATURES` is empty at nearly every collar.
 pub fn bkcm_suite(
     repository: &std::path::Path,
-    collar: &bkcr_Collar,
+    collar: &bkcre_Collar,
 ) -> Result<bkcm_Launch, String> {
     // AHEAD OF THE COMPOSITION, so the launch seam refuses for the same reason
     // and in the same words as the other two roads. It is asked here rather than
     // at the run because this is where the collar is still in hand — and a suite
     // whose crate cannot be compiled at all has no launch to compose, which
     // makes the absence a fact about the composition rather than about the run.
-    crate::bkcr_resolve::bkcr_exergue_stands(repository, collar)?;
+    crate::bkcre_resolve::bkcre_exergue_stands(repository, collar)?;
 
-    let runner = collar.bkcr_field("BKRR_RUNNER");
+    let runner = collar.bkcre_field("BKRR_RUNNER");
 
     let (verb, mut rest, profile_flag) = match runner {
         BKCM_RUNNER_CARGO => (
@@ -216,13 +222,13 @@ pub fn bkcm_suite(
         }
     };
 
-    let profile = collar.bkcr_field("BKRR_PROFILE");
+    let profile = collar.bkcre_field("BKRR_PROFILE");
     if !profile.trim().is_empty() {
         rest.push(OsString::from(profile_flag));
         rest.push(OsString::from(profile.trim()));
     }
 
-    let features = collar.bkcr_field("BKRR_FEATURES");
+    let features = collar.bkcre_field("BKRR_FEATURES");
     if !features.trim().is_empty() {
         rest.push(OsString::from(ZBKCM_FEATURES_FLAG));
         rest.push(OsString::from(
@@ -234,14 +240,14 @@ pub fn bkcm_suite(
     // form carries a token rather than standing vacant: a door reading "every
     // test of this manifest" out of an ABSENCE could not tell a declaration from
     // an omission.
-    let target = collar.bkcr_field("BKRR_TARGET");
+    let target = collar.bkcre_field("BKRR_TARGET");
     if target != ZBKCM_TARGET_MANIFEST {
         rest.push(OsString::from(ZBKCM_TEST_FLAG));
         rest.push(OsString::from(target));
     }
 
     Ok(bkcm_Launch {
-        manifest: repository.join(collar.bkcr_field("BKRR_MANIFEST")),
+        manifest: repository.join(collar.bkcre_field("BKRR_MANIFEST")),
         verb,
         rest,
         nextest: runner == BKCM_RUNNER_NEXTEST,
@@ -270,12 +276,12 @@ pub fn bkcm_suite(
 /// of the run it cleared, in the order the two actually happened.
 pub fn bkcm_run(
     repository: &std::path::Path,
-    dispatch: &crate::bkcr_resolve::bkcr_Dispatch,
-    collar: &bkcr_Collar,
+    dispatch: &crate::bkcrd_dispatch::bkcrd_Dispatch,
+    collar: &bkcre_Collar,
     launch: &bkcm_Launch,
     tongue: &str,
     preamble: &[String],
-) -> Result<(bkcl_leash::bkcl_Run, bkcv_voice::bkcv_Tally), String> {
+) -> Result<(bkcl_leash::bkcl_Run, bkcro_tongue::bkcro_Tally), String> {
     // THE COLLAR'S POSITION RIDES ACROSS THE EXEC BOUNDARY here exactly as it
     // does at the converge (`bkch_heel::bkch_build`), and for the envelope's
     // own reason: the door that holds the collar walks it and states it, and the
@@ -295,12 +301,12 @@ pub fn bkcm_run(
     // THE COLLAR IS TAKEN HERE rather than carried on the launch, for the reason
     // the heel gives: the launch carries what the report owes, and this position
     // is not reported.
-    let seat = crate::bkce_election::bkce_seat(repository, &collar.measure.bkcr_pathspecs())?;
+    let seat = crate::bkce_election::bkce_seat(repository, &collar.measure.bkcrm_pathspecs())?;
 
     let mut voice = bkcv_voice::bkcv_Voice::bkcv_open(
         dispatch,
         tongue,
-        &bkcv_voice::bkcv_Record::bkcv_invocation(),
+        &bkcrj_journal::bkcrj_Record::bkcrj_invocation(),
     )?;
 
     for line in preamble {
@@ -373,17 +379,17 @@ pub fn bkcm_run(
 /// of this one could not open its own family and keep what it wrote.
 pub fn bkcm_python(
     repository: &std::path::Path,
-    dispatch: &crate::bkcr_resolve::bkcr_Dispatch,
+    dispatch: &crate::bkcrd_dispatch::bkcrd_Dispatch,
     at: &std::path::Path,
     spelled: &[OsString],
     stated: &[(&str, &std::ffi::OsStr)],
     tongue: &str,
     preamble: &[String],
-) -> Result<(bkcl_leash::bkcl_Run, bkcv_voice::bkcv_Tally), String> {
+) -> Result<(bkcl_leash::bkcl_Run, bkcro_tongue::bkcro_Tally), String> {
     let mut voice = bkcv_voice::bkcv_Voice::bkcv_open(
         dispatch,
         tongue,
-        &bkcv_voice::bkcv_Record::bkcv_invocation(),
+        &bkcrj_journal::bkcrj_Record::bkcrj_invocation(),
     )?;
 
     for line in preamble {
@@ -400,7 +406,7 @@ pub fn bkcm_python(
     ))?;
 
     let mut grievance: Option<String> = None;
-    let attended = bkcl_leash::bkcl_uv_attend(
+    let attended = bkcru_uv::bkcru_uv_attend(
         repository,
         dispatch,
         at,
@@ -442,16 +448,16 @@ pub fn bkcm_python(
 /// own ground: the record opens truncating, so the line the door said about
 /// which binary it elected can stand ahead of the run only by being handed in.
 pub fn bkcm_app(
-    dispatch: &crate::bkcr_resolve::bkcr_Dispatch,
+    dispatch: &crate::bkcrd_dispatch::bkcrd_Dispatch,
     binary: &std::path::Path,
     carried: &[OsString],
     tongue: &str,
     preamble: &[String],
-) -> Result<(bkcl_leash::bkcl_Run, bkcv_voice::bkcv_Tally), String> {
+) -> Result<(bkcl_leash::bkcl_Run, bkcro_tongue::bkcro_Tally), String> {
     let mut voice = bkcv_voice::bkcv_Voice::bkcv_open(
         dispatch,
         tongue,
-        &bkcv_voice::bkcv_Record::bkcv_invocation(),
+        &bkcrj_journal::bkcrj_Record::bkcrj_invocation(),
     )?;
 
     for line in preamble {
@@ -467,7 +473,7 @@ pub fn bkcm_app(
 
     let mut grievance: Option<String> = None;
     let attended =
-        bkcl_leash::bkcl_app_attend(binary, carried, bkcv_voice::BKCV_CADENCE, |heard| {
+        bkcrt_attend::bkcrt_app_attend(binary, carried, bkcv_voice::BKCV_CADENCE, |heard| {
             if let Err(err) = voice.bkcv_heed(heard) {
                 if grievance.is_none() {
                     grievance = Some(err);
@@ -500,21 +506,21 @@ pub fn bkcm_app(
 /// walks at their preflight.
 pub fn bkcm_python_suite(
     repository: &std::path::Path,
-    dispatch: &crate::bkcr_resolve::bkcr_Dispatch,
+    dispatch: &crate::bkcrd_dispatch::bkcrd_Dispatch,
     collar: &bkcx_python::bkcx_Collar,
-    seat: &bkcx_python::bkcx_Seat,
+    seat: &bkcrs_seat::bkcrs_Seat,
     selection: &[OsString],
-) -> Result<(bkcl_leash::bkcl_Run, bkcv_voice::bkcv_Tally), String> {
+) -> Result<(bkcl_leash::bkcl_Run, bkcro_tongue::bkcro_Tally), String> {
     let at = bkcx_python::bkcx_at(repository, collar);
-    let spelled = bkcx_python::bkcx_run_call(&at, selection);
-    let stated = bkcx_python::bkcx_stated(seat, bkcx_python::bkcx_Posture::Sealed);
+    let spelled = bkcry_pytest::bkcry_run_call(&at, selection);
+    let stated = bkcrs_seat::bkcrs_stated(seat, bkcrs_seat::bkcrs_Posture::Sealed);
 
     bkcm_python(
         repository,
         dispatch,
         &at,
         &spelled,
-        &bkcx_python::bkcx_borne(&stated),
+        &bkcrs_seat::bkcrs_borne(&stated),
         collar.bkcx_field("BKRP_TONGUE"),
         &[],
     )

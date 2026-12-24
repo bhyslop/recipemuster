@@ -289,7 +289,7 @@ fn rbvtem_matcher_longest_wins() {
         "the bash Rust kit ships its floor crate while the kennel is withheld", //
     );
 
-    let parcel_engine = rbvcem_judge("Tools/brk/bpe/src/main.rs");
+    let parcel_engine = rbvcem_judge("Tools/brk/bpe0/src/main.rs");
     assert!(
         matches!(parcel_engine, Some((rbvcem_Disposition::Withhold, _))),
         "the bash Rust kit withholds the parcel engine", //

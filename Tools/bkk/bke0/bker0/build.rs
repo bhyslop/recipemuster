@@ -25,29 +25,30 @@
 //! fall back on: a binary answering the kennel's question with text that means
 //! nothing would be believed.
 
-// EVERY DECLARATION STANDS INSIDE `main`, which is the naming law rather than a
-// style: a file cargo names carries no prefix of its own. The kennel's own build
-// script states the law at length.
+// EVERY DECLARATION STANDS INSIDE `main` by choice and not by law. A file cargo
+// names carries no prefix of its own, and a declaration at its margin is lawful
+// wearing the crate's own letters extended by a build script's `b`. The kennel's
+// own build script states the rule and the choice at length.
 fn main() {
     /// The variable the kennel's converge states into the build. Its home is the
     /// converge, `BKCH_COLLAR_POSITION_VAR` in `Tools/bkk/bk0/src/bkch_heel.rs`;
     /// it is spelled here because a build script links nothing. Cargo is told to
     /// watch it, so a commit touching the collar's roots rebuilds the binary
     /// rather than leaving it claiming a position it no longer holds.
-    const ZBKER_SEAT_VAR: &str = "BKCH_COLLAR_POSITION";
+    const ZBKERB_SEAT_VAR: &str = "BKCH_COLLAR_POSITION";
 
     println!(
         "cargo:rerun-if-env-changed={}",
-        ZBKER_SEAT_VAR, //
+        ZBKERB_SEAT_VAR, //
     );
 
-    let seat = match std::env::var(ZBKER_SEAT_VAR) {
+    let seat = match std::env::var(ZBKERB_SEAT_VAR) {
         Ok(value) if !value.trim().is_empty() => value,
         _ => panic!(
             "{} is unset, so this build cannot state the position it was taken at. \
              The exemplar is built through the kennel's doors, which state it: \
              tt/bkw-h.Heel.sh bkern_app for the app, tt/bkw-m.Mush.sh bkern_suite for the suite",
-            ZBKER_SEAT_VAR, //
+            ZBKERB_SEAT_VAR, //
         ),
     };
 
@@ -55,7 +56,7 @@ fn main() {
     // for this compile and never whatever the ambient environment held.
     println!(
         "cargo:rustc-env={}={}",
-        ZBKER_SEAT_VAR,
+        ZBKERB_SEAT_VAR,
         seat.trim(), //
     );
 }

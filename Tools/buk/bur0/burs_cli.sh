@@ -27,8 +27,10 @@ source "${BURD_BUK_DIR}/buy0/buym_yelp.sh" || buc_die_now "Failed to source buym
 ######################################################################
 # Command Functions
 
+# Checks this machine's BURS settings one by one, printing each variable beside
+# its verdict, and fails where any value is refused.
 burs_validate() {
-  buc_doc_brief "Validate the BURS station config regime via enrollment report"
+  buc_doc_brief "Checks this machine's BURS settings one by one, printing each variable beside its verdict, and fails where any value is refused."
   buc_doc_shown || return 0
 
   buc_step "Validating the BURS station config regime: ${BURD_STATION_FILE}"
@@ -36,8 +38,10 @@ burs_validate() {
   buc_step "BURS station config regime valid"
 }
 
+# Shows this machine's BURS settings as they stand, each variable with its
+# value and what it is for, and judges none of them.
 burs_render() {
-  buc_doc_brief "Display diagnostic view of the BURS station config regime"
+  buc_doc_brief "Shows this machine's BURS settings as they stand, each variable with its value and what it is for, and judges none of them."
   buc_doc_shown || return 0
 
   buv_render BURS "BURS - Bash Utility Station Config Regime" "${BURD_STATION_FILE}"

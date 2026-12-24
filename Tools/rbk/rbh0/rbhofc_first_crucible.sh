@@ -82,7 +82,7 @@ rbhofc_first_crucible() {
     buh_error "Docker is not available on this machine."
     buh_line  "Install Docker Desktop (or dockerd in WSL) and re-run this handbook."
     buh_e
-    buh_tt  "Return to start: " "${RBZ_ONBOARD_START_HERE}"
+    buh_tt  "Return to start: " "${RBCG_RBHOSH_START_HERE_PEDIMENT}"
     buh_e
     return 0
   fi
@@ -146,7 +146,7 @@ rbhofc_first_crucible() {
   buh_line "If SSH fails, ${RBYC_RACK} is the diagnostic fallback —"
   buh_line "docker exec into the ${RBYC_BOTTLE} to inspect state:"
   buh_e
-  buh_tt  "   " "${RBZ_CRUCIBLE_RACK}" "" " ${z_moniker}"
+  buh_tt  "   " "${RBCG_RACK_PEDIMENT}" "" " ${z_moniker}"
   buh_e
 
   buh_step1 "Verify network containment"
@@ -196,10 +196,10 @@ rbhofc_first_crucible() {
   buh_line "and you can run any ${RBYC_NAMEPLATE} — ${z_moniker} was just this"
   buh_line "session's example."
   buh_e
-  buym_tt_yawp "${RBZ_CRUCIBLE_KLUDGE_BOTTLE}";          local -r z_tt_kludge="${z_buym_yelp}"
-  buym_tt_yawp "${RBZ_CRUCIBLE_CHARGE}" "${z_moniker}";  local -r z_tt_charge="${z_buym_yelp}"
-  buym_tt_yawp "${RBZ_CRUCIBLE_SSH}"    "${z_moniker}";  local -r z_tt_ssh="${z_buym_yelp}"
-  buym_tt_yawp "${RBZ_CRUCIBLE_QUENCH}" "${z_moniker}";  local -r z_tt_quench="${z_buym_yelp}"
+  buym_tt_yawp "${RBCG_RBOB_KLUDGE_BOTTLE_PEDIMENT}";          local -r z_tt_kludge="${z_buym_yelp}"
+  buym_tt_yawp "${RBCG_CHARGE_PEDIMENT}" "${z_moniker}";  local -r z_tt_charge="${z_buym_yelp}"
+  buym_tt_yawp "${RBCG_RBOB_SSH_PEDIMENT}"    "${z_moniker}";  local -r z_tt_ssh="${z_buym_yelp}"
+  buym_tt_yawp "${RBCG_QUENCH_PEDIMENT}" "${z_moniker}";  local -r z_tt_quench="${z_buym_yelp}"
   buh_line "   ${RBYC_KLUDGE}   ${z_tt_kludge}    build the ${RBYC_BOTTLE} image, write ${RBYC_HALLMARK} into ${RBYC_NAMEPLATE}"
   buh_line "   ${RBYC_CHARGE}   ${z_tt_charge}    start the three containers from the ${RBYC_NAMEPLATE}"
   buh_line "   SSH      ${z_tt_ssh}     log into the ${RBYC_BOTTLE} for interactive work"
@@ -209,7 +209,7 @@ rbhofc_first_crucible() {
   buh_line "between iterations."
   buh_e
 
-  buh_tt  "Return to start: " "${RBZ_ONBOARD_START_HERE}"
+  buh_tt  "Return to start: " "${RBCG_RBHOSH_START_HERE_PEDIMENT}"
   buh_e
 }
 

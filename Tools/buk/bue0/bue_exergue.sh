@@ -292,7 +292,7 @@ pub const ${z_const}_ANCESTRY: &[&str] = &[
     fi
   fi
 
-  local z_dir="${z_out%/*}"
+  local -r z_dir="${z_out%/*}"
   test -d "${z_dir}" || buc_die_now "bue_strike: no directory to write the exergue into: ${z_dir}"
 
   # The scratch path is composed from the out file's own, not minted by an

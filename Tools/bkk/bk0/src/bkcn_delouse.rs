@@ -55,8 +55,8 @@ pub const BKCN_DAY_FILE: &str = "bkcn_delouse.day";
 const ZBKCN_DAY_WIDTH: usize = 8;
 
 /// The day this dispatch stands in, as the substrate spelled it.
-pub fn bkcn_day(dispatch: &crate::bkcr_resolve::bkcr_Dispatch) -> Result<String, String> {
-    let said = dispatch.bkcr_said(BKCN_NOW_VAR).ok_or_else(|| {
+pub fn bkcn_day(dispatch: &crate::bkcrd_dispatch::bkcrd_Dispatch) -> Result<String, String> {
+    let said = dispatch.bkcrd_said(BKCN_NOW_VAR).ok_or_else(|| {
         format!(
             "the delouse has no day to keep: {} names no timestamp. A door reached outside a \
                  dispatch has no seat and no clock of its own — reach it through its tabtarget",

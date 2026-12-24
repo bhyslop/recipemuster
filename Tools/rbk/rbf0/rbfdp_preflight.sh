@@ -108,9 +108,9 @@ zrbfdp_preflight_reliquary() {
   done
   buc_bare ""
   buc_bare "  Recover by re-conclaving the reliquary, then re-yoking and re-ordaining:"
-  buc_tabtarget "${RBZ_CONCLAVE_RELIQUARY}"
-  buc_tabtarget "${RBZ_YOKE_RELIQUARY}" "<new-touchmark>"
-  buc_tabtarget "${RBZ_ORDAIN_HALLMARK}" "${z_vessel_dir}"
+  buc_tabtarget "${RBCG_LODE_CONCLAVE_PEDIMENT}"
+  buc_tabtarget "${RBCG_DIRECTOR_YOKE_PEDIMENT}" "<new-touchmark>"
+  buc_tabtarget "${RBCG_ARK_ORDAIN_PEDIMENT}" "${z_vessel_dir}"
   buc_die_now "Registry preflight failed — ${#z_missing[@]} of ${#z_canonical_tools[@]} reliquary tool images missing from GAR"
 }
 
@@ -151,13 +151,13 @@ zrbfdp_anchor_preflight() {
       buc_bare "  ${z_anchor_var} is a hallmark-pin, not a bole locator — ensconce is not invoked on this vessel."
       buc_bare "  Ordain the producer vessel first, then write its hallmark into ${z_anchor_var}."
       buc_bare "  Canonical handbook path:"
-      buc_tabtarget "${RBZ_ONBOARD_DIR_AIRGAP}"
+      buc_tabtarget "${RBCG_RBHODA_DIRECTOR_AIRGAP_PEDIMENT}"
       buc_bare "  Minimal manual sequence:"
-      buc_tabtarget "${RBZ_ORDAIN_HALLMARK}" "${RBRR_VESSEL_DIR}/${z_origin}"
+      buc_tabtarget "${RBCG_ARK_ORDAIN_PEDIMENT}" "${RBRR_VESSEL_DIR}/${z_origin}"
       buc_bare "    export PRODUCER_HALLMARK=\$(cat \${BURD_OUTPUT_DIR}/${RBF_FACT_HALLMARK})"
       buc_bare "    # set ${z_anchor_var}=rbi_hm/\${PRODUCER_HALLMARK}/image:\${PRODUCER_HALLMARK}"
       buc_bare "    # in ${z_vessel_dir}/rbrv.env, then:"
-      buc_tabtarget "${RBZ_ORDAIN_HALLMARK}" "${z_vessel_dir}"
+      buc_tabtarget "${RBCG_ARK_ORDAIN_PEDIMENT}" "${z_vessel_dir}"
       buc_die_now "Anchor preflight failed — vessel missing hallmark-pin anchor"
     fi
 
@@ -167,10 +167,10 @@ zrbfdp_anchor_preflight() {
     buc_bare "  The anchor locator points at the captured base Lode inside GAR."
     buc_bare "  ${RBCG_LODE_ENSCONCE_BASE_LETTRINE} the base, then ${RBCG_DIRECTOR_FEOFF_BASE} its touchmark into ${z_anchor_var} straight after,"
     buc_bare "  before you run anything else from tt/; commit the ${RBCC_rbrv_file} change, then ${RBCG_ARK_ORDAIN_BASE} again:"
-    buc_tabtarget "${RBZ_ENSCONCE_BOLE}" "${z_vessel_dir}"
-    buc_tabtarget "${RBZ_FEOFF_BOLE}" "${z_vessel_dir}"
+    buc_tabtarget "${RBCG_LODE_ENSCONCE_PEDIMENT}" "${z_vessel_dir}"
+    buc_tabtarget "${RBCG_DIRECTOR_FEOFF_PEDIMENT}" "${z_vessel_dir}"
     buc_bare "    # commit ${z_vessel_dir}/${RBCC_rbrv_file}, then:"
-    buc_tabtarget "${RBZ_ORDAIN_HALLMARK}" "${z_vessel_dir}"
+    buc_tabtarget "${RBCG_ARK_ORDAIN_PEDIMENT}" "${z_vessel_dir}"
     buc_die_now "Anchor preflight failed — vessel missing required anchor"
   done
 }
@@ -257,12 +257,12 @@ zrbfdp_registry_preflight() {
           buc_bare "  An ${RBCG_LODE_ENSCONCE_BASE} does not refill a hallmark-pin. ${RBCG_ARK_ORDAIN_BASE_LETTRINE} the producer vessel, write its"
           buc_bare "  hallmark into ${z_anchor_var}, commit the change, then ${RBCG_ARK_ORDAIN_BASE} this vessel again:"
           if test -d "${RBRR_VESSEL_DIR}/${z_origin}"; then
-            buc_tabtarget "${RBZ_ORDAIN_HALLMARK}" "${RBRR_VESSEL_DIR}/${z_origin}"
+            buc_tabtarget "${RBCG_ARK_ORDAIN_PEDIMENT}" "${RBRR_VESSEL_DIR}/${z_origin}"
           fi
           buc_bare "    export PRODUCER_HALLMARK=\$(cat \${BURD_OUTPUT_DIR}/${RBF_FACT_HALLMARK})"
           buc_bare "    # set ${z_anchor_var}=${RBGL_HALLMARKS_ROOT}/\${PRODUCER_HALLMARK}/image:\${PRODUCER_HALLMARK}"
           buc_bare "    # in ${z_vessel_dir}/${RBCC_rbrv_file}, commit it, then:"
-          buc_tabtarget "${RBZ_ORDAIN_HALLMARK}" "${z_vessel_dir}"
+          buc_tabtarget "${RBCG_ARK_ORDAIN_PEDIMENT}" "${z_vessel_dir}"
           buc_die_now "Registry preflight failed — base hallmark missing from GAR"
           ;;
       esac
@@ -275,10 +275,10 @@ zrbfdp_registry_preflight() {
       buc_bare "  Multiple vessels sharing the same base image reuse one Lode."
       buc_bare "  ${RBCG_LODE_ENSCONCE_BASE_LETTRINE} the base, then ${RBCG_DIRECTOR_FEOFF_BASE} its touchmark into ${z_anchor_var} straight after,"
       buc_bare "  before you run anything else from tt/; commit the ${RBCC_rbrv_file} change, then ${RBCG_ARK_ORDAIN_BASE} again:"
-      buc_tabtarget "${RBZ_ENSCONCE_BOLE}" "${z_vessel_dir}"
-      buc_tabtarget "${RBZ_FEOFF_BOLE}" "${z_vessel_dir}"
+      buc_tabtarget "${RBCG_LODE_ENSCONCE_PEDIMENT}" "${z_vessel_dir}"
+      buc_tabtarget "${RBCG_DIRECTOR_FEOFF_PEDIMENT}" "${z_vessel_dir}"
       buc_bare "    # commit ${z_vessel_dir}/${RBCC_rbrv_file}, then:"
-      buc_tabtarget "${RBZ_ORDAIN_HALLMARK}" "${z_vessel_dir}"
+      buc_tabtarget "${RBCG_ARK_ORDAIN_PEDIMENT}" "${z_vessel_dir}"
       buc_die_now "Registry preflight failed — base image Lode missing from GAR"
     elif test "${z_http_code}" != "200"; then
       buc_die_now "Unexpected HTTP ${z_http_code} when checking base image: ${z_anchor}"

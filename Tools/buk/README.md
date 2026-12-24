@@ -10,19 +10,19 @@ BUK provides a three-layer architecture for bash-based CLI tools:
 2. **BURC** (`mymm_moorings/burc.env`): project-level configuration defining repository structure.
 3. **BURS** (`../station-files/burs.env`): developer and machine-level configuration, never committed.
 
-This separation lets one BUK serve any repository, configured through the assignment files of its [Config Regimes](#bu.config-regime) rather than code modification.
+This separation lets one BUK serve any repository, configured through the assignment files of its [Config Regimes](GLOSSARY.md#bu.config-regime) rather than code modification.
 
 ## Core Concepts
 
 ### The Door Road
 
-A Tabtarget reaches its workbench by a road of three files: it names the workbench, the trampoline `tt/z-coachman.sh` resolves the name, and the shared script `Tools/buk/bul0/bul_turnpike.sh` validates the [Config Regimes](#bu.config-regime) and hands the workbench to dispatch.
+A Tabtarget reaches its workbench by a road of three files: it names the workbench, the trampoline `tt/z-coachman.sh` resolves the name, and the shared script `Tools/buk/bul0/bul_turnpike.sh` validates the [Config Regimes](GLOSSARY.md#bu.config-regime) and hands the workbench to dispatch.
 
-**The configuration word**: a Tabtarget names its workbench by the workbench's path relative to the tools directory [BURC\_TOOLS\_DIR](#burc_tools_dir) names, the first word of its configuration line.
+**The configuration word**: a Tabtarget names its workbench by the workbench's path relative to the tools directory [BURC\_TOOLS\_DIR](GLOSSARY.md#bu.burc-tools-dir) names, the first word of its configuration line.
 
 **Examples**:
 
-- `buk/buw0/buw_workbench.sh`: the BUK workbench.
+- `buk/buw0/buw0_workbench.sh`: the BUK workbench.
 - `myk/myw_workbench.sh`: a consumer's workbench (`myw` is a naming specimen throughout this file, standing for your own prefix).
 - `../myv/myw_workbench.sh`: a workbench standing outside the tools directory, named by a path that climbs out of it, the interim form until it moves beneath that directory.
 
@@ -30,29 +30,14 @@ A Tabtarget reaches its workbench by a road of three files: it names the workben
 
 ### Workbenches
 
-<a id="bu.formulary"></a>
-**Formulary**
-
-The coordinator script dispatch runs for a tabtarget, routing its [colophon](#bu.colophon) to the implementation.
-A [formulary](#bu.formulary) holds no command logic of its own: it kindles a zipper, a sourced module whose kindle enrolls each [colophon](#bu.colophon) with the executable CLI module and command implementing it, the channel by which that command receives its folio, and a one-line description, and it hands the [colophon](#bu.colophon) to the zipper's lookup, `buz_exec_lookup`, which execs the enrolled module.
-
-Two types exist: the [workbench](#bu.workbench) routes commands for a kit, and the [testbench](#bu.testbench) routes tests.
-
-A tabtarget's configuration line names the [formulary](#bu.formulary) that dispatch runs as its coordinator, the [colophon](#bu.colophon) its command and the tabtarget's further arguments after it.
-
-<a id="bu.workbench"></a>
-**Workbench**
-
-A [formulary](#bu.formulary) that routes commands for a kit.
-Named `{prefix}w_workbench.sh`.
-It kindles BUK's dispatch and zipper modules and then its own zipper, and every command it routes runs in an executable CLI module that zipper enrolls.
+Dispatch runs one coordinator script for every Tabtarget, its [formulary](GLOSSARY.md#bu.formulary), and the [workbench](GLOSSARY.md#bu.workbench) is the kind that routes a kit's commands.
 
 **Examples**:
 
-- `Tools/buk/buw0/buw_workbench.sh`: the BUK workbench, which manages BUK itself.
+- `Tools/buk/buw0/buw0_workbench.sh`: the BUK workbench, which manages BUK itself.
 - `Tools/myk/myw_workbench.sh`: a consumer's workbench (naming specimen).
 
-`Tools/buk/buw0/buw_workbench.sh` is the whole pattern in under eighty lines, and the rules it follows are stated in Module Contract below.
+`Tools/buk/buw0/buw0_workbench.sh` is the whole pattern in under eighty lines, and the rules it follows are stated in Module Contract below.
 
 **Key Characteristics**:
 
@@ -63,12 +48,7 @@ It kindles BUK's dispatch and zipper modules and then its own zipper, and every 
 
 ### Testbenches
 
-<a id="bu.testbench"></a>
-**Testbench**
-
-A [formulary](#bu.formulary) that routes tests for a kit.
-Named `{prefix}t_testbench.sh`.
-Its scenarios invoke the tabtargets under test and assess what each did, and BUK itself ships none.
+A [testbench](GLOSSARY.md#bu.testbench) is the other kind of [formulary](GLOSSARY.md#bu.formulary), routing a kit's tests as a [workbench](GLOSSARY.md#bu.workbench) routes its commands.
 
 **Two-Layer Dispatch**:
 
@@ -87,7 +67,7 @@ The names in the diagram are naming specimens.
 
 ### Zipper
 
-A zipper is a module obeying the Module Contract below whose kindle enrolls each colophon with its implementing module and command, and sets a symbolic constant holding the colophon string.
+A zipper is a module obeying the Module Contract below whose kindle enrolls each colophon with its implementing module and command, citing the colophon by the constant its toolkit declares for it.
 Testbenches use those constants instead of hardcoded colophon strings.
 
 **Naming Pattern**: `{prefix}z_zipper.sh`, in the `Tools/{toolkit}/` subdirectory.
@@ -99,7 +79,7 @@ Testbenches use those constants instead of hardcoded colophon strings.
 
 **Key Functions**:
 
-- `buz_enroll VARNAME colophon module command channel description` enrolls one colophon; all six arguments are required, and `VARNAME` is set to the colophon string.
+- `buz_enroll colophon module command channel description` enrolls one colophon; all five arguments are required, and a channel outside the four values the contract below names is refused.
 - `buz_exec_lookup colophon base_dir [args...]` is the workbench's dispatch: it execs `base_dir/module command`, with the folio in `BUZ_FOLIO`.
 
 **Design Rationale**:
@@ -131,43 +111,17 @@ In BUK, TabTargets are lightweight shell scripts in the `tt/` directory that del
 
 **Naming Pattern**: `{colophon}.{frontispiece}[.{imprint}...].sh`
 
-**Location**: the `tt/` directory at the project root, configurable through [BURC\_TABTARGET\_DIR](#burc_tabtarget_dir).
+**Location**: the `tt/` directory at the project root, configurable through [BURC\_TABTARGET\_DIR](GLOSSARY.md#bu.burc-tabtarget-dir).
 
-**Token Delimiter**: configurable through [BURC\_TABTARGET\_DELIMITER](#burc_tabtarget_delimiter), typically `.`.
+**Token Delimiter**: configurable through [BURC\_TABTARGET\_DELIMITER](GLOSSARY.md#bu.burc-tabtarget-delimiter), typically `.`.
 
 #### TabTarget Anatomy
 
 TabTarget filenames encode structured information in publishing terminology:
 
-<a id="bu.colophon"></a>
-**Colophon**
-
-The routing identifier in a tabtarget Inscription.
-A [colophon](#bu.colophon) determines which [formulary](#bu.formulary) handles the dispatch.
-Includes the hyphen and the case-significant suffix that follows it — the whole of the signet\_case that Tabtarget Vesture declares — as its identity (e.g., `rbw-cr`).
-
-<a id="bu.frontispiece"></a>
-**Frontispiece**
-
-The human-readable description in a tabtarget Inscription.
-A [frontispiece](#bu.frontispiece) uses PascalCase and describes the operation.
-
-Appears after the [colophon](#bu.colophon) and dot separator.
-
-Examples: `Build`, `Rack`, `RunVVX`, `Saddle`.
-
-<a id="bu.imprint"></a>
-**Imprint**
-
-An optional embedded parameter in a tabtarget Inscription.
-An [imprint](#bu.imprint) specifies a target, instance, or configuration variant.
-
-Appears after a second dot separator following the [frontispiece](#bu.frontispiece).
-
-Examples:
-
-- `tadmor` in `rbw-cr.Rack.tadmor.sh`
-- `srjcl` in `rbw-cr.Rack.srjcl.sh`
+- The [colophon](GLOSSARY.md#bu.colophon), which routes the command.
+- The [frontispiece](GLOSSARY.md#bu.frontispiece), which a human reads.
+- The [imprint](GLOSSARY.md#bu.imprint), where one stands, which picks the target.
 
 **Simple example** (no imprint):
 
@@ -199,7 +153,7 @@ rbw-cC.Charge.pluml.sh
 **Examples**:
 
 - `tt/buw-tt-rc.RollCall.sh`: call the roll of the doors standing (no imprint).
-- `tt/buw-rcv.ValidateConfigRegime.sh`: validate BURC, the project's [Config-Regime](#bu.config-regime) (no imprint).
+- `tt/buw-rcv.ValidateConfigRegime.sh`: validate BURC, the project's [Config Regime](GLOSSARY.md#bu.config-regime) (no imprint).
 - `tt/rbw-cr.Rack.tadmor.sh`: rack a bottle on tadmor (with imprint).
 
 **Creation**: the `buw-tt-c*` doors create tabtargets:
@@ -215,10 +169,10 @@ A kit's door carries nothing of the repository it stands in, so the door they wr
 
 **Which form a door takes is a fact of the door, never of the roster.** A zipper enrolls how a door is routed, its module, its command and its channel, and not how its dispatch keeps a record, so neither the roll call nor any listing drawn from the zipper can say it.
 The kit that ships a door names each of its doors that takes a form other than the default, in its own README.
-BUK's own are the six doors validating and rendering its [Config Regimes](#bu.config-regime), `buw-rcv`, `buw-rcr`, `buw-rsv`, `buw-rsr`, `buw-rev` and `buw-rer`, which keep no Station Log because they run before a station file stands.
+BUK's own are the six doors validating and rendering its [Config Regimes](GLOSSARY.md#bu.config-regime), `buw-rcv`, `buw-rcr`, `buw-rsv`, `buw-rsr`, `buw-rev` and `buw-rer`, which keep no Station Log because they run before a station file stands.
 A door minted in the default form where its kit names another form still runs; it is only recorded where its kit asked otherwise.
 
-**Token Parsing**: dispatch splits the filename into tokens on [BURC\_TABTARGET\_DELIMITER](#burc_tabtarget_delimiter):
+**Token Parsing**: dispatch splits the filename into tokens on [BURC\_TABTARGET\_DELIMITER](GLOSSARY.md#bu.burc-tabtarget-delimiter):
 
 | Filename | Colophon | Frontispiece | Imprint(s) |
 | --- | --- | --- | --- |
@@ -246,29 +200,16 @@ The first token, the colophon, is what the workbench routes on.
 
 A Config Regime is a structured configuration system consisting of:
 
-- An **assignment**: a shell-sourceable file (`.env`) holding the actual values.
-- A **config regime module**: a script whose kindle enrolls every variable's type, constraints and one-line purpose, the delivered home of the config regime's own documentation, and which validates and renders them.
+- An [assignment](GLOSSARY.md#bu.assignment): a shell-sourceable file (`.env`) holding the actual values.
+- A config regime module: a script whose kindle enrolls every variable's type, constraints and one-line purpose, the delivered home of the config regime's own documentation, and which validates and renders them.
 
-Each [Config-Regime](#bu.config-regime) has a unique uppercase prefix (`BURC_`, `BURS_`, `RBRN_`, `RBRR_`) that keeps its variables from colliding with another's.
+Each [Config Regime](GLOSSARY.md#bu.config-regime) has a unique uppercase prefix (`BURC_`, `BURS_`, `RBRN_`, `RBRR_`) that keeps its variables from colliding with another's.
 
 A config regime module performs three operations:
 
-<a id="bu.kindle"></a>
-**Kindle**
-
-Silent initialization of Bash Utility Kit config regime state from [assignments](#bu.assignment).
-Sets defaults, detects unexpected variables, builds derived structures.
-
-<a id="bu.validate"></a>
-**Validate**
-
-Strict field validation for Bash Utility Kit [Config Regimes](#bu.config-regime).
-Checks every variable a config regime's kindle enrolled, through `buv_regime_enroll` and the typed enrollments beside it, against its type and constraints, rejecting on the first that fails.
-
-<a id="bu.render"></a>
-**Render**
-
-Diagnostic display of Bash Utility Kit [Config-Regime](#bu.config-regime) state, including the source-file path from which it was sourced.
+- [Regime Kindle](GLOSSARY.md#bu.regime-kindle), which every other operation stands behind.
+- [Regime Validate](GLOSSARY.md#bu.regime-validate), which refuses a wrong value.
+- [Regime Render](GLOSSARY.md#bu.regime-render), which shows an operator the values in force.
 
 **File Naming Pattern**:
 
@@ -291,7 +232,7 @@ Diagnostic display of Bash Utility Kit [Config-Regime](#bu.config-regime) state,
 2. **Type safety**: validation catches errors early.
 3. **Documentation**: each variable's purpose is enrolled beside its type.
 4. **Tooling**: generic validators and renderers reduce boilerplate.
-5. **Scalability**: multiple [Config Regimes](#bu.config-regime) coexist without conflicts.
+5. **Scalability**: multiple [Config Regimes](GLOSSARY.md#bu.config-regime) coexist without conflicts.
 
 ## Architecture
 
@@ -313,7 +254,7 @@ Project Root/
 │   │   ├── bud0/bud_dispatch.sh       # Dispatch system
 │   │   ├── buc0/buc_command.sh        # Command utilities
 │   │   ├── buv0/buv_validation.sh     # Validation (type system)
-│   │   ├── buw0/buw_workbench.sh      # BUK workbench
+│   │   ├── buw0/buw0_workbench.sh     # BUK workbench
 │   │   ├── buw0/buwz_zipper.sh        # BUK workbench zipper
 │   │   ├── bur0/burc_regime.sh        # BURC config regime module
 │   │   ├── bur0/burs_regime.sh        # BURS config regime module
@@ -346,15 +287,15 @@ Which step creates each directory:
 **Execution Flow**:
 
 1. You invoke a tabtarget: `tt/buw-tt-rc.RollCall.sh`.
-2. The tabtarget says its configuration on one line, naming its workbench first, `buk/buw0/buw_workbench.sh`, and execs the trampoline, `tt/z-coachman.sh`, with its own basename ahead of it.
-3. The trampoline changes to the repository root, reads [BURC\_TOOLS\_DIR](#burc_tools_dir) from `mymm_moorings/burc.env`, and execs the shared script `Tools/buk/bul0/bul_turnpike.sh` with the workbench path joined onto the tools directory, `Tools/buk/buw0/buw_workbench.sh`, ahead of the configuration, the seat and the moorings directory, exporting nothing.
+2. The tabtarget says its configuration on one line, naming its workbench first, `buk/buw0/buw0_workbench.sh`, and execs the trampoline, `tt/z-coachman.sh`, with its own basename ahead of it.
+3. The trampoline changes to the repository root, reads [BURC\_TOOLS\_DIR](GLOSSARY.md#bu.burc-tools-dir) from `mymm_moorings/burc.env`, and execs the shared script `Tools/buk/bul0/bul_turnpike.sh` with the workbench path joined onto the tools directory, `Tools/buk/buw0/buw0_workbench.sh`, ahead of the configuration, the [BURD\_SEAT](GLOSSARY.md#bu.burd-seat) and the moorings directory, exporting nothing.
 4. The shared script loads and enforces BURC and BURS, the station file's absence stopping it with the setup it needs, and execs dispatch with the workbench as coordinator.
-5. Dispatch parses the colophon, frontispiece and imprints from the filename, creates the temporary and output directories, sets up the Station Log, and runs `buw_workbench.sh` with the colophon as its command.
+5. Dispatch parses the colophon, frontispiece and imprints from the filename, creates the temporary and output directories, sets up the Station Log, and runs `buw0_workbench.sh` with the colophon as its command.
 6. The workbench kindles its zipper, and `buz_exec_lookup` execs the CLI module enrolled for `buw-tt-rc`.
 7. Dispatch writes the transcript and propagates the exit status.
 
 The trampoline is the only file that knows the moorings directory's name.
-The kit reads [BURD\_CONFIG\_DIR](#burd_config_dir) rather than any fixed name, which is what lets one BUK serve every repository; so the trampoline is yours to write, and no door generates it.
+The kit reads [BURD\_CONFIG\_DIR](GLOSSARY.md#bu.burd-config-dir) rather than any fixed name, which is what lets one BUK serve every repository; so the trampoline is yours to write, and no door generates it.
 
 ## Installation
 
@@ -364,12 +305,12 @@ That kit stands beside this one in the parcel it arrived in; read its README bef
 
 What follows is the contract BUK places on a repository, each requirement stated once here and in full where the pointer leads.
 
-- **A config regime file**, `burc.env`, in a moorings directory of your naming at the repository root. It declares exactly the twelve variables `Tools/buk/bur0/burc_regime.sh` enrolls, and its validator refuses fewer or more; the install door reads three of them, [BURC\_PROJECT\_ROOT](#burc_project_root), [BURC\_TOOLS\_DIR](#burc_tools_dir) and [BURC\_MANAGED\_KITS](#burc_managed_kits). See Config Regimes above.
-- **The trampoline**, `tt/z-coachman.sh`, which is yours to write and no door generates. Copy it from this kit's template, `Tools/buk/bul0/bul_trampoline.sh`, which stands under `kits/buk/` in the parcel before the install has laid it, and fill the template's one substitution. It holds the moorings directory's name, the one place the kit learns it, changes to the repository root, and reads [BURC\_TOOLS\_DIR](#burc_tools_dir) from the `burc.env` there to exec the shared script with the workbench a tabtarget names, handing it the moorings directory by argument and exporting nothing. See The Door Road and Architecture above.
+- **A config regime file**, `burc.env`, in a moorings directory of your naming at the repository root. It declares exactly the twelve variables `Tools/buk/bur0/burc_regime.sh` enrolls, and its validator refuses fewer or more; the install door reads three of them, [BURC\_PROJECT\_ROOT](GLOSSARY.md#bu.burc-project-root), [BURC\_TOOLS\_DIR](GLOSSARY.md#bu.burc-tools-dir) and [BURC\_MANAGED\_KITS](GLOSSARY.md#bu.burc-managed-kits). See Config Regimes above.
+- **The trampoline**, `tt/z-coachman.sh`, which is yours to write and no door generates. Copy it from this kit's template, `Tools/buk/bul0/bul_trampoline.sh`, which stands under `kits/buk/` in the parcel before the install has laid it, and fill the template's one substitution. It holds the moorings directory's name, the one place the kit learns it, changes to the repository root, and reads [BURC\_TOOLS\_DIR](GLOSSARY.md#bu.burc-tools-dir) from the `burc.env` there to exec the shared script with the workbench a tabtarget names, handing it the moorings directory by argument and exporting nothing. See The Door Road and Architecture above.
 - **Tabtargets**, one per door you use. The creation doors write every one, a kit's and your own alike, and only the first tabtarget is placed by hand, in exactly the shape those doors emit. See TabTargets above.
 - **The doors you use, and no more.** A workbench routes whatever tabtargets stand and sweeps nothing at dispatch, so a partial roster is a smaller installation rather than a broken one. The roll call, `tt/buw-tt-rc.RollCall.sh`, reads every zipper the kits your `burc.env` declares carry. It lists each enrolled door not yet standing, with what it does and how it takes its folio, and names in red each standing door whose colophon no installed kit enrolls, the trace a kit edition leaves when it drops or renames a door. Stand the doors you want with the creation doors. Remove a door the roll call names, or install the kit edition that enrolls it. The source tree proves its own roster complete by test. See Zipper above.
 - **The substrate's suite, only where the kennel kit is installed.** BUK holds no Rust, and its self-test crate and suite collar ship with the kennel kit, never with BUK. Where the kennel kit is installed, its own README says how to wean that suite.
-- **A station file**, per machine and never committed, at the path [BURC\_STATION\_FILE](#burc_station_file) names from the repository root. Its fields and defaults stand in `Tools/buk/bur0/burs_template.sh`, and every door run before it exists stops and prints the fields it needs. See Config Regimes above.
+- **A station file**, per machine and never committed, at the path [BURC\_STATION\_FILE](GLOSSARY.md#bu.burc-station-file) names from the repository root. Its fields and defaults stand in `Tools/buk/bur0/burs_template.sh`, and every door run before it exists stops and prints the fields it needs. See Config Regimes above.
 
 Your own workbench's tabtargets are then made with the `buw-tt-c*` doors naming its path beneath the tools directory, `myk/myw_workbench.sh`.
 
@@ -400,7 +341,7 @@ BUK modules use `bu{x}_` prefixes, where `{x}` identifies the module.
 | `buur_` | Roll call: the installed kits' enrollments against the doors standing |
 | `buut_` | TabTarget creation |
 | `buv_` | Type system, validation |
-| `buw_` | BUK self-management workbench |
+| `buw0_` | BUK self-management workbench |
 | `buwz_` | BUK workbench zipper |
 | `bux_` | Dispatch test fixtures |
 | `buym_` | Yelp: formatted string capture |
@@ -410,12 +351,7 @@ BUK modules use `bu{x}_` prefixes, where `{x}` identifies the module.
 
 **File**: `Tools/buk/bud0/bud_dispatch.sh`
 
-<a id="bu.burd"></a>
-**BURD**
-
-Ephemeral runtime state assembled by bud\_dispatch.sh during tabtarget execution.
-Constructed inline, then written once to the run's dispatch file, which [BURD\_BURD\_FILE](#burd_dispatch_file) names: every coordinator and CLI below the dispatch reads it from that file and holds it kindled, the command module sourcing it.
-Inlets, by group: Tabtarget Inlet (input), Derived Inlet (computed, parsed).
+[BURD Regime](GLOSSARY.md#bu.burd-regime) is what dispatch knows of the one run it is making, assembled afresh each time and handed to everything beneath it.
 
 **Key Responsibilities**:
 
@@ -432,152 +368,52 @@ Dispatch writes the variables below to its dispatch file, which the command modu
 
 #### Invocation Identity
 
-<a id="burd_now_stamp"></a>
-**BURD\_NOW\_STAMP**
+Which run this is, and where it was reached from:
 
-Unique timestamp combining date, time, PID, and random component.
-
-<a id="burd_git_context"></a>
-**BURD\_GIT\_CONTEXT**
-
-Git describe output capturing repository state at dispatch time.
-
-<a id="burd_config_dir"></a>
-**BURD\_CONFIG\_DIR**
-
-Absolute path to the project's config/moorings directory.
-Handed by the project-intimate tabtarget trampoline (`tt/z-coachman.sh`) as an argument, set by `bul_turnpike.sh` from it, and handed on to the dispatch as an argument in turn.
-
-<a id="burd_seat"></a>
-**BURD\_SEAT**
-
-The directory whose `tt/` the tabtarget was reached through, absolute and symlink-resolved.
-The trampoline derives it from its own path and hands it to the shared script as an argument; a trampoline that enters another tree than its own, as the census family's does, still hands the seat it stood in.
-
-<a id="burd_dispatch_file"></a>
-**BURD\_BURD\_FILE**
-
-The pointer: the path of this run's dispatch file, `burd.env` in [BURD\_TEMP\_DIR](#burd_temp_dir), which the dispatch writes once before the coordinator starts and copies under the same name into [BURD\_OUTPUT\_DIR](#burd_output_dir).
-It crosses the exec beside [BURD\_BUK\_DIR](#burd_buk_dir), the one so a child can find the file and the other so it can find the kit's reader of it; `bul_turnpike.sh` withdraws an inherited pointer and composes its own run's.
+- When, and over what source: [BURD\_NOW\_STAMP](GLOSSARY.md#bu.burd-now-stamp) and [BURD\_GIT\_CONTEXT](GLOSSARY.md#bu.burd-git-context).
+- From where: [BURD\_CONFIG\_DIR](GLOSSARY.md#bu.burd-config-dir) and [BURD\_SEAT](GLOSSARY.md#bu.burd-seat).
+- The file that carries all of it: [BURD\_BURD\_FILE](GLOSSARY.md#bu.burd-burd-file).
 
 #### Token Explosion
 
-The tabtarget's filename is split on [BURC\_TABTARGET\_DELIMITER](#burc_tabtarget_delimiter).
+The tabtarget's filename is split on [BURC\_TABTARGET\_DELIMITER](GLOSSARY.md#bu.burc-tabtarget-delimiter).
 For `rbw-cr.Rack.tadmor.sh`, the first three tokens are `rbw-cr`, `Rack` and `tadmor`.
-The first is the command the workbench is handed, and the third is the one token that crosses into [BURD](#bu.burd).
+The first is the command the workbench is handed, and the third is the one token that crosses into [BURD Regime](GLOSSARY.md#bu.burd-regime).
 
-<a id="burd_token_3"></a>
-**BURD\_TOKEN\_3**
-
-Positional token 3 from tabtarget split (the imprint, if present).
-
-<a id="burd_target"></a>
-**BURD\_TARGET**
-
-Complete tabtarget string as received by dispatch.
+That token is [BURD\_TOKEN\_3](GLOSSARY.md#bu.burd-token-3), and the filename whole is [BURD\_TARGET](GLOSSARY.md#bu.burd-target).
 
 The workbench receives the colophon for routing, and a command receives its imprint as its folio.
 The frontispiece is for human readability and is typically not used at runtime.
 
 #### Directories
 
-<a id="burd_temp_dir"></a>
-**BURD\_TEMP\_DIR**
-
-Ephemeral directory for this dispatch invocation.
-Written into the dispatch file, where CLI processes read it as the dispatch-composed scratch root for their own test fixtures instead of discovering one ambiently — the same read-from-the-file consumption pattern as [BURD\_TOOLS\_DIR](#burd_tools_dir).
-
-<a id="burd_output_dir"></a>
-**BURD\_OUTPUT\_DIR**
-
-Fixed output directory for this dispatch (`current/`).
-
-<a id="burd_transcript"></a>
-**BURD\_TRANSCRIPT**
-
-Path to the transcript file within the temporary directory.
-
-<a id="burd_tools_dir"></a>
-**BURD\_TOOLS\_DIR**
-
-Path to the project tools root directory, derived from [BURC\_TOOLS\_DIR](#burc_tools_dir) during dispatch setup.
-
-<a id="burd_buk_dir"></a>
-**BURD\_BUK\_DIR**
-
-Path to the BUK subdirectory, derived as [BURC\_TOOLS\_DIR](#burc_tools_dir)/buk during dispatch setup.
+- Where the run writes: [BURD\_TEMP\_DIR](GLOSSARY.md#bu.burd-temp-dir), [BURD\_OUTPUT\_DIR](GLOSSARY.md#bu.burd-output-dir) and [BURD\_TRANSCRIPT](GLOSSARY.md#bu.burd-transcript).
+- Where the run reads its tools: [BURD\_TOOLS\_DIR](GLOSSARY.md#bu.burd-tools-dir) and [BURD\_BUK\_DIR](GLOSSARY.md#bu.burd-buk-dir).
 
 #### Station Log Paths
 
-<a id="burd_log_last"></a>
-**BURD\_LOG\_LAST**
-
-Absolute path to the "last" Station Log member, overwritten each dispatch.
-
-<a id="burd_log_same"></a>
-**BURD\_LOG\_SAME**
-
-Absolute path to the curated "same" Station Log member for the command+target combination.
-
-<a id="burd_log_hist"></a>
-**BURD\_LOG\_HIST**
-
-Absolute path to the timestamped historical Station Log member.
+A dispatch that keeps a Station Log names its three files in [BURD\_LOG\_LAST](GLOSSARY.md#bu.burd-log-last), [BURD\_LOG\_SAME](GLOSSARY.md#bu.burd-log-same) and [BURD\_LOG\_HIST](GLOSSARY.md#bu.burd-log-hist), told apart under The Three-Member Pattern below.
 
 #### Control Variables
 
-Set these before invoking a tabtarget to modify dispatch behavior.
+Set these variables of [BURE Regime](GLOSSARY.md#bu.bure-regime) before invoking a tabtarget to modify dispatch behavior:
 
-<a id="bu.bure"></a>
-**BURE**
-
-The ambient [Config-Regime](#bu.config-regime) for caller-supplied behavioral overrides to BUK primitives.
-Unlike file-sourced [Config Regimes](#bu.config-regime), BURE variables are set directly in the caller's environment.
-Kindled and validated by its own CLI, `bure_cli.sh`, the one site that kindles it; every other reader takes a value as the caller set it.
-Inlet: Ambient Inlet — the one family whose values legitimately ride the session environment and its inheritance (BUr\_q2m).
-Two sub-natures share the family, separated by doctrine: operator comfort dials (BURE\_COUNTDOWN, [BURE\_VERBOSE](#bure_verbose), [BURE\_COLOR](#bure_color), [BURE\_HYPERLINKS](#bure_hyperlinks)) and the test tweak seam (BURE\_TWEAK\_NAME, BURE\_TWEAK\_VALUE), which the Tweak Mechanism bounds to sparing, one-at-a-time use.
-
-<a id="bure_verbose"></a>
-**BURE\_VERBOSE**
-
-Verbosity level controlling diagnostic output, one of `0`, `1`, `2` or `3`.
-`0` is quiet; `1` shows each module's verbose lines; `2` enables the bash trace in dispatch and shows debug messages; `3` shows debug and trace messages, without the bash trace.
-
-<a id="bure_color"></a>
-**BURE\_COLOR**
-
-Operator override for color output policy, input as auto/0/1 — read during dispatch, never written.
-The resolved 0/1 verdict (also weighing the `NO_COLOR` convention and tty detection) is dispatch's own computation and lives under BURD\_COLOR (BUr\_q2m): a computed value staying under this ambient-family name would pass a spawn boundary as if it were operator input and be read stale downstream.
-
-<a id="bure_hyperlinks"></a>
-**BURE\_HYPERLINKS**
-
-Operator switch for the hyperlink escape, input as 1/0 (default 1) — read during dispatch, never written.
-`0` is the plain-text fallback: every link renders its URL beside its text, without the OSC 8 escape, for a terminal or multiplexer that drops it.
-The resolved verdict is dispatch's own computation and lives under BURD\_HYPERLINKS (BUr\_q2m).
+- [BURE\_VERBOSE](GLOSSARY.md#bu.bure-verbose), for how much a run says.
+- [BURE\_COLOR](GLOSSARY.md#bu.bure-color), for whether it says it in color.
+- [BURE\_HYPERLINKS](GLOSSARY.md#bu.bure-hyperlinks), for whether a link is clickable or spelled out.
 
 Two dispatch modes are not ambient controls: they are static properties of a tabtarget, said by the `buuc_` words on its configuration line, which exports nothing, and never set from the environment, a launching harness stripping any inherited copy so each launched context chooses its own mode.
-
-<a id="burd_no_log"></a>
-**BURD\_NO\_LOG**
-
-The tabtarget's own declaration that its dispatch runs unlogged, said by the configuration word `buuc_nolog` — a static property of the tabtarget file, never inherited (BUr\_q2m).
-
-<a id="burd_interactive"></a>
-**BURD\_INTERACTIVE**
-
-The tabtarget's own declaration of interactive mode, said by the configuration word `buuc_interactive` — output goes to the terminal via uncurated tee rather than the curated Station Log pipeline.
-Same inlet law as [BURD\_NO\_LOG](#burd_no_log): a static property of the tabtarget file, never inherited (BUr\_q2m).
+Dispatch carries the two as [BURD\_NO\_LOG](GLOSSARY.md#bu.burd-no-log) and [BURD\_INTERACTIVE](GLOSSARY.md#bu.burd-interactive).
 
 #### The Three-Member Pattern
 
-A dispatch that keeps a Station Log writes three files under [BURS\_LOG\_DIR](#burs_log_dir), one record read three ways:
+A dispatch that keeps a Station Log writes three files under [BURS\_LOG\_DIR](GLOSSARY.md#bu.burs-log-dir), one record read three ways:
 
 | Member | Variable | Lifecycle | Purpose |
 | --- | --- | --- | --- |
-| **Historical** | [BURD\_LOG\_HIST](#burd_log_hist) | Never overwritten | This dispatch alone, every line stamped; the only race-free member |
-| **Latest** | [BURD\_LOG\_LAST](#burd_log_last) | Overwritten by every dispatch | The most recent dispatch through the directory, whichever tabtarget ran |
-| **Same-name** | [BURD\_LOG\_SAME](#burd_log_same) | Overwritten per tabtarget | The most recent dispatch of this one tabtarget, normalized so two runs over unchanged work differ nowhere |
+| **Historical** | [BURD\_LOG\_HIST](GLOSSARY.md#bu.burd-log-hist) | Never overwritten | This dispatch alone, every line stamped; the only race-free member |
+| **Latest** | [BURD\_LOG\_LAST](GLOSSARY.md#bu.burd-log-last) | Overwritten by every dispatch | The most recent dispatch through the directory, whichever tabtarget ran |
+| **Same-name** | [BURD\_LOG\_SAME](GLOSSARY.md#bu.burd-log-same) | Overwritten per tabtarget | The most recent dispatch of this one tabtarget, normalized so two runs over unchanged work differ nowhere |
 
 The first two are overwritten by the next dispatch that shares their name, so the historical member is the one to read, and the dispatch prints all three paths.
 
@@ -587,7 +423,7 @@ The first two are overwritten by the next dispatch that shares their name, so th
 - Latest: `{BURC_LOG_LAST}.{ext}`, for example `last.txt`.
 - Same-name: `same-{tabtarget}.{ext}`, for example `same-buw-tt-ll-sh.txt`.
 
-The Station Log stands in the directory [BURS\_LOG\_DIR](#burs_log_dir) names in the station configuration.
+The Station Log stands in the directory [BURS\_LOG\_DIR](GLOSSARY.md#bu.burs-log-dir) names in the station configuration.
 
 ### BUC: Command Utilities
 
@@ -600,7 +436,7 @@ Common command-line utilities: output at each verbosity level, documentation of 
 **File**: `Tools/buk/buv0/buv_validation.sh`
 
 The type system for Config Regimes.
-The kindle of a [Config-Regime](#bu.config-regime) opens its scope with `buv_regime_enroll`, may group its variables with `buv_group_enroll`, and enrolls each variable under its type with one `buv_{type}_enroll` call; the module then validates, renders and locks what it enrolled.
+The kindle of a [Config Regime](GLOSSARY.md#bu.config-regime) opens its scope with `buv_regime_enroll`, may group its variables with `buv_group_enroll`, and enrolls each variable under its type with one `buv_{type}_enroll` call; the module then validates, renders and locks what it enrolled.
 
 ```bash
 buv_regime_enroll MYR
@@ -616,7 +452,7 @@ buv_lock MYR
 
 ### BUW: BUK Workbench
 
-**File**: `Tools/buk/buw0/buw_workbench.sh`
+**File**: `Tools/buk/buw0/buw0_workbench.sh`
 
 The self-management workbench for BUK itself.
 
@@ -627,7 +463,7 @@ The self-management workbench for BUK itself.
 - `buw-tt-cbo <workbench> <name>...`: create batch tabtargets whose command writes its own record.
 - `buw-tt-cil <workbench> <name>...`: create interactive tabtargets keeping a Station Log.
 - `buw-tt-cin <workbench> <name>...`: create interactive tabtargets keeping no Station Log.
-- `buw-tt-rc`: the roll call, naming each standing door whose colophon no installed kit enrolls (in red) and each enrolled colophon with no door standing. It judges a door only where the door execs a trampoline and the workbench its configuration names stands in a kit [BURC\_MANAGED\_KITS](#burc_managed_kits) declares; a kit whose workbench keeps no zipper enrolls nothing, so a door over it is named.
+- `buw-tt-rc`: the roll call, naming each standing door whose colophon no installed kit enrolls (in red) and each enrolled colophon with no door standing. It judges a door only where the door execs a trampoline and the workbench its configuration names stands in a kit [BURC\_MANAGED\_KITS](GLOSSARY.md#bu.burc-managed-kits) declares; a kit whose workbench keeps no zipper enrolls nothing, so a door over it is named.
 
 **Config Regime Management**:
 
@@ -644,7 +480,7 @@ The self-management workbench for BUK itself.
 
 To create a new workbench:
 
-1. **Study the delivered workbench** as a template: `Tools/buk/buw0/buw_workbench.sh`, the workbench, kindling and routing; `Tools/buk/buw0/buwz_zipper.sh`, its zipper, enrolling each colophon to a CLI module; and `Tools/buk/bur0/burs_cli.sh`, a CLI module the zipper enrolls.
+1. **Study the delivered workbench** as a template: `Tools/buk/buw0/buw0_workbench.sh`, the workbench, kindling and routing; `Tools/buk/buw0/buwz_zipper.sh`, its zipper, enrolling each colophon to a CLI module; and `Tools/buk/bur0/burs_cli.sh`, a CLI module the zipper enrolls.
 2. **Create the workbench, its zipper and its CLI modules** in `Tools/{prefix}/`, following the Module Contract below.
 3. **Create tabtargets** with `buw-tt-cbl`, or the variant that fits, naming the workbench by its path beneath the tools directory: `tt/buw-tt-cbl.CreateTabTargetBatchLogging.sh myw/myw_workbench.sh myw-cmd.CommandName`.
 
@@ -677,7 +513,7 @@ A module other files `source` carries state only once it is kindled, so sourcing
 | It defines `z{prefix}_sentinel`, which dies unless `Z<PREFIX>_KINDLED` is `1` | `Tools/buk/bur0/burs_regime.sh` (`zburs_sentinel`) |
 | Every function that reads kindled state calls the sentinel first | `Tools/buk/buz0/buz_zipper.sh` (`buz_enroll` calls `zbuz_sentinel`) |
 | A kindle that needs another module kindled calls that module's sentinel first | `Tools/buk/buw0/buwz_zipper.sh` (`zbuwz_kindle` calls `zbuz_sentinel`) |
-| Kindling is the caller's explicit act, in dependency order | `Tools/buk/buw0/buw_workbench.sh` |
+| Kindling is the caller's explicit act, in dependency order | `Tools/buk/buw0/buw0_workbench.sh` |
 
 The inclusion guard:
 
@@ -704,20 +540,21 @@ It is executed, never sourced, and it must be committed executable.
 | Rule | Shown in |
 | --- | --- |
 | It is a sourced module named `{prefix}z_zipper.sh`, with the guard, kindle and sentinel above | `Tools/buk/buw0/buwz_zipper.sh` |
-| Its kindle calls `zbuz_sentinel`, then one `buz_enroll` per colophon: constant name, colophon, CLI module filename, command function, channel, description | `Tools/buk/buw0/buwz_zipper.sh` |
-| The channel says how the command receives its folio: `""` for none, `"imprint"` for the tabtarget filename's third token, `"param1"` for the first argument, and a passthrough channel for no folio and every argument as typed, which a door forwarding its arguments to a program of its own takes; the command reads its folio from `BUZ_FOLIO` | `Tools/buk/buw0/buwz_zipper.sh`; decoded in `buz_exec_lookup`, `Tools/buk/buz0/buz_zipper.sh` |
+| It sources, beneath its guard, the file declaring a constant for each colophon it enrolls | `Tools/buk/buw0/buwz_zipper.sh` |
+| Its kindle calls `zbuz_sentinel`, then one `buz_enroll` per colophon: the colophon by its constant, CLI module filename, command function, channel, description | `Tools/buk/buw0/buwz_zipper.sh` |
+| The channel says how the command receives its folio: `buz_none` for none, `buz_imprint` for the tabtarget filename's third token, `buz_param1` for the first argument, and `buz_passthrough` for no folio and every argument as typed, which a door forwarding its arguments to a program of its own takes; the command reads its folio from `BUZ_FOLIO` | `Tools/buk/buw0/buwz_zipper.sh`; decoded in `buz_exec_lookup`, `Tools/buk/buz0/buz_zipper.sh` |
 
-`buz_tome_seat` is needed only by a project that projects its colophons as constants into generated code; a zipper that only dispatches may omit it.
+`buz_tome_seat` is needed only by a project that prints its doors from the registry, through `buz_emit_roll` or `buz_emit_context`; a zipper that only dispatches may omit it.
 
 ### A workbench
 
 | Rule | Shown in |
 | --- | --- |
-| It sources `buc_command.sh`, `buym_yelp.sh`, `buv_validation.sh`, `burd_regime.sh` and `buz_zipper.sh` from BUK, then its own zipper | `Tools/buk/buw0/buw_workbench.sh` |
-| It kindles `zbuv_kindle`, `zburd_kindle`, `zbuz_kindle`, then its own zipper's kindle | `Tools/buk/buw0/buw_workbench.sh` |
-| It routes by calling `zburd_sentinel`, then `buz_exec_lookup "${z_command}" "<directory holding its CLI modules>" "$@"` | `Tools/buk/buw0/buw_workbench.sh` (`buw_route`) |
+| It sources `buc_command.sh`, `buym_yelp.sh`, `buv_validation.sh`, `burd_regime.sh` and `buz_zipper.sh` from BUK, then its own zipper | `Tools/buk/buw0/buw0_workbench.sh` |
+| It kindles `zbuv_kindle`, `zburd_kindle`, `zbuz_kindle`, then its own zipper's kindle | `Tools/buk/buw0/buw0_workbench.sh` |
+| It routes by calling `zburd_sentinel`, then `buz_exec_lookup "${z_command}" "<directory holding its CLI modules>" "$@"` | `Tools/buk/buw0/buw0_workbench.sh` (`buw0_route`) |
 
-A consumer workbench, whole, in the shape `Tools/buk/buw0/buw_workbench.sh` takes:
+A consumer workbench, whole, in the shape `Tools/buk/buw0/buw0_workbench.sh` takes:
 
 ```bash
 #!/bin/bash
@@ -757,83 +594,24 @@ BURC and BURS are BUK's own Config Regimes, serving both as the configuration BU
 
 ### BURC
 
-<a id="bu.burc"></a>
-**BURC**
-
-The [Config-Regime](#bu.config-regime) for project-level BUK settings.
-BURC assignment files stand as `burc.env` under BURD\_MOORINGS\_DIR, and define repository structure and tabtarget infrastructure.
-Inlet: Assignment Inlet.
+[BURC Regime](GLOSSARY.md#bu.burc-regime) is what a project says of itself to BUK, one file committed with the repository.
 
 **Assignment File**: `mymm_moorings/burc.env`
 
 **Variables**:
 
-<a id="burc_station_file"></a>
-**BURC\_STATION\_FILE**
+- The repository's layout: [BURC\_PROJECT\_ROOT](GLOSSARY.md#bu.burc-project-root), [BURC\_TOOLS\_DIR](GLOSSARY.md#bu.burc-tools-dir) and [BURC\_TABTARGET\_DIR](GLOSSARY.md#bu.burc-tabtarget-dir).
+- The separator the filename of a Tabtarget is split on: [BURC\_TABTARGET\_DELIMITER](GLOSSARY.md#bu.burc-tabtarget-delimiter).
+- The way to the station's own settings: [BURC\_STATION\_FILE](GLOSSARY.md#bu.burc-station-file).
+- The repository's [endonym](GLOSSARY.md#bu.endonym): `BURC_ENDONYM`.
+- The kits installed here, a [catena](GLOSSARY.md#bu.catena): [BURC\_MANAGED\_KITS](GLOSSARY.md#bu.burc-managed-kits).
+- Where dispatches work, and where each worktree's [loosebox](GLOSSARY.md#bu.loosebox) stands: [BURC\_TEMP\_ROOT\_DIR](GLOSSARY.md#bu.burc-temp-root-dir), [BURC\_OUTPUT\_ROOT\_DIR](GLOSSARY.md#bu.burc-output-root-dir) and [BURC\_LOOSEBOX\_ROOT\_DIR](GLOSSARY.md#bu.burc-loosebox-root-dir).
+- How the files of the Station Log are named: [BURC\_LOG\_LAST](GLOSSARY.md#bu.burc-log-last) and [BURC\_LOG\_EXT](GLOSSARY.md#bu.burc-log-ext).
 
-Path to the developer's personal [BURS](#bu.burs) assignment file.
-
-<a id="burc_tabtarget_dir"></a>
-**BURC\_TABTARGET\_DIR**
-
-Project dir containing the tabtarget scripts.
-
-<a id="burc_tabtarget_delimiter"></a>
-**BURC\_TABTARGET\_DELIMITER**
-
-Single-character token separator in Tabtarget Vesture Inscriptions.
-
-<a id="burc_tools_dir"></a>
-**BURC\_TOOLS\_DIR**
-
-Project dir containing BUK utilities and project tool scripts.
-
-<a id="burc_project_root"></a>
-**BURC\_PROJECT\_ROOT**
-
-Repo root, expressed relative to the assignment file's location.
-
-<a id="bu.endonym"></a>
-**Endonym**
-
-A repository's own identity, as the repository itself declares it: the name it gives itself, which no reader derives from a directory, a remote or a path, standing distinct from every other repository's across the estate.
-A repository states its own through BURC\_ENDONYM.
-
-`BURC_ENDONYM` states the repository's [endonym](#bu.endonym) in its own assignment file, derived from nothing: the head `buon_`, then a lowercase letter, then lowercase letters and digits.
+`BURC_ENDONYM` states the repository's [endonym](GLOSSARY.md#bu.endonym) in its own assignment file, derived from nothing: the head `buon_`, then a lowercase letter, then lowercase letters and digits.
 It is required, with no default, and a value not wearing the head is refused.
 
-<a id="burc_managed_kits"></a>
-**BURC\_MANAGED\_KITS**
-
-The kits this repository receives by parcel, carried as a [catena](#bu.catena).
-Each element is a kit identifier — the kit's own directory name beneath [BURC\_TOOLS\_DIR](#burc_tools_dir).
-
-The install door still reads this value comma-separated, so author it with commas until the door reads the whitespace shape.
-
-<a id="burc_temp_root_dir"></a>
-**BURC\_TEMP\_ROOT\_DIR**
-
-Parent directory for per-dispatch scratch subdirs (temp-\<stamp\>).
-
-<a id="burc_output_root_dir"></a>
-**BURC\_OUTPUT\_ROOT\_DIR**
-
-Parent directory containing `current/`.
-
-<a id="burc_loosebox_root_dir"></a>
-**BURC\_LOOSEBOX\_ROOT\_DIR**
-
-Parent directory holding one [loosebox](#bu.loosebox) per worktree.
-
-<a id="burc_log_last"></a>
-**BURC\_LOG\_LAST**
-
-Filename stem of the Station Log member holding the most recent dispatch's stream.
-
-<a id="burc_log_ext"></a>
-**BURC\_LOG\_EXT**
-
-File extension of every Station Log member, without leading dot.
+The install door still reads [BURC\_MANAGED\_KITS](GLOSSARY.md#bu.burc-managed-kits) comma-separated, so author it with commas until the door reads the whitespace shape.
 
 **Example**:
 
@@ -856,53 +634,18 @@ BURC lets projects organize their directories differently while using the same B
 
 ### BURS
 
-<a id="bu.burs"></a>
-**BURS**
+[BURS Regime](GLOSSARY.md#bu.burs-regime) is what one machine says of itself to BUK, one file beside the clones that share it.
 
-The [Config-Regime](#bu.config-regime) for developer-level BUK settings.
-BURS assignment files are personal to each developer and not committed to version control.
-Every path value it carries is relative to the project root, and enforce refuses an absolute one, naming the variable and the relative form; no override admits it.
-The values judged are the assignment file's own: a dispatch's override is folded over a value for the composed child alone, and is never judged as the station's.
-Inlet: Assignment Inlet.
-
-**Assignment File**: `../station-files/burs.env`, at the path [BURC\_STATION\_FILE](#burc_station_file) names.
+**Assignment File**: `../station-files/burs.env`, at the path [BURC\_STATION\_FILE](GLOSSARY.md#bu.burc-station-file) names.
 
 **Variables**:
 
-<a id="burs_user"></a>
-**BURS\_USER**
-
-Local developer username.
+- Who works here: [BURS\_USER](GLOSSARY.md#bu.burs-user).
+- The station's own tag: `BURS_TINCTURE`.
+- Where the Station Log stands: [BURS\_LOG\_DIR](GLOSSARY.md#bu.burs-log-dir).
+- Stores a kit may ask for: [BURS\_TACKROOM](GLOSSARY.md#bu.burs-tackroom) and [BURS\_HAYLOFT](GLOSSARY.md#bu.burs-hayloft).
 
 `BURS_TINCTURE` is a per-station tag of one to three lowercase alphanumeric characters, a letter leading and no hyphen, stable for the station's life and unique across the stations sharing a record.
-
-<a id="burs_log_dir"></a>
-**BURS\_LOG\_DIR**
-
-`station-log-buk`
-
-Directory where the Station Log stands, relative to the project root.
-The station template writes it as a folder beside the project root, so the clones standing side by side share one Station Log.
-
-<a id="burs_tackroom"></a>
-**BURS\_TACKROOM**
-
-`tackroom-buk`
-
-Root of the tool store the clones beside a project draw from — the one place kits keep large immutable tooling rather than each clone holding its own copy.
-Relative to the project root, as [BURS\_LOG\_DIR](#burs_log_dir) is, so a station holds one store beside each group of clones and may hold several.
-An absolute [BURS\_TACKROOM](#burs_tackroom) is refused by [BURS](#bu.burs), naming the variable and the relative form, and no door makes a store at a path it then refuses.
-[BURS](#bu.burs) leaves the field optional, and the station template carries no line for it: a station file omitting it is admitted, and a kit whose store is missing fails loud in its own voice and names this variable, never falling back to a per-clone copy or to the station user's personal tool homes.
-
-<a id="burs_hayloft"></a>
-**BURS\_HAYLOFT**
-
-`station-hayloft-buk`
-
-Folder where a station keeps the archives of its aged Station Log members and run folders.
-Relative to the project root, as [BURS\_LOG\_DIR](#burs_log_dir) is.
-An absolute [BURS\_HAYLOFT](#burs_hayloft) is refused by [BURS](#bu.burs), naming the variable and the relative form.
-[BURS](#bu.burs) takes no opinion on how a station keeps its archives beyond where they stand: the field is optional, the station template carries no line for it, and a kit that needs the folder refuses in its own voice, naming the line to add.
 
 **Example**:
 
@@ -919,7 +662,7 @@ Each developer keeps their own station file, so where the Station Log stands and
 
 ### Portability
 
-BUK serves any project unchanged: install it from a parcel, configure it through the assignment files of its [Config Regimes](#bu.config-regime), and it works.
+BUK serves any project unchanged: install it from a parcel, configure it through the assignment files of its [Config Regimes](GLOSSARY.md#bu.config-regime), and it works.
 No modification to BUK code is needed.
 
 ### Immutability
@@ -939,7 +682,7 @@ Type `tt/buw-<TAB>` to see all BUK commands.
 
 ### Fail Fast
 
-Every Tabtarget reaches the shared script `bul_turnpike.sh` through the trampoline, and the shared script validates [Config Regimes](#bu.config-regime) before execution.
+Every Tabtarget reaches the shared script `bul_turnpike.sh` through the trampoline, and the shared script validates [Config Regimes](GLOSSARY.md#bu.config-regime) before execution.
 This catches configuration errors immediately, with helpful error messages.
 
 ### Exit Status Propagation
@@ -1017,7 +760,7 @@ When extending BUK:
 
 1. **Follow the Module Contract** above.
 2. **Maintain portability**: no project-specific logic in `Tools/buk/`.
-3. **Use Config Regimes**: configuration belongs in the assignment files of [Config Regimes](#bu.config-regime), not code.
+3. **Use Config Regimes**: configuration belongs in the assignment files of [Config Regimes](GLOSSARY.md#bu.config-regime), not code.
 4. **Document the config regime**: enroll every variable's type, constraints and purpose in its config regime module (`{regime}_regime.sh`).
 5. **Add validation**: use the BUV type system for every config variable.
 
@@ -1033,22 +776,4 @@ Brad Hyslop \<bhyslop@scaleinvariant.org\>
 
 ## Glossary
 
-<a id="bu.config-regime"></a>
-**Config-Regime**
-
-A structured configuration family: an assignment of values, and a config regime module enrolling each variable's type, constraints and purpose, which validates and renders them.
-
-<a id="bu.assignment"></a>
-**Assignment**
-
-A shell-sourceable file of `VAR=value` lines carrying one config regime's values.
-
-<a id="bu.catena"></a>
-**Catena**
-
-A config regime variable whose one value carries several elements, delimited by runs of whitespace.
-
-<a id="bu.loosebox"></a>
-**Loosebox**
-
-The place a worktree's derived and rebuildable build products stand, outside every source tree, one per worktree.
+Every word and variable this file links is defined in the kit's glossary, `Tools/buk/GLOSSARY.md`, beside this file.

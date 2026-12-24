@@ -27,8 +27,10 @@ source "${BURD_BUK_DIR}/buy0/buym_yelp.sh" || buc_die_now "Failed to source buym
 ######################################################################
 # Command Functions
 
+# Sleeps for twenty seconds and succeeds, so that a test can hold one run open
+# while it drives another beside it.
 bux_delay() {
-  buc_doc_brief "Sleep 20 seconds (timing fixture for concurrent dispatch testing)"
+  buc_doc_brief "Sleeps for twenty seconds and succeeds, so that a test can hold one run open while it drives another beside it."
   buc_doc_shown || return 0
 
   buc_step "Delay: sleeping 20 seconds"
@@ -36,8 +38,10 @@ bux_delay() {
   buc_step "Delay: complete"
 }
 
+# Refuses on purpose beneath a chain of failing calls, so that a test can prove
+# the refusal's own exit code reaches the caller.
 bux_cornice_chain() {
-  buc_doc_brief "Raise a band rejection beneath a die chain (self-test survival fixture)"
+  buc_doc_brief "Refuses on purpose beneath a chain of failing calls, so that a test can prove the refusal's own exit code reaches the caller."
   buc_doc_shown || return 0
 
   buc_step "Band chain: raising self-test code ${BUBG_SELFTEST_DENTIL} inside an isolation subshell"

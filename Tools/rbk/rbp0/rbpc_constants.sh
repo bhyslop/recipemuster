@@ -43,8 +43,8 @@ readonly RBPC_freehold_subject="9657166c-8a2d-4f5d-bcd1-ef481ee31f3e"
 # Rust const projection (rbpc set → RBTGEC_FREEHOLD_*)
 
 # rbpc_emit_consts() - Emit the rbpc freehold constants as Rust string consts to
-# stdout via the shared buz_emit_const_str primitive (BUK must be kindled). The third
-# peer emit source, composed after the colophons and rbcc_emit_consts by
+# stdout via the shared buz_emit_const_str primitive (BUK must be kindled). The second
+# peer emit source, composed after rbcc_emit_consts by
 # rbz_emit_consts. Each Rust const is RBTGEC_ + the RBPC stem (RBPC_ prefix
 # stripped) uppercased — the same mechanical transform rbcc_emit_consts applies,
 # so RBPC_freehold_subject lands as RBTGEC_FREEHOLD_SUBJECT with no per-entry map

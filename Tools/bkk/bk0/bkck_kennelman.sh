@@ -238,19 +238,21 @@ zbkck_hurdles_or_die() {
 ######################################################################
 # External
 
-# Run the kennel's own suite through the fence, by hand.
-#
-# The optional filter is the runner's own test-name filter, passed through
-# untouched, so one hurdle or one module can be driven during a falsification
-# cycle. It narrows WHAT RUNS and is meant to.
-#
-# IT IS READ FROM THE FOLIO AND NOT FROM $1. This colophon is enrolled on the
-# param1 channel, which lifts what follows the tabtarget's first token into
-# BUZ_FOLIO and hands the command only what remains - so a positional read finds
-# nothing and a filtered drive silently runs the whole suite, which is the one
-# failure a filter has: it does not refuse, it over-runs. The whistle beside this
-# door reads the same channel the same way.
+# Runs this kit's own Hurdles straight through the toolchain fence, with no
+# kennel door anywhere in the path, so a kennel too broken to launch its own
+# suite can still be shown to be broken. An optional argument narrows the run
+# to the Hurdles whose names it matches.
 bkck_suite() {
+  # The optional filter is the runner's own test-name filter, passed through
+  # untouched, so one hurdle or one module can be driven during a falsification
+  # cycle. It narrows WHAT RUNS and is meant to.
+  #
+  # IT IS READ FROM THE FOLIO AND NOT FROM $1. This colophon is enrolled on the
+  # buz_param1 channel, which lifts what follows the tabtarget's first token into
+  # BUZ_FOLIO and hands the command only what remains - so a positional read finds
+  # nothing and a filtered drive silently runs the whole suite, which is the one
+  # failure a filter has: it does not refuse, it over-runs. The whistle beside this
+  # door reads the same channel the same way.
   local z_filter="${BUZ_FOLIO:-}"
 
   bkcb_ensure

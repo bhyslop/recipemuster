@@ -80,12 +80,16 @@ readonly BUPE_emplace_verb="emplace"
 ######################################################################
 # Command Functions
 
+# Installs an extracted parcel into the repository you run it from, through the
+# program that parcel carries. Its one argument is the directory the parcel was
+# extracted into. It commits nothing: the change it leaves standing is yours to
+# review and commit.
 bupe_emplace() {
-  buc_doc_brief "Emplace an extracted parcel into this station (the lit-station maintenance door)"
+  buc_doc_brief "Installs an extracted parcel into the repository you run it from, through the program that parcel carries. Its one argument is the directory the parcel was extracted into. It commits nothing: the change it leaves standing is yours to review and commit."
   buc_doc_param "parcel-dir" "Extracted parcel directory, carrying ${BUPE_tamga_relpath} and kits/"
   buc_doc_shown || return 0
 
-  # The folio arrives on the param1 channel: the parcel directory, named
+  # The folio arrives on the buz_param1 channel: the parcel directory, named
   # by the operator. There is no fallback and no search — a door with
   # nothing named has nothing to install.
   local -r z_parcel="${BUZ_FOLIO:-}"

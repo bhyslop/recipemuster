@@ -55,62 +55,62 @@ use crate::rbtcei_invocation::{
 use crate::rbtcem_manifest::rbtcem_credential_check_colophon;
 use crate::rbtcgo_onboarding::rbtcgo_elect_bole_anchor;
 use crate::rbtgeb_breviary::{
+    RBTGEB_ACCESS_FEDERATED_PROBE_PEDIMENT,
+    RBTGEB_ACCESS_MANTLE_PROBE_PEDIMENT,
+    RBTGEB_ACCESS_OAUTH_PROBE_PEDIMENT,
     RBTGEB_ADMISSION_DENTIL,
+    RBTGEB_ARK_ABJURE_PEDIMENT,
+    RBTGEB_ARK_PLUMB_FULL_PEDIMENT,
+    RBTGEB_ARK_SUMMON_PEDIMENT,
+    RBTGEB_CITIZEN_BREVET_PEDIMENT,
+    RBTGEB_CITIZEN_UNSEAT_PEDIMENT,
+    RBTGEB_DIRECTOR_FEOFF_PEDIMENT,
+    RBTGEB_DIRECTOR_VOUCH_PEDIMENT,
     RBTGEB_ENGROSS_DENTIL,
     RBTGEB_EXPUNGE_DENTIL,
+    RBTGEB_FOEDUS_CANVASS_PEDIMENT,
+    RBTGEB_FOEDUS_DESCRY_PEDIMENT,
+    RBTGEB_FOEDUS_INSTATE_PEDIMENT,
+    RBTGEB_HALLMARK_TALLY_PEDIMENT,
+    RBTGEB_IMAGE_AUDIT_PEDIMENT,
+    RBTGEB_IMAGE_DELETE_HALLMARK_PEDIMENT,
+    RBTGEB_IMAGE_DELETE_LOCATOR_PEDIMENT,
+    RBTGEB_IMAGE_REKON_PEDIMENT,
+    RBTGEB_LODE_AUGUR_PEDIMENT,
+    RBTGEB_LODE_BANISH_PEDIMENT,
+    RBTGEB_LODE_CONCLAVE_PEDIMENT,
+    RBTGEB_LODE_DIVINE_PEDIMENT,
+    RBTGEB_LODE_ENSCONCE_PEDIMENT,
+    RBTGEB_LODE_IMMURE_PEDIMENT,
+    RBTGEB_LODE_UNDERPIN_PEDIMENT,
+    RBTGEB_MANOR_AFFIANCE_PEDIMENT,
+    RBTGEB_MANOR_JILT_PEDIMENT,
     RBTGEB_PERUSE_DENTIL,
+    RBTGEB_RBFLN_LIST_PEDIMENT,
     RBTGEB_RUNWAY_DENTIL,
     RBTGEB_SEDERUNT_BASE,
+    RBTGEB_SEDERUNT_ESPY_PEDIMENT,
+    RBTGEB_SEDERUNT_NOVATE_PEDIMENT,
+    RBTGEB_TERRIER_REHEARSE_PEDIMENT,
     RBTGEB_UNSEISED_DENTIL,
     RBTGEB_VACANT_DENTIL, //
 };
 use crate::rbtgec_consts::{
-    RBTGEC_ABJURE_HALLMARK,
     RBTGEC_ACCOUNT_PAYOR,
     RBTGEC_ACCOUNT_RETRIEVER,
-    RBTGEC_AFFIANCE_MANOR,
-    RBTGEC_AUDIT_HALLMARKS,
-    RBTGEC_AUGUR_LODE,
-    RBTGEC_BANISH_LODE,
-    RBTGEC_BREVET_POLITY,
-    RBTGEC_CANVASS_FOEDUS,
-    RBTGEC_CHECK_AVOWAL,
-    RBTGEC_CHECK_MANTLE,
-    RBTGEC_CHECK_PAYOR,
-    RBTGEC_CONCLAVE_RELIQUARY,
-    RBTGEC_DESCRY_FOEDUS,
-    RBTGEC_DIVINE_LODES,
-    RBTGEC_ENSCONCE_BOLE,
-    RBTGEC_ESPY_SEDERUNT,
     RBTGEC_FACT_EXT_FOEDUS,
     RBTGEC_FACT_EXT_FOEDUS_HEALTH,
     RBTGEC_FACT_EXT_SEDERUNT,
-    RBTGEC_FEOFF_BOLE,
     RBTGEC_FREEHOLD_SUBJECT,
-    RBTGEC_IMMURE_PODVM,
-    RBTGEC_INSTATE_FOEDUS,
-    RBTGEC_JETTISON_HALLMARK_IMAGE,
-    RBTGEC_JETTISON_IMAGE,
-    RBTGEC_JILT_MANOR,
-    RBTGEC_LIST_IMAGES,
     RBTGEC_MANTLE_DIRECTOR,
     RBTGEC_MANTLE_GOVERNOR,
     RBTGEC_MANTLE_RETRIEVER,
-    RBTGEC_NOVATE_SEDERUNT,
-    RBTGEC_PLUMB_FULL,
     RBTGEC_RBRD_FILE,
     RBTGEC_RBRR_FILE,
     RBTGEC_RBRV_FILE,
-    RBTGEC_REHEARSE_POLITY,
-    RBTGEC_REKON_HALLMARK,
-    RBTGEC_SUMMON_HALLMARK,
-    RBTGEC_TALLY_HALLMARKS,
     RBTGEC_TWEAK_HTTP_FAULT,
     RBTGEC_TWEAK_REDON_CADENCE,
-    RBTGEC_TWEAK_REGIME_POISON,
-    RBTGEC_UNDERPIN_WSL,
-    RBTGEC_UNSEAT_POLITY,
-    RBTGEC_VOUCH_HALLMARKS, //
+    RBTGEC_TWEAK_REGIME_POISON, //
 };
 
 // ── Bare fixtures owned by rbtdrc (no charge/quench) ─────────
@@ -560,7 +560,8 @@ fn rbtcgp_hallmark_lifecycle(dir: &Path) -> rbtcee_Verdict {
 
         // Step 1: baseline audit.
         let _ = std::fs::write(dir.join("01-audit-baseline.txt"), "auditing baseline");
-        let baseline_audit = match rbtcei_invoke_global(ctx, RBTGEC_AUDIT_HALLMARKS, &[], &[]) {
+        let baseline_audit = match rbtcei_invoke_global(ctx, RBTGEB_IMAGE_AUDIT_PEDIMENT, &[], &[])
+        {
             Ok(r) if r.exit_code == 0 => r,
             Ok(r) => {
                 return rbtcee_Verdict::Fail(format!(
@@ -646,24 +647,25 @@ fn rbtcgp_hallmark_lifecycle(dir: &Path) -> rbtcee_Verdict {
                 crate::rbtgeb_breviary::rbtgeb_ark_ordain_base!(), //
             ),
         );
-        let after_ordain_audit = match rbtcei_invoke_global(ctx, RBTGEC_AUDIT_HALLMARKS, &[], &[]) {
-            Ok(r) if r.exit_code == 0 => r,
-            Ok(r) => {
-                return rbtcee_Verdict::Fail(format!(
-                    "post-{} audit failed (exit {})\n{}",
-                    crate::rbtgeb_breviary::RBTGEB_ARK_ORDAIN_BASE,
-                    r.exit_code,
-                    r.stderr, //
-                ));
-            }
-            Err(e) => {
-                return rbtcee_Verdict::Fail(format!(
-                    "post-{} audit invocation: {}",
-                    crate::rbtgeb_breviary::RBTGEB_ARK_ORDAIN_BASE,
-                    e, //
-                ));
-            }
-        };
+        let after_ordain_audit =
+            match rbtcei_invoke_global(ctx, RBTGEB_IMAGE_AUDIT_PEDIMENT, &[], &[]) {
+                Ok(r) if r.exit_code == 0 => r,
+                Ok(r) => {
+                    return rbtcee_Verdict::Fail(format!(
+                        "post-{} audit failed (exit {})\n{}",
+                        crate::rbtgeb_breviary::RBTGEB_ARK_ORDAIN_BASE,
+                        r.exit_code,
+                        r.stderr, //
+                    ));
+                }
+                Err(e) => {
+                    return rbtcee_Verdict::Fail(format!(
+                        "post-{} audit invocation: {}",
+                        crate::rbtgeb_breviary::RBTGEB_ARK_ORDAIN_BASE,
+                        e, //
+                    ));
+                }
+            };
         let _ = std::fs::write(
             dir.join("03-audit-after-ordain-stdout.txt"),
             &after_ordain_audit.stdout,
@@ -700,7 +702,7 @@ fn rbtcgp_hallmark_lifecycle(dir: &Path) -> rbtcee_Verdict {
             ),
         );
         let rekon_after_ordain =
-            match rbtcei_invoke_global(ctx, RBTGEC_REKON_HALLMARK, &[&hallmark], &[]) {
+            match rbtcei_invoke_global(ctx, RBTGEB_IMAGE_REKON_PEDIMENT, &[&hallmark], &[]) {
                 Ok(r) if r.exit_code == 0 => r,
                 Ok(r) => {
                     return rbtcee_Verdict::Fail(format!(
@@ -741,7 +743,7 @@ fn rbtcgp_hallmark_lifecycle(dir: &Path) -> rbtcee_Verdict {
             ctx,
             crate::rbtgeb_breviary::RBTGEB_ARK_ABJURE_BASE,
             &hallmark,
-            RBTGEC_ABJURE_HALLMARK,
+            RBTGEB_ARK_ABJURE_PEDIMENT,
             &[&hallmark],
             &[(RBTCEI_BURE_CONFIRM_KEY, RBTCEI_BURE_CONFIRM_SKIP)],
             dir,
@@ -765,7 +767,7 @@ fn rbtcgp_hallmark_lifecycle(dir: &Path) -> rbtcee_Verdict {
                 crate::rbtgeb_breviary::rbtgeb_ark_abjure_base!(), //
             ),
         );
-        match rbtcei_invoke_global(ctx, RBTGEC_REKON_HALLMARK, &[&hallmark], &[]) {
+        match rbtcei_invoke_global(ctx, RBTGEB_IMAGE_REKON_PEDIMENT, &[&hallmark], &[]) {
             Ok(r) if r.exit_code != 0 => {
                 let _ = std::fs::write(dir.join("06-rekon-after-abjure-stdout.txt"), &r.stdout);
             }
@@ -794,7 +796,8 @@ fn rbtcgp_hallmark_lifecycle(dir: &Path) -> rbtcee_Verdict {
         // sole-caller vessel-resolve (no vouch ark), whose band the outer
         // buc_die_now propagates unchanged through the band membrane. Both are
         // read-only, so they leave the restored-baseline invariant untouched.
-        let summon = match rbtcei_invoke_global(ctx, RBTGEC_SUMMON_HALLMARK, &[&hallmark], &[]) {
+        let summon = match rbtcei_invoke_global(ctx, RBTGEB_ARK_SUMMON_PEDIMENT, &[&hallmark], &[])
+        {
             Ok(r) => r,
             Err(e) => {
                 return rbtcee_Verdict::Fail(format!(
@@ -818,17 +821,18 @@ fn rbtcgp_hallmark_lifecycle(dir: &Path) -> rbtcee_Verdict {
         ) {
             return v;
         }
-        let plumb = match rbtcei_invoke_global(ctx, RBTGEC_PLUMB_FULL, &[&hallmark], &[]) {
-            Ok(r) => r,
-            Err(e) => {
-                return rbtcee_Verdict::Fail(format!(
-                    "post-{} {} invocation: {}",
-                    crate::rbtgeb_breviary::RBTGEB_ARK_ABJURE_BASE,
-                    crate::rbtgeb_breviary::RBTGEB_ARK_PLUMB_BASE,
-                    e, //
-                ));
-            }
-        };
+        let plumb =
+            match rbtcei_invoke_global(ctx, RBTGEB_ARK_PLUMB_FULL_PEDIMENT, &[&hallmark], &[]) {
+                Ok(r) => r,
+                Err(e) => {
+                    return rbtcee_Verdict::Fail(format!(
+                        "post-{} {} invocation: {}",
+                        crate::rbtgeb_breviary::RBTGEB_ARK_ABJURE_BASE,
+                        crate::rbtgeb_breviary::RBTGEB_ARK_PLUMB_BASE,
+                        e, //
+                    ));
+                }
+            };
         if let Some(v) = zrbtcgp_expect_vacant(
             &plumb,
             concat!(
@@ -848,7 +852,7 @@ fn rbtcgp_hallmark_lifecycle(dir: &Path) -> rbtcee_Verdict {
         // actor's mint or abjure between the fixture's own audits must not
         // red this fixture).
         let _ = std::fs::write(dir.join("07-audit-final.txt"), "auditing final");
-        let final_audit = match rbtcei_invoke_global(ctx, RBTGEC_AUDIT_HALLMARKS, &[], &[]) {
+        let final_audit = match rbtcei_invoke_global(ctx, RBTGEB_IMAGE_AUDIT_PEDIMENT, &[], &[]) {
             Ok(r) if r.exit_code == 0 => r,
             Ok(r) => {
                 return rbtcee_Verdict::Fail(format!(
@@ -986,7 +990,7 @@ fn zrbtcgp_divine_contains(
     touchmark: &str,
     verb_label: &str,
 ) -> Result<String, rbtcee_Verdict> {
-    let after = match rbtcei_invoke_global(ctx, RBTGEC_DIVINE_LODES, &[], &[]) {
+    let after = match rbtcei_invoke_global(ctx, RBTGEB_LODE_DIVINE_PEDIMENT, &[], &[]) {
         Ok(r) if r.exit_code == 0 => r,
         Ok(r) => {
             return Err(rbtcee_Verdict::Fail(format!(
@@ -1033,7 +1037,7 @@ fn zrbtcgp_banish_and_verify_gone(
     );
     match rbtcei_invoke_global(
         ctx,
-        RBTGEC_BANISH_LODE,
+        RBTGEB_LODE_BANISH_PEDIMENT,
         &[touchmark],
         &[(RBTCEI_BURE_CONFIRM_KEY, RBTCEI_BURE_CONFIRM_SKIP)],
     ) {
@@ -1054,7 +1058,7 @@ fn zrbtcgp_banish_and_verify_gone(
             )));
         }
     }
-    let final_divine = match rbtcei_invoke_global(ctx, RBTGEC_DIVINE_LODES, &[], &[]) {
+    let final_divine = match rbtcei_invoke_global(ctx, RBTGEB_LODE_DIVINE_PEDIMENT, &[], &[]) {
         Ok(r) if r.exit_code == 0 => r,
         Ok(r) => {
             return Some(rbtcee_Verdict::Fail(format!(
@@ -1109,7 +1113,7 @@ fn zrbtcgp_member_jettison_proof(
         victim_tag, //
     );
 
-    let pre_list = match rbtcei_invoke_global(ctx, RBTGEC_LIST_IMAGES, &[&lode_path], &[]) {
+    let pre_list = match rbtcei_invoke_global(ctx, RBTGEB_RBFLN_LIST_PEDIMENT, &[&lode_path], &[]) {
         Ok(r) if r.exit_code == 0 => r,
         Ok(r) => {
             return Some(rbtcee_Verdict::Fail(format!(
@@ -1139,7 +1143,7 @@ fn zrbtcgp_member_jettison_proof(
     let _ = std::fs::write(dir.join("04c-jettison-member.txt"), &member_ref);
     match rbtcei_invoke_global(
         ctx,
-        RBTGEC_JETTISON_IMAGE,
+        RBTGEB_IMAGE_DELETE_LOCATOR_PEDIMENT,
         &[&member_ref],
         &[(RBTCEI_BURE_CONFIRM_KEY, RBTCEI_BURE_CONFIRM_SKIP)],
     ) {
@@ -1159,7 +1163,8 @@ fn zrbtcgp_member_jettison_proof(
         }
     }
 
-    let post_list = match rbtcei_invoke_global(ctx, RBTGEC_LIST_IMAGES, &[&lode_path], &[]) {
+    let post_list = match rbtcei_invoke_global(ctx, RBTGEB_RBFLN_LIST_PEDIMENT, &[&lode_path], &[])
+    {
         Ok(r) if r.exit_code == 0 => r,
         Ok(r) => {
             return Some(rbtcee_Verdict::Fail(format!(
@@ -1219,24 +1224,25 @@ fn rbtcgp_lode_lifecycle(dir: &Path) -> rbtcee_Verdict {
                 " busybox base", //
             ),
         );
-        let ensconce = match rbtcei_invoke_global(ctx, RBTGEC_ENSCONCE_BOLE, &[vessel_dir], &[]) {
-            Ok(r) if r.exit_code == 0 => r,
-            Ok(r) => {
-                return rbtcee_Verdict::Fail(format!(
-                    "{} failed (exit {})\n{}",
-                    crate::rbtgeb_breviary::RBTGEB_LODE_ENSCONCE_BASE,
-                    r.exit_code,
-                    r.stderr, //
-                ));
-            }
-            Err(e) => {
-                return rbtcee_Verdict::Fail(format!(
-                    "{} invocation: {}",
-                    crate::rbtgeb_breviary::RBTGEB_LODE_ENSCONCE_BASE,
-                    e, //
-                ));
-            }
-        };
+        let ensconce =
+            match rbtcei_invoke_global(ctx, RBTGEB_LODE_ENSCONCE_PEDIMENT, &[vessel_dir], &[]) {
+                Ok(r) if r.exit_code == 0 => r,
+                Ok(r) => {
+                    return rbtcee_Verdict::Fail(format!(
+                        "{} failed (exit {})\n{}",
+                        crate::rbtgeb_breviary::RBTGEB_LODE_ENSCONCE_BASE,
+                        r.exit_code,
+                        r.stderr, //
+                    ));
+                }
+                Err(e) => {
+                    return rbtcee_Verdict::Fail(format!(
+                        "{} invocation: {}",
+                        crate::rbtgeb_breviary::RBTGEB_LODE_ENSCONCE_BASE,
+                        e, //
+                    ));
+                }
+            };
         let _ = std::fs::write(dir.join("01-ensconce-stdout.txt"), &ensconce.stdout);
 
         // The host-side capture handoff is the bare touchmark fact.
@@ -1261,7 +1267,8 @@ fn rbtcgp_lode_lifecycle(dir: &Path) -> rbtcee_Verdict {
         // asserts the envelope's own fields surfaced — the trust grade and a
         // member's verification — proving augur read vouch.json, not merely
         // enumerated tags.
-        let augur = match rbtcei_invoke_global(ctx, RBTGEC_AUGUR_LODE, &[&touchmark], &[]) {
+        let augur = match rbtcei_invoke_global(ctx, RBTGEB_LODE_AUGUR_PEDIMENT, &[&touchmark], &[])
+        {
             Ok(r) if r.exit_code == 0 => r,
             Ok(r) => {
                 return rbtcee_Verdict::Fail(format!(
@@ -1351,17 +1358,18 @@ fn rbtcgp_lode_lifecycle(dir: &Path) -> rbtcee_Verdict {
         // Step 5: the banished Lode is now vacant — augur must reject with the
         // vacant band (its empty-tags "Lode not present" signal), never a bare
         // death.
-        let augur_gone = match rbtcei_invoke_global(ctx, RBTGEC_AUGUR_LODE, &[&touchmark], &[]) {
-            Ok(r) => r,
-            Err(e) => {
-                return rbtcee_Verdict::Fail(format!(
-                    "post-{} {} invocation: {}",
-                    crate::rbtgeb_breviary::RBTGEB_LODE_BANISH_BASE,
-                    crate::rbtgeb_breviary::RBTGEB_LODE_AUGUR_BASE,
-                    e, //
-                ));
-            }
-        };
+        let augur_gone =
+            match rbtcei_invoke_global(ctx, RBTGEB_LODE_AUGUR_PEDIMENT, &[&touchmark], &[]) {
+                Ok(r) => r,
+                Err(e) => {
+                    return rbtcee_Verdict::Fail(format!(
+                        "post-{} {} invocation: {}",
+                        crate::rbtgeb_breviary::RBTGEB_LODE_BANISH_BASE,
+                        crate::rbtgeb_breviary::RBTGEB_LODE_AUGUR_BASE,
+                        e, //
+                    ));
+                }
+            };
         if let Some(v) = zrbtcgp_expect_vacant(
             &augur_gone,
             concat!(
@@ -1422,24 +1430,25 @@ fn rbtcgp_lode_collision(dir: &Path) -> rbtcee_Verdict {
                 " busybox (fresh, natural mint)", //
             ),
         );
-        let fresh = match rbtcei_invoke_global(ctx, RBTGEC_ENSCONCE_BOLE, &[busybox_dir], &[]) {
-            Ok(r) if r.exit_code == 0 => r,
-            Ok(r) => {
-                return rbtcee_Verdict::Fail(format!(
-                    "fresh {} failed (exit {})\n{}",
-                    crate::rbtgeb_breviary::RBTGEB_LODE_ENSCONCE_BASE,
-                    r.exit_code,
-                    r.stderr, //
-                ));
-            }
-            Err(e) => {
-                return rbtcee_Verdict::Fail(format!(
-                    "fresh {} invocation: {}",
-                    crate::rbtgeb_breviary::RBTGEB_LODE_ENSCONCE_BASE,
-                    e, //
-                ));
-            }
-        };
+        let fresh =
+            match rbtcei_invoke_global(ctx, RBTGEB_LODE_ENSCONCE_PEDIMENT, &[busybox_dir], &[]) {
+                Ok(r) if r.exit_code == 0 => r,
+                Ok(r) => {
+                    return rbtcee_Verdict::Fail(format!(
+                        "fresh {} failed (exit {})\n{}",
+                        crate::rbtgeb_breviary::RBTGEB_LODE_ENSCONCE_BASE,
+                        r.exit_code,
+                        r.stderr, //
+                    ));
+                }
+                Err(e) => {
+                    return rbtcee_Verdict::Fail(format!(
+                        "fresh {} invocation: {}",
+                        crate::rbtgeb_breviary::RBTGEB_LODE_ENSCONCE_BASE,
+                        e, //
+                    ));
+                }
+            };
         let _ = std::fs::write(dir.join("01-ensconce-fresh-stdout.txt"), &fresh.stdout);
         let touchmark = match rbtcei_read_burv_fact(&fresh, RBTCGP_FACT_LODE_TOUCHMARK) {
             Ok(v) => v,
@@ -1466,24 +1475,25 @@ fn rbtcgp_lode_collision(dir: &Path) -> rbtcee_Verdict {
                 " busybox pinned to S (identical digest)", //
             ),
         );
-        let idem = match rbtcei_invoke_global(ctx, RBTGEC_ENSCONCE_BOLE, &[busybox_dir], pin) {
-            Ok(r) if r.exit_code == 0 => r,
-            Ok(r) => {
-                return rbtcee_Verdict::Fail(format!(
+        let idem =
+            match rbtcei_invoke_global(ctx, RBTGEB_LODE_ENSCONCE_PEDIMENT, &[busybox_dir], pin) {
+                Ok(r) if r.exit_code == 0 => r,
+                Ok(r) => {
+                    return rbtcee_Verdict::Fail(format!(
                 "idempotent {} (same base, same touchmark) should pass but failed (exit {})\n{}",
                 crate::rbtgeb_breviary::RBTGEB_LODE_ENSCONCE_BASE,
                 r.exit_code,
                 r.stderr, //
             ));
-            }
-            Err(e) => {
-                return rbtcee_Verdict::Fail(format!(
-                    "idempotent {} invocation: {}",
-                    crate::rbtgeb_breviary::RBTGEB_LODE_ENSCONCE_BASE,
-                    e, //
-                ));
-            }
-        };
+                }
+                Err(e) => {
+                    return rbtcee_Verdict::Fail(format!(
+                        "idempotent {} invocation: {}",
+                        crate::rbtgeb_breviary::RBTGEB_LODE_ENSCONCE_BASE,
+                        e, //
+                    ));
+                }
+            };
         let _ = std::fs::write(dir.join("03-ensconce-idempotent-stdout.txt"), &idem.stdout);
 
         // Step 3: ensconce debian pinned to S — different digest under the same
@@ -1495,16 +1505,17 @@ fn rbtcgp_lode_collision(dir: &Path) -> rbtcee_Verdict {
                 " debian pinned to S (different digest -> collision)", //
             ),
         );
-        let collision = match rbtcei_invoke_global(ctx, RBTGEC_ENSCONCE_BOLE, &[deb_dir], pin) {
-            Ok(r) => r,
-            Err(e) => {
-                return rbtcee_Verdict::Fail(format!(
-                    "collision {} invocation: {}",
-                    crate::rbtgeb_breviary::RBTGEB_LODE_ENSCONCE_BASE,
-                    e, //
-                ));
-            }
-        };
+        let collision =
+            match rbtcei_invoke_global(ctx, RBTGEB_LODE_ENSCONCE_PEDIMENT, &[deb_dir], pin) {
+                Ok(r) => r,
+                Err(e) => {
+                    return rbtcee_Verdict::Fail(format!(
+                        "collision {} invocation: {}",
+                        crate::rbtgeb_breviary::RBTGEB_LODE_ENSCONCE_BASE,
+                        e, //
+                    ));
+                }
+            };
         let _ = std::fs::write(
             dir.join("04-ensconce-collision-stdout.txt"),
             &collision.stdout,
@@ -1530,7 +1541,7 @@ fn rbtcgp_lode_collision(dir: &Path) -> rbtcee_Verdict {
         );
         match rbtcei_invoke_global(
             ctx,
-            RBTGEC_BANISH_LODE,
+            RBTGEB_LODE_BANISH_PEDIMENT,
             &[&touchmark],
             &[(RBTCEI_BURE_CONFIRM_KEY, RBTCEI_BURE_CONFIRM_SKIP)],
         ) {
@@ -1553,7 +1564,7 @@ fn rbtcgp_lode_collision(dir: &Path) -> rbtcee_Verdict {
         }
 
         // Step 5: divine enumerate no longer shows S — registry restored.
-        let final_divine = match rbtcei_invoke_global(ctx, RBTGEC_DIVINE_LODES, &[], &[]) {
+        let final_divine = match rbtcei_invoke_global(ctx, RBTGEB_LODE_DIVINE_PEDIMENT, &[], &[]) {
             Ok(r) if r.exit_code == 0 => r,
             Ok(r) => {
                 return rbtcee_Verdict::Fail(format!(
@@ -1644,7 +1655,7 @@ const RBTCGP_LIVERY_VESSEL_RBRV: &str = "RBRV_IMAGE_1_ORIGIN=docker.io/library/d
 /// the pinned touchmark is live. Shared by setup (load-bearing baseline) and
 /// teardown (best-effort cleanup).
 fn zrbtcgp_chaining_livery_reset(ctx: &mut rbtcei_Context) -> Result<(), String> {
-    let divine = rbtcei_invoke_global(ctx, RBTGEC_DIVINE_LODES, &[], &[]).map_err(|e| {
+    let divine = rbtcei_invoke_global(ctx, RBTGEB_LODE_DIVINE_PEDIMENT, &[], &[]).map_err(|e| {
         format!(
             "livery reset {} invocation: {}",
             crate::rbtgeb_breviary::RBTGEB_LODE_DIVINE_BASE,
@@ -1665,7 +1676,7 @@ fn zrbtcgp_chaining_livery_reset(ctx: &mut rbtcei_Context) -> Result<(), String>
     }
     match rbtcei_invoke_global(
         ctx,
-        RBTGEC_BANISH_LODE,
+        RBTGEB_LODE_BANISH_PEDIMENT,
         &[RBTCGP_LIVERY_TOUCHMARK],
         &[(RBTCEI_BURE_CONFIRM_KEY, RBTCEI_BURE_CONFIRM_SKIP)],
     ) {
@@ -1740,24 +1751,25 @@ fn zrbtcgp_chaining_livery_body(ctx: &mut rbtcei_Context, dir: &Path) -> rbtcee_
         (RBTCEI_BURE_TWEAK_NAME_KEY, RBTCGP_ENSCONCE_STAMP_TWEAK_NAME),
         (RBTCEI_BURE_TWEAK_VALUE_KEY, RBTCGP_LIVERY_TOUCHMARK),
     ];
-    let ensconce = match rbtcei_invoke_global(ctx, RBTGEC_ENSCONCE_BOLE, &[busybox_dir], pin) {
-        Ok(r) if r.exit_code == 0 => r,
-        Ok(r) => {
-            return rbtcee_Verdict::Fail(format!(
-                "{} failed (exit {})\n{}",
-                crate::rbtgeb_breviary::RBTGEB_LODE_ENSCONCE_BASE,
-                r.exit_code,
-                r.stderr, //
-            ));
-        }
-        Err(e) => {
-            return rbtcee_Verdict::Fail(format!(
-                "{} invocation: {}",
-                crate::rbtgeb_breviary::RBTGEB_LODE_ENSCONCE_BASE,
-                e, //
-            ));
-        }
-    };
+    let ensconce =
+        match rbtcei_invoke_global(ctx, RBTGEB_LODE_ENSCONCE_PEDIMENT, &[busybox_dir], pin) {
+            Ok(r) if r.exit_code == 0 => r,
+            Ok(r) => {
+                return rbtcee_Verdict::Fail(format!(
+                    "{} failed (exit {})\n{}",
+                    crate::rbtgeb_breviary::RBTGEB_LODE_ENSCONCE_BASE,
+                    r.exit_code,
+                    r.stderr, //
+                ));
+            }
+            Err(e) => {
+                return rbtcee_Verdict::Fail(format!(
+                    "{} invocation: {}",
+                    crate::rbtgeb_breviary::RBTGEB_LODE_ENSCONCE_BASE,
+                    e, //
+                ));
+            }
+        };
     let _ = std::fs::write(dir.join("01-ensconce-stdout.txt"), &ensconce.stdout);
 
     // The producer's handoff is the bare touchmark fact in current/. Read it
@@ -1834,7 +1846,7 @@ fn zrbtcgp_chaining_livery_body(ctx: &mut rbtcei_Context, dir: &Path) -> rbtcee_
     );
     let feoff = match rbtcei_invoke_global(
         ctx,
-        RBTGEC_FEOFF_BOLE,
+        RBTGEB_DIRECTOR_FEOFF_PEDIMENT,
         &[vessel_posix.as_str()],
         &[(RBTCEI_BURE_CONFIRM_KEY, RBTCEI_BURE_CONFIRM_SKIP)],
     ) {
@@ -1909,7 +1921,7 @@ fn rbtcgp_reliquary_lifecycle(dir: &Path) -> rbtcee_Verdict {
                 " build-tool cohort", //
             ),
         );
-        let conclave = match rbtcei_invoke_global(ctx, RBTGEC_CONCLAVE_RELIQUARY, &[], &[]) {
+        let conclave = match rbtcei_invoke_global(ctx, RBTGEB_LODE_CONCLAVE_PEDIMENT, &[], &[]) {
             Ok(r) if r.exit_code == 0 => r,
             Ok(r) => {
                 return rbtcee_Verdict::Fail(format!(
@@ -1948,7 +1960,8 @@ fn rbtcgp_reliquary_lifecycle(dir: &Path) -> rbtcee_Verdict {
         // Step 3: augur inspects the cohort Lode — member tags AND the decoded
         // :rbi_vouch envelope. The trust-grade assertion proves augur decodes the
         // N-member (cardinality-N) envelope, not just the bole singleton's.
-        let augur = match rbtcei_invoke_global(ctx, RBTGEC_AUGUR_LODE, &[&touchmark], &[]) {
+        let augur = match rbtcei_invoke_global(ctx, RBTGEB_LODE_AUGUR_PEDIMENT, &[&touchmark], &[])
+        {
             Ok(r) if r.exit_code == 0 => r,
             Ok(r) => {
                 return rbtcee_Verdict::Fail(format!(
@@ -2047,7 +2060,7 @@ fn zrbtcgp_payor_gate(
             " credential", //
         ),
     );
-    match rbtcei_invoke_global(ctx, RBTGEC_CHECK_PAYOR, &[], &[]) {
+    match rbtcei_invoke_global(ctx, RBTGEB_ACCESS_OAUTH_PROBE_PEDIMENT, &[], &[]) {
         Ok(r) if r.exit_code == 0 => None,
         Ok(r) => Some(match policy {
             zrbtcgp_PayorGatePolicy::Skip => rbtcee_Verdict::Skip(format!(
@@ -2141,7 +2154,7 @@ fn zrbtcgp_foedus_roundtrip(
     // Step 1: affiance a fresh provider under the standing pool; assert the create banners.
     let affiance = match rbtcei_invoke_global(
         ctx,
-        RBTGEC_AFFIANCE_MANOR,
+        RBTGEB_MANOR_AFFIANCE_PEDIMENT,
         &[foedus],
         &[
             (RBTCEI_BURE_TWEAK_NAME_KEY, RBTGEC_TWEAK_REGIME_POISON),
@@ -2207,7 +2220,7 @@ fn zrbtcgp_foedus_roundtrip(
     // library foedus, so its fact stem is the bare provider id. Canvass needs no
     // poison — it reads the pool from the Manor directly. Proves canvass reads a
     // real, live foedus from the org, not a fixture-local stub.
-    let canvass = match rbtcei_invoke_global(ctx, RBTGEC_CANVASS_FOEDUS, &[], &[]) {
+    let canvass = match rbtcei_invoke_global(ctx, RBTGEB_FOEDUS_CANVASS_PEDIMENT, &[], &[]) {
         Ok(r) if r.exit_code == 0 => r,
         Ok(r) => {
             return rbtcee_Verdict::Fail(format!(
@@ -2289,7 +2302,7 @@ fn zrbtcgp_foedus_roundtrip(
     // Step 3: jilt the provider — live dissolution to the DELETED (soft-delete) terminal.
     let jilt = match rbtcei_invoke_global(
         ctx,
-        RBTGEC_JILT_MANOR,
+        RBTGEB_MANOR_JILT_PEDIMENT,
         &[foedus],
         &[
             (RBTCEI_BURE_TWEAK_NAME_KEY, RBTGEC_TWEAK_REGIME_POISON),
@@ -2339,7 +2352,7 @@ fn zrbtcgp_foedus_roundtrip(
     // branch (already-soft-deleted or absent) names the provider and tags "(no-op)".
     let rejilt = match rbtcei_invoke_global(
         ctx,
-        RBTGEC_JILT_MANOR,
+        RBTGEB_MANOR_JILT_PEDIMENT,
         &[foedus],
         &[
             (RBTCEI_BURE_TWEAK_NAME_KEY, RBTGEC_TWEAK_REGIME_POISON),
@@ -2437,7 +2450,7 @@ fn rbtcgp_foedus_lifecycle(dir: &Path) -> rbtcee_Verdict {
             );
             let _ = rbtcei_invoke_global(
                 ctx,
-                RBTGEC_JILT_MANOR,
+                RBTGEB_MANOR_JILT_PEDIMENT,
                 &[foedus.as_str()],
                 &[
                     (RBTCEI_BURE_TWEAK_NAME_KEY, RBTGEC_TWEAK_REGIME_POISON),
@@ -2499,27 +2512,28 @@ fn rbtcgp_foedus_reuse(dir: &Path) -> rbtcee_Verdict {
         // (provider presence under the one manor pool). A clean probe exits 0 and
         // reports its verdict via the foedus-health fact; only an unresolvable
         // name or broken read rejects (descry's own band).
-        let descry = match rbtcei_invoke_global(ctx, RBTGEC_DESCRY_FOEDUS, &[foedus.as_str()], &[])
-        {
-            Ok(r) if r.exit_code == 0 => r,
-            Ok(r) => {
-                return rbtcee_Verdict::Fail(format!(
-                    "{} {} errored (exit {}) — could not determine {} health\n{}",
-                    crate::rbtgeb_breviary::RBTGEB_FOEDUS_DESCRY_BASE,
-                    foedus,
-                    r.exit_code,
-                    crate::rbtgeb_breviary::RBTGEB_FOEDUS_BASE,
-                    r.stderr, //
-                ));
-            }
-            Err(e) => {
-                return rbtcee_Verdict::Fail(format!(
-                    "{} invocation: {}",
-                    crate::rbtgeb_breviary::RBTGEB_FOEDUS_DESCRY_BASE,
-                    e, //
-                ));
-            }
-        };
+        let descry =
+            match rbtcei_invoke_global(ctx, RBTGEB_FOEDUS_DESCRY_PEDIMENT, &[foedus.as_str()], &[])
+            {
+                Ok(r) if r.exit_code == 0 => r,
+                Ok(r) => {
+                    return rbtcee_Verdict::Fail(format!(
+                        "{} {} errored (exit {}) — could not determine {} health\n{}",
+                        crate::rbtgeb_breviary::RBTGEB_FOEDUS_DESCRY_BASE,
+                        foedus,
+                        r.exit_code,
+                        crate::rbtgeb_breviary::RBTGEB_FOEDUS_BASE,
+                        r.stderr, //
+                    ));
+                }
+                Err(e) => {
+                    return rbtcee_Verdict::Fail(format!(
+                        "{} invocation: {}",
+                        crate::rbtgeb_breviary::RBTGEB_FOEDUS_DESCRY_BASE,
+                        e, //
+                    ));
+                }
+            };
         let _ = std::fs::write(
             dir.join("02-descry.txt"),
             format!(
@@ -2568,7 +2582,8 @@ fn rbtcgp_foedus_reuse(dir: &Path) -> rbtcee_Verdict {
                     health, //
                 ),
             );
-            match rbtcei_invoke_global(ctx, RBTGEC_AFFIANCE_MANOR, &[foedus.as_str()], &[]) {
+            match rbtcei_invoke_global(ctx, RBTGEB_MANOR_AFFIANCE_PEDIMENT, &[foedus.as_str()], &[])
+            {
                 Ok(r) if r.exit_code == 0 => {}
                 Ok(r) => {
                     return rbtcee_Verdict::Fail(format!(
@@ -2592,7 +2607,7 @@ fn rbtcgp_foedus_reuse(dir: &Path) -> rbtcee_Verdict {
 
         // Instate — re-point the active-foedus selector at the standing foedus.
         // Idempotent on the already-active one (rewrite to the same value, no diff).
-        match rbtcei_invoke_global(ctx, RBTGEC_INSTATE_FOEDUS, &[foedus.as_str()], &[]) {
+        match rbtcei_invoke_global(ctx, RBTGEB_FOEDUS_INSTATE_PEDIMENT, &[foedus.as_str()], &[]) {
             Ok(r) if r.exit_code == 0 => {}
             Ok(r) => {
                 return rbtcee_Verdict::Fail(format!(
@@ -2623,7 +2638,7 @@ fn rbtcgp_foedus_reuse(dir: &Path) -> rbtcee_Verdict {
         // Credential heal — avow reuses the sederunt the operator novated before
         // the run, or refuses naming novate; the mantle dons then ride the cached
         // federated token.
-        match rbtcei_invoke_global(ctx, RBTGEC_CHECK_AVOWAL, &[], &[]) {
+        match rbtcei_invoke_global(ctx, RBTGEB_ACCESS_FEDERATED_PROBE_PEDIMENT, &[], &[]) {
             Ok(r) if r.exit_code == 0 => {}
             Ok(r) => {
                 return rbtcee_Verdict::Fail(format!(
@@ -2632,7 +2647,7 @@ fn rbtcgp_foedus_reuse(dir: &Path) -> rbtcee_Verdict {
                     crate::rbtgeb_breviary::RBTGEB_AVOW_BASE,
                     r.exit_code,
                     RBTGEB_SEDERUNT_BASE,
-                    RBTGEC_NOVATE_SEDERUNT,
+                    RBTGEB_SEDERUNT_NOVATE_PEDIMENT,
                     r.stderr, //
                 ));
             }
@@ -2659,7 +2674,7 @@ fn rbtcgp_foedus_reuse(dir: &Path) -> rbtcee_Verdict {
             RBTGEC_MANTLE_DIRECTOR,
             RBTGEC_MANTLE_RETRIEVER,
         ] {
-            match rbtcei_invoke_global(ctx, RBTGEC_CHECK_MANTLE, &[mantle], &[]) {
+            match rbtcei_invoke_global(ctx, RBTGEB_ACCESS_MANTLE_PROBE_PEDIMENT, &[mantle], &[]) {
                 Ok(r) if r.exit_code == 0 => {}
                 Ok(r) => {
                     return rbtcee_Verdict::Fail(format!(
@@ -2745,7 +2760,7 @@ fn zrbtcgp_mantle_don_status(
 ) -> Result<i32, rbtcee_Verdict> {
     match crate::rbtcgf_freehold::rbtcgf_invoke_logged(
         ctx,
-        RBTGEC_CHECK_MANTLE,
+        RBTGEB_ACCESS_MANTLE_PROBE_PEDIMENT,
         &[mantle_token],
         &[],
         dir,
@@ -2825,7 +2840,7 @@ const RBTCGP_TERRIER_FAULT_PERUSE: &str = "terrier_peruse_manor_list1=500";
 fn zrbtcgp_terrier_poison_sweep(ctx: &mut rbtcei_Context, dir: &Path, label: &str) {
     let _ = crate::rbtcgf_freehold::rbtcgf_invoke_logged(
         ctx,
-        RBTGEC_UNSEAT_POLITY,
+        RBTGEB_CITIZEN_UNSEAT_PEDIMENT,
         &[RBTCGP_TERRIER_POISON_SUBJECT, RBTGEC_ACCOUNT_RETRIEVER],
         &[],
         dir,
@@ -2997,7 +3012,7 @@ fn rbtcgp_polity_denial(dir: &Path) -> rbtcee_Verdict {
         // Step 2: unseat retriever — withdraw the mantle binding.
         let unseat = match crate::rbtcgf_freehold::rbtcgf_invoke_logged(
             ctx,
-            RBTGEC_UNSEAT_POLITY,
+            RBTGEB_CITIZEN_UNSEAT_PEDIMENT,
             &[RBTGEC_FREEHOLD_SUBJECT, RBTGEC_ACCOUNT_RETRIEVER],
             &[],
             dir,
@@ -3037,7 +3052,7 @@ fn rbtcgp_polity_denial(dir: &Path) -> rbtcee_Verdict {
             // picket run.
             let _ = crate::rbtcgf_freehold::rbtcgf_invoke_logged(
                 ctx,
-                RBTGEC_BREVET_POLITY,
+                RBTGEB_CITIZEN_BREVET_PEDIMENT,
                 &[RBTGEC_FREEHOLD_SUBJECT, RBTGEC_ACCOUNT_RETRIEVER],
                 &[],
                 dir,
@@ -3070,7 +3085,7 @@ fn rbtcgp_polity_denial(dir: &Path) -> rbtcee_Verdict {
                 Err(v) => {
                     let _ = crate::rbtcgf_freehold::rbtcgf_invoke_logged(
                         ctx,
-                        RBTGEC_BREVET_POLITY,
+                        RBTGEB_CITIZEN_BREVET_PEDIMENT,
                         &[RBTGEC_FREEHOLD_SUBJECT, RBTGEC_ACCOUNT_RETRIEVER],
                         &[],
                         dir,
@@ -3086,7 +3101,7 @@ fn rbtcgp_polity_denial(dir: &Path) -> rbtcee_Verdict {
             if status != 0 {
                 let _ = crate::rbtcgf_freehold::rbtcgf_invoke_logged(
                     ctx,
-                    RBTGEC_BREVET_POLITY,
+                    RBTGEB_CITIZEN_BREVET_PEDIMENT,
                     &[RBTGEC_FREEHOLD_SUBJECT, RBTGEC_ACCOUNT_RETRIEVER],
                     &[],
                     dir,
@@ -3113,7 +3128,7 @@ fn rbtcgp_polity_denial(dir: &Path) -> rbtcee_Verdict {
         // Step 4: brevet retriever back — the mirror admission.
         let brevet = match crate::rbtcgf_freehold::rbtcgf_invoke_logged(
             ctx,
-            RBTGEC_BREVET_POLITY,
+            RBTGEB_CITIZEN_BREVET_PEDIMENT,
             &[RBTGEC_FREEHOLD_SUBJECT, RBTGEC_ACCOUNT_RETRIEVER],
             &[],
             dir,
@@ -3170,7 +3185,7 @@ fn rbtcgp_polity_denial(dir: &Path) -> rbtcee_Verdict {
         if let Err(v) = zrbtcgp_terrier_poison_drive(
             ctx,
             dir,
-            RBTGEC_BREVET_POLITY,
+            RBTGEB_CITIZEN_BREVET_PEDIMENT,
             &[RBTCGP_TERRIER_POISON_SUBJECT, RBTGEC_ACCOUNT_RETRIEVER],
             RBTCGP_TERRIER_FAULT_ENGROSS,
             RBTGEB_ENGROSS_DENTIL,
@@ -3193,7 +3208,7 @@ fn rbtcgp_polity_denial(dir: &Path) -> rbtcee_Verdict {
         if let Err(v) = zrbtcgp_terrier_idempotent_rerun_drive(
             ctx,
             dir,
-            RBTGEC_BREVET_POLITY,
+            RBTGEB_CITIZEN_BREVET_PEDIMENT,
             &[RBTCGP_TERRIER_POISON_SUBJECT, RBTGEC_ACCOUNT_RETRIEVER],
             concat!(
                 "07b-",
@@ -3211,7 +3226,7 @@ fn rbtcgp_polity_denial(dir: &Path) -> rbtcee_Verdict {
         if let Err(v) = zrbtcgp_terrier_poison_drive(
             ctx,
             dir,
-            RBTGEC_UNSEAT_POLITY,
+            RBTGEB_CITIZEN_UNSEAT_PEDIMENT,
             &[RBTCGP_TERRIER_POISON_SUBJECT, RBTGEC_ACCOUNT_RETRIEVER],
             RBTCGP_TERRIER_FAULT_EXPUNGE,
             RBTGEB_EXPUNGE_DENTIL,
@@ -3234,7 +3249,7 @@ fn rbtcgp_polity_denial(dir: &Path) -> rbtcee_Verdict {
         if let Err(v) = zrbtcgp_terrier_idempotent_rerun_drive(
             ctx,
             dir,
-            RBTGEC_UNSEAT_POLITY,
+            RBTGEB_CITIZEN_UNSEAT_PEDIMENT,
             &[RBTCGP_TERRIER_POISON_SUBJECT, RBTGEC_ACCOUNT_RETRIEVER],
             concat!(
                 "08b-",
@@ -3252,7 +3267,7 @@ fn rbtcgp_polity_denial(dir: &Path) -> rbtcee_Verdict {
         if let Err(v) = zrbtcgp_terrier_poison_drive(
             ctx,
             dir,
-            RBTGEC_REHEARSE_POLITY,
+            RBTGEB_TERRIER_REHEARSE_PEDIMENT,
             &[],
             RBTCGP_TERRIER_FAULT_PERUSE,
             RBTGEB_PERUSE_DENTIL,
@@ -3327,7 +3342,7 @@ fn zrbtcgp_rehearse_roll(
 ) -> Result<String, rbtcee_Verdict> {
     match crate::rbtcgf_freehold::rbtcgf_invoke_logged(
         ctx,
-        RBTGEC_REHEARSE_POLITY,
+        RBTGEB_TERRIER_REHEARSE_PEDIMENT,
         &[],
         &[],
         dir,
@@ -3460,7 +3475,7 @@ fn rbtcgp_parley(dir: &Path) -> rbtcee_Verdict {
         // in the strongly-consistent terrier, so the vanish below needs no poll).
         let unseat = match crate::rbtcgf_freehold::rbtcgf_invoke_logged(
             ctx,
-            RBTGEC_UNSEAT_POLITY,
+            RBTGEB_CITIZEN_UNSEAT_PEDIMENT,
             &[RBTGEC_FREEHOLD_SUBJECT, RBTGEC_ACCOUNT_RETRIEVER],
             &[],
             dir,
@@ -3507,7 +3522,7 @@ fn rbtcgp_parley(dir: &Path) -> rbtcee_Verdict {
             Err(v) => {
                 let _ = crate::rbtcgf_freehold::rbtcgf_invoke_logged(
                     ctx,
-                    RBTGEC_BREVET_POLITY,
+                    RBTGEB_CITIZEN_BREVET_PEDIMENT,
                     &[RBTGEC_FREEHOLD_SUBJECT, RBTGEC_ACCOUNT_RETRIEVER],
                     &[],
                     dir,
@@ -3523,7 +3538,7 @@ fn rbtcgp_parley(dir: &Path) -> rbtcee_Verdict {
         if zrbtcgp_roll_holds_retriever(&after_unseat, &depot) {
             let _ = crate::rbtcgf_freehold::rbtcgf_invoke_logged(
                 ctx,
-                RBTGEC_BREVET_POLITY,
+                RBTGEB_CITIZEN_BREVET_PEDIMENT,
                 &[RBTGEC_FREEHOLD_SUBJECT, RBTGEC_ACCOUNT_RETRIEVER],
                 &[],
                 dir,
@@ -3549,7 +3564,7 @@ fn rbtcgp_parley(dir: &Path) -> rbtcee_Verdict {
         // Step 4: restore-brevet retriever — a genuinely fresh engross (unseat-first).
         let brevet = match crate::rbtcgf_freehold::rbtcgf_invoke_logged(
             ctx,
-            RBTGEC_BREVET_POLITY,
+            RBTGEB_CITIZEN_BREVET_PEDIMENT,
             &[RBTGEC_FREEHOLD_SUBJECT, RBTGEC_ACCOUNT_RETRIEVER],
             &[],
             dir,
@@ -3712,7 +3727,7 @@ fn rbtcgp_wsl_lifecycle(dir: &Path) -> rbtcee_Verdict {
         );
         let underpin = match rbtcei_invoke_global(
             ctx,
-            RBTGEC_UNDERPIN_WSL,
+            RBTGEB_LODE_UNDERPIN_PEDIMENT,
             &[RBTCGP_WSL_RELEASE, RBTCGP_WSL_POINT],
             &[],
         ) {
@@ -3753,7 +3768,8 @@ fn rbtcgp_wsl_lifecycle(dir: &Path) -> rbtcee_Verdict {
 
         // Step 3: augur inspects the rootfs Lode — member tags AND the decoded
         // :rbi_vouch envelope (the rootfs singleton).
-        let augur = match rbtcei_invoke_global(ctx, RBTGEC_AUGUR_LODE, &[&touchmark], &[]) {
+        let augur = match rbtcei_invoke_global(ctx, RBTGEB_LODE_AUGUR_PEDIMENT, &[&touchmark], &[])
+        {
             Ok(r) if r.exit_code == 0 => r,
             Ok(r) => {
                 return rbtcee_Verdict::Fail(format!(
@@ -3801,7 +3817,7 @@ fn rbtcgp_wsl_unseised(dir: &Path) -> rbtcee_Verdict {
         zrbtcgp_assert_unseised(
             ctx,
             dir,
-            RBTGEC_UNDERPIN_WSL,
+            RBTGEB_LODE_UNDERPIN_PEDIMENT,
             &[RBTCGP_WSL_RELEASE, RBTCGP_WSL_POINT],
             "wsl-unseised",
         )
@@ -3858,7 +3874,7 @@ fn rbtcgp_podvm_lifecycle(dir: &Path) -> rbtcee_Verdict {
         );
         let immure = match rbtcei_invoke_global(
             ctx,
-            RBTGEC_IMMURE_PODVM,
+            RBTGEB_LODE_IMMURE_PEDIMENT,
             &[RBTCGP_PODVM_FAMILY, RBTCGP_PODVM_VERSION],
             &[],
         ) {
@@ -3926,7 +3942,7 @@ fn rbtcgp_podvm_lifecycle(dir: &Path) -> rbtcee_Verdict {
         );
         match rbtcei_invoke_global(
             ctx,
-            RBTGEC_IMMURE_PODVM,
+            RBTGEB_LODE_IMMURE_PEDIMENT,
             &[RBTCGP_PODVM_FAMILY, "--refresh", &touchmark],
             &[],
         ) {
@@ -3949,7 +3965,7 @@ fn rbtcgp_podvm_lifecycle(dir: &Path) -> rbtcee_Verdict {
         }
         // Post-refresh divine: the SAME touchmark, still a 2-member cohort — refresh
         // reused the Lode and preserved both originals (no new Lode, no membership drift).
-        let after_refresh = match rbtcei_invoke_global(ctx, RBTGEC_DIVINE_LODES, &[], &[]) {
+        let after_refresh = match rbtcei_invoke_global(ctx, RBTGEB_LODE_DIVINE_PEDIMENT, &[], &[]) {
             Ok(r) if r.exit_code == 0 => r,
             Ok(r) => {
                 return rbtcee_Verdict::Fail(format!(
@@ -3995,7 +4011,8 @@ fn rbtcgp_podvm_lifecycle(dir: &Path) -> rbtcee_Verdict {
         // recorded-at-acquisition envelope (distinct from the verified grade the bole
         // and reliquary kinds carry); the posture-fragment assertion proves the honest-
         // posture prose block was rendered (struct proof, not digest assertion).
-        let augur = match rbtcei_invoke_global(ctx, RBTGEC_AUGUR_LODE, &[&touchmark], &[]) {
+        let augur = match rbtcei_invoke_global(ctx, RBTGEB_LODE_AUGUR_PEDIMENT, &[&touchmark], &[])
+        {
             Ok(r) if r.exit_code == 0 => r,
             Ok(r) => {
                 return rbtcee_Verdict::Fail(format!(
@@ -4088,7 +4105,7 @@ fn rbtcgp_podvm_unseised(dir: &Path) -> rbtcee_Verdict {
         zrbtcgp_assert_unseised(
             ctx,
             dir,
-            RBTGEC_IMMURE_PODVM,
+            RBTGEB_LODE_IMMURE_PEDIMENT,
             &[RBTCGP_PODVM_FAMILY, RBTCGP_PODVM_VERSION],
             "podvm-unseised",
         )
@@ -4161,7 +4178,7 @@ fn rbtcgp_batch_vouch_lifecycle(dir: &Path) -> rbtcee_Verdict {
         );
         match rbtcei_invoke_global(
             ctx,
-            RBTGEC_JETTISON_HALLMARK_IMAGE,
+            RBTGEB_IMAGE_DELETE_HALLMARK_PEDIMENT,
             &[&jettison_locator],
             &[(RBTCEI_BURE_CONFIRM_KEY, RBTCEI_BURE_CONFIRM_SKIP)],
         ) {
@@ -4189,24 +4206,25 @@ fn rbtcgp_batch_vouch_lifecycle(dir: &Path) -> rbtcee_Verdict {
                 " for pending", //
             ),
         );
-        let tally_pending = match rbtcei_invoke_global(ctx, RBTGEC_TALLY_HALLMARKS, &[], &[]) {
-            Ok(r) if r.exit_code == 0 => r,
-            Ok(r) => {
-                return rbtcee_Verdict::Fail(format!(
-                    "{} (pending) failed (exit {})\n{}",
-                    crate::rbtgeb_breviary::RBTGEB_HALLMARK_TALLY_BASE,
-                    r.exit_code,
-                    r.stderr, //
-                ));
-            }
-            Err(e) => {
-                return rbtcee_Verdict::Fail(format!(
-                    "{} (pending) invocation: {}",
-                    crate::rbtgeb_breviary::RBTGEB_HALLMARK_TALLY_BASE,
-                    e, //
-                ));
-            }
-        };
+        let tally_pending =
+            match rbtcei_invoke_global(ctx, RBTGEB_HALLMARK_TALLY_PEDIMENT, &[], &[]) {
+                Ok(r) if r.exit_code == 0 => r,
+                Ok(r) => {
+                    return rbtcee_Verdict::Fail(format!(
+                        "{} (pending) failed (exit {})\n{}",
+                        crate::rbtgeb_breviary::RBTGEB_HALLMARK_TALLY_BASE,
+                        r.exit_code,
+                        r.stderr, //
+                    ));
+                }
+                Err(e) => {
+                    return rbtcee_Verdict::Fail(format!(
+                        "{} (pending) invocation: {}",
+                        crate::rbtgeb_breviary::RBTGEB_HALLMARK_TALLY_BASE,
+                        e, //
+                    ));
+                }
+            };
         let _ = std::fs::write(
             dir.join("03-tally-pending-stdout.txt"),
             &tally_pending.stdout,
@@ -4242,7 +4260,7 @@ fn rbtcgp_batch_vouch_lifecycle(dir: &Path) -> rbtcee_Verdict {
                 crate::rbtgeb_breviary::rbtgeb_ark_vouch_base!(), //
             ),
         );
-        match rbtcei_invoke_global(ctx, RBTGEC_VOUCH_HALLMARKS, &[], &[]) {
+        match rbtcei_invoke_global(ctx, RBTGEB_DIRECTOR_VOUCH_PEDIMENT, &[], &[]) {
             Ok(r) if r.exit_code == 0 => {}
             Ok(r) => {
                 return rbtcee_Verdict::Fail(format!(
@@ -4268,26 +4286,27 @@ fn rbtcgp_batch_vouch_lifecycle(dir: &Path) -> rbtcee_Verdict {
                 crate::rbtgeb_breviary::rbtgeb_ark_vouch_past!(), //
             ),
         );
-        let tally_vouched = match rbtcei_invoke_global(ctx, RBTGEC_TALLY_HALLMARKS, &[], &[]) {
-            Ok(r) if r.exit_code == 0 => r,
-            Ok(r) => {
-                return rbtcee_Verdict::Fail(format!(
-                    "{} ({}) failed (exit {})\n{}",
-                    crate::rbtgeb_breviary::RBTGEB_HALLMARK_TALLY_BASE,
-                    crate::rbtgeb_breviary::RBTGEB_ARK_VOUCH_PAST,
-                    r.exit_code,
-                    r.stderr, //
-                ));
-            }
-            Err(e) => {
-                return rbtcee_Verdict::Fail(format!(
-                    "{} ({}) invocation: {}",
-                    crate::rbtgeb_breviary::RBTGEB_HALLMARK_TALLY_BASE,
-                    crate::rbtgeb_breviary::RBTGEB_ARK_VOUCH_PAST,
-                    e, //
-                ));
-            }
-        };
+        let tally_vouched =
+            match rbtcei_invoke_global(ctx, RBTGEB_HALLMARK_TALLY_PEDIMENT, &[], &[]) {
+                Ok(r) if r.exit_code == 0 => r,
+                Ok(r) => {
+                    return rbtcee_Verdict::Fail(format!(
+                        "{} ({}) failed (exit {})\n{}",
+                        crate::rbtgeb_breviary::RBTGEB_HALLMARK_TALLY_BASE,
+                        crate::rbtgeb_breviary::RBTGEB_ARK_VOUCH_PAST,
+                        r.exit_code,
+                        r.stderr, //
+                    ));
+                }
+                Err(e) => {
+                    return rbtcee_Verdict::Fail(format!(
+                        "{} ({}) invocation: {}",
+                        crate::rbtgeb_breviary::RBTGEB_HALLMARK_TALLY_BASE,
+                        crate::rbtgeb_breviary::RBTGEB_ARK_VOUCH_PAST,
+                        e, //
+                    ));
+                }
+            };
         let _ = std::fs::write(
             dir.join("05-tally-vouched-stdout.txt"),
             &tally_vouched.stdout,
@@ -4320,7 +4339,7 @@ fn rbtcgp_batch_vouch_lifecycle(dir: &Path) -> rbtcee_Verdict {
             ctx,
             crate::rbtgeb_breviary::RBTGEB_ARK_ABJURE_BASE,
             &hallmark,
-            RBTGEC_ABJURE_HALLMARK,
+            RBTGEB_ARK_ABJURE_PEDIMENT,
             &[&hallmark],
             &[(RBTCEI_BURE_CONFIRM_KEY, RBTCEI_BURE_CONFIRM_SKIP)],
             dir,
@@ -4406,7 +4425,7 @@ fn zrbtcgp_sederunt_ready_arc(ctx: &mut rbtcei_Context, dir: &Path) -> Result<()
     // Fail-fast: the read-only espy replaces the blind device-window poll the
     // operator hit (260704) — a dead sederunt is reported in seconds with the
     // novate instruction, never waited out to the device-code expiry.
-    let espy = match rbtcei_invoke_global(ctx, RBTGEC_ESPY_SEDERUNT, &[], &[]) {
+    let espy = match rbtcei_invoke_global(ctx, RBTGEB_SEDERUNT_ESPY_PEDIMENT, &[], &[]) {
         Ok(r) if r.exit_code == 0 => r,
         Ok(r) => return Err(rbtcee_Verdict::Fail(format!(
             "{} {} exited {} — the probe reports verdicts and should never reject\nstdout:\n{}\nstderr:\n{}",
@@ -4472,14 +4491,14 @@ fn zrbtcgp_sederunt_ready_arc(ctx: &mut rbtcei_Context, dir: &Path) -> Result<()
              device-flow sign-in), then re-run",
             RBTGEB_SEDERUNT_BASE,
             fact.replace('\n', ", "),
-            RBTGEC_NOVATE_SEDERUNT, //
+            RBTGEB_SEDERUNT_NOVATE_PEDIMENT, //
         )));
     }
 
     // Baseline avow — promptless by construction: espy just proved a live
     // sederunt, so this rides the reuse path (a short sederunt band-rejects
     // deterministically at the runway gate; it never opens a device window).
-    match rbtcei_invoke_global(ctx, RBTGEC_CHECK_AVOWAL, &[], &[]) {
+    match rbtcei_invoke_global(ctx, RBTGEB_ACCESS_FEDERATED_PROBE_PEDIMENT, &[], &[]) {
         Ok(r) if r.exit_code == 0 => {}
         Ok(r) => {
             return Err(rbtcee_Verdict::Fail(format!(
@@ -4487,7 +4506,7 @@ fn zrbtcgp_sederunt_ready_arc(ctx: &mut rbtcei_Context, dir: &Path) -> Result<()
              away\nstdout:\n{}\nstderr:\n{}",
                 crate::rbtgeb_breviary::RBTGEB_AVOW_BASE,
                 r.exit_code,
-                RBTGEC_NOVATE_SEDERUNT,
+                RBTGEB_SEDERUNT_NOVATE_PEDIMENT,
                 RBTGEB_SEDERUNT_BASE,
                 r.stdout,
                 r.stderr, //
@@ -4517,7 +4536,7 @@ fn zrbtcgp_runway_gate_arc(ctx: &mut rbtcei_Context, dir: &Path) -> Result<(), r
 
     let short = match rbtcei_invoke_global(
         ctx,
-        RBTGEC_CHECK_AVOWAL,
+        RBTGEB_ACCESS_FEDERATED_PROBE_PEDIMENT,
         &[RBTCGP_RUNWAY_IMPOSSIBLE_SEC],
         &[],
     ) {
@@ -4542,13 +4561,13 @@ fn zrbtcgp_runway_gate_arc(ctx: &mut rbtcei_Context, dir: &Path) -> Result<(), r
             short.stderr, //
         )));
     }
-    if !short.stdout.contains(RBTGEC_NOVATE_SEDERUNT)
-        && !short.stderr.contains(RBTGEC_NOVATE_SEDERUNT)
+    if !short.stdout.contains(RBTGEB_SEDERUNT_NOVATE_PEDIMENT)
+        && !short.stderr.contains(RBTGEB_SEDERUNT_NOVATE_PEDIMENT)
     {
         return Err(rbtcee_Verdict::Fail(format!(
             "runway rejection carried no {} advisory — expected '{}' on either stream\nstdout:\n{}\nstderr:\n{}",
             crate::rbtgeb_breviary::RBTGEB_SEDERUNT_NOVATE_BASE,
-            RBTGEC_NOVATE_SEDERUNT,
+            RBTGEB_SEDERUNT_NOVATE_PEDIMENT,
             short.stdout,
             short.stderr, //
         )));
@@ -4594,7 +4613,7 @@ fn rbtcgp_credential_readiness(dir: &Path) -> rbtcee_Verdict {
             return v;
         }
         for mantle in [RBTGEC_MANTLE_DIRECTOR, RBTGEC_MANTLE_RETRIEVER] {
-            match rbtcei_invoke_global(ctx, RBTGEC_CHECK_MANTLE, &[mantle], &[]) {
+            match rbtcei_invoke_global(ctx, RBTGEB_ACCESS_MANTLE_PROBE_PEDIMENT, &[mantle], &[]) {
                 Ok(r) if r.exit_code == 0 => {}
                 Ok(r) => return rbtcee_Verdict::Fail(format!(
                     "{} {} exit {} — {} not donnable for the freehold subject \

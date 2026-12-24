@@ -36,10 +36,10 @@
 //! reader that produced it.
 
 use crate::bkce_election::bkce_Geography;
-use crate::bkcr_resolve::{
-    bkcr_Collar,
-    BKCR_KIND_APP,
-    BKCR_KIND_SUITE, //
+use crate::bkcre_resolve::{
+    bkcre_Collar,
+    BKCRE_KIND_APP,
+    BKCRE_KIND_SUITE, //
 };
 use crate::bkcx_python::bkcx_Collar;
 
@@ -143,22 +143,22 @@ const ZBKCT_PROCLAIMED_PYTHON_SUITE: &[(&str, &str)] = &[
 /// is reached by more than one road and only the transcript can say which
 /// answered.
 pub fn bkct_proclamation(
-    collar: &bkcr_Collar,
+    collar: &bkcre_Collar,
     elected: &str,
     geography: &bkce_Geography,
 ) -> String {
-    let owned = match collar.bkcr_field("BKRR_KIND") {
-        BKCR_KIND_APP => ZBKCT_PROCLAIMED_APP,
-        BKCR_KIND_SUITE => ZBKCT_PROCLAIMED_SUITE,
+    let owned = match collar.bkcre_field("BKRR_KIND") {
+        BKCRE_KIND_APP => ZBKCT_PROCLAIMED_APP,
+        BKCRE_KIND_SUITE => ZBKCT_PROCLAIMED_SUITE,
         _ => &[],
     };
 
-    let measured = collar.measure.bkcr_pathspecs();
+    let measured = collar.measure.bkcrm_pathspecs();
 
     zbkct_rendered(
         |declared| match declared {
             ZBKCT_MEASURE => measured.as_str(),
-            _ => collar.bkcr_field(declared),
+            _ => collar.bkcre_field(declared),
         },
         ZBKCT_PROCLAIMED,
         owned,
@@ -181,8 +181,8 @@ pub fn bkct_proclamation_python(
     geography: &bkce_Geography,
 ) -> String {
     let owned = match collar.bkcx_field("BKRP_KIND") {
-        BKCR_KIND_APP => ZBKCT_PROCLAIMED_PYTHON_APP,
-        BKCR_KIND_SUITE => ZBKCT_PROCLAIMED_PYTHON_SUITE,
+        BKCRE_KIND_APP => ZBKCT_PROCLAIMED_PYTHON_APP,
+        BKCRE_KIND_SUITE => ZBKCT_PROCLAIMED_PYTHON_SUITE,
         _ => &[],
     };
 

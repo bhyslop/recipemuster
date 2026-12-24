@@ -43,7 +43,7 @@ use super::bkce_election::{
     BKCE_SPEND_WRITER, //
 };
 use super::bkch_heel::BKCH_COLLAR_POSITION_VAR;
-use super::bkcr_resolve::bkcr_Collar;
+use super::bkcre_resolve::bkcre_Collar;
 use super::bktd_preflight::bktd_strike_at;
 use super::bktu_lure::bktu_Lure;
 use brp::brprc_catena::brprc_admit;
@@ -350,12 +350,12 @@ BKRR_BYNAME=\"manger\"
 /// the target fails rather than passing on a collar where they happen to agree.
 #[test]
 fn bkte_the_residence_joins_the_byname_rather_than_the_target() {
-    let collar = bkcr_Collar {
+    let collar = bkcre_Collar {
         name: "app-lure".to_string(),
         instance: PathBuf::from("app-lure"),
         regime: brprc_admit(ZBKTE_RENAMED, "composed")
             .expect("the collar stands inside the subset"),
-        measure: crate::bkcr_resolve::bkcr_Measure::Elected(vec!["src".to_string()]),
+        measure: crate::bkcrm_measure::bkcrm_Measure::Elected(vec!["src".to_string()]),
     };
 
     let stood = bkce_residence(Path::new("/seat"), &collar);
@@ -404,7 +404,7 @@ fn zbkte_head(lure: &bktu_Lure) -> String {
 /// An app collar over a lure: a reader whose residence and byname name the
 /// answerer a hurdle plants, and whose elected set is whatever that hurdle is
 /// proving.
-fn zbkte_app_collar(measured: &str) -> bkcr_Collar {
+fn zbkte_app_collar(measured: &str) -> bkcre_Collar {
     let text = String::from(
         "\
 BKRR_COLLAR=\"app-lure\"
@@ -423,11 +423,11 @@ BKRR_BYNAME=\"answerer\"
 ",
     );
 
-    bkcr_Collar {
+    bkcre_Collar {
         name: "app-lure".to_string(),
         instance: PathBuf::from("app-lure"),
         regime: brprc_admit(&text, "composed").expect("the collar stands inside the subset"),
-        measure: crate::bkcr_resolve::bkcr_Measure::Elected(
+        measure: crate::bkcrm_measure::bkcrm_Measure::Elected(
             measured.split_whitespace().map(str::to_string).collect(),
         ),
     }
@@ -955,11 +955,11 @@ BKRR_STRIKE=\"tt/lure-b.Strike.sh\"
 BKRR_RESIDENCE=\"residence\"
 BKRR_BYNAME=\"answerer\"
 ";
-    let collar = bkcr_Collar {
+    let collar = bkcre_Collar {
         name: "app-lure".to_string(),
         instance: PathBuf::from("app-lure"),
         regime: brprc_admit(text, "composed").expect("the collar stands inside the subset"),
-        measure: crate::bkcr_resolve::bkcr_Measure::Elected(vec!["src".to_string()]),
+        measure: crate::bkcrm_measure::bkcrm_Measure::Elected(vec!["src".to_string()]),
     };
     let geography = bkce_Geography::Dispatched(delivered.bktu_root().to_path_buf());
 
@@ -1306,9 +1306,9 @@ fn bkte_a_worktree_whose_main_worktree_is_gone_refuses() {
 
 /// A collar holding no set: the app collar every reader hurdle uses, measured
 /// over a closure's package directories rather than an elected set's files.
-fn zbkte_setless_collar(packages: &str) -> bkcr_Collar {
+fn zbkte_setless_collar(packages: &str) -> bkcre_Collar {
     let mut collar = zbkte_app_collar(packages);
-    collar.measure = crate::bkcr_resolve::bkcr_Measure::Packages(
+    collar.measure = crate::bkcrm_measure::bkcrm_Measure::Packages(
         packages.split_whitespace().map(str::to_string).collect(),
     );
     collar
@@ -1405,7 +1405,7 @@ fn zbkte_standing_set(lure: &bktu_Lure) -> Vec<std::path::PathBuf> {
         "// read by a build the set has not heard of\n",
     );
 
-    let standing = crate::bkcr_resolve::bkcr_set_render(&crate::bkcr_resolve::bkcr_Set {
+    let standing = crate::bkcrm_measure::bkcrm_set_render(&crate::bkcrm_measure::bkcrm_Set {
         files: vec!["src/one.rs".to_string()],
         packages: vec!["src".to_string()],
     });
@@ -1419,8 +1419,8 @@ fn zbkte_standing_set(lure: &bktu_Lure) -> Vec<std::path::PathBuf> {
 }
 
 /// The set a record naming both files derives, before its union.
-fn zbkte_derived() -> crate::bkcr_resolve::bkcr_Set {
-    crate::bkcr_resolve::bkcr_Set {
+fn zbkte_derived() -> crate::bkcrm_measure::bkcrm_Set {
+    crate::bkcrm_measure::bkcrm_Set {
         files: vec!["src/one.rs".to_string(), "src/two.rs".to_string()],
         packages: vec!["src".to_string()],
     }
@@ -1517,7 +1517,7 @@ fn bkte_a_record_the_set_covers_writes_nothing() {
     let lure = bktu_Lure::bktu_compose("scent-current");
     let homes = zbkte_standing_set(&lure);
 
-    let covered = crate::bkcr_resolve::bkcr_Set {
+    let covered = crate::bkcrm_measure::bkcrm_Set {
         files: vec!["src/one.rs".to_string()],
         packages: vec!["src".to_string()],
     };
@@ -1565,9 +1565,9 @@ fn zbkte_manifest_left(lure: &bktu_Lure) {
 /// homes.
 fn zbkte_set_at_homes(
     lure: &bktu_Lure,
-    set: &crate::bkcr_resolve::bkcr_Set,
+    set: &crate::bkcrm_measure::bkcrm_Set,
 ) -> Vec<std::path::PathBuf> {
-    let standing = crate::bkcr_resolve::bkcr_set_render(set);
+    let standing = crate::bkcrm_measure::bkcrm_set_render(set);
     let weaned = lure.bktu_weaned_at("app-lure/bkrs.env");
     let brood = lure.bktu_brood_at("lk", "app-lure/bkrs.env");
     lure.bktu_write(&weaned, &standing);
@@ -1578,8 +1578,8 @@ fn zbkte_set_at_homes(
 }
 
 /// The set a build of the crate at `new` derives, before its union.
-fn zbkte_derived_after_the_move() -> crate::bkcr_resolve::bkcr_Set {
-    crate::bkcr_resolve::bkcr_Set {
+fn zbkte_derived_after_the_move() -> crate::bkcrm_measure::bkcrm_Set {
+    crate::bkcrm_measure::bkcrm_Set {
         files: vec!["new/Cargo.toml".to_string(), "new/src/lib.rs".to_string()],
         packages: vec!["new".to_string()],
     }
@@ -1595,7 +1595,7 @@ fn bkte_a_worktree_settle_drops_a_package_whose_manifest_left_though_its_directo
     zbkte_manifest_left(&lure);
     let homes = zbkte_set_at_homes(
         &lure,
-        &crate::bkcr_resolve::bkcr_Set {
+        &crate::bkcrm_measure::bkcrm_Set {
             files: vec!["old/Cargo.toml".to_string(), "old/src/lib.rs".to_string()],
             packages: vec!["old".to_string()],
         },
@@ -1615,7 +1615,7 @@ fn bkte_a_worktree_settle_drops_a_package_whose_manifest_left_though_its_directo
         scent, //
     );
 
-    let settled = crate::bkcr_resolve::bkcr_set_read(&homes[0])
+    let settled = crate::bkcrm_measure::bkcrm_set_read(&homes[0])
         .expect("the settled set reads")
         .expect("the settled set stands");
     assert_eq!(
@@ -1639,7 +1639,7 @@ fn bkte_a_set_naming_a_package_whose_manifest_left_is_never_current() {
     zbkte_manifest_left(&lure);
     let homes = zbkte_set_at_homes(
         &lure,
-        &crate::bkcr_resolve::bkcr_Set {
+        &crate::bkcrm_measure::bkcrm_Set {
             files: vec!["new/Cargo.toml".to_string(), "new/src/lib.rs".to_string()],
             packages: vec!["new".to_string(), "old".to_string()],
         },
@@ -1691,7 +1691,7 @@ fn bkte_a_package_whose_manifest_is_tracked_stays_in_the_settled_set() {
     lure.bktu_write("used/src/lib.rs", "// the crate's source\n");
     let homes = zbkte_set_at_homes(
         &lure,
-        &crate::bkcr_resolve::bkcr_Set {
+        &crate::bkcrm_measure::bkcrm_Set {
             files: vec!["used/Cargo.toml".to_string()],
             packages: vec![".".to_string(), "kept".to_string(), "used".to_string()],
         },
@@ -1701,7 +1701,7 @@ fn bkte_a_package_whose_manifest_is_tracked_stays_in_the_settled_set() {
         lure.bktu_root(),
         &bkce_Geography::Dispatched(lure.bktu_temp().to_path_buf()),
         &homes,
-        &crate::bkcr_resolve::bkcr_Set {
+        &crate::bkcrm_measure::bkcrm_Set {
             files: vec!["used/Cargo.toml".to_string(), "used/src/lib.rs".to_string()],
             packages: vec!["used".to_string()],
         },
@@ -1714,7 +1714,7 @@ fn bkte_a_package_whose_manifest_is_tracked_stays_in_the_settled_set() {
         scent, //
     );
 
-    let settled = crate::bkcr_resolve::bkcr_set_read(&homes[0])
+    let settled = crate::bkcrm_measure::bkcrm_set_read(&homes[0])
         .expect("the settled set reads")
         .expect("the settled set stands");
     assert_eq!(

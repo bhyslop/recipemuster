@@ -80,21 +80,21 @@ use crate::rbtcei_invocation::{
 use crate::rbtcem_manifest::RBTCEM_FIXTURE_CHAINING_FACT_BAND;
 use crate::rbtcep_platform::rbtcep_native_to_posix;
 use crate::rbtgeb_breviary::{
+    RBTGEB_ARK_PLUMB_FULL_PEDIMENT,
+    RBTGEB_ARK_SUMMON_PEDIMENT,
     RBTGEB_CHAIN_DENTIL,
-    RBTGEB_NAMEPLATE_MITRE_BASE, //
+    RBTGEB_DIRECTOR_ANOINT_PEDIMENT,
+    RBTGEB_DIRECTOR_FEOFF_PEDIMENT,
+    RBTGEB_DIRECTOR_YOKE_PEDIMENT,
+    RBTGEB_IMAGE_REKON_PEDIMENT,
+    RBTGEB_LODE_AUGUR_PEDIMENT,
+    RBTGEB_NAMEPLATE_MITRE_BASE,
+    RBTGEB_NAMEPLATE_MITRE_PEDIMENT,
+    RBTGEB_RBTE_NIHIL_PEDIMENT, //
 };
 use crate::rbtgec_consts::{
-    RBTGEC_ANOINT_GRAFT,
-    RBTGEC_AUGUR_LODE,
     RBTGEC_CONTAINER_BOTTLE,
-    RBTGEC_FEOFF_BOLE,
-    RBTGEC_MITRE_HALLMARK,
-    RBTGEC_PLUMB_FULL,
-    RBTGEC_RBRV_FILE,
-    RBTGEC_REKON_HALLMARK,
-    RBTGEC_SUMMON_HALLMARK,
-    RBTGEC_THEURGE_NIHIL,
-    RBTGEC_YOKE_RELIQUARY, //
+    RBTGEC_RBRV_FILE, //
 };
 
 // Lode touchmark literals — mirror rbgc_constants.sh (RBGC_LODE_KIND_*,
@@ -153,7 +153,7 @@ fn rbtcgh_drive_feoff_shared(
             e, //
         )
     })?;
-    let tt = rbtcei_find_tabtarget_global(&root, RBTGEC_FEOFF_BOLE)?;
+    let tt = rbtcei_find_tabtarget_global(&root, RBTGEB_DIRECTOR_FEOFF_PEDIMENT)?;
 
     let vessel_dir = dir.join(vessel_name);
     let rbrv = vessel_dir.join(RBTGEC_RBRV_FILE);
@@ -283,7 +283,7 @@ fn rbtcgh_drive_yoke(dir: &Path, express: &str) -> Result<i32, String> {
             e, //
         )
     })?;
-    let tt = rbtcei_find_tabtarget_global(&root, RBTGEC_YOKE_RELIQUARY)?;
+    let tt = rbtcei_find_tabtarget_global(&root, RBTGEB_DIRECTOR_YOKE_PEDIMENT)?;
 
     let burv = dir.join("burv");
     let burv_temp = dir.join("burvtmp");
@@ -337,7 +337,7 @@ fn rbtcgh_drive_anoint(dir: &Path) -> Result<i32, String> {
             e, //
         )
     })?;
-    let tt = rbtcei_find_tabtarget_global(&root, RBTGEC_ANOINT_GRAFT)?;
+    let tt = rbtcei_find_tabtarget_global(&root, RBTGEB_DIRECTOR_ANOINT_PEDIMENT)?;
 
     let burv = dir.join("burv");
     let burv_temp = dir.join("burvtmp");
@@ -390,7 +390,7 @@ fn rbtcgh_drive_mitre(dir: &Path, nameplate: &str, field: &str) -> Result<i32, S
             e, //
         )
     })?;
-    let tt = rbtcei_find_tabtarget_global(&root, RBTGEC_MITRE_HALLMARK)?;
+    let tt = rbtcei_find_tabtarget_global(&root, RBTGEB_NAMEPLATE_MITRE_PEDIMENT)?;
 
     let burv = dir.join("burv");
     let burv_temp = dir.join("burvtmp");
@@ -825,7 +825,7 @@ fn rbtcgh_mitre_broken_chain(dir: &Path) -> rbtcee_Verdict {
 fn rbtcgh_summon_no_folio(dir: &Path) -> rbtcee_Verdict {
     match rbtcgh_drive_readside(
         dir,
-        RBTGEC_SUMMON_HALLMARK,
+        RBTGEB_ARK_SUMMON_PEDIMENT,
         crate::rbtgeb_breviary::RBTGEB_ARK_SUMMON_BASE,
         None,
     ) {
@@ -844,7 +844,7 @@ fn rbtcgh_summon_no_folio(dir: &Path) -> rbtcee_Verdict {
 fn rbtcgh_plumb_no_folio(dir: &Path) -> rbtcee_Verdict {
     match rbtcgh_drive_readside(
         dir,
-        RBTGEC_PLUMB_FULL,
+        RBTGEB_ARK_PLUMB_FULL_PEDIMENT,
         crate::rbtgeb_breviary::RBTGEB_ARK_PLUMB_BASE,
         None,
     ) {
@@ -863,7 +863,7 @@ fn rbtcgh_plumb_no_folio(dir: &Path) -> rbtcee_Verdict {
 fn rbtcgh_augur_no_folio(dir: &Path) -> rbtcee_Verdict {
     match rbtcgh_drive_readside(
         dir,
-        RBTGEC_AUGUR_LODE,
+        RBTGEB_LODE_AUGUR_PEDIMENT,
         crate::rbtgeb_breviary::RBTGEB_LODE_AUGUR_BASE,
         None,
     ) {
@@ -884,7 +884,7 @@ fn rbtcgh_augur_unknown_prefix(dir: &Path) -> rbtcee_Verdict {
     // kind, so its decode gate rejects the unknown one with the chaining band, before auth.
     match rbtcgh_drive_readside(
         dir,
-        RBTGEC_AUGUR_LODE,
+        RBTGEB_LODE_AUGUR_PEDIMENT,
         concat!(
             crate::rbtgeb_breviary::rbtgeb_lode_augur_base!(),
             "-badkind", //
@@ -906,7 +906,7 @@ fn rbtcgh_augur_unknown_prefix(dir: &Path) -> rbtcee_Verdict {
 fn rbtcgh_rekon_no_folio(dir: &Path) -> rbtcee_Verdict {
     match rbtcgh_drive_readside(
         dir,
-        RBTGEC_REKON_HALLMARK,
+        RBTGEB_IMAGE_REKON_PEDIMENT,
         crate::rbtgeb_breviary::RBTGEB_IMAGE_REKON_BASE,
         None,
     ) {
@@ -940,7 +940,7 @@ fn rbtcgh_drive_nihil(dir: &Path) -> Result<i32, String> {
             e, //
         )
     })?;
-    let tt = rbtcei_find_tabtarget_global(&root, RBTGEC_THEURGE_NIHIL)?;
+    let tt = rbtcei_find_tabtarget_global(&root, RBTGEB_RBTE_NIHIL_PEDIMENT)?;
 
     let burv = dir.join("burv");
     let burv_temp = dir.join("burvtmp");

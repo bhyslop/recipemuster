@@ -731,8 +731,8 @@ rbob_charge() {
   # Currency gate: a pinned kludge image whose source has moved is stale, and
   # stands ahead of the presence preflight below — a stale pin that happens to
   # be present locally would otherwise charge silently.
-  zrbob_kludge_currency_gate "${RBRN_SENTRY_VESSEL}" "${RBRN_SENTRY_HALLMARK}" "${RBZ_CRUCIBLE_KLUDGE_SENTRY}"
-  zrbob_kludge_currency_gate "${RBRN_BOTTLE_VESSEL}" "${RBRN_BOTTLE_HALLMARK}" "${RBZ_CRUCIBLE_KLUDGE_BOTTLE}"
+  zrbob_kludge_currency_gate "${RBRN_SENTRY_VESSEL}" "${RBRN_SENTRY_HALLMARK}" "${RBCG_RBOB_KLUDGE_SENTRY_PEDIMENT}"
+  zrbob_kludge_currency_gate "${RBRN_BOTTLE_VESSEL}" "${RBRN_BOTTLE_HALLMARK}" "${RBCG_RBOB_KLUDGE_BOTTLE_PEDIMENT}"
 
   # Preflight: ensure all hallmark arks exist locally. Vouch presence is the
   # hallmark-level signal — if vouch is missing, the full hallmark is treated

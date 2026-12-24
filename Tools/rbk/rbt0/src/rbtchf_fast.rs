@@ -50,35 +50,33 @@ use crate::rbtcem_manifest::{
 use crate::rbtcep_platform::rbtcep_native_to_posix;
 use crate::rbtgeb_breviary::{
     RBTGEB_ADMISSION_DENTIL,
+    RBTGEB_BURC_CONFIG_RENDER_PEDIMENT,
+    RBTGEB_BURC_CONFIG_VALIDATE_PEDIMENT,
+    RBTGEB_BURS_STATION_RENDER_PEDIMENT,
+    RBTGEB_BURS_STATION_VALIDATE_PEDIMENT,
     RBTGEB_BUSX_ENROLL_DENTIL,
     RBTGEB_CREDLESS_DENTIL,
+    RBTGEB_DEPOT_LIST_PEDIMENT,
+    RBTGEB_DEPOT_UNMAKE_PEDIMENT,
+    RBTGEB_DIRECTOR_YOKE_PEDIMENT,
     RBTGEB_DOCKERFILE_HYGIENE_DENTIL,
+    RBTGEB_IMAGE_DELETE_LOCATOR_PEDIMENT,
+    RBTGEB_LODE_CONCLAVE_PEDIMENT,
+    RBTGEB_RBFH_CHECK_PEDIMENT,
+    RBTGEB_RBFH_CHECK_VESSEL_PEDIMENT,
+    RBTGEB_RBLDV_PRESAGE_PEDIMENT,
+    RBTGEB_RBRN_RENDER_PEDIMENT,
+    RBTGEB_RBRN_VALIDATE_PEDIMENT,
+    RBTGEB_RBRP_RENDER_PEDIMENT,
+    RBTGEB_RBRP_VALIDATE_PEDIMENT,
+    RBTGEB_RBRR_RENDER_PEDIMENT,
+    RBTGEB_RBRR_VALIDATE_PEDIMENT,
+    RBTGEB_RBRV_RENDER_PEDIMENT,
+    RBTGEB_RBRV_VALIDATE_PEDIMENT,
     RBTGEB_RECIPE_DENTIL,
     RBTGEB_RUNWAY_DENTIL, //
 };
-use crate::rbtgec_consts::{
-    BUWGC_RC_RENDER,
-    BUWGC_RC_VALIDATE,
-    BUWGC_RS_RENDER,
-    BUWGC_RS_VALIDATE,
-    RBTGEC_CONCLAVE_RELIQUARY,
-    RBTGEC_HYGIENE_CHECK_DOCKERFILE,
-    RBTGEC_HYGIENE_CHECK_VESSEL,
-    RBTGEC_JETTISON_IMAGE,
-    RBTGEC_LIST_DEPOT,
-    RBTGEC_PRESAGE_IMMURE,
-    RBTGEC_RBRV_FILE,
-    RBTGEC_RENDER_NAMEPLATE,
-    RBTGEC_RENDER_PAYOR,
-    RBTGEC_RENDER_REPO,
-    RBTGEC_RENDER_VESSEL,
-    RBTGEC_UNMAKE_DEPOT,
-    RBTGEC_VALIDATE_NAMEPLATE,
-    RBTGEC_VALIDATE_PAYOR,
-    RBTGEC_VALIDATE_REPO,
-    RBTGEC_VALIDATE_VESSEL,
-    RBTGEC_YOKE_RELIQUARY, //
-};
+use crate::rbtgec_consts::RBTGEC_RBRV_FILE;
 
 // Repo-root-relative kit paths. Test harnesses run with cwd = repo root, so
 // these are repo-root-relative. Hoisted so running-code
@@ -1175,7 +1173,13 @@ fn rbtchf_rv_rbrr_repo(dir: &Path) -> rbtcee_Verdict {
             ));
         }
     };
-    match rbtchf_run_tt(&root, RBTGEC_VALIDATE_REPO, &[], dir, "rbrr-repo-validate") {
+    match rbtchf_run_tt(
+        &root,
+        RBTGEB_RBRR_VALIDATE_PEDIMENT,
+        &[],
+        dir,
+        "rbrr-repo-validate",
+    ) {
         Ok(()) => rbtcee_Verdict::Pass,
         Err(e) => rbtcee_Verdict::Fail(e),
     }
@@ -1249,7 +1253,7 @@ fn rbtchf_rv_rbrv_all_vessels(dir: &Path) -> rbtcee_Verdict {
             let sigil = entry.file_name().to_string_lossy().to_string();
             if let Err(e) = rbtchf_run_tt(
                 &root,
-                RBTGEC_VALIDATE_VESSEL,
+                RBTGEB_RBRV_VALIDATE_PEDIMENT,
                 &[&sigil],
                 dir,
                 &format!(
@@ -1308,7 +1312,7 @@ fn rbtchf_rv_rbrn_all_nameplates(dir: &Path) -> rbtcee_Verdict {
                 .to_string();
             if let Err(e) = rbtchf_run_tt(
                 &root,
-                RBTGEC_VALIDATE_NAMEPLATE,
+                RBTGEB_RBRN_VALIDATE_PEDIMENT,
                 &[&moniker],
                 dir,
                 &format!(
@@ -1376,11 +1380,21 @@ fn rbtchf_rs_render_validate(
 }
 
 fn rbtchf_rs_burc(dir: &Path) -> rbtcee_Verdict {
-    rbtchf_rs_render_validate(dir, BUWGC_RC_RENDER, BUWGC_RC_VALIDATE, "burc")
+    rbtchf_rs_render_validate(
+        dir,
+        RBTGEB_BURC_CONFIG_RENDER_PEDIMENT,
+        RBTGEB_BURC_CONFIG_VALIDATE_PEDIMENT,
+        "burc",
+    )
 }
 
 fn rbtchf_rs_burs(dir: &Path) -> rbtcee_Verdict {
-    rbtchf_rs_render_validate(dir, BUWGC_RS_RENDER, BUWGC_RS_VALIDATE, "burs")
+    rbtchf_rs_render_validate(
+        dir,
+        RBTGEB_BURS_STATION_RENDER_PEDIMENT,
+        RBTGEB_BURS_STATION_VALIDATE_PEDIMENT,
+        "burs",
+    )
 }
 
 fn rbtchf_rs_rbrn(dir: &Path) -> rbtcee_Verdict {
@@ -1419,7 +1433,7 @@ fn rbtchf_rs_rbrn(dir: &Path) -> rbtcee_Verdict {
                 .to_string();
             if let Err(e) = rbtchf_run_tt(
                 &root,
-                RBTGEC_RENDER_NAMEPLATE,
+                RBTGEB_RBRN_RENDER_PEDIMENT,
                 &[&moniker],
                 dir,
                 &format!(
@@ -1431,7 +1445,7 @@ fn rbtchf_rs_rbrn(dir: &Path) -> rbtcee_Verdict {
             }
             if let Err(e) = rbtchf_run_tt(
                 &root,
-                RBTGEC_VALIDATE_NAMEPLATE,
+                RBTGEB_RBRN_VALIDATE_PEDIMENT,
                 &[&moniker],
                 dir,
                 &format!(
@@ -1455,7 +1469,12 @@ fn rbtchf_rs_rbrn(dir: &Path) -> rbtcee_Verdict {
 }
 
 fn rbtchf_rs_rbrr(dir: &Path) -> rbtcee_Verdict {
-    rbtchf_rs_render_validate(dir, RBTGEC_RENDER_REPO, RBTGEC_VALIDATE_REPO, "rbrr")
+    rbtchf_rs_render_validate(
+        dir,
+        RBTGEB_RBRR_RENDER_PEDIMENT,
+        RBTGEB_RBRR_VALIDATE_PEDIMENT,
+        "rbrr",
+    )
 }
 
 fn rbtchf_rs_rbrr_nonempty_prefix(dir: &Path) -> rbtcee_Verdict {
@@ -1601,7 +1620,7 @@ fn rbtchf_rs_rbrv(dir: &Path) -> rbtcee_Verdict {
             let sigil = entry.file_name().to_string_lossy().to_string();
             if let Err(e) = rbtchf_run_tt(
                 &root,
-                RBTGEC_RENDER_VESSEL,
+                RBTGEB_RBRV_RENDER_PEDIMENT,
                 &[&sigil],
                 dir,
                 &format!(
@@ -1613,7 +1632,7 @@ fn rbtchf_rs_rbrv(dir: &Path) -> rbtcee_Verdict {
             }
             if let Err(e) = rbtchf_run_tt(
                 &root,
-                RBTGEC_VALIDATE_VESSEL,
+                RBTGEB_RBRV_VALIDATE_PEDIMENT,
                 &[&sigil],
                 dir,
                 &format!(
@@ -1637,7 +1656,12 @@ fn rbtchf_rs_rbrv(dir: &Path) -> rbtcee_Verdict {
 }
 
 fn rbtchf_rs_rbrp(dir: &Path) -> rbtcee_Verdict {
-    rbtchf_rs_render_validate(dir, RBTGEC_RENDER_PAYOR, RBTGEC_VALIDATE_PAYOR, "rbrp")
+    rbtchf_rs_render_validate(
+        dir,
+        RBTGEB_RBRP_RENDER_PEDIMENT,
+        RBTGEB_RBRP_VALIDATE_PEDIMENT,
+        "rbrp",
+    )
 }
 
 fn rbtchf_rs_burd(dir: &Path) -> rbtcee_Verdict {
@@ -1655,7 +1679,13 @@ fn rbtchf_rs_burd(dir: &Path) -> rbtcee_Verdict {
             ));
         }
     };
-    if let Err(e) = rbtchf_run_tt(&root, BUWGC_RC_VALIDATE, &[], dir, "burd-dispatch") {
+    if let Err(e) = rbtchf_run_tt(
+        &root,
+        RBTGEB_BURC_CONFIG_VALIDATE_PEDIMENT,
+        &[],
+        dir,
+        "burd-dispatch",
+    ) {
         return rbtcee_Verdict::Fail(e);
     }
     rbtcee_Verdict::Pass
@@ -1682,7 +1712,7 @@ fn rbtchf_rs_unmake_empty_arg_refusal(dir: &Path) -> rbtcee_Verdict {
         }
     };
 
-    let tt = match rbtcei_find_tabtarget_global(&root, RBTGEC_UNMAKE_DEPOT) {
+    let tt = match rbtcei_find_tabtarget_global(&root, RBTGEB_DEPOT_UNMAKE_PEDIMENT) {
         Ok(p) => p,
         Err(e) => return rbtcee_Verdict::Fail(e),
     };
@@ -1711,7 +1741,7 @@ fn rbtchf_rs_unmake_empty_arg_refusal(dir: &Path) -> rbtcee_Verdict {
     if code == 0 {
         return rbtcee_Verdict::Fail(format!(
             "{} exited 0 with no argument — empty-arg refusal contract violated",
-            RBTGEC_UNMAKE_DEPOT, //
+            RBTGEB_DEPOT_UNMAKE_PEDIMENT, //
         ));
     }
 
@@ -1720,12 +1750,12 @@ fn rbtchf_rs_unmake_empty_arg_refusal(dir: &Path) -> rbtcee_Verdict {
         stdout,
         stderr, //
     );
-    if !combined.contains(RBTGEC_LIST_DEPOT) {
+    if !combined.contains(RBTGEB_DEPOT_LIST_PEDIMENT) {
         return rbtcee_Verdict::Fail(format!(
             "{} empty-arg refusal did not point at {} for operator discovery\n\
              stdout:\n{}\n\nstderr:\n{}",
-            RBTGEC_UNMAKE_DEPOT,
-            RBTGEC_LIST_DEPOT,
+            RBTGEB_DEPOT_UNMAKE_PEDIMENT,
+            RBTGEB_DEPOT_LIST_PEDIMENT,
             stdout,
             stderr, //
         ));
@@ -1754,7 +1784,7 @@ fn rbtchf_rs_credless_guard_mint_refusal(dir: &Path) -> rbtcee_Verdict {
         }
     };
 
-    let tt = match rbtcei_find_tabtarget_global(&root, RBTGEC_JETTISON_IMAGE) {
+    let tt = match rbtcei_find_tabtarget_global(&root, RBTGEB_IMAGE_DELETE_LOCATOR_PEDIMENT) {
         Ok(p) => p,
         Err(e) => return rbtcee_Verdict::Fail(e),
     };
@@ -1788,7 +1818,7 @@ fn rbtchf_rs_credless_guard_mint_refusal(dir: &Path) -> rbtcee_Verdict {
         return rbtcee_Verdict::Fail(format!(
             "{} under the credless guard exited {} — expected the credless band \
              code {} from the token-mint gate\nstdout:\n{}\n\nstderr:\n{}",
-            RBTGEC_JETTISON_IMAGE,
+            RBTGEB_IMAGE_DELETE_LOCATOR_PEDIMENT,
             code,
             RBTGEB_CREDLESS_DENTIL,
             stdout,
@@ -1844,17 +1874,11 @@ fn rbtchf_dh_run_synthetic(
     }
     let path_str = dockerfile.to_string_lossy().into_owned();
     let result = if expect_code == 0 {
-        rbtchf_run_tt(
-            &root,
-            RBTGEC_HYGIENE_CHECK_DOCKERFILE,
-            &[&path_str],
-            dir,
-            label,
-        )
+        rbtchf_run_tt(&root, RBTGEB_RBFH_CHECK_PEDIMENT, &[&path_str], dir, label)
     } else {
         rbtchf_run_tt_neg(
             &root,
-            RBTGEC_HYGIENE_CHECK_DOCKERFILE,
+            RBTGEB_RBFH_CHECK_PEDIMENT,
             &[&path_str],
             dir,
             label,
@@ -2031,7 +2055,7 @@ fn rbtchf_dh_all_vessels_pass(dir: &Path) -> rbtcee_Verdict {
 
         if let Err(e) = rbtchf_run_tt(
             &root,
-            RBTGEC_HYGIENE_CHECK_VESSEL,
+            RBTGEB_RBFH_CHECK_VESSEL_PEDIMENT,
             &[&sigil],
             dir,
             &format!(
@@ -2782,11 +2806,11 @@ fn rbtchf_rt_vacant_reliquary_refusal(dir: &Path) -> rbtcee_Verdict {
             }
             let conclave = format!(
                 "{}.",
-                RBTGEC_CONCLAVE_RELIQUARY, //
+                RBTGEB_LODE_CONCLAVE_PEDIMENT, //
             );
             let yoke = format!(
                 "{}.",
-                RBTGEC_YOKE_RELIQUARY, //
+                RBTGEB_DIRECTOR_YOKE_PEDIMENT, //
             );
             match (said.find(&conclave), said.find(&yoke)) {
                 (Some(c), Some(y)) if c < y => rbtcee_Verdict::Pass,
@@ -3644,7 +3668,7 @@ fn zrbtchf_kc_run(dir: &Path, label: &str, edit_rel: &str, expect_stale: bool) -
          zbuz_kindle\n\
          zrbz_kindle\n\
          cd '{scratch_p}'\n\
-         zrbob_kludge_currency_gate '{vessel}' \"${{RBGC_HALLMARK_PREFIX_KLUDGE}}{stamp}-{sha}\" \"${{RBZ_CRUCIBLE_KLUDGE_SENTRY}}\"\n\
+         zrbob_kludge_currency_gate '{vessel}' \"${{RBGC_HALLMARK_PREFIX_KLUDGE}}{stamp}-{sha}\" \"${{RBCG_RBOB_KLUDGE_SENTRY_PEDIMENT}}\"\n\
          echo '{marker}'\n",
         nameplate = RBTCHF_KC_NAMEPLATE,
         moorings = crate::rbtgec_consts::RBTGEC_MOORINGS_DIR,
@@ -4284,7 +4308,7 @@ pub static RBTCHF_FIXTURE_RECIPE_VALIDATION: rbtcee_Fixture = rbtcee_Fixture {
 // ── Podvm-resolve cases ─────────────────────────────────────
 //
 // Asserts that zrbldv_immure_resolve_family maps both podvm brands correctly.
-// Invokes the presage colophon (RBTGEC_PRESAGE_IMMURE) — the read-only dry-run
+// Invokes the presage colophon (RBTGEB_RBLDV_PRESAGE_PEDIMENT) — the read-only dry-run
 // verb that resolves a family and reports what immure would capture. Presage
 // never loads credentials nor fires a build, so the reveille tier drives it
 // directly with no test seam.
@@ -4299,7 +4323,7 @@ fn rbtchf_pr_invoke(dir: &Path, label: &str, args: &[&str]) -> Result<String, rb
             )));
         }
     };
-    let tt = match rbtcei_find_tabtarget_global(&root, RBTGEC_PRESAGE_IMMURE) {
+    let tt = match rbtcei_find_tabtarget_global(&root, RBTGEB_RBLDV_PRESAGE_PEDIMENT) {
         Ok(p) => p,
         Err(e) => return Err(rbtcee_Verdict::Fail(e)),
     };

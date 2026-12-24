@@ -153,7 +153,7 @@ zbkcw_converge() {
 # One door: converge, then exec the kennel with the door's own word ahead of
 # whatever the caller typed.
 #
-# THE FOLIO IS THE COLLAR, and the param1 channel is what carries it. That
+# THE FOLIO IS THE COLLAR, and the buz_param1 channel is what carries it. That
 # channel lifts the tabtarget's first argument into BUZ_FOLIO and hands the
 # command only what remains (buz_exec_lookup), which is exactly the shape of a
 # door whose folio names a target - so the collar is put back at the head of the
@@ -162,11 +162,12 @@ zbkcw_converge() {
 #
 # A DOOR THAT TAKES NOTHING IS THE SAME CALL, and its argument is refused by the
 # KENNEL rather than dropped by the substrate: every colophon is enrolled on
-# param1, so what was typed reaches the binary and the door says what it takes.
+# buz_param1, so what was typed reaches the binary and the door says what it takes.
 # No door of this file knows whether it is one of those, which is the point -
 # the grammar is stated once, in the kennel, and never a second time here.
 zbkcw_door() {
-  local -r z_word="${1}"
+  local -r z_word="${1:-}"
+  test -n "${z_word}" || buc_die_now "zbkcw_door requires the door word"
   test "$#" -eq 0 || shift
 
   zbkcw_converge
@@ -380,15 +381,18 @@ zbkcw_rebed_toolchains() {
 # after its pace has landed, or worse, saying it stands when it does not. Each
 # function converges and execs; the door answers for itself.
 
-# The whistle, bare: converge the kennel and let it report its own making.
-#
-# IT PASSES NO WORD AT ALL, which is what makes it the one call here that is not
-# a door. The kennel handed no argument reports the position it was built at,
-# the channel its pin asked for and the compiler that answered - the one question
-# that needs no collar.
+# Makes sure a current kennel binary stands before any kennel door is reached,
+# building it only where the source has moved since the binary was made. A tree
+# carrying uncommitted work is refused, and a toolchain that cannot answer its
+# pin sends the caller to Rebed.
 bkcw_kennel() {
-  buc_doc_brief "Report the kennel's own making, converging the binary first where the seat has outrun it"
+  buc_doc_brief "Makes sure a current kennel binary stands before any kennel door is reached, building it only where the source has moved since the binary was made. A tree carrying uncommitted work is refused, and a toolchain that cannot answer its pin sends the caller to Rebed."
   buc_doc_shown || return 0
+
+  # IT PASSES NO WORD AT ALL, which is what makes it the one call here that is not
+  # a door. The kennel handed no argument reports the position it was built at,
+  # the channel its pin asked for and the compiler that answered - the one question
+  # that needs no collar.
 
   # THE DOOR-WORD ARGUMENT MODE IS REFUSED, NOT IGNORED. Until the operator's
   # ruling this door took a door word and passed it on, so the call below worked
@@ -405,70 +409,84 @@ bkcw_kennel() {
     || buc_die_now "Could not exec the kennel at ${ZBKCW_BINARY}"
 }
 
-# mush - the launch seam.
+# Launches what one collar names: a test suite, linted first and narrowed by
+# any patterns that follow the collar, or a program, handed every argument that
+# follows the collar exactly as typed.
 bkcw_mush() {
-  buc_doc_brief "Launch what one collar names - a suite under the runner it declares, an app under the binary election"
+  buc_doc_brief "Launches what one collar names: a test suite, linted first and narrowed by any patterns that follow the collar, or a program, handed every argument that follows the collar exactly as typed."
   buc_doc_param "collar" "the collar to launch, followed by what the collar's kind owns"
   buc_doc_shown || return 0
 
   zbkcw_door mush "$@"
 }
 
-# derby - the whole-kennel run.
+# Runs every test suite this tree's collars declare, one after another and on
+# past any that fails, and gives one verdict over the whole that names every
+# red suite. It refuses before the first suite where any collar is invalid or
+# anything a suite needs is missing, naming what supplies it.
 bkcw_derby() {
-  buc_doc_brief "Run every suite collar the discovery walk finds, sequentially, one verdict per collar and one for the set"
+  buc_doc_brief "Runs every test suite this tree's collars declare, one after another and on past any that fails, and gives one verdict over the whole that names every red suite. It refuses before the first suite where any collar is invalid or anything a suite needs is missing, naming what supplies it."
   buc_doc_shown || return 0
 
   zbkcw_door derby "$@"
 }
 
-# futurity - the derby's set, narrowed by patterns.
+# Runs only the tests the given patterns match, across every suite this tree's
+# collars declare, and gives one verdict that names each suite it did not
+# launch. Patterns that match nothing are refused.
 bkcw_futurity() {
-  buc_doc_brief "Run the hurdles the patterns name across every suite collar the walk finds, naming each course not launched"
+  buc_doc_brief "Runs only the tests the given patterns match, across every suite this tree's collars declare, and gives one verdict that names each suite it did not launch. Patterns that match nothing are refused."
   buc_doc_param "pattern" "one or more selection patterns, matched once over every course's listing"
   buc_doc_shown || return 0
 
   zbkcw_door futurity "$@"
 }
 
-# lineup - the no-run listing.
+# Lists the tests one suite collar holds, as that suite's own runner names
+# them, and runs none of them.
 bkcw_lineup() {
-  buc_doc_brief "List a suite's hurdles as its runner names them, running nothing"
+  buc_doc_brief "Lists the tests one suite collar holds, as that suite's own runner names them, and runs none of them."
   buc_doc_param "collar" "the suite collar to list"
   buc_doc_shown || return 0
 
   zbkcw_door lineup "$@"
 }
 
-# tattoo - the read-only examination.
+# Reports what one collar declares, every fault found in that declaration, and
+# whether the build a launch would use stands current. It changes nothing on
+# disk.
 bkcw_tattoo() {
-  buc_doc_brief "Proclaim one collar and report every conformance finding, changing nothing on disk"
+  buc_doc_brief "Reports what one collar declares, every fault found in that declaration, and whether the build a launch would use stands current. It changes nothing on disk."
   buc_doc_param "collar" "the collar to read"
   buc_doc_shown || return 0
 
   zbkcw_door tattoo "$@"
 }
 
-# heel - the converge.
+# Builds what one collar names from the source as it stands, and installs it
+# where that collar says it belongs.
 bkcw_heel() {
-  buc_doc_brief "Build a collar's launchable current through the leash and install it at its residence"
+  buc_doc_brief "Builds what one collar names from the source as it stands, and installs it where that collar says it belongs."
   buc_doc_param "collar" "the collar to converge"
   buc_doc_shown || return 0
 
   zbkcw_door heel "$@"
 }
 
-# muzzle - the lint step.
+# Holds every weaned Collar to its Muzzle and reports each barred call it
+# finds, each one printed with the sentence that tells its author what to use
+# instead.
 bkcw_muzzle() {
-  buc_doc_brief "Lint every collar the walk finds at its declared muzzle directory, each bar naming the surface to adopt"
+  buc_doc_brief "Holds every weaned Collar to its Muzzle and reports each barred call it finds, each one printed with the sentence that tells its author what to use instead."
   buc_doc_shown || return 0
 
   zbkcw_door muzzle "$@"
 }
 
-# gangline - the lock re-derivation.
+# Works out one collar's dependency lock afresh and writes it, leaving the
+# change for you to commit. No other door writes a lock.
 bkcw_gangline() {
-  buc_doc_brief "Re-derive a collar's lock - the one act in which the leash lifts the lock flag"
+  buc_doc_brief "Works out one collar's dependency lock afresh and writes it, leaving the change for you to commit. No other door writes a lock."
   buc_doc_param "collar" "the collar whose manifest is re-locked"
   buc_doc_shown || return 0
 
@@ -486,9 +504,11 @@ bkcw_scent() {
   zbkcw_door scent "$@"
 }
 
-# scoop - the whole yard's clean.
+# Removes every build directory in this tree, each collar's and each that no
+# collar owns. Run it deliberately, on your own word: nothing calls it, and the
+# next build lays again what it took.
 bkcw_scoop() {
-  buc_doc_brief "Remove every collar's target directory, on the operator's word alone - no stamp, no cadence"
+  buc_doc_brief "Removes every build directory in this tree, each collar's and each that no collar owns. Run it deliberately, on your own word: nothing calls it, and the next build lays again what it took."
   buc_doc_shown || return 0
 
   zbkcw_door scoop "$@"
@@ -529,32 +549,37 @@ bkcw_unbale() {
   zbkcw_hayloft unbale "$@"
 }
 
-# delouse - the day's sweep, taken ahead of a build.
+# Sweeps away this tree's build directories where no sweep has run today, and
+# does nothing where one has. A build door calls it first, so that the day's
+# sweep never takes what that build makes.
 bkcw_delouse() {
-  buc_doc_brief "Take the day's sweep of every collar's build directory if no sweep has landed today - recorded once a day, a no-op after"
+  buc_doc_brief "Sweeps away this tree's build directories where no sweep has run today, and does nothing where one has. A build door calls it first, so that the day's sweep never takes what that build makes."
   buc_doc_shown || return 0
 
   zbkcw_door delouse "$@"
 }
 
-# rebed - the kennel's readiness converge.
-#
-# THE ONE CONVERGE THE VERIFY NAMES, safe to drive at any time. Every refusal
-# of the channel's proof - the whistle's here in bash, the leash's in rust, and
-# the hurdles' own fence - and the derby's refusal over a tree that cannot be
-# green send their reader here. It makes a cold station and a cold tree ready
-# for the derby in one act: every toolchain the kennel requires answering, the
-# kennel converged, and then the binary's own rebed - every heel and every
-# strike the derby's preflight names, and every package each manifest's lock
-# names, fetched under that lock.
-#
-# TWO HALVES, AND THE SEAM IS THE WHISTLE'S OWN. The toolchain half stays bash,
-# because a toolchain that cannot answer is exactly when no kennel can be built;
-# everything after it is the binary's, reached through the same converge-and-
-# exec every door takes, so the kennel it execs is current.
+# Makes a station and a tree ready for the derby in one act, safe at any time:
+# lays every toolchain the kennel requires whose compiler does not answer,
+# rebuilds the kennel, then performs every Heel and strike the Derby would name
+# and fetches, under each lock, every package that lock names.
 bkcw_rebed() {
-  buc_doc_brief "Make the station and the tree ready for the derby: lay every toolchain the kennel requires that does not answer, converge the kennel, then perform every heel and strike the derby's preflight names and fetch every package each manifest's lock names"
+  buc_doc_brief "Makes a station and a tree ready for the derby in one act, safe at any time: lays every toolchain the kennel requires whose compiler does not answer, rebuilds the kennel, then performs every Heel and strike the Derby would name and fetches, under each lock, every package that lock names."
   buc_doc_shown || return 0
+
+  # THE ONE CONVERGE THE VERIFY NAMES, safe to drive at any time. Every refusal
+  # of the channel's proof - the whistle's here in bash, the leash's in rust, and
+  # the hurdles' own fence - and the derby's refusal over a tree that cannot be
+  # green send their reader here. It makes a cold station and a cold tree ready
+  # for the derby in one act: every toolchain the kennel requires answering, the
+  # kennel converged, and then the binary's own rebed - every heel and every
+  # strike the derby's preflight names, and every package each manifest's lock
+  # names, fetched under that lock.
+  #
+  # TWO HALVES, AND THE SEAM IS THE WHISTLE'S OWN. The toolchain half stays bash,
+  # because a toolchain that cannot answer is exactly when no kennel can be built;
+  # everything after it is the binary's, reached through the same converge-and-
+  # exec every door takes, so the kennel it execs is current.
 
   test -z "${BUZ_FOLIO:-}" || buc_die_now \
     "Rebed takes nothing - it converges what the kennel's own pin, hurdles and the tree's declarations name, and '${BUZ_FOLIO}' is no part of that"

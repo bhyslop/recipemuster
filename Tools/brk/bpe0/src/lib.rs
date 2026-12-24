@@ -21,7 +21,7 @@
 //!
 //! The forge's caller supplies what only it can know: the kits its forge may
 //! distribute, and the behest the install will need — the signets the Claude
-//! assets wear, the canonical binary a taken kit carries, and a seat's precinct
+//! assets wear, the canonical binaries a taken kit carries, and a seat's precinct
 //! and endonym — which the release writes into the parcel. The install and the
 //! vacate read that behest from the parcel and take nothing from a caller, so
 //! this kit's own binary, `bpx`, drives them for any forge. It also forms a

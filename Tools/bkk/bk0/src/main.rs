@@ -77,7 +77,18 @@ use bkk::bkcl_leash;
 use bkk::bkcm_mush;
 use bkk::bkcn_delouse;
 use bkk::bkcq_kibble;
-use bkk::bkcr_resolve;
+use bkk::bkcra_palisade;
+use bkk::bkcrc_channel;
+use bkk::bkcrd_dispatch;
+use bkk::bkcre_resolve;
+use bkk::bkcrf_fence;
+use bkk::bkcrg_cargo;
+use bkk::bkcrj_journal;
+use bkk::bkcrk_kibbled;
+use bkk::bkcrn_environed;
+use bkk::bkcro_tongue;
+use bkk::bkcrs_seat;
+use bkk::bkcry_pytest;
 use bkk::bkcs_stamp;
 use bkk::bkct_tattoo;
 use bkk::bkcv_voice;
@@ -256,7 +267,7 @@ const ZBKM_AMBIENT_FAMILY: &str = "BURE_";
 /// The two hand-offs a door holds beside the environment regime: the pointer,
 /// and the kit directory.
 const ZBKM_HANDOFFS: &[&str] = &[
-    bkcr_resolve::BKCR_DISPATCH_FILE_VAR,
+    bkcrd_dispatch::BKCRD_DISPATCH_FILE_VAR,
     "BURD_BUK_DIR", //
 ];
 
@@ -316,7 +327,7 @@ fn zbkm_inherited() {
 ///
 /// TAKEN AT THE DOOR FACE AND THREADED FROM HERE, the geography's own shape: the
 /// file the pointer names is read once at this edge and every reading below
-/// takes its values as a value (`bkcr_dispatched`). A pointer absent, or naming
+/// takes its values as a value (`bkcrd_dispatched`). A pointer absent, or naming
 /// no readable file, is a broken launch contract and ends the door broke.
 ///
 /// A SET THAT DOES NOT CONFORM FENCES THE DOOR before any door arm is
@@ -327,8 +338,8 @@ fn zbkm_inherited() {
 /// AFTER THE BARE SELF-REPORT, which returns before any door arm and must: a
 /// position probe is not a door, and a dispatch or set refusal standing ahead of
 /// it would counterfeit staleness at the whistle.
-fn zbkm_dispatched(repository: &Path) -> bkcr_resolve::bkcr_Dispatch {
-    let dispatch = match bkcr_resolve::bkcr_dispatched() {
+fn zbkm_dispatched(repository: &Path) -> bkcrd_dispatch::bkcrd_Dispatch {
+    let dispatch = match bkcrd_dispatch::bkcrd_dispatched() {
         Ok(dispatch) => dispatch,
         Err(err) => bkco_fatal_now!(
             "{}",
@@ -336,7 +347,7 @@ fn zbkm_dispatched(repository: &Path) -> bkcr_resolve::bkcr_Dispatch {
         ),
     };
 
-    if let Err(err) = bkcr_resolve::bkcr_weaned_audit(repository, dispatch.bkcr_weaned()) {
+    if let Err(err) = bkcrd_dispatch::bkcrd_weaned_audit(repository, dispatch.bkcrd_weaned()) {
         bkco_error_now!(
             "{}",
             err, //
@@ -426,7 +437,7 @@ const ZBKM_ENDONYM_FIELD: &str = "BURC_ENDONYM";
 /// BEHIND THE BARE SELF-REPORT, which a position probe reads and which must not
 /// be refused, and behind the dispatch reading, which names the moorings the
 /// declaration stands in.
-fn zbkm_shared_copy(repository: &Path, dispatch: &bkcr_resolve::bkcr_Dispatch) {
+fn zbkm_shared_copy(repository: &Path, dispatch: &bkcrd_dispatch::bkcrd_Dispatch) {
     let Some(beside) = repository.parent() else {
         return;
     };
@@ -445,13 +456,13 @@ fn zbkm_shared_copy(repository: &Path, dispatch: &bkcr_resolve::bkcr_Dispatch) {
         yard.display(), //
     );
 
-    let Some(moorings) = dispatch.bkcr_said(bkcr_resolve::BKCR_CONFIG_DIR_VAR) else {
+    let Some(moorings) = dispatch.bkcrd_said(bkcrd_dispatch::BKCRD_CONFIG_DIR_VAR) else {
         bkco_error_now!(
             "{}, so its doors compare a copy of its declaration against the declaration itself, \
              and the dispatch at {} names no {} to find that declaration in",
             opening,
-            dispatch.bkcr_whence(),
-            bkcr_resolve::BKCR_CONFIG_DIR_VAR, //
+            dispatch.bkcrd_whence(),
+            bkcrd_dispatch::BKCRD_CONFIG_DIR_VAR, //
         );
         zbkm_fenced();
     };
@@ -681,7 +692,11 @@ fn zbkm_main() {
 /// landing. At a seat that is no linked worktree it refuses and writes nothing,
 /// a set being maintained where the work is and reaching a main checkout only by
 /// a landing.
-fn zbkm_scent(repository: &Path, dispatch: &bkcr_resolve::bkcr_Dispatch, rest: &[OsString]) -> ! {
+fn zbkm_scent(
+    repository: &Path,
+    dispatch: &bkcrd_dispatch::bkcrd_Dispatch,
+    rest: &[OsString],
+) -> ! {
     if rest.len() != 1 {
         bkco_fatal_now!(
             "'{}' takes exactly one collar as its imprint and was given {} — a set is derived for \
@@ -693,7 +708,7 @@ fn zbkm_scent(repository: &Path, dispatch: &bkcr_resolve::bkcr_Dispatch, rest: &
 
     let name = rest[0].to_string_lossy().into_owned();
 
-    let resolved = match bkcr_resolve::bkcr_resolve(repository, dispatch, &name) {
+    let resolved = match bkcre_resolve::bkcre_resolve(repository, dispatch, &name) {
         Ok(resolved) => resolved,
         Err(err) => bkco_fatal_now!(
             "{}",
@@ -790,7 +805,7 @@ fn zbkm_scent(repository: &Path, dispatch: &bkcr_resolve::bkcr_Dispatch, rest: &
 /// door had then declined to finish reading.
 fn zbkm_gangline(
     repository: &Path,
-    dispatch: &bkcr_resolve::bkcr_Dispatch,
+    dispatch: &bkcrd_dispatch::bkcrd_Dispatch,
     rest: &[OsString],
 ) -> ! {
     if rest.len() != 1 {
@@ -817,7 +832,7 @@ fn zbkm_gangline(
     // walk names the rust collars and is correct about what it says, but it
     // cannot say the name may have been a python collar's, that family's walk
     // not being its to take.
-    let resolved = match bkcr_resolve::bkcr_resolve(repository, dispatch, &name) {
+    let resolved = match bkcre_resolve::bkcre_resolve(repository, dispatch, &name) {
         Ok(resolved) => resolved,
         Err(err) => {
             let python = bkcx_python::bkcx_roster(repository, dispatch);
@@ -881,7 +896,7 @@ fn zbkm_gangline(
 /// going quiet would let a reader take the rust arm's silence for this one's.
 fn zbkm_gangline_python(
     repository: &Path,
-    dispatch: &bkcr_resolve::bkcr_Dispatch,
+    dispatch: &bkcrd_dispatch::bkcrd_Dispatch,
     resolved: bkcx_python::bkcx_Resolved,
 ) -> ! {
     let name = resolved.collar.name.clone();
@@ -914,7 +929,7 @@ fn zbkm_gangline_python(
         );
     }
 
-    let seat = match bkcx_python::bkcx_seat(dispatch, &resolved.collar) {
+    let seat = match bkcrs_seat::bkcrs_seat(dispatch, &resolved.collar) {
         Ok(seat) => seat,
         Err(err) => bkco_fatal_now!(
             "{}",
@@ -968,9 +983,9 @@ fn zbkm_gangline_python(
 /// gated on `Moved` would go quiet in the one case worth reporting.
 fn zbkm_arrears(
     repository: &Path,
-    dispatch: &bkcr_resolve::bkcr_Dispatch,
-    written: &bkcr_resolve::bkcr_Collar,
-    roster: &[bkcr_resolve::bkcr_Collar],
+    dispatch: &bkcrd_dispatch::bkcrd_Dispatch,
+    written: &bkcre_resolve::bkcre_Collar,
+    roster: &[bkcre_resolve::bkcre_Collar],
 ) -> ! {
     let (probed, arrears) = match bkcg_gangline::bkcg_arrears(repository, dispatch, written, roster)
     {
@@ -1117,7 +1132,11 @@ fn zbkm_door_law(repository: &PathBuf) {
 ///
 /// It changes nothing on disk, which is what makes it the resolver's read-only
 /// face.
-fn zbkm_tattoo(repository: &Path, dispatch: &bkcr_resolve::bkcr_Dispatch, rest: &[OsString]) -> ! {
+fn zbkm_tattoo(
+    repository: &Path,
+    dispatch: &bkcrd_dispatch::bkcrd_Dispatch,
+    rest: &[OsString],
+) -> ! {
     if rest.len() != 1 {
         bkco_fatal_now!(
             "'{}' takes exactly one collar as its imprint and was given {} — the frozen shape is \
@@ -1140,7 +1159,7 @@ fn zbkm_tattoo(repository: &Path, dispatch: &bkcr_resolve::bkcr_Dispatch, rest: 
     // THE REFUSAL ACCOUNTS FOR BOTH COLLAR FAMILIES, on gangline's ground: the
     // rust walk is correct about what it names, and cannot say the name may have
     // been a python collar's.
-    let resolved = match bkcr_resolve::bkcr_resolve(repository, dispatch, &name) {
+    let resolved = match bkcre_resolve::bkcre_resolve(repository, dispatch, &name) {
         Ok(resolved) => resolved,
         Err(err) => {
             let python = bkcx_python::bkcx_roster(repository, dispatch);
@@ -1220,7 +1239,7 @@ fn zbkm_tattoo(repository: &Path, dispatch: &bkcr_resolve::bkcr_Dispatch, rest: 
 /// fact a rust suite's election already states (`bkce_election::bkce_elected`).
 fn zbkm_tattoo_python(
     repository: &Path,
-    dispatch: &bkcr_resolve::bkcr_Dispatch,
+    dispatch: &bkcrd_dispatch::bkcrd_Dispatch,
     resolved: bkcx_python::bkcx_Resolved,
 ) -> ! {
     let geography = zbkm_geography(repository);
@@ -1276,16 +1295,16 @@ fn zbkm_tattoo_python(
 /// moves nothing either, the door's question being the collar's conformance.
 fn zbkm_tattoo_unhitched(
     repository: &Path,
-    dispatch: &bkcr_resolve::bkcr_Dispatch,
+    dispatch: &bkcrd_dispatch::bkcrd_Dispatch,
     collar: &bkcx_python::bkcx_Collar,
 ) {
-    let read = bkcx_python::bkcx_seat(dispatch, collar)
-        .and_then(|seat| bkcx_python::bkcx_unhitched_at(repository, dispatch, collar, &seat));
+    let read = bkcrs_seat::bkcrs_seat(dispatch, collar)
+        .and_then(|seat| bkcra_palisade::bkcra_unhitched_at(repository, dispatch, collar, &seat));
 
     match read {
         Ok(Some(unhitched)) => bkco_info_now!(
             "{}; its courses launch nothing here, and the declaration is no finding",
-            unhitched.bkcx_said(collar), //
+            unhitched.bkcra_said(collar), //
         ),
         Ok(None) => {}
         Err(err) => bkco_info_now!(
@@ -1322,7 +1341,7 @@ const ZBKM_MUSH_HELP: &str = "mush <collar> [what the collar's kind owns]\n  \
 /// broken collar most needs to see what it declares; this door has no such
 /// answer to withhold, and launching something a finding stands against is the
 /// act the rule exists to stop.
-fn zbkm_mush(repository: &Path, dispatch: &bkcr_resolve::bkcr_Dispatch, rest: &[OsString]) -> ! {
+fn zbkm_mush(repository: &Path, dispatch: &bkcrd_dispatch::bkcrd_Dispatch, rest: &[OsString]) -> ! {
     if rest.is_empty() {
         bkco_fatal_now!(
             "{}",
@@ -1352,7 +1371,7 @@ fn zbkm_mush(repository: &Path, dispatch: &bkcr_resolve::bkcr_Dispatch, rest: &[
 
     let resolved = zbkm_sound_collar(repository, dispatch, &name);
 
-    if resolved.collar.bkcr_app() {
+    if resolved.collar.bkcre_app() {
         zbkm_mush_app(repository, dispatch, &resolved.collar, &name, carried);
     }
 
@@ -1369,7 +1388,7 @@ fn zbkm_mush(repository: &Path, dispatch: &bkcr_resolve::bkcr_Dispatch, rest: &[
 /// judged unfit.
 fn zbkm_mush_python(
     repository: &Path,
-    dispatch: &bkcr_resolve::bkcr_Dispatch,
+    dispatch: &bkcrd_dispatch::bkcrd_Dispatch,
     resolved: bkcx_python::bkcx_Resolved,
     name: &str,
     carried: &[OsString],
@@ -1393,7 +1412,7 @@ fn zbkm_mush_python(
 
     let collar = resolved.collar;
 
-    let seat = match bkcx_python::bkcx_seat(dispatch, &collar) {
+    let seat = match bkcrs_seat::bkcrs_seat(dispatch, &collar) {
         Ok(seat) => seat,
         Err(err) => bkco_fatal_now!(
             "{}",
@@ -1406,7 +1425,7 @@ fn zbkm_mush_python(
     // asks whether the environment still answers its declarations and names the
     // converge where it does not. Its refusals already name that door, so nothing
     // here restates it.
-    if let Err(err) = bkcx_python::bkcx_verify_at(repository, dispatch, &collar, &seat) {
+    if let Err(err) = bkcra_palisade::bkcra_verify_at(repository, dispatch, &collar, &seat) {
         bkco_error_now!(
             "{}",
             err, //
@@ -1433,15 +1452,15 @@ fn zbkm_mush_python(
 /// REACHED BY ABSOLUTE PATH AND NEVER BY ACTIVATION. Nothing here puts the venv
 /// on a `PATH` or exports the venv's prefix: the entry point stands at one place
 /// the kennel itself decided, and it is spawned from there. The one variable it
-/// is handed is the bytecode root (`bkcx_python::bkcx_app_bytecode`).
+/// is handed is the bytecode root (`bkcrs_seat::bkcrs_app_bytecode`).
 fn zbkm_mush_python_app(
-    dispatch: &bkcr_resolve::bkcr_Dispatch,
+    dispatch: &bkcrd_dispatch::bkcrd_Dispatch,
     collar: &bkcx_python::bkcx_Collar,
-    seat: &bkcx_python::bkcx_Seat,
+    seat: &bkcrs_seat::bkcrs_Seat,
     name: &str,
     carried: &[OsString],
 ) -> ! {
-    let entry = bkcx_python::bkcx_entry(seat, collar);
+    let entry = bkcrs_seat::bkcrs_entry(seat, collar);
 
     bkco_trace_now!(
         "the python collar '{}' runs {} — the entry point its project declares, in the \
@@ -1456,7 +1475,7 @@ fn zbkm_mush_python_app(
     // that what the tenant said went to the terminal.
     if let Err(err) = zbkm_python_app_record(
         dispatch,
-        &bkcv_voice::bkcv_Record::bkcv_invocation(),
+        &bkcrj_journal::bkcrj_Record::bkcrj_invocation(),
         &entry,
         name,
     ) {
@@ -1466,7 +1485,7 @@ fn zbkm_mush_python_app(
         );
     }
 
-    let (bytecode_var, bytecode_root) = bkcx_python::bkcx_app_bytecode(seat);
+    let (bytecode_var, bytecode_root) = bkcrs_seat::bkcrs_app_bytecode(seat);
 
     let status = std::process::Command::new(&entry)
         .args(carried)
@@ -1500,26 +1519,26 @@ fn zbkm_mush_python_app(
 /// Write the python app arm's record: what was run, and the plain statement that
 /// the tenant's own output is not in here.
 fn zbkm_python_app_record(
-    dispatch: &bkcr_resolve::bkcr_Dispatch,
+    dispatch: &bkcrd_dispatch::bkcrd_Dispatch,
     invocation: &str,
     entry: &Path,
     name: &str,
 ) -> Result<(), String> {
-    let mut record = match bkcv_voice::bkcv_Record::bkcv_open(dispatch, invocation)? {
+    let mut record = match bkcrj_journal::bkcrj_Record::bkcrj_open(dispatch, invocation)? {
         Some(record) => record,
         None => return Ok(()),
     };
 
-    record.bkcv_write(&format!(
+    record.bkcrj_write(&format!(
         "the python collar '{}' runs {}",
         name,
         entry.display(), //
     ))?;
-    record.bkcv_write(
+    record.bkcrj_write(
         "the tenant holds the terminal: an app's arguments and output pass through verbatim, so \
          what it said went to the console and stands in no member of this family",
     )?;
-    record.bkcv_close()
+    record.bkcrj_close()
 }
 
 /// The python suite arm: list, match here, hand pytest exact node ids, run.
@@ -1538,9 +1557,9 @@ fn zbkm_python_app_record(
 /// costs.
 fn zbkm_mush_python_suite(
     repository: &Path,
-    dispatch: &bkcr_resolve::bkcr_Dispatch,
+    dispatch: &bkcrd_dispatch::bkcrd_Dispatch,
     collar: &bkcx_python::bkcx_Collar,
-    seat: &bkcx_python::bkcx_Seat,
+    seat: &bkcrs_seat::bkcrs_Seat,
     name: &str,
     carried: &[OsString],
 ) -> ! {
@@ -1588,9 +1607,9 @@ fn zbkm_mush_python_suite(
 /// count is the kennel's own and the refusal stands ahead of the spawn.
 fn zbkm_python_narrowed(
     repository: &Path,
-    dispatch: &bkcr_resolve::bkcr_Dispatch,
+    dispatch: &bkcrd_dispatch::bkcrd_Dispatch,
     collar: &bkcx_python::bkcx_Collar,
-    seat: &bkcx_python::bkcx_Seat,
+    seat: &bkcrs_seat::bkcrs_Seat,
     name: &str,
     carried: &[OsString],
 ) -> (Vec<OsString>, bkci_pipeline::bkci_Narrowing) {
@@ -1599,7 +1618,7 @@ fn zbkm_python_narrowed(
         .map(|pattern| pattern.to_string_lossy().into_owned())
         .collect();
 
-    let held = match bkcx_python::bkcx_recite(repository, dispatch, collar, seat) {
+    let held = match bkcry_pytest::bkcry_recite(repository, dispatch, collar, seat) {
         Ok(held) => held,
         Err(err) => bkco_fatal_now!(
             "{}",
@@ -1665,8 +1684,8 @@ fn zbkm_python_narrowed(
 /// passed on raw, would be a contract the kennel never made.
 fn zbkm_mush_app(
     repository: &Path,
-    dispatch: &bkcr_resolve::bkcr_Dispatch,
-    collar: &bkcr_resolve::bkcr_Collar,
+    dispatch: &bkcrd_dispatch::bkcrd_Dispatch,
+    collar: &bkcre_resolve::bkcre_Collar,
     name: &str,
     carried: &[OsString],
 ) -> ! {
@@ -1736,7 +1755,7 @@ fn zbkm_mush_app(
         elected, //
     );
 
-    if collar.bkcr_attended() {
+    if collar.bkcre_attended() {
         zbkm_mush_attended(dispatch, collar, name, &answers, elected, carried);
     }
 
@@ -1753,7 +1772,7 @@ fn zbkm_mush_app(
     // that never did.
     if let Err(err) = zbkm_app_record(
         dispatch,
-        &bkcv_voice::bkcv_Record::bkcv_invocation(),
+        &bkcrj_journal::bkcrj_Record::bkcrj_invocation(),
         &verdict,
         &geography,
         &answers,
@@ -1809,8 +1828,8 @@ fn zbkm_mush_app(
 /// and measuring one are the kennel's next rung; the course record's roster is
 /// the suites' alone.
 fn zbkm_mush_attended(
-    dispatch: &bkcr_resolve::bkcr_Dispatch,
-    collar: &bkcr_resolve::bkcr_Collar,
+    dispatch: &bkcrd_dispatch::bkcrd_Dispatch,
+    collar: &bkcre_resolve::bkcre_Collar,
     name: &str,
     answers: &Path,
     elected: String,
@@ -1820,7 +1839,7 @@ fn zbkm_mush_attended(
         dispatch,
         answers,
         carried,
-        collar.bkcr_field("BKRR_TONGUE"),
+        collar.bkcre_field("BKRR_TONGUE"),
         &[elected],
     ) {
         Ok(answered) => answered,
@@ -1842,8 +1861,8 @@ const ZBKM_ATTENDED_UNBUILT: &str = "a listing and a proclamation of an app that
      attends it";
 
 /// Refuse a listing or proclamation door over an attended app, barred.
-fn zbkm_attended_unbuilt(door: &str, collar: &bkcr_resolve::bkcr_Collar, name: &str) {
-    if !collar.bkcr_attended() {
+fn zbkm_attended_unbuilt(door: &str, collar: &bkcre_resolve::bkcre_Collar, name: &str) {
+    if !collar.bkcre_attended() {
         return;
     }
 
@@ -1859,19 +1878,19 @@ fn zbkm_attended_unbuilt(door: &str, collar: &bkcr_resolve::bkcr_Collar, name: &
 /// Write the app arm's record: what was asked, where it stood, and the plain
 /// statement that the tenant's own output is not in here.
 fn zbkm_app_record(
-    dispatch: &bkcr_resolve::bkcr_Dispatch,
+    dispatch: &bkcrd_dispatch::bkcrd_Dispatch,
     invocation: &str,
     verdict: &bkce_election::bkce_Verdict,
     geography: &bkce_election::bkce_Geography,
     answers: &Path,
     name: &str,
 ) -> Result<(), String> {
-    let mut record = match bkcv_voice::bkcv_Record::bkcv_open(dispatch, invocation)? {
+    let mut record = match bkcrj_journal::bkcrj_Record::bkcrj_open(dispatch, invocation)? {
         Some(record) => record,
         None => return Ok(()),
     };
 
-    record.bkcv_write(&format!(
+    record.bkcrj_write(&format!(
         "the collar '{}' elects {} under geography {} — running {}{}",
         name,
         verdict.elected,
@@ -1886,10 +1905,10 @@ fn zbkm_app_record(
             ))
             .unwrap_or_default(), //
     ))?;
-    record.bkcv_write(
+    record.bkcrj_write(
         "the tenant holds the terminal: an app's arguments and output pass through verbatim, so          what it said went to the console and stands in no member of this family",
     )?;
-    record.bkcv_close()
+    record.bkcrj_close()
 }
 
 /// The suite arm: compose from the collar and run under the declared runner.
@@ -1911,8 +1930,8 @@ fn zbkm_app_record(
 /// never ran — which is the one outcome a launch may never produce.
 fn zbkm_mush_suite(
     repository: &Path,
-    dispatch: &bkcr_resolve::bkcr_Dispatch,
-    collar: &bkcr_resolve::bkcr_Collar,
+    dispatch: &bkcrd_dispatch::bkcrd_Dispatch,
+    collar: &bkcre_resolve::bkcre_Collar,
     name: &str,
     carried: &[OsString],
 ) -> ! {
@@ -2009,7 +2028,7 @@ fn zbkm_mush_suite(
         dispatch,
         collar,
         &launch,
-        collar.bkcr_field("BKRR_TONGUE"),
+        collar.bkcre_field("BKRR_TONGUE"),
         &marks,
     ) {
         Ok(answered) => answered,
@@ -2048,7 +2067,11 @@ const ZBKM_LINEUP_HELP: &str = "lineup <collar>\n  \
 /// NO RUN IS SPAWNED, which is the door's whole promise. It takes no pattern:
 /// what a pattern would select is a question for the door that runs, and
 /// answering it here would make this door a dry run rather than a listing.
-fn zbkm_lineup(repository: &Path, dispatch: &bkcr_resolve::bkcr_Dispatch, rest: &[OsString]) -> ! {
+fn zbkm_lineup(
+    repository: &Path,
+    dispatch: &bkcrd_dispatch::bkcrd_Dispatch,
+    rest: &[OsString],
+) -> ! {
     if rest.len() != 1 {
         bkco_fatal_now!(
             "{}",
@@ -2106,7 +2129,7 @@ fn zbkm_lineup(repository: &Path, dispatch: &bkcr_resolve::bkcr_Dispatch, rest: 
 /// never a second run.
 fn zbkm_lineup_python(
     repository: &Path,
-    dispatch: &bkcr_resolve::bkcr_Dispatch,
+    dispatch: &bkcrd_dispatch::bkcrd_Dispatch,
     resolved: bkcx_python::bkcx_Resolved,
     name: &str,
 ) -> ! {
@@ -2129,7 +2152,7 @@ fn zbkm_lineup_python(
 
     let collar = resolved.collar;
 
-    let seat = match bkcx_python::bkcx_seat(dispatch, &collar) {
+    let seat = match bkcrs_seat::bkcrs_seat(dispatch, &collar) {
         Ok(seat) => seat,
         Err(err) => bkco_fatal_now!(
             "{}",
@@ -2137,7 +2160,7 @@ fn zbkm_lineup_python(
         ),
     };
 
-    if let Err(err) = bkcx_python::bkcx_verify_at(repository, dispatch, &collar, &seat) {
+    if let Err(err) = bkcra_palisade::bkcra_verify_at(repository, dispatch, &collar, &seat) {
         bkco_error_now!(
             "{}",
             err, //
@@ -2145,7 +2168,7 @@ fn zbkm_lineup_python(
         zbkm_fenced();
     }
 
-    let held = match bkcx_python::bkcx_recite(repository, dispatch, &collar, &seat) {
+    let held = match bkcry_pytest::bkcry_recite(repository, dispatch, &collar, &seat) {
         Ok(held) => held,
         Err(err) => bkco_fatal_now!(
             "{}",
@@ -2174,10 +2197,10 @@ fn zbkm_lineup_python(
 /// second chance for one door to act on a collar another would have refused.
 fn zbkm_sound_collar(
     repository: &Path,
-    dispatch: &bkcr_resolve::bkcr_Dispatch,
+    dispatch: &bkcrd_dispatch::bkcrd_Dispatch,
     name: &str,
-) -> bkcr_resolve::bkcr_Resolved {
-    let resolved = match bkcr_resolve::bkcr_resolve(repository, dispatch, name) {
+) -> bkcre_resolve::bkcre_Resolved {
+    let resolved = match bkcre_resolve::bkcre_resolve(repository, dispatch, name) {
         Ok(resolved) => resolved,
         Err(err) => bkco_fatal_now!(
             "{}",
@@ -2221,8 +2244,8 @@ fn zbkm_sound_collar(
 /// step already answered.
 fn zbkm_narrowed(
     repository: &Path,
-    dispatch: &bkcr_resolve::bkcr_Dispatch,
-    collar: &bkcr_resolve::bkcr_Collar,
+    dispatch: &bkcrd_dispatch::bkcrd_Dispatch,
+    collar: &bkcre_resolve::bkcre_Collar,
     name: &str,
     launch: bkcm_mush::bkcm_Launch,
     carried: &[OsString],
@@ -2274,7 +2297,7 @@ fn zbkm_narrowed(
     }
 
     let selection =
-        match bkci_pipeline::bkci_selection(collar.bkcr_field("BKRR_RUNNER"), &narrowing.chosen) {
+        match bkci_pipeline::bkci_selection(collar.bkcre_field("BKRR_RUNNER"), &narrowing.chosen) {
             Ok(selection) => selection,
             Err(err) => bkco_fatal_now!(
                 "{}",
@@ -2316,7 +2339,11 @@ fn zbkm_narrowed(
 /// whole sweep naming each. Never operate on an invalid collar is the rule, and
 /// a door that linted the sound collars and reported the rest would have acted on
 /// half a tree while calling the answer whole.
-fn zbkm_muzzle(repository: &Path, dispatch: &bkcr_resolve::bkcr_Dispatch, rest: &[OsString]) -> ! {
+fn zbkm_muzzle(
+    repository: &Path,
+    dispatch: &bkcrd_dispatch::bkcrd_Dispatch,
+    rest: &[OsString],
+) -> ! {
     if !rest.is_empty() {
         bkco_fatal_now!(
             "'{}' takes nothing and was given {} argument(s) — it sweeps every collar the walk \
@@ -2340,7 +2367,7 @@ fn zbkm_muzzle(repository: &Path, dispatch: &bkcr_resolve::bkcr_Dispatch, rest: 
     let mut refused = false;
 
     for collar in &collars {
-        let manifest = repository.join(collar.bkcr_field("BKRR_MANIFEST"));
+        let manifest = repository.join(collar.bkcre_field("BKRR_MANIFEST"));
         let conf = match bkcz_muzzle::bkcz_conf_dir(repository, collar) {
             Ok(conf) => conf,
             Err(err) => bkco_fatal_now!(
@@ -2369,7 +2396,7 @@ fn zbkm_muzzle(repository: &Path, dispatch: &bkcr_resolve::bkcr_Dispatch, rest: 
         bkco_voice_now!(
             "muzzling {} at {}",
             collar.name,
-            collar.bkcr_field("BKRR_MUZZLE"), //
+            collar.bkcre_field("BKRR_MUZZLE"), //
         );
 
         match bkcz_muzzle::bkcz_lint(repository, dispatch, collar) {
@@ -2436,7 +2463,7 @@ fn zbkm_muzzle(repository: &Path, dispatch: &bkcr_resolve::bkcr_Dispatch, rest: 
 /// reported even where there was nothing to move, because a reader who cannot
 /// tell an install that was unnecessary from one that was never attempted has
 /// been handed a converge they have to go and verify.
-fn zbkm_heel(repository: &Path, dispatch: &bkcr_resolve::bkcr_Dispatch, rest: &[OsString]) -> ! {
+fn zbkm_heel(repository: &Path, dispatch: &bkcrd_dispatch::bkcrd_Dispatch, rest: &[OsString]) -> ! {
     if rest.len() != 1 {
         bkco_fatal_now!(
             "'{}' takes exactly one collar as its imprint and was given {} — the frozen shape is \
@@ -2461,7 +2488,7 @@ fn zbkm_heel(repository: &Path, dispatch: &bkcr_resolve::bkcr_Dispatch, rest: &[
     // always reaching for, so its listing is the more useful thing to hand back.
     // The kibble refusal carries its own roster and is reached by naming a
     // kibble that does not conform, which is a different mistake.
-    if let Ok(resolved) = bkcq_kibble::bkcq_resolve(repository, dispatch.bkcr_weaned(), &name) {
+    if let Ok(resolved) = bkcq_kibble::bkcq_resolve(repository, dispatch.bkcrd_weaned(), &name) {
         zbkm_heel_kibble(repository, dispatch, resolved);
     }
 
@@ -2504,7 +2531,7 @@ fn zbkm_heel(repository: &Path, dispatch: &bkcr_resolve::bkcr_Dispatch, rest: &[
     // the caller may have meant a python collar, that family's walk not being its
     // to take. A refusal listing half the tree sends its reader looking for a
     // typo in the half they did not mean.
-    let resolved = match bkcr_resolve::bkcr_resolve(repository, dispatch, &name) {
+    let resolved = match bkcre_resolve::bkcre_resolve(repository, dispatch, &name) {
         Ok(resolved) => resolved,
         Err(err) => {
             let python = bkcx_python::bkcx_roster(repository, dispatch);
@@ -2566,14 +2593,14 @@ fn zbkm_heel(repository: &Path, dispatch: &bkcr_resolve::bkcr_Dispatch, rest: &[
     // that follows read as expected rather than as a fresh mystery. The kennel
     // judges staleness nowhere: that fence already stands in the declaring
     // crate, and a second one here would be a second thing to keep in step.
-    let exergues = resolved.collar.bkcr_exergue();
+    let exergues = resolved.collar.bkcre_exergue();
     if !exergues.is_empty() {
         bkco_voice_now!(
             "its exergue(s) at {} are struck by {}, which this door does not run — a converge over \
              a stale exergue builds a stale binary, and the fence that catches that stands in the \
              crate rather than here",
             exergues.join(", "),
-            resolved.collar.bkcr_strike().join(" "), //
+            resolved.collar.bkcre_strike().join(" "), //
         );
     }
 
@@ -2657,7 +2684,7 @@ fn zbkm_heel(repository: &Path, dispatch: &bkcr_resolve::bkcr_Dispatch, rest: &[
 /// than lenient: every arm that takes one reads the loosebox again for its own
 /// act and refuses there in its own words, so taking the yard first must not
 /// put a second refusal ahead of the one the door already gives.
-fn zbkm_heel_yard(dispatch: &bkcr_resolve::bkcr_Dispatch) -> Option<bkch_heel::bkch_Yard> {
+fn zbkm_heel_yard(dispatch: &bkcrd_dispatch::bkcrd_Dispatch) -> Option<bkch_heel::bkch_Yard> {
     let loosebox = bkcc_record::bkcc_loosebox(dispatch).ok()?;
 
     match bkch_heel::bkch_yard(&loosebox, |at| {
@@ -2690,14 +2717,14 @@ fn zbkm_heel_yard(dispatch: &bkcr_resolve::bkcr_Dispatch) -> Option<bkch_heel::b
 /// declaration the kennel had already judged unfit.
 fn zbkm_heel_python(
     repository: &Path,
-    dispatch: &bkcr_resolve::bkcr_Dispatch,
+    dispatch: &bkcrd_dispatch::bkcrd_Dispatch,
     resolved: bkcx_python::bkcx_Resolved,
 ) -> ! {
     let name = resolved.collar.name.clone();
 
     // AN ABSENT LOCK DOES NOT BAR THE INSTALL STEP, which on a cold store is what
     // makes a first lock authorable; the converge stops after it and names the
-    // lock-authoring door (`bkch_heel::bkch_python_at`). Every other finding bars.
+    // lock-authoring door (`bkcrn_environed::bkcrn_python_at`). Every other finding bars.
     let barring = resolved.bkcx_findings_but_lock();
 
     if !barring.is_empty() {
@@ -2721,7 +2748,7 @@ fn zbkm_heel_python(
     // of one collar in one checkout sync one environment.
     let _yard = zbkm_heel_yard(dispatch);
 
-    let environed = match bkch_heel::bkch_python(repository, dispatch, &resolved.collar) {
+    let environed = match bkcrn_environed::bkcrn_python(repository, dispatch, &resolved.collar) {
         Ok(environed) => environed,
         Err(err) => {
             bkco_error_now!(
@@ -2765,7 +2792,7 @@ fn zbkm_heel_python(
 /// to different trees.
 fn zbkm_heel_kibble(
     repository: &Path,
-    dispatch: &bkcr_resolve::bkcr_Dispatch,
+    dispatch: &bkcrd_dispatch::bkcrd_Dispatch,
     resolved: bkcq_kibble::bkcq_Resolved,
 ) -> ! {
     let kibble = resolved.kibble;
@@ -2809,13 +2836,13 @@ fn zbkm_heel_kibble(
         residence.display(), //
     );
 
-    match bkch_heel::bkch_kibble(repository, dispatch, &kibble, &feedroom) {
-        Ok(bkch_heel::bkch_Kibbled::Current) => bkco_voice_now!(
+    match bkcrk_kibbled::bkcrk_kibble(repository, dispatch, &kibble, &feedroom) {
+        Ok(bkcrk_kibbled::bkcrk_Kibbled::Current) => bkco_voice_now!(
             "current at {} — the declared version already stands, so nothing was fetched and \
              nothing was built",
             residence.display(), //
         ),
-        Ok(bkch_heel::bkch_Kibbled::Placed(from)) => bkco_voice_now!(
+        Ok(bkcrk_kibbled::bkcrk_Kibbled::Placed(from)) => bkco_voice_now!(
             "fetched {}, digest proven, and placed at {}",
             from,
             residence.display(), //
@@ -2841,8 +2868,8 @@ fn zbkm_heel_kibble(
 /// than a walk keeping one list per family and an order between them.
 #[derive(Clone, Copy)]
 enum zbkm_Course<'a> {
-    Rust(&'a bkcr_resolve::bkcr_Collar),
-    Python(&'a bkcx_python::bkcx_Collar, &'a bkcx_python::bkcx_Seat),
+    Rust(&'a bkcre_resolve::bkcre_Collar),
+    Python(&'a bkcx_python::bkcx_Collar, &'a bkcrs_seat::bkcrs_Seat),
 }
 
 impl<'a> zbkm_Course<'a> {
@@ -2870,13 +2897,13 @@ impl<'a> zbkm_Course<'a> {
 /// rust plane's lint step, and the python guide's linter election is deferred.
 enum zbkm_Bound<'a> {
     Rust {
-        collar: &'a bkcr_resolve::bkcr_Collar,
+        collar: &'a bkcre_resolve::bkcre_Collar,
         launch: bkcm_mush::bkcm_Launch,
         marks: Vec<String>,
     },
     Python {
         collar: &'a bkcx_python::bkcx_Collar,
-        seat: &'a bkcx_python::bkcx_Seat,
+        seat: &'a bkcrs_seat::bkcrs_Seat,
         selection: Vec<OsString>,
     },
 }
@@ -2893,7 +2920,7 @@ impl<'a> zbkm_Bound<'a> {
     /// The runner the collar declares, which spells a selection.
     fn zbkm_runner(&self) -> &str {
         match self {
-            zbkm_Bound::Rust { collar, .. } => collar.bkcr_field("BKRR_RUNNER"),
+            zbkm_Bound::Rust { collar, .. } => collar.bkcre_field("BKRR_RUNNER"),
             zbkm_Bound::Python { collar, .. } => collar.bkcx_field("BKRP_RUNNER"),
         }
     }
@@ -2912,7 +2939,7 @@ impl<'a> zbkm_Bound<'a> {
             zbkm_Bound::Rust { launch, .. } => launch.bkcm_spelling(),
             zbkm_Bound::Python {
                 collar, selection, ..
-            } => bkcx_python::bkcx_run_call(&bkcx_python::bkcx_at(repository, collar), selection)
+            } => bkcry_pytest::bkcry_run_call(&bkcx_python::bkcx_at(repository, collar), selection)
                 .iter()
                 .map(|one| one.to_string_lossy().into_owned())
                 .collect::<Vec<String>>()
@@ -2925,7 +2952,7 @@ impl<'a> zbkm_Bound<'a> {
     fn zbkm_held(
         &self,
         repository: &Path,
-        dispatch: &bkcr_resolve::bkcr_Dispatch,
+        dispatch: &bkcrd_dispatch::bkcrd_Dispatch,
     ) -> Result<Vec<String>, String> {
         match self {
             zbkm_Bound::Rust { collar, .. } => {
@@ -2933,7 +2960,7 @@ impl<'a> zbkm_Bound<'a> {
                 bkci_pipeline::bkci_recite(repository, dispatch, collar, &listing)
             }
             zbkm_Bound::Python { collar, seat, .. } => {
-                bkcx_python::bkcx_recite(repository, dispatch, collar, seat)
+                bkcry_pytest::bkcry_recite(repository, dispatch, collar, seat)
             }
         }
     }
@@ -2942,8 +2969,8 @@ impl<'a> zbkm_Bound<'a> {
     fn zbkm_ran(
         &self,
         repository: &Path,
-        dispatch: &bkcr_resolve::bkcr_Dispatch,
-    ) -> Result<(bkcl_leash::bkcl_Run, bkcv_voice::bkcv_Tally), String> {
+        dispatch: &bkcrd_dispatch::bkcrd_Dispatch,
+    ) -> Result<(bkcl_leash::bkcl_Run, bkcro_tongue::bkcro_Tally), String> {
         match self {
             zbkm_Bound::Rust {
                 collar,
@@ -2954,7 +2981,7 @@ impl<'a> zbkm_Bound<'a> {
                 dispatch,
                 collar,
                 launch,
-                collar.bkcr_field("BKRR_TONGUE"),
+                collar.bkcre_field("BKRR_TONGUE"),
                 marks,
             ),
             zbkm_Bound::Python {
@@ -2967,7 +2994,11 @@ impl<'a> zbkm_Bound<'a> {
 
     /// Whether the course ran nothing, read as its runner presents it, the
     /// course named red where it did.
-    fn zbkm_hollow_read(&self, run: &bkcl_leash::bkcl_Run, tally: &bkcv_voice::bkcv_Tally) -> bool {
+    fn zbkm_hollow_read(
+        &self,
+        run: &bkcl_leash::bkcl_Run,
+        tally: &bkcro_tongue::bkcro_Tally,
+    ) -> bool {
         match self {
             zbkm_Bound::Rust { collar, .. } => zbkm_hollowed(&collar.name, run, tally),
             zbkm_Bound::Python { collar, .. } => zbkm_python_hollowed(&collar.name, run, tally),
@@ -2984,7 +3015,7 @@ impl<'a> zbkm_Bound<'a> {
 /// selected yet.
 fn zbkm_bind<'a>(
     repository: &Path,
-    dispatch: &bkcr_resolve::bkcr_Dispatch,
+    dispatch: &bkcrd_dispatch::bkcrd_Dispatch,
     course: zbkm_Course<'a>,
 ) -> Result<Option<zbkm_Bound<'a>>, String> {
     match course {
@@ -3017,13 +3048,13 @@ fn zbkm_bind<'a>(
 /// composed once here, at the door face, and threaded to the preflight and the
 /// launch both, so the two cannot read two environments.
 fn zbkm_seated<'a>(
-    dispatch: &bkcr_resolve::bkcr_Dispatch,
+    dispatch: &bkcrd_dispatch::bkcrd_Dispatch,
     python: &'a [bkcx_python::bkcx_Collar],
-) -> Vec<(&'a bkcx_python::bkcx_Collar, bkcx_python::bkcx_Seat)> {
+) -> Vec<(&'a bkcx_python::bkcx_Collar, bkcrs_seat::bkcrs_Seat)> {
     python
         .iter()
         .filter(|collar| !collar.bkcx_app())
-        .map(|collar| match bkcx_python::bkcx_seat(dispatch, collar) {
+        .map(|collar| match bkcrs_seat::bkcrs_seat(dispatch, collar) {
             Ok(seat) => (collar, seat),
             Err(err) => bkco_fatal_now!(
                 "{}",
@@ -3036,12 +3067,12 @@ fn zbkm_seated<'a>(
 /// Every course a walk runs: the suite collars of both families, in the order
 /// of their instance directories, so the walk reads the weaned set as one set.
 fn zbkm_courses<'a>(
-    collars: &'a [bkcr_resolve::bkcr_Collar],
-    seated: &'a [(&'a bkcx_python::bkcx_Collar, bkcx_python::bkcx_Seat)],
+    collars: &'a [bkcre_resolve::bkcre_Collar],
+    seated: &'a [(&'a bkcx_python::bkcx_Collar, bkcrs_seat::bkcrs_Seat)],
 ) -> Vec<zbkm_Course<'a>> {
     let mut courses: Vec<zbkm_Course<'a>> = collars
         .iter()
-        .filter(|collar| !collar.bkcr_app())
+        .filter(|collar| !collar.bkcre_app())
         .map(zbkm_Course::Rust)
         .chain(
             seated
@@ -3085,7 +3116,11 @@ fn zbkm_courses<'a>(
 /// kept green: nothing reports green over a red, and one
 /// line per red course is a repair list, where a stop hid every red behind the
 /// first until that one was repaired.
-fn zbkm_derby(repository: &Path, dispatch: &bkcr_resolve::bkcr_Dispatch, rest: &[OsString]) -> ! {
+fn zbkm_derby(
+    repository: &Path,
+    dispatch: &bkcrd_dispatch::bkcrd_Dispatch,
+    rest: &[OsString],
+) -> ! {
     if !rest.is_empty() {
         bkco_fatal_now!(
             "'{}' takes nothing and was given {} argument(s) — it runs every suite collar the walk \
@@ -3309,7 +3344,7 @@ fn zbkm_derby(repository: &Path, dispatch: &bkcr_resolve::bkcr_Dispatch, rest: &
 /// without its sweep, which is a door nobody elected.
 fn zbkm_futurity(
     repository: &Path,
-    dispatch: &bkcr_resolve::bkcr_Dispatch,
+    dispatch: &bkcrd_dispatch::bkcrd_Dispatch,
     rest: &[OsString],
 ) -> ! {
     if rest.is_empty() {
@@ -3595,11 +3630,11 @@ fn zbkm_futurity(
 /// beside the courses it runs and launches nothing of them.
 fn zbkm_preflight(
     repository: &Path,
-    dispatch: &bkcr_resolve::bkcr_Dispatch,
-    collars: &[bkcr_resolve::bkcr_Collar],
-    seated: &[(&bkcx_python::bkcx_Collar, bkcx_python::bkcx_Seat)],
+    dispatch: &bkcrd_dispatch::bkcrd_Dispatch,
+    collars: &[bkcre_resolve::bkcre_Collar],
+    seated: &[(&bkcx_python::bkcx_Collar, bkcrs_seat::bkcrs_Seat)],
     colophon: &str,
-) -> Vec<(String, bkcx_python::bkcx_Unhitched)> {
+) -> Vec<(String, bkcra_palisade::bkcra_Unhitched)> {
     let ready = zbkm_ready(repository, dispatch, collars, seated);
 
     if ready.absent.is_empty() {
@@ -3610,8 +3645,8 @@ fn zbkm_preflight(
         "{}",
         bkcd_preflight::bkcd_unready(
             &ready.absent,
-            &bkco_output::bkco_door(dispatch.bkcr_tabtargets(), colophon),
-            dispatch.bkcr_tabtargets(),
+            &bkco_output::bkco_door(dispatch.bkcrd_tabtargets(), colophon),
+            dispatch.bkcrd_tabtargets(),
         ), //
     );
 
@@ -3625,9 +3660,9 @@ fn zbkm_preflight(
 /// on, before and after its heels, and never a second account of it.
 fn zbkm_ready(
     repository: &Path,
-    dispatch: &bkcr_resolve::bkcr_Dispatch,
-    collars: &[bkcr_resolve::bkcr_Collar],
-    seated: &[(&bkcx_python::bkcx_Collar, bkcx_python::bkcx_Seat)],
+    dispatch: &bkcrd_dispatch::bkcrd_Dispatch,
+    collars: &[bkcre_resolve::bkcre_Collar],
+    seated: &[(&bkcx_python::bkcx_Collar, bkcrs_seat::bkcrs_Seat)],
 ) -> bkcd_preflight::bkcd_Ready {
     let feedroom = match bkcq_kibble::bkcq_feedroom(dispatch) {
         Ok(feedroom) => feedroom,
@@ -3635,7 +3670,7 @@ fn zbkm_ready(
             "{} — the tree's preconditions cannot be read without a kibble root: {}",
             err,
             bkco_output::bkco_door(
-                dispatch.bkcr_tabtargets(),
+                dispatch.bkcrd_tabtargets(),
                 bkco_output::BKCO_COLOPHON_WHISTLE
             ), //
         ),
@@ -3648,7 +3683,7 @@ fn zbkm_ready(
     // root is.
     let geography = zbkm_geography(repository);
 
-    let python: Vec<(&bkcx_python::bkcx_Collar, &bkcx_python::bkcx_Seat)> = seated
+    let python: Vec<(&bkcx_python::bkcx_Collar, &bkcrs_seat::bkcrs_Seat)> = seated
         .iter()
         .map(|(collar, seat)| (*collar, seat))
         .collect();
@@ -3733,7 +3768,11 @@ enum zbkm_Supply {
 ///
 /// WHAT NEITHER SUPPLIES REFUSES, named as the derby names it: a moved lock is
 /// the operator's to re-derive and commit, and no tool commits.
-fn zbkm_rebed(repository: &Path, dispatch: &bkcr_resolve::bkcr_Dispatch, rest: &[OsString]) -> ! {
+fn zbkm_rebed(
+    repository: &Path,
+    dispatch: &bkcrd_dispatch::bkcrd_Dispatch,
+    rest: &[OsString],
+) -> ! {
     if !rest.is_empty() {
         bkco_fatal_now!(
             "'{}' takes nothing and was given {} argument(s) — it converges whatever the derby's \
@@ -3793,7 +3832,7 @@ fn zbkm_rebed(repository: &Path, dispatch: &bkcr_resolve::bkcr_Dispatch, rest: &
                     bkcd_preflight::bkcd_unsupplied(
                         &ready.absent,
                         &bkco_output::bkco_call(
-                            dispatch.bkcr_tabtargets(),
+                            dispatch.bkcrd_tabtargets(),
                             bkco_output::BKCO_VERB_REBED,
                             None
                         )
@@ -3937,18 +3976,18 @@ fn zbkm_supply_said(act: &zbkm_Supply) -> String {
 ///
 /// IN PROCESS, BECAUSE THE HEEL DOOR READS THE WEANED SET ALONE, and this
 /// declaration stands in no weaned copy: it is what one of the kit's own suites
-/// reaches. The acts are the heel arms' own (`bkch_heel::bkch_kibble`,
-/// `bkch_heel::bkch_python`), handed this dispatch reading the brood as its set
-/// (`bkcr_from_brood`), so only the set the declaration is read from differs;
+/// reaches. The acts are the heel arms' own (`bkcrk_kibbled::bkcrk_kibble`,
+/// `bkcrn_environed::bkcrn_python`), handed this dispatch reading the brood as its set
+/// (`bkcrd_from_brood`), so only the set the declaration is read from differs;
 /// the findings gate stands ahead of each act as it stands at the heel door,
 /// and a python act holds the checkout's yard as the heel door's does.
 fn zbkm_brood_heel(
     repository: &Path,
-    dispatch: &bkcr_resolve::bkcr_Dispatch,
+    dispatch: &bkcrd_dispatch::bkcrd_Dispatch,
     name: &str,
     brood: &Path,
 ) -> Result<String, String> {
-    let bred = dispatch.bkcr_from_brood(brood);
+    let bred = dispatch.bkcrd_from_brood(brood);
 
     let kibbled = bkcq_kibble::bkcq_walk(repository, brood)?
         .iter()
@@ -3970,12 +4009,12 @@ fn zbkm_brood_heel(
         let feedroom = bkcq_kibble::bkcq_feedroom(&bred)?;
         let residence = resolved.kibble.bkcq_residence(&feedroom);
 
-        return match bkch_heel::bkch_kibble(repository, &bred, &resolved.kibble, &feedroom)? {
-            bkch_heel::bkch_Kibbled::Current => Ok(format!(
+        return match bkcrk_kibbled::bkcrk_kibble(repository, &bred, &resolved.kibble, &feedroom)? {
+            bkcrk_kibbled::bkcrk_Kibbled::Current => Ok(format!(
                 "current at {}, so nothing was fetched",
                 residence.display(), //
             )),
-            bkch_heel::bkch_Kibbled::Placed(from) => Ok(format!(
+            bkcrk_kibbled::bkcrk_Kibbled::Placed(from) => Ok(format!(
                 "fetched {}, digest proven, and placed at {}",
                 from,
                 residence.display(), //
@@ -3998,7 +4037,7 @@ fn zbkm_brood_heel(
 
     let _yard = zbkm_heel_yard(dispatch);
 
-    let environed = bkch_heel::bkch_python(repository, &bred, &resolved.collar)?;
+    let environed = bkcrn_environed::bkcrn_python(repository, &bred, &resolved.collar)?;
 
     bkco_trace_now!(
         "{}",
@@ -4060,21 +4099,21 @@ struct zbkm_Fetched {
 /// drive's own.
 fn zbkm_fetched(
     repository: &Path,
-    dispatch: &bkcr_resolve::bkcr_Dispatch,
-    collars: &[bkcr_resolve::bkcr_Collar],
+    dispatch: &bkcrd_dispatch::bkcrd_Dispatch,
+    collars: &[bkcre_resolve::bkcre_Collar],
 ) -> zbkm_Fetched {
     let mut manifests: Vec<PathBuf> = Vec::new();
 
     for collar in collars {
-        let manifest = repository.join(collar.bkcr_field("BKRR_MANIFEST"));
+        let manifest = repository.join(collar.bkcre_field("BKRR_MANIFEST"));
         if manifests.contains(&manifest) {
             continue;
         }
         manifests.push(manifest);
     }
 
-    let cargo_home = match bkcl_leash::bkcl_fenced(dispatch) {
-        Ok(tackroom) => bkcl_leash::bkcl_cargo_home(&tackroom),
+    let cargo_home = match bkcrf_fence::bkcrf_fenced(dispatch) {
+        Ok(tackroom) => bkcrc_channel::bkcrc_cargo_home(&tackroom),
         Err(err) => bkco_fatal_now!(
             "{}",
             err, //
@@ -4089,17 +4128,17 @@ fn zbkm_fetched(
     );
 
     for manifest in &manifests {
-        let fetched = bkcv_voice::bkcv_Cargo::bkcv_fetch(
+        let fetched = bkcrg_cargo::bkcrg_Cargo::bkcrg_fetch(
             dispatch,
-            &bkcv_voice::bkcv_Record::bkcv_invocation(),
+            &bkcrj_journal::bkcrj_Record::bkcrj_invocation(),
         )
         .and_then(|mut voice| {
-            voice.bkcv_launch(&format!(
+            voice.bkcrg_launch(&format!(
                 "launching: {} over {}",
                 ZBKM_FETCH,
                 manifest.display(), //
             ))?;
-            voice.bkcv_ride(|cadence, heed| {
+            voice.bkcrg_ride(|cadence, heed| {
                 bkcl_leash::bkcl_attend(
                     repository,
                     dispatch,
@@ -4187,7 +4226,7 @@ fn zbkm_archives(cargo_home: &Path) -> usize {
 /// does not stand strictly inside the tackroom the fence proved, or strictly
 /// inside the loosebox, refuses the whole drive with nothing removed, and a
 /// removal takes only what a sighting yielded.
-fn zbkm_bleach(dispatch: &bkcr_resolve::bkcr_Dispatch, rest: &[OsString]) -> ! {
+fn zbkm_bleach(dispatch: &bkcrd_dispatch::bkcrd_Dispatch, rest: &[OsString]) -> ! {
     if !rest.is_empty() {
         bkco_fatal_now!(
             "'{}' takes nothing and was given {} argument(s) — it empties what the kennel \
@@ -4197,7 +4236,7 @@ fn zbkm_bleach(dispatch: &bkcr_resolve::bkcr_Dispatch, rest: &[OsString]) -> ! {
         );
     }
 
-    let tackroom = match bkcl_leash::bkcl_fenced(dispatch) {
+    let tackroom = match bkcrf_fence::bkcrf_fenced(dispatch) {
         Ok(tackroom) => tackroom,
         Err(err) => bkco_fatal_now!(
             "{}",
@@ -4222,11 +4261,11 @@ fn zbkm_bleach(dispatch: &bkcr_resolve::bkcr_Dispatch, rest: &[OsString]) -> ! {
     };
 
     let mut roots: Vec<PathBuf> = vec![
-        bkcl_leash::bkcl_rustup_home(&tackroom),
-        bkcl_leash::bkcl_cargo_home(&tackroom),
+        bkcrc_channel::bkcrc_rustup_home(&tackroom),
+        bkcrc_channel::bkcrc_cargo_home(&tackroom),
     ];
     roots.push(feedroom.bkcq_root().to_path_buf());
-    roots.extend(bkcx_python::bkcx_provisions_at(&loosebox, &tackroom));
+    roots.extend(bkcrs_seat::bkcrs_provisions_at(&loosebox, &tackroom));
 
     let sighted: Vec<bkcy_sweep::bkcy_Sighting> = roots
         .into_iter()
@@ -4288,7 +4327,7 @@ fn zbkm_bleach(dispatch: &bkcr_resolve::bkcr_Dispatch, rest: &[OsString]) -> ! {
         removed,
         sighted.len(),
         bkco_output::bkco_call(
-            dispatch.bkcr_tabtargets(),
+            dispatch.bkcrd_tabtargets(),
             bkco_output::BKCO_VERB_REBED,
             None
         ), //
@@ -4325,7 +4364,7 @@ fn zbkm_bleach(dispatch: &bkcr_resolve::bkcr_Dispatch, rest: &[OsString]) -> ! {
 /// record it has left the yard in a state the next door cannot reason about, and
 /// a build let through on top of that is exactly the silent staleness the
 /// cadence exists to bound.
-fn zbkm_deloused(repository: &Path, dispatch: &bkcr_resolve::bkcr_Dispatch) {
+fn zbkm_deloused(repository: &Path, dispatch: &bkcrd_dispatch::bkcrd_Dispatch) {
     let day = match bkcn_delouse::bkcn_day(dispatch) {
         Ok(day) => day,
         Err(err) => {
@@ -4588,8 +4627,8 @@ fn zbkm_deloused(repository: &Path, dispatch: &bkcr_resolve::bkcr_Dispatch) {
 /// their set verdict.
 fn zbkm_muzzled(
     repository: &Path,
-    dispatch: &bkcr_resolve::bkcr_Dispatch,
-    collar: &bkcr_resolve::bkcr_Collar,
+    dispatch: &bkcrd_dispatch::bkcrd_Dispatch,
+    collar: &bkcre_resolve::bkcre_Collar,
     name: &str,
 ) -> Option<Vec<String>> {
     match bkcz_muzzle::bkcz_lint(repository, dispatch, collar) {
@@ -4601,7 +4640,7 @@ fn zbkm_muzzled(
             let mut marks = vec![format!(
                 "muzzled: {} at {}",
                 name,
-                collar.bkcr_field("BKRR_MUZZLE"), //
+                collar.bkcre_field("BKRR_MUZZLE"), //
             )];
             marks.extend(report.lines().map(str::to_string));
             Some(marks)
@@ -4652,7 +4691,7 @@ fn zbkm_fallen(
     red: &[&str],
     muzzled: &[&str],
     idle: &[&str],
-    unhitched: &[(String, bkcx_python::bkcx_Unhitched)],
+    unhitched: &[(String, bkcra_palisade::bkcra_Unhitched)],
 ) {
     if red.is_empty() && muzzled.is_empty() {
         return;
@@ -4704,14 +4743,14 @@ fn zbkm_fallen(
 /// declarations, and nothing of them is launched, listed or recorded.
 fn zbkm_unhitch(
     courses: &mut Vec<zbkm_Course<'_>>,
-    unhitched: &[(String, bkcx_python::bkcx_Unhitched)],
+    unhitched: &[(String, bkcra_palisade::bkcra_Unhitched)],
 ) {
     courses.retain(|course| !unhitched.iter().any(|(name, _)| name == course.zbkm_name()));
 }
 
 /// The unhitched courses as one sentence: each collar beside its project's own
 /// words.
-fn zbkm_unhitched_listed(unhitched: &[(String, bkcx_python::bkcx_Unhitched)]) -> String {
+fn zbkm_unhitched_listed(unhitched: &[(String, bkcra_palisade::bkcra_Unhitched)]) -> String {
     let named: Vec<String> = unhitched
         .iter()
         .map(|(name, declared)| {
@@ -4737,7 +4776,7 @@ fn zbkm_unhitched_listed(unhitched: &[(String, bkcx_python::bkcx_Unhitched)]) ->
 /// AN UNHITCHED COURSE MOVES NO EXIT, so it rides the green verdict rather than
 /// a line of its own: a reader of the set verdict sees every course the walk
 /// stepped past, and why, in the line that says the walk was green.
-fn zbkm_unhitched_said(unhitched: &[(String, bkcx_python::bkcx_Unhitched)]) -> String {
+fn zbkm_unhitched_said(unhitched: &[(String, bkcra_palisade::bkcra_Unhitched)]) -> String {
     if unhitched.is_empty() {
         String::new()
     } else {
@@ -4804,7 +4843,7 @@ fn zbkm_named<'a>(courses: &[zbkm_Course<'a>]) -> Vec<&'a str> {
 /// reports a clean zero and carries no flag to say otherwise, so for that runner
 /// this reading is the only thing standing between an empty suite and a green
 /// tree.
-fn zbkm_hollow(collar: &str, run: &bkcl_leash::bkcl_Run, tally: &bkcv_voice::bkcv_Tally) {
+fn zbkm_hollow(collar: &str, run: &bkcl_leash::bkcl_Run, tally: &bkcro_tongue::bkcro_Tally) {
     if zbkm_hollowed(collar, run, tally) {
         zbkm_barred();
     }
@@ -4813,7 +4852,11 @@ fn zbkm_hollow(collar: &str, run: &bkcl_leash::bkcl_Run, tally: &bkcv_voice::bkc
 /// The hollow reading without its exit, for a walk that presses on past a red
 /// course: the course is named red here, and the caller counts it among the
 /// walk's reds rather than ending the walk on the single course's verdict.
-fn zbkm_hollowed(collar: &str, run: &bkcl_leash::bkcl_Run, tally: &bkcv_voice::bkcv_Tally) -> bool {
+fn zbkm_hollowed(
+    collar: &str,
+    run: &bkcl_leash::bkcl_Run,
+    tally: &bkcro_tongue::bkcro_Tally,
+) -> bool {
     if !run.bkcl_landed() || tally.ran > 0 {
         return false;
     }
@@ -4830,7 +4873,7 @@ fn zbkm_hollowed(collar: &str, run: &bkcl_leash::bkcl_Run, tally: &bkcv_voice::b
 /// it: an empty collection is already nonzero there, so the gate above could
 /// never fire and a python course asked to run nothing would hand its caller
 /// pytest's number instead of the kennel's. This arm reads that one exit
-/// (`bkcx_python::BKCX_PYTEST_EMPTY`, where the membrane stands) and bars as the
+/// (`bkcry_pytest::BKCRY_PYTEST_EMPTY`, where the membrane stands) and bars as the
 /// gate above does, so a caller reading an exit gets one verdict whatever ran
 /// underneath.
 ///
@@ -4839,7 +4882,7 @@ fn zbkm_hollowed(collar: &str, run: &bkcl_leash::bkcl_Run, tally: &bkcv_voice::b
 /// things, and requiring both means a future pytest that reused this exit for
 /// something else could not quietly turn a course that DID run cases into a
 /// hollow refusal.
-fn zbkm_python_hollow(collar: &str, run: &bkcl_leash::bkcl_Run, tally: &bkcv_voice::bkcv_Tally) {
+fn zbkm_python_hollow(collar: &str, run: &bkcl_leash::bkcl_Run, tally: &bkcro_tongue::bkcro_Tally) {
     if zbkm_python_hollowed(collar, run, tally) {
         zbkm_barred();
     }
@@ -4850,9 +4893,9 @@ fn zbkm_python_hollow(collar: &str, run: &bkcl_leash::bkcl_Run, tally: &bkcv_voi
 fn zbkm_python_hollowed(
     collar: &str,
     run: &bkcl_leash::bkcl_Run,
-    tally: &bkcv_voice::bkcv_Tally,
+    tally: &bkcro_tongue::bkcro_Tally,
 ) -> bool {
-    if run.code != Some(bkcx_python::BKCX_PYTEST_EMPTY) || tally.ran > 0 {
+    if run.code != Some(bkcry_pytest::BKCRY_PYTEST_EMPTY) || tally.ran > 0 {
         return false;
     }
 
@@ -4875,7 +4918,7 @@ fn zbkm_hollow_say(collar: &str, run: &bkcl_leash::bkcl_Run) {
 /// THE COUNTS PRINT ONLY OVER A FINISHED RUN, on the voice's own rule
 /// (`bkcv_voice::bkcv_unfinished`), so this line and the verdict above it say
 /// one thing.
-fn zbkm_red_said(run: &bkcl_leash::bkcl_Run, tally: &bkcv_voice::bkcv_Tally) -> String {
+fn zbkm_red_said(run: &bkcl_leash::bkcl_Run, tally: &bkcro_tongue::bkcro_Tally) -> String {
     match bkcv_voice::bkcv_unfinished(run.code, run.cut.as_deref(), tally) {
         Some(unfinished) => unfinished,
         None => format!(
@@ -4929,10 +4972,10 @@ fn zbkm_exit_as_ran(run: &bkcl_leash::bkcl_Run) -> ! {
 /// course the suite held exactly what it drove, which is why the held count
 /// falls back to the tally rather than costing a second listing.
 fn zbkm_record(
-    dispatch: &bkcr_resolve::bkcr_Dispatch,
+    dispatch: &bkcrd_dispatch::bkcrd_Dispatch,
     collar: &str,
     run: &bkcl_leash::bkcl_Run,
-    tally: &bkcv_voice::bkcv_Tally,
+    tally: &bkcro_tongue::bkcro_Tally,
     narrowing: Option<&bkci_pipeline::bkci_Narrowing>,
     taken: std::time::Duration,
 ) {
@@ -4945,10 +4988,10 @@ fn zbkm_record(
 /// says the course ran green and its record did not land, already named red
 /// here; true says the record landed or none was owed.
 fn zbkm_banked(
-    dispatch: &bkcr_resolve::bkcr_Dispatch,
+    dispatch: &bkcrd_dispatch::bkcrd_Dispatch,
     collar: &str,
     run: &bkcl_leash::bkcl_Run,
-    tally: &bkcv_voice::bkcv_Tally,
+    tally: &bkcro_tongue::bkcro_Tally,
     narrowing: Option<&bkci_pipeline::bkci_Narrowing>,
     taken: std::time::Duration,
 ) -> bool {
@@ -5010,7 +5053,11 @@ fn zbkm_banked(
 /// IT TAKES NOTHING, on scoop's ground: the sweep is a statement about the whole
 /// yard, and a door naming one collar would suggest the day could be taken for
 /// part of it.
-fn zbkm_delouse(repository: &Path, dispatch: &bkcr_resolve::bkcr_Dispatch, rest: &[OsString]) -> ! {
+fn zbkm_delouse(
+    repository: &Path,
+    dispatch: &bkcrd_dispatch::bkcrd_Dispatch,
+    rest: &[OsString],
+) -> ! {
     if !rest.is_empty() {
         bkco_fatal_now!(
             "'{}' takes nothing and was given {} argument(s) — the day's sweep takes the whole \
@@ -5042,7 +5089,11 @@ fn zbkm_delouse(repository: &Path, dispatch: &bkcr_resolve::bkcr_Dispatch, rest:
 /// one this door may delete. A sweep that removed as it walked would have
 /// emptied half a yard before meeting the refusal that says it should not have
 /// started.
-fn zbkm_scoop(repository: &Path, dispatch: &bkcr_resolve::bkcr_Dispatch, rest: &[OsString]) -> ! {
+fn zbkm_scoop(
+    repository: &Path,
+    dispatch: &bkcrd_dispatch::bkcrd_Dispatch,
+    rest: &[OsString],
+) -> ! {
     if !rest.is_empty() {
         bkco_fatal_now!(
             "'{}' takes nothing and was given {} argument(s) — it sweeps every collar the walk \
@@ -5106,7 +5157,7 @@ fn zbkm_scoop(repository: &Path, dispatch: &bkcr_resolve::bkcr_Dispatch, rest: &
     let python = zbkm_python_collars(repository, dispatch, "swept");
 
     for collar in &python {
-        let seat = match bkcx_python::bkcx_seat(dispatch, collar) {
+        let seat = match bkcrs_seat::bkcrs_seat(dispatch, collar) {
             Ok(seat) => seat,
             Err(err) => bkco_fatal_now!(
                 "{}",
@@ -5253,7 +5304,7 @@ fn zbkm_scoop(repository: &Path, dispatch: &bkcr_resolve::bkcr_Dispatch, rest: &
 /// name neither family.
 fn zbkm_python_collars(
     repository: &Path,
-    dispatch: &bkcr_resolve::bkcr_Dispatch,
+    dispatch: &bkcrd_dispatch::bkcrd_Dispatch,
     acted: &str,
 ) -> Vec<bkcx_python::bkcx_Collar> {
     let (collars, unsound) = zbkm_python_read(repository, dispatch);
@@ -5267,9 +5318,9 @@ fn zbkm_python_collars(
 /// said where it is met — and the count of them, the refusal being the caller's.
 fn zbkm_python_read(
     repository: &Path,
-    dispatch: &bkcr_resolve::bkcr_Dispatch,
+    dispatch: &bkcrd_dispatch::bkcrd_Dispatch,
 ) -> (Vec<bkcx_python::bkcx_Collar>, usize) {
-    let instances = match bkcx_python::bkcx_walk(repository, dispatch.bkcr_weaned()) {
+    let instances = match bkcx_python::bkcx_walk(repository, dispatch.bkcrd_weaned()) {
         Ok(instances) => instances,
         Err(err) => bkco_fatal_now!(
             "{}",
@@ -5323,9 +5374,9 @@ fn zbkm_python_read(
 /// unsound one.
 fn zbkm_collars(
     repository: &Path,
-    dispatch: &bkcr_resolve::bkcr_Dispatch,
+    dispatch: &bkcrd_dispatch::bkcrd_Dispatch,
     acted: &str,
-) -> Vec<bkcr_resolve::bkcr_Collar> {
+) -> Vec<bkcre_resolve::bkcre_Collar> {
     let (collars, unsound) = zbkm_rust_read(repository, dispatch);
 
     zbkm_unsound(unsound, collars.len(), acted);
@@ -5337,9 +5388,9 @@ fn zbkm_collars(
 /// where it is met — and the count of them, the refusal being the caller's.
 fn zbkm_rust_read(
     repository: &Path,
-    dispatch: &bkcr_resolve::bkcr_Dispatch,
-) -> (Vec<bkcr_resolve::bkcr_Collar>, usize) {
-    let instances = match bkcr_resolve::bkcr_walk(repository, dispatch.bkcr_weaned()) {
+    dispatch: &bkcrd_dispatch::bkcrd_Dispatch,
+) -> (Vec<bkcre_resolve::bkcre_Collar>, usize) {
+    let instances = match bkcre_resolve::bkcre_walk(repository, dispatch.bkcrd_weaned()) {
         Ok(instances) => instances,
         Err(err) => bkco_fatal_now!(
             "{}",
@@ -5347,7 +5398,7 @@ fn zbkm_rust_read(
         ),
     };
 
-    let mut collars: Vec<bkcr_resolve::bkcr_Collar> = Vec::new();
+    let mut collars: Vec<bkcre_resolve::bkcre_Collar> = Vec::new();
     let mut unsound = 0usize;
 
     for instance in &instances {
@@ -5359,7 +5410,7 @@ fn zbkm_rust_read(
             ),
         };
 
-        let resolved = match bkcr_resolve::bkcr_resolve(repository, dispatch, &name) {
+        let resolved = match bkcre_resolve::bkcre_resolve(repository, dispatch, &name) {
             Ok(resolved) => resolved,
             Err(err) => bkco_fatal_now!(
                 "{}",
@@ -5398,10 +5449,10 @@ fn zbkm_rust_read(
 /// would hide the second's behind a repair and a fresh drive.
 fn zbkm_yard(
     repository: &Path,
-    dispatch: &bkcr_resolve::bkcr_Dispatch,
+    dispatch: &bkcrd_dispatch::bkcrd_Dispatch,
     acted: &str,
 ) -> (
-    Vec<bkcr_resolve::bkcr_Collar>,
+    Vec<bkcre_resolve::bkcre_Collar>,
     Vec<bkcx_python::bkcx_Collar>,
 ) {
     let (rust, rust_unsound) = zbkm_rust_read(repository, dispatch);
@@ -5460,7 +5511,7 @@ fn zbkm_unsound(unsound: usize, walked: usize, acted: &str) {
 /// consumed would match nothing — which that guard reads as passing.
 fn zbkm_register(
     repository: &Path,
-    dispatch: &bkcr_resolve::bkcr_Dispatch,
+    dispatch: &bkcrd_dispatch::bkcrd_Dispatch,
     arguments: &[OsString],
 ) -> ! {
     let verb = arguments[0].to_string_lossy().into_owned();

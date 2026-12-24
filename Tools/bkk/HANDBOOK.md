@@ -189,7 +189,7 @@ Every verdict says which geography it read — self, or dispatched with its deli
 
 ### The Loosebox under a dispatch
 
-On a plain station the Loosebox stands beside the worktree, as the README's glossary says.
+On a plain station the Loosebox stands beside the worktree, as the kit's glossary, `Tools/bkk/GLOSSARY.md`, says.
 A door run in a linked worktree keeps its Loosebox on station ground beside that worktree, and a dispatcher that hands a door roots of its own places it where those roots say.
 
 On every road a door reads the root from one variable and computes nothing, and an absent root refuses rather than falling back.

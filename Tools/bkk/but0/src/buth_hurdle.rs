@@ -83,7 +83,7 @@ impl buth_Bench {
     /// that body a weaker assertion than it reads as.
     pub fn buth_seat(name: &str, modules: &[&str], body: &str) -> buth_Bench {
         let lure = bktu_Lure::bktu_compose(name);
-        let tabtarget = lure.bktu_substrate_seat(&format!(
+        let tabtarget = lure.bktrb_substrate_seat(&format!(
             "#!/bin/bash\n\
              set -euo pipefail\n\
              {sources}{body}\n",
@@ -113,7 +113,7 @@ impl buth_Bench {
             .collect();
         let out = self
             .lure
-            .bktu_dispatch_stating(&self.tabtarget, args, &stated);
+            .bktrb_dispatch_stating(&self.tabtarget, args, &stated);
 
         let mut text = String::from_utf8_lossy(&out.stdout).into_owned();
         text.push_str(&String::from_utf8_lossy(&out.stderr));

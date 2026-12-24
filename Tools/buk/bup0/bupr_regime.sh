@@ -70,9 +70,9 @@ zbupr_sentinel() {
 bupr_section_begin() {
   zbupr_sentinel
   zbuym_sentinel
-  local z_title="${1}"
-  local z_gate_var=${2:-}
-  local z_gate_value=${3:-}
+  local -r z_title="${1:-}"
+  local -r z_gate_var=${2:-}
+  local -r z_gate_value=${3:-}
 
   z_bupr_section_suppressed=()
   z_bupr_section_gate_desc=""
@@ -81,7 +81,7 @@ bupr_section_begin() {
     local -r z_name_lead="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz_"
     [[ "${z_gate_var}" =~ ^[${z_name_lead}][${z_name_lead}0123456789]*$ ]] \
       || buc_die_now "bupr_section_begin: invalid gate variable name: '${z_gate_var}'"
-    local z_actual=${!z_gate_var:-}
+    local -r z_actual=${!z_gate_var:-}
     if test "${z_actual}" = "${z_gate_value}"; then
       z_bupr_section_active=1
     else
@@ -138,7 +138,8 @@ bupr_section_item() {
 
   # Collapsed section — track and skip
   if test "${z_bupr_section_active}" = 0; then
-    z_bupr_section_suppressed+=("${1}")
+    test -n "${1:-}" || buc_die_now "bupr_section_item: variable name required"
+    z_bupr_section_suppressed+=("${1:-}")
     return 0
   fi
 
@@ -152,10 +153,11 @@ bupr_section_item() {
 zbupr_render_field() {
   zbupr_sentinel
   zbuym_sentinel
-  local z_varname="${1}"
-  local z_type="${2}"
-  local z_req="${3}"
-  local z_desc="${4}"
+  local -r z_varname="${1:-}"
+  local -r z_type="${2:-}"
+  local -r z_req="${3:-}"
+  local -r z_desc="${4:-}"
+  test -n "${z_type}" || buc_die_now "zbupr_render_field: type required"
   local -r z_name_lead="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz_"
   [[ "${z_varname}" =~ ^[${z_name_lead}][${z_name_lead}0123456789]*$ ]] \
     || buc_die_now "zbupr_render_field: invalid variable name: '${z_varname}'"
@@ -167,7 +169,7 @@ zbupr_render_field() {
   fi
 
   # Name color: green when set, yellow when not set
-  local z_nc
+  local z_nc=""
   if test -n "${z_value}"; then
     z_nc=${BUYC_GREEN}
   else

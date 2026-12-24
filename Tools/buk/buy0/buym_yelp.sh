@@ -242,9 +242,9 @@ buym_link_yawp() {
 buym_tt_path() {
   zbuym_sentinel
   local -r z_colophon="${1:-}"
-  local z_matches
+  local z_matches=()
   if test -n "${2:-}"; then
-    z_matches=("${BURD_TABTARGET_DIR}/${z_colophon}."*".${2}.sh")
+    z_matches=("${BURD_TABTARGET_DIR}/${z_colophon}."*".${2:-}.sh")
   else
     z_matches=("${BURD_TABTARGET_DIR}/${z_colophon}."*)
   fi
@@ -292,7 +292,7 @@ buym_tt_yawp() {
   local z_path="${z_buym_tt_path}"
   if test -z "${z_path}"; then
     if test -n "${2:-}"; then
-      z_path="??${z_colophon}.${2}??"
+      z_path="??${z_colophon}.${2:-}??"
     else
       z_path="??${z_colophon}??"
     fi
@@ -334,7 +334,7 @@ buym_fail_yawp() {
 
 buym_format_yawp() {
   zbuym_sentinel
-  local z_ambient="${1:-}"
+  local -r z_ambient="${1:-}"
   local z_str="${2:-}"
 
   # If string has no diastema markers, fast path
@@ -351,11 +351,14 @@ buym_format_yawp() {
   # regex extraction before simple replacement can work.
 
   # Process HREF markers
-  local z_href_pattern="${ZBUYM_DIASTEMA_HREF_URL}([^${ZBUYM_DIASTEMA_HREF_TEXT}]*)${ZBUYM_DIASTEMA_HREF_TEXT}([^${ZBUYM_DIASTEMA_END}]*)${ZBUYM_DIASTEMA_END}"
+  local -r z_href_pattern="${ZBUYM_DIASTEMA_HREF_URL}([^${ZBUYM_DIASTEMA_HREF_TEXT}]*)${ZBUYM_DIASTEMA_HREF_TEXT}([^${ZBUYM_DIASTEMA_END}]*)${ZBUYM_DIASTEMA_END}"
+  local z_href_url=""
+  local z_href_text=""
+  local z_href_full=""
   while [[ "${z_str}" =~ ${z_href_pattern} ]]; do
-    local z_href_url="${BASH_REMATCH[1]}"
-    local z_href_text="${BASH_REMATCH[2]}"
-    local z_href_full="${BASH_REMATCH[0]}"
+    z_href_url="${BASH_REMATCH[1]}"
+    z_href_text="${BASH_REMATCH[2]}"
+    z_href_full="${BASH_REMATCH[0]}"
     local z_href_replacement=""
     if test "${z_buym_use_hyperlinks}" = "1"; then
       z_href_replacement="${BUYC_HREF}${ZBUYM_ESC}]8;;${z_href_url}${ZBUYM_ESC}\\${z_href_text}${ZBUYM_ESC}]8;;${ZBUYM_ESC}\\${BUYC_RESET}${z_ambient}"
@@ -370,11 +373,14 @@ buym_format_yawp() {
   done
 
   # Process LINK markers
-  local z_link_pattern="${ZBUYM_DIASTEMA_LINK_URL}([^${ZBUYM_DIASTEMA_LINK_TEXT}]*)${ZBUYM_DIASTEMA_LINK_TEXT}([^${ZBUYM_DIASTEMA_END}]*)${ZBUYM_DIASTEMA_END}"
+  local -r z_link_pattern="${ZBUYM_DIASTEMA_LINK_URL}([^${ZBUYM_DIASTEMA_LINK_TEXT}]*)${ZBUYM_DIASTEMA_LINK_TEXT}([^${ZBUYM_DIASTEMA_END}]*)${ZBUYM_DIASTEMA_END}"
+  local z_link_url=""
+  local z_link_text=""
+  local z_link_full=""
   while [[ "${z_str}" =~ ${z_link_pattern} ]]; do
-    local z_link_url="${BASH_REMATCH[1]}"
-    local z_link_text="${BASH_REMATCH[2]}"
-    local z_link_full="${BASH_REMATCH[0]}"
+    z_link_url="${BASH_REMATCH[1]}"
+    z_link_text="${BASH_REMATCH[2]}"
+    z_link_full="${BASH_REMATCH[0]}"
     local z_link_replacement=""
     if test "${z_buym_use_hyperlinks}" = "1"; then
       z_link_replacement="${BUYC_LINK}${ZBUYM_ESC}]8;;${z_link_url}${ZBUYM_ESC}\\${z_link_text}${ZBUYM_ESC}]8;;${ZBUYM_ESC}\\${BUYC_RESET}${z_ambient}"
@@ -442,19 +448,25 @@ buym_strip_yawp() {
   # Degrade to "text <url>" — same regex extraction as the color path,
   # but no ANSI bracketing around the result.
 
-  local z_href_pattern="${ZBUYM_DIASTEMA_HREF_URL}([^${ZBUYM_DIASTEMA_HREF_TEXT}]*)${ZBUYM_DIASTEMA_HREF_TEXT}([^${ZBUYM_DIASTEMA_END}]*)${ZBUYM_DIASTEMA_END}"
+  local -r z_href_pattern="${ZBUYM_DIASTEMA_HREF_URL}([^${ZBUYM_DIASTEMA_HREF_TEXT}]*)${ZBUYM_DIASTEMA_HREF_TEXT}([^${ZBUYM_DIASTEMA_END}]*)${ZBUYM_DIASTEMA_END}"
+  local z_href_url=""
+  local z_href_text=""
+  local z_href_full=""
   while [[ "${z_str}" =~ ${z_href_pattern} ]]; do
-    local z_href_url="${BASH_REMATCH[1]}"
-    local z_href_text="${BASH_REMATCH[2]}"
-    local z_href_full="${BASH_REMATCH[0]}"
+    z_href_url="${BASH_REMATCH[1]}"
+    z_href_text="${BASH_REMATCH[2]}"
+    z_href_full="${BASH_REMATCH[0]}"
     z_str="${z_str%%"${z_href_full}"*}${z_href_text} <${z_href_url}>${z_str#*"${z_href_full}"}"
   done
 
-  local z_link_pattern="${ZBUYM_DIASTEMA_LINK_URL}([^${ZBUYM_DIASTEMA_LINK_TEXT}]*)${ZBUYM_DIASTEMA_LINK_TEXT}([^${ZBUYM_DIASTEMA_END}]*)${ZBUYM_DIASTEMA_END}"
+  local -r z_link_pattern="${ZBUYM_DIASTEMA_LINK_URL}([^${ZBUYM_DIASTEMA_LINK_TEXT}]*)${ZBUYM_DIASTEMA_LINK_TEXT}([^${ZBUYM_DIASTEMA_END}]*)${ZBUYM_DIASTEMA_END}"
+  local z_link_url=""
+  local z_link_text=""
+  local z_link_full=""
   while [[ "${z_str}" =~ ${z_link_pattern} ]]; do
-    local z_link_url="${BASH_REMATCH[1]}"
-    local z_link_text="${BASH_REMATCH[2]}"
-    local z_link_full="${BASH_REMATCH[0]}"
+    z_link_url="${BASH_REMATCH[1]}"
+    z_link_text="${BASH_REMATCH[2]}"
+    z_link_full="${BASH_REMATCH[0]}"
     z_str="${z_str%%"${z_link_full}"*}${z_link_text} <${z_link_url}>${z_str#*"${z_link_full}"}"
   done
 

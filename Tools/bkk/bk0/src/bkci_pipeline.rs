@@ -40,7 +40,7 @@
 
 use crate::bkcl_leash;
 use crate::bkcm_mush;
-use crate::bkcr_resolve::bkcr_Collar;
+use crate::bkcre_resolve::bkcre_Collar;
 use regex::Regex;
 use std::ffi::{
     OsStr,
@@ -119,11 +119,11 @@ const ZBKCI_HARNESS_BENCH_SUFFIX: &str = ": benchmark";
 /// hurdles than the run it is about to narrow.
 pub fn bkci_listing(
     repository: &std::path::Path,
-    collar: &bkcr_Collar,
+    collar: &bkcre_Collar,
 ) -> Result<bkci_Listing, String> {
     let launch = bkcm_mush::bkcm_suite(repository, collar)?;
 
-    match collar.bkcr_field("BKRR_RUNNER") {
+    match collar.bkcre_field("BKRR_RUNNER") {
         bkcm_mush::BKCM_RUNNER_CARGO => {
             // The listing flag belongs to the test binary and never to cargo, so
             // it rides past the separator. The run's run-through flag is the
@@ -192,8 +192,8 @@ pub fn bkci_listing(
 /// a parse over the output of a refused invocation would report an empty suite.
 pub fn bkci_recite(
     repository: &std::path::Path,
-    dispatch: &crate::bkcr_resolve::bkcr_Dispatch,
-    collar: &bkcr_Collar,
+    dispatch: &crate::bkcrd_dispatch::bkcrd_Dispatch,
+    collar: &bkcre_Collar,
     listing: &bkci_Listing,
 ) -> Result<Vec<String>, String> {
     // THE LISTING COMPILES THE TENANT, so the collar's position rides here as it
@@ -202,7 +202,7 @@ pub fn bkci_recite(
     // dies at the listing exactly as it dies at the launch. One reading, stated
     // by every door holding the collar; the walk and its placement are the
     // run's, at `bkcm_mush::bkcm_run`, and not restated here.
-    let seat = crate::bkce_election::bkce_seat(repository, &collar.measure.bkcr_pathspecs())?;
+    let seat = crate::bkce_election::bkce_seat(repository, &collar.measure.bkcrm_pathspecs())?;
 
     let recall = bkcl_leash::bkcl_recall(
         repository,
@@ -232,7 +232,7 @@ pub fn bkci_recite(
 
     let said = String::from_utf8_lossy(&recall.said);
 
-    match collar.bkcr_field("BKRR_RUNNER") {
+    match collar.bkcre_field("BKRR_RUNNER") {
         bkcm_mush::BKCM_RUNNER_CARGO => bkci_harness_listing(&said),
         bkcm_mush::BKCM_RUNNER_NEXTEST => bkci_nextest_listing(&said),
         other => Err(format!(
@@ -248,7 +248,7 @@ pub fn bkci_recite(
 ///
 /// ```text
 /// bktj_json::bktj_escapes_resolve: test
-/// bktl_leash::bktl_a_pin_naming_no_channel_refuses: test
+/// bktrc_channel::bktrc_a_pin_naming_no_channel_refuses: test
 ///
 /// 70 tests, 0 benchmarks
 /// 0 tests, 0 benchmarks
@@ -523,7 +523,7 @@ pub fn bkci_selection(runner: &str, chosen: &[String]) -> Result<Vec<OsString>, 
         // it is not free — pytest renders a node id relative to its ROOTDIR when
         // it lists and relative to the INVOCATION DIRECTORY when it runs. The
         // leash states the working directory for exactly this reason
-        // (`bkcl_leash::bkcl_uv`), so the two renderings are one.
+        // (`bkcru_uv::bkcru_uv`), so the two renderings are one.
         crate::bkcx_python::BKCX_RUNNER_PYTEST => Ok(chosen.iter().map(OsString::from).collect()),
         other => Err(format!(
             "the collar declares the runner '{}', which is no runner the kennel spawns",

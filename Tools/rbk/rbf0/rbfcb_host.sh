@@ -281,7 +281,7 @@ rbfcb_wait_build_completion() {
       z_phase_polls="${z_queue_polls}"
       z_phase_ceiling="${ZRBFC0_BUILD_POLL_CEILING_QUEUE}"
       if test "${z_queue_polls}" -gt "${ZRBFC0_BUILD_POLL_CEILING_QUEUE}"; then
-        buc_tabtarget "${RBZ_QUOTA_BUILD}"
+        buc_tabtarget "${RBCG_QUOTA_BUILD_PEDIMENT}"
         buc_die_now "${z_label}: pool never took the build — still queued after ${ZRBFC0_BUILD_POLL_CEILING_QUEUE} queue polls; the worker pool never started execution"
       fi
     else
@@ -368,7 +368,7 @@ rbfcb_wait_build_completion() {
 
     if test "${z_seen_working}" -eq 0 && test "$(( z_queue_polls % 20 ))" -eq 0; then
       buc_warn "Build queued longer than normal (${z_queue_polls} queue polls) — another build may be holding the private pool"
-      buc_tabtarget "${RBZ_QUOTA_BUILD}"
+      buc_tabtarget "${RBCG_QUOTA_BUILD_PEDIMENT}"
     fi
   done
 

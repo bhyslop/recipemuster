@@ -59,16 +59,16 @@ rbfb_hallmark() {
   buc_bare "  This ${RBCG_HALLMARK_BASE} feeds:"
 
   # rbsbc_palpate readers of RBF_FACT_HALLMARK — folio IS the hallmark, fill it
-  buc_tabtarget "${RBZ_SUMMON_HALLMARK}" "${z_hallmark}"
-  buc_tabtarget "${RBZ_PLUMB_COMPACT}"   "${z_hallmark}"
-  buc_tabtarget "${RBZ_PLUMB_FULL}"      "${z_hallmark}"
-  buc_tabtarget "${RBZ_REKON_HALLMARK}"  "${z_hallmark}"
+  buc_tabtarget "${RBCG_ARK_SUMMON_PEDIMENT}" "${z_hallmark}"
+  buc_tabtarget "${RBCG_ARK_PLUMB_COMPACT_PEDIMENT}"   "${z_hallmark}"
+  buc_tabtarget "${RBCG_ARK_PLUMB_FULL_PEDIMENT}"      "${z_hallmark}"
+  buc_tabtarget "${RBCG_IMAGE_REKON_PEDIMENT}"  "${z_hallmark}"
 
   # rbsbc_enchase writers of RBF_FACT_HALLMARK — folio is a different target,
   # so show a placeholder (anoint reads the hallmark with an empty express;
   # `mitre`'s folio is the nameplate to receive it)
-  buc_tabtarget "${RBZ_ANOINT_GRAFT}"    "<${RBCG_ARK_GRAFT_BASE}-${RBCG_VESSEL_BASE}>"
-  buc_tabtarget "${RBZ_MITRE_HALLMARK}"  "<${RBCG_NAMEPLATE_BASE}> ${RBCG_BOTTLE_BASE}|${RBCG_SENTRY_BASE}"
+  buc_tabtarget "${RBCG_DIRECTOR_ANOINT_PEDIMENT}"    "<${RBCG_ARK_GRAFT_BASE}-${RBCG_VESSEL_BASE}>"
+  buc_tabtarget "${RBCG_NAMEPLATE_MITRE_PEDIMENT}"  "<${RBCG_NAMEPLATE_BASE}> ${RBCG_BOTTLE_BASE}|${RBCG_SENTRY_BASE}"
 }
 
 # Announce the consumers of a local hallmark the kludge door just wrote.
@@ -92,7 +92,7 @@ rbfb_kludge_hallmark() {
   buc_bare "  This ${RBCG_HALLMARK_BASE} feeds:"
 
   # rbsbc_enchase writer of RBF_FACT_HALLMARK — folio is the nameplate to receive it
-  buc_tabtarget "${RBZ_MITRE_HALLMARK}"  "<${RBCG_NAMEPLATE_BASE}> <${RBCG_SENTRY_BASE}|${RBCG_BOTTLE_BASE}>"
+  buc_tabtarget "${RBCG_NAMEPLATE_MITRE_PEDIMENT}"  "<${RBCG_NAMEPLATE_BASE}> <${RBCG_SENTRY_BASE}|${RBCG_BOTTLE_BASE}>"
 }
 
 # eof

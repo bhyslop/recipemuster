@@ -25,7 +25,7 @@ use super::bkce_election::{
     BKCE_ELECTED_BORROW,
     BKCE_ELECTED_OWN, //
 };
-use super::bkcr_resolve::bkcr_Collar;
+use super::bkcre_resolve::bkcre_Collar;
 use super::bkct_tattoo::{
     bkct_proclamation,
     BKCT_LANGUAGE_RUST, //
@@ -69,12 +69,12 @@ BKRR_BYNAME=\"lurid\"
 ";
 
 /// Compose a collar without touching a disk.
-fn zbktt_collar(name: &str, text: &str) -> bkcr_Collar {
-    bkcr_Collar {
+fn zbktt_collar(name: &str, text: &str) -> bkcre_Collar {
+    bkcre_Collar {
         name: name.to_string(),
         instance: PathBuf::from(name),
         regime: brprc_admit(text, "composed").expect("the collar stands inside the subset"),
-        measure: crate::bkcr_resolve::bkcr_Measure::Elected(vec![
+        measure: crate::bkcrm_measure::bkcrm_Measure::Elected(vec![
             "Tools/lure/src".to_string(),
             "Tools/lure/Cargo.toml".to_string(),
         ]),

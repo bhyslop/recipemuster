@@ -63,23 +63,23 @@ use crate::rbtcei_invocation::{
 };
 use crate::rbtcem_manifest::RBTCEM_FIXTURE_REGIME_POISON;
 use crate::rbtgeb_breviary::{
+    RBTGEB_ARK_ORDAIN_PEDIMENT,
+    RBTGEB_BURC_CONFIG_VALIDATE_PEDIMENT,
+    RBTGEB_BURS_STATION_VALIDATE_PEDIMENT,
     RBTGEB_BUSX_ENROLL_DENTIL,
-    RBTGEB_BUSX_REGIME_DENTIL, //
+    RBTGEB_BUSX_REGIME_DENTIL,
+    RBTGEB_DIRECTOR_FEOFF_PEDIMENT,
+    RBTGEB_LODE_ENSCONCE_PEDIMENT,
+    RBTGEB_RBRD_VALIDATE_PEDIMENT,
+    RBTGEB_RBRN_VALIDATE_PEDIMENT,
+    RBTGEB_RBRO_VALIDATE_PEDIMENT,
+    RBTGEB_RBRP_VALIDATE_PEDIMENT,
+    RBTGEB_RBRR_VALIDATE_PEDIMENT,
+    RBTGEB_RBRV_VALIDATE_PEDIMENT, //
 };
 use crate::rbtgec_consts::{
-    BUWGC_RC_VALIDATE,
-    BUWGC_RS_VALIDATE,
-    RBTGEC_ENSCONCE_BOLE,
-    RBTGEC_FEOFF_BOLE,
-    RBTGEC_ORDAIN_HALLMARK,
     RBTGEC_RBRV_FILE,
-    RBTGEC_TWEAK_REGIME_POISON,
-    RBTGEC_VALIDATE_DEPOT,
-    RBTGEC_VALIDATE_NAMEPLATE,
-    RBTGEC_VALIDATE_OAUTH,
-    RBTGEC_VALIDATE_PAYOR,
-    RBTGEC_VALIDATE_REPO,
-    RBTGEC_VALIDATE_VESSEL, //
+    RBTGEC_TWEAK_REGIME_POISON, //
 };
 
 // Regime variable names referenced by 2+ poison specs — single definition so a
@@ -192,7 +192,7 @@ fn rbtchs_rbrr_bad_timeout(dir: &Path) -> rbtcee_Verdict {
     // zrbrr_enforce regex, so a non-NNNs value rejects in the module → regime.
     rbtchs_poison(
         dir,
-        RBTGEC_VALIDATE_REPO,
+        RBTGEB_RBRR_VALIDATE_PEDIMENT,
         &[],
         "RBRR_GCB_TIMEOUT=1200",
         RBTGEB_BUSX_REGIME_DENTIL,
@@ -204,7 +204,7 @@ fn rbtchs_rbrr_unexpected_var(dir: &Path) -> rbtcee_Verdict {
     // An unenrolled RBRR_* variable trips buv_scope_sentinel → enroll.
     rbtchs_poison(
         dir,
-        RBTGEC_VALIDATE_REPO,
+        RBTGEB_RBRR_VALIDATE_PEDIMENT,
         &[],
         "RBRR_BOGUS=foo",
         RBTGEB_BUSX_ENROLL_DENTIL,
@@ -216,7 +216,7 @@ fn rbtchs_rbrr_bad_vessel_dir(dir: &Path) -> rbtcee_Verdict {
     // A nonexistent directory fails the zrbrr_enforce existence check → regime.
     rbtchs_poison(
         dir,
-        RBTGEC_VALIDATE_REPO,
+        RBTGEB_RBRR_VALIDATE_PEDIMENT,
         &[],
         concat!(
             "RBRR_VESSEL_DIR=/tmp/nonexistent-rbtdrs-",
@@ -235,7 +235,7 @@ fn rbtchs_rbrr_bad_vessel_dir(dir: &Path) -> rbtcee_Verdict {
 fn rbtchs_rbrr_bad_secrets_dir(dir: &Path) -> rbtcee_Verdict {
     rbtchs_poison(
         dir,
-        RBTGEC_VALIDATE_REPO,
+        RBTGEB_RBRR_VALIDATE_PEDIMENT,
         &[],
         "RBRR_SECRETS_DIR=/tmp/nonexistent-rbtdrs-secrets-dir",
         RBTGEB_BUSX_REGIME_DENTIL,
@@ -248,7 +248,7 @@ fn rbtchs_rbrr_bad_runtime_prefix_uppercase(dir: &Path) -> rbtcee_Verdict {
     // zrbrr_enforce format regex → regime.
     rbtchs_poison(
         dir,
-        RBTGEC_VALIDATE_REPO,
+        RBTGEB_RBRR_VALIDATE_PEDIMENT,
         &[],
         &format!(
             "{}=BAD-",
@@ -262,7 +262,7 @@ fn rbtchs_rbrr_bad_runtime_prefix_uppercase(dir: &Path) -> rbtcee_Verdict {
 fn rbtchs_rbrr_bad_runtime_prefix_no_trailing_hyphen(dir: &Path) -> rbtcee_Verdict {
     rbtchs_poison(
         dir,
-        RBTGEC_VALIDATE_REPO,
+        RBTGEB_RBRR_VALIDATE_PEDIMENT,
         &[],
         &format!(
             "{}=acme",
@@ -277,7 +277,7 @@ fn rbtchs_rbrr_bad_runtime_prefix_too_long(dir: &Path) -> rbtcee_Verdict {
     // 12 chars exceeds the buv_string_enroll max (11) → enroll.
     rbtchs_poison(
         dir,
-        RBTGEC_VALIDATE_REPO,
+        RBTGEB_RBRR_VALIDATE_PEDIMENT,
         &[],
         &format!(
             "{}=twelvechars-",
@@ -294,7 +294,7 @@ fn rbtchs_rbrr_bad_substrate_reliquary(dir: &Path) -> rbtcee_Verdict {
     // but fails the format regex → regime.
     rbtchs_poison(
         dir,
-        RBTGEC_VALIDATE_REPO,
+        RBTGEB_RBRR_VALIDATE_PEDIMENT,
         &[],
         "RBRR_SUBSTRATE_RELIQUARY=not-a-relic",
         RBTGEB_BUSX_REGIME_DENTIL,
@@ -308,7 +308,7 @@ fn rbtchs_rbrd_missing_moniker(dir: &Path) -> rbtcee_Verdict {
     // Unset a required field → buv presence check → enroll.
     rbtchs_poison(
         dir,
-        RBTGEC_VALIDATE_DEPOT,
+        RBTGEB_RBRD_VALIDATE_PEDIMENT,
         &[],
         RBTCHS_VAR_RBRD_DEPOT_MONIKER,
         RBTGEB_BUSX_ENROLL_DENTIL,
@@ -320,7 +320,7 @@ fn rbtchs_rbrd_bad_moniker(dir: &Path) -> rbtcee_Verdict {
     // Uppercase + hyphen fails the zrbrd_enforce moniker regex → regime.
     rbtchs_poison(
         dir,
-        RBTGEC_VALIDATE_DEPOT,
+        RBTGEB_RBRD_VALIDATE_PEDIMENT,
         &[],
         &format!(
             "{}=BAD-MONIKER",
@@ -334,7 +334,7 @@ fn rbtchs_rbrd_bad_moniker(dir: &Path) -> rbtcee_Verdict {
 fn rbtchs_rbrd_bad_cloud_prefix_uppercase(dir: &Path) -> rbtcee_Verdict {
     rbtchs_poison(
         dir,
-        RBTGEC_VALIDATE_DEPOT,
+        RBTGEB_RBRD_VALIDATE_PEDIMENT,
         &[],
         &format!(
             "{}=BAD-",
@@ -348,7 +348,7 @@ fn rbtchs_rbrd_bad_cloud_prefix_uppercase(dir: &Path) -> rbtcee_Verdict {
 fn rbtchs_rbrd_bad_cloud_prefix_no_trailing_hyphen(dir: &Path) -> rbtcee_Verdict {
     rbtchs_poison(
         dir,
-        RBTGEC_VALIDATE_DEPOT,
+        RBTGEB_RBRD_VALIDATE_PEDIMENT,
         &[],
         &format!(
             "{}=acme",
@@ -364,7 +364,7 @@ fn rbtchs_rbrd_bad_cloud_prefix_too_long(dir: &Path) -> rbtcee_Verdict {
     // joint-length enforce ever runs.
     rbtchs_poison(
         dir,
-        RBTGEC_VALIDATE_DEPOT,
+        RBTGEB_RBRD_VALIDATE_PEDIMENT,
         &[],
         &format!(
             "{}=twelvechars-",
@@ -382,7 +382,7 @@ fn rbtchs_rbrp_bad_payor_project(dir: &Path) -> rbtcee_Verdict {
     // payor-project regex → regime.
     rbtchs_poison(
         dir,
-        RBTGEC_VALIDATE_PAYOR,
+        RBTGEB_RBRP_VALIDATE_PEDIMENT,
         &[],
         concat!(
             "RBRP_PAYOR_PROJECT_ID=not-a-",
@@ -404,7 +404,7 @@ fn rbtchs_burc_missing_station_file(dir: &Path) -> rbtcee_Verdict {
     // Unset a required field → buv presence check → enroll.
     rbtchs_poison(
         dir,
-        BUWGC_RC_VALIDATE,
+        RBTGEB_BURC_CONFIG_VALIDATE_PEDIMENT,
         &[],
         "BURC_STATION_FILE",
         RBTGEB_BUSX_ENROLL_DENTIL,
@@ -422,7 +422,7 @@ fn rbtchs_rbrn_missing_moniker(dir: &Path) -> rbtcee_Verdict {
     // Unset a required field → buv presence check → enroll.
     rbtchs_poison(
         dir,
-        RBTGEC_VALIDATE_NAMEPLATE,
+        RBTGEB_RBRN_VALIDATE_PEDIMENT,
         &[RBTCHS_NAMEPLATE_TADMOR],
         "RBRN_MONIKER",
         RBTGEB_BUSX_ENROLL_DENTIL,
@@ -434,7 +434,7 @@ fn rbtchs_rbrn_invalid_runtime(dir: &Path) -> rbtcee_Verdict {
     // Off-enum value fails the buv_enum_enroll check → enroll.
     rbtchs_poison(
         dir,
-        RBTGEC_VALIDATE_NAMEPLATE,
+        RBTGEB_RBRN_VALIDATE_PEDIMENT,
         &[RBTCHS_NAMEPLATE_TADMOR],
         "RBRN_RUNTIME=invalid",
         RBTGEB_BUSX_ENROLL_DENTIL,
@@ -445,7 +445,7 @@ fn rbtchs_rbrn_invalid_runtime(dir: &Path) -> rbtcee_Verdict {
 fn rbtchs_rbrn_invalid_entry_mode(dir: &Path) -> rbtcee_Verdict {
     rbtchs_poison(
         dir,
-        RBTGEC_VALIDATE_NAMEPLATE,
+        RBTGEB_RBRN_VALIDATE_PEDIMENT,
         &[RBTCHS_NAMEPLATE_TADMOR],
         "RBRN_ENTRY_MODE=bogus",
         RBTGEB_BUSX_ENROLL_DENTIL,
@@ -456,7 +456,7 @@ fn rbtchs_rbrn_invalid_entry_mode(dir: &Path) -> rbtcee_Verdict {
 fn rbtchs_rbrn_invalid_dns_mode(dir: &Path) -> rbtcee_Verdict {
     rbtchs_poison(
         dir,
-        RBTGEC_VALIDATE_NAMEPLATE,
+        RBTGEB_RBRN_VALIDATE_PEDIMENT,
         &[RBTCHS_NAMEPLATE_TADMOR],
         "RBRN_UPLINK_DNS_MODE=bogus",
         RBTGEB_BUSX_ENROLL_DENTIL,
@@ -467,7 +467,7 @@ fn rbtchs_rbrn_invalid_dns_mode(dir: &Path) -> rbtcee_Verdict {
 fn rbtchs_rbrn_invalid_access_mode(dir: &Path) -> rbtcee_Verdict {
     rbtchs_poison(
         dir,
-        RBTGEC_VALIDATE_NAMEPLATE,
+        RBTGEB_RBRN_VALIDATE_PEDIMENT,
         &[RBTCHS_NAMEPLATE_TADMOR],
         "RBRN_UPLINK_ACCESS_MODE=bogus",
         RBTGEB_BUSX_ENROLL_DENTIL,
@@ -478,7 +478,7 @@ fn rbtchs_rbrn_invalid_access_mode(dir: &Path) -> rbtcee_Verdict {
 fn rbtchs_rbrn_invalid_entry_access_mode(dir: &Path) -> rbtcee_Verdict {
     rbtchs_poison(
         dir,
-        RBTGEC_VALIDATE_NAMEPLATE,
+        RBTGEB_RBRN_VALIDATE_PEDIMENT,
         &[RBTCHS_NAMEPLATE_TADMOR],
         "RBRN_ENTRY_ACCESS_MODE=bogus",
         RBTGEB_BUSX_ENROLL_DENTIL,
@@ -490,7 +490,7 @@ fn rbtchs_rbrn_bad_ip(dir: &Path) -> rbtcee_Verdict {
     // Malformed address fails the buv_ipv4_enroll check → enroll.
     rbtchs_poison(
         dir,
-        RBTGEC_VALIDATE_NAMEPLATE,
+        RBTGEB_RBRN_VALIDATE_PEDIMENT,
         &[RBTCHS_NAMEPLATE_TADMOR],
         "RBRN_ENCLAVE_BASE_IP=not-an-ip",
         RBTGEB_BUSX_ENROLL_DENTIL,
@@ -501,7 +501,7 @@ fn rbtchs_rbrn_bad_ip(dir: &Path) -> rbtcee_Verdict {
 fn rbtchs_rbrn_unexpected_var(dir: &Path) -> rbtcee_Verdict {
     rbtchs_poison(
         dir,
-        RBTGEC_VALIDATE_NAMEPLATE,
+        RBTGEB_RBRN_VALIDATE_PEDIMENT,
         &[RBTCHS_NAMEPLATE_TADMOR],
         "RBRN_BOGUS=foo",
         RBTGEB_BUSX_ENROLL_DENTIL,
@@ -514,7 +514,7 @@ fn rbtchs_rbrn_port_conflict(dir: &Path) -> rbtcee_Verdict {
     // clears the buv enroll) trips the zrbrn_enforce cross-port check → regime.
     rbtchs_poison(
         dir,
-        RBTGEC_VALIDATE_NAMEPLATE,
+        RBTGEB_RBRN_VALIDATE_PEDIMENT,
         &[RBTCHS_NAMEPLATE_TADMOR],
         "RBRN_ENTRY_PORT_WORKSTATION=10001",
         RBTGEB_BUSX_REGIME_DENTIL,
@@ -532,7 +532,7 @@ fn rbtchs_rbrv_missing_sigil(dir: &Path) -> rbtcee_Verdict {
     // Unset a required field → buv presence check → enroll.
     rbtchs_poison(
         dir,
-        RBTGEC_VALIDATE_VESSEL,
+        RBTGEB_RBRV_VALIDATE_PEDIMENT,
         &[RBTCHS_VESSEL_BUSYBOX],
         "RBRV_SIGIL",
         RBTGEB_BUSX_ENROLL_DENTIL,
@@ -543,7 +543,7 @@ fn rbtchs_rbrv_missing_sigil(dir: &Path) -> rbtcee_Verdict {
 fn rbtchs_rbrv_unexpected_var(dir: &Path) -> rbtcee_Verdict {
     rbtchs_poison(
         dir,
-        RBTGEC_VALIDATE_VESSEL,
+        RBTGEB_RBRV_VALIDATE_PEDIMENT,
         &[RBTCHS_VESSEL_BUSYBOX],
         "RBRV_BOGUS=foo",
         RBTGEB_BUSX_ENROLL_DENTIL,
@@ -555,7 +555,7 @@ fn rbtchs_rbrv_partial_conjure(dir: &Path) -> rbtcee_Verdict {
     // Unset a conjure-gated required field on a conjure vessel → enroll.
     rbtchs_poison(
         dir,
-        RBTGEC_VALIDATE_VESSEL,
+        RBTGEB_RBRV_VALIDATE_PEDIMENT,
         &[RBTCHS_VESSEL_BUSYBOX],
         "RBRV_CONJURE_PLATFORMS",
         RBTGEB_BUSX_ENROLL_DENTIL,
@@ -570,7 +570,7 @@ fn rbtchs_rbrv_no_annex_image(dir: &Path) -> rbtcee_Verdict {
     // Unset the annex-gated required field on an annex vessel → enroll.
     rbtchs_poison(
         dir,
-        RBTGEC_VALIDATE_VESSEL,
+        RBTGEB_RBRV_VALIDATE_PEDIMENT,
         &[RBTCHS_VESSEL_PLANTUML],
         "RBRV_ANNEX_IMAGE",
         RBTGEB_BUSX_ENROLL_DENTIL,
@@ -587,7 +587,7 @@ fn rbtchs_rbrv_annex_image_tag_only(dir: &Path) -> rbtcee_Verdict {
     // digest, tripping the zrbrv_enforce annex-digest check → regime.
     rbtchs_poison(
         dir,
-        RBTGEC_VALIDATE_VESSEL,
+        RBTGEB_RBRV_VALIDATE_PEDIMENT,
         &[RBTCHS_VESSEL_PLANTUML],
         "RBRV_ANNEX_IMAGE=docker.io/plantuml/plantuml-server:1.2024.7",
         RBTGEB_BUSX_REGIME_DENTIL,
@@ -666,7 +666,7 @@ fn rbtchs_blank_anchor_judged(
         return rbtcee_Verdict::Fail(format!(
             "{}: {} {} over a blank anchor exit 0, expected a refusal:\n{}",
             label,
-            RBTGEC_ORDAIN_HALLMARK,
+            RBTGEB_ARK_ORDAIN_PEDIMENT,
             vessel_dir,
             capture, //
         ));
@@ -745,7 +745,7 @@ fn rbtchs_rbrv_blank_anchor_upstream_refused(dir: &Path) -> rbtcee_Verdict {
     let label = "rbrv-blank-anchor-upstream-refused";
     let (code, stdout, stderr) = match rbtchs_poison_drive(
         dir,
-        RBTGEC_ORDAIN_HALLMARK,
+        RBTGEB_ARK_ORDAIN_PEDIMENT,
         &[RBTCHS_VESSEL_DIR_CCYOLO],
         None,
         label,
@@ -756,8 +756,8 @@ fn rbtchs_rbrv_blank_anchor_upstream_refused(dir: &Path) -> rbtcee_Verdict {
     rbtchs_blank_anchor_judged(
         RBTCHS_VESSEL_DIR_CCYOLO,
         &[
-            (RBTGEC_ENSCONCE_BOLE, RBTCHS_VESSEL_DIR_CCYOLO),
-            (RBTGEC_FEOFF_BOLE, RBTCHS_VESSEL_DIR_CCYOLO), //
+            (RBTGEB_LODE_ENSCONCE_PEDIMENT, RBTCHS_VESSEL_DIR_CCYOLO),
+            (RBTGEB_DIRECTOR_FEOFF_PEDIMENT, RBTCHS_VESSEL_DIR_CCYOLO), //
         ],
         label,
         code,
@@ -800,7 +800,7 @@ fn rbtchs_rbrv_blank_anchor_producer_refused(dir: &Path) -> rbtcee_Verdict {
     }
     let drive = rbtchs_poison_drive(
         dir,
-        RBTGEC_ORDAIN_HALLMARK,
+        RBTGEB_ARK_ORDAIN_PEDIMENT,
         &[RBTCHS_VESSEL_DIR_AIRGAP_BOTTLE],
         None,
         label,
@@ -821,7 +821,7 @@ fn rbtchs_rbrv_blank_anchor_producer_refused(dir: &Path) -> rbtcee_Verdict {
     }
     rbtchs_blank_anchor_judged(
         RBTCHS_VESSEL_DIR_AIRGAP_BOTTLE,
-        &[(RBTGEC_ORDAIN_HALLMARK, RBTCHS_VESSEL_DIR_AIRGAP_FORGE)],
+        &[(RBTGEB_ARK_ORDAIN_PEDIMENT, RBTCHS_VESSEL_DIR_AIRGAP_FORGE)],
         label,
         code,
         &format!(
@@ -910,7 +910,7 @@ fn rbtchs_optional(
 fn rbtchs_rbro_missing_refresh_token(dir: &Path) -> rbtcee_Verdict {
     rbtchs_optional(
         dir,
-        RBTGEC_VALIDATE_OAUTH,
+        RBTGEB_RBRO_VALIDATE_PEDIMENT,
         &[],
         "RBRO_zSECRET_REFRESH_TOKEN",
         RBTGEB_BUSX_ENROLL_DENTIL,
@@ -922,7 +922,7 @@ fn rbtchs_burs_bad_tincture(dir: &Path) -> rbtcee_Verdict {
     // Uppercase clears the length enroll but fails the zburs_enforce regex → regime.
     rbtchs_optional(
         dir,
-        BUWGC_RS_VALIDATE,
+        RBTGEB_BURS_STATION_VALIDATE_PEDIMENT,
         &[],
         "BURS_TINCTURE=A1",
         RBTGEB_BUSX_REGIME_DENTIL,

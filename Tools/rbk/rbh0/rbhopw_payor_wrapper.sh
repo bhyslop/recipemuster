@@ -82,7 +82,7 @@ rbhopw_payor_handbook() {
   buh_line "control. The guide yields RBRW_ORG_ID."
   buh_e
   buh_line "Run the guided setup:"
-  buh_tt  "  " "${RBZ_PAYOR_ORGANIZATION}"
+  buh_tt  "  " "${RBCG_RBHPO_ORGANIZATION_PEDIMENT}"
   buh_e
   buh_line "If you already administer a GCP organization, run the guide anyway and do only"
   buh_line "its steps 4 to 6, which read, save and validate the organization's numeric ID"
@@ -98,7 +98,7 @@ rbhopw_payor_handbook() {
   buh_line "console now (guided walk, Entra shown); the trust is pledged later, in the"
   buh_line "scripted block, once the workforce pool exists."
   buh_e
-  buh_tt  "  " "${RBZ_FEDERATION_ENTRA}"
+  buh_tt  "  " "${RBCG_RBHPF_FEDERATION_ENTRA_PEDIMENT}"
   buh_e
   buh_line "From this track, follow that guide through its step 7, which validates and"
   buh_line "commits, and stop there. Its step 8 reads a ${RBCG_CITIZEN_POSSESSIVE} Object ID, which this"
@@ -118,7 +118,7 @@ rbhopw_payor_handbook() {
   buh_line "OAuth consent screen can be Internal."
   buh_e
   buh_line "Run the guided setup:"
-  buh_tt  "  " "${RBZ_PAYOR_ESTABLISH}"
+  buh_tt  "  " "${RBCG_PAYOR_ESTABLISH_PEDIMENT}"
   buh_e
   buh_line "This guides you through creating the ${RBYC_MANORS} GCP project,"
   buh_line "choosing a billing account, and configuring the OAuth consent screen."
@@ -146,7 +146,7 @@ rbhopw_payor_handbook() {
   buh_line "RBRR_SECRETS_DIR by its full name, its path written from the root of your"
   buh_line "clone (or in full from /), whatever folder you run the command from:"
   buh_e
-  buh_tt  "  " "${RBZ_PAYOR_INSTALL}" "" " «secrets-dir»/client_secrets/«client-secret-file»"
+  buh_tt  "  " "${RBCG_PAYOR_INSTALL_PEDIMENT}" "" " «secrets-dir»/client_secrets/«client-secret-file»"
   buh_e
   buh_line "This walks you through the OAuth authorization flow, stores the"
   buh_line "credential securely, and checks that it reaches your ${RBCG_PAYOR_BASE} project."
@@ -191,13 +191,13 @@ rbhopw_payor_handbook() {
   buh_e
   buh_line "Safe to re-run at any time:"
   buh_e
-  buh_tt  "  " "${RBZ_INSTAURATE_MANOR}"
+  buh_tt  "  " "${RBCG_MANOR_INSTAURATE_PEDIMENT}"
   buh_e
   buh_line "Should you ever give the pool up, this command deletes it, ending federated"
   buh_line "sign-in for every ${RBCG_CITIZEN_BASE} of the ${RBYC_MANOR}, and the deleted pool's ID stays"
   buh_line "burned for about thirty days, so a pool founded after it takes a fresh ID:"
   buh_e
-  buh_tt  "  " "${RBZ_RAZE_MANOR}"
+  buh_tt  "  " "${RBCG_MANOR_RAZE_PEDIMENT}"
   buh_e
 
   buh_step1 "${RBCG_MANOR_AFFIANCE_BASE_LETTRINE} the ${RBCG_FOEDUS_BASE}"
@@ -210,7 +210,7 @@ rbhopw_payor_handbook() {
   buh_line "Commit everything pending first, the settings files you filled in the"
   buh_line "steps above included; this command refuses on a dirty working tree:"
   buh_e
-  buh_tt  "  " "${RBZ_AFFIANCE_MANOR}" "" " <${RBCG_FOEDUS_BASE}>"
+  buh_tt  "  " "${RBCG_MANOR_AFFIANCE_PEDIMENT}" "" " <${RBCG_FOEDUS_BASE}>"
   buh_e
   buh_line "The <${RBCG_FOEDUS_BASE}> is the name of a ${RBCG_FOEDUS_POSSESSIVE} directory in the ${RBCG_FOEDUS_PLURAL} library,"
   buh_line "${RBCC_foedera_dir}: the one whose file Step 2's guide has you fill in its"
@@ -237,13 +237,13 @@ rbhopw_payor_handbook() {
   buh_line "${RBYC_PAYOR} creates the ${RBCG_DEPOT_BASE_LETTRINE} — commit anything pending first;"
   buh_line "the tripwire inscribe at the end of ${RBYC_LEVY} refuses on a dirty"
   buh_line "working tree, so the inscribed ${RBYC_RBRD} is a committed state:"
-  buh_tt  "  " "${RBZ_LEVY_DEPOT}"
+  buh_tt  "  " "${RBCG_DEPOT_LEVY_PEDIMENT}"
   buh_e
   buh_line "This enables APIs, creates the Artifact Registry repository and"
   buh_line "Cloud Storage bucket, and configures Cloud Build."
   buh_e
   buh_line "${RBYC_PAYOR} can list ${RBCG_DEPOT_PLURAL_LETTRINE} for verification:"
-  buh_tt  "  " "${RBZ_LIST_DEPOT}"
+  buh_tt  "  " "${RBCG_DEPOT_LIST_PEDIMENT}"
   buh_e
 
   buh_line "At the end of a successful ${RBYC_LEVY}, the ${RBCG_DEPOT_BASE}-immutable"
@@ -263,35 +263,35 @@ rbhopw_payor_handbook() {
   buh_line "  and re-${RBCG_DEPOT_LEVY_BASE} the ${RBCG_DEPOT_BASE_LETTRINE} — ${RBYC_RBRD} is frozen for its lifetime."
   buh_line "  Commit the change first: ${RBYC_LEVY} refuses on a dirty working tree"
   buh_line "  only at its end, after the new project is made:"
-  buh_tt  "    " "${RBZ_UNMAKE_DEPOT}" "" " <${RBCG_DEPOT_BASE}-project-id>"
-  buh_tt  "    " "${RBZ_LEVY_DEPOT}"
+  buh_tt  "    " "${RBCG_DEPOT_UNMAKE_PEDIMENT}" "" " <${RBCG_DEPOT_BASE}-project-id>"
+  buh_tt  "    " "${RBCG_DEPOT_LEVY_PEDIMENT}"
   buh_e
   buh_warn "Missing tripwire — a cloud build dies reporting the image is absent."
   buh_line "  The ${RBCG_DEPOT_BASE_LETTRINE} was ${RBCG_DEPOT_LEVY_PAST} before the tripwire existed, or the image"
   buh_line "  was removed. Incuse it once against the current ${RBYC_RBRD}"
   buh_line "  (self-authenticates as ${RBYC_PAYOR}). Commit anything pending first;"
   buh_line "  it refuses on a dirty working tree:"
-  buh_tt  "    " "${RBZ_INCUSE_DEPOT}"
+  buh_tt  "    " "${RBCG_RBGP_INCUSE_PEDIMENT}"
   buh_e
   buh_warn "Re-inscribe refused — re-running ${RBCG_DEPOT_LEVY_BASE} on an inscribed ${RBCG_DEPOT_BASE_LETTRINE} dies."
   buh_line "  The tripwire is already present and is never overwritten in"
   buh_line "  place. To refresh it, commit anything pending first, then ${RBCG_DEPOT_UNMAKE_BASE}"
   buh_line "  the ${RBCG_DEPOT_BASE_LETTRINE} and ${RBCG_DEPOT_LEVY_BASE} fresh:"
-  buh_tt  "    " "${RBZ_UNMAKE_DEPOT}" "" " <${RBCG_DEPOT_BASE}-project-id>"
-  buh_tt  "    " "${RBZ_LEVY_DEPOT}"
+  buh_tt  "    " "${RBCG_DEPOT_UNMAKE_PEDIMENT}" "" " <${RBCG_DEPOT_BASE}-project-id>"
+  buh_tt  "    " "${RBCG_DEPOT_LEVY_PEDIMENT}"
   buh_e
   buh_line "To verify alignment at any time without submitting a build:"
-  buh_tt  "  " "${RBZ_COLLATE_DEPOT}"
+  buh_tt  "  " "${RBCG_RBGP_COLLATE_PEDIMENT}"
   buh_e
   buh_line "${RBYC_PAYOR} ${RBCG_GOVERNOR_GIRD_THIRD_SINGULAR} the first ${RBYC_GOVERNOR} of this ${RBYC_DEPOT} —"
   buh_line "seating a ${RBCG_CITIZEN_BASE} as its founding ${RBCG_GOVERNOR_BASE}. The <subject> is that"
   buh_line "user's object id at your identity provider: for Entra, the user's"
   buh_line "Object ID, read in Step 2's guide (its ${RBCG_CITIZEN_BASE} sign-in step):"
-  buh_tt  "  " "${RBZ_GIRD_POLITY}" "" " <subject>"
+  buh_tt  "  " "${RBCG_GOVERNOR_GIRD_PEDIMENT}" "" " <subject>"
   buh_e
   buh_line "No key file is created or handed over: the ${RBYC_GOVERNOR} signs in"
   buh_line "(${RBCG_AVOW_THIRD_SINGULAR}) by opening a ${RBCG_SEDERUNT_BASE} at this door, the one way to sign in:"
-  buh_tt  "  " "${RBZ_NOVATE_SEDERUNT}"
+  buh_tt  "  " "${RBCG_SEDERUNT_NOVATE_PEDIMENT}"
   buh_line "and then ${RBCG_DON_THIRD_SINGULAR} the ${RBCG_GOVERNOR_BASE} ${RBCG_MANTLE_BASE} to administer this ${RBYC_DEPOT},"
   buh_line "admitting ${RBYC_RETRIEVER} and ${RBYC_DIRECTOR} ${RBCG_CITIZEN_PLURAL} independently."
   buh_e
@@ -299,7 +299,7 @@ rbhopw_payor_handbook() {
   buh_line "project-level changes are needed."
   buh_e
 
-  buh_tt  "Return to start: " "${RBZ_ONBOARD_START_HERE}"
+  buh_tt  "Return to start: " "${RBCG_RBHOSH_START_HERE_PEDIMENT}"
   buh_e
 }
 

@@ -36,8 +36,8 @@ use std::path::PathBuf;
 
 use crate::bkg_breviary::bkg_bus_loosebox_base;
 use crate::bkg_breviary::BKG_BUS_LOOSEBOX_BASE;
+use crate::bktrb_substrate::BKTRB_COLOPHON;
 use crate::bktu_lure::bktu_Lure;
-use crate::bktu_lure::BKTU_COLOPHON;
 
 /// What the seat's coordinator writes to stdout, ahead of the colophon it was
 /// handed.
@@ -76,7 +76,7 @@ const BKTB_LOOSEBOX_ROOT: &str = BKG_BUS_LOOSEBOX_BASE;
 fn bktb_the_substrate_dispatches_in_a_composed_seat() {
     let lure = bktu_Lure::bktu_compose("substrate-seat");
 
-    let tabtarget = lure.bktu_substrate_seat(&format!(
+    let tabtarget = lure.bktrb_substrate_seat(&format!(
         "#!/bin/bash\n\
          set -euo pipefail\n\
          echo \"{said} ${{1}}\"\n\
@@ -87,7 +87,7 @@ fn bktb_the_substrate_dispatches_in_a_composed_seat() {
         verdict = BKTB_VERDICT, //
     ));
 
-    let out = lure.bktu_dispatch(&tabtarget, &[]);
+    let out = lure.bktrb_dispatch(&tabtarget, &[]);
     let said = String::from_utf8_lossy(&out.stdout);
     let grumbled = String::from_utf8_lossy(&out.stderr);
 
@@ -111,7 +111,7 @@ fn bktb_the_substrate_dispatches_in_a_composed_seat() {
         said.contains(&format!(
             "{} {}",
             BKTB_SAID,
-            BKTU_COLOPHON, //
+            BKTRB_COLOPHON, //
         )),
         concat!(
             "the coordinator names the colophon the ",
@@ -204,9 +204,9 @@ fn bktb_the_substrate_dispatches_in_a_composed_seat() {
 fn bktb_the_substrate_composes_a_loosebox_keyed_on_the_seat() {
     let lure = bktu_Lure::bktu_compose("substrate-pomfrish");
 
-    let tabtarget = lure.bktu_substrate_seat("#!/bin/bash\nexit 0\n");
+    let tabtarget = lure.bktrb_substrate_seat("#!/bin/bash\nexit 0\n");
 
-    let out = lure.bktu_dispatch(&tabtarget, &[]);
+    let out = lure.bktrb_dispatch(&tabtarget, &[]);
     let said = String::from_utf8_lossy(&out.stdout);
 
     let root = lure.bktu_root();
@@ -298,13 +298,13 @@ fn zbktb_posed_parent_regime(lure: &bktu_Lure) -> String {
 #[test]
 fn bktb_the_dispatch_settles_a_root_spelled_through_a_parent_segment() {
     let lure = bktu_Lure::bktu_compose("substrate-posed-parent");
-    let tabtarget = lure.bktu_substrate_seat("#!/bin/bash\nexit 0\n");
+    let tabtarget = lure.bktrb_substrate_seat("#!/bin/bash\nexit 0\n");
 
     let posed = zbktb_posed_parent_regime(&lure);
     lure.bktu_write(".buk/burc.env", &posed);
     lure.bktu_commit("pose every grubbet root through a parent segment");
 
-    let out = lure.bktu_dispatch(&tabtarget, &[]);
+    let out = lure.bktrb_dispatch(&tabtarget, &[]);
     let said = String::from_utf8_lossy(&out.stdout);
     let grumbled = String::from_utf8_lossy(&out.stderr);
 
@@ -384,7 +384,7 @@ fn zbktb_posed_endonym_regime(lure: &bktu_Lure, endonym: &str) -> String {
 #[test]
 fn bktb_the_dispatch_takes_a_well_formed_endonym() {
     let lure = bktu_Lure::bktu_compose("substrate-headed-value");
-    let tabtarget = lure.bktu_substrate_seat("#!/bin/bash\nexit 0\n");
+    let tabtarget = lure.bktrb_substrate_seat("#!/bin/bash\nexit 0\n");
 
     lure.bktu_write(
         ".buk/burc.env",
@@ -392,7 +392,7 @@ fn bktb_the_dispatch_takes_a_well_formed_endonym() {
     );
     lure.bktu_commit("pose a value wearing the minted head");
 
-    let out = lure.bktu_dispatch(&tabtarget, &[]);
+    let out = lure.bktrb_dispatch(&tabtarget, &[]);
     let said = String::from_utf8_lossy(&out.stdout);
     let grumbled = String::from_utf8_lossy(&out.stderr);
 
@@ -411,7 +411,7 @@ fn bktb_the_dispatch_takes_a_well_formed_endonym() {
 #[test]
 fn bktb_the_dispatch_refuses_an_endonym_lacking_its_head() {
     let lure = bktu_Lure::bktu_compose("substrate-headless-value");
-    let tabtarget = lure.bktu_substrate_seat("#!/bin/bash\nexit 0\n");
+    let tabtarget = lure.bktrb_substrate_seat("#!/bin/bash\nexit 0\n");
 
     lure.bktu_write(
         ".buk/burc.env",
@@ -419,7 +419,7 @@ fn bktb_the_dispatch_refuses_an_endonym_lacking_its_head() {
     );
     lure.bktu_commit("pose a value lacking the minted head");
 
-    let out = lure.bktu_dispatch(&tabtarget, &[]);
+    let out = lure.bktrb_dispatch(&tabtarget, &[]);
     let both = format!(
         "{}\n{}",
         String::from_utf8_lossy(&out.stdout),

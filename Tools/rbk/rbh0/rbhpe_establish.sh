@@ -68,7 +68,7 @@ rbhpe_establish() {
     buh_line     "   (${RBGC_GLOBAL_PREFIX}-${RBGC_GLOBAL_TYPE_PAYOR}- and a yymmddHHMMSS stamp; the stamp keeps it unique)"
     buh_e
     buh_line     "   Once the field is set, re-display this procedure:"
-    buh_tt       "      " "${RBZ_PAYOR_ESTABLISH}"
+    buh_tt       "      " "${RBCG_PAYOR_ESTABLISH_PEDIMENT}"
     buh_e
     return 0
   fi
@@ -246,7 +246,7 @@ rbhpe_establish() {
   buh_line     "   Run this, naming the file you moved into the client_secrets/ subdirectory"
   buh_line     "   of RBRR_SECRETS_DIR in step 7 by its full name, its path written from the"
   buh_line     "   root of your clone (or in full from /), whatever folder you run it from:"
-  buh_tt       "      " "${RBZ_PAYOR_INSTALL}" "" " «secrets-dir»/client_secrets/«client-secret-file»"
+  buh_tt       "      " "${RBCG_PAYOR_INSTALL_PEDIMENT}" "" " «secrets-dir»/client_secrets/«client-secret-file»"
   buh_line     "   This will guide you through OAuth authorization, store the credential,"
   buh_line     "   and check that it reaches the ${RBCG_PAYOR_BASE} project. You enable no API by hand"
   buh_line     "   for it."

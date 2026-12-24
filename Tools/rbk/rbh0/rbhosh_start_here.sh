@@ -71,7 +71,7 @@ rbhosh_start_here() {
   buh_line "    Configure your Repo's Environment (~5 min)"
   buh_line "      Universal prerequisite. ${RBYC_TABTARGETS}, ${RBYC_REGIMES},"
   buh_line "      ${RBYC_BURS} setup, validation, ${RBYC_LOGS}. Local-only, no cloud."
-  buh_tt   "        " "${RBZ_ONBOARD_CRASH_COURSE}"
+  buh_tt   "        " "${RBCG_RBHOCC_CRASH_COURSE_PEDIMENT}"
   buh_e
 
   buh_section "${RBCG_ARK_KLUDGE_PAST_LETTRINE} ${RBYC_CRUCIBLES}"
@@ -92,7 +92,7 @@ rbhosh_start_here() {
   buh_line "      After ${RBYC_CHARGE}:"
   buh_line "        * Run Claude Code in the sandbox (SSH into the ${RBYC_BOTTLE})"
   buh_line "        * Verify network containment     (manual curl against the allowlist)"
-  buh_tt   "        " "${RBZ_ONBOARD_FIRST_CRUCIBLE}"
+  buh_tt   "        " "${RBCG_RBHOFC_FIRST_CRUCIBLE_PEDIMENT}"
   buh_e
   buh_line "    Prove containment under attack — evaluator track (~15 min)"
   buh_line "      The tadmor ${RBYC_CRUCIBLE} pairs the same ${RBYC_SENTRY} with a hostile"
@@ -101,7 +101,7 @@ rbhosh_start_here() {
   buh_line "      After ${RBYC_CHARGE}:"
   buh_line "        * Tour the architecture      — ${RBYC_SENTRY}/${RBYC_PENTACLE}/${RBYC_BOTTLE} layers, defense-in-depth"
   buh_line "        * Run the adversarial suite  — ${RBYC_THEURGE} + ${RBYC_IFRIT}, per-case result reading"
-  buh_tt   "        " "${RBZ_ONBOARD_TADMOR_SECURITY}"
+  buh_tt   "        " "${RBCG_RBHOTS_TADMOR_SECURITY_PEDIMENT}"
   buh_e
 
   buh_section "Create ${RBCG_PAYOR_BASE_LETTRINE} and ${RBCG_DEPOT_BASE_LETTRINE}"
@@ -110,7 +110,7 @@ rbhosh_start_here() {
   buh_line "  built and stored — the ground truth other tracks rest on."
   buh_e
   buh_line "    ${RBYC_PAYOR} — establish a ${RBYC_MANOR} and provision the ${RBYC_DEPOT} (~30 min)"
-  buh_tt   "        " "${RBZ_ONBOARD_PAYOR_HB}"
+  buh_tt   "        " "${RBCG_RBHOPW_PAYOR_HANDBOOK_PEDIMENT}"
   buh_e
 
   buh_section "${RBCG_DIRECTOR_BASE_LETTRINE} Subtracks"
@@ -128,7 +128,7 @@ rbhosh_start_here() {
   buh_line "        * Inspect images and SLSA         (${RBYC_TALLY}, ${RBYC_VOUCH}, ${RBYC_PLUMB}, ${RBYC_POUCH})"
   buh_line "        * Pull the image locally          (${RBYC_SUMMON} the ${RBYC_HALLMARK})"
   buh_line "        * Clean up                        (${RBYC_ABJURE}, ${RBYC_REKON})"
-  buh_tt   "        " "${RBZ_ONBOARD_DIR_FIRST_BUILD}"
+  buh_tt   "        " "${RBCG_RBHODF_DIRECTOR_FIRST_BUILD_PEDIMENT}"
   buh_e
   buh_line "    ${RBYC_AIRGAP} Cloud Build (two Cloud Builds of 5-10 min each)"
   buh_line "      Build a ${RBYC_BOTTLE} on the ${RBYC_AIRGAP} pool, which has no public egress:"
@@ -143,7 +143,7 @@ rbhosh_start_here() {
   buh_line "        * Ready the guard image                    (${RBYC_KLUDGE} moriah's ${RBYC_SENTRY} — a teaching shortcut)"
   buh_line "        * Attack the sandbox                       (run the adversarial suite, which ${RBCG_CHARGE_THIRD_SINGULAR} moriah)"
   buh_line "        * Compare provenance side by side          (${RBYC_PLUMB} the toolchain and the airgap ${RBYC_BOTTLE})"
-  buh_tt   "        " "${RBZ_ONBOARD_DIR_AIRGAP}"
+  buh_tt   "        " "${RBCG_RBHODA_DIRECTOR_AIRGAP_PEDIMENT}"
   buh_e
   buh_line "    ${RBYC_ANNEX} — Safe PlantUML Container (~10 min)"
   buym_link_yawp "${RBYC_DOCS_BASE}/${RBCG_RBSCP_PLUML_PROSOPON_PAGE}" "${RBCG_RBSCP_PLUML_PROSOPON_FRAGMENT}" "${RBCG_RBSCP_PLUML_PROSOPON}"; local -r z_pluml="${z_buym_yelp}"
@@ -158,7 +158,7 @@ rbhosh_start_here() {
   buh_line "        * Pin the upstream image by digest         (${RBYC_ANNEX} PlantUML)"
   buh_line "        * Check the provenance verdict             (${RBYC_PLUMB} reads DIGEST_PIN_VERIFIED — image not built here)"
   buh_line "        * Render a diagram behind the ${RBYC_SENTRY}   (${RBYC_CHARGE} the ${z_pluml} ${RBYC_CRUCIBLE})"
-  buh_tt   "        " "${RBZ_ONBOARD_DIR_ANNEX}"
+  buh_tt   "        " "${RBCG_RBHODB_DIRECTOR_ANNEX_PEDIMENT}"
   buh_e
   buh_line "    ${RBYC_GRAFT} — Local Image Publishing (~10 min)"
   buh_line "      Push a locally-built image to the ${RBCG_DEPOT_BASE_LETTRINE}. The ${RBYC_DIRECTOR} owns"
@@ -170,7 +170,7 @@ rbhosh_start_here() {
   buh_line "        * Tag a local image            (busybox, pulled and tagged on your machine)"
   buh_line "        * Publish the local image      (${RBYC_GRAFT} it to the ${RBYC_DEPOT})"
   buh_line "        * Check the provenance verdict (${RBYC_PLUMB} reads ${RBCG_ARK_GRAFT_PAST_VERSAL}, no chain)"
-  buh_tt   "        " "${RBZ_ONBOARD_DIR_GRAFT}"
+  buh_tt   "        " "${RBCG_RBHODG_DIRECTOR_GRAFT_PEDIMENT}"
   buh_e
 
 }

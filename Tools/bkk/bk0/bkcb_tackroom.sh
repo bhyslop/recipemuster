@@ -89,7 +89,7 @@ zbkcb_kindle() {
 
   # What every refusal of the channel's proof hands its reader, ahead of the door
   # it names. Spelled once in this register; the rust register's spelling is
-  # BKCL_CONVERGE_SENTENCE in src/bkcl_leash.rs, and a hurdle holds the two equal.
+  # BKCRC_CONVERGE_SENTENCE in src/bkcrc_channel.rs, and a hurdle holds the two equal.
   readonly ZBKCB_CONVERGE_SENTENCE="A routine invocation verifies and refuses; it never downloads unasked. Every toolchain the kennel requires is laid by its readiness converge,"
   readonly ZBKCB_REBED_DOOR="rebed - tt/bkw-r.Rebed.sh"
 
@@ -244,7 +244,7 @@ zbkcb_rebed_or_die() {
 # answer; the whistle's refusal is bkcb_channel_answers_or_die below, which
 # reads the condition this left. Writes nothing to either stream.
 #
-# The rust register holds the same proof at bkcl_channel_answers and cannot be
+# The rust register holds the same proof at bkcrc_channel_answers and cannot be
 # called from here: the whistle runs it before the binary carrying it exists.
 #
 # Args: <channel>

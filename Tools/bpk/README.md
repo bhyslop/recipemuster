@@ -46,7 +46,7 @@ Seven of them stand a repository up:
 | `bpt_licensing.md` | a root file such as `LICENSING.md` | the statement that the repository is proprietary and the kits are not |
 | `bpt_header.txt` | into each source file | the header form a proprietary file wears |
 
-Seven more are documents rather than scaffolding, and they land in the estate's
+Seven more are documents rather than scaffolding, and they are written into the estate's
 studbook rather than in any repository. Their paths below are studbook-relative:
 
 | template | copy to | what it is |
@@ -85,7 +85,7 @@ that receives it, and the shape of the receiving pace that carries it.
 
 ## The parcel engine
 
-The parcel engine stands in the Bash Rust kit, at `Tools/brk/bpe/` beside the
+The parcel engine stands in the Bash Rust kit, at `Tools/brk/bpe0/` beside the
 floor crate it links: the release half that collects a target's declared kits
 into a parcel and records it, and the install half that lays a parcel into its
 target. This kit holds no source of it; the engine compiles three of the
@@ -155,13 +155,13 @@ After the install:
    standing in the repository that formed your parcel, so the two can differ, and
    the door they write is the one your repository runs.
    Stand the roll call first, `buw-tt-rc.RollCall` over the bash utility kit's
-   workbench, `buk/buw0/buw_workbench.sh`: it lists every door the installed kits enroll that you have not
+   workbench, `buk/buw0/buw0_workbench.sh`: it lists every door the installed kits enroll that you have not
    stood, with what each does and how it takes its folio. Which doors take a
    form other than batch + logging, each kit's README says.
    A workbench routes whatever tabtargets stand, so stand the doors you use and
    no more. Run the roll call again after every install: it names in red any
    door left standing whose colophon the new kit edition no longer enrolls.
-9. The `CLAUDE.md` include block, naming the context files the install landed.
+9. The `CLAUDE.md` include block, naming the context files the install wrote.
 
 A repository's own workbench, zipper and CLI modules are its own code, written
 in its own tree against the module contract that kit's README states. No kit

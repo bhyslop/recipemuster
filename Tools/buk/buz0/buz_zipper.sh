@@ -32,7 +32,6 @@ zbuz_kindle() {
   test -z "${ZBUZ_KINDLED:-}" || buc_die_now "buz already kindled"
 
   # Registry rolls (populated by buz_enroll in consumer kindle, same-process only)
-  z_buz_varname_roll=()
   z_buz_colophon_roll=()
   z_buz_module_roll=()
   z_buz_command_roll=()
@@ -44,15 +43,13 @@ zbuz_kindle() {
   z_buz_group_prefix_roll=()
   z_buz_group_description_roll=()
 
-  # Tome rolls (populated by buz_tome_seat, consumed by buz_emit_colophon_consts and
-  # buz_emit_context). A tome is a division of the shared roll — the run one
-  # zipper contributes. It marks the roll index where that run begins and carries
-  # the zipper's const add/strip prefixes plus a name the context emitter scopes
-  # by. One level above the group: a tome holds groups, a group holds colophons.
+  # Tome rolls (populated by buz_tome_seat, consumed by buz_emit_context and
+  # buz_emit_roll). A tome is a division of the shared roll — the run one zipper
+  # contributes. It marks the roll index where that run begins and carries the
+  # name the emitters scope by. One level above the group: a tome holds groups, a
+  # group holds colophons.
   z_buz_tome_index_roll=()
   z_buz_tome_name_roll=()
-  z_buz_tome_add_roll=()
-  z_buz_tome_strip_roll=()
 
   readonly ZBUZ_KINDLED=1
 }
@@ -87,40 +84,35 @@ zbuz_resolve_tabtarget_capture() {
 }
 
 ######################################################################
-# Tome declaration (registry division for multi-zipper projection)
+# Tome declaration (registry division for multi-zipper emission)
 
 # buz_tome_seat() - Open a tome: the division of the shared roll one zipper owns.
-# Args: name, add_prefix, strip_prefix
+# Args: name
 # Records the current roll length as this tome's start index, the same marker
-# trick buz_group uses one level down. The colophon-const emitter walks each
-# tome's run with that tome's add/strip prefixes, and the context emitter scopes
-# its markdown to one named tome — so a roll shared by several zippers projects
-# each zipper's colophons under its own const prefix without cross-leak. Call
-# once per zipper, before that zipper's first buz_group/buz_enroll.
+# trick buz_group uses one level down. Each emitter scopes its output to one
+# named tome, so a roll shared by several zippers yields one zipper's colophons
+# without cross-leak. Call once per zipper, before that zipper's first
+# buz_group/buz_enroll. The count is checked, so a call handing more than a name
+# dies here rather than dropping the rest unread.
 buz_tome_seat() {
   zbuz_sentinel
 
+  test $# -eq 1 || buc_die_now "buz_tome_seat: requires 1 argument (name), got $#"
+
   local -r z_name="${1:-}"
-  local -r z_add_prefix="${2:-}"
-  local -r z_strip_prefix="${3:-}"
-  test -n "${z_name}"         || buc_die_now "buz_tome_seat: name required"
-  test -n "${z_add_prefix}"   || buc_die_now "buz_tome_seat: add prefix required"
-  test -n "${z_strip_prefix}" || buc_die_now "buz_tome_seat: strip prefix required"
+  test -n "${z_name}" || buc_die_now "buz_tome_seat: name required"
 
   z_buz_tome_index_roll+=("${#z_buz_colophon_roll[@]}")
   z_buz_tome_name_roll+=("${z_name}")
-  z_buz_tome_add_roll+=("${z_add_prefix}")
-  z_buz_tome_strip_roll+=("${z_strip_prefix}")
 }
 
 # buz_tome_declared_predicate() - True when the named tome is open in this process.
 # Args: name
-# A generated artifact is defined over a ROSTER of tomes, but the emitter walks
-# only the tomes its caller happened to kindle — so a caller that forgets one
-# produces a smaller file rather than an error, and the omission surfaces far from
-# the mistake. BUK cannot hold the roster (it is kit-ignorant by charter), so it
-# offers the question instead, and the generator that owns the artifact asserts
-# the answer.
+# An artifact generated over a ROSTER of tomes holds only the tomes its generator
+# happened to kindle — so a generator that forgets one produces a smaller file
+# rather than an error, and the omission surfaces far from the mistake. BUK
+# cannot hold the roster (it is kit-ignorant by charter), so it offers the
+# question instead, and the generator that owns the artifact asserts the answer.
 buz_tome_declared_predicate() {
   zbuz_sentinel
 
@@ -138,15 +130,17 @@ buz_tome_declared_predicate() {
 # Group declaration (category metadata for context generation)
 
 # buz_group() - Declare a colophon group category
-# Args: constant_name, prefix, description
-# Stores group metadata at the current roll position for buz_emit_context.
+# Args: prefix, description
+# Stores group metadata at the current roll position for buz_emit_context and
+# buz_emit_roll. The count is checked, so a call handing a name ahead of the
+# prefix dies here rather than standing with its fields shifted.
 buz_group() {
   zbuz_sentinel
 
-  local -r z_constant="${1:-}"
-  local -r z_prefix="${2:-}"
-  local -r z_description="${3:-}"
-  test -n "${z_constant}"    || buc_die_now "buz_group: constant name required"
+  test $# -eq 2 || buc_die_now "buz_group: requires 2 arguments (prefix description), got $#"
+
+  local -r z_prefix="${1:-}"
+  local -r z_description="${2:-}"
   test -n "${z_prefix}"      || buc_die_now "buz_group: prefix required"
   test -n "${z_description}" || buc_die_now "buz_group: description required"
 
@@ -159,53 +153,45 @@ buz_group() {
 # Public enroll (kindle-only registry population)
 
 # buz_enroll() - Register colophon tuple in parallel rolls
-# Args: varname, colophon, module, command, channel, description
-# All 6 arguments required. Channel: "" (none), "imprint", "param1", or
-# "buz_passthrough" (every argument handed to the command as typed, no folio — the
-# channel a door takes when it forwards its arguments to a program of its own).
-# Assigns colophon string to caller's variable via printf -v
+# Args: colophon, module, command, channel, description
+# All 5 arguments required. The colophon is the constant its kit declares for the
+# door, never a literal: the zipper sources the file declaring it at its own
+# head. Channel, each value a name this kit declares:
+#   buz_none        - no folio
+#   buz_imprint     - the folio is the tabtarget filename's third token
+#   buz_param1      - the folio is the first argument
+#   buz_passthrough - no folio, every argument handed to the command as typed: the
+#                     channel a door takes when it forwards its arguments to a
+#                     program of its own
 # Side effects: populates registry rolls (must be called in same process, NOT inside $())
 buz_enroll() {
   zbuz_sentinel
 
-  test $# -eq 6 || buc_die_now "buz_enroll: requires 6 arguments (varname colophon module command channel description), got $#"
+  test $# -eq 5 || buc_die_now "buz_enroll: requires 5 arguments (colophon module command channel description), got $#"
 
-  local -r z_varname="${1}"
-  local -r z_colophon="${2}"
-  local -r z_module="${3}"
-  local -r z_command="${4}"
-  local -r z_channel="${5}"
-  local -r z_description="${6}"
-  test -n "${z_varname}"     || buc_die_now "buz_enroll: varname required"
+  local -r z_colophon="${1:-}"
+  local -r z_module="${2:-}"
+  local -r z_command="${3:-}"
+  local -r z_channel="${4:-}"
+  local -r z_description="${5:-}"
   test -n "${z_colophon}"    || buc_die_now "buz_enroll: colophon required"
   test -n "${z_module}"      || buc_die_now "buz_enroll: module required"
   test -n "${z_command}"     || buc_die_now "buz_enroll: command required"
   test -n "${z_description}" || buc_die_now "buz_enroll: description required"
 
-  # Validate channel value (empty string is valid — means no channel). The
-  # passthrough value wears the zipper's own prefix, as a channel value is a name
-  # the kit declares; the three older values stand bare until they are renamed
-  # with every zipper that enrolls them.
+  # Validate channel value. A door taking no folio says so, so an empty channel is
+  # an omission and dies as any other value outside the four does.
   case "${z_channel}" in
-    ""|"imprint"|"param1"|"buz_passthrough") ;;
-    *) buc_die_now "buz_enroll: invalid channel: ${z_channel}" ;;
+    "buz_none"|"buz_imprint"|"buz_param1"|"buz_passthrough") ;;
+    *) buc_die_now "buz_enroll: invalid channel for ${z_colophon}: '${z_channel}' (buz_none, buz_imprint, buz_param1 or buz_passthrough)" ;;
   esac
 
-  # Validate variable name
-  local -r z_name_lead="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz_"
-  [[ "${z_varname}" =~ ^[${z_name_lead}][${z_name_lead}0123456789]*$ ]] \
-    || buc_die_now "buz_enroll: invalid variable name: ${z_varname}"
-
   # Roll population (only persists in same-process context, lost in $() subshell)
-  z_buz_varname_roll+=("${z_varname}")
   z_buz_colophon_roll+=("${z_colophon}")
   z_buz_module_roll+=("${z_module}")
   z_buz_command_roll+=("${z_command}")
   z_buz_channel_roll+=("${z_channel}")
   z_buz_describe_roll+=("${z_description}")
-
-  # Assign colophon to caller's variable
-  printf -v "${z_varname}" '%s' "${z_colophon}" || buc_die_now "buz_enroll: printf -v failed for ${z_varname}"
 }
 
 ######################################################################
@@ -243,49 +229,6 @@ buz_emit_const_i32() {
   [[ "${z_value}" =~ ^[0-9]+$ ]] || buc_die_now "buz_emit_const_i32: all-digit value required for ${z_name}, got '${z_value}'"
 
   printf 'pub const %s: i32 = %s;\n' "${z_name}" "${z_value}" || buc_die_now
-}
-
-# buz_emit_colophon_consts() - Emit Rust string consts for every enrolled
-# colophon, walking each tome's run under that tome's prefixes.
-# No args: the add/strip prefixes live on the tomes now (buz_tome_seat), so one call
-# projects every zipper's colophons, each under its own const prefix. For a tome
-# carrying (add, strip), each const name is <add> followed by the enroll varname
-# with <strip> removed; each value is the colophon string. Tomes emit in
-# declaration order, separated by a blank line (none before the first), so the
-# first tome's block keeps the byte position it had before tomes existed.
-# Ignorant of RBK: every prefix comes from a tome the caller declared. Emits the
-# const lines only — the file banner is the caller's concern, since the
-# generated file may concatenate several emitters' sections.
-buz_emit_colophon_consts() {
-  zbuz_sentinel
-
-  (( ${#z_buz_tome_index_roll[@]} )) \
-    || buc_die_now "buz_emit_colophon_consts: no tomes declared — call buz_tome_seat before enrolling"
-
-  local -r z_total="${#z_buz_colophon_roll[@]}"
-  local z_t=""
-  for z_t in "${!z_buz_tome_index_roll[@]}"; do
-    if (( z_t > 0 )); then
-      printf '%s\n' "" || buc_die_now
-    fi
-
-    local z_start="${z_buz_tome_index_roll[z_t]}"
-    local z_end="${z_total}"
-    if (( z_t + 1 < ${#z_buz_tome_index_roll[@]} )); then
-      z_end="${z_buz_tome_index_roll[z_t + 1]}"
-    fi
-
-    local z_add="${z_buz_tome_add_roll[z_t]}"
-    local z_strip="${z_buz_tome_strip_roll[z_t]}"
-
-    local z_i="${z_start}"
-    while (( z_i < z_end )); do
-      local z_stem="${z_buz_varname_roll[z_i]#"${z_strip}"}"
-      buz_emit_const_str "${z_add}${z_stem}" "${z_buz_colophon_roll[z_i]}" \
-        || buc_die_now "buz_emit_colophon_consts: emit failed for colophon ${z_buz_colophon_roll[z_i]}"
-      z_i=$((z_i + 1))
-    done
-  done
 }
 
 ######################################################################
@@ -327,8 +270,8 @@ buz_emit_context() {
   printf '%s\n' "**Folio** is the runtime target value passed to a command (nameplate moniker, role name, etc.)." || buc_die_now
   printf '%s\n' "The Folio column shows how each tabtarget receives it:" || buc_die_now
   printf '%s\n' "" || buc_die_now
-  printf '%s\n' "- **imprint**: Folio is carried in the filename — one tabtarget per target (e.g., \`tt/rbw-cC.Charge.tadmor.sh\`)" || buc_die_now
-  printf '%s\n' "- **param1**: Folio is passed as a command-line argument (e.g., \`tt/rbw-cKB.KludgeBottle.sh tadmor\`)" || buc_die_now
+  printf '%s\n' "- **buz_imprint**: Folio is carried in the filename — one tabtarget per target (e.g., \`tt/rbw-cC.Charge.tadmor.sh\`)" || buc_die_now
+  printf '%s\n' "- **buz_param1**: Folio is passed as a command-line argument (e.g., \`tt/rbw-cKB.KludgeBottle.sh tadmor\`)" || buc_die_now
   printf '%s\n' "- **buz_passthrough**: No folio — every argument reaches the command as typed" || buc_die_now
   printf '%s\n' "- **—**: No folio needed — standalone command" || buc_die_now
   printf '%s\n' "" || buc_die_now
@@ -384,8 +327,8 @@ buz_emit_context() {
       z_in_table=1
     fi
 
-    local z_channel="${z_buz_channel_roll[z_i]:-}"
-    local z_folio_display="${z_channel:-—}"
+    local z_folio_display="${z_buz_channel_roll[z_i]}"
+    test "${z_folio_display}" != "buz_none" || z_folio_display="—"
     local z_desc="${z_buz_describe_roll[z_i]:-}"
     printf '| `%s` | %s | %s | %s |\n' "${z_colophon}" "${z_frontispiece}" "${z_folio_display}" "${z_desc}" || buc_die_now
 
@@ -491,11 +434,13 @@ buz_emit_roll() {
     # Channel to plain words: what the operator has to type, not the enrollment's
     # own vocabulary. A door whose folio is OPTIONAL says so in its description,
     # which is why this says only how the folio arrives.
-    local z_takes="takes nothing"
-    case "${z_buz_channel_roll[z_i]:-}" in
-      "param1")          z_takes="takes one argument"           ;;
-      "imprint")         z_takes="named in the file"            ;;
+    local z_takes=""
+    case "${z_buz_channel_roll[z_i]}" in
+      "buz_none")        z_takes="takes nothing"                ;;
+      "buz_param1")      z_takes="takes one argument"           ;;
+      "buz_imprint")     z_takes="named in the file"            ;;
       "buz_passthrough") z_takes="takes its arguments as typed" ;;
+      *) buc_die_now "buz_emit_roll: unknown channel: ${z_buz_channel_roll[z_i]}" ;;
     esac
 
     buc_bare "  ${z_matches[0]}  [${z_takes}]  ${z_buz_describe_roll[z_i]:-}"
@@ -570,16 +515,16 @@ buz_exec_lookup() {
   local z_folio=""
   local z_args=("$@")
   case "${z_buz_channel_roll[z_found]}" in
-    "")
+    "buz_none")
       if (( ${#z_args[@]} )); then
         buc_warn "Colophon '${z_colophon}' takes no folio; ignoring unexpected argument(s): ${z_args[*]}"
         z_args=()
       fi
       ;;
-    "imprint")
+    "buz_imprint")
       z_folio="${BURD_TOKEN_3}"
       ;;
-    "param1")
+    "buz_param1")
       if (( ${#z_args[@]} )); then
         z_folio="${z_args[0]}"
         z_args=("${z_args[@]:1}")

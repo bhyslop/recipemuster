@@ -508,7 +508,8 @@ fn buty_a_stand_door_resolves_under_the_target_stand() {
              printf '%s\\n' \"${{z_buym_stand_tt_path}}\" > absent.txt\n\
              buym_tt_path {stood}\n\
              printf '%s\\n' \"${{z_buym_tt_path}}\" > forge.txt\n\
-             printf '%s\\n' \"${{BURD_TABTARGET_DIR}}\" > tabtargets.txt\n",
+             printf '%s\\n' \"${{BURD_TABTARGET_DIR}}\" > {}.txt\n",
+            bkk::bkg_breviary::BKG_BUS_TABTARGET_PLURAL,
             stood = BUTY_STOOD,
             unstood = BUTY_UNSTOOD, //
         ),

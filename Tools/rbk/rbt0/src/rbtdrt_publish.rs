@@ -102,13 +102,15 @@ use crate::rbtchx_pyx::{
     zrbtchx_report,
     zrbtchx_root, //
 };
-use crate::rbtgeb_breviary::RBTGEB_MARSHAL_DENTIL;
+use crate::rbtgeb_breviary::{
+    RBTGEB_MARSHAL_DENTIL,
+    RBTGEB_RBLM_FEIGN_PEDIMENT,
+    RBTGEB_RBLM_ZERO_PEDIMENT,
+    RBTGEB_RBQ_FAST_PEDIMENT, //
+};
 use crate::rbtgec_consts::{
-    RBTGEC_MARSHAL_FEIGN,
-    RBTGEC_MARSHAL_ZERO,
     RBTGEC_MOORINGS_DIR,
-    RBTGEC_PROPAGATION_DEADLINE_SEC,
-    RBTGEC_QUALIFY_FAST, //
+    RBTGEC_PROPAGATION_DEADLINE_SEC, //
 };
 
 pub const RBTDRT_NAME_PUBLISH_PATH: &str = "publish-path";
@@ -1327,8 +1329,6 @@ curl() {
   printf '%s' '200'
 }
 buc_tabtarget() { printf '%s\n' "$*" >&2; }
-RBZ_INSTAURATE_MANOR='hobbart'
-RBZ_LEVY_DEPOT='ibbelin'
 "#;
 
 /// What one install run left behind: its exit, both streams together, the
@@ -1778,12 +1778,12 @@ fn zrbtdrt_marshal_clone(
     let door = match zrbtdrt_door(&tt, colophon)? {
         Some(door) => door,
         None => {
-            let donor = zrbtdrt_door(&tt, RBTGEC_QUALIFY_FAST)?.ok_or_else(|| {
+            let donor = zrbtdrt_door(&tt, RBTGEB_RBQ_FAST_PEDIMENT)?.ok_or_else(|| {
                 format!(
                     "{} carries neither {} nor its donor {}",
                     tt.display(),
                     colophon,
-                    RBTGEC_QUALIFY_FAST, //
+                    RBTGEB_RBQ_FAST_PEDIMENT, //
                 )
             })?;
             let door = tt.join(format!(
@@ -1893,7 +1893,8 @@ fn zrbtdrt_marshal_refuses(
 /// clone's, zero refuses under the marshal gate before any write.
 fn rbtdrt_marshal_zero_wrong_tree(dir: &Path) -> rbtcee_Verdict {
     zrbtdrt_verdict((|| {
-        let (clone, door) = zrbtdrt_marshal_clone(dir, RBTGEC_MARSHAL_ZERO, ZRBTDRT_FRONT_ZERO)?;
+        let (clone, door) =
+            zrbtdrt_marshal_clone(dir, RBTGEB_RBLM_ZERO_PEDIMENT, ZRBTDRT_FRONT_ZERO)?;
         zrbtdrt_marshal_refuses(
             dir,
             &clone,
@@ -1909,7 +1910,8 @@ fn rbtdrt_marshal_zero_wrong_tree(dir: &Path) -> rbtcee_Verdict {
 /// of the case's own naming, feign refuses under the marshal gate.
 fn rbtdrt_marshal_feign_off_probe(dir: &Path) -> rbtcee_Verdict {
     zrbtdrt_verdict((|| {
-        let (clone, door) = zrbtdrt_marshal_clone(dir, RBTGEC_MARSHAL_FEIGN, ZRBTDRT_FRONT_FEIGN)?;
+        let (clone, door) =
+            zrbtdrt_marshal_clone(dir, RBTGEB_RBLM_FEIGN_PEDIMENT, ZRBTDRT_FRONT_FEIGN)?;
         zrbtdrt_git(
             &clone,
             &["remote", "remove", ZRBTDRT_ORIGIN],
@@ -1935,7 +1937,8 @@ fn rbtdrt_marshal_feign_off_probe(dir: &Path) -> rbtcee_Verdict {
 /// keeps its remote, feign refuses under the marshal gate.
 fn rbtdrt_marshal_feign_remote(dir: &Path) -> rbtcee_Verdict {
     zrbtdrt_verdict((|| {
-        let (clone, door) = zrbtdrt_marshal_clone(dir, RBTGEC_MARSHAL_FEIGN, ZRBTDRT_FRONT_FEIGN)?;
+        let (clone, door) =
+            zrbtdrt_marshal_clone(dir, RBTGEB_RBLM_FEIGN_PEDIMENT, ZRBTDRT_FRONT_FEIGN)?;
         let probe = zrbtdrt_probe_branch(&clone)?;
         zrbtdrt_git(
             &clone,

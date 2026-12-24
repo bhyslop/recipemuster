@@ -74,15 +74,15 @@ use crate::rbtcgf_freehold::{
     RBTCGF_FIELD_RBRD_CLOUD_PREFIX,
     RBTCGF_FIELD_RBRD_DEPOT_MONIKER, //
 };
-use crate::rbtgeb_breviary::RBTGEB_BUSX_CLEAN_DENTIL;
-use crate::rbtgec_consts::{
-    RBTGEC_COLLATE_DEPOT,
-    RBTGEC_INCUSE_DEPOT,
-    RBTGEC_LEVY_DEPOT,
-    RBTGEC_LIST_DEPOT,
-    RBTGEC_RBRD_FILE,
-    RBTGEC_UNMAKE_DEPOT, //
+use crate::rbtgeb_breviary::{
+    RBTGEB_BUSX_CLEAN_DENTIL,
+    RBTGEB_DEPOT_LEVY_PEDIMENT,
+    RBTGEB_DEPOT_LIST_PEDIMENT,
+    RBTGEB_DEPOT_UNMAKE_PEDIMENT,
+    RBTGEB_RBGP_COLLATE_PEDIMENT,
+    RBTGEB_RBGP_INCUSE_PEDIMENT, //
 };
+use crate::rbtgec_consts::RBTGEC_RBRD_FILE;
 
 /// Placeholder moniker installed by tear_down before invoking rbw-dU. With the
 /// live moniker still in rbrd.env, RBDC composes to the depot's own project_id
@@ -193,17 +193,18 @@ fn zrbtcgl_depot_stand_up_impl(ctx: &mut rbtcei_Context, dir: &Path) -> rbtcee_V
         ));
     }
 
-    let list_pre = match rbtcgf_invoke_logged(ctx, RBTGEC_LIST_DEPOT, &[], &[], dir, "list-pre") {
-        Ok(r) => r,
-        Err(e) => {
-            return rbtcee_Verdict::Fail(format!(
-                "{} list (pre-{}): {}",
-                crate::rbtgeb_breviary::RBTGEB_DEPOT_BASE,
-                crate::rbtgeb_breviary::RBTGEB_DEPOT_LEVY_BASE,
-                e, //
-            ));
-        }
-    };
+    let list_pre =
+        match rbtcgf_invoke_logged(ctx, RBTGEB_DEPOT_LIST_PEDIMENT, &[], &[], dir, "list-pre") {
+            Ok(r) => r,
+            Err(e) => {
+                return rbtcee_Verdict::Fail(format!(
+                    "{} list (pre-{}): {}",
+                    crate::rbtgeb_breviary::RBTGEB_DEPOT_BASE,
+                    crate::rbtgeb_breviary::RBTGEB_DEPOT_LEVY_BASE,
+                    e, //
+                ));
+            }
+        };
     if list_pre.exit_code != 0 {
         return rbtcee_Verdict::Fail(format!(
             "{} list (pre-{}) exit {}\n{}",
@@ -250,7 +251,7 @@ fn zrbtcgl_depot_stand_up_impl(ctx: &mut rbtcei_Context, dir: &Path) -> rbtcee_V
 
     let levy = match rbtcgf_invoke_logged(
         ctx,
-        RBTGEC_LEVY_DEPOT,
+        RBTGEB_DEPOT_LEVY_PEDIMENT,
         &[],
         &[],
         dir,
@@ -279,18 +280,24 @@ fn zrbtcgl_depot_stand_up_impl(ctx: &mut rbtcei_Context, dir: &Path) -> rbtcee_V
         ));
     }
 
-    let list_present =
-        match rbtcgf_invoke_logged(ctx, RBTGEC_LIST_DEPOT, &[], &[], dir, "list-present") {
-            Ok(r) => r,
-            Err(e) => {
-                return rbtcee_Verdict::Fail(format!(
-                    "{} list (after {}): {}",
-                    crate::rbtgeb_breviary::RBTGEB_DEPOT_BASE,
-                    crate::rbtgeb_breviary::RBTGEB_DEPOT_LEVY_BASE,
-                    e, //
-                ));
-            }
-        };
+    let list_present = match rbtcgf_invoke_logged(
+        ctx,
+        RBTGEB_DEPOT_LIST_PEDIMENT,
+        &[],
+        &[],
+        dir,
+        "list-present",
+    ) {
+        Ok(r) => r,
+        Err(e) => {
+            return rbtcee_Verdict::Fail(format!(
+                "{} list (after {}): {}",
+                crate::rbtgeb_breviary::RBTGEB_DEPOT_BASE,
+                crate::rbtgeb_breviary::RBTGEB_DEPOT_LEVY_BASE,
+                e, //
+            ));
+        }
+    };
     if list_present.exit_code != 0 {
         return rbtcee_Verdict::Fail(format!(
             "{} list (after {}) exit {}\n{}",
@@ -360,15 +367,16 @@ fn zrbtcgl_tripwire_recover_impl(ctx: &mut rbtcei_Context, dir: &Path) -> rbtcee
         ));
     }
 
-    let inscribe = match rbtcgf_invoke_logged(ctx, RBTGEC_INCUSE_DEPOT, &[], &[], dir, "incuse") {
-        Ok(r) => r,
-        Err(e) => {
-            return rbtcee_Verdict::Fail(format!(
-                "tripwire inscribe: {}",
-                e, //
-            ));
-        }
-    };
+    let inscribe =
+        match rbtcgf_invoke_logged(ctx, RBTGEB_RBGP_INCUSE_PEDIMENT, &[], &[], dir, "incuse") {
+            Ok(r) => r,
+            Err(e) => {
+                return rbtcee_Verdict::Fail(format!(
+                    "tripwire inscribe: {}",
+                    e, //
+                ));
+            }
+        };
     if inscribe.exit_code != 0 {
         return rbtcee_Verdict::Fail(format!(
             "tripwire inscribe exit {}\n{}",
@@ -402,15 +410,16 @@ fn rbtcgl_tripwire_confirm(dir: &Path) -> rbtcee_Verdict {
 }
 
 fn zrbtcgl_tripwire_confirm_impl(ctx: &mut rbtcei_Context, dir: &Path) -> rbtcee_Verdict {
-    let check = match rbtcgf_invoke_logged(ctx, RBTGEC_COLLATE_DEPOT, &[], &[], dir, "collate") {
-        Ok(r) => r,
-        Err(e) => {
-            return rbtcee_Verdict::Fail(format!(
-                "tripwire check: {}",
-                e, //
-            ));
-        }
-    };
+    let check =
+        match rbtcgf_invoke_logged(ctx, RBTGEB_RBGP_COLLATE_PEDIMENT, &[], &[], dir, "collate") {
+            Ok(r) => r,
+            Err(e) => {
+                return rbtcee_Verdict::Fail(format!(
+                    "tripwire check: {}",
+                    e, //
+                ));
+            }
+        };
     if check.exit_code != 0 {
         return rbtcee_Verdict::Fail(format!(
             "tripwire check exit {}\n{}",
@@ -480,7 +489,7 @@ fn zrbtcgl_depot_live_disqualify_impl(ctx: &mut rbtcei_Context, dir: &Path) -> r
 
     let result = match rbtcgf_invoke_logged(
         ctx,
-        RBTGEC_UNMAKE_DEPOT,
+        RBTGEB_DEPOT_UNMAKE_PEDIMENT,
         &[&project_id],
         &[(RBTCEI_BURE_CONFIRM_KEY, RBTCEI_BURE_CONFIRM_SKIP)],
         dir,
@@ -490,7 +499,7 @@ fn zrbtcgl_depot_live_disqualify_impl(ctx: &mut rbtcei_Context, dir: &Path) -> r
         Err(e) => {
             return rbtcee_Verdict::Fail(format!(
                 "{} invocation: {}",
-                RBTGEC_UNMAKE_DEPOT,
+                RBTGEB_DEPOT_UNMAKE_PEDIMENT,
                 e, //
             ));
         }
@@ -500,7 +509,7 @@ fn zrbtcgl_depot_live_disqualify_impl(ctx: &mut rbtcei_Context, dir: &Path) -> r
         return rbtcee_Verdict::Fail(format!(
             "{} '{}' exited 0 — BBAA9 live-disqualify contract violated \
              (refusal must die when target == RBDC_DEPOT_PROJECT_ID)",
-            RBTGEC_UNMAKE_DEPOT,
+            RBTGEB_DEPOT_UNMAKE_PEDIMENT,
             project_id, //
         ));
     }
@@ -515,7 +524,7 @@ fn zrbtcgl_depot_live_disqualify_impl(ctx: &mut rbtcei_Context, dir: &Path) -> r
         return rbtcee_Verdict::Fail(format!(
             "{} live-disqualify diagnostic did not name '{}' as recovery path\n\
              stdout:\n{}\n\nstderr:\n{}",
-            RBTGEC_UNMAKE_DEPOT,
+            RBTGEB_DEPOT_UNMAKE_PEDIMENT,
             RBTCGL_LIVE_DISQUALIFY_RECOVERY,
             result.stdout,
             result.stderr, //

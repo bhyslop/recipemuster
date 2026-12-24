@@ -528,7 +528,7 @@ pub fn bper_form_parcel(
         precinct_rosters: Vec::new(),
         precinct_freight: Vec::new(),
         signets: roster.signets.clone(),
-        binary: None,
+        binaries: Vec::new(),
         seat_endonym: None,
     };
     let collected = bper_collect(
@@ -1443,11 +1443,11 @@ mod tests {
             precinct_rosters: Vec::new(),
             precinct_freight: Vec::new(),
             signets: zbper_test_signets(),
-            binary: Some(crate::bpee_emplace::bpee_Binary {
+            binaries: vec![crate::bpee_emplace::bpee_Binary {
                 kit: "vvk".to_string(),
                 canonical: "vvx".to_string(),
                 suffixed_prefix: "vvx-".to_string(),
-            }),
+            }],
             seat_endonym: None,
         }
     }
@@ -1484,7 +1484,7 @@ mod tests {
         let tracked = bper_git_tracked_files(&repo_root).expect("git ls-files failed");
         assert!(tracked
             .iter()
-            .any(|p| p == Path::new("Tools/brk/bpe/Cargo.toml")));
+            .any(|p| p == Path::new("Tools/brk/bpe0/Cargo.toml")));
     }
 
     /// A tree with no `.claude/` directory at all — a fresh kit-split clone

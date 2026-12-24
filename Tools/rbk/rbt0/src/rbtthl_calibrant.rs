@@ -46,7 +46,7 @@ use crate::rbtchl_calibrant::{
     RBTCHL_OUTPUT_FILE,
     RBTCHL_SENTINEL_FILE, //
 };
-use crate::rbtgec_consts::RBTGEC_THEURGE_NIHIL;
+use crate::rbtgeb_breviary::RBTGEB_RBTE_NIHIL_PEDIMENT;
 use crate::rbtteh_helpers::rbtteh_make_scratch;
 
 fn rbtthl_run_case(fixture: &'static str, case_name: &str) -> (rbtcee_Verdict, PathBuf) {
@@ -319,7 +319,7 @@ fn rbtthl_coverage_aligned_declares_and_registers_nihil() {
         .expect("coverage-aligned must carry a manifest entry");
     assert_eq!(
         req,
-        &[RBTGEC_THEURGE_NIHIL],
+        &[RBTGEB_RBTE_NIHIL_PEDIMENT],
         "coverage-aligned must declare exactly the nihil colophon", //
     );
 }
@@ -349,7 +349,7 @@ fn rbtthl_coverage_unused_declares_and_registers_nihil() {
         .expect("coverage-unused must carry a manifest entry");
     assert_eq!(
         req,
-        &[RBTGEC_THEURGE_NIHIL],
+        &[RBTGEB_RBTE_NIHIL_PEDIMENT],
         "coverage-unused must declare exactly the nihil colophon", //
     );
 }

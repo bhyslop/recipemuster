@@ -46,7 +46,7 @@ zburs_kindle() {
 
   buv_group_enroll "Developer Identity"
   buv_xname_enroll   BURS_USER     1   32  "Local developer username (routes to ${BURD_MOORINGS_DIR}/${BUBC_rbmu_users_subdir}/ profiles)"
-  buv_string_enroll  BURS_TINCTURE 1    3  "Per-station tincture, under two charters: test fixtures compose it into cloud/runtime prefixes and family stems for parallel-run disjointness on a shared payor manor, and a kit keeping its files apart by tincture names this station's share by it, so it must stay stable for the station's life and unique across the estate; a reader outside bash takes it from this file directly (lowercase alphanumeric, leading letter, no hyphen)"
+  buv_string_enroll  BURS_TINCTURE 1    3  "Per-${BUBG_STATION_BASE} tincture, under two charters: test fixtures compose it into cloud/runtime prefixes and family stems for parallel-run disjointness on a shared payor manor, and a kit keeping its files apart by tincture names this ${BUBG_STATION_POSSESSIVE} share by it, so it must stay stable for the ${BUBG_STATION_POSSESSIVE} life and unique across the estate; a reader outside bash takes it from this file directly (lowercase alphanumeric, leading letter, no hyphen)"
 
   buv_group_enroll "${BUBG_STATION_LOG_BASE_LETTRINE}"
   buv_string_enroll  BURS_LOG_DIR  1  512  "Directory of the ${BUBG_STATION_LOG_BASE}, relative to the project root"

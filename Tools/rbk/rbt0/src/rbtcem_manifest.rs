@@ -17,12 +17,12 @@
 //
 // RBTDRM — colophon manifest verification for theurge
 
-// Colophon names are projected from the zipper registry into the generated
-// RBTGEC_* consts (rbtgec_consts.rs). This module consumes them for the
-// per-fixture required-colophon manifest and the role→probe mapping. Colophon
-// existence is enforced by compilation (this map references the generated
-// consts directly) plus the build-time diff gate (rbq regenerates and diffs
-// the consts against the zipper).
+// Colophons are cited from the generated RBTGEB_*_PEDIMENT consts
+// (rbtgeb_breviary.rs), each named for the definition its door rides. This
+// module consumes them for the per-fixture required-colophon manifest and the
+// role→probe mapping. Colophon existence is enforced by compilation, this map
+// referencing the generated consts directly.
+use crate::rbtgeb_breviary::*;
 use crate::rbtgec_consts::*;
 
 // Credential roles are projected from rbcc_constants.sh into the generated
@@ -36,7 +36,7 @@ use crate::rbtgec_consts::*;
 /// mantle don under freehold-establish, not this map).
 pub fn rbtcem_credential_check_colophon(role: &str) -> Option<&'static str> {
     match role {
-        RBTGEC_ACCOUNT_PAYOR => Some(RBTGEC_CHECK_PAYOR),
+        RBTGEC_ACCOUNT_PAYOR => Some(RBTGEB_ACCESS_OAUTH_PROBE_PEDIMENT),
         _ => None,
     }
 }
@@ -240,7 +240,7 @@ pub const RBTCEM_FIXTURE_CALIBRANT_FAIL_FAST: &str = "calibrant-fail-fast";
 pub const RBTCEM_FIXTURE_CALIBRANT_PROGRESSING: &str = "calibrant-progressing";
 pub const RBTCEM_FIXTURE_CALIBRANT_SENTINEL: &str = "calibrant-sentinel";
 // Calibrant coverage fixtures — prove the colophon census enforcement lands
-// its diagnostics against the synthetic RBTGEC_THEURGE_NIHIL colophon:
+// its diagnostics against the synthetic RBTGEB_RBTE_NIHIL_PEDIMENT colophon:
 // aligned declares+invokes (Pass), undeclared invokes without declaring
 // (fixture FAILs via the positive check), unused declares without invoking
 // (fixture FAILs via the negative check). Roster-only, driven by the
@@ -275,114 +275,114 @@ pub fn rbtcem_required_colophons(fixture: &str) -> Option<&'static [&'static str
         // which execs into sentry (writ) and pentacle (fiat) and drives the
         // ifrit from the bottle (bark).
         RBTCEM_FIXTURE_TADMOR | RBTCEM_FIXTURE_MORIAH => Some(&[
-            RBTGEC_CRUCIBLE_CHARGE,
-            RBTGEC_CRUCIBLE_QUENCH,
-            RBTGEC_CRUCIBLE_WRIT,
-            RBTGEC_CRUCIBLE_FIAT,
-            RBTGEC_CRUCIBLE_BARK,
-            RBTGEC_CRUCIBLE_ACTIVE,
+            RBTGEB_CHARGE_PEDIMENT,
+            RBTGEB_QUENCH_PEDIMENT,
+            RBTGEB_RBOB_WRIT_PEDIMENT,
+            RBTGEB_RBOB_FIAT_PEDIMENT,
+            RBTGEB_RBOB_BARK_PEDIMENT,
+            RBTGEB_RBOB_CHARGED_PEDIMENT,
         ]),
         // srjcl reaches the bottle to probe jupyter, but never execs into
         // sentry or pentacle.
         RBTCEM_FIXTURE_SRJCL => Some(&[
-            RBTGEC_CRUCIBLE_CHARGE,
-            RBTGEC_CRUCIBLE_QUENCH,
-            RBTGEC_CRUCIBLE_BARK,
-            RBTGEC_CRUCIBLE_ACTIVE,
+            RBTGEB_CHARGE_PEDIMENT,
+            RBTGEB_QUENCH_PEDIMENT,
+            RBTGEB_RBOB_BARK_PEDIMENT,
+            RBTGEB_RBOB_CHARGED_PEDIMENT,
         ]),
         // pluml drives the rendering server over host-side HTTP alone; charge
         // and quench (with their active assertions) are its whole colophon
         // surface.
         RBTCEM_FIXTURE_PLUML => Some(&[
-            RBTGEC_CRUCIBLE_CHARGE,
-            RBTGEC_CRUCIBLE_QUENCH,
-            RBTGEC_CRUCIBLE_ACTIVE,
+            RBTGEB_CHARGE_PEDIMENT,
+            RBTGEB_QUENCH_PEDIMENT,
+            RBTGEB_RBOB_CHARGED_PEDIMENT,
         ]),
         // hallmark-lifecycle, batch-vouch and dogfight each capture busybox's base
         // and elect it (ensconce, feoff) ahead of their ordain.
         RBTCEM_FIXTURE_HALLMARK_LIFECYCLE => Some(&[
-            RBTGEC_ENSCONCE_BOLE,
-            RBTGEC_FEOFF_BOLE,
-            RBTGEC_ORDAIN_HALLMARK,
-            RBTGEC_ABJURE_HALLMARK,
-            RBTGEC_REKON_HALLMARK,
-            RBTGEC_AUDIT_HALLMARKS,
-            RBTGEC_SUMMON_HALLMARK,
-            RBTGEC_PLUMB_FULL,
+            RBTGEB_LODE_ENSCONCE_PEDIMENT,
+            RBTGEB_DIRECTOR_FEOFF_PEDIMENT,
+            RBTGEB_ARK_ORDAIN_PEDIMENT,
+            RBTGEB_ARK_ABJURE_PEDIMENT,
+            RBTGEB_IMAGE_REKON_PEDIMENT,
+            RBTGEB_IMAGE_AUDIT_PEDIMENT,
+            RBTGEB_ARK_SUMMON_PEDIMENT,
+            RBTGEB_ARK_PLUMB_FULL_PEDIMENT,
         ]),
         RBTCEM_FIXTURE_LODE_LIFECYCLE => Some(&[
-            RBTGEC_ENSCONCE_BOLE,
-            RBTGEC_DIVINE_LODES,
-            RBTGEC_AUGUR_LODE,
-            RBTGEC_BANISH_LODE,
+            RBTGEB_LODE_ENSCONCE_PEDIMENT,
+            RBTGEB_LODE_DIVINE_PEDIMENT,
+            RBTGEB_LODE_AUGUR_PEDIMENT,
+            RBTGEB_LODE_BANISH_PEDIMENT,
         ]),
         RBTCEM_FIXTURE_RELIQUARY_LIFECYCLE => Some(&[
-            RBTGEC_CONCLAVE_RELIQUARY,
-            RBTGEC_DIVINE_LODES,
-            RBTGEC_AUGUR_LODE,
-            RBTGEC_LIST_IMAGES,
-            RBTGEC_JETTISON_IMAGE,
-            RBTGEC_BANISH_LODE,
+            RBTGEB_LODE_CONCLAVE_PEDIMENT,
+            RBTGEB_LODE_DIVINE_PEDIMENT,
+            RBTGEB_LODE_AUGUR_PEDIMENT,
+            RBTGEB_RBFLN_LIST_PEDIMENT,
+            RBTGEB_IMAGE_DELETE_LOCATOR_PEDIMENT,
+            RBTGEB_LODE_BANISH_PEDIMENT,
         ]),
         RBTCEM_FIXTURE_WSL_LIFECYCLE => Some(&[
-            RBTGEC_UNDERPIN_WSL,
-            RBTGEC_DIVINE_LODES,
-            RBTGEC_AUGUR_LODE,
-            RBTGEC_BANISH_LODE,
+            RBTGEB_LODE_UNDERPIN_PEDIMENT,
+            RBTGEB_LODE_DIVINE_PEDIMENT,
+            RBTGEB_LODE_AUGUR_PEDIMENT,
+            RBTGEB_LODE_BANISH_PEDIMENT,
         ]),
         RBTCEM_FIXTURE_PODVM_LIFECYCLE => Some(&[
-            RBTGEC_IMMURE_PODVM,
-            RBTGEC_DIVINE_LODES,
-            RBTGEC_AUGUR_LODE,
-            RBTGEC_LIST_IMAGES,
-            RBTGEC_JETTISON_IMAGE,
-            RBTGEC_BANISH_LODE,
+            RBTGEB_LODE_IMMURE_PEDIMENT,
+            RBTGEB_LODE_DIVINE_PEDIMENT,
+            RBTGEB_LODE_AUGUR_PEDIMENT,
+            RBTGEB_RBFLN_LIST_PEDIMENT,
+            RBTGEB_IMAGE_DELETE_LOCATOR_PEDIMENT,
+            RBTGEB_LODE_BANISH_PEDIMENT,
         ]),
         RBTCEM_FIXTURE_FOEDUS_LIFECYCLE => Some(&[
-            RBTGEC_CHECK_PAYOR,
-            RBTGEC_AFFIANCE_MANOR,
-            RBTGEC_CANVASS_FOEDUS,
-            RBTGEC_JILT_MANOR,
+            RBTGEB_ACCESS_OAUTH_PROBE_PEDIMENT,
+            RBTGEB_MANOR_AFFIANCE_PEDIMENT,
+            RBTGEB_FOEDUS_CANVASS_PEDIMENT,
+            RBTGEB_MANOR_JILT_PEDIMENT,
         ]),
         RBTCEM_FIXTURE_FOEDUS_REUSE => Some(&[
-            RBTGEC_CHECK_PAYOR,
-            RBTGEC_DESCRY_FOEDUS,
-            RBTGEC_INSTATE_FOEDUS,
-            RBTGEC_CHECK_AVOWAL,
-            RBTGEC_CHECK_MANTLE,
+            RBTGEB_ACCESS_OAUTH_PROBE_PEDIMENT,
+            RBTGEB_FOEDUS_DESCRY_PEDIMENT,
+            RBTGEB_FOEDUS_INSTATE_PEDIMENT,
+            RBTGEB_ACCESS_FEDERATED_PROBE_PEDIMENT,
+            RBTGEB_ACCESS_MANTLE_PROBE_PEDIMENT,
         ]),
         RBTCEM_FIXTURE_POLITY_DENIAL => Some(&[
-            RBTGEC_CHECK_PAYOR,
-            RBTGEC_CHECK_MANTLE,
-            RBTGEC_UNSEAT_POLITY,
-            RBTGEC_BREVET_POLITY,
-            RBTGEC_REHEARSE_POLITY,
+            RBTGEB_ACCESS_OAUTH_PROBE_PEDIMENT,
+            RBTGEB_ACCESS_MANTLE_PROBE_PEDIMENT,
+            RBTGEB_CITIZEN_UNSEAT_PEDIMENT,
+            RBTGEB_CITIZEN_BREVET_PEDIMENT,
+            RBTGEB_TERRIER_REHEARSE_PEDIMENT,
         ]),
         RBTCEM_FIXTURE_PARLEY => Some(&[
-            RBTGEC_CHECK_PAYOR,
-            RBTGEC_CHECK_MANTLE,
-            RBTGEC_UNSEAT_POLITY,
-            RBTGEC_BREVET_POLITY,
-            RBTGEC_REHEARSE_POLITY,
+            RBTGEB_ACCESS_OAUTH_PROBE_PEDIMENT,
+            RBTGEB_ACCESS_MANTLE_PROBE_PEDIMENT,
+            RBTGEB_CITIZEN_UNSEAT_PEDIMENT,
+            RBTGEB_CITIZEN_BREVET_PEDIMENT,
+            RBTGEB_TERRIER_REHEARSE_PEDIMENT,
         ]),
         RBTCEM_FIXTURE_BATCH_VOUCH => Some(&[
-            RBTGEC_ENSCONCE_BOLE,
-            RBTGEC_FEOFF_BOLE,
-            RBTGEC_ORDAIN_HALLMARK,
-            RBTGEC_ABJURE_HALLMARK,
-            RBTGEC_JETTISON_HALLMARK_IMAGE,
-            RBTGEC_VOUCH_HALLMARKS,
-            RBTGEC_TALLY_HALLMARKS,
+            RBTGEB_LODE_ENSCONCE_PEDIMENT,
+            RBTGEB_DIRECTOR_FEOFF_PEDIMENT,
+            RBTGEB_ARK_ORDAIN_PEDIMENT,
+            RBTGEB_ARK_ABJURE_PEDIMENT,
+            RBTGEB_IMAGE_DELETE_HALLMARK_PEDIMENT,
+            RBTGEB_DIRECTOR_VOUCH_PEDIMENT,
+            RBTGEB_HALLMARK_TALLY_PEDIMENT,
         ]),
         RBTCEM_FIXTURE_ACCESS_PROBE => Some(&[
-            RBTGEC_CHECK_PAYOR,
-            RBTGEC_CHECK_AVOWAL,
-            RBTGEC_ESPY_SEDERUNT,
+            RBTGEB_ACCESS_OAUTH_PROBE_PEDIMENT,
+            RBTGEB_ACCESS_FEDERATED_PROBE_PEDIMENT,
+            RBTGEB_SEDERUNT_ESPY_PEDIMENT,
         ]),
         RBTCEM_FIXTURE_CREDENTIAL_READINESS => Some(&[
-            RBTGEC_ESPY_SEDERUNT,
-            RBTGEC_CHECK_AVOWAL,
-            RBTGEC_CHECK_MANTLE,
+            RBTGEB_SEDERUNT_ESPY_PEDIMENT,
+            RBTGEB_ACCESS_FEDERATED_PROBE_PEDIMENT,
+            RBTGEB_ACCESS_MANTLE_PROBE_PEDIMENT,
         ]),
         RBTCEM_FIXTURE_ENROLLMENT_VALIDATION
         | RBTCEM_FIXTURE_RECIPE_VALIDATION
@@ -399,7 +399,7 @@ pub fn rbtcem_required_colophons(fixture: &str) -> Option<&'static [&'static str
         | RBTCEM_FIXTURE_CALIBRANT_PROGRESSING
         | RBTCEM_FIXTURE_CALIBRANT_SENTINEL
         | RBTCEM_FIXTURE_CALIBRANT_TARIFF_DRIFT => Some(&[]),
-        // DELIBERATELY EMPTY — do not "repair" by adding RBTGEC_THEURGE_NIHIL.
+        // DELIBERATELY EMPTY — do not "repair" by adding RBTGEB_RBTE_NIHIL_PEDIMENT.
         // The arm above is empty because those fixtures invoke nothing; this one
         // is empty though its case DOES invoke nihil, which is the whole point:
         // the mismatch is what trips the positive census check, and the
@@ -407,108 +407,114 @@ pub fn rbtcem_required_colophons(fixture: &str) -> Option<&'static [&'static str
         // turn the fixture green and silently delete the test.
         RBTCEM_FIXTURE_CALIBRANT_COVERAGE_UNDECLARED => Some(&[]),
         RBTCEM_FIXTURE_CALIBRANT_COVERAGE_ALIGNED | RBTCEM_FIXTURE_CALIBRANT_COVERAGE_UNUSED => {
-            Some(&[RBTGEC_THEURGE_NIHIL])
+            Some(&[RBTGEB_RBTE_NIHIL_PEDIMENT])
         }
-        RBTCEM_FIXTURE_PODVM_RESOLVE => Some(&[RBTGEC_PRESAGE_IMMURE]),
+        RBTCEM_FIXTURE_PODVM_RESOLVE => Some(&[RBTGEB_RBLDV_PRESAGE_PEDIMENT]),
         // touchstone drives the theurge's own runner tabtargets — its children
         // are rbt invocations of the fixture, suite, and single-case runners.
         RBTCEM_FIXTURE_TOUCHSTONE => Some(&[
-            RBTGEC_THEURGE_FIXTURE,
-            RBTGEC_THEURGE_SUITE,
-            RBTGEC_THEURGE_CASE,
+            RBTGEB_RBTE_RUN_PEDIMENT,
+            RBTGEB_RBTE_SUITE_PEDIMENT,
+            RBTGEB_RBTE_SINGLE_PEDIMENT,
         ]),
         // environment-quiet drives its chain through the single-case runner,
         // and the probe's relay level drives the leaf through it again.
         crate::rbtdry_quiet::RBTDRY_NAME_ENVIRONMENT_QUIET
-        | crate::rbtdry_quiet::RBTDRY_NAME_QUIET_HUSH => Some(&[RBTGEC_THEURGE_CASE]),
+        | crate::rbtdry_quiet::RBTDRY_NAME_QUIET_HUSH => Some(&[RBTGEB_RBTE_SINGLE_PEDIMENT]),
         // publish-path drives the marshal doors in scratch clones: zero once,
         // feign twice.
         crate::rbtdrt_publish::RBTDRT_NAME_PUBLISH_PATH => {
-            Some(&[RBTGEC_MARSHAL_ZERO, RBTGEC_MARSHAL_FEIGN])
+            Some(&[RBTGEB_RBLM_ZERO_PEDIMENT, RBTGEB_RBLM_FEIGN_PEDIMENT])
         }
-        RBTCEM_FIXTURE_DOCKERFILE_HYGIENE => {
-            Some(&[RBTGEC_HYGIENE_CHECK_DOCKERFILE, RBTGEC_HYGIENE_CHECK_VESSEL])
-        }
+        RBTCEM_FIXTURE_DOCKERFILE_HYGIENE => Some(&[
+            RBTGEB_RBFH_CHECK_PEDIMENT,
+            RBTGEB_RBFH_CHECK_VESSEL_PEDIMENT,
+        ]),
         RBTCEM_FIXTURE_DEPOT_LIFECYCLE => Some(&[
-            RBTGEC_LEVY_DEPOT,
-            RBTGEC_LIST_DEPOT,
-            RBTGEC_INCUSE_DEPOT,
-            RBTGEC_COLLATE_DEPOT,
-            RBTGEC_UNMAKE_DEPOT,
+            RBTGEB_DEPOT_LEVY_PEDIMENT,
+            RBTGEB_DEPOT_LIST_PEDIMENT,
+            RBTGEB_RBGP_INCUSE_PEDIMENT,
+            RBTGEB_RBGP_COLLATE_PEDIMENT,
+            RBTGEB_DEPOT_UNMAKE_PEDIMENT,
         ]),
         RBTCEM_FIXTURE_FREEHOLD_ESTABLISH => Some(&[
-            RBTGEC_LIST_DEPOT,
-            RBTGEC_RECOGNOSCE_DEPOT,
-            RBTGEC_CHECK_AVOWAL,
-            RBTGEC_GIRD_POLITY,
-            RBTGEC_BREVET_POLITY,
-            RBTGEC_CHECK_MANTLE,
+            RBTGEB_DEPOT_LIST_PEDIMENT,
+            RBTGEB_DEPOT_RECOGNOSCE_PEDIMENT,
+            RBTGEB_ACCESS_FEDERATED_PROBE_PEDIMENT,
+            RBTGEB_GOVERNOR_GIRD_PEDIMENT,
+            RBTGEB_CITIZEN_BREVET_PEDIMENT,
+            RBTGEB_ACCESS_MANTLE_PROBE_PEDIMENT,
         ]),
-        RBTCEM_FIXTURE_FREEHOLD_CHURN => Some(&[RBTGEC_UNMAKE_DEPOT, RBTGEC_LIST_DEPOT]),
+        RBTCEM_FIXTURE_FREEHOLD_CHURN => {
+            Some(&[RBTGEB_DEPOT_UNMAKE_PEDIMENT, RBTGEB_DEPOT_LIST_PEDIMENT])
+        }
         // kludge-tadmor builds both vessels locally; only the two kludge
         // colophons are exercised (no charge/credential colophons here).
-        RBTCEM_FIXTURE_KLUDGE_TADMOR => {
-            Some(&[RBTGEC_CRUCIBLE_KLUDGE_SENTRY, RBTGEC_CRUCIBLE_KLUDGE_BOTTLE])
-        }
+        RBTCEM_FIXTURE_KLUDGE_TADMOR => Some(&[
+            RBTGEB_RBOB_KLUDGE_SENTRY_PEDIMENT,
+            RBTGEB_RBOB_KLUDGE_BOTTLE_PEDIMENT,
+        ]),
         // kludge-origin drives the local build door alone, once per case.
-        RBTCEM_FIXTURE_KLUDGE_ORIGIN => Some(&[RBTGEC_KLUDGE_VESSEL]),
+        RBTCEM_FIXTURE_KLUDGE_ORIGIN => Some(&[RBTGEB_ARK_KLUDGE_PEDIMENT]),
         // dogfight captures and elects busybox's base, then ordains/summons/
         // abjures a single conjure-mode hallmark; the bare container-runtime run
         // is shelled directly, not via a colophon.
         RBTCEM_FIXTURE_DOGFIGHT => Some(&[
-            RBTGEC_ENSCONCE_BOLE,
-            RBTGEC_FEOFF_BOLE,
-            RBTGEC_ORDAIN_HALLMARK,
-            RBTGEC_SUMMON_HALLMARK,
-            RBTGEC_ABJURE_HALLMARK,
+            RBTGEB_LODE_ENSCONCE_PEDIMENT,
+            RBTGEB_DIRECTOR_FEOFF_PEDIMENT,
+            RBTGEB_ARK_ORDAIN_PEDIMENT,
+            RBTGEB_ARK_SUMMON_PEDIMENT,
+            RBTGEB_ARK_ABJURE_PEDIMENT,
         ]),
         RBTCEM_FIXTURE_ONBOARDING_SEQUENCE => Some(&[
-            RBTGEC_CONCLAVE_RELIQUARY,
-            RBTGEC_YOKE_RELIQUARY,
-            RBTGEC_ENSCONCE_BOLE,
-            RBTGEC_FEOFF_BOLE,
-            RBTGEC_ORDAIN_HALLMARK,
-            RBTGEC_ANOINT_GRAFT,
-            RBTGEC_MITRE_HALLMARK,
-            RBTGEC_CRUCIBLE_KLUDGE_SENTRY,
-            RBTGEC_CRUCIBLE_KLUDGE_BOTTLE,
-            RBTGEC_WREST_HALLMARK_IMAGE,
-            RBTGEC_SUMMON_HALLMARK,
-            RBTGEC_PLUMB_FULL,
-            RBTGEC_PLUMB_COMPACT,
-            RBTGEC_REKON_HALLMARK,
-            RBTGEC_JETTISON_HALLMARK_IMAGE,
-            RBTGEC_ABJURE_HALLMARK,
+            RBTGEB_LODE_CONCLAVE_PEDIMENT,
+            RBTGEB_DIRECTOR_YOKE_PEDIMENT,
+            RBTGEB_LODE_ENSCONCE_PEDIMENT,
+            RBTGEB_DIRECTOR_FEOFF_PEDIMENT,
+            RBTGEB_ARK_ORDAIN_PEDIMENT,
+            RBTGEB_DIRECTOR_ANOINT_PEDIMENT,
+            RBTGEB_NAMEPLATE_MITRE_PEDIMENT,
+            RBTGEB_RBOB_KLUDGE_SENTRY_PEDIMENT,
+            RBTGEB_RBOB_KLUDGE_BOTTLE_PEDIMENT,
+            RBTGEB_IMAGE_RETRIEVE_HALLMARK_PEDIMENT,
+            RBTGEB_ARK_SUMMON_PEDIMENT,
+            RBTGEB_ARK_PLUMB_FULL_PEDIMENT,
+            RBTGEB_ARK_PLUMB_COMPACT_PEDIMENT,
+            RBTGEB_IMAGE_REKON_PEDIMENT,
+            RBTGEB_IMAGE_DELETE_HALLMARK_PEDIMENT,
+            RBTGEB_ARK_ABJURE_PEDIMENT,
         ]),
         RBTCEM_FIXTURE_HANDBOOK_RENDER => Some(&[
-            RBTGEC_ONBOARD_START_HERE,
-            RBTGEC_ONBOARD_CRASH_COURSE,
-            RBTGEC_ONBOARD_FIRST_CRUCIBLE,
-            RBTGEC_ONBOARD_DIR_FIRST_BUILD,
-            RBTGEC_ONBOARD_PAYOR_HB,
-            RBTGEC_PAYOR_ESTABLISH,
-            RBTGEC_QUOTA_BUILD,
+            RBTGEB_RBHOSH_START_HERE_PEDIMENT,
+            RBTGEB_RBHOCC_CRASH_COURSE_PEDIMENT,
+            RBTGEB_RBHOFC_FIRST_CRUCIBLE_PEDIMENT,
+            RBTGEB_RBHODF_DIRECTOR_FIRST_BUILD_PEDIMENT,
+            RBTGEB_RBHOPW_PAYOR_HANDBOOK_PEDIMENT,
+            RBTGEB_PAYOR_ESTABLISH_PEDIMENT,
+            RBTGEB_QUOTA_BUILD_PEDIMENT,
         ]),
         // Chaining-fact-band drives every band case through a per-verb funnel
         // (feoff/yoke/anoint/nameplate) or the shared readside funnel
         // (summon/plumb/augur/rekon); each of the 8 colophons below fires
         // unconditionally in at least one case, so none are permitted-only.
         RBTCEM_FIXTURE_CHAINING_FACT_BAND => Some(&[
-            RBTGEC_FEOFF_BOLE,
-            RBTGEC_YOKE_RELIQUARY,
-            RBTGEC_ANOINT_GRAFT,
-            RBTGEC_MITRE_HALLMARK,
-            RBTGEC_SUMMON_HALLMARK,
-            RBTGEC_PLUMB_FULL,
-            RBTGEC_AUGUR_LODE,
-            RBTGEC_REKON_HALLMARK,
+            RBTGEB_DIRECTOR_FEOFF_PEDIMENT,
+            RBTGEB_DIRECTOR_YOKE_PEDIMENT,
+            RBTGEB_DIRECTOR_ANOINT_PEDIMENT,
+            RBTGEB_NAMEPLATE_MITRE_PEDIMENT,
+            RBTGEB_ARK_SUMMON_PEDIMENT,
+            RBTGEB_ARK_PLUMB_FULL_PEDIMENT,
+            RBTGEB_LODE_AUGUR_PEDIMENT,
+            RBTGEB_IMAGE_REKON_PEDIMENT,
         ]),
         // Chaining-fact-livery's producer->consumer arc (ensconce -> feoff)
         // and the reset's divine both fire every run; banish is the
         // banish-if-present cleanup, declared permitted below.
-        RBTCEM_FIXTURE_CHAINING_LIVERY => {
-            Some(&[RBTGEC_DIVINE_LODES, RBTGEC_ENSCONCE_BOLE, RBTGEC_FEOFF_BOLE])
-        }
+        RBTCEM_FIXTURE_CHAINING_LIVERY => Some(&[
+            RBTGEB_LODE_DIVINE_PEDIMENT,
+            RBTGEB_LODE_ENSCONCE_PEDIMENT,
+            RBTGEB_DIRECTOR_FEOFF_PEDIMENT,
+        ]),
         // Every regime-poison case launches its validate colophon, so all eight
         // are required — the operator-local pair (oauth, station tincture)
         // included. Their self-skip elides only the POISONED invocation: the
@@ -520,15 +526,15 @@ pub fn rbtcem_required_colophons(fixture: &str) -> Option<&'static [&'static str
         // The two blank-anchor cases launch ordain, which refuses before the
         // director signs in.
         RBTCEM_FIXTURE_REGIME_POISON => Some(&[
-            RBTGEC_ORDAIN_HALLMARK,
-            RBTGEC_VALIDATE_REPO,
-            RBTGEC_VALIDATE_DEPOT,
-            RBTGEC_VALIDATE_PAYOR,
-            BUWGC_RC_VALIDATE,
-            RBTGEC_VALIDATE_NAMEPLATE,
-            RBTGEC_VALIDATE_VESSEL,
-            RBTGEC_VALIDATE_OAUTH,
-            BUWGC_RS_VALIDATE,
+            RBTGEB_ARK_ORDAIN_PEDIMENT,
+            RBTGEB_RBRR_VALIDATE_PEDIMENT,
+            RBTGEB_RBRD_VALIDATE_PEDIMENT,
+            RBTGEB_RBRP_VALIDATE_PEDIMENT,
+            RBTGEB_BURC_CONFIG_VALIDATE_PEDIMENT,
+            RBTGEB_RBRN_VALIDATE_PEDIMENT,
+            RBTGEB_RBRV_VALIDATE_PEDIMENT,
+            RBTGEB_RBRO_VALIDATE_PEDIMENT,
+            RBTGEB_BURS_STATION_VALIDATE_PEDIMENT,
         ]),
         _ => None,
     }
@@ -545,13 +551,13 @@ pub fn rbtcem_permitted_colophons(fixture: &str) -> &'static [&'static str] {
     match fixture {
         // Affiance fires only on a descry deficit — the healthy reuse path
         // never reaches it, so it cannot be required.
-        RBTCEM_FIXTURE_FOEDUS_REUSE => &[RBTGEC_AFFIANCE_MANOR],
+        RBTCEM_FIXTURE_FOEDUS_REUSE => &[RBTGEB_MANOR_AFFIANCE_PEDIMENT],
         // Levy fires only when the standing freehold is absent — the healthy
         // reuse path never reaches it, so it cannot be required.
-        RBTCEM_FIXTURE_FREEHOLD_ESTABLISH => &[RBTGEC_LEVY_DEPOT],
+        RBTCEM_FIXTURE_FREEHOLD_ESTABLISH => &[RBTGEB_DEPOT_LEVY_PEDIMENT],
         // Banish fires only when the reset's divine finds the pinned
         // touchmark already present — the steady-state pass never reaches it.
-        RBTCEM_FIXTURE_CHAINING_LIVERY => &[RBTGEC_BANISH_LODE],
+        RBTCEM_FIXTURE_CHAINING_LIVERY => &[RBTGEB_LODE_BANISH_PEDIMENT],
         _ => &[],
     }
 }

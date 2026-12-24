@@ -145,7 +145,7 @@ const ZRBVTEX_WITHHELD_IN_KITS: [(&str, &str); 3] = [
         "Tools/buk/buai0/buais_oikoumene.md",
         "Tools/buk/buai0/buais_buk.md",
     ),
-    ("Tools/brk/bpe/src/main.rs", "Tools/brk/brp0/src/lib.rs"),
+    ("Tools/brk/bpe0/src/main.rs", "Tools/brk/brp0/src/lib.rs"),
     (
         "Tools/brk/bkd_brood/bpen_app/bkrr.env",
         "Tools/brk/bkd_brood/brpn_suite/bkrr.env",
@@ -196,7 +196,7 @@ fn rbvtex_nothing_withheld_outlives_the_removal() {
             shipped, //
         );
     }
-    for dir in [".vvm", ".claude", "Tools/brk/bpe"] {
+    for dir in [".vvm", ".claude", "Tools/brk/bpe0"] {
         assert!(!repo.join(dir).exists(), "{} still stands", dir);
     }
     assert!(repo.join(".git/planted/withheld").is_file());

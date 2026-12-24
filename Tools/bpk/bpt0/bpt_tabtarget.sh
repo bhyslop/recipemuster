@@ -25,5 +25,5 @@
 # This is the bootstrap seed's tabtarget, and the one door it reaches writes
 # every other tabtarget, its own siblings included.
 
-set -- 'buk/buw0/buw_workbench.sh' "$@"
+set -- 'buk/buw0/buw0_workbench.sh' "$@"
 exec "${BASH_SOURCE[0]%/*}/z-coachman.sh" "${0##*/}" "${@}"

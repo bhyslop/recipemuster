@@ -121,7 +121,7 @@ pub const RBVCEM_ROWS: &[(&str, rbvcem_Disposition)] = &[
     // parcel through them. The collar row is a stem prefix covering both.
     ("Tools/bkk/", Withhold),
     ("Tools/brk/", Ship),
-    ("Tools/brk/bpe/", Withhold),
+    ("Tools/brk/bpe0/", Withhold),
     ("Tools/brk/bkd_brood/bpen_", Withhold),
     ("Tools/bpk/", Withhold),
     // TABTARGETS ARE FILE-GRAIN, because tt/ is not uniform. The marshal

@@ -27,6 +27,11 @@ set -euo pipefail
 # Get the kit directory, the parent of this script's folder
 RBW_SCRIPT_DIR="${BASH_SOURCE[0]%/*/*}"
 
+# The colophons the qualification gate below names, from rb's generated constants.
+# The sourced file carries its own inclusion guard, so a sibling sourcing it
+# costs nothing.
+source "${BASH_SOURCE[0]%/*}/../rbc0/rbcg_breviary.sh" || exit 1
+
 # Source dependencies
 source "${BURD_BUK_DIR}/buc0/buc_command.sh" || exit 1
 source "${BURD_BUK_DIR}/buy0/buym_yelp.sh" || buc_die_now "Failed to source buym_yelp.sh"
@@ -64,7 +69,7 @@ rbw_route() {
 
   # Qualification gate for commands that need it
   case "${z_command}" in
-    "${RBZ_CRUCIBLE_CHARGE}"|"${RBZ_ORDAIN_HALLMARK}")
+    "${RBCG_CHARGE_PEDIMENT}"|"${RBCG_ARK_ORDAIN_PEDIMENT}")
       "${RBW_SCRIPT_DIR}/rbq0/rbq_cli.sh" rbq_fast || buc_die_now "Qualification gate failed"
       ;;
   esac

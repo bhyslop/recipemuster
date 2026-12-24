@@ -56,7 +56,8 @@ ZBKCP_SOURCED=1
 #
 # Args: <repository>
 bkcp_door_law_or_die() {
-  local -r z_repo="${1}"
+  local -r z_repo="${1:-}"
+  test -n "${z_repo}" || buc_die_now "bkcp_door_law_or_die: repository required"
 
   local z_standing=""
   z_standing=$(git -C "${z_repo}" status --porcelain) \
@@ -97,7 +98,8 @@ bkcp_door_law_or_die() {
 #
 # Args: <pin_file>
 bkcp_pin_capture() {
-  local -r z_pin_file="${1}"
+  local -r z_pin_file="${1:-}"
+  test -n "${z_pin_file}" || return 1
 
   local z_channel=""
   local z_line=""
@@ -175,7 +177,8 @@ bkcp_set_capture() {
 #
 # Args: <binary>
 bkcp_standing_seat_capture() {
-  local -r z_binary="${1}"
+  local -r z_binary="${1:-}"
+  test -n "${z_binary}" || return 1
 
   test -x "${z_binary}" || return 0
 
@@ -212,8 +215,10 @@ bkcp_standing_seat_capture() {
 #
 # Args: <repository> <election_file>
 bkcp_position_capture() {
-  local -r z_repo="${1}"
-  local -r z_election="${2}"
+  local -r z_repo="${1:-}"
+  local -r z_election="${2:-}"
+  test -n "${z_repo}" || return 1
+  test -n "${z_election}" || return 1
 
   local -a z_roots=()
   local z_line=""

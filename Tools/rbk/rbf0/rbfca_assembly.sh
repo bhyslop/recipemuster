@@ -69,8 +69,8 @@ rbfca_resolve_tool_images() {
   if test -z "${z_reliquary}"; then
     buc_bare "  RBRV_RELIQUARY stands vacant. Fill it in order: ${RBCG_LODE_CONCLAVE_BASE} the build-tool"
     buc_bare "  cohort, then ${RBCG_DIRECTOR_YOKE_BASE} the touchmark it prints into every vessel:"
-    buc_tabtarget "${RBZ_CONCLAVE_RELIQUARY}"
-    buc_tabtarget "${RBZ_YOKE_RELIQUARY}" "<new-touchmark>"
+    buc_tabtarget "${RBCG_LODE_CONCLAVE_PEDIMENT}"
+    buc_tabtarget "${RBCG_DIRECTOR_YOKE_PEDIMENT}" "<new-touchmark>"
     buc_die_now "RBRV_RELIQUARY is vacant — ${RBCG_LODE_CONCLAVE_BASE}, then ${RBCG_DIRECTOR_YOKE_BASE}"
   fi
 

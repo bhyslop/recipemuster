@@ -26,7 +26,7 @@
 //!
 //! THE PARCEL CARRIES ITS BEHEST. What an install needs beyond the parcel's
 //! kits and its record — the precinct's rosters and freight, the signets the
-//! Claude assets wear, the canonical binary a taken kit carries, and a seat's
+//! Claude assets wear, the canonical binaries a taken kit carries, and a seat's
 //! endonym — is known only to the forge that formed the parcel, so the release
 //! writes it into the parcel beside the record, never inside it, and the install
 //! and the vacate read it there. A parcel carrying none is refused, naming the
@@ -46,7 +46,9 @@
 //! 2. Verify git repo is clean — a seat skips both gates
 //! 3. Read the identity file from the parcel
 //! 4. Elect the taken set: parcel kits intersected with BURC_MANAGED_KITS,
-//!    refusing only an empty intersection, then read the report of what the
+//!    refusing an empty intersection, and refusing a parcel that carries no copy
+//!    for this platform of a program the behest names under a taken kit, then
+//!    read the report of what the
 //!    consumer's own files owe while the edition being replaced still stands,
 //!    and remove the kits the standing record names that the target no longer
 //!    declares
@@ -57,8 +59,8 @@
 //!    seat also takes every other directory the parcel carries under its kits
 //!    directory, at the same path beneath the tools directory, which the
 //!    record does not name
-//! 8. When the caller's binary kit is taken: emplace the canonical binary,
-//!    purge siblings
+//! 8. For each program the behest names under a taken kit: emplace it at its
+//!    canonical name, purge its siblings
 //! 9. A seat: write its regime — the taken kits' tabtarget exemplars, the
 //!    station door, the precinct's rosters — and commit the lay
 //!
@@ -73,7 +75,7 @@
 //! 1. Parse burc.env, verify git clean
 //! 2. Read the standing identity file, at either seat, to get kit list
 //! 3. Remove commands and hooks from .claude/
-//! 4. Delete the canonical binary and its siblings, where the caller names one
+//! 4. Delete each canonical binary the behest names, and its siblings
 //! 5. Delete the identity file and its directory
 //!
 //! Note: Kit directories (buk/, jjk/, etc.) are intentionally preserved.
@@ -173,7 +175,7 @@ const ZBPEE_BEHEST_TO: &str = "to";
 const ZBPEE_BEHEST_SUFFIXES: &str = "suffixes";
 const ZBPEE_BEHEST_COMMAND: &str = "command";
 const ZBPEE_BEHEST_HOOK: &str = "hook";
-const ZBPEE_BEHEST_BINARY: &str = "binary";
+const ZBPEE_BEHEST_BINARIES: &str = "binaries";
 const ZBPEE_BEHEST_KIT: &str = "kit";
 const ZBPEE_BEHEST_CANONICAL: &str = "canonical";
 const ZBPEE_BEHEST_PREFIX: &str = "prefix";
@@ -933,11 +935,11 @@ pub struct bpee_Signets {
     pub hook: String,
 }
 
-/// The one kit whose taking calls for a canonical binary, and the binary's
-/// names: the canonical (unsuffixed) name every consumer surface invokes, and
-/// the prefix its platform-suffixed siblings share. No target retains a
-/// platform-suffixed copy after install. Handed in by the caller, whose binary
-/// it is; a caller naming none emplaces and removes no binary.
+/// One program a kit carries as built output: the kit whose taking calls for
+/// it, and the program's names, the canonical (unsuffixed) one every consumer
+/// surface invokes and the prefix its platform-suffixed siblings share. No
+/// target retains a platform-suffixed copy after install. Handed in by the
+/// caller, whose program it is; a caller naming none emplaces and removes none.
 #[derive(Debug, Clone, PartialEq)]
 pub struct bpee_Binary {
     pub kit: String,
@@ -960,9 +962,9 @@ pub struct bpee_Behest {
     /// The signets of the Claude assets the install routes and the vacate
     /// removes
     pub signets: bpee_Signets,
-    /// The canonical binary a taken kit carries, where the target takes the
-    /// binary's kit; none otherwise
-    pub binary: Option<bpee_Binary>,
+    /// The canonical binaries a taken kit carries; empty where the target takes
+    /// no kit carrying any
+    pub binaries: Vec<bpee_Binary>,
     /// The endonym a seat's declaration states, where the target takes the kit
     /// whose seat it is; none otherwise, a seat laid under none being refused,
     /// and never empty
@@ -986,8 +988,9 @@ pub(crate) struct bpee_EmplaceArgs {
     pub precinct_freight: Vec<bpee_Freight>,
     /// The signets of the Claude assets the install routes
     pub signets: bpee_Signets,
-    /// The canonical binary a taken kit carries, where the caller has one
-    pub binary: Option<bpee_Binary>,
+    /// The canonical binaries a taken kit carries, empty where the caller has
+    /// none
+    pub binaries: Vec<bpee_Binary>,
     /// The endonym a seat's declaration states. Handed in by the binary that
     /// links the dispatch, whose seat it is; a seat laid with none named is
     /// refused, and a repository target's declaration is its owner's, so the
@@ -1017,9 +1020,11 @@ pub struct bpee_EmplaceResult {
     pub commands_routed: u32,
     /// Hooks routed to .claude/hooks/
     pub hooks_routed: u32,
-    /// Platform whose binary was emplaced at the canonical path, or None
-    /// when the caller's binary kit was not taken
+    /// Platform whose binaries were emplaced at their canonical paths, or None
+    /// when no taken kit carries one
     pub canonical_platform: Option<String>,
+    /// The canonical name of each binary emplaced, in the behest's order
+    pub canonical_names: Vec<String>,
     /// Release number the target's taken record named before this install, or
     /// None on a first install
     pub prior_number: Option<String>,
@@ -1052,8 +1057,9 @@ pub(crate) struct bpee_VacateArgs {
     pub burc_path: PathBuf,
     /// The signets of the Claude assets the vacate removes
     pub signets: bpee_Signets,
-    /// The canonical binary the vacate removes, where the caller has one
-    pub binary: Option<bpee_Binary>,
+    /// The canonical binaries the vacate removes, empty where the caller has
+    /// none
+    pub binaries: Vec<bpee_Binary>,
 }
 
 /// Result of vacate operation.
@@ -1075,7 +1081,7 @@ pub struct bpee_VacateResult {
 // Public Functions
 // =============================================================================
 
-/// The behest as the release writes it: every member present, the binary and
+/// The behest as the release writes it: every member present, a list empty and
 /// the name `null` where the target takes no kit carrying them, and each path
 /// spelled as it is held.
 pub fn bpee_behest_json(behest: &bpee_Behest) -> Result<serde_json::Value, String> {
@@ -1099,14 +1105,17 @@ pub fn bpee_behest_json(behest: &bpee_Behest) -> Result<serde_json::Value, Strin
         .iter()
         .map(|f| Ok(serde_json::json!({ ZBPEE_BEHEST_FROM: path(&f.from)?, ZBPEE_BEHEST_TO: path(&f.to)? })))
         .collect::<Result<Vec<_>, String>>()?;
-    let binary = match &behest.binary {
-        Some(b) => serde_json::json!({
-            ZBPEE_BEHEST_KIT: b.kit,
-            ZBPEE_BEHEST_CANONICAL: b.canonical,
-            ZBPEE_BEHEST_PREFIX: b.suffixed_prefix,
-        }),
-        None => serde_json::Value::Null,
-    };
+    let binaries = behest
+        .binaries
+        .iter()
+        .map(|b| {
+            serde_json::json!({
+                ZBPEE_BEHEST_KIT: b.kit,
+                ZBPEE_BEHEST_CANONICAL: b.canonical,
+                ZBPEE_BEHEST_PREFIX: b.suffixed_prefix,
+            })
+        })
+        .collect::<Vec<_>>();
     Ok(serde_json::json!({
         ZBPEE_BEHEST_DIRECTORIES: rosters,
         ZBPEE_BEHEST_FREIGHT: freight,
@@ -1114,7 +1123,7 @@ pub fn bpee_behest_json(behest: &bpee_Behest) -> Result<serde_json::Value, Strin
             ZBPEE_BEHEST_COMMAND: behest.signets.command,
             ZBPEE_BEHEST_HOOK: behest.signets.hook,
         },
-        ZBPEE_BEHEST_BINARY: binary,
+        ZBPEE_BEHEST_BINARIES: binaries,
         ZBPEE_BEHEST_NAME: behest.seat_endonym,
     }))
 }
@@ -1202,14 +1211,16 @@ fn zbpee_read_behest(parcel_dir: &Path) -> Result<bpee_Behest, String> {
         command: text(&signets, ZBPEE_BEHEST_COMMAND)?,
         hook: text(&signets, ZBPEE_BEHEST_HOOK)?,
     };
-    let binary = match member(&json, ZBPEE_BEHEST_BINARY)? {
-        serde_json::Value::Null => None,
-        b => Some(bpee_Binary {
-            kit: text(&b, ZBPEE_BEHEST_KIT)?,
-            canonical: text(&b, ZBPEE_BEHEST_CANONICAL)?,
-            suffixed_prefix: text(&b, ZBPEE_BEHEST_PREFIX)?,
-        }),
-    };
+    let binaries = list(ZBPEE_BEHEST_BINARIES)?
+        .iter()
+        .map(|b| {
+            Ok(bpee_Binary {
+                kit: text(b, ZBPEE_BEHEST_KIT)?,
+                canonical: text(b, ZBPEE_BEHEST_CANONICAL)?,
+                suffixed_prefix: text(b, ZBPEE_BEHEST_PREFIX)?,
+            })
+        })
+        .collect::<Result<Vec<_>, String>>()?;
     let seat_endonym = match member(&json, ZBPEE_BEHEST_NAME)? {
         serde_json::Value::Null => None,
         _ => {
@@ -1228,7 +1239,7 @@ fn zbpee_read_behest(parcel_dir: &Path) -> Result<bpee_Behest, String> {
         precinct_rosters,
         precinct_freight,
         signets,
-        binary,
+        binaries,
         seat_endonym,
     })
 }
@@ -1246,13 +1257,13 @@ pub fn bpee_emplace_parcel(
         precinct_rosters: behest.precinct_rosters,
         precinct_freight: behest.precinct_freight,
         signets: behest.signets,
-        binary: behest.binary,
+        binaries: behest.binaries,
         seat_endonym: behest.seat_endonym,
     })
 }
 
 /// Remove the Claude Code integration from the target its `burc.env` names,
-/// under the signets and the binary the parcel's behest names.
+/// under the signets and the binaries the parcel's behest names.
 pub fn bpee_vacate_parcel(
     parcel_dir: &Path,
     burc_path: &Path,
@@ -1261,18 +1272,14 @@ pub fn bpee_vacate_parcel(
     bpee_vacate(&bpee_VacateArgs {
         burc_path: burc_path.to_path_buf(),
         signets: behest.signets,
-        binary: behest.binary,
+        binaries: behest.binaries,
     })
 }
 
-/// Install kit assets from parcel to target repo.
-/// Nuclear install: deletes existing installation before copying fresh.
-///
-/// # Arguments
-/// * `args` - Emplace arguments (parcel dir and burc.env path)
-///
-/// # Returns
-/// EmplaceResult with installation summary, or error message
+/// Installs into a target the kits an extracted parcel carries and that target
+/// declares, replacing each one whole and removing any the target no longer
+/// declares. It refuses a target holding uncommitted work, and at a repository
+/// it leaves the change for the caller to review and commit.
 pub(crate) fn bpee_emplace(args: &bpee_EmplaceArgs) -> Result<bpee_EmplaceResult, String> {
     // 3, read first. Record identity: a seat is declared from the parcel's own
     // kit list.
@@ -1304,6 +1311,7 @@ pub(crate) fn bpee_emplace(args: &bpee_EmplaceArgs) -> Result<bpee_EmplaceResult
                 ));
             }
         }
+        zbpee_require_binaries(&args.parcel_dir, &args.binaries, &kit_ids)?;
         let moorings = zbpee_read_moorings(&kits_dir, &kit_ids)?;
         let (prior_number, mut owed) = zbpee_owed_report(
             root,
@@ -1367,6 +1375,11 @@ pub(crate) fn bpee_emplace(args: &bpee_EmplaceArgs) -> Result<bpee_EmplaceResult
             ));
         }
     }
+
+    // 4b, the binaries. Every program the behest names under a taken kit has a
+    // copy for this platform in the parcel, or nothing is touched: a target is
+    // laid with all of them or none.
+    let canonical_platform = zbpee_require_binaries(&args.parcel_dir, &args.binaries, &taken)?;
 
     // 4c. Read the report of what the consumer's own files owe, while the
     // edition this install replaces still stands: step 5 deletes it. A seat
@@ -1530,22 +1543,25 @@ pub(crate) fn bpee_emplace(args: &bpee_EmplaceArgs) -> Result<bpee_EmplaceResult
     commands_routed += parcel_cmds;
     hooks_routed += parcel_hks;
 
-    // 8. Emplace the canonical binary — only when the caller's binary kit is
-    // taken.
+    // 8. Emplace each program the behest names under a taken kit.
     //
-    // The platform binary is staged into every parcel whatever the imprint,
-    // so the parcel is self-executing through its own bootstrap; but a target
-    // that does not take the binary's kit gets no kit directory and no binary,
-    // and an unconditional emplace here would create both. Step 7 has already
-    // copied the kit verbatim when it IS taken, so the suffixed sibling stands
-    // in the target bin dir at this point and the purge below is what removes
-    // it.
-    let canonical_platform = match &args.binary {
-        Some(binary) if taken.iter().any(|k| *k == binary.kit) => Some(
-            zbpee_emplace_canonical_binary(&args.parcel_dir, &burc.tools_dir, binary)?,
-        ),
-        _ => None,
-    };
+    // A target that does not take a program's kit gets no kit directory and no
+    // program, and an unconditional emplace here would create both. Step 7 has
+    // already copied the kit verbatim when it IS taken, so each suffixed
+    // sibling stands in the target bin dir at this point and the purge is what
+    // removes it.
+    let mut canonical_names = Vec::new();
+    if let Some(platform) = &canonical_platform {
+        for binary in args.binaries.iter().filter(|b| taken.contains(&b.kit)) {
+            zbpee_emplace_canonical_binary(
+                &args.parcel_dir,
+                &burc.tools_dir,
+                binary,
+                platform, //
+            )?;
+            canonical_names.push(binary.canonical.clone());
+        }
+    }
 
     // 9. The regime of a seat, on every run, there being no owner to keep one.
     let regime = match &moorings {
@@ -1573,6 +1589,7 @@ pub(crate) fn bpee_emplace(args: &bpee_EmplaceArgs) -> Result<bpee_EmplaceResult
         commands_routed,
         hooks_routed,
         canonical_platform,
+        canonical_names,
         prior_number,
         owed,
         regime,
@@ -1580,13 +1597,9 @@ pub(crate) fn bpee_emplace(args: &bpee_EmplaceArgs) -> Result<bpee_EmplaceResult
     })
 }
 
-/// Remove kit assets from target repo.
-///
-/// # Arguments
-/// * `args` - Vacate arguments (burc.env path)
-///
-/// # Returns
-/// VacateResult with removal summary, or error message
+/// Removes from a target the Claude Code integration an install laid there, its
+/// commands, its hooks and its installed programs, and leaves the kit
+/// directories standing.
 pub(crate) fn bpee_vacate(args: &bpee_VacateArgs) -> Result<bpee_VacateResult, String> {
     // 1. Parse BURC
     let burc = bpee_parse_burc(&args.burc_path)?;
@@ -1629,14 +1642,14 @@ pub(crate) fn bpee_vacate(args: &bpee_VacateArgs) -> Result<bpee_VacateResult, S
         }
     }
 
-    // 5. Delete the caller's canonical binary from its kit's bin directory
+    // 5. Delete each canonical binary the behest names from its kit's bin directory
     // Kit directories are intentionally preserved (open-source utilities)
     let mut removed = Vec::new();
-    let binary_dir = args
-        .binary
-        .as_ref()
-        .map(|b| (b, burc.tools_dir.join(&b.kit).join("bin")));
-    if let Some((binary, binary_dir)) = binary_dir.filter(|(_, dir)| dir.exists()) {
+    for binary in &args.binaries {
+        let binary_dir = burc.tools_dir.join(&binary.kit).join("bin");
+        if !binary_dir.exists() {
+            continue;
+        }
         let entries = fs::read_dir(&binary_dir).map_err(|e| {
             format!(
                 "Failed to read {} bin dir: {}",
@@ -2444,8 +2457,50 @@ pub(crate) fn zbpee_platform_moniker() -> Result<String, String> {
     Ok(moniker.to_string())
 }
 
-/// Place the host's binary at the canonical path and purge every
-/// platform-suffixed sibling. Returns the platform emplaced.
+/// A program's copy for one platform where a parcel carries it.
+fn zbpee_binary_source(parcel_dir: &Path, binary: &bpee_Binary, platform: &str) -> PathBuf {
+    parcel_dir
+        .join("kits")
+        .join(&binary.kit)
+        .join("bin")
+        .join(format!(
+            "{}{}",
+            binary.suffixed_prefix,
+            platform, //
+        ))
+}
+
+/// Find in the parcel this platform's copy of every program a taken kit
+/// carries, refusing with each missing one named. Answers the platform, or None
+/// where no taken kit carries a program.
+fn zbpee_require_binaries(
+    parcel_dir: &Path,
+    binaries: &[bpee_Binary],
+    taken: &[String],
+) -> Result<Option<String>, String> {
+    let due: Vec<&bpee_Binary> = binaries.iter().filter(|b| taken.contains(&b.kit)).collect();
+    if due.is_empty() {
+        return Ok(None);
+    }
+    let platform = zbpee_platform_moniker()?;
+    let missing: Vec<String> = due
+        .iter()
+        .map(|b| zbpee_binary_source(parcel_dir, b, &platform))
+        .filter(|source| !source.is_file())
+        .map(|source| source.display().to_string())
+        .collect();
+    if !missing.is_empty() {
+        return Err(format!(
+            "No binary for platform {} in parcel ({})",
+            platform,
+            missing.join(", "), //
+        ));
+    }
+    Ok(Some(platform))
+}
+
+/// Place one program's copy for the platform at its canonical path and purge
+/// every platform-suffixed sibling of its own.
 ///
 /// The source is the parcel rather than the just-copied target file: the
 /// parcel is what the record names, and reading it directly keeps this step
@@ -2454,26 +2509,9 @@ fn zbpee_emplace_canonical_binary(
     parcel_dir: &Path,
     tools_dir: &Path,
     binary: &bpee_Binary,
-) -> Result<String, String> {
-    let platform = zbpee_platform_moniker()?;
-
-    let source = parcel_dir
-        .join("kits")
-        .join(&binary.kit)
-        .join("bin")
-        .join(format!(
-            "{}{}",
-            binary.suffixed_prefix,
-            platform, //
-        ));
-
-    if !source.is_file() {
-        return Err(format!(
-            "No binary for platform {} in parcel ({})",
-            platform,
-            source.display(), //
-        ));
-    }
+    platform: &str,
+) -> Result<(), String> {
+    let source = zbpee_binary_source(parcel_dir, binary, platform);
 
     let bin_dir = tools_dir.join(&binary.kit).join("bin");
     fs::create_dir_all(&bin_dir).map_err(|e| {
@@ -2525,7 +2563,7 @@ fn zbpee_emplace_canonical_binary(
         }
     }
 
-    Ok(platform)
+    Ok(())
 }
 
 /// Walk directory recursively, returning all file paths.
@@ -2771,6 +2809,164 @@ mod tests {
         }
     }
 
+    /// Two programs one kit carries, neither any estate's own.
+    fn zbpee_test_pair() -> [bpee_Binary; 2] {
+        ["plimbo", "quorze"].map(|canonical| bpee_Binary {
+            kit: "plimk".to_string(),
+            canonical: canonical.to_string(),
+            suffixed_prefix: format!(
+                "{}-",
+                canonical, //
+            ),
+        })
+    }
+
+    /// Stage a parcel of the pair's kit holding the platform copy of each
+    /// program named, unarmed and of its own bytes.
+    fn zbpee_stage_pair(parcel_dir: &Path, held: &[bpee_Binary]) {
+        zbpee_stage_parcel(
+            parcel_dir,
+            &["plimk"],
+            r#"{"vvmt_tamga":"1099","vvmk_kits":["plimk"]}"#,
+        );
+        let platform = zbpee_platform_moniker().unwrap();
+        fs::create_dir_all(parcel_dir.join("kits/plimk/bin")).unwrap();
+        for binary in held {
+            fs::write(
+                zbpee_binary_source(parcel_dir, binary, &platform),
+                &binary.canonical,
+            )
+            .unwrap();
+        }
+    }
+
+    /// A clean repository target declaring the pair's kit, holding an earlier
+    /// edition of it; answers its `burc.env` and its root.
+    fn zbpee_pair_target(temp_dir: &Path) -> (PathBuf, PathBuf) {
+        let project_dir = temp_dir.join("target");
+        fs::create_dir_all(project_dir.join("Tools/plimk")).unwrap();
+        fs::write(project_dir.join("Tools/plimk/elder.txt"), b"ELDER").unwrap();
+        zbpee_init_clean_git_repo(&project_dir);
+        (zbpee_stage_burc(temp_dir, "plimk"), project_dir)
+    }
+
+    fn zbpee_pair_args(parcel_dir: &Path, burc_path: &Path) -> bpee_EmplaceArgs {
+        bpee_EmplaceArgs {
+            parcel_dir: parcel_dir.to_path_buf(),
+            burc_path: burc_path.to_path_buf(),
+            precinct_rosters: Vec::new(),
+            precinct_freight: Vec::new(),
+            signets: zbpee_test_signets(),
+            binaries: zbpee_test_pair().to_vec(),
+            seat_endonym: Some("buon_plimseat".to_string()),
+        }
+    }
+
+    /// The names standing in the target's bin directory of the pair's kit.
+    fn zbpee_pair_standing(project_dir: &Path) -> Vec<String> {
+        let mut names: Vec<String> = fs::read_dir(project_dir.join("Tools/plimk/bin"))
+            .unwrap()
+            .map(|entry| entry.unwrap().file_name().into_string().unwrap())
+            .collect();
+        names.sort();
+        names
+    }
+
+    /// Hurdle: a kit carrying two programs is laid with both at their canonical
+    /// names, armed though the parcel's copies were not, each of its own bytes
+    /// and no suffixed copy beside them; the vacate then removes both and
+    /// leaves the kit.
+    #[test]
+    fn bpee_a_kit_of_two_programs_is_laid_with_both_and_vacated_of_both() {
+        let temp_dir = std::env::temp_dir().join("bpee_test_pair_laid");
+        let _ = fs::remove_dir_all(&temp_dir);
+        let parcel_dir = temp_dir.join("parcel");
+        zbpee_stage_pair(&parcel_dir, &zbpee_test_pair());
+        let (burc_path, project_dir) = zbpee_pair_target(&temp_dir);
+
+        let result = bpee_emplace(&zbpee_pair_args(&parcel_dir, &burc_path))
+            .expect("a parcel holding both programs lays");
+        assert_eq!(result.canonical_names, vec!["plimbo", "quorze"]);
+        assert_eq!(
+            result.canonical_platform,
+            Some(zbpee_platform_moniker().unwrap())
+        );
+        assert_eq!(
+            zbpee_pair_standing(&project_dir),
+            vec!["plimbo", "quorze"],
+            "both canonical names and no suffixed copy", //
+        );
+        for binary in zbpee_test_pair() {
+            let laid = project_dir.join("Tools/plimk/bin").join(&binary.canonical);
+            assert_eq!(fs::read(&laid).unwrap(), binary.canonical.as_bytes());
+            #[cfg(unix)]
+            {
+                use std::os::unix::fs::PermissionsExt;
+                assert_eq!(
+                    fs::metadata(&laid).unwrap().permissions().mode() & 0o111,
+                    0o111,
+                    "{} is armed",
+                    binary.canonical, //
+                );
+            }
+        }
+
+        zbpee_init_clean_git_repo(&project_dir);
+        let vacated = bpee_vacate(&bpee_VacateArgs {
+            burc_path,
+            signets: zbpee_test_signets(),
+            binaries: zbpee_test_pair().to_vec(),
+        })
+        .expect("the target vacates");
+        assert_eq!(
+            vacated.files_deleted,
+            2,
+            "{:?}",
+            vacated.removed, //
+        );
+        assert!(zbpee_pair_standing(&project_dir).is_empty());
+        assert!(project_dir.join("Tools/plimk/marker.txt").is_file());
+
+        let _ = fs::remove_dir_all(&temp_dir);
+    }
+
+    /// Hurdle: a parcel holding one of the two programs is refused naming the
+    /// other alone, whichever is missing and whichever form the target takes,
+    /// with nothing in the target touched.
+    #[test]
+    fn bpee_a_parcel_holding_one_of_two_programs_is_refused_naming_the_other() {
+        let temp_dir = std::env::temp_dir().join("bpee_test_pair_halved");
+        let _ = fs::remove_dir_all(&temp_dir);
+        let [first, second] = zbpee_test_pair();
+        for (at, (held, missing)) in [(&first, &second), (&second, &first)]
+            .into_iter()
+            .enumerate()
+        {
+            let case = temp_dir.join(at.to_string());
+            let parcel_dir = case.join("parcel");
+            zbpee_stage_pair(&parcel_dir, std::slice::from_ref(held));
+            let (burc_path, project_dir) = zbpee_pair_target(&case);
+            let seat = case.join("seat");
+            fs::create_dir_all(&seat).unwrap();
+
+            for target in [&burc_path, &seat] {
+                let err = bpee_emplace(&zbpee_pair_args(&parcel_dir, target))
+                    .expect_err("a parcel holding one of two programs");
+                assert!(
+                    err.contains(&missing.suffixed_prefix) && !err.contains(&held.suffixed_prefix),
+                    "the refusal names {} alone: {}",
+                    missing.canonical,
+                    err, //
+                );
+            }
+            assert!(project_dir.join("Tools/plimk/elder.txt").is_file());
+            assert!(!project_dir.join(BPEE_TAMGA_DIR).exists());
+            assert_eq!(fs::read_dir(&seat).unwrap().count(), 0);
+        }
+
+        let _ = fs::remove_dir_all(&temp_dir);
+    }
+
     #[test]
     fn bpee_is_command_file() {
         assert!(zbpee_is_command_file(
@@ -2874,13 +3070,13 @@ mod tests {
         fs::write(target_bin.join("vvx-linux-aarch64"), b"OTHER PLATFORM").unwrap();
         fs::write(target_bin.join("README.md"), b"consumer note\n").unwrap();
 
-        let emplaced = zbpee_emplace_canonical_binary(
+        zbpee_emplace_canonical_binary(
             &temp_dir.join("parcel"),
             &tools_dir,
             &zbpee_test_binary(),
+            &platform,
         )
         .unwrap();
-        assert_eq!(emplaced, platform);
 
         let canonical = target_bin.join("vvx");
         assert!(
@@ -3124,7 +3320,7 @@ mod tests {
             precinct_rosters: Vec::new(),
             precinct_freight: Vec::new(),
             signets: zbpee_test_signets(),
-            binary: Some(zbpee_test_binary()),
+            binaries: vec![zbpee_test_binary()],
             seat_endonym: None,
         })
         .expect("subset parcel must emplace into superset consumer");
@@ -3219,7 +3415,7 @@ mod tests {
             precinct_rosters: Vec::new(),
             precinct_freight: Vec::new(),
             signets: zbpee_test_signets(),
-            binary: Some(zbpee_test_binary()),
+            binaries: vec![zbpee_test_binary()],
             seat_endonym: None,
         })
         .expect_err("an empty intersection must refuse");
@@ -3265,7 +3461,7 @@ mod tests {
             precinct_rosters: Vec::new(),
             precinct_freight: Vec::new(),
             signets: zbpee_test_signets(),
-            binary: Some(zbpee_test_binary()),
+            binaries: vec![zbpee_test_binary()],
             seat_endonym: None,
         })
         .expect("a parcel wider than its target must install its taken set");
@@ -3321,7 +3517,7 @@ mod tests {
             precinct_rosters: Vec::new(),
             precinct_freight: Vec::new(),
             signets: zbpee_test_signets(),
-            binary: Some(zbpee_test_binary()),
+            binaries: vec![zbpee_test_binary()],
             seat_endonym: None,
         })
         .expect_err("an empty intersection must refuse");
@@ -3362,7 +3558,7 @@ mod tests {
             precinct_rosters: Vec::new(),
             precinct_freight: Vec::new(),
             signets: zbpee_test_signets(),
-            binary: Some(zbpee_test_binary()),
+            binaries: vec![zbpee_test_binary()],
             seat_endonym: None,
         })
         .expect("install must succeed");
@@ -3420,7 +3616,7 @@ mod tests {
             precinct_rosters: Vec::new(),
             precinct_freight: Vec::new(),
             signets: zbpee_test_signets(),
-            binary: Some(zbpee_test_binary()),
+            binaries: vec![zbpee_test_binary()],
             seat_endonym: None,
         })
         .expect("install must succeed");
@@ -3468,7 +3664,7 @@ mod tests {
             precinct_rosters: Vec::new(),
             precinct_freight: Vec::new(),
             signets: zbpee_test_signets(),
-            binary: Some(zbpee_test_binary()),
+            binaries: vec![zbpee_test_binary()],
             seat_endonym: None,
         })
         .expect("install must succeed");
@@ -3549,7 +3745,7 @@ mod tests {
             precinct_rosters: Vec::new(),
             precinct_freight: Vec::new(),
             signets: zbpee_test_signets(),
-            binary: Some(zbpee_test_binary()),
+            binaries: vec![zbpee_test_binary()],
             seat_endonym: None,
         })
         .expect_err("a parcel missing a claimed kit directory must refuse");
@@ -3700,7 +3896,7 @@ mod tests {
         let result = bpee_vacate(&bpee_VacateArgs {
             burc_path,
             signets: zbpee_test_signets(),
-            binary: Some(zbpee_test_binary()),
+            binaries: vec![zbpee_test_binary()],
         })
         .expect("a target holding buk alone must vacate");
 
@@ -3747,7 +3943,7 @@ mod tests {
         let result = bpee_vacate(&bpee_VacateArgs {
             burc_path,
             signets: zbpee_test_signets(),
-            binary: Some(zbpee_test_binary()),
+            binaries: vec![zbpee_test_binary()],
         })
         .expect("a target holding vvk must vacate");
 
@@ -3864,7 +4060,7 @@ mod tests {
             precinct_rosters: Vec::new(),
             precinct_freight: Vec::new(),
             signets: zbpee_test_signets(),
-            binary: Some(zbpee_test_binary()),
+            binaries: vec![zbpee_test_binary()],
             seat_endonym: None,
         })
         .expect("an install over an older edition must emplace");
@@ -3941,7 +4137,7 @@ mod tests {
             precinct_rosters: Vec::new(),
             precinct_freight: Vec::new(),
             signets: zbpee_test_signets(),
-            binary: Some(zbpee_test_binary()),
+            binaries: vec![zbpee_test_binary()],
             seat_endonym: None,
         })
         .expect("a first install must emplace");
@@ -4021,7 +4217,7 @@ mod tests {
             precinct_rosters: Vec::new(),
             precinct_freight: Vec::new(),
             signets: zbpee_test_signets(),
-            binary: Some(zbpee_test_binary()),
+            binaries: vec![zbpee_test_binary()],
             seat_endonym: None,
         })
         .expect("a narrowing install must emplace");
@@ -4094,7 +4290,7 @@ mod tests {
             precinct_rosters: Vec::new(),
             precinct_freight: Vec::new(),
             signets: zbpee_test_signets(),
-            binary: Some(zbpee_test_binary()),
+            binaries: vec![zbpee_test_binary()],
             seat_endonym: None,
         })
         .expect("an install over an unreadable record must emplace");
@@ -4156,7 +4352,7 @@ mod tests {
                 precinct_rosters: Vec::new(),
                 precinct_freight: Vec::new(),
                 signets: zbpee_test_signets(),
-                binary: Some(zbpee_test_binary()),
+                binaries: vec![zbpee_test_binary()],
                 seat_endonym: Some("buon_plimseat".to_string()),
             })
         };
@@ -4310,7 +4506,7 @@ mod tests {
             precinct_rosters: Vec::new(),
             precinct_freight: Vec::new(),
             signets: zbpee_test_signets(),
-            binary: Some(zbpee_test_binary()),
+            binaries: vec![zbpee_test_binary()],
             seat_endonym: Some("buon_plimseat".to_string()),
         })
         .expect("a first lay over an empty directory");
@@ -4372,7 +4568,7 @@ mod tests {
                 precinct_rosters: Vec::new(),
                 precinct_freight: Vec::new(),
                 signets: zbpee_test_signets(),
-                binary: Some(zbpee_test_binary()),
+                binaries: vec![zbpee_test_binary()],
                 seat_endonym: Some("buon_plimseat".to_string()),
             })
         };
@@ -4439,7 +4635,7 @@ mod tests {
                 precinct_rosters: Vec::new(),
                 precinct_freight: Vec::new(),
                 signets: zbpee_test_signets(),
-                binary: Some(zbpee_test_binary()),
+                binaries: vec![zbpee_test_binary()],
                 seat_endonym: endonym.map(str::to_string),
             })
         };
@@ -4519,7 +4715,7 @@ mod tests {
             precinct_rosters: Vec::new(),
             precinct_freight: Vec::new(),
             signets: zbpee_test_signets(),
-            binary: Some(zbpee_test_binary()),
+            binaries: vec![zbpee_test_binary()],
             seat_endonym: None,
         })
         .expect_err("a seat laid naming no BURC_ENDONYM value refuses");
@@ -4556,7 +4752,7 @@ mod tests {
             precinct_rosters: Vec::new(),
             precinct_freight: Vec::new(),
             signets: zbpee_test_signets(),
-            binary: Some(zbpee_test_binary()),
+            binaries: vec![zbpee_test_binary()],
             seat_endonym: None,
         })
         .expect("the repository form installs");
@@ -4573,7 +4769,7 @@ mod tests {
             precinct_rosters: Vec::new(),
             precinct_freight: Vec::new(),
             signets: zbpee_test_signets(),
-            binary: Some(zbpee_test_binary()),
+            binaries: vec![zbpee_test_binary()],
             seat_endonym: Some("buon_plimseat".to_string()),
         })
         .expect_err("a repository named by its path refuses");
@@ -4660,7 +4856,7 @@ mod tests {
             precinct_rosters: Vec::new(),
             precinct_freight: Vec::new(),
             signets: zbpee_test_signets(),
-            binary: Some(zbpee_test_binary()),
+            binaries: vec![zbpee_test_binary()],
             seat_endonym: None,
         })
         .expect("an install over an elder record must emplace");
@@ -4731,7 +4927,7 @@ mod tests {
             precinct_rosters: Vec::new(),
             precinct_freight: Vec::new(),
             signets: zbpee_test_signets(),
-            binary: Some(zbpee_test_binary()),
+            binaries: vec![zbpee_test_binary()],
             seat_endonym: None,
         })
         .expect("an install over a current record must emplace");
@@ -4776,7 +4972,7 @@ mod tests {
                 precinct_rosters: Vec::new(),
                 precinct_freight: Vec::new(),
                 signets: zbpee_test_signets(),
-                binary: Some(zbpee_test_binary()),
+                binaries: vec![zbpee_test_binary()],
                 seat_endonym: Some("buon_plimseat".to_string()),
             })
         };
@@ -4836,7 +5032,7 @@ mod tests {
         let result = bpee_vacate(&bpee_VacateArgs {
             burc_path,
             signets: zbpee_test_signets(),
-            binary: Some(zbpee_test_binary()),
+            binaries: vec![zbpee_test_binary()],
         })
         .expect("a vacate over an elder record");
 
@@ -4850,9 +5046,9 @@ mod tests {
     }
 
     /// The behest a forge composes for a target taking the kit whose seat holds
-    /// a precinct, naming the binary or not, with signets the caller chooses so
-    /// a routing that obeys it can only have read it.
-    fn zbpee_test_behest(signets: bpee_Signets, binary: Option<bpee_Binary>) -> bpee_Behest {
+    /// a precinct, naming the binaries it is handed, with signets the caller
+    /// chooses so a routing that obeys it can only have read it.
+    fn zbpee_test_behest(signets: bpee_Signets, binaries: Vec<bpee_Binary>) -> bpee_Behest {
         bpee_Behest {
             precinct_rosters: vec![PathBuf::from("plim_precinct/plim_rosters")],
             precinct_freight: vec![bpee_Freight {
@@ -4860,7 +5056,7 @@ mod tests {
                 to: PathBuf::from("plim_precinct/plim_rosters/plim_entry"),
             }],
             signets,
-            binary,
+            binaries,
             seat_endonym: Some("buon_plimseat".to_string()),
         }
     }
@@ -4872,7 +5068,7 @@ mod tests {
             precinct_rosters: Vec::new(),
             precinct_freight: Vec::new(),
             signets,
-            binary: None,
+            binaries: Vec::new(),
             seat_endonym: None,
         }
     }
@@ -4893,11 +5089,11 @@ mod tests {
         let temp_dir = std::env::temp_dir().join("bpee_test_behest_round_trip");
         let _ = fs::remove_dir_all(&temp_dir);
 
-        let named = zbpee_test_behest(zbpee_test_signets(), Some(zbpee_test_binary()));
+        let named = zbpee_test_behest(zbpee_test_signets(), zbpee_test_pair().to_vec());
         zbpee_write_behest(&temp_dir.join("named"), &named);
         assert_eq!(zbpee_read_behest(&temp_dir.join("named")).unwrap(), named);
 
-        let unnamed = zbpee_test_behest(zbpee_test_signets(), None);
+        let unnamed = zbpee_test_behest(zbpee_test_signets(), Vec::new());
         zbpee_write_behest(&temp_dir.join("unnamed"), &unnamed);
         assert_eq!(
             zbpee_read_behest(&temp_dir.join("unnamed")).unwrap(),
@@ -4915,7 +5111,8 @@ mod tests {
         let _ = fs::remove_dir_all(&temp_dir);
         fs::create_dir_all(&temp_dir).unwrap();
 
-        let mut json = bpee_behest_json(&zbpee_test_behest(zbpee_test_signets(), None)).unwrap();
+        let mut json =
+            bpee_behest_json(&zbpee_test_behest(zbpee_test_signets(), Vec::new())).unwrap();
         json.as_object_mut().unwrap().remove(ZBPEE_BEHEST_NAME);
         fs::write(temp_dir.join(BPEE_BEHEST_FILE), json.to_string()).unwrap();
 
@@ -4930,7 +5127,7 @@ mod tests {
     }
 
     /// Hurdle: a behest naming neither a binary nor a seat still carries every
-    /// member, the binary and the name spelled null and the precinct's lists
+    /// member, the name spelled null and the binaries and the precinct's lists
     /// empty, and reads back as it was written.
     #[test]
     fn bpee_behest_naming_neither_binary_nor_seat_reads_back_as_written() {
@@ -4943,7 +5140,7 @@ mod tests {
             ZBPEE_BEHEST_DIRECTORIES,
             ZBPEE_BEHEST_FREIGHT,
             ZBPEE_BEHEST_SUFFIXES,
-            ZBPEE_BEHEST_BINARY,
+            ZBPEE_BEHEST_BINARIES,
             ZBPEE_BEHEST_NAME,
         ] {
             assert!(
@@ -4953,10 +5150,10 @@ mod tests {
                 wire, //
             );
         }
-        assert!(
-            wire[ZBPEE_BEHEST_BINARY].is_null(),
-            "no binary is spelled null: {}",
-            wire, //
+        assert_eq!(
+            wire[ZBPEE_BEHEST_BINARIES],
+            serde_json::json!([]),
+            "no binary is an empty list", //
         );
         assert!(
             wire[ZBPEE_BEHEST_NAME].is_null(),
@@ -4988,7 +5185,8 @@ mod tests {
         let _ = fs::remove_dir_all(&temp_dir);
         fs::create_dir_all(&temp_dir).unwrap();
 
-        let mut json = bpee_behest_json(&zbpee_test_behest(zbpee_test_signets(), None)).unwrap();
+        let mut json =
+            bpee_behest_json(&zbpee_test_behest(zbpee_test_signets(), Vec::new())).unwrap();
         json[ZBPEE_BEHEST_NAME] = serde_json::Value::String(String::new());
         fs::write(temp_dir.join(BPEE_BEHEST_FILE), json.to_string()).unwrap();
 
@@ -5174,7 +5372,7 @@ mod tests {
         };
         zbpee_write_behest(
             &parcel_dir,
-            &zbpee_test_behest(signets, Some(zbpee_test_binary())),
+            &zbpee_test_behest(signets, vec![zbpee_test_binary()]),
         );
 
         let project_dir = temp_dir.join("target");
@@ -5218,7 +5416,7 @@ mod tests {
         let named = temp_dir.join("named");
         zbpee_write_behest(
             &named.join("parcel"),
-            &zbpee_test_behest(zbpee_test_signets(), Some(zbpee_test_binary())),
+            &zbpee_test_behest(zbpee_test_signets(), vec![zbpee_test_binary()]),
         );
         let (burc_path, project_dir) = zbpee_installed_target(&named, &["buk", "vvk"], true);
         let result = bpee_vacate_parcel(&named.join("parcel"), &burc_path)
@@ -5234,7 +5432,7 @@ mod tests {
         let unnamed = temp_dir.join("unnamed");
         zbpee_write_behest(
             &unnamed.join("parcel"),
-            &zbpee_test_behest(zbpee_test_signets(), None),
+            &zbpee_test_behest(zbpee_test_signets(), Vec::new()),
         );
         let (burc_path, project_dir) = zbpee_installed_target(&unnamed, &["buk", "vvk"], true);
         let result = bpee_vacate_parcel(&unnamed.join("parcel"), &burc_path)

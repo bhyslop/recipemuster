@@ -159,7 +159,7 @@ const RBVCEX_KIT_CLOSE: char = 'k';
 
 /// The parcel engine's binary, relative to the maintainer root: the residence and
 /// the byname its collar declares.
-pub(crate) const RBVCEX_ENGINE_PATH: &str = "Tools/brk/bpe/target/release/bpx";
+pub(crate) const RBVCEX_ENGINE_PATH: &str = "Tools/brk/bpe0/target/release/bpx";
 
 /// The door that builds the parcel engine, as the refusal over an absent one
 /// names it. The cut never drives it.

@@ -127,10 +127,10 @@ rbfly_yoke() {
   local z_r=""
   for z_r in "${z_expected[@]}"; do z_roster="${z_roster}${z_roster:+, }${z_r}"; done
 
-  # Render the conclave-tabtarget hint from its colophon home (RBZ_CONCLAVE_RELIQUARY)
+  # Render the conclave-tabtarget hint from its colophon home (RBCG_LODE_CONCLAVE_PEDIMENT)
   # via the tt yawp — never a hardcoded tt/<colophon>.<frontispiece>.sh literal, which
   # rots on rename. buc_die_now resolves the diastema-wrapped yelp through buym_format_yawp.
-  buym_tt_yawp "${RBZ_CONCLAVE_RELIQUARY}"; local -r z_conclave_tt="${z_buym_yelp}"
+  buym_tt_yawp "${RBCG_LODE_CONCLAVE_PEDIMENT}"; local -r z_conclave_tt="${z_buym_yelp}"
   test -z "${z_missing}" || buc_die_now "Reliquary ${RBCG_LODE_BASE_LETTRINE} '${z_stamp}' incomplete in ${RBCG_DEPOT_BASE_LETTRINE} — expected ${#z_expected[@]} tool member tags on ${z_pkg}; missing: ${z_missing}. Re-run ${z_conclave_tt} to capture a fresh reliquary ${RBCG_LODE_BASE_LETTRINE}, or verify the touchmark spelling."
   buc_info "Reliquary ${RBCG_LODE_BASE_LETTRINE} valid — all ${#z_expected[@]} tool member tags present (${z_roster})"
 

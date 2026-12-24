@@ -146,7 +146,7 @@ rbhoct_crucible_trunk() {
   buh_e
   buh_line "Build it and ${RBCG_NAMEPLATE_MITRE_BASE} the ${RBYC_HALLMARK} into the ${RBYC_NAMEPLATE}:"
   buh_e
-  buh_tt  "   " "${RBZ_CRUCIBLE_KLUDGE_SENTRY}" "" " ${RBYC_HANDBOOK_NAMEPLATE_REF}"
+  buh_tt  "   " "${RBCG_RBOB_KLUDGE_SENTRY_PEDIMENT}" "" " ${RBYC_HANDBOOK_NAMEPLATE_REF}"
   buh_e
 
   if test "${z_sentry_image_exists}" = "1"; then
@@ -177,7 +177,7 @@ rbhoct_crucible_trunk() {
   buh_line "the ${RBYC_SENTRY} protects. Build it and ${RBCG_NAMEPLATE_MITRE_BASE} the ${RBYC_HALLMARK}"
   buh_line "into the ${RBYC_NAMEPLATE}:"
   buh_e
-  buh_tt  "   " "${RBZ_CRUCIBLE_KLUDGE_BOTTLE}" "" " ${RBYC_HANDBOOK_NAMEPLATE_REF}"
+  buh_tt  "   " "${RBCG_RBOB_KLUDGE_BOTTLE_PEDIMENT}" "" " ${RBYC_HANDBOOK_NAMEPLATE_REF}"
   buh_e
 
   if test "${z_bottle_image_exists}" = "1"; then
@@ -212,7 +212,7 @@ rbhoct_crucible_trunk() {
   buh_line "The ${RBYC_SENTRY} mediates all traffic. The ${RBYC_BOTTLE} never touches the"
   buh_line "network directly — everything routes through the ${RBYC_SENTRY_P} rules."
   buh_e
-  buh_tt  "   " "${RBZ_CRUCIBLE_CHARGE}" "${z_moniker}"
+  buh_tt  "   " "${RBCG_CHARGE_PEDIMENT}" "${z_moniker}"
   buh_e
   buh_line "${RBYC_CHARGE} takes 10-30 seconds. It pulls the images from local"
   buh_line "Docker, creates the ${RBYC_ENCLAVE} network, starts the containers,"

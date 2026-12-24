@@ -27,8 +27,10 @@ source "${BURD_BUK_DIR}/buy0/buym_yelp.sh" || buc_die_now "Failed to source buym
 ######################################################################
 # Command Functions
 
+# Checks this repository's BURC settings one by one, printing each variable
+# beside its verdict, and fails where any value is refused.
 burc_validate() {
-  buc_doc_brief "Validate the BURC project config regime via enrollment report"
+  buc_doc_brief "Checks this repository's BURC settings one by one, printing each variable beside its verdict, and fails where any value is refused."
   buc_doc_shown || return 0
 
   buc_step "Validating the BURC project config regime: ${BURD_REGIME_FILE}"
@@ -36,8 +38,10 @@ burc_validate() {
   buc_step "BURC configuration valid"
 }
 
+# Shows this repository's BURC settings as they stand, each variable with its
+# value and what it is for, and judges none of them.
 burc_render() {
-  buc_doc_brief "Display diagnostic view of the BURC project config regime"
+  buc_doc_brief "Shows this repository's BURC settings as they stand, each variable with its value and what it is for, and judges none of them."
   buc_doc_shown || return 0
 
   buv_render BURC "BURC - Bash Utility Project Config Regime" "${BURD_REGIME_FILE}"

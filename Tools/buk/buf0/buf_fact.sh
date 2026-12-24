@@ -60,8 +60,8 @@ zbuf_die() {
 # Dies if either copy already exists (double-write indicates a bug).
 # Args: <filename> <value>
 buf_write_fact_single() {
-  local -r z_filename="${1}"
-  local -r z_value="${2}"
+  local -r z_filename="${1:-}"
+  local -r z_value="${2:-}"
   local -r z_output_path="${BURD_OUTPUT_DIR}/${z_filename}"
   local -r z_temp_path="${BURD_TEMP_DIR}/${z_filename}"
   test ! -f "${z_output_path}" || zbuf_die "buf_write_fact_single: preexists in output dir: ${z_output_path}"
@@ -75,9 +75,11 @@ buf_write_fact_single() {
 # opaque pass-through — no validation, no closed-set enforcement.
 # Args: <file_root> <ext> <value>
 buf_write_fact_multi() {
-  local -r z_root="${1}"
-  local -r z_ext="${2}"
-  local -r z_value="${3}"
+  local -r z_root="${1:-}"
+  local -r z_ext="${2:-}"
+  local -r z_value="${3:-}"
+  test -n "${z_root}" || zbuf_die "buf_write_fact_multi: file root required"
+  test -n "${z_ext}" || zbuf_die "buf_write_fact_multi: extension required"
   local -r z_filename="${z_root}.${z_ext}"
   local -r z_output_path="${BURD_OUTPUT_DIR}/${z_filename}"
   local -r z_temp_path="${BURD_TEMP_DIR}/${z_filename}"
@@ -97,7 +99,8 @@ buf_write_fact_multi() {
 buf_relay() {
   test -d "${BURD_PREVIOUS_DIR}" || return 0
   mkdir -p "${BURD_OUTPUT_DIR}" || zbuf_die "buf_relay: cannot create output dir: ${BURD_OUTPUT_DIR}"
-  local z_src z_dst
+  local z_src=""
+  local z_dst=""
   for z_src in "${BURD_PREVIOUS_DIR}"/*; do
     test -f "${z_src}" || continue
     z_dst="${BURD_OUTPUT_DIR}/${z_src##*/}"
@@ -114,7 +117,7 @@ buf_relay() {
 # caller guards with || buc_die_now, naming the fact.
 # Args: <filename>
 buf_read_fact_capture() {
-  local -r z_filename="${1}"
+  local -r z_filename="${1:-}"
   local -r z_path="${BURD_PREVIOUS_DIR}/${z_filename}"
   test -f "${z_path}" || return 1
   local z_fact
@@ -132,8 +135,8 @@ buf_read_fact_capture() {
 # _capture shape: stdout once or return 1; the caller guards with || buc_die_now.
 # Args: <express_value> <fact_filename>
 buf_elect_fact_capture() {
-  local -r z_express="${1}"
-  local -r z_filename="${2}"
+  local -r z_express="${1:-}"
+  local -r z_filename="${2:-}"
   local z_value="${z_express}"
   if test -z "${z_value}"; then
     z_value=$(buf_read_fact_capture "${z_filename}") || return 1

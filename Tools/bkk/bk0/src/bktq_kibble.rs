@@ -488,7 +488,7 @@ fn bktq_the_bordereau_and_its_siblings_join_the_version_between_store_and_name()
 fn bktq_the_family_file_is_not_the_collar_family_file() {
     // TWO FAMILIES SHARE ONE WALK AND ARE TOLD APART BY THIS FILE ALONE, so the
     // two names agreeing would make one walk answer for both.
-    assert_ne!(BKCQ_FAMILY, crate::bkcr_resolve::BKCR_FAMILY);
+    assert_ne!(BKCQ_FAMILY, crate::bkcre_resolve::BKCRE_FAMILY);
 }
 
 // eof

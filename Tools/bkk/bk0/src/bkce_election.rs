@@ -127,11 +127,9 @@
 //! what lets a hurdle pose a linked worktree by standing a real linked worktree
 //! rather than by mutating the process every other hurdle is also running in.
 
-use crate::bkcr_resolve::{
-    bkcr_Collar,
-    bkcr_Dispatch,
-    bkcr_Set, //
-};
+use crate::bkcrd_dispatch::bkcrd_Dispatch;
+use crate::bkcre_resolve::bkcre_Collar;
+use crate::bkcrm_measure::bkcrm_Set;
 use std::path::{
     Path,
     PathBuf, //
@@ -923,14 +921,14 @@ fn zbkce_parted(repository: &Path, stamp: &str, far: &str, elected: &[&str]) -> 
 pub fn bkce_elect(
     repository: &Path,
     geography: &bkce_Geography,
-    collar: &bkcr_Collar,
+    collar: &bkcre_Collar,
 ) -> Result<bkce_Verdict, String> {
     let own = bkce_residence(repository, collar);
     let residence = match geography.bkce_delivered() {
         Some(delivered) => bkce_residence(delivered, collar),
         None => own.clone(),
     };
-    let spend = collar.bkcr_field("BKRR_SPEND");
+    let spend = collar.bkcre_field("BKRR_SPEND");
 
     // THE PIN IS ANSWERED WITHOUT ASKING A POSITION, and the ordering is the
     // rule rather than an economy: a writer is pinned whatever any position
@@ -956,7 +954,7 @@ pub fn bkce_elect(
         });
     }
 
-    let measured = collar.measure.bkcr_pathspecs();
+    let measured = collar.measure.bkcrm_pathspecs();
     let seat = bkce_seat(repository, &measured)?;
 
     // A READER HOLDING NO ELECTED SET IS NEVER BORROWED. Its measure is the
@@ -965,7 +963,7 @@ pub fn bkce_elect(
     // over a tree nobody proved it was struck from. So it always elects its own
     // build: the one residence under self-geography, the seat's own under
     // dispatch, either judged current over that wider measure.
-    let setless = !collar.measure.bkcr_elected();
+    let setless = !collar.measure.bkcrm_elected();
 
     // THE SEAT POSITION IS READ THOUGH THE RULE NO LONGER WEIGHS IT, and that is
     // the refusal's doing rather than the election's: a reader told only that the
@@ -1096,8 +1094,8 @@ pub fn bkce_elect(
 /// that will not read, or a trunk counterpart that cannot be named leaves the
 /// borrow candidate's fitness unestablished, and the cost of being wrong is the
 /// seat's own build rather than a run its own fence refuses.
-fn zbkce_fenced(repository: &Path, delivered: &Path, collar: &bkcr_Collar) -> Option<String> {
-    let declared = collar.bkcr_exergue();
+fn zbkce_fenced(repository: &Path, delivered: &Path, collar: &bkcre_Collar) -> Option<String> {
+    let declared = collar.bkcre_exergue();
 
     if declared.is_empty() {
         return None;
@@ -1272,9 +1270,9 @@ fn zbkce_quoted(line: &str) -> Option<String> {
 pub fn bkce_elected(
     repository: &Path,
     geography: &bkce_Geography,
-    collar: &bkcr_Collar,
+    collar: &bkcre_Collar,
 ) -> Result<&'static str, String> {
-    if !collar.bkcr_app() {
+    if !collar.bkcre_app() {
         return Ok(BKCE_ELECTED_OWN);
     }
 
@@ -1302,9 +1300,9 @@ pub fn bkce_elected(
 /// is what names the file inside it. A tree served by more than one platform
 /// holds platform-keyed siblings in that one home, and the key would join here
 /// as opaque text; no such tree stands at MVP.
-pub fn bkce_residence(root: &Path, collar: &bkcr_Collar) -> PathBuf {
-    root.join(collar.bkcr_field("BKRR_RESIDENCE"))
-        .join(collar.bkcr_field("BKRR_BYNAME"))
+pub fn bkce_residence(root: &Path, collar: &bkcre_Collar) -> PathBuf {
+    root.join(collar.bkcre_field("BKRR_RESIDENCE"))
+        .join(collar.bkcre_field("BKRR_BYNAME"))
 }
 
 /// Whether a collar is pinned to the blessed residence: its spend class names a
@@ -1314,8 +1312,8 @@ pub fn bkce_residence(root: &Path, collar: &bkcr_Collar) -> PathBuf {
 /// asking a position, and the preflight must know which collars are pinned
 /// before any election is held — an absent residence is reported ahead of one —
 /// so the test the two share is stated here once rather than spelled twice.
-pub fn bkce_pinned(collar: &bkcr_Collar) -> bool {
-    collar.bkcr_field("BKRR_SPEND") == BKCE_SPEND_WRITER
+pub fn bkce_pinned(collar: &bkcre_Collar) -> bool {
+    collar.bkcre_field("BKRR_SPEND") == BKCE_SPEND_WRITER
 }
 
 /// The seat's own position: its newest first-parent commit touching an elected
@@ -1472,19 +1470,19 @@ pub enum bkce_Scent {
 /// named for the target.
 pub fn bkce_record_path(
     repository: &Path,
-    dispatch: &bkcr_Dispatch,
-    collar: &bkcr_Collar,
+    dispatch: &bkcrd_Dispatch,
+    collar: &bkcre_Collar,
 ) -> Result<PathBuf, String> {
-    let manifest = repository.join(collar.bkcr_field("BKRR_MANIFEST"));
-    let built = crate::bkcr_resolve::bkcr_target_directory(repository, dispatch, &manifest)?;
+    let manifest = repository.join(collar.bkcre_field("BKRR_MANIFEST"));
+    let built = crate::bkcrm_measure::bkcrm_target_directory(repository, dispatch, &manifest)?;
 
     Ok(built
         .join(crate::bkch_heel::bkch_profile_dir(
-            collar.bkcr_field("BKRR_PROFILE"),
+            collar.bkcre_field("BKRR_PROFILE"),
         ))
         .join(format!(
             "{}{}",
-            collar.bkcr_field("BKRR_TARGET"),
+            collar.bkcre_field("BKRR_TARGET"),
             ZBKCE_RECORD_SUFFIX, //
         )))
 }
@@ -1702,11 +1700,11 @@ pub fn bkce_tracked(repository: &Path, paths: &[String]) -> Result<Vec<String>, 
 /// set that silently omitted what the build read.
 pub fn bkce_scent(
     repository: &Path,
-    dispatch: &bkcr_Dispatch,
+    dispatch: &bkcrd_Dispatch,
     geography: &bkce_Geography,
-    collar: &bkcr_Collar,
+    collar: &bkcre_Collar,
 ) -> Result<bkce_Scent, String> {
-    if !collar.bkcr_takes_set() {
+    if !collar.bkcre_takes_set() {
         return Err(format!(
             "the collar '{}' takes no elected set — only an app collar striking an exergue holds \
              one, and every other collar measures over its closure's package directories",
@@ -1716,7 +1714,7 @@ pub fn bkce_scent(
 
     let record_at = bkce_record_path(repository, dispatch, collar)?;
     let record =
-        bkce_record_at(repository, &record_at, &collar.bkcr_exergue())?.ok_or_else(|| {
+        bkce_record_at(repository, &record_at, &collar.bkcre_exergue())?.ok_or_else(|| {
             format!(
             "no dep-info stands at {}, so what the collar '{}' is made from cannot be read — the \
              set is derived after a build of the artifact, by the door that built it",
@@ -1735,9 +1733,9 @@ pub fn bkce_scent(
         ));
     }
 
-    let manifest = repository.join(collar.bkcr_field("BKRR_MANIFEST"));
+    let manifest = repository.join(collar.bkcre_field("BKRR_MANIFEST"));
     let crate_dir = manifest.parent().unwrap_or(repository).to_path_buf();
-    let packages = crate::bkcr_resolve::bkcr_closure(repository, dispatch, &manifest, false)?;
+    let packages = crate::bkcrm_measure::bkcrm_closure(repository, dispatch, &manifest, false)?;
 
     let root = std::fs::canonicalize(repository).map_err(|err| {
         format!(
@@ -1765,26 +1763,26 @@ pub fn bkce_scent(
         files.push(relative(&lockfile));
     }
 
-    let pin = crate::bkcl_leash::bkcl_pin_file(repository, &crate_dir)?;
+    let pin = crate::bkcrc_channel::bkcrc_pin_file(repository, &crate_dir)?;
     files.push(relative(&pin));
 
     let instance = &collar.instance;
     for held in [
-        crate::bkcr_resolve::BKCR_FAMILY,
-        crate::bkcr_resolve::BKCR_SET,
+        crate::bkcre_resolve::BKCRE_FAMILY,
+        crate::bkcrm_measure::BKCRM_SET,
     ] {
         files.push(instance.join(held).to_string_lossy().replace('\\', "/"));
     }
 
-    let derived = bkcr_Set {
+    let derived = bkcrm_Set {
         files,
         packages: packages
             .into_iter()
-            .map(crate::bkcr_resolve::bkcr_package_spec)
+            .map(crate::bkcrm_measure::bkcrm_package_spec)
             .collect(),
     };
 
-    let homes = crate::bkcr_resolve::bkcr_set_homes(repository, collar)?;
+    let homes = crate::bkcrm_measure::bkcrm_set_homes(repository, collar)?;
     bkce_settle(repository, geography, &homes, &derived)
 }
 
@@ -1829,13 +1827,13 @@ pub fn bkce_settle(
     repository: &Path,
     geography: &bkce_Geography,
     homes: &[PathBuf],
-    derived: &bkcr_Set,
+    derived: &bkcrm_Set,
 ) -> Result<bkce_Scent, String> {
     let Some(first) = homes.first() else {
         return Err("no home was named for the elected set".to_string());
     };
 
-    let standing = crate::bkcr_resolve::bkcr_set_read(first)?.unwrap_or_default();
+    let standing = crate::bkcrm_measure::bkcrm_set_read(first)?.unwrap_or_default();
 
     let kept = bkce_tracked(repository, &standing.files)?;
 
@@ -1862,8 +1860,8 @@ pub fn bkce_settle(
     packages.sort();
     packages.dedup();
 
-    let settled = bkcr_Set { files, packages };
-    let rendered = crate::bkcr_resolve::bkcr_set_render(&settled);
+    let settled = bkcrm_Set { files, packages };
+    let rendered = crate::bkcrm_measure::bkcrm_set_render(&settled);
 
     let current = homes
         .iter()

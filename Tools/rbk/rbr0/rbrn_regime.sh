@@ -187,20 +187,20 @@ rbrn_require_armed() {
   if ! rbrn_hallmark_armed_flint_predicate "${z_sentry_hallmark}"; then
     buc_warn "${RBCG_NAMEPLATE_BASE_LETTRINE} '${z_moniker}' is not armed: RBRN_SENTRY_HALLMARK is vacant"
     buc_bare "  ${RBCG_ARK_KLUDGE_BASE_LETTRINE} the ${RBCG_SENTRY_BASE_LETTRINE} locally, which ${RBCG_NAMEPLATE_MITRE_THIRD_SINGULAR} its ${RBCG_HALLMARK_BASE} into ${z_moniker} for you:"
-    buc_tabtarget "${RBZ_CRUCIBLE_KLUDGE_SENTRY}" "${z_moniker}"
+    buc_tabtarget "${RBCG_RBOB_KLUDGE_SENTRY_PEDIMENT}" "${z_moniker}"
     buc_bare "  or ${RBCG_ARK_ORDAIN_BASE} the ${RBCG_SENTRY_BASE_LETTRINE} ${RBCG_VESSEL_BASE} in the cloud and ${RBCG_NAMEPLATE_MITRE_BASE} its ${RBCG_HALLMARK_BASE} straight after:"
-    buc_tabtarget "${RBZ_ORDAIN_HALLMARK}" "${RBRN_SENTRY_VESSEL}"
-    buc_tabtarget "${RBZ_MITRE_HALLMARK}" "${z_moniker}" "${RBCG_SENTRY_BASE}"
+    buc_tabtarget "${RBCG_ARK_ORDAIN_PEDIMENT}" "${RBRN_SENTRY_VESSEL}"
+    buc_tabtarget "${RBCG_NAMEPLATE_MITRE_PEDIMENT}" "${z_moniker}" "${RBCG_SENTRY_BASE}"
     buc_bare "  Commit the ${RBCC_rbrn_file} change, then ${RBCG_CHARGE_BASE} again."
     buc_die_now "${RBCG_NAMEPLATE_BASE_LETTRINE} '${z_moniker}' is not armed: RBRN_SENTRY_HALLMARK is vacant"
   fi
   if ! rbrn_hallmark_armed_flint_predicate "${z_bottle_hallmark}"; then
     buc_warn "${RBCG_NAMEPLATE_BASE_LETTRINE} '${z_moniker}' is not armed: RBRN_BOTTLE_HALLMARK is vacant"
     buc_bare "  ${RBCG_ARK_KLUDGE_BASE_LETTRINE} the ${RBCG_BOTTLE_BASE_LETTRINE} locally, which ${RBCG_NAMEPLATE_MITRE_THIRD_SINGULAR} its ${RBCG_HALLMARK_BASE} into ${z_moniker} for you:"
-    buc_tabtarget "${RBZ_CRUCIBLE_KLUDGE_BOTTLE}" "${z_moniker}"
+    buc_tabtarget "${RBCG_RBOB_KLUDGE_BOTTLE_PEDIMENT}" "${z_moniker}"
     buc_bare "  or ${RBCG_ARK_ORDAIN_BASE} the ${RBCG_BOTTLE_BASE_LETTRINE} ${RBCG_VESSEL_BASE} in the cloud and ${RBCG_NAMEPLATE_MITRE_BASE} its ${RBCG_HALLMARK_BASE} straight after:"
-    buc_tabtarget "${RBZ_ORDAIN_HALLMARK}" "${RBRN_BOTTLE_VESSEL}"
-    buc_tabtarget "${RBZ_MITRE_HALLMARK}" "${z_moniker}" "${RBCG_BOTTLE_BASE}"
+    buc_tabtarget "${RBCG_ARK_ORDAIN_PEDIMENT}" "${RBRN_BOTTLE_VESSEL}"
+    buc_tabtarget "${RBCG_NAMEPLATE_MITRE_PEDIMENT}" "${z_moniker}" "${RBCG_BOTTLE_BASE}"
     buc_bare "  Commit the ${RBCC_rbrn_file} change, then ${RBCG_CHARGE_BASE} again."
     buc_die_now "${RBCG_NAMEPLATE_BASE_LETTRINE} '${z_moniker}' is not armed: RBRN_BOTTLE_HALLMARK is vacant"
   fi

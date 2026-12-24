@@ -1,7 +1,7 @@
-# BKK Kennel — the doors, the words, and the codex
+# BKK Kennel — the doors, the words, and the fascia
 
 Read this before you drive a kennel door or declare a collar, and when a kennel
-refusal or a kennel codex acronym is met. It is an **excursus**
+refusal or a kennel fascia acronym is met. It is an **excursus**
 (`bksa_excursus`): held out of the standing session load and read on demand,
 reached from the trigger line in `Tools/buk/buai0/buais_buk.md`.
 
@@ -42,7 +42,7 @@ needs no flag.
 | **muzzle** | nothing | lint every weaned collar at its declared muzzle directory |
 | **gangline** | a collar | re-derive one collar's lock, with the lock flag lifted |
 | **scoop** | nothing | remove every collar's build output, on the operator's word alone — the kennel's clean |
-| **delouse** | nothing | the day's sweep, taken where none has landed today — a build door calls it ahead of its build |
+| **delouse** | nothing | the day's sweep, taken where none has succeeded today — a build door calls it ahead of its build |
 
 Three tabtargets stand in `tt/` and are **not** doors of this register: the
 **whistle**, which is the bootstrap and is bash; the **kennelman**, which runs
@@ -95,7 +95,7 @@ refusal names as its own act.
 
 ### Acronym Notes
 
-The kennel's design is written in a codex of eight branches that stays with the
+The kennel's design is written in a fascia of eight branches that stays with the
 kennel's authors and does not travel with this kit. The rows below name them so
 that a citation met in a refusal or a source comment can be placed. They are
 depth: declaring collars and driving the doors needs none of them, and the
@@ -103,7 +103,7 @@ collar contract stands whole in `Tools/bkk/README.md`.
 
 | Acronym | File | Description |
 |---------|------|-------------|
-| **BKS0** | `specs/bkk/BKS0-BashKennelSpec.adoc` | Bash Kennel Specification — the codex: the mapping section every branch consumes, the four premises (platform-blind, tree-bounded, tamed-build, lyam), and the branch list. Holds no detail of its own. |
+| **BKS0** | `specs/bkk/BKS0-BashKennelSpec.adoc` | Bash Kennel Specification — the fascia: the mapping section every branch consumes, the four premises (platform-blind, tree-bounded, tamed-build, lyam), and the branch list. Holds no detail of its own. |
 | **BKSNC** | `specs/bkk/BKSNC-Kennelcraft.adoc` | Kennelcraft — the founding branch: the language-neutral discipline and its six properties, the frozen command surface and its ten doors, currency by git position, the delouse ceremony, the rust backend with its measured invocations and the feral class, the crate audit, and the binary election. Mints `bksnc_`. |
 | **BKSOB** | `specs/bkk/BKSOB-Obedience.adoc` | Obedience — the test dialect: what a case speaks inside a launch, the error-if op family with fatal-if on panic, precept and rivet citation, the trace, and the declared costs and spend. A vanilla test under the standing runner stays a full citizen of every door. |
 | **BKSCL** | `specs/bkk/BKSCL-Collar.adoc` | Collar — the declaration regime: one instance per launchable, distributed through the trees it declares, per-language families rendering one uniform proclamation. The identity law, the source-identification triplet, the tamed and feral crate lists, and the door law that reports and refuses. Mints `bkscl_`. |
