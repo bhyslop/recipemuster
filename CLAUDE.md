@@ -18,8 +18,8 @@ tt/rbw-o.ONBOARDING.sh
 ## Domain Vocabulary
 
 Recipe Bottle names its concepts and operations with words of its own, in its commands and its documentation alike.
-When you meet an unfamiliar term, read `README.md`: its glossary, the last section of the page, defines every term in alphabetical order, each under an anchor named for the term.
-Link to one directly, as in `README.md#rb.ordain`, `README.md#rb.depot` or `README.md#rb.charge`.
+When you meet an unfamiliar term, read the project's glossary, `Tools/rbk/GLOSSARY.md`: it defines every term in alphabetical order, each under an anchor named for the term.
+Link to one directly, as in `Tools/rbk/GLOSSARY.md#rb.ordain`, `Tools/rbk/GLOSSARY.md#rb.depot` or `Tools/rbk/GLOSSARY.md#rb.charge`.
 
 The terms fall into a few families:
 
