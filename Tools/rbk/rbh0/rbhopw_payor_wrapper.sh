@@ -122,7 +122,7 @@ rbhopw_payor_handbook() {
   buh_e
   buh_line "This guides you through creating the ${RBYC_MANORS} GCP project,"
   buh_line "choosing a billing account, and configuring the OAuth consent screen."
-  buh_line "The ${RBYC_MANOR} identity is recorded in ${RBYC_RBRP}."
+  buh_line "The ${RBYC_MANOR} identity is recorded in the ${RBYC_RBRP}."
   buh_e
 
   buh_step1 "Install OAuth credentials"
@@ -134,7 +134,7 @@ rbhopw_payor_handbook() {
   buh_line "own ${RBCG_PAYOR_BASE} project."
   buh_e
   buh_line "Install enforces the repository and ${RBCG_DEPOT_BASE} ${RBYC_REGIMES}, so fill"
-  buh_line "${RBYC_RBRD} (${RBCC_rbrd_file}) first: RBRD_CLOUD_PREFIX (2 to 11"
+  buh_line "the ${RBYC_RBRD} (${RBCC_rbrd_file}) first: RBRD_CLOUD_PREFIX (2 to 11"
   buh_line "characters, lowercase, starting with a letter and ending in a hyphen,"
   buh_line "as acme-) and RBRD_DEPOT_MONIKER; RBRD_GCP_REGION and"
   buh_line "RBRD_GCB_MACHINE_TYPE ship set."
@@ -247,7 +247,7 @@ rbhopw_payor_handbook() {
   buh_e
 
   buh_line "At the end of a successful ${RBYC_LEVY}, the ${RBCG_DEPOT_BASE}-immutable"
-  buh_line "settings in ${RBYC_RBRD} (cloud prefix, ${RBCG_DEPOT_BASE} moniker, region, and"
+  buh_line "settings in the ${RBYC_RBRD} (cloud prefix, ${RBCG_DEPOT_BASE} moniker, region, and"
   buh_line "Cloud Build machine type) are inscribed into the ${RBCG_DEPOT_BASE_LETTRINE} as a"
   buh_line "tripwire image. Every later cloud build pulls that image and"
   buh_line "byte-compares it against your local ${RBYC_RBRD} file before"
@@ -256,11 +256,11 @@ rbhopw_payor_handbook() {
   buh_e
   buh_line "Three failure modes you may meet, and how to recover:"
   buh_e
-  buh_warn "Drift — a cloud build dies reporting a ${RBYC_RBRD} mismatch."
+  buh_warn "Drift — a cloud build dies reporting an ${RBYC_RBRD} mismatch."
   buh_line "  Your local ${RBYC_RBRD} no longer matches what the ${RBCG_DEPOT_BASE_LETTRINE} was"
   buh_line "  ${RBCG_DEPOT_LEVY_PAST} with. Restore the file to its inscribed contents (the"
   buh_line "  failure prints a diff), or if the change is intentional, ${RBCG_DEPOT_UNMAKE_BASE}"
-  buh_line "  and re-${RBCG_DEPOT_LEVY_BASE} the ${RBCG_DEPOT_BASE_LETTRINE} — ${RBYC_RBRD} is frozen for its lifetime."
+  buh_line "  and re-${RBCG_DEPOT_LEVY_BASE} the ${RBCG_DEPOT_BASE_LETTRINE} — the ${RBYC_RBRD} is frozen for its lifetime."
   buh_line "  Commit the change first: ${RBYC_LEVY} refuses on a dirty working tree"
   buh_line "  only at its end, after the new project is made:"
   buh_tt  "    " "${RBCG_DEPOT_UNMAKE_PEDIMENT}" "" " <${RBCG_DEPOT_BASE}-project-id>"

@@ -244,7 +244,7 @@ rbhodf_director_first_build() {
   buh_line "${RBYC_VESSEL} image from the project's Dockerfile and build context."
   buh_e
   buh_line "${RBYC_ORDAIN} is the command that triggers the full pipeline —"
-  buh_line "it reads the ${RBYC_VESSEL} ${RBYC_RBRV} ${RBYC_REGIME} to determine the mode"
+  buh_line "it reads the ${RBYC_VESSEL} ${RBYC_RBRV} to determine the mode"
   buh_line "(${RBYC_CONJURE}, ${RBYC_ANNEX}, or ${RBYC_GRAFT}) and acts accordingly."
   buh_line "To see which mode a ${RBYC_VESSEL} is in, render its ${RBYC_REGIME}:"
   buh_e
@@ -262,7 +262,7 @@ rbhodf_director_first_build() {
   buh_e
   buh_line "  1. The host mints a ${RBYC_HALLMARK} — a timestamped tag"
   buh_line "     identifying this build"
-  buh_line "  2. A ${RBYC_POUCH} (build context archive) is pushed to GAR"
+  buh_line "  2. An ${RBYC_POUCH} (build context archive) is pushed to GAR"
   buh_line "  3. Cloud Build constructs the image across platforms"
   buh_line "  4. SLSA ${RBYC_PROVENANCE} is generated per platform digest"
   buh_line "  5. ${RBYC_VOUCH} verifies the ${RBYC_PROVENANCE} chain"

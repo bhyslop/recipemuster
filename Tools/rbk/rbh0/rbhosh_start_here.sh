@@ -64,9 +64,9 @@ rbhosh_start_here() {
 
   buh_section "Foundation"
   buh_e
-  buh_line "  Foundation sets up two things on your workstation: the repository"
-  buh_line "  ${RBYC_REGIME} (${RBYC_RBRR}, shared project settings) and the ${BUBG_STATION_BASE} ${RBYC_REGIME}"
-  buh_line "  (${RBYC_BURS}, per-developer local settings). Local-only — no cloud ceremony yet."
+  buh_line "  Foundation sets up two ${RBYC_REGIMES} on your workstation: the repository's"
+  buh_line "  ${RBYC_RBRR} (shared project settings) and the ${BUBG_STATION_BASE}'s ${RBYC_BURS}"
+  buh_line "  (per-developer local settings). Local-only — no cloud ceremony yet."
   buh_e
   buh_line "    Configure your Repo's Environment (~5 min)"
   buh_line "      Universal prerequisite. ${RBYC_TABTARGETS}, ${RBYC_REGIMES},"

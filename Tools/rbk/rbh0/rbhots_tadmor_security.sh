@@ -122,7 +122,7 @@ rbhots_tadmor_security() {
 
   buh_step2 "${RBYC_PENTACLE} layer — namespace ownership"
   buh_e
-  buh_line "The ${RBYC_PENTACLE} is a dedicated container that owns the network"
+  buh_line "The ${RBYC_PENTACLE} is dedicated to owning the network"
   buh_line "namespace shared with the ${RBYC_BOTTLE}. The ${RBYC_BOTTLE} attaches"
   buh_line "to this namespace at ${RBYC_CHARGE} time; it never owns network"
   buh_line "primitives itself."
@@ -141,8 +141,8 @@ rbhots_tadmor_security() {
   buh_line "namespace modification would need CAP_SYS_ADMIN; raw sockets would"
   buh_line "need CAP_NET_RAW. None are present."
   buh_e
-  buh_line "The three layers compose: ${RBYC_SENTRY} enforces policy, ${RBYC_PENTACLE}"
-  buh_line "owns the namespace, ${RBYC_BOTTLE} runs the workload without the"
+  buh_line "The three layers compose: the ${RBYC_SENTRY} enforces policy, the ${RBYC_PENTACLE}"
+  buh_line "owns the namespace, the ${RBYC_BOTTLE} runs the workload without the"
   buh_line "primitives required to bypass either layer above."
   buh_e
 
