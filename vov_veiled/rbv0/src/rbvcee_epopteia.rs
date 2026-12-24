@@ -5,12 +5,24 @@
 // RBVCEE — epopteia: the landing reading. A chore beside the ceremony, never a
 // ceremony act. It reads where each link the kit prints comes to rest in a real
 // browser, headless Google Chrome driven over its debugging pipe, and proves its
-// own eyes on every page by two controls: a heading's own generated link, which
-// must land, and a fragment standing nowhere, which must miss. Either control
-// reading wrong halts it with a non-zero exit; the presence of an id is never
-// taken as a landing. A load whose page shows no heading link of its own is no
-// README, and halts it with an exit of its own, naming the title it came to
-// rest under.
+// own eyes on every page by two controls: a link drawn from what the page shows,
+// which must land, and a fragment standing nowhere, which must miss. Either
+// control reading wrong halts it with a non-zero exit; the presence of an id is
+// never taken as a landing.
+//
+// It has eyes for two kinds of page, and judges the kind at every load. A README
+// shows a heading's own generated link, and its positive control is the last of
+// them. A glossary page has no heading: it is anchored bold terms, some linking
+// to others. Its mark is two facts held together: its address ends on the
+// glossary's file name, and it shows an anchored bold term that a link of its
+// own names. The terms alone would admit a README served without its headings,
+// which carries terms of the same shape; the address alone would admit a page
+// not found or a sign-in page, which is served there too. The prefix the page
+// serves its ids beneath is what such a term's id carries ahead of the fragment
+// that names it, one prefix for the whole page. Its positive control is its last
+// term, the one furthest down, so that reaching it must move the page. A load
+// that is neither kind, or not the kind its page was first judged, halts the
+// reading with an exit of its own, naming the title it came to rest under.
 //
 // The links are the kit's own: every link call beneath Tools/rbk, its page and
 // fragment evaluated by the kit's own bash over a scratch copy of the constants
@@ -249,7 +261,9 @@ pub(crate) fn rbvcee_parted(link: &str) -> Result<(String, String), String> {
 /// load event came, whether an element carries the fragment's id, that element's
 /// top in the viewport, the scroll, and the viewport's height; and what the page
 /// showed of itself, the fragment of its last heading's own link, empty where it
-/// showed none, the prefix it serves its ids beneath, and its title.
+/// showed none, the prefix that link's id carries, and its title; and, in page
+/// order, the ids of its anchored bold terms as served, and the fragments its
+/// links into itself name.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub(crate) struct rbvcee_Reading {
     pub(crate) url: String,
@@ -262,11 +276,14 @@ pub(crate) struct rbvcee_Reading {
     pub(crate) heading: String,
     pub(crate) prefix: String,
     pub(crate) title: String,
+    pub(crate) terms: Vec<String>,
+    pub(crate) links: Vec<String>,
 }
 
-/// The exit a reading gives where a page served is no README: apart from the
-/// halt a wrong control gives and from a missed link's, so a caller tells a page
-/// withheld from this reading from both.
+/// The exit a reading gives where a page served is of neither kind, or not of
+/// the kind it was first judged: apart from the halt a wrong control gives and
+/// from a missed link's, so a caller tells a page withheld from this reading
+/// from both.
 pub(crate) const RBVCEE_NOT_README_EXIT: u8 = 3;
 
 /// A refusal that ends the reading with an exit of its own.
@@ -289,6 +306,115 @@ pub(crate) fn rbvcee_readme_judged(reading: &rbvcee_Reading) -> Result<(), rbvce
             "{} came to rest titled {:?} and shows no heading link of its own: the page served is no README, so nothing on it is read",
             reading.url,
             reading.title, //
+        ),
+    })
+}
+
+/// The file name a glossary page's address ends on.
+pub(crate) const RBVCEE_GLOSSARY_FILE: &str = "GLOSSARY.md";
+
+/// The kinds of page the reading has eyes for.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub(crate) enum rbvcee_Kind {
+    Readme,
+    Glossary,
+}
+
+/// What a page judged of one kind gives the reading: its kind, the fragment its
+/// positive control reads, and the prefix it serves its ids beneath.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub(crate) struct rbvcee_Sight {
+    pub(crate) kind: rbvcee_Kind,
+    pub(crate) control: String,
+    pub(crate) prefix: String,
+}
+
+/// Whether an address, its fragment aside, opens a glossary page's file: half of
+/// a glossary page's mark, and never the whole of it. Pure.
+pub(crate) fn rbvcee_glossary_addressed(url: &str) -> bool {
+    let page = url.split('#').next().unwrap_or_default();
+    page.rsplit('/').next() == Some(RBVCEE_GLOSSARY_FILE)
+}
+
+/// The sight of a glossary page, or none where the reading does not bear its
+/// mark: the address, and a term the page's own links name. Every term so named
+/// must carry one same prefix, and the control is the last term beneath it.
+fn zrbvcee_glossary_sight(reading: &rbvcee_Reading) -> Option<rbvcee_Sight> {
+    if !rbvcee_glossary_addressed(&reading.url) {
+        return None;
+    }
+    let mut prefixes = reading
+        .links
+        .iter()
+        .filter(|link| !link.is_empty())
+        .flat_map(|link| {
+            reading
+                .terms
+                .iter()
+                .filter_map(move |term| term.strip_suffix(link.as_str()))
+        });
+    let prefix = prefixes.next()?;
+    if prefixes.any(|other| other != prefix) {
+        return None;
+    }
+    let control = reading
+        .terms
+        .iter()
+        .rev()
+        .filter_map(|term| term.strip_prefix(prefix))
+        .find(|fragment| !fragment.is_empty())?;
+    Some(rbvcee_Sight {
+        kind: rbvcee_Kind::Glossary,
+        control: control.to_string(),
+        prefix: prefix.to_string(),
+    })
+}
+
+/// The kind of page a load shows, with what its controls and links are read by:
+/// a README by its heading link, a glossary page by its mark, and any other page
+/// refused, naming the title it came to rest under. Pure.
+pub(crate) fn rbvcee_kind_judged(reading: &rbvcee_Reading) -> Result<rbvcee_Sight, rbvcee_Refusal> {
+    let refusal = match rbvcee_readme_judged(reading) {
+        Ok(()) => {
+            return Ok(rbvcee_Sight {
+                kind: rbvcee_Kind::Readme,
+                control: reading.heading.clone(),
+                prefix: reading.prefix.clone(),
+            });
+        }
+        Err(refusal) => refusal,
+    };
+    if !rbvcee_glossary_addressed(&reading.url) {
+        return Err(refusal);
+    }
+    zrbvcee_glossary_sight(reading).ok_or_else(|| rbvcee_Refusal {
+        exit: RBVCEE_NOT_README_EXIT,
+        said: format!(
+            "{} came to rest titled {:?} and shows neither a heading link of its own nor anchored terms its own links name beneath one prefix: the page served is neither a README nor a glossary page, so nothing on it is read",
+            reading.url,
+            reading.title, //
+        ),
+    })
+}
+
+/// A later load of a page must show the kind its first load was judged; one that
+/// shows the other kind, or neither, is refused. Pure.
+pub(crate) fn rbvcee_kind_held(
+    first: rbvcee_Kind,
+    reading: &rbvcee_Reading,
+) -> Result<(), rbvcee_Refusal> {
+    let now = rbvcee_kind_judged(reading)?.kind;
+    if now == first {
+        return Ok(());
+    }
+    Err(rbvcee_Refusal {
+        exit: RBVCEE_NOT_README_EXIT,
+        said: format!(
+            "{} came to rest titled {:?} and reads as {:?}, where its page's first load read as {:?}: the page served changed between loads, so nothing on it is read",
+            reading.url,
+            reading.title,
+            now,
+            first, //
         ),
     })
 }
@@ -811,6 +937,24 @@ const ZRBVCEE_HEADING_JS: &str = r##"(() => {
   return JSON.stringify(found);
 })"##;
 
+/// What a glossary page is judged by: the ids of the empty anchors standing
+/// directly ahead of bold text, whitespace aside, and the fragments of the links
+/// the page makes into itself, each in page order.
+const ZRBVCEE_TERMS_JS: &str = r##"(() => {
+  const here = location.href.split("#")[0];
+  const terms = [];
+  for (const anchor of document.getElementsByTagName("a")) {
+    let next = anchor.nextSibling;
+    while (next && next.nodeType === Node.TEXT_NODE && !next.data.trim()) next = next.nextSibling;
+    if (anchor.id && !anchor.textContent.trim() && next && next.nodeName === "STRONG") terms.push(anchor.id);
+  }
+  const links = [];
+  for (const link of document.links) {
+    if (link.hash && link.href.split("#")[0] === here) links.push(link.hash.slice(1));
+  }
+  return JSON.stringify({ terms: terms, links: links });
+})"##;
+
 /// A headless browser on its debugging pipe.
 struct zrbvcee_Browser {
     child: Child,
@@ -1140,6 +1284,16 @@ impl zrbvcee_Browser {
                 .unwrap_or_default()
                 .to_string()
         };
+        let said = self.zrbvcee_evaluate(session, &format!("{}()", ZRBVCEE_TERMS_JS), false)?;
+        let marked = rbvcee_json(said.rbvcee_text().unwrap_or("{}"))?;
+        let list = |key: &str| match marked.rbvcee_get(key) {
+            Some(rbvcee_Json::List(items)) => items
+                .iter()
+                .filter_map(|item| item.rbvcee_text())
+                .map(|text| text.to_string())
+                .collect(),
+            _ => Vec::new(),
+        };
         Ok(rbvcee_Reading {
             url: url.to_string(),
             fragment: fragment.to_string(),
@@ -1157,6 +1311,8 @@ impl zrbvcee_Browser {
             heading: field("fragment"),
             prefix: field("served"),
             title: field("title"),
+            terms: list("terms"),
+            links: list("links"),
         })
     }
 
@@ -1362,58 +1518,65 @@ fn zrbvcee_note(report: &mut String, kind: &str, reading: &rbvcee_Reading) {
 }
 
 /// One page set's reading: the controls of each page first, then every link.
-/// Every load is judged a README before anything on it is. Returns how many
-/// links missed; a page that is no README, or a control reading wrong, is the
-/// refusal.
+/// Every load is judged a README or a glossary page before anything on it is
+/// read, and each later load of a page must show the kind its first did. Returns
+/// how many links missed; a page of neither kind, a page whose kind changed, or a
+/// control reading wrong is the refusal.
 fn zrbvcee_read_set(
     browser: &mut zrbvcee_Browser,
     links: &[String],
     report: &mut String,
 ) -> Result<usize, zrbvcee_Halt> {
-    let mut pages: Vec<(String, String)> = Vec::new();
+    let mut pages: Vec<String> = Vec::new();
     for link in links {
         let (page, _) = rbvcee_parted(link)?;
-        if !pages.iter().any(|(p, _)| *p == page) {
-            pages.push((page, String::new()));
+        if !pages.contains(&page) {
+            pages.push(page);
         }
     }
-    for (page, served) in pages.iter_mut() {
+    let mut proven: Vec<(String, rbvcee_Sight)> = Vec::new();
+    for page in pages {
         rbvcel_log::rbvcel_step(&format!(
             "Controls on {}",
             page, //
         ));
-        let shown = browser.zrbvcee_read(page, "", "")?;
-        rbvcee_readme_judged(&shown).map_err(zrbvcee_Halt::Refused)?;
-        *served = shown.prefix.clone();
+        let shown = browser.zrbvcee_read(&page, "", "")?;
+        let sight = rbvcee_kind_judged(&shown).map_err(zrbvcee_Halt::Refused)?;
         let positive_url = format!(
             "{}#{}",
             page,
-            shown.heading, //
+            sight.control, //
         );
-        let positive = browser.zrbvcee_read(&positive_url, &shown.heading, served)?;
-        rbvcee_readme_judged(&positive).map_err(zrbvcee_Halt::Refused)?;
+        let positive = browser.zrbvcee_read(&positive_url, &sight.control, &sight.prefix)?;
+        rbvcee_kind_held(sight.kind, &positive).map_err(zrbvcee_Halt::Refused)?;
         let negative_url = format!(
             "{}#{}",
             page,
             RBVCEE_NOWHERE, //
         );
-        let negative = browser.zrbvcee_read(&negative_url, RBVCEE_NOWHERE, served)?;
-        rbvcee_readme_judged(&negative).map_err(zrbvcee_Halt::Refused)?;
+        let negative = browser.zrbvcee_read(&negative_url, RBVCEE_NOWHERE, &sight.prefix)?;
+        rbvcee_kind_held(sight.kind, &negative).map_err(zrbvcee_Halt::Refused)?;
         for control in [&positive, &negative] {
             zrbvcee_note(report, "control", control);
         }
         rbvcee_controls(&positive, &negative)?;
+        proven.push((page, sight));
     }
     let mut missed = 0usize;
     for link in links {
         let (page, fragment) = rbvcee_parted(link)?;
-        let served = pages
+        let sight = proven
             .iter()
             .find(|(p, _)| *p == page)
-            .map(|(_, s)| s.clone())
-            .unwrap_or_default();
-        let reading = browser.zrbvcee_read(link, &fragment, &served)?;
-        rbvcee_readme_judged(&reading).map_err(zrbvcee_Halt::Refused)?;
+            .map(|(_, s)| s)
+            .ok_or_else(|| {
+                format!(
+                    "no controls were read on {}",
+                    page, //
+                )
+            })?;
+        let reading = browser.zrbvcee_read(link, &fragment, &sight.prefix)?;
+        rbvcee_kind_held(sight.kind, &reading).map_err(zrbvcee_Halt::Refused)?;
         if !rbvcee_landed(&reading) {
             missed += 1;
         }
