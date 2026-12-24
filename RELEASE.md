@@ -331,7 +331,7 @@ No fresh clone is made for the promotion, and you type no push line in the revea
    It needs Google Chrome on the station: on Linux `google-chrome` on the search path, on macOS in the system's applications folder.
    It pauses ten seconds before every page load after its first, and reads the tag and then public main, each with three control loads and one load per link, so a reading of a kit printing some fifty links runs about half an hour.
    Either control reading wrong halts it with exit 1; a page served that shows no heading link of its own is no README, and halts it with exit 3, naming the title the page came to rest under; and a link that missed ends it with exit 2 and is a finding.
-   Links into main go live only at promotion, and those into the tag only once it is pushed; before the push the `pyx` sweep proved that each link's fragment equals an id the README holds.
+   Links into main go live only at promotion, and those into the tag only once it is pushed; before the push the `pyx` sweep proved that each link's fragment equals an id the page it opens holds.
    A reading that finds each id present has not proven a link lands, so no step here takes one as proof.
 2. Spot-check the repository front page and the github.io render.
 3. Delete the public `POSTULANT_LOCAL` branch: the branch ruleset refuses the delete, so relax it at `https://github.com/scaleinv/recipebottle/settings/rules/1880505`, delete the branch, and restore the ruleset at once.

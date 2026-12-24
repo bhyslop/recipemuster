@@ -42,8 +42,8 @@ rbhosh_start_here() {
   buc_doc_brief "Menu — route learner into the handbook track that fits their state"
   buc_doc_shown || return 0
 
-  buym_link_yawp "${RBYC_DOCS_BASE}/${RBCG_RBSCP_CCYOLO_PROSOPON_PAGE}" "${RBCG_RBSCP_CCYOLO_PROSOPON_FRAGMENT}" "${RBCG_RBSCP_CCYOLO_PROSOPON}"; local -r z_ccyolo="${z_buym_yelp}"
-  buym_link_yawp "${RBYC_DOCS_BASE}/${RBCG_RBSCP_TADMOR_PROSOPON_PAGE}" "${RBCG_RBSCP_TADMOR_PROSOPON_FRAGMENT}" "${RBCG_RBSCP_TADMOR_PROSOPON}"; local -r z_tadmor="${z_buym_yelp}"
+  buym_link_yawp "${RBYC_DOCS_BASE}/${RBCG_RBSCP_CCYOLO_MASCARON_PAGE}" "${RBCG_RBSCP_CCYOLO_MASCARON_FRAGMENT}" "${RBCG_RBSCP_CCYOLO_MASCARON}"; local -r z_ccyolo="${z_buym_yelp}"
+  buym_link_yawp "${RBYC_DOCS_BASE}/${RBCG_RBSCP_TADMOR_MASCARON_PAGE}" "${RBCG_RBSCP_TADMOR_MASCARON_FRAGMENT}" "${RBCG_RBSCP_TADMOR_MASCARON}"; local -r z_tadmor="${z_buym_yelp}"
 
   buh_section "Recipe ${RBCG_BOTTLE_BASE_LETTRINE} — Onboarding Start"
   buh_e
@@ -146,7 +146,7 @@ rbhosh_start_here() {
   buh_tt   "        " "${RBCG_RBHODA_DIRECTOR_AIRGAP_PEDIMENT}"
   buh_e
   buh_line "    ${RBYC_ANNEX} — Safe PlantUML Container (~10 min)"
-  buym_link_yawp "${RBYC_DOCS_BASE}/${RBCG_RBSCP_PLUML_PROSOPON_PAGE}" "${RBCG_RBSCP_PLUML_PROSOPON_FRAGMENT}" "${RBCG_RBSCP_PLUML_PROSOPON}"; local -r z_pluml="${z_buym_yelp}"
+  buym_link_yawp "${RBYC_DOCS_BASE}/${RBCG_RBSCP_PLUML_MASCARON_PAGE}" "${RBCG_RBSCP_PLUML_MASCARON_FRAGMENT}" "${RBCG_RBSCP_PLUML_MASCARON}"; local -r z_pluml="${z_buym_yelp}"
   buh_line "      Mirror an upstream image by digest — no Dockerfile, no build."
   buh_line "      PlantUML renders diagrams but its Docker Hub image could"
   buh_line "      phone home. ${RBYC_ANNEX} pins it; the ${RBYC_SENTRY} blocks all egress."

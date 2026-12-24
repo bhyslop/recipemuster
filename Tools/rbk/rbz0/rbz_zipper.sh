@@ -218,7 +218,7 @@ zrbz_kindle() {
   # (catalog-list), wrest (pull), Jettison (delete).
   buz_group "rbw-i" "Image — Container image operations"
   z_mod="rbf0/rbfl0_cli.sh"
-  buz_enroll "${RBCG_RBFLN_LIST_PEDIMENT}"              "${z_mod}" "rbfln_list"            "buz_param1" "Lists what the Artifact Registry holds by raw path, as the ${RBCG_DIRECTOR_BASE_LETTRINE}: with no path, the top namespaces; with a prefix, its children; with a whole package, its tags and versions. It assumes no kind of content, so leftovers and legacy paths read as readily as current ones, and it refuses an image reference, which ${RBCG_RBSGO_IMAGE_RETRIEVE_PROSOPON} and ${RBCG_RBSGO_IMAGE_DELETE_PROSOPON} take instead."
+  buz_enroll "${RBCG_RBFLN_LIST_PEDIMENT}"              "${z_mod}" "rbfln_list"            "buz_param1" "Lists what the Artifact Registry holds by raw path, as the ${RBCG_DIRECTOR_BASE_LETTRINE}: with no path, the top namespaces; with a prefix, its children; with a whole package, its tags and versions. It assumes no kind of content, so leftovers and legacy paths read as readily as current ones, and it refuses an image reference, which ${RBCG_RBSGO_IMAGE_RETRIEVE_MASCARON} and ${RBCG_RBSGO_IMAGE_DELETE_MASCARON} take instead."
   buz_enroll "${RBCG_IMAGE_RETRIEVE_LOCATOR_PEDIMENT}"  "${z_mod}" "rbflw_wrest"           "buz_param1" "Wrest any image from registry by raw ref (path-polymorphic)"
   buz_enroll "${RBCG_IMAGE_DELETE_LOCATOR_PEDIMENT}"    "${z_mod}" "rbfld_jettison"        "buz_param1" "Jettison any image tag/version from registry by raw ref (path-polymorphic)"
   buz_enroll "${RBCG_IMAGE_REKON_PEDIMENT}"             "${z_mod}" "rbfln_rekon_hallmark"  "buz_param1" "List ${RBCG_ARK_BASE} basenames present under a ${RBCG_HALLMARK_POSSESSIVE} GAR subtree"

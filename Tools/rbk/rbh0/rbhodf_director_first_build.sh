@@ -99,7 +99,7 @@ rbhodf_director_first_build() {
     fi
   fi
 
-  buym_link_yawp "${RBYC_DOCS_BASE}/${RBCG_RBSGA_VESSEL_PROSOPON_PAGE}" "${RBCG_RBSGA_VESSEL_PROSOPON_FRAGMENT}" "${z_vessel}"; local -r z_lk_vessel_name="${z_buym_yelp}"
+  buym_link_yawp "${RBYC_DOCS_BASE}/${RBCG_RBSGA_VESSEL_MASCARON_PAGE}" "${RBCG_RBSGA_VESSEL_MASCARON_FRAGMENT}" "${z_vessel}"; local -r z_lk_vessel_name="${z_buym_yelp}"
 
   buh_section "${RBHO0_TRACK_FIRST_BUILD}"
   buh_e
