@@ -6,6 +6,7 @@ The law behind it is the Marshal Operations branch of the spec: where the two di
 The words in capitals are defined in the glossary at the end.
 
 Run every command from the maintainer repository, or in practice from the [exedra](#rb.exedra) where one stands, with its tree committed and pushed: each [hierophant](#rb.hierophant) command refuses an uncommitted tree, [essai](#rb.essai) also refuses an unpushed one, and each builds itself before it runs.
+Each day, before that day's first of those commands, build the parcel engine in the repository you run them from, with `tt/bkw-h.Heel.sh bpen_app`: every cut builds the candidate with it and refuses where it is absent, and the kennel's daily sweep removes it.
 Run the long commands inside a terminal multiplexer session, and keep a second pane open beside it for the lines you type.
 
 Some acts need your own hands: every console act, every answer to a prompt, those to the five pushes among them, the private reading of the candidate at its pull request in the [narthex](#rb.narthex), and ruling each finding.
@@ -76,8 +77,7 @@ One gap is accepted: the stand-in carries no copy of the real repository's branc
 ### Practice standing ground
 
 Once per station.
-Practice needs only part of the standing ground above: its commands read the practice base remote and never the real one, so step 1 waits for the cohobations.
-List step 4's billing links before each round; practice runs no `gauntlet`.
+Practice needs only part of the standing ground above: its commands read the practice base remote and never the real one, so step 1 waits for the cohobations, and so does step 4, since practice runs no `gauntlet` and links no project.
 Then give practice a repository to run from, in one of two ways.
 
 In the maintainer repository, after steps 2, 3 and 5, add the practice base remote and neuter its push side exactly as the real one's; [essai](#rb.essai) in the [palaestra](#rb.palaestra) refuses to cut unless the push side reads this sentinel.
@@ -154,7 +154,7 @@ Run the three commands under their practice doors, reading each stop as the real
 1. Run `tt/rbvw-e.Essai.palaestra.sh «prepared text» «public name»`, naming a prepared text by its absolute path and a public name, as the cohobations below describe them.
    It cuts the [regulus](#rb.regulus) into `../palaestra_regulus/regulus` atop the stand-in.
    Run from an [exedra](#rb.exedra), it also warns that the one-home corpus check stands down for want of a kraal register; an [exedra](#rb.exedra) never stands beside one, and the warning costs the cohobation nothing.
-2. At the console, delete the stand-in's `POSTULANT_LOCAL` branch, as the reveal's preparation deletes the real one.
+2. At the console, delete the stand-in's `POSTULANT_LOCAL` branch at its branches page, `https://github.com/bhyslop/recipebottle-grandstand-practice/branches`, as the reveal's preparation deletes the real one.
 3. Run `tt/rbvw-d.Docimasy.palaestra.sh`.
    It gates the practice [narthex](#rb.narthex), confirms the [regulus](#rb.regulus) still matches the maintainer tree, and stops twice, for the base push and then the preview push into the practice [narthex](#rb.narthex): answer `y` to each and it makes the push, then confirms both by remote read.
    It asks for no sign-in and runs no `gauntlet`, hands off the private reading, and grants a practice [cachet](#rb.cachet).
@@ -171,7 +171,7 @@ At the practice staging, promotion and tag stops, [ostend](#rb.ostend) makes eac
 <a id="rb.practiceclosing"></a>
 ### Closing a round
 
-1. Delete the stand-in's `POSTULANT_LOCAL` branch, as the real closeout deletes the public one.
+1. Delete the stand-in's `POSTULANT_LOCAL` branch at its branches page, `https://github.com/bhyslop/recipebottle-grandstand-practice/branches`, as the real closeout deletes the public one.
 2. Delete every `palaestra_*` directory beside the maintainer repository.
 3. Record what the round surfaced.
    A finding in the procedure is an edit to this ordinatio and a re-render; a finding in the instrument is a repair and another round.
@@ -230,7 +230,7 @@ At the GitHub console, by hand:
 
    [Docimasy](#rb.docimasy) refuses a [narthex](#rb.narthex) holding an earlier cut.
 2. Delete the public repository's `POSTULANT_LOCAL` branch left by the previous [olympiad](#rb.olympiad), so the staging push creates it fresh.
-   The repository's branch ruleset refuses the delete: relax it at its editable page, `https://github.com/scaleinv/recipebottle/settings/rules/1880505`, delete the branch, and restore the ruleset at once.
+   The repository's branch ruleset refuses the delete: relax it at its editable page, `https://github.com/scaleinv/recipebottle/settings/rules/1880505`, delete the branch at the branches page, `https://github.com/scaleinv/recipebottle/branches`, and restore the ruleset at once.
    That page prints no rule's state, so read the ruleset restored by GitHub's API, which asks no sign-in, and see that its `enforcement` reads `active`:
 
    ```
@@ -334,7 +334,7 @@ No fresh clone is made for the promotion, and you type no push line in the revea
    Links into main go live only at promotion, and those into the tag only once it is pushed; before the push the `pyx` sweep proved that each link's fragment equals an id the README holds.
    A reading that finds each id present has not proven a link lands, so no step here takes one as proof.
 2. Spot-check the repository front page and the github.io render.
-3. Delete the public `POSTULANT_LOCAL` branch: the branch ruleset refuses the delete, so relax it at `https://github.com/scaleinv/recipebottle/settings/rules/1880505`, delete the branch, and restore the ruleset at once.
+3. Delete the public `POSTULANT_LOCAL` branch: the branch ruleset refuses the delete, so relax it at `https://github.com/scaleinv/recipebottle/settings/rules/1880505`, delete the branch at the branches page, `https://github.com/scaleinv/recipebottle/branches`, and restore the ruleset at once.
    Read it restored by GitHub's API, as the preparation does, and see that its `enforcement` reads `active`, reading again after a pause where a read just after the save shows the old state:
 
    ```
