@@ -27,7 +27,7 @@ use super::bkcm_mush::{
     BKCM_RUNNER_CARGO,
     BKCM_RUNNER_NEXTEST, //
 };
-use super::bkcr_resolve::bkcr_Collar;
+use super::bkcre_resolve::bkcre_Collar;
 use brp::brprc_catena::brprc_admit;
 use std::path::{
     Path,
@@ -104,12 +104,12 @@ BKRR_TONGUE=\"bknre_harness\"
 ";
 
 /// Compose a collar without touching a disk.
-fn zbktm_collar(text: &str) -> bkcr_Collar {
-    bkcr_Collar {
+fn zbktm_collar(text: &str) -> bkcre_Collar {
+    bkcre_Collar {
         name: "suite-lure".to_string(),
         instance: PathBuf::from("suite-lure"),
         regime: brprc_admit(text, "composed").expect("the collar stands inside the subset"),
-        measure: crate::bkcr_resolve::bkcr_Measure::Elected(vec!["Tools/lure/src".to_string()]),
+        measure: crate::bkcrm_measure::bkcrm_Measure::Elected(vec!["Tools/lure/src".to_string()]),
     }
 }
 

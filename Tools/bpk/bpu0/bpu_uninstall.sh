@@ -56,12 +56,12 @@ readonly ZBPU_ENGINE_VERB="vacate"
 # Local console-style functions
 
 zbpu_die() {
-  echo "bpu_uninstall: error: ${1}" >&2 || exit 1
+  echo "bpu_uninstall: error: ${1:-}" >&2 || exit 1
   exit 1
 }
 
 zbpu_step() {
-  echo "${1}" >&2 || zbpu_die "Could not write to stderr"
+  echo "${1:-}" >&2 || zbpu_die "Could not write to stderr"
 }
 
 ######################################################################
@@ -86,7 +86,7 @@ zbpu_platform_capture() {
 # Main
 
 zbpu_main() {
-  local z_burc_path="${1:-}"
+  local -r z_burc_path="${1:-}"
 
   if test -z "${z_burc_path}"; then
     printf '%s\n' \
@@ -109,7 +109,7 @@ zbpu_main() {
     zbpu_die "Unsupported platform: ${OSTYPE}-${HOSTTYPE}"
   fi
 
-  local z_script_dir="${BASH_SOURCE[0]%/*}"
+  local -r z_script_dir="${BASH_SOURCE[0]%/*}"
 
   local -r z_binary="${z_script_dir}/${ZBPU_ENGINE_STEM}${z_platform}"
 

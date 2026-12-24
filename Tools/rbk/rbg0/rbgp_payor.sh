@@ -1135,9 +1135,9 @@ rbgp_install() {
   buc_info ""
   buc_info "If this was the first install, ${RBCG_MANOR_INSTAURATE_BASE} the ${RBCG_MANOR_BASE} — idempotently enables ${RBCG_PAYOR_BASE}-project APIs, links billing, and founds the ${RBCG_MANOR_BASE} substrate"
   buc_info "(set RBRD_DEPOT_MONIKER and RBRD_GCP_REGION in rbrd.env first — the ${RBCG_DEPOT_BASE} regime is enforced and the ${RBCG_TERRIER_BASE} bucket's region rides RBRD_GCP_REGION):"
-  buc_tabtarget "${RBZ_INSTAURATE_MANOR}"
+  buc_tabtarget "${RBCG_MANOR_INSTAURATE_PEDIMENT}"
   buc_info "Then ${RBCG_DEPOT_LEVY_BASE} the ${RBCG_DEPOT_BASE}:"
-  buc_tabtarget "${RBZ_LEVY_DEPOT}"
+  buc_tabtarget "${RBCG_DEPOT_LEVY_PEDIMENT}"
 }
 
 # Establish one mantle service account at levy: create + propagation poll.
@@ -1269,7 +1269,7 @@ rbgp_manor_affiance() {
   # hangs a provider beneath the standing one. Absent (404) or soft-deleted
   # (200, state DELETED) is fatal, directing the operator to the finisher.
   buc_step 'Require manor workforce pool present'
-  buym_tt_yawp "${RBZ_INSTAURATE_MANOR}"; local -r z_finisher_tt="${z_buym_yelp}"
+  buym_tt_yawp "${RBCG_MANOR_INSTAURATE_PEDIMENT}"; local -r z_finisher_tt="${z_buym_yelp}"
   local -r z_pool_get_url="${z_pools_base}/${z_pool_id}"
   rbuh_json "GET" "${z_pool_get_url}" "${zSECRET_token}" "affiance_pool_get"
   local z_pool_code
@@ -1446,8 +1446,8 @@ rbgp_manor_affiance() {
 
   buc_step 'Manor affianced'
   buc_info "${RBCG_MANOR_BASE_LETTRINE} ${RBCG_MANOR_AFFIANCE_PAST}: provider=${z_provider_id} under pool=${z_pool_id} org=${z_org}"
-  buym_tt_yawp "${RBZ_NOVATE_SEDERUNT}"; local -r z_novate_tt="${z_buym_yelp}"
-  buym_tt_yawp "${RBZ_CHECK_AVOWAL}"; local -r z_acf_tt="${z_buym_yelp}"
+  buym_tt_yawp "${RBCG_SEDERUNT_NOVATE_PEDIMENT}"; local -r z_novate_tt="${z_buym_yelp}"
+  buym_tt_yawp "${RBCG_ACCESS_FEDERATED_PROBE_PEDIMENT}"; local -r z_acf_tt="${z_buym_yelp}"
   buc_info "The trust is proven by the first sign-in through it: once RBRR_ACTIVE_FOEDUS names this ${RBCG_FOEDUS_BASE},"
   buc_info "${z_novate_tt} opens a ${RBCG_SEDERUNT_BASE} through it, and ${z_acf_tt} then reports that ${RBCG_SEDERUNT_BASE} live"
 }
@@ -2464,9 +2464,9 @@ rbgp_depot_levy() {
   if test -n "${z_billing_quota}"; then
     buc_warn "Billing account billingAccounts/${RBRP_BILLING_ACCOUNT_ID} refused a new project link: ${z_billing_quota}"
     buc_warn "The ${RBCG_DEPOT_BASE} project ${RBDC_DEPOT_PROJECT_ID} was created but stands unlinked — ${RBCG_DEPOT_UNMAKE_BASE} it before retrying:"
-    buc_tabtarget "${RBZ_UNMAKE_DEPOT}" "${RBDC_DEPOT_PROJECT_ID}"
+    buc_tabtarget "${RBCG_DEPOT_UNMAKE_PEDIMENT}" "${RBDC_DEPOT_PROJECT_ID}"
     buc_warn "Free a link slot by ${RBCG_DEPOT_UNMAKE_PROGRESSIVE} a stranded ${RBCG_DEPOT_BASE} (${RBCG_DEPOT_UNMAKE_BASE} unlinks billing; list candidates):"
-    buc_tabtarget "${RBZ_LIST_DEPOT}"
+    buc_tabtarget "${RBCG_DEPOT_LIST_PEDIMENT}"
     buc_warn "Or request a billing-account quota increase: https://support.google.com/code/contact/billing_quota_increase"
     buc_die_now "Link billing account: billing-account project-link quota exhausted"
   fi
@@ -2740,14 +2740,14 @@ rbgp_depot_levy() {
 
   buc_success 'Depot creation successful'
   buc_info "Next: ${RBCG_GOVERNOR_GIRD_BASE} the first ${RBCG_GOVERNOR_BASE_LETTRINE} for this ${RBCG_DEPOT_BASE}, naming the ${RBCG_CITIZEN_POSSESSIVE} subject at your identity provider:"
-  buc_tabtarget "${RBZ_GIRD_POLITY}" "<subject>"
+  buc_tabtarget "${RBCG_GOVERNOR_GIRD_PEDIMENT}" "<subject>"
 }
 
 rbgp_depot_unmake() {
   zrbgp_sentinel
 
   # Folio arrives via BUZ_FOLIO under the param1 channel (rbz_zipper.sh
-  # enrolls RBZ_UNMAKE_DEPOT with channel=param1 per BBAA9). buz_exec_lookup
+  # enrolls RBCG_DEPOT_UNMAKE_PEDIMENT with channel buz_param1 per BBAA9). buz_exec_lookup
   # extracts $1 into BUZ_FOLIO before exec'ing this function and removes it
   # from $@, so reading $1 here would always be empty.
   local -r z_project_id="${BUZ_FOLIO:-}"
@@ -2765,7 +2765,7 @@ rbgp_depot_unmake() {
   if test -z "${z_project_id}"; then
     buc_warn "rbgp_depot_unmake requires a ${RBCG_DEPOT_BASE} project ID argument"
     buc_info "Run the ${RBCG_DEPOT_BASE} list to view candidate ${RBCG_DEPOT_PLURAL}:"
-    buc_tabtarget "${RBZ_LIST_DEPOT}"
+    buc_tabtarget "${RBCG_DEPOT_LIST_PEDIMENT}"
     buc_die_now "${RBCG_DEPOT_BASE_LETTRINE} project ID required as first argument"
   fi
 
@@ -2810,7 +2810,7 @@ rbgp_depot_unmake() {
     *)
       buc_warn "Project displayName does not match ${RBCG_DEPOT_BASE} anchor: ${z_display_name}"
       buc_info "Run the ${RBCG_DEPOT_BASE} list to view candidate ${RBCG_DEPOT_PLURAL}:"
-      buc_tabtarget "${RBZ_LIST_DEPOT}"
+      buc_tabtarget "${RBCG_DEPOT_LIST_PEDIMENT}"
       buc_die_now "Refusing to ${RBCG_DEPOT_UNMAKE_BASE} non-${RBCG_DEPOT_BASE} project: ${z_project_id}"
       ;;
   esac
@@ -3763,7 +3763,7 @@ rbgp_attribution_trail() {
     || buc_die_now "Failed to count attribution entries"
 
   test "${z_count}" -gt 0 || {
-    buym_tt_yawp "${RBZ_CHECK_MANTLE}" "" " ${RBCG_RETRIEVER_BASE}"; local -r z_am_tt="${z_buym_yelp}"
+    buym_tt_yawp "${RBCG_ACCESS_MANTLE_PROBE_PEDIMENT}" "" " ${RBCG_RETRIEVER_BASE}"; local -r z_am_tt="${z_buym_yelp}"
     buc_warn "No Data-Access audit entries on ${z_depot} yet. Has a ${RBCG_MANTLE_BASE} made an Artifact Registry call? Run ${z_am_tt} (${RBCG_AVOW_BASE} + ${RBCG_DON_BASE} + AR call) first, allow a few seconds for log ingestion, then re-run."
     return 0
   }

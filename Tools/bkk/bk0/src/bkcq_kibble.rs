@@ -40,7 +40,7 @@
 //! is, and nothing in it may learn what a kibble is either. What a family's
 //! fields MEAN belongs to the family that declared them, which for this family
 //! is this module — the same seat the rust family's roster takes in
-//! `bkcr_resolve`.
+//! `bkcre_resolve`.
 
 use std::path::{
     Path,
@@ -52,9 +52,9 @@ use crate::bkco_output::{
     bkco_call,
     BKCO_VERB_HEEL, //
 };
-use crate::bkcr_resolve::{
-    bkcr_drift,
-    bkcr_weaned_family, //
+use crate::bkcrd_dispatch::{
+    bkcrd_drift,
+    bkcrd_weaned_family, //
 };
 use brp::brprc_catena::{
     brprc_Regime,
@@ -63,7 +63,7 @@ use brp::brprc_catena::{
 
 /// The kibble family's file. Its parent directory is the instance and that
 /// directory's name is the kibble's name, on the rust family's precedent
-/// (`bkcr_resolve`).
+/// (`bkcre_resolve`).
 pub const BKCQ_FAMILY: &str = "bkrk.env";
 
 /// The fields every kibble declares, whatever its kind.
@@ -197,11 +197,11 @@ impl bkcq_Feedroom {
 /// kennel's own variable and stays environment; the temp directory and the
 /// tackroom are the dispatch's, and come from its file.
 pub fn bkcq_feedroom(
-    dispatch: &crate::bkcr_resolve::bkcr_Dispatch,
+    dispatch: &crate::bkcrd_dispatch::bkcrd_Dispatch,
 ) -> Result<bkcq_Feedroom, String> {
     let posed = zbkcq_stated(BKCQ_FEEDROOM_VAR);
-    let temp = dispatch.bkcr_said(crate::bkcc_record::BKCC_TEMP_DIR_VAR);
-    let tackroom = dispatch.bkcr_said(bkcl_leash::BKCL_TACKROOM_VAR);
+    let temp = dispatch.bkcrd_said(crate::bkcc_record::BKCC_TEMP_DIR_VAR);
+    let tackroom = dispatch.bkcrd_said(bkcl_leash::BKCL_TACKROOM_VAR);
 
     let feedroom = bkcq_feedroom_at(
         posed.as_deref().map(Path::new),
@@ -482,7 +482,7 @@ pub struct bkcq_Resolved {
 /// inside the repository, and sorted — the collar resolver's reading,
 /// parameterized, and not a second one.
 pub fn bkcq_walk(repository: &Path, weaned: &Path) -> Result<Vec<PathBuf>, String> {
-    bkcr_weaned_family(repository, weaned, BKCQ_FAMILY)
+    bkcrd_weaned_family(repository, weaned, BKCQ_FAMILY)
 }
 
 /// Resolve a kibble by name, and gather every finding against it.
@@ -507,7 +507,7 @@ pub fn bkcq_resolve(repository: &Path, weaned: &Path, name: &str) -> Result<bkcq
         ));
     };
 
-    bkcr_drift(repository, &repository.join(&instance), BKCQ_FAMILY)?;
+    bkcrd_drift(repository, &repository.join(&instance), BKCQ_FAMILY)?;
 
     let regime = brprc_read(&repository.join(&instance).join(BKCQ_FAMILY))?;
 

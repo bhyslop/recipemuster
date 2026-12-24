@@ -46,7 +46,7 @@ rbhocq_crucible_quench() {
   buh_line "${RBYC_QUENCH} stops and removes all three containers and the"
   buh_line "${RBYC_ENCLAVE} network:"
   buh_e
-  buh_tt  "   " "${RBZ_CRUCIBLE_QUENCH}" "${z_moniker}"
+  buh_tt  "   " "${RBCG_QUENCH_PEDIMENT}" "${z_moniker}"
   buh_e
   buh_line "Clean shutdown. The images stay cached locally — the next ${RBYC_CHARGE}"
   buh_line "reuses them instantly."

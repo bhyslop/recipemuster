@@ -119,14 +119,14 @@ rbhodf_director_first_build() {
     buh_line "${RBYC_PROBE_YES}${RBYC_DEPOT} configured (RBRD_DEPOT_MONIKER populated)"
   else
     buh_line "${RBYC_PROBE_NO}${RBYC_DEPOT} not configured — the ${RBYC_PAYOR} must establish the ${RBYC_DEPOT}:"
-    buh_tt "      " "${RBZ_ONBOARD_PAYOR_HB}"
+    buh_tt "      " "${RBCG_RBHOPW_PAYOR_HANDBOOK_PEDIMENT}"
   fi
   buh_e
 
   if test "${z_has_depot}" = "0"; then
     buh_error "Complete the prerequisites above before continuing."
     buh_e
-    buh_tt "Return to start: " "${RBZ_ONBOARD_START_HERE}"
+    buh_tt "Return to start: " "${RBCG_RBHOSH_START_HERE_PEDIMENT}"
     buh_e
     return 0
   fi
@@ -142,7 +142,7 @@ rbhodf_director_first_build() {
   buh_line "sign-in opens a window of up to 12 hours. No cloud command signs you in"
   buh_line "on its own: finding no live ${RBCG_SEDERUNT_BASE}, it refuses and names this door."
   buh_e
-  buh_tt "   " "${RBZ_NOVATE_SEDERUNT}"
+  buh_tt "   " "${RBCG_SEDERUNT_NOVATE_PEDIMENT}"
   buh_e
   buh_line "${RBYC_TALLY}, ${RBYC_PLUMB} and ${RBYC_SUMMON} below sign in as ${RBYC_RETRIEVER}, and the rest"
   buh_line "as ${RBYC_DIRECTOR}, so your ${RBCG_CITIZEN_BASE} needs both ${RBCG_MANTLE_PLURAL}."
@@ -171,7 +171,7 @@ rbhodf_director_first_build() {
   buh_e
   buh_line "${RBCG_LODE_CONCLAVE_BASE_LETTRINE}:"
   buh_e
-  buh_tt "   " "${RBZ_CONCLAVE_RELIQUARY}"
+  buh_tt "   " "${RBCG_LODE_CONCLAVE_PEDIMENT}"
   buh_e
   buh_line "This captures the tool images from upstream into the ${RBYC_DEPOT}'s"
   buh_line "GAR namespace (Google Artifact Registry — where the ${RBYC_DEPOT} stores"
@@ -183,7 +183,7 @@ rbhodf_director_first_build() {
   buh_line "${RBYC_VESSEL}'s ${RBYC_REGIME} under \${RBRR_VESSEL_DIR} in one pass —"
   buh_line "there is no per-${RBCG_VESSEL_BASE} argument:"
   buh_e
-  buh_tt "   " "${RBZ_YOKE_RELIQUARY}" "" " <touchmark>"
+  buh_tt "   " "${RBCG_DIRECTOR_YOKE_PEDIMENT}" "" " <touchmark>"
   buh_e
   buh_line "${RBCG_DIRECTOR_YOKE_BASE_LETTRINE} validates the touchmark once against GAR, then rewrites RBRV_RELIQUARY"
   buh_line "in every ${RBYC_VESSEL}'s rbrv.env. Commit the changes — ${RBYC_ORDAIN}"
@@ -213,14 +213,14 @@ rbhodf_director_first_build() {
   buh_line "${RBCG_LODE_ENSCONCE_BASE_LETTRINE} refuses on a dirty working tree, so commit the ${RBCG_DIRECTOR_YOKE_BASE}"
   buh_line "above first. Then ${RBCG_LODE_ENSCONCE_BASE} the ${RBYC_SENTRY}'s base:"
   buh_e
-  buh_tt "   " "${RBZ_ENSCONCE_BOLE}" "" " ${RBYC_HANDBOOK_VESSEL_REF}"
+  buh_tt "   " "${RBCG_LODE_ENSCONCE_PEDIMENT}" "" " ${RBYC_HANDBOOK_VESSEL_REF}"
   buh_e
   buh_line "${RBCG_LODE_ENSCONCE_BASE_LETTRINE} writes no ${RBYC_RBRV}. ${RBCG_DIRECTOR_FEOFF_BASE_LETTRINE} is the act that elects the"
   buh_line "captured touchmark into the ${RBYC_VESSEL}'s ANCHOR. Run it straight after the"
   buh_line "${RBCG_LODE_ENSCONCE_BASE}, before anything else from tt/, and it reads the touchmark the"
   buh_line "${RBCG_LODE_ENSCONCE_BASE} handed forward:"
   buh_e
-  buh_tt "   " "${RBZ_FEOFF_BOLE}" "" " ${RBYC_HANDBOOK_VESSEL_REF}"
+  buh_tt "   " "${RBCG_DIRECTOR_FEOFF_PEDIMENT}" "" " ${RBYC_HANDBOOK_VESSEL_REF}"
   buh_e
   buh_line "If you ran anything else in between, give it the touchmark the"
   buh_line "${RBCG_LODE_ENSCONCE_BASE} printed as a second argument instead. Success is a line"
@@ -248,11 +248,11 @@ rbhodf_director_first_build() {
   buh_line "(${RBYC_CONJURE}, ${RBYC_ANNEX}, or ${RBYC_GRAFT}) and acts accordingly."
   buh_line "To see which mode a ${RBYC_VESSEL} is in, render its ${RBYC_REGIME}:"
   buh_e
-  buh_tt "   " "${RBZ_RENDER_VESSEL}" "" " ${RBYC_HANDBOOK_VESSEL_REF}"
+  buh_tt "   " "${RBCG_RBRV_RENDER_PEDIMENT}" "" " ${RBYC_HANDBOOK_VESSEL_REF}"
   buh_e
   buh_line "Trigger the build:"
   buh_e
-  buh_tt "   " "${RBZ_ORDAIN_HALLMARK}" "" " ${RBYC_HANDBOOK_VESSEL_REF}"
+  buh_tt "   " "${RBCG_ARK_ORDAIN_PEDIMENT}" "" " ${RBYC_HANDBOOK_VESSEL_REF}"
   buh_e
   buh_line "This builds on the ${RBYC_TETHERED} pool, which can reach the public"
   buh_line "internet while it builds. Its base comes from the ${RBCG_LODE_BASE_LETTRINE} you elected"
@@ -342,7 +342,7 @@ rbhodf_director_first_build() {
   buh_e
   buh_line "${RBYC_TALLY} lists all ${RBYC_HALLMARKS} and their health state:"
   buh_e
-  buh_tt "   " "${RBZ_TALLY_HALLMARKS}"
+  buh_tt "   " "${RBCG_HALLMARK_TALLY_PEDIMENT}"
   buh_e
   buh_line "Look for your ${RBYC_HALLMARK} with health state '${RBCG_ARK_VOUCH_PAST}' — that"
   buh_line "means SLSA ${RBYC_PROVENANCE} was verified."
@@ -355,7 +355,7 @@ rbhodf_director_first_build() {
   buh_line "automatically. If a build was interrupted before ${RBYC_VOUCH}"
   buh_line "completed, run this to reattempt ${RBYC_VOUCH} on untreated ${RBYC_HALLMARKS}:"
   buh_e
-  buh_tt "   " "${RBZ_VOUCH_HALLMARKS}"
+  buh_tt "   " "${RBCG_DIRECTOR_VOUCH_PEDIMENT}"
   buh_e
   buh_line "The ${RBYC_CONJURE} verdict is full SLSA — Cloud Build produced"
   buh_line "this image, and the ${RBYC_PROVENANCE} chain proves it."
@@ -366,11 +366,11 @@ rbhodf_director_first_build() {
   buh_line "${RBYC_PLUMB} displays the ${RBYC_SBOM}, build info, and Dockerfile"
   buh_line "that produced the ${RBYC_HALLMARK}. Two modes:"
   buh_e
-  buh_tt "   " "${RBZ_PLUMB_FULL}" "" " ${RBYC_HANDBOOK_HALLMARK_REF}"
+  buh_tt "   " "${RBCG_ARK_PLUMB_FULL_PEDIMENT}" "" " ${RBYC_HANDBOOK_HALLMARK_REF}"
   buh_line "   Full ${RBYC_PROVENANCE} display — ${RBYC_SBOM} packages, build parameters,"
   buh_line "   Dockerfile content."
   buh_e
-  buh_tt "   " "${RBZ_PLUMB_COMPACT}" "" " ${RBYC_HANDBOOK_HALLMARK_REF}"
+  buh_tt "   " "${RBCG_ARK_PLUMB_COMPACT_PEDIMENT}" "" " ${RBYC_HANDBOOK_HALLMARK_REF}"
   buh_line "   Compact summary — the same sections without the package inventory,"
   buh_line "   licensing and Dockerfile."
   buh_e
@@ -381,7 +381,7 @@ rbhodf_director_first_build() {
   buh_line "${RBYC_HALLMARK} that has been ${RBYC_VOUCHED} to your local"
   buh_line "Docker image cache:"
   buh_e
-  buh_tt "   " "${RBZ_SUMMON_HALLMARK}" "" " ${RBYC_HANDBOOK_HALLMARK_REF}"
+  buh_tt "   " "${RBCG_ARK_SUMMON_PEDIMENT}" "" " ${RBYC_HANDBOOK_HALLMARK_REF}"
   buh_e
   buym_cmd_yawp "${RBGC_GAR_CATEGORY_HALLMARKS}/{${RBCG_HALLMARK_BASE}}/${RBGC_ARK_BASENAME_IMAGE}:{${RBCG_HALLMARK_BASE}}"; local -r z_sfx_img2="${z_buym_yelp}"
   buh_line "   ${z_sfx_img2}"
@@ -404,7 +404,7 @@ rbhodf_director_first_build() {
   buh_line "${RBYC_HALLMARK}'s GAR subtree. Run it before and after ${RBYC_ABJURE}"
   buh_line "to see the full lifecycle:"
   buh_e
-  buh_tt "   " "${RBZ_REKON_HALLMARK}" "" " ${RBYC_HANDBOOK_HALLMARK_REF}"
+  buh_tt "   " "${RBCG_IMAGE_REKON_PEDIMENT}" "" " ${RBYC_HANDBOOK_HALLMARK_REF}"
   buh_e
   buh_line "You should see all six durable ${RBCG_ARK_PLURAL} for your ${RBYC_HALLMARK}:"
   buym_cmd_yawp "${RBGC_ARK_BASENAME_POUCH}, ${RBGC_ARK_BASENAME_IMAGE}, ${RBGC_ARK_BASENAME_ATTEST}, ${RBGC_ARK_BASENAME_ABOUT}, ${RBGC_ARK_BASENAME_VOUCH}, ${RBGC_ARK_BASENAME_DIAGS}"; local -r z_sfx_list="${z_buym_yelp}"
@@ -416,11 +416,11 @@ rbhodf_director_first_build() {
   buh_line "and asks you to type yes; it reads the answer from your terminal, so"
   buh_line "run it in a terminal of your own:"
   buh_e
-  buh_tt "   " "${RBZ_ABJURE_HALLMARK}" "" " ${RBYC_HANDBOOK_HALLMARK_REF}"
+  buh_tt "   " "${RBCG_ARK_ABJURE_PEDIMENT}" "" " ${RBYC_HANDBOOK_HALLMARK_REF}"
   buh_e
   buh_line "After ${RBYC_ABJURE}, run ${RBYC_REKON} again:"
   buh_e
-  buh_tt "   " "${RBZ_REKON_HALLMARK}" "" " ${RBYC_HANDBOOK_HALLMARK_REF}"
+  buh_tt "   " "${RBCG_IMAGE_REKON_PEDIMENT}" "" " ${RBYC_HANDBOOK_HALLMARK_REF}"
   buh_e
   buh_line "The tags for your ${RBYC_HALLMARK} should be gone. The image is no"
   buh_line "longer in the ${RBYC_DEPOT}."
@@ -439,13 +439,13 @@ rbhodf_director_first_build() {
   buh_line "   ${RBGC_ARK_BASENAME_VOUCH}    SLSA ${RBYC_PROVENANCE} verification record"
   buh_line "   ${RBGC_ARK_BASENAME_DIAGS}    diagnostics from the build"
   buh_e
-  buym_tt_yawp "${RBZ_PLUMB_FULL}";     local -r z_tt_plumb_full="${z_buym_yelp}"
-  buym_tt_yawp "${RBZ_PLUMB_COMPACT}";  local -r z_tt_plumb_compact="${z_buym_yelp}"
+  buym_tt_yawp "${RBCG_ARK_PLUMB_FULL_PEDIMENT}";     local -r z_tt_plumb_full="${z_buym_yelp}"
+  buym_tt_yawp "${RBCG_ARK_PLUMB_COMPACT_PEDIMENT}";  local -r z_tt_plumb_compact="${z_buym_yelp}"
   buh_line "${RBYC_PLUMB} reads a ${RBYC_HALLMARK}'s ${RBGC_ARK_BASENAME_ABOUT} and ${RBGC_ARK_BASENAME_VOUCH} ${RBCG_ARK_PLURAL} — ${z_tt_plumb_full}"
   buh_line "shows everything in them, ${z_tt_plumb_compact} its trust posture alone."
   buh_e
 
-  buh_tt "Return to start: " "${RBZ_ONBOARD_START_HERE}"
+  buh_tt "Return to start: " "${RBCG_RBHOSH_START_HERE_PEDIMENT}"
   buh_e
 }
 

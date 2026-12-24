@@ -180,18 +180,18 @@ zbul_setup_needed() {
   buh_line    "    Config Regime (BURC) - checked into the repo at ${z_burc_yp}"
   buh_line    "      Project-level settings: tool paths, tabtarget layout, and the"
   buh_line    "      location of the Station Config Regime file."
-  buh_tt      "      Inspect: " "buw-rcr"
+  buh_tt      "      Inspect: " "${BUBG_CONFIG_RENDER_PEDIMENT}"
   buh_e
   buh_line    "    Station Config Regime (BURS) - developer-specific, NOT in git"
   buh_line    "      Machine-level settings that vary per developer or workstation."
   buh_line    "      The Config Regime says to look for it at: ${z_rel_yp}"
-  buh_tt      "      Inspect: " "buw-rsr"
+  buh_tt      "      Inspect: " "${BUBG_STATION_RENDER_PEDIMENT}"
   buh_e
   buh_line    "  Other toolkits in the project may define additional config regime files."
   buh_e
   buh_line    "  The fastest fix: run the fresh-station bootstrap, which writes a"
   buh_line    "  complete Station Config Regime file for you."
-  buh_tt      "  " "buw-SI"
+  buh_tt      "  " "${BUBG_STATION_INIT_PEDIMENT}"
   buh_e
   buh_line    "  Or create it yourself with this content:"
   buh_e

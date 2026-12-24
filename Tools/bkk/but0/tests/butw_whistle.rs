@@ -58,8 +58,8 @@
 
 #![deny(warnings)]
 
+use bkk::bktrh_toolchain::bktrh_missing_toolchains;
 use bkk::bktu_lure::bktu_Lure;
-use bkk::bktu_lure::bktu_missing_toolchains;
 use but::buts_seat::buts_source;
 use std::path::Path;
 
@@ -239,7 +239,9 @@ fn zbutw_stand_in_kennel(lure: &bktu_Lure, channel: &str) {
 /// the seat, where the stand-in kennel stands, and the suite's own tackroom,
 /// where the toolchains stand.
 fn zbutw_coordinator() -> String {
-    let tackroom = bkk::bktu_lure::bktu_suite_tackroom().display().to_string();
+    let tackroom = bkk::bktri_drive::bktri_suite_tackroom()
+        .display()
+        .to_string();
     assert!(
         !tackroom.is_empty(),
         "the suite's own dispatch declares no tackroom, so a composed seat has no \
@@ -316,7 +318,7 @@ fn zbutw_kit_source() -> String {
 /// so a station that cannot answer this question is told so and the hurdle fails
 /// rather than passing quietly over the thing it exists to prove.
 fn zbutw_toolchains_or_die() {
-    let missing = bktu_missing_toolchains();
+    let missing = bktrh_missing_toolchains();
     assert!(
         missing.is_empty(),
         "the {} lacks {:?}, and proving a bumped pin changes the compiler needs \
@@ -330,12 +332,12 @@ fn zbutw_toolchains_or_die() {
 fn butw_the_whistle_refuses_an_uncommitted_seat_and_names_the_remedy() {
     let lure = bktu_Lure::bktu_compose("substrate-whistle-dirty");
     zbutw_stand_in_kennel(&lure, BUTW_PIN);
-    let tabtarget = lure.bktu_substrate_seat(&zbutw_coordinator());
+    let tabtarget = lure.bktrb_substrate_seat(&zbutw_coordinator());
 
     // AFTER the seat's own commit, so the tree is dirty for this reason alone.
     lure.bktu_write("stray.rs", "// planted by the hurdle\n");
 
-    let out = lure.bktu_dispatch(&tabtarget, &[]);
+    let out = lure.bktrb_dispatch(&tabtarget, &[]);
     let mut said = String::from_utf8_lossy(&out.stdout).into_owned();
     said.push_str(&String::from_utf8_lossy(&out.stderr));
 
@@ -408,11 +410,11 @@ fn butw_the_artifact_carries_the_position_its_election_names() {
 
     let lure = bktu_Lure::bktu_compose("substrate-whistle-stale");
     zbutw_stand_in_kennel(&lure, BUTW_PIN);
-    let tabtarget = lure.bktu_substrate_seat(&zbutw_coordinator());
+    let tabtarget = lure.bktrb_substrate_seat(&zbutw_coordinator());
 
     // FIRST DRIVE: nothing stands, so it builds, and what it builds states the
     // position the election names.
-    let first = lure.bktu_dispatch(&tabtarget, &[]);
+    let first = lure.bktrb_dispatch(&tabtarget, &[]);
     let first_said = zbutw_said(&first);
     assert_eq!(
         first.status.code(),
@@ -441,7 +443,7 @@ fn butw_the_artifact_carries_the_position_its_election_names() {
     lure.bktu_write("unelected.txt", "outside every elected root\n");
     lure.bktu_commit("a commit the election does not name");
 
-    let second = lure.bktu_dispatch(&tabtarget, &[]);
+    let second = lure.bktrb_dispatch(&tabtarget, &[]);
     let second_said = zbutw_said(&second);
     assert_eq!(
         second.status.code(),
@@ -468,7 +470,7 @@ fn butw_the_artifact_carries_the_position_its_election_names() {
     lure.bktu_write("Tools/bkk/bk0/src/moved.rs", "// an elected root moved\n");
     lure.bktu_commit("touch an elected root");
 
-    let third = lure.bktu_dispatch(&tabtarget, &[]);
+    let third = lure.bktrb_dispatch(&tabtarget, &[]);
     let third_said = zbutw_said(&third);
     assert_eq!(
         third.status.code(),
@@ -500,9 +502,9 @@ fn butw_a_bumped_pin_reaches_the_compiler_that_answers() {
 
     let lure = bktu_Lure::bktu_compose("substrate-whistle-bump");
     zbutw_stand_in_kennel(&lure, BUTW_PIN);
-    let tabtarget = lure.bktu_substrate_seat(&zbutw_coordinator());
+    let tabtarget = lure.bktrb_substrate_seat(&zbutw_coordinator());
 
-    let first = lure.bktu_dispatch(&tabtarget, &[]);
+    let first = lure.bktrb_dispatch(&tabtarget, &[]);
     let first_said = zbutw_said(&first);
     assert_eq!(
         first.status.code(),
@@ -534,7 +536,7 @@ fn butw_a_bumped_pin_reaches_the_compiler_that_answers() {
     lure.bktu_write("Tools/bkk/bk0/src/bumped.rs", "// force the rebuild\n");
     lure.bktu_commit("bump the pin and move an elected root");
 
-    let second = lure.bktu_dispatch(&tabtarget, &[]);
+    let second = lure.bktrb_dispatch(&tabtarget, &[]);
     let second_said = zbutw_said(&second);
     assert_eq!(
         second.status.code(),
@@ -591,9 +593,9 @@ fn butw_quiet_a_cold_build_says_its_step_and_no_progress() {
 
     let lure = bktu_Lure::bktu_compose("substrate-whistle-quiet-cold");
     zbutw_stand_in_kennel(&lure, BUTW_PIN);
-    let tabtarget = lure.bktu_substrate_seat(&zbutw_coordinator());
+    let tabtarget = lure.bktrb_substrate_seat(&zbutw_coordinator());
 
-    let out = lure.bktu_dispatch(&tabtarget, &[]);
+    let out = lure.bktrb_dispatch(&tabtarget, &[]);
     let said = zbutw_said(&out);
     assert_eq!(
         out.status.code(),
@@ -647,9 +649,9 @@ fn butw_quiet_a_failing_build_still_prints_its_errors() {
             BUTW_PLANTED_ERROR, //
         ),
     );
-    let tabtarget = lure.bktu_substrate_seat(&zbutw_coordinator());
+    let tabtarget = lure.bktrb_substrate_seat(&zbutw_coordinator());
 
-    let out = lure.bktu_dispatch(&tabtarget, &[]);
+    let out = lure.bktrb_dispatch(&tabtarget, &[]);
     let said = zbutw_said(&out);
     assert_ne!(
         out.status.code(),
@@ -715,9 +717,9 @@ fn butw_the_whistle_execs_the_kennel_holding_no_toolchain_home() {
         "exec env -u BURD_BURD_FILE ",
         "exec env -u BURD_BURD_FILE -u CARGO_HOME -u RUSTUP_HOME ",
     );
-    let tabtarget = lure.bktu_substrate_seat(&coordinator);
+    let tabtarget = lure.bktrb_substrate_seat(&coordinator);
 
-    let out = lure.bktu_dispatch_stating(
+    let out = lure.bktrb_dispatch_stating(
         &tabtarget,
         &[],
         &[(BUTW_CONTROL, std::ffi::OsStr::new("1"))],

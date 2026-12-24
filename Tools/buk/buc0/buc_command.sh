@@ -70,19 +70,19 @@ z_buc_doc_mode=false
 zbuc_make_tag() {
   local -r z_d="${1:-1}"
   case "${z_d}" in ''|*[!0123456789]*) buc_die_now "zbuc_make_tag: depth must be digits, got '${z_d}'" ;; esac
-  local z_label="${2:-}"
-  local z_file="${BASH_SOURCE[10#${z_d}]##*/}"
-  local z_line="${BASH_LINENO[10#${z_d}-1]}"
+  local -r z_label="${2:-}"
+  local -r z_file="${BASH_SOURCE[10#${z_d}]##*/}"
+  local -r z_line="${BASH_LINENO[10#${z_d}-1]}"
   z_buc_tag="${z_label}${z_file}:${z_line}: "
 }
 
 zbuc_tag_args() {
-  local z_d="${1:-1}"
+  local -r z_d="${1:-1}"
   test "$#" -eq 0 || shift
-  local z_label="${1:-}"
+  local -r z_label="${1:-}"
   test "$#" -eq 0 || shift
   zbuc_make_tag "${z_d}" "${z_label}"
-  local z_arg
+  local z_arg=""
   for z_arg in "$@"; do
     zbuc_tag_line "${z_arg}"
   done | zbuc_log "${z_buc_tag}" " ---- "
@@ -121,7 +121,7 @@ buc_success() {
 # generated constants sourced above) re-exits that code instead of laundering
 # it to 1. Everything else stays exit 1, "imprecise death".
 buc_die_now() {
-  local z_status=$?
+  local -r z_status=$?
   if test -z "${ZBUYM_SOURCED:-}"; then
     # Ahead of the yelp module, which every display path renders through: the
     # dispatch kindle at this file's foot runs before its sourcer loads it.
@@ -143,7 +143,7 @@ buc_die_now() {
 # upstream propagate the code unchanged through the band membrane.
 # An out-of-band argument is a programming error and dies imprecisely.
 buc_reject() {
-  local z_code="${1:-}"
+  local -r z_code="${1:-}"
   test "$#" -eq 0 || shift
   test -n "${z_code}"           || buc_die_now "buc_reject: band code required"
   case "${z_code}" in *[!0123456789]*) buc_die_now "buc_reject: code '${z_code}' is not a number" ;; esac
@@ -172,16 +172,17 @@ buc_bare() {
 # Display tabtarget hint: resolves colophon to tabtarget filename
 # Args: colophon [extra_args...]
 buc_tabtarget() {
-  local z_colophon="${1}"
+  local -r z_colophon="${1:-}"
+  test -n "${z_colophon}" || buc_die_now "buc_tabtarget: first argument required"
   test "$#" -eq 0 || shift
-  local z_extra="${*:+ $*}"
+  local -r z_extra="${*:+ $*}"
   buym_tt_path "${z_colophon}"
   test -n "${z_buym_tt_path}" || buc_die_now "buc_tabtarget: no tabtarget found for colophon '${z_colophon}'"
   buc_bare "        ${z_buym_tt_path}${z_extra}"
 }
 
 buc_context() {
-  z_buc_context="${1}"
+  z_buc_context="${1:-}"
 }
 
 # Enable trace to stderr safely if supported
@@ -205,15 +206,15 @@ zbuc_doc_mode_predicate() {
 buc_doc_env_row() {
   set -e
 
-  local z_env_var_name="${1}"
-  local z_env_var_info="${2}"
+  local z_env_var_name="${1:-}"
+  local -r z_env_var_info="${2:-}"
 
   # Trim trailing spaces from variable name
   z_env_var_name="${z_env_var_name%% *}"
 
   # In doc mode, show documentation only (no validation — env vars may not be set)
   if zbuc_doc_mode_predicate; then
-    zbuc_tint_yawp "${BUYC_MAGENTA:-}" "${1}"; local -r z_tinted="${z_buc_tint}"
+    zbuc_tint_yawp "${BUYC_MAGENTA:-}" "${1:-}"; local -r z_tinted="${z_buc_tint}"
     echo "  ${z_tinted}:  ${z_env_var_info}" || buc_die_now
     return 0
   fi
@@ -244,27 +245,27 @@ buc_doc_brief() {
   echo || buc_die_now
   zbuc_tint_yawp "${BUYC_BRIGHT_WHITE:-}" "${z_buc_context}"; local -r z_tinted="${z_buc_tint}"
   echo "  ${z_tinted}" || buc_die_now
-  echo "    brief: ${1}" || buc_die_now
+  echo "    brief: ${1:-}" || buc_die_now
 }
 
 buc_doc_lines() {
   set -e
   zbuc_doc_mode_predicate || return 0
-  echo "           ${1}" || buc_die_now
+  echo "           ${1:-}" || buc_die_now
 }
 
 buc_doc_param() {
   set -e
-  z_buc_usage_string="${z_buc_usage_string} <<${1}>>"
+  z_buc_usage_string="${z_buc_usage_string} <<${1:-}>>"
   zbuc_doc_mode_predicate || return 0
-  echo "    required: ${1} - ${2}" || buc_die_now
+  echo "    required: ${1:-} - ${2:-}" || buc_die_now
 }
 
 buc_doc_oparm() {
   set -e
-  z_buc_usage_string="${z_buc_usage_string} [<<${1}>>]"
+  z_buc_usage_string="${z_buc_usage_string} [<<${1:-}>>]"
   zbuc_doc_mode_predicate || return 0
-  echo "    optional: ${1} - ${2}" || buc_die_now
+  echo "    optional: ${1:-} - ${2:-}" || buc_die_now
 }
 
 zbuc_usage() {
@@ -316,15 +317,15 @@ zbuc_tint_yawp() {
 # yawp spans resolve, the named ambient and gray operation sigil are
 # terminal-aware, and a cold display does not trip set -u.
 zbuc_print() {
-  local z_min_verbosity="${1}"
-  local -r z_ambient="${2}"
+  local -r z_min_verbosity="${1:-}"
+  local -r z_ambient="${2:-}"
   test "$#" -lt 2 || shift 2
 
   # Always print if z_min_verbosity is -1, otherwise check BURE_VERBOSE
   if test "${z_min_verbosity}" -eq -1 || test "${BURE_VERBOSE:-0}" -ge "${z_min_verbosity}"; then
     zbuym_sentinel
     while test $# -gt 0; do
-      zbuc_print_line "${z_ambient}" "${1}"
+      zbuc_print_line "${z_ambient}" "${1:-}"
       test "$#" -eq 0 || shift
     done
   fi
@@ -352,8 +353,8 @@ zbuc_print_line() {
 # buc_die_now BEFORE zbuc_print can reach stderr. The diagnostic is annihilated
 # and the caller dies mute. Read to EOF first; decide what to write second.
 zbuc_log() {
-  local z_prefix="${1}"
-  local -r z_rest_prefix="${2}"
+  local z_prefix="${1:-}"
+  local -r z_rest_prefix="${2:-}"
   local -r z_outfile="${BURD_TRANSCRIPT:-}"
   local z_line=""
 
@@ -367,15 +368,16 @@ zbuc_log() {
 # Die if condition is true (non-zero)
 # Usage: buc_die_if <condition> <message1> [<message2> ...]
 buc_die_if() {
-  local z_condition="${1}"
+  local -r z_condition="${1:-}"
+  test -n "${z_condition}" || buc_die_now "buc_die_if: condition required"
   test "$#" -eq 0 || shift
 
   test "${z_condition}" -ne 0 || return 0
 
   set -e
-  local z_context="${z_buc_context:-}"
+  local -r z_context="${z_buc_context:-}"
   buym_fail_yawp "ERROR:"; local -r z_pfx="${z_buym_yelp}"
-  zbuc_print -1 "" "${z_pfx} [${z_context}] ${1}"
+  zbuc_print -1 "" "${z_pfx} [${z_context}] ${1:-}"
   test "$#" -eq 0 || shift
   zbuc_print -1 "" "$@"
   exit 1
@@ -384,24 +386,26 @@ buc_die_if() {
 # Die unless condition is true (zero)
 # Usage: buc_die_unless <condition> <message1> [<message2> ...]
 buc_die_unless() {
-  local z_condition="${1}"
+  local -r z_condition="${1:-}"
+  test -n "${z_condition}" || buc_die_now "buc_die_unless: condition required"
   test "$#" -eq 0 || shift
 
   test "${z_condition}" -eq 0 || return 0
 
   set -e
-  local z_context="${z_buc_context:-}"
+  local -r z_context="${z_buc_context:-}"
   buym_fail_yawp "ERROR:"; local -r z_pfx="${z_buym_yelp}"
-  zbuc_print -1 "" "${z_pfx} [${z_context}] ${1}"
+  zbuc_print -1 "" "${z_pfx} [${z_context}] ${1:-}"
   test "$#" -eq 0 || shift
   zbuc_print -1 "" "$@"
   exit 1
 }
 
 zbuc_show_help() {
-  local z_prefix="${1}"
-  local z_title="${2}"
-  local z_env_func="${3}"
+  local -r z_prefix="${1:-}"
+  local -r z_title="${2:-}"
+  local -r z_env_func="${3:-}"
+  test -n "${z_prefix}" || buc_die_now "zbuc_show_help: command prefix required"
 
   echo "${z_title}" || buc_die_now
   echo || buc_die_now
@@ -427,7 +431,7 @@ zbuc_show_help() {
   local -r z_listing_line="${z_listing//"${z_newline}"/ }"
   local z_words=()
   read -r -a z_words <<< "${z_listing_line}" || buc_die_now "Failed to split the function listing"
-  local z_i
+  local z_i=0
   for z_i in "${!z_words[@]}"; do
     [[ "${z_words[${z_i}]}" =~ ^${z_prefix}[a-z][a-z0-9_]*$ ]] || continue
     [[ "${z_words[${z_i}]}" != *_predicate && "${z_words[${z_i}]}" != *_capture && "${z_words[${z_i}]}" != *_recite ]] || continue
@@ -441,8 +445,8 @@ zbuc_show_help() {
 }
 
 buc_countdown() {
-  local z_seconds="${1}"
-  local z_prompt="${2}"
+  local -r z_seconds="${1:-}"
+  local -r z_prompt="${2:-}"
 
   if test "${BURE_COUNTDOWN:-}" = "skip"; then
     buc_step "Countdown: ${z_seconds}s (skipped — BURE_COUNTDOWN=skip)"
@@ -456,7 +460,7 @@ buc_countdown() {
   sleep 1 || buc_die_now "sleep failed"
   zbuc_tint_yawp "${BUYC_BRIGHT_YELLOW:-}" "${z_prompt}"; local -r z_tinted="${z_buc_tint}"
   printf '%s ' "${z_tinted}" >/dev/tty || buc_die_now
-  local z_i
+  local z_i=0
   for (( z_i=10#${z_seconds}; z_i>=1; z_i-- )); do
     printf '%d... ' "${z_i}" >/dev/tty || buc_die_now
     sleep 1 || buc_die_now "sleep failed"
@@ -465,8 +469,9 @@ buc_countdown() {
 }
 
 buc_require() {
-  local z_prompt="${1}"
-  local z_required_value="${2}"
+  local -r z_prompt="${1:-}"
+  local -r z_required_value="${2:-}"
+  test -n "${z_required_value}" || buc_die_now "buc_require: required value required"
 
   if test "${BURE_CONFIRM:-}" = "skip"; then
     buc_step "Confirm: (skipped — BURE_CONFIRM=skip)"
@@ -483,17 +488,18 @@ buc_require() {
   # terminal — the operator would face a blocked read with no visible prompt.
   # The answer is typed on the line beneath. Do not rejoin prompt and answer.
   printf 'Type %s to confirm:\n' "${z_required_value}" >&2 || buc_die_now
-  local z_input
+  local z_input=""
   read -r z_input </dev/tty || buc_die_now "Failed to read input"
   test "${z_input}" = "${z_required_value}" || buc_die_now "Confirmation failed — expected '${z_required_value}', got '${z_input}'"
 }
 
 buc_execute() {
   set -e
-  local z_prefix="${1}"
-  local z_title="${2}"
-  local z_env_func="${3}"
-  local z_command="${4:-}"
+  local -r z_prefix="${1:-}"
+  local -r z_title="${2:-}"
+  local -r z_env_func="${3:-}"
+  local -r z_command="${4:-}"
+  test -n "${z_prefix}" || buc_die_now "buc_execute: command prefix required"
   test "$#" -lt 3 || shift 3
   test -z "${z_command}" || shift
 
@@ -535,8 +541,8 @@ buc_execute() {
 # OSC-8 where the palette renders one; the URL beside the text where it does
 # not.  Disable with: export BURE_HYPERLINKS=0
 zbuc_hyperlink() {
-  local z_text="${1:-}"
-  local z_url="${2:-}"
+  local -r z_text="${1:-}"
+  local -r z_url="${2:-}"
 
   zbuym_sentinel
   buym_href_yawp "${z_url}" "${z_text}"; local -r z_href="${z_buym_yelp}"
@@ -546,9 +552,9 @@ zbuc_hyperlink() {
 
 # buc_link "Prefix text" "Link text" "URL"  (prints to stderr like other user-visible messages)
 buc_link() {
-  local z_prefix="${1:-}"
-  local z_text="${2:-}"
-  local z_url="${3:-}"
+  local -r z_prefix="${1:-}"
+  local -r z_text="${2:-}"
+  local -r z_url="${3:-}"
 
   zbuc_tag_args 3 "buc_link    " "${z_prefix} ${z_text} -> ${z_url}"
 

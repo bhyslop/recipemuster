@@ -24,18 +24,18 @@
 set -euo pipefail
 
 # Get script directory
-BUW_SCRIPT_DIR="${BASH_SOURCE[0]%/*}"
+BUW0_SCRIPT_DIR="${BASH_SOURCE[0]%/*}"
 
 # Source dependencies
-source "${BUW_SCRIPT_DIR}/../buc0/buc_command.sh" || exit 1
-source "${BUW_SCRIPT_DIR}/../buy0/buym_yelp.sh" || buc_die_now "Failed to source buym_yelp.sh"
+source "${BUW0_SCRIPT_DIR}/../buc0/buc_command.sh" || exit 1
+source "${BUW0_SCRIPT_DIR}/../buy0/buym_yelp.sh" || buc_die_now "Failed to source buym_yelp.sh"
 
 # The band's range, its gate codes and the verdict codes, from the substrate's
 # generated constants, sourced at this process's entry. The sourced file carries
 # its own inclusion guard, so a sibling sourcing it costs nothing.
 source "${BASH_SOURCE[0]%/*}/../bub0/bubg_breviary.sh" || buc_die_now "Failed to source bubg_breviary.sh"
-source "${BUW_SCRIPT_DIR}/../buz0/buz_zipper.sh" || buc_die_now "Failed to source buz_zipper.sh"
-source "${BUW_SCRIPT_DIR}/buwz_zipper.sh" || buc_die_now "Failed to source buwz_zipper.sh"
+source "${BUW0_SCRIPT_DIR}/../buz0/buz_zipper.sh" || buc_die_now "Failed to source buz_zipper.sh"
+source "${BUW0_SCRIPT_DIR}/buwz_zipper.sh" || buc_die_now "Failed to source buwz_zipper.sh"
 
 # Show filename on each displayed line
 buc_context "${0##*/}"
@@ -49,35 +49,35 @@ zbuz_kindle
 zbuwz_kindle
 
 # Verbose output if BURE_VERBOSE is set
-buw_show() {
+buw0_show() {
   test "${BURE_VERBOSE:-0}" != "1" || echo "BUWSHOW: $*"
 }
 
 ######################################################################
 # Routing
 
-buw_route() {
+buw0_route() {
   local z_command="${1}"
   test "$#" -eq 0 || shift
 
-  buw_show "Routing command: ${z_command} with args: $*"
+  buw0_show "Routing command: ${z_command} with args: $*"
 
   zburd_sentinel
 
-  buw_show "BURD environment verified"
+  buw0_show "BURD environment verified"
 
-  buz_exec_lookup "${z_command}" "${BUW_SCRIPT_DIR}" "$@"
+  buz_exec_lookup "${z_command}" "${BUW0_SCRIPT_DIR}" "$@"
 }
 
-buw_main() {
+buw0_main() {
   local z_command="${1:-}"
   test "$#" -eq 0 || shift
 
   test -n "${z_command}" || buc_die_now "No command specified"
 
-  buw_route "${z_command}" "$@"
+  buw0_route "${z_command}" "$@"
 }
 
-buw_main "$@"
+buw0_main "$@"
 
 # eof

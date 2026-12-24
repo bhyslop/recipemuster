@@ -67,10 +67,17 @@ use crate::rbtchf_fast::{
     RBTCHF_RBK_ROOT, //
 };
 use crate::rbtchx_pyx::zrbtchx_root;
-use crate::rbtgeb_breviary::RBTGEB_CREDLESS_DENTIL;
+use crate::rbtgeb_breviary::{
+    RBTGEB_CREDLESS_DENTIL,
+    RBTGEB_RBLM_VOORLOPER_LEFTOVERS_PEDIMENT,
+    RBTGEB_RBLM_VOORLOPER_PREPARE_PEDIMENT,
+    RBTGEB_RBRD_VALIDATE_PEDIMENT,
+    RBTGEB_RBRV_LIST_PEDIMENT,
+    RBTGEB_RBRV_RENDER_PEDIMENT,
+    RBTGEB_RBRV_VALIDATE_PEDIMENT, //
+};
 use crate::rbtgec_consts::{
     RBTGEC_ACCOUNT_PAYOR,
-    RBTGEC_LIST_VESSELS,
     RBTGEC_MOORINGS_DIR,
     RBTGEC_RBRD_FILE,
     RBTGEC_RBRN_FILE,
@@ -78,12 +85,7 @@ use crate::rbtgec_consts::{
     RBTGEC_RBRP_FILE,
     RBTGEC_RBRR_FILE,
     RBTGEC_RBRV_FILE,
-    RBTGEC_RENDER_VESSEL,
-    RBTGEC_VALIDATE_DEPOT,
-    RBTGEC_VALIDATE_VESSEL,
     RBTGEC_VESSELS_SUBDIR,
-    RBTGEC_VOORLOPER_LEFTOVERS,
-    RBTGEC_VOORLOPER_PREPARE,
     RBTGEC_VOORLOPER_TINCTURE, //
 };
 
@@ -708,7 +710,7 @@ fn rbtdrz_prepare_fresh_clone(dir: &Path) -> rbtcee_Verdict {
         let (code, said) = zrbtdrz_drive(
             dir,
             &clone,
-            RBTGEC_VOORLOPER_PREPARE,
+            RBTGEB_RBLM_VOORLOPER_PREPARE_PEDIMENT,
             "prepare-fresh-clone",
             &[],
         )?;
@@ -763,7 +765,7 @@ fn rbtdrz_prepare_station_stands(dir: &Path) -> rbtcee_Verdict {
         let (code, said) = zrbtdrz_drive(
             dir,
             &clone,
-            RBTGEC_VOORLOPER_PREPARE,
+            RBTGEB_RBLM_VOORLOPER_PREPARE_PEDIMENT,
             "prepare-already-standing",
             &[],
         )?;
@@ -809,7 +811,7 @@ fn rbtdrz_prepare_field_filled(dir: &Path) -> rbtcee_Verdict {
         )?;
         zrbtdrz_commit(&clone, "one site value planted")?;
         let station = zrbtdrz_station(&clone)?;
-        let (code, said) = zrbtdrz_drive(dir, &clone, RBTGEC_VOORLOPER_PREPARE, label, &[])?;
+        let (code, said) = zrbtdrz_drive(dir, &clone, RBTGEB_RBLM_VOORLOPER_PREPARE_PEDIMENT, label, &[])?;
         zrbtdrz_expect_shape_refusal(
             label,
             code,
@@ -834,7 +836,7 @@ fn rbtdrz_prepare_blanked_state(dir: &Path) -> rbtcee_Verdict {
         zrbtdrz_zero_clone(&clone)?;
         zrbtdrz_zero_clone(&clone)?;
         let station = zrbtdrz_station(&clone)?;
-        let (code, said) = zrbtdrz_drive(dir, &clone, RBTGEC_VOORLOPER_PREPARE, label, &[])?;
+        let (code, said) = zrbtdrz_drive(dir, &clone, RBTGEB_RBLM_VOORLOPER_PREPARE_PEDIMENT, label, &[])?;
         zrbtdrz_expect_shape_refusal(
             label,
             code,
@@ -870,7 +872,7 @@ fn rbtdrz_leftovers_no_credential(dir: &Path) -> rbtcee_Verdict {
         let (code, said) = zrbtdrz_drive(
             dir,
             &clone,
-            RBTGEC_VOORLOPER_LEFTOVERS,
+            RBTGEB_RBLM_VOORLOPER_LEFTOVERS_PEDIMENT,
             "leftovers-no-credential",
             &[],
         )?;
@@ -905,7 +907,7 @@ fn rbtdrz_leftovers_could_not_ask(dir: &Path) -> rbtcee_Verdict {
         let (code, said) = zrbtdrz_drive(
             dir,
             &clone,
-            RBTGEC_VOORLOPER_LEFTOVERS,
+            RBTGEB_RBLM_VOORLOPER_LEFTOVERS_PEDIMENT,
             "leftovers-could-not-ask",
             &[],
         )?;
@@ -1157,7 +1159,7 @@ fn rbtdrz_vessel_doors_fresh_clone(dir: &Path) -> rbtcee_Verdict {
             "{}-list",
             label, //
         );
-        let (code, said) = zrbtdrz_drive(dir, &clone, RBTGEC_LIST_VESSELS, &list_label, &[])?;
+        let (code, said) = zrbtdrz_drive(dir, &clone, RBTGEB_RBRV_LIST_PEDIMENT, &list_label, &[])?;
         zrbtdrz_expect(&list_label, code, &said, 0, ZRBTDRZ_VESSELS_LISTED_FRAGMENT)?;
         if said.contains(ZRBTDRZ_UNSET_FRAGMENT) {
             return Err(format!(
@@ -1185,7 +1187,7 @@ fn rbtdrz_vessel_doors_fresh_clone(dir: &Path) -> rbtcee_Verdict {
             let (code, said) = zrbtdrz_drive(
                 dir,
                 &clone,
-                RBTGEC_RENDER_VESSEL,
+                RBTGEB_RBRV_RENDER_PEDIMENT,
                 &render_label,
                 &[sigil.as_str()],
             )?;
@@ -1198,7 +1200,7 @@ fn rbtdrz_vessel_doors_fresh_clone(dir: &Path) -> rbtcee_Verdict {
             let (code, said) = zrbtdrz_drive(
                 dir,
                 &clone,
-                RBTGEC_VALIDATE_VESSEL,
+                RBTGEB_RBRV_VALIDATE_PEDIMENT,
                 &validate_label,
                 &[sigil.as_str()],
             )?;
@@ -1215,7 +1217,7 @@ fn rbtdrz_vessel_doors_fresh_clone(dir: &Path) -> rbtcee_Verdict {
             label,
             crate::rbtgeb_breviary::RBTGEB_DEPOT_BASE, //
         );
-        let (code, said) = zrbtdrz_drive(dir, &clone, RBTGEC_VALIDATE_DEPOT, &depot_label, &[])?;
+        let (code, said) = zrbtdrz_drive(dir, &clone, RBTGEB_RBRD_VALIDATE_PEDIMENT, &depot_label, &[])?;
         if code == 0 {
             return Err(format!(
                 "{}: exited 0 over a blank {}\n{}",

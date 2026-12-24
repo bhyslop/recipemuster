@@ -193,7 +193,7 @@ rbfk_kludge_build() {
       buc_bare "  ${z_base} names a ${RBCG_VESSEL_BASE} directory under ${RBRR_VESSEL_DIR}"
     done
     buc_bare "  A ${RBCG_VESSEL_BASE} built from another ${RBCG_VESSEL_POSSESSIVE} image is ${RBCG_ARK_ORDAIN_PAST} in the cloud alone:"
-    buc_tabtarget "${RBZ_ORDAIN_HALLMARK}" "${z_vessel_dir}"
+    buc_tabtarget "${RBCG_ARK_ORDAIN_PEDIMENT}" "${z_vessel_dir}"
     buc_die_now "No local build for ${RBRV_SIGIL}, whose base is another ${RBCG_VESSEL_POSSESSIVE} image"
   fi
 

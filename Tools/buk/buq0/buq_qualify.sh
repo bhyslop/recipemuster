@@ -47,15 +47,15 @@ readonly BUQ_SHELLCHECK_VERSION="0.11.0"
 # Tabtarget structural qualification
 
 buq_tabtargets() {
-  local z_tt_dir="${1:-}"
-  local z_project_root="${2:-}"
+  local -r z_tt_dir="${1:-}"
+  local -r z_project_root="${2:-}"
   test -n "${z_tt_dir}"       || buc_die_now "buq_tabtargets: ${BUBG_TABTARGET_BASE} directory required"
   test -n "${z_project_root}" || buc_die_now "buq_tabtargets: project root required"
   test -d "${z_tt_dir}"       || buc_die_now "buq_tabtargets: directory not found: ${z_tt_dir}"
   test "$#" -lt 2 || shift 2
 
   # Remaining arguments are glob patterns for exempt tabtargets
-  local z_exemptions=("$@")
+  local -r z_exemptions=("$@")
 
   # Each exemption glob becomes one anchored regular expression, matched below
   # through a single unquoted expansion: a variable standing unquoted in a case
@@ -117,6 +117,8 @@ buq_tabtargets() {
   esac
 
   local z_num_lines=0
+  local z_basename=""
+  local z_workbench_path=""
   local z_config_line=""
   local z_exec_line=""
   local z_file=""
@@ -124,7 +126,7 @@ buq_tabtargets() {
     test -e "${z_file}" || continue
     z_count=$((z_count + 1))
 
-    local z_basename="${z_file##*/}"
+    z_basename="${z_file##*/}"
 
     # Check exemption patterns
     local z_is_exempt=0
@@ -207,7 +209,7 @@ buq_tabtargets() {
       z_fail_reasons+=("line 2: expected \"${z_config_prefix}<kit>/<id>_workbench.sh[ buuc_…]${z_config_suffix}\", got '${z_config_line}'")
       continue
     }
-    local z_workbench_path="${z_tools_dir}/${z_words[0]}"
+    z_workbench_path="${z_tools_dir}/${z_words[0]}"
     test -f "${z_workbench_path}" || {
       z_fail_files+=("${z_basename}")
       z_fail_reasons+=("workbench not found: ${z_workbench_path}")
@@ -252,9 +254,9 @@ buq_tabtargets() {
 # Shellcheck qualification
 
 buq_shellcheck() {
-  local z_tools_dir="${1:-${BURD_TOOLS_DIR:-}}"
-  local z_rcfile="${2:-${BURD_BUK_DIR:+${BURD_BUK_DIR}/bus0/busc_shellcheckrc}}"
-  local z_result_file="${3:-${BURD_TEMP_DIR:+${BURD_TEMP_DIR}/buq_shellcheck_results.txt}}"
+  local -r z_tools_dir="${1:-${BURD_TOOLS_DIR:-}}"
+  local -r z_rcfile="${2:-${BURD_BUK_DIR:+${BURD_BUK_DIR}/bus0/busc_shellcheckrc}}"
+  local -r z_result_file="${3:-${BURD_TEMP_DIR:+${BURD_TEMP_DIR}/buq_shellcheck_results.txt}}"
   test -n "${z_tools_dir}"   || buc_die_now "buq_shellcheck: tools directory required"
   test -n "${z_rcfile}"      || buc_die_now "buq_shellcheck: rcfile path required"
   test -n "${z_result_file}" || buc_die_now "buq_shellcheck: result file path required"
@@ -292,7 +294,7 @@ buq_shellcheck() {
     z_sc_lines+=("${z_sc_line}")
   done < "${z_sc_report_file}"
   local z_sc_version=""
-  local z_sc_i
+  local z_sc_i=0
   for z_sc_i in "${!z_sc_lines[@]}"; do
     case "${z_sc_lines[${z_sc_i}]}" in
       version:*)
@@ -349,7 +351,7 @@ buq_shellcheck() {
 
   # Count and display findings
   local z_finding_count=0
-  local z_discard
+  local z_discard=""
   while IFS= read -r z_discard || test -n "${z_discard:-}"; do
     z_finding_count=$((z_finding_count + 1))
   done < "${z_result_file}"
@@ -360,7 +362,7 @@ buq_shellcheck() {
   while IFS= read -r z_line || test -n "${z_line}"; do
     z_result_lines+=("${z_line}")
   done < "${z_result_file}"
-  local z_ri
+  local z_ri=0
   for z_ri in "${!z_result_lines[@]}"; do
     buc_warn "${z_result_lines[${z_ri}]}"
   done

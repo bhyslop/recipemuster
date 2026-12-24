@@ -38,12 +38,12 @@ use std::path::{
     PathBuf, //
 };
 
-use super::bkcr_resolve::bkcr_resolve;
-use super::bkcx_python::{
-    bkcx_Seat,
-    bkcx_resolve,
-    bkcx_seat_at, //
+use super::bkcre_resolve::bkcre_resolve;
+use super::bkcrs_seat::{
+    bkcrs_Seat,
+    bkcrs_seat_at, //
 };
+use super::bkcx_python::bkcx_resolve;
 use super::bkcy_sweep::{
     bkcy_Sighting,
     bkcy_classed,
@@ -58,15 +58,13 @@ use super::bkg_breviary::{
     BKG_BLEACH_BASE,
     BKG_BUS_LOOSEBOX_BASE, //
 };
-use super::bktr_resolve::bktr_lured;
-use super::bktu_lure::{
-    bktu_Bent,
-    bktu_Lure, //
-};
+use super::bktre_resolve::bktre_lured;
+use super::bktrx_exemplar::bktrx_Bent;
+use super::bktu_lure::bktu_Lure;
 
 /// Sight one of a lure's collars.
 fn zbkty_sight(lure: &bktu_Lure, collar: &str) -> bkcy_Sighting {
-    let resolved = bkcr_resolve(lure.bktu_root(), &bktr_lured(lure), collar)
+    let resolved = bkcre_resolve(lure.bktu_root(), &bktre_lured(lure), collar)
         .expect("the lure's collar should resolve");
 
     assert!(
@@ -75,7 +73,7 @@ fn zbkty_sight(lure: &bktu_Lure, collar: &str) -> bkcy_Sighting {
         resolved.findings, //
     );
 
-    bkcy_sight(lure.bktu_root(), &bktr_lured(lure), None, &resolved.collar)
+    bkcy_sight(lure.bktu_root(), &bktre_lured(lure), None, &resolved.collar)
         .expect("cargo should be reachable")
 }
 
@@ -143,11 +141,11 @@ fn zbkty_same(left: &Path, right: &Path) -> bool {
 fn bkty_a_build_directory_a_moved_crate_left_behind_is_cleared() {
     let lure = bktu_Lure::bktu_compose("sweep-orphan-moved");
     lure.bktu_write(".gitignore", ZBKTY_IGNORED);
-    lure.bktu_crate("old", "suite-lure");
+    lure.bktrx_crate("old", "suite-lure");
     lure.bktu_commit("stand a crate up at its old path");
 
     lure.bktu_git(&["mv", "old", "new"]);
-    lure.bktu_crate("new", "suite-lure");
+    lure.bktrx_crate("new", "suite-lure");
     lure.bktu_commit("move the crate by git, its collar following");
 
     let left = zbkty_built(&lure, "old/target");
@@ -204,7 +202,7 @@ fn bkty_a_build_directory_a_moved_crate_left_behind_is_cleared() {
 fn bkty_owned_directories_and_one_beside_a_tracked_file_survive_the_clear() {
     let lure = bktu_Lure::bktu_compose("sweep-orphan-spared");
     lure.bktu_write(".gitignore", ZBKTY_IGNORED);
-    lure.bktu_crate("", "suite-lure");
+    lure.bktrx_crate("", "suite-lure");
     lure.bktu_write("loose/notes.txt", "a tracked file no collar names\n");
     lure.bktu_commit("stand a crate and a loose tracked file up");
 
@@ -249,7 +247,7 @@ fn bkty_owned_directories_and_one_beside_a_tracked_file_survive_the_clear() {
 #[test]
 fn bkty_a_crate_in_the_tree_sights_within_it() {
     let lure = bktu_Lure::bktu_compose("sweep-within");
-    lure.bktu_crate("", "suite-lure");
+    lure.bktrx_crate("", "suite-lure");
     lure.bktu_commit("stand a crate up");
 
     match zbkty_sight(&lure, "suite-lure") {
@@ -313,7 +311,7 @@ fn bkty_an_absent_directory_is_swept_without_fault() {
 #[test]
 fn bkty_a_warm_directory_is_removed() {
     let lure = bktu_Lure::bktu_compose("sweep-warm");
-    lure.bktu_crate("", "suite-lure");
+    lure.bktrx_crate("", "suite-lure");
     lure.bktu_commit("stand a crate up");
 
     let sighted = zbkty_sight(&lure, "suite-lure");
@@ -354,8 +352,8 @@ fn bkty_a_warm_directory_is_removed() {
 #[test]
 fn bkty_a_posed_kennel_directory_survives_the_sweep() {
     let lure = bktu_Lure::bktu_compose("sweep-kennel");
-    lure.bktu_crate("", "suite-lure");
-    lure.bktu_crate("neighbour", "suite-neighbour");
+    lure.bktrx_crate("", "suite-lure");
+    lure.bktrx_crate("neighbour", "suite-neighbour");
     lure.bktu_commit("stand two crates up");
 
     let kennel = zbkty_sight(&lure, "suite-lure");
@@ -507,11 +505,11 @@ const ZBKTY_PYTHON_AT: &str = "plindox";
 /// THE LURE IS NAMED BY ITS HURDLE, for the reason banked at the python family's
 /// own hurdles: the harness runs these in parallel, and a shared name is a
 /// shared directory that races its neighbours through one git init.
-fn zbkty_python(named: &str) -> (bktu_Lure, bkcx_Seat, PathBuf) {
+fn zbkty_python(named: &str) -> (bktu_Lure, bkcrs_Seat, PathBuf) {
     let lure = bktu_Lure::bktu_compose(named);
-    lure.bktu_project(ZBKTY_PYTHON_AT, ZBKTY_PYTHON_COLLAR, &bktu_Bent::default());
+    lure.bktrx_project(ZBKTY_PYTHON_AT, ZBKTY_PYTHON_COLLAR, &bktrx_Bent::default());
 
-    let collar = bkcx_resolve(lure.bktu_root(), &bktr_lured(&lure), ZBKTY_PYTHON_COLLAR)
+    let collar = bkcx_resolve(lure.bktu_root(), &bktre_lured(&lure), ZBKTY_PYTHON_COLLAR)
         .expect("the seated python collar resolves")
         .collar;
 
@@ -519,7 +517,7 @@ fn zbkty_python(named: &str) -> (bktu_Lure, bkcx_Seat, PathBuf) {
     // station's: nothing below reaches it, and one that named the real store
     // would put a hurdle's assertions next to a directory every clone shares.
     let tackroom = lure.bktu_temp().join("posed-tackroom");
-    let seat = bkcx_seat_at(lure.bktu_loosebox(), &tackroom, &collar);
+    let seat = bkcrs_seat_at(lure.bktu_loosebox(), &tackroom, &collar);
 
     (lure, seat, tackroom)
 }
@@ -576,11 +574,11 @@ fn bkty_a_python_environment_under_the_loosebox_is_sighted_and_removed() {
 fn bkty_a_python_environment_in_the_tackroom_is_beyond_and_untouched() {
     let (lure, _seat, tackroom) = zbkty_python("sweep-python-tackroom");
 
-    let collar = bkcx_resolve(lure.bktu_root(), &bktr_lured(&lure), ZBKTY_PYTHON_COLLAR)
+    let collar = bkcx_resolve(lure.bktu_root(), &bktre_lured(&lure), ZBKTY_PYTHON_COLLAR)
         .expect("the seated python collar resolves")
         .collar;
 
-    let strayed = bkcx_seat_at(&tackroom, &tackroom, &collar);
+    let strayed = bkcrs_seat_at(&tackroom, &tackroom, &collar);
 
     std::fs::create_dir_all(strayed.environment.join("lib"))
         .expect("the strayed environment stands before it is sighted");

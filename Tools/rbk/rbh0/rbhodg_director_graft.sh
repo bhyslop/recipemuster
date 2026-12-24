@@ -137,7 +137,7 @@ rbhodg_director_graft() {
     buh_line "${RBYC_PROBE_YES}${RBYC_DEPOT} configured (RBRD_DEPOT_MONIKER populated)"
   else
     buh_line "${RBYC_PROBE_NO}${RBYC_DEPOT} not configured — the ${RBYC_PAYOR} must establish the ${RBYC_DEPOT}:"
-    buh_tt "      " "${RBZ_ONBOARD_PAYOR_HB}"
+    buh_tt "      " "${RBCG_RBHOPW_PAYOR_HANDBOOK_PEDIMENT}"
   fi
   if test "${z_vessel_ready}" = "1"; then
     buh_line "${RBYC_PROBE_YES}${z_lk_vessel} ${RBYC_REGIME} present (RBRV_VESSEL_MODE=rbnve_graft)"
@@ -150,7 +150,7 @@ rbhodg_director_graft() {
   if test "${z_has_depot}" = "0" || test "${z_vessel_ready}" = "0"; then
     buh_error "Complete the prerequisites above before continuing."
     buh_e
-    buh_tt "Return to start: " "${RBZ_ONBOARD_START_HERE}"
+    buh_tt "Return to start: " "${RBCG_RBHOSH_START_HERE_PEDIMENT}"
     buh_e
     return 0
   fi
@@ -220,14 +220,14 @@ rbhodg_director_graft() {
   buh_line "${RBCG_LODE_CONCLAVE_PAST}. Otherwise ${RBCG_LODE_CONCLAVE_BASE} it now — once per ${RBYC_DEPOT}, shared"
   buh_line "across every ${RBYC_VESSEL}:"
   buh_e
-  buh_tt "   " "${RBZ_CONCLAVE_RELIQUARY}"
+  buh_tt "   " "${RBCG_LODE_CONCLAVE_PEDIMENT}"
   buh_e
   buym_cmd_yawp "r260324193326"; local -r z_ds_example="${z_buym_yelp}"
   buh_line "${RBCG_LODE_CONCLAVE_BASE_LETTRINE} prints a stamp (e.g., ${z_ds_example}). ${RBCG_DIRECTOR_YOKE_BASE_LETTRINE} wildcard-fans the"
   buh_line "stamp into every ${RBYC_VESSEL}'s ${RBYC_RBRV} under \${RBRR_VESSEL_DIR}"
   buh_line "in one pass — there is no per-${RBCG_VESSEL_BASE} argument:"
   buh_e
-  buh_tt "   " "${RBZ_YOKE_RELIQUARY}" "" " <stamp>"
+  buh_tt "   " "${RBCG_DIRECTOR_YOKE_PEDIMENT}" "" " <stamp>"
   buh_e
   buh_line "${RBCG_DIRECTOR_YOKE_BASE_LETTRINE} validates the stamp once against GAR, then rewrites RBRV_RELIQUARY"
   buh_line "in every ${RBYC_VESSEL}'s ${RBYC_RBRV}. Commit the changes."
@@ -264,7 +264,7 @@ rbhodg_director_graft() {
   buh_e
   buh_line "${RBYC_ORDAIN}:"
   buh_e
-  buh_tt "   " "${RBZ_ORDAIN_HALLMARK}" "" " ${z_vessel}"
+  buh_tt "   " "${RBCG_ARK_ORDAIN_PEDIMENT}" "" " ${z_vessel}"
   buh_e
   buh_line "Wall-clock: a few minutes — the image push completes in seconds, and"
   buh_line "the combined about+${RBCG_ARK_VOUCH_BASE} Cloud Build job that follows takes the rest."
@@ -288,16 +288,16 @@ rbhodg_director_graft() {
   buh_line "is left to ${RBCG_ARK_VOUCH_BASE}. This door is for a build interrupted before its"
   buh_line "${RBYC_VOUCH}; otherwise it reports 0 ${RBCG_HALLMARK_PLURAL} processed:"
   buh_e
-  buh_tt "   " "${RBZ_VOUCH_HALLMARKS}"
+  buh_tt "   " "${RBCG_DIRECTOR_VOUCH_PEDIMENT}"
   buh_e
   buh_line "${RBYC_TALLY} reads each ${RBYC_HALLMARK}'s health — look for the ${z_lk_vessel}"
   buh_line "${RBYC_HALLMARK} as ${RBCG_ARK_VOUCH_PAST}:"
   buh_e
-  buh_tt "   " "${RBZ_TALLY_HALLMARKS}"
+  buh_tt "   " "${RBCG_HALLMARK_TALLY_PEDIMENT}"
   buh_e
   buh_line "${RBYC_PLUMB} shows the verdict itself:"
   buh_e
-  buh_tt "   " "${RBZ_PLUMB_COMPACT}" "" " ${RBYC_HANDBOOK_HALLMARK_REF}"
+  buh_tt "   " "${RBCG_ARK_PLUMB_COMPACT_PEDIMENT}" "" " ${RBYC_HANDBOOK_HALLMARK_REF}"
   buh_e
   buh_line "Its ${RBYC_VOUCH} Results read Verdict ${RBCG_ARK_GRAFT_PAST_VERSAL}. The"
   buh_line "verdict is not a warning and not a defect — it is the ${RBYC_DEPOT}"
@@ -332,7 +332,7 @@ rbhodg_director_graft() {
   buh_line "will record ${RBCG_ARK_GRAFT_PAST_VERSAL} against that ${RBYC_HALLMARK}."
   buh_e
 
-  buh_tt "Return to start: " "${RBZ_ONBOARD_START_HERE}"
+  buh_tt "Return to start: " "${RBCG_RBHOSH_START_HERE_PEDIMENT}"
   buh_e
 }
 

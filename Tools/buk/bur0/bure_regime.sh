@@ -63,9 +63,9 @@ zbure_kindle() {
   buv_enum_enroll    BURE_COLOR       "Color mode" auto 0 1
   buv_enum_enroll    BURE_HYPERLINKS  "Hyperlink mode (0 shows each link's URL beside its text in place of the OSC 8 escape)" 0 1
 
-  buv_group_enroll "Tweak Mechanism"
-  buv_string_enroll  BURE_TWEAK_NAME  0  64   "Tweak name (buo-sprued; consumer-interpreted)"
-  buv_string_enroll  BURE_TWEAK_VALUE 0  256  "Tweak value (consumer-interpreted)"
+  buv_group_enroll "${BUBG_TWEAK_BASE_LETTRINE} Mechanism"
+  buv_string_enroll  BURE_TWEAK_NAME  0  64   "${BUBG_TWEAK_BASE_LETTRINE} name (buo-sprued; consumer-interpreted)"
+  buv_string_enroll  BURE_TWEAK_VALUE 0  256  "${BUBG_TWEAK_BASE_LETTRINE} value (consumer-interpreted)"
 
   buv_group_enroll "Exchange Labels"
   buv_string_enroll  BURE_LABEL       0  120  "Correlation label for cross-project exchange (xname format)"

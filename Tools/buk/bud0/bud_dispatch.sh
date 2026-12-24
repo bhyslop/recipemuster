@@ -72,14 +72,15 @@ fi
 
 # String validator with optional length constraints
 zbud_check_string() {
-  local -r z_context="${1}"
-  local -r z_varname="${2}"
+  local -r z_context="${1:-}"
+  local -r z_varname="${2:-}"
   local -r z_name_lead="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz_"
   [[ "${z_varname}" =~ ^[${z_name_lead}][${z_name_lead}0123456789]*$ ]] \
     || zbud_die "[${z_context}] invalid variable name: '${z_varname}'"
-  local z_val="${!z_varname:-}"
-  local -r z_min="${3}"
-  local -r z_max="${4}"
+  local -r z_val="${!z_varname:-}"
+  local -r z_min="${3:-}"
+  local -r z_max="${4:-}"
+  test -n "${z_min}" || zbud_die "zbud_check_string: minimum length required"
 
   test "${z_min}" != "0" -o -n "${z_val}" || return 0
   test -n "${z_val}" || zbud_die "[${z_context}] ${z_varname} must not be empty"
@@ -302,12 +303,13 @@ zbud_setup() {
 
 # Process command-line arguments
 zbud_process_args() {
-  local -r z_target="${1}"
+  local -r z_target="${1:-}"
+  test -n "${z_target}" || zbud_die "zbud_process_args: target required"
   test "$#" -eq 0 || shift
 
   zbud_show "Processing target: ${z_target}"
 
-  local -a z_tokens
+  local -a z_tokens=()
   IFS="${BURC_TABTARGET_DELIMITER}" read -ra z_tokens <<< "${z_target}" || zbud_die "Failed to split the target: ${z_target}"
   zbud_show "Split tokens: ${z_tokens[*]}"
 
@@ -354,7 +356,7 @@ zbud_process_args() {
 # Function to curate logs for the 'same' log file (normalized output)
 zbud_curate_same() {
   # Convert to unix line endings, strip colors, normalize temp dir, remove VOLATILE lines
-  local z_line
+  local z_line=""
   while IFS= read -r z_line || test -n "${z_line}"; do
     test -n "${z_line}" || continue
     z_line="${z_line//$'\x1b'\[*([0123456789;])[abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ]/}"
@@ -363,9 +365,9 @@ zbud_curate_same() {
     case "${z_line}" in
       *VOLATILE*) continue ;;
     esac
-    local -a z_frames
+    local -a z_frames=()
     IFS=$'\r' read -ra z_frames <<< "${z_line}" || zbud_die "Failed to read"
-    local z_frame
+    local z_frame=""
     if test "${#z_frames[@]}" -gt 0; then
       for z_frame in "${z_frames[@]}"; do
         printf '%s\n' "${z_frame}" || zbud_die "Failed to write a curated line of the same member of the ${BUBG_STATION_LOG_BASE}"
@@ -402,7 +404,7 @@ zbud_curate_hist() {
   # prefix stands and the bytes after it are the coordinator's own.
   # A date that fails stamps a marker rather than ending the relay: the lines
   # this filter carries are the record, and the stamp is only their prefix.
-  local z_line
+  local z_line=""
   local z_stamp=""
   local z_stamp_status=0
   while IFS= read -r z_line || test -n "${z_line}"; do
@@ -416,8 +418,9 @@ zbud_curate_hist() {
 
 # Generate and log checksum for a file
 zbud_generate_checksum() {
-  local -r z_file="${1}"
-  local -r z_output_file="${2}"
+  local -r z_file="${1:-}"
+  local -r z_output_file="${2:-}"
+  test -n "${z_file}" || zbud_die "zbud_generate_checksum: file required"
 
   local z_checksum=""
   local z_checksum_status=0
@@ -494,7 +497,7 @@ zbud_resolve_term_cols() {
 # Sub-second precision is not load-bearing — the nanosecond field is always
 # zero — but the fixed width is preserved for stable downstream BURX parsing.
 zbud_nanosecond_timestamp() {
-  local -r z_output_file="${1}"
+  local -r z_output_file="${1:-}"
   date +'%Y%m%d-%H%M%S.000000000' > "${z_output_file}" || zbud_die "date failed"
 }
 
@@ -537,7 +540,8 @@ zbud_write_burx_initial() {
 }
 
 zbud_write_burx_completion() {
-  local -r z_exit_status="${1}"
+  local -r z_exit_status="${1:-}"
+  test -n "${z_exit_status}" || zbud_die "zbud_write_burx_completion: exit status required"
   local -r z_ts_file="${BURD_TEMP_DIR}/zbud_ended_at.txt"
   zbud_nanosecond_timestamp "${z_ts_file}"
   local z_ended_at
@@ -629,7 +633,7 @@ zbud_main() {
   read -r -a z_burd_names <<< "${z_burd_line}" || zbud_die "Failed to split the BURD_ listing"
   local -r z_name_lead="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz_"
   local z_burd_name=""
-  local z_i
+  local z_i=0
   z_bud_burx_text=""
   for z_i in "${!z_burd_names[@]}"; do
     z_burd_name="${z_burd_names[${z_i}]}"

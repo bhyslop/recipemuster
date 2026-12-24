@@ -67,7 +67,23 @@ pub mod bkcm_mush;
 pub mod bkcn_delouse;
 pub mod bkco_output;
 pub mod bkcq_kibble;
-pub mod bkcr_resolve;
+pub mod bkcra_palisade;
+pub mod bkcrc_channel;
+pub mod bkcrd_dispatch;
+pub mod bkcre_resolve;
+pub mod bkcrf_fence;
+pub mod bkcrg_cargo;
+pub mod bkcrj_journal;
+pub mod bkcrk_kibbled;
+pub mod bkcrl_lockfile;
+pub mod bkcrm_measure;
+pub mod bkcrn_environed;
+pub mod bkcro_tongue;
+pub mod bkcrp_pyproject;
+pub mod bkcrs_seat;
+pub mod bkcrt_attend;
+pub mod bkcru_uv;
+pub mod bkcry_pytest;
 pub mod bkcs_stamp;
 pub mod bkct_tattoo;
 pub mod bkcv_voice;
@@ -115,7 +131,37 @@ mod bktn_delouse;
 #[cfg(test)]
 mod bktq_kibble;
 #[cfg(test)]
-mod bktr_resolve;
+mod bktra_palisade;
+#[cfg(test)]
+mod bktrc_channel;
+#[cfg(test)]
+mod bktrd_dispatch;
+#[cfg(test)]
+mod bktre_resolve;
+#[cfg(test)]
+mod bktrf_fence;
+#[cfg(test)]
+mod bktrj_journal;
+#[cfg(test)]
+mod bktrk_kibbled;
+#[cfg(test)]
+mod bktrl_lockfile;
+#[cfg(test)]
+mod bktrm_measure;
+#[cfg(test)]
+mod bktrn_environed;
+#[cfg(test)]
+mod bktro_tongue;
+#[cfg(test)]
+mod bktrp_pyproject;
+#[cfg(test)]
+mod bktrs_seat;
+#[cfg(test)]
+mod bktrt_attend;
+#[cfg(test)]
+mod bktrv_provision;
+#[cfg(test)]
+mod bktry_pytest;
 #[cfg(test)]
 mod bkts_stamp;
 #[cfg(test)]
@@ -131,17 +177,31 @@ mod bkty_sweep;
 #[cfg(test)]
 mod bktz_muzzle;
 
-// THE COMPOSING SURFACE, AND THE ONE MODULE HERE THAT A CONSUMER MAY REACH. It
+// THE COMPOSING SURFACE, AND THE ONLY MODULES HERE THAT A CONSUMER MAY REACH. It
 // is the only home for reaching the temp root, composing a repository or
-// spawning the kennel, and the substrate's own suite composes seats through it,
+// spawning the kennel, the lure at its core and a module for each family of what
+// a lure is asked for, and the substrate's own suite composes seats through it,
 // so the surface has to cross a crate boundary that `cfg(test)` alone cannot: a
 // dependent's build never sets it.
 //
-// THE FEATURE IS WHAT KEEPS IT OUT OF THE BINARY. No binary build of this crate
-// names it, and a consumer that does takes this crate as a dev-dependency, which
-// cargo compiles into a test target and never into a binary — so the exergue
-// election's carve-out of src/bkt* (Tools/bkk/bk0/bkce_roots.txt) states what it
-// has always stated: nothing under it can change the built artifact.
+// THE FEATURE IS WHAT KEEPS IT OUT OF THE BINARY, so every module of it wears the
+// gate. No binary build of this crate names it, and a consumer that does takes
+// this crate as a dev-dependency, which cargo compiles into a test target and
+// never into a binary — so the exergue election's carve-out of src/bkt*
+// (Tools/bkk/bk0/bkce_roots.txt) states what it has always stated: nothing under
+// it can change the built artifact.
+#[cfg(any(test, feature = "lure"))]
+pub mod bktrb_substrate;
+#[cfg(any(test, feature = "lure"))]
+pub mod bktrh_toolchain;
+#[cfg(any(test, feature = "lure"))]
+pub mod bktri_drive;
+#[cfg(any(test, feature = "lure"))]
+pub mod bktrq_haynet;
+#[cfg(any(test, feature = "lure"))]
+pub mod bktrw_wheel;
+#[cfg(any(test, feature = "lure"))]
+pub mod bktrx_exemplar;
 #[cfg(any(test, feature = "lure"))]
 pub mod bktu_lure;
 

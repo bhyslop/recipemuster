@@ -166,7 +166,7 @@ rbve_parcel() {
   zrbve_kennel_or_die
   buc_step "Building the parcel engine"
   "${z_rbve_kennel}" heel "${ZRBVE_PARCEL_COLLAR}" || buc_die_now "The kennel's heel of ${ZRBVE_PARCEL_COLLAR} failed"
-  local -r z_engine="${BURD_TOOLS_DIR}/brk/bpe/target/release/bpx"
+  local -r z_engine="${BURD_TOOLS_DIR}/brk/bpe0/target/release/bpx"
   test -x "${z_engine}" || buc_die_now "Parcel engine binary not found: ${z_engine}"
 
   local z_args=("${ZRBVE_PARCEL_VERB}" --forge "${BURD_REGIME_FILE}")

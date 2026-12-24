@@ -37,6 +37,10 @@ use std::path::{
     PathBuf, //
 };
 
+use crate::rbtgeb_breviary::{
+    RBTGEB_DEPOT_LIST_PEDIMENT,
+    RBTGEB_DEPOT_UNMAKE_PEDIMENT, //
+};
 use crate::rbtcee_engine::{
     rbtcee_RegimeFile,
     rbtcee_Verdict,
@@ -52,10 +56,8 @@ use crate::rbtcei_invocation::{
 };
 use crate::rbtcep_platform::rbtcep_path_from_dispatch;
 use crate::rbtgec_consts::{
-    RBTGEC_LIST_DEPOT,
     RBTGEC_RBRD_FILE,
-    RBTGEC_RBRR_FILE,
-    RBTGEC_UNMAKE_DEPOT, //
+    RBTGEC_RBRR_FILE, //
 };
 
 // ── Freehold-scheme identities ───────────────────────────────
@@ -682,7 +684,7 @@ pub(crate) fn rbtcgf_unmake_preamble(
 
     let unmake = match rbtcgf_invoke_logged(
         ctx,
-        RBTGEC_UNMAKE_DEPOT,
+        RBTGEB_DEPOT_UNMAKE_PEDIMENT,
         &[&project_id],
         &[(RBTCEI_BURE_CONFIRM_KEY, RBTCEI_BURE_CONFIRM_SKIP)],
         dir,
@@ -708,7 +710,7 @@ pub(crate) fn rbtcgf_unmake_preamble(
         )));
     }
 
-    let list_after = match rbtcgf_invoke_logged(ctx, RBTGEC_LIST_DEPOT, &[], &[], dir, "list-after")
+    let list_after = match rbtcgf_invoke_logged(ctx, RBTGEB_DEPOT_LIST_PEDIMENT, &[], &[], dir, "list-after")
     {
         Ok(r) if r.exit_code == 0 => r,
         Ok(r) => {

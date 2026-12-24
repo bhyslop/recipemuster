@@ -63,8 +63,8 @@ fn zbutm_door(workbench: &str) -> String {
 
 /// The files of the planted repository, relative to its root.
 ///
-/// One declared kit, `quobk`, keeps a zipper enrolling two colophons: `quobw-s`
-/// stands as a door, `quobw-a` does not. A second kit, `marfk`, is not declared.
+/// One declared kit, `quobk`, keeps a zipper enrolling five colophons: `quobw-s`
+/// stands as a door, and four, one on each channel, do not. A second kit, `marfk`, is not declared.
 fn zbutm_plant() -> Vec<(&'static str, String)> {
     vec![
         (
@@ -84,8 +84,11 @@ fn zbutm_plant() -> Vec<(&'static str, String)> {
              ZQUOBZ_SOURCED=1\n\
              zquobz_kindle() {\n\
              \x20 zbuz_sentinel\n\
-             \x20 buz_enroll QUOBZ_STOOD  \"quobw-s\" \"quobc_cli.sh\" \"quobc_stood\"  \"\"       \"a door that stands\"\n\
-             \x20 buz_enroll QUOBZ_ABSENT \"quobw-a\" \"quobc_cli.sh\" \"quobc_absent\" \"param1\" \"a door left unstood\"\n\
+             \x20 buz_enroll \"quobw-s\" \"quobc_cli.sh\" \"quobc_stood\"  \"buz_none\"        \"a door that stands\"\n\
+             \x20 buz_enroll \"quobw-a\" \"quobc_cli.sh\" \"quobc_absent\" \"buz_param1\"      \"a door left unstood\"\n\
+             \x20 buz_enroll \"quobw-n\" \"quobc_cli.sh\" \"quobc_none\"   \"buz_none\"        \"a second left unstood\"\n\
+             \x20 buz_enroll \"quobw-i\" \"quobc_cli.sh\" \"quobc_named\"  \"buz_imprint\"     \"a third left unstood\"\n\
+             \x20 buz_enroll \"quobw-t\" \"quobc_cli.sh\" \"quobc_typed\"  \"buz_passthrough\" \"a fourth left unstood\"\n\
              }\n"
                 .to_string(),
         ),
@@ -169,6 +172,19 @@ fn butm_the_roll_call_names_the_stray_and_lists_the_unstood() {
         "the red run lists the enrolled colophon no door stands for, with its folio and purpose:\n{}",
         red, //
     );
+    // Each channel in the words of its own, the folio-less one's among them.
+    for row in [
+        "quobw-n  [takes nothing]  a second left unstood",
+        "quobw-i  [named in the file]  a third left unstood",
+        "quobw-t  [takes its arguments as typed]  a fourth left unstood", //
+    ] {
+        assert!(
+            red.contains(row),
+            "the red run lists \"{}\":\n{}",
+            row,
+            red, //
+        );
+    }
     for unjudged in ["quobw-s", "marfw-o", "quobw-q", "glimw-c"] {
         assert!(
             !red.contains(&format!(

@@ -35,7 +35,7 @@ be.
 
 A cartage is two paces, and they are separate slates.
 
-The **forge-side pace** runs in the forge. It lands the change on the forge's
+The **forge-side pace** runs in the forge. It commits the change on the forge's
 trunk and proves from its own billet what a parcel would carry: the kennel's
 readiness converge then its walk, `tt/bkw-r.Rebed.sh` then `tt/bkw-d.Derby.sh`.
 Its green means the parcel will form clean.
@@ -109,7 +109,7 @@ editions owe.
 
 ### The law
 
-The forge-side pace «coronet», on whose landing this pace waits by edge.
+The forge-side pace «coronet», on whose delivery this pace waits by edge.
 This excursus, `Tools/bpk/bpai0/bpaie_portage.md`.
 «Whether the consumer's release freeze binds this pace, and why.»
 
@@ -182,7 +182,7 @@ and the consumer's proof doors are green after the install.
 
 ## Acronym Notes
 
-The parcel kit's model is written in a codex that stays with the kit's authors
+The parcel kit's model is written in a fascia that stays with the kit's authors
 and does not travel with this kit. The rows below name it and its branch so
 that a citation met in a refusal or a source comment can be placed. They are
 depth: forming and installing a parcel needs neither, and this file stands
@@ -190,5 +190,5 @@ whole without them.
 
 | Acronym | File | Description |
 |---------|------|-------------|
-| **BPS0** | `specs/bpk/BPS0-BashParcelSpec.adoc` | Bash Parcel Specification — the codex: a shell owning the branch list, holding no detail of its own, and citing the Vox Obscura distribution sheaves for the doors' steps. |
+| **BPS0** | `specs/bpk/BPS0-BashParcelSpec.adoc` | Bash Parcel Specification — the fascia: a shell owning the branch list, holding no detail of its own, and citing the Vox Obscura distribution sheaves for the doors' steps. |
 | **BPSPC** | `specs/bpk/BPSPC-Parcelcraft.adoc` | Parcelcraft — the founding branch: what a kit is, what a parcel carries, who may form one, how a binary rides, whose declaration elects the kits, what a parcel's identity file attests and the forms a target takes, with a register of every place the standing code and sheaves depart from that model. |

@@ -138,10 +138,10 @@ buh_step2() {
 
 buh_link() {
   zbuh_sentinel
-  local z_prefix="${1:-}"
-  local z_text="${2:-}"
-  local z_url="${3:-}"
-  local z_suffix="${4:-}"
+  local -r z_prefix="${1:-}"
+  local -r z_text="${2:-}"
+  local -r z_url="${3:-}"
+  local -r z_suffix="${4:-}"
 
   buym_href_yawp "${z_url}" "${z_text}"; local -r z_href="${z_buym_yelp}"
   buym_format_yawp "${BUYC_RESET}" "${z_prefix}${z_href}${z_suffix}"; local -r z_formatted="${z_buym_format}"
@@ -229,7 +229,7 @@ buh_critical() {
   zbuh_sentinel
   printf '\n' >&2 || buc_die_now
   printf '%s\n' "${z_buh_body_indent}${ZBUH_E}===============================================${ZBUH_R}" >&2 || buc_die_now
-  printf '%s\n' "${z_buh_body_indent}${ZBUH_E}  CRITICAL: ${1}${ZBUH_R}" >&2 || buc_die_now
+  printf '%s\n' "${z_buh_body_indent}${ZBUH_E}  CRITICAL: ${1:-}${ZBUH_R}" >&2 || buc_die_now
   printf '%s\n' "${z_buh_body_indent}${ZBUH_E}===============================================${ZBUH_R}" >&2 || buc_die_now
   printf '\n' >&2 || buc_die_now
 }

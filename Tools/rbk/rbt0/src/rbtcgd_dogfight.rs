@@ -45,6 +45,10 @@
 use std::path::Path;
 use std::process::Command;
 
+use crate::rbtgeb_breviary::{
+    RBTGEB_ARK_ABJURE_PEDIMENT,
+    RBTGEB_ARK_SUMMON_PEDIMENT, //
+};
 use crate::rbtccc_crucible::rbtccc_with_ctx;
 use crate::rbtcee_case;
 use crate::rbtcee_engine::{
@@ -69,11 +73,7 @@ use crate::rbtcgp_patrol::{
     RBTCGP_ARK_BASENAME_IMAGE,
     RBTCGP_BUSYBOX_VESSEL_DIR, //
 };
-use crate::rbtgec_consts::{
-    RBTGEC_ABJURE_HALLMARK,
-    RBTGEC_RBRV_FILE,
-    RBTGEC_SUMMON_HALLMARK, //
-};
+use crate::rbtgec_consts::RBTGEC_RBRV_FILE;
 
 /// Container runtime for the bare executability proof. Hardcoded to docker;
 /// podman is deferred to the Director-governed runtime-regime decision that
@@ -205,7 +205,7 @@ fn zrbtcgd_build_run_lifecycle_impl(ctx: &mut rbtcei_Context, dir: &Path) -> rbt
         ctx,
         crate::rbtgeb_breviary::RBTGEB_ARK_SUMMON_BASE,
         &hallmark,
-        RBTGEC_SUMMON_HALLMARK,
+        RBTGEB_ARK_SUMMON_PEDIMENT,
         &[&hallmark],
         &[],
         dir,
@@ -326,7 +326,7 @@ fn zrbtcgd_build_run_lifecycle_impl(ctx: &mut rbtcei_Context, dir: &Path) -> rbt
         ctx,
         crate::rbtgeb_breviary::RBTGEB_ARK_ABJURE_BASE,
         &hallmark,
-        RBTGEC_ABJURE_HALLMARK,
+        RBTGEB_ARK_ABJURE_PEDIMENT,
         &[&hallmark],
         &[(RBTCEI_BURE_CONFIRM_KEY, RBTCEI_BURE_CONFIRM_SKIP)],
         dir,

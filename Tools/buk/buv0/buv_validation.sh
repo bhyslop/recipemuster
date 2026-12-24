@@ -741,7 +741,7 @@ buv_scope_sentinel() {
   # The second rule: a name of this scope standing exported is refused save the
   # hand-offs every level declares. The door is named where this process runs
   # under one, its dispatch file having been read before any kindle.
-  zbuv_exported_rule "${z_prefix}" "${BURD_TARGET:+${BURD_TARGET}, at }the ${z_scope} ${BUBG_BUKRO_KINDLE_PROSOPON}" ""
+  zbuv_exported_rule "${z_prefix}" "${BURD_TARGET:+${BURD_TARGET}, at }the ${z_scope} ${BUBG_BUKRO_KINDLE_MASCARON}" ""
 }
 
 # buv_export_sentinel DOOR [ADMITTED] — the exported-name rule at a process's entry

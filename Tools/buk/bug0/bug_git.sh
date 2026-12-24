@@ -115,7 +115,7 @@ bug_require_branch_synchrony_creed() {
   test "${z_upstream_ref_status}" -eq 0 \
     || buc_reject "${BUBG_SYNCHRONY_DENTIL}" "${BUG_synchrony_condition}: branch '${z_branch}' has no configured upstream ref, so nothing on it is published — ${z_creed}"
 
-  local z_upstream_name="${z_remote}/${z_upstream_ref#refs/heads/}"
+  local -r z_upstream_name="${z_remote}/${z_upstream_ref#refs/heads/}"
 
   buc_log_args "Branch:   ${z_branch}"
   buc_log_args "Upstream: ${z_upstream_name}"

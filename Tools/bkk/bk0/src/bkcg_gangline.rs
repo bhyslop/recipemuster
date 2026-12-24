@@ -49,15 +49,14 @@ use std::path::{
 };
 
 use crate::bkcl_leash;
-use crate::bkcr_resolve::{
-    bkcr_Collar,
-    bkcr_closure, //
+use crate::bkcre_resolve::bkcre_Collar;
+use crate::bkcrm_measure::bkcrm_closure;
+use crate::bkcrs_seat::{
+    bkcrs_Posture,
+    bkcrs_Seat, //
 };
-use crate::bkcx_python::{
-    bkcx_Collar,
-    bkcx_Posture,
-    bkcx_Seat, //
-};
+use crate::bkcru_uv;
+use crate::bkcx_python::bkcx_Collar;
 
 /// The verb that re-derives a lock from its manifest.
 ///
@@ -94,10 +93,10 @@ pub enum bkcg_Verdict {
 /// had one is exactly the case this door is for, and its arrival is a move.
 pub fn bkcg_gangline(
     repository: &Path,
-    dispatch: &crate::bkcr_resolve::bkcr_Dispatch,
-    collar: &bkcr_Collar,
+    dispatch: &crate::bkcrd_dispatch::bkcrd_Dispatch,
+    collar: &bkcre_Collar,
 ) -> Result<bkcg_Verdict, String> {
-    let manifest = repository.join(collar.bkcr_field("BKRR_MANIFEST"));
+    let manifest = repository.join(collar.bkcre_field("BKRR_MANIFEST"));
 
     let crate_dir = manifest
         .parent()
@@ -117,18 +116,18 @@ pub fn bkcg_gangline(
     // UNDER THE VOICE IN ITS LOCK READING, which keeps cargo's prose whole on
     // the console: the packages locked, added and updated are what the operator
     // reads to see what moved, and the bytes compared below say only whether.
-    let mut voice = crate::bkcv_voice::bkcv_Cargo::bkcv_lock(
+    let mut voice = crate::bkcrg_cargo::bkcrg_Cargo::bkcrg_lock(
         dispatch,
-        &crate::bkcv_voice::bkcv_Record::bkcv_invocation(),
+        &crate::bkcrj_journal::bkcrj_Record::bkcrj_invocation(),
     )?;
-    voice.bkcv_launch(&format!(
+    voice.bkcrg_launch(&format!(
         "launching: {} over {}",
         ZBKCG_VERB,
         manifest.display(), //
     ))?;
 
-    let (run, derived) = voice.bkcv_ride(|cadence, heed| {
-        bkcl_leash::bkcl_gangline(
+    let (run, derived) = voice.bkcrg_ride(|cadence, heed| {
+        bkcru_uv::bkcru_gangline(
             repository,
             dispatch,
             &manifest,
@@ -226,11 +225,11 @@ pub struct bkcg_Arrear {
 /// coverage behind it.
 pub fn bkcg_arrears(
     repository: &Path,
-    dispatch: &crate::bkcr_resolve::bkcr_Dispatch,
-    written: &bkcr_Collar,
-    roster: &[bkcr_Collar],
+    dispatch: &crate::bkcrd_dispatch::bkcrd_Dispatch,
+    written: &bkcre_Collar,
+    roster: &[bkcre_Collar],
 ) -> Result<(usize, Vec<bkcg_Arrear>), String> {
-    let declared = written.bkcr_field("BKRR_MANIFEST");
+    let declared = written.bkcre_field("BKRR_MANIFEST");
 
     // THE PARENT IS TAKEN BEFORE THE PATH IS SETTLED, and the order is the whole
     // of it: settling `<manifest>/..` asks the filesystem to walk THROUGH a file,
@@ -258,7 +257,7 @@ pub fn bkcg_arrears(
             continue;
         }
 
-        let closure = bkcr_closure(repository, dispatch, &repository.join(&manifest), true)?;
+        let closure = bkcrm_closure(repository, dispatch, &repository.join(&manifest), true)?;
 
         let reaches = closure
             .iter()
@@ -286,11 +285,11 @@ pub fn bkcg_arrears(
 /// A COLLAR DECLARING NO MANIFEST IS DROPPED rather than reported: the resolver
 /// already carries that as a finding against the collar itself, and a second
 /// voice saying it here would report one fault as two.
-fn zbkcg_manifests(roster: &[bkcr_Collar]) -> Vec<(String, Vec<String>)> {
+fn zbkcg_manifests(roster: &[bkcre_Collar]) -> Vec<(String, Vec<String>)> {
     let mut held: Vec<(String, Vec<String>)> = Vec::new();
 
     for collar in roster {
-        let manifest = collar.bkcr_field("BKRR_MANIFEST");
+        let manifest = collar.bkcre_field("BKRR_MANIFEST");
         if manifest.is_empty() {
             continue;
         }
@@ -316,7 +315,7 @@ fn zbkcg_manifests(roster: &[bkcr_Collar]) -> Vec<(String, Vec<String>)> {
 /// console, saying nothing the verdict reads.
 fn zbkcg_answers(
     repository: &Path,
-    dispatch: &crate::bkcr_resolve::bkcr_Dispatch,
+    dispatch: &crate::bkcrd_dispatch::bkcrd_Dispatch,
     manifest: &Path,
 ) -> Result<bool, String> {
     let recalled = bkcl_leash::bkcl_recall(
@@ -389,15 +388,15 @@ const ZBKCG_UV_LOCK_FILE: &str = "uv.lock";
 /// is banked.
 pub fn bkcg_python(
     repository: &Path,
-    dispatch: &crate::bkcr_resolve::bkcr_Dispatch,
+    dispatch: &crate::bkcrd_dispatch::bkcrd_Dispatch,
     collar: &bkcx_Collar,
-    seat: &bkcx_Seat,
+    seat: &bkcrs_Seat,
 ) -> Result<bkcg_Verdict, String> {
-    crate::bkcx_python::bkcx_interpreter_stands(
+    crate::bkcra_palisade::bkcra_interpreter_stands(
         repository,
         collar,
         seat,
-        dispatch.bkcr_tabtargets(),
+        dispatch.bkcrd_tabtargets(),
     )?;
 
     let project = repository.join(collar.bkcx_project());
@@ -405,10 +404,10 @@ pub fn bkcg_python(
 
     let before = std::fs::read(&lock).ok();
 
-    let stated = crate::bkcx_python::bkcx_stated(seat, bkcx_Posture::Authoring);
-    let borne = crate::bkcx_python::bkcx_borne(&stated);
+    let stated = crate::bkcrs_seat::bkcrs_stated(seat, bkcrs_Posture::Authoring);
+    let borne = crate::bkcrs_seat::bkcrs_borne(&stated);
 
-    let run = bkcl_leash::bkcl_uv(
+    let run = bkcru_uv::bkcru_uv(
         repository,
         dispatch,
         &project,

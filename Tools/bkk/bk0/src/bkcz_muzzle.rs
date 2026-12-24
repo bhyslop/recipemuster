@@ -58,7 +58,7 @@ use std::path::{
 use crate::bkce_election;
 use crate::bkch_heel;
 use crate::bkcl_leash;
-use crate::bkcr_resolve::bkcr_Collar;
+use crate::bkcre_resolve::bkcre_Collar;
 
 /// The linter's verb.
 const ZBKCZ_VERB: &str = "clippy";
@@ -127,17 +127,17 @@ pub enum bkcz_Verdict {
 /// roster stands anywhere for a crate to be silently absent from.
 pub fn bkcz_lint(
     repository: &Path,
-    dispatch: &crate::bkcr_resolve::bkcr_Dispatch,
-    collar: &bkcr_Collar,
+    dispatch: &crate::bkcrd_dispatch::bkcrd_Dispatch,
+    collar: &bkcre_Collar,
 ) -> Result<bkcz_Verdict, String> {
     // AHEAD OF EVERYTHING, because this is the road the defect was found on: the
     // sweep reached a crate whose exergue no door had struck yet, and the lint
     // run died on E0583 — which this door then reported as a build failure and
     // not a muzzle finding, correctly and uselessly, the operator being told the
     // crate did not compile and never which door would make it.
-    crate::bkcr_resolve::bkcr_exergue_stands(repository, collar)?;
+    crate::bkcre_resolve::bkcre_exergue_stands(repository, collar)?;
 
-    let manifest = repository.join(collar.bkcr_field("BKRR_MANIFEST"));
+    let manifest = repository.join(collar.bkcre_field("BKRR_MANIFEST"));
     let conf = bkcz_conf_dir(repository, collar)?;
 
     let asked = bkcz_asked(collar);
@@ -151,7 +151,7 @@ pub fn bkcz_lint(
     // calls. It is the collar's own measure read off the collar in hand, stated
     // uniformly; a collar measuring nothing is stated nothing, its absence an
     // answer rather than a failure.
-    let measured = collar.measure.bkcr_pathspecs();
+    let measured = collar.measure.bkcrm_pathspecs();
     let collar_seat = if measured.trim().is_empty() {
         None
     } else {
@@ -198,10 +198,10 @@ pub fn bkcz_lint(
 ///
 /// PURE OVER THE COLLAR, so what this door asks can be read without spawning the
 /// linter at all.
-pub fn bkcz_asked(collar: &bkcr_Collar) -> Vec<OsString> {
+pub fn bkcz_asked(collar: &bkcre_Collar) -> Vec<OsString> {
     let mut asked: Vec<OsString> = ZBKCZ_ASKED_AHEAD.iter().map(OsString::from).collect();
 
-    let profile = collar.bkcr_field("BKRR_PROFILE");
+    let profile = collar.bkcre_field("BKRR_PROFILE");
     if !profile.trim().is_empty() {
         asked.push(OsString::from(ZBKCZ_PROFILE_FLAG));
         asked.push(OsString::from(profile.trim()));
@@ -217,8 +217,8 @@ pub fn bkcz_asked(collar: &bkcr_Collar) -> Vec<OsString> {
 /// ABSOLUTE, because the linter runs from the manifest's own directory: a
 /// relative directory would resolve against the wrong place, and the linter
 /// would report the list missing while every other reader found it perfectly.
-pub fn bkcz_conf_dir(repository: &Path, collar: &bkcr_Collar) -> Result<PathBuf, String> {
-    let declared = collar.bkcr_field("BKRR_MUZZLE");
+pub fn bkcz_conf_dir(repository: &Path, collar: &bkcre_Collar) -> Result<PathBuf, String> {
+    let declared = collar.bkcre_field("BKRR_MUZZLE");
 
     let directory = repository.join(declared);
 

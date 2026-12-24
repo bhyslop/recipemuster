@@ -10,6 +10,6 @@
 - **BUPE** → `Tools/buk/bup0/bupe_cli.sh`
 - **BUYM** → `Tools/buk/buy0/buym_yelp.sh`
 - **BUV** → `Tools/buk/buv0/buv_validation.sh`
-- **BUW** → `Tools/buk/buw0/buw_workbench.sh`
+- **BUW** → `Tools/buk/buw0/buw0_workbench.sh`
 - **BURC** → `Tools/buk/bur0/burc_cli.sh`, `Tools/buk/bur0/burc_regime.sh`
 - **BURS** → `Tools/buk/bur0/burs_cli.sh`, `Tools/buk/bur0/burs_regime.sh`

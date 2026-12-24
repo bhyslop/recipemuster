@@ -120,7 +120,7 @@ rbhpo_organization() {
   buh_e
   buh_section  "6. Validate:"
   buh_line     "   Run the validator:"
-  buh_tt       "      " "${RBZ_VALIDATE_WORKFORCE}" "" ""
+  buh_tt       "      " "${RBCG_RBRW_VALIDATE_PEDIMENT}" "" ""
   buh_line     "   Until ${RBCG_MANOR_INSTAURATE_BASE_LETTRINE} it fails naming RBRW_WORKFORCE_POOL_ID, the blank pool ID:"
   buh_line     "   that failure is expected here. A failure naming RBRW_ORG_ID instead means the"
   buh_line     "   organization field needs fixing. Every value is a public identifier, so the"

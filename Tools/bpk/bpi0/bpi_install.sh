@@ -54,12 +54,12 @@ readonly ZBPI_ENGINE_VERB="emplace"
 # Local console-style functions (cannot source BUK)
 
 zbpi_die() {
-  echo "bpi_install: error: ${1}" >&2 || exit 1
+  echo "bpi_install: error: ${1:-}" >&2 || exit 1
   exit 1
 }
 
 zbpi_step() {
-  echo "${1}" >&2 || zbpi_die "Could not write to stderr"
+  echo "${1:-}" >&2 || zbpi_die "Could not write to stderr"
 }
 
 ######################################################################
@@ -84,7 +84,7 @@ zbpi_platform_capture() {
 # Main
 
 zbpi_main() {
-  local z_burc_path="${1:-}"
+  local -r z_burc_path="${1:-}"
 
   if test -z "${z_burc_path}"; then
     printf '%s\n' \
@@ -110,9 +110,9 @@ zbpi_main() {
     zbpi_die "Unsupported platform: ${OSTYPE}-${HOSTTYPE}"
   fi
 
-  local z_script_dir="${BASH_SOURCE[0]%/*}"
+  local -r z_script_dir="${BASH_SOURCE[0]%/*}"
 
-  local z_binary="${z_script_dir}/${ZBPI_ENGINE_STEM}${z_platform}"
+  local -r z_binary="${z_script_dir}/${ZBPI_ENGINE_STEM}${z_platform}"
 
   test -f "${z_binary}" || zbpi_die "Platform binary not found: ${z_binary}"
 

@@ -79,22 +79,24 @@ use crate::rbtcgf_freehold::{
     RBTCGF_FACT_EXT_DEPOT,
     RBTCGF_FIELD_RBRD_DEPOT_MONIKER, //
 };
-use crate::rbtgeb_breviary::RBTGEB_SEDERUNT_BASE;
+use crate::rbtgeb_breviary::{
+    RBTGEB_ACCESS_FEDERATED_PROBE_PEDIMENT,
+    RBTGEB_ACCESS_MANTLE_PROBE_PEDIMENT,
+    RBTGEB_CITIZEN_BREVET_PEDIMENT,
+    RBTGEB_DEPOT_LEVY_PEDIMENT,
+    RBTGEB_DEPOT_LIST_PEDIMENT,
+    RBTGEB_DEPOT_RECOGNOSCE_PEDIMENT,
+    RBTGEB_GOVERNOR_GIRD_PEDIMENT,
+    RBTGEB_SEDERUNT_BASE,
+    RBTGEB_SEDERUNT_NOVATE_PEDIMENT, //
+};
 use crate::rbtgec_consts::{
     RBTGEC_ACCOUNT_DIRECTOR,
     RBTGEC_ACCOUNT_RETRIEVER,
-    RBTGEC_BREVET_POLITY,
-    RBTGEC_CHECK_AVOWAL,
-    RBTGEC_CHECK_MANTLE,
     RBTGEC_FREEHOLD_SUBJECT,
-    RBTGEC_GIRD_POLITY,
-    RBTGEC_LEVY_DEPOT,
-    RBTGEC_LIST_DEPOT,
     RBTGEC_MANTLE_DIRECTOR,
     RBTGEC_MANTLE_RETRIEVER,
-    RBTGEC_NOVATE_SEDERUNT,
-    RBTGEC_RBRD_FILE,
-    RBTGEC_RECOGNOSCE_DEPOT, //
+    RBTGEC_RBRD_FILE, //
 };
 
 /// Placeholder moniker installed into RBRD before unmaking the freehold, so
@@ -137,7 +139,7 @@ fn rbtcgk_freehold_ensure_impl(ctx: &mut rbtcei_Context, dir: &Path) -> rbtcee_V
         ));
     }
 
-    let list_pre = match rbtcgf_invoke_logged(ctx, RBTGEC_LIST_DEPOT, &[], &[], dir, "list-pre") {
+    let list_pre = match rbtcgf_invoke_logged(ctx, RBTGEB_DEPOT_LIST_PEDIMENT, &[], &[], dir, "list-pre") {
         Ok(r) => r,
         Err(e) => {
             return rbtcee_Verdict::Fail(format!(
@@ -222,7 +224,7 @@ fn rbtcgk_freehold_ensure_impl(ctx: &mut rbtcei_Context, dir: &Path) -> rbtcee_V
         }
         let levy = match rbtcgf_invoke_logged(
             ctx,
-            RBTGEC_LEVY_DEPOT,
+            RBTGEB_DEPOT_LEVY_PEDIMENT,
             &[],
             &[],
             dir,
@@ -264,7 +266,7 @@ fn rbtcgk_freehold_ensure_impl(ctx: &mut rbtcei_Context, dir: &Path) -> rbtcee_V
     let fact_list = if reuse {
         list_pre
     } else {
-        match rbtcgf_invoke_logged(ctx, RBTGEC_LIST_DEPOT, &[], &[], dir, "list-present") {
+        match rbtcgf_invoke_logged(ctx, RBTGEB_DEPOT_LIST_PEDIMENT, &[], &[], dir, "list-present") {
             Ok(r) if r.exit_code == 0 => r,
             Ok(r) => {
                 return rbtcee_Verdict::Fail(format!(
@@ -317,7 +319,7 @@ fn rbtcgk_depot_recognosce(dir: &Path) -> rbtcee_Verdict {
 fn rbtcgk_depot_recognosce_impl(ctx: &mut rbtcei_Context, dir: &Path) -> rbtcee_Verdict {
     let recognosce = match rbtcgf_invoke_logged(
         ctx,
-        RBTGEC_RECOGNOSCE_DEPOT,
+        RBTGEB_DEPOT_RECOGNOSCE_PEDIMENT,
         &[],
         &[],
         dir,
@@ -431,7 +433,7 @@ fn rbtcgk_avow(dir: &Path) -> rbtcee_Verdict {
     rbtccc_with_ctx(|ctx| {
         let r = match rbtcgf_invoke_logged(
             ctx,
-            RBTGEC_CHECK_AVOWAL,
+            RBTGEB_ACCESS_FEDERATED_PROBE_PEDIMENT,
             &[],
             &[],
             dir,
@@ -453,7 +455,7 @@ fn rbtcgk_avow(dir: &Path) -> rbtcee_Verdict {
                 crate::rbtgeb_breviary::RBTGEB_AVOW_NOMINALIZATION,
                 r.exit_code,
                 RBTGEB_SEDERUNT_BASE,
-                RBTGEC_NOVATE_SEDERUNT,
+                RBTGEB_SEDERUNT_NOVATE_PEDIMENT,
                 r.stderr, //
             ));
         }
@@ -481,7 +483,7 @@ fn rbtcgk_gird_governor(dir: &Path) -> rbtcee_Verdict {
     rbtccc_with_ctx(|ctx| {
         let gird = match rbtcgf_invoke_logged(
             ctx,
-            RBTGEC_GIRD_POLITY,
+            RBTGEB_GOVERNOR_GIRD_PEDIMENT,
             &[RBTGEC_FREEHOLD_SUBJECT],
             &[],
             dir,
@@ -538,7 +540,7 @@ fn rbtcgk_brevet_don_impl(
     );
     let brevet = match rbtcgf_invoke_logged(
         ctx,
-        RBTGEC_BREVET_POLITY,
+        RBTGEB_CITIZEN_BREVET_PEDIMENT,
         &[RBTGEC_FREEHOLD_SUBJECT, mantle],
         &[],
         dir,
@@ -571,7 +573,7 @@ fn rbtcgk_brevet_don_impl(
     );
     let don = match rbtcgf_invoke_logged(
         ctx,
-        RBTGEC_CHECK_MANTLE,
+        RBTGEB_ACCESS_MANTLE_PROBE_PEDIMENT,
         &[mantle_token],
         &[],
         dir,

@@ -82,7 +82,7 @@ struct butj_Said {
 impl butj_Seat {
     fn butj_compose(name: &str) -> butj_Seat {
         let lure = bktu_Lure::bktu_compose(name);
-        let tabtarget = lure.bktu_substrate_seat(BUTJ_COORDINATOR);
+        let tabtarget = lure.bktrb_substrate_seat(BUTJ_COORDINATOR);
         butj_Seat { lure, tabtarget }
     }
 
@@ -103,7 +103,7 @@ impl butj_Seat {
             .iter()
             .map(|(name, value)| (*name, std::ffi::OsStr::new(*value)))
             .collect();
-        let out = self.lure.bktu_dispatch_stating(door, args, &stated);
+        let out = self.lure.bktrb_dispatch_stating(door, args, &stated);
         let mut text = String::from_utf8_lossy(&out.stdout).into_owned();
         text.push_str(&String::from_utf8_lossy(&out.stderr));
         butj_Said {
@@ -384,7 +384,7 @@ fn butj_a_cli_whose_furnish_sources_nothing_holds_both_regimes_kindled() {
     // furnish sources nothing and execs it through buc_execute; the CLI reads a
     // dispatch value and a config value behind both regimes' sentinels.
     let lure = bktu_Lure::bktu_compose("substrate-config-kindled");
-    let tabtarget = lure.bktu_substrate_seat(
+    let tabtarget = lure.bktrb_substrate_seat(
         "#!/bin/bash\n\
          set -euo pipefail\n\
          source \"${BURD_BURD_FILE}\"\n\
@@ -404,7 +404,7 @@ fn butj_a_cli_whose_furnish_sources_nothing_holds_both_regimes_kindled() {
          chmod +x \"${z_cli}\"\n\
          exec \"${z_cli}\" butj_show\n",
     );
-    let out = lure.bktu_dispatch(&tabtarget, &[]);
+    let out = lure.bktrb_dispatch(&tabtarget, &[]);
     let said = format!(
         "{}{}",
         String::from_utf8_lossy(&out.stdout),
@@ -430,7 +430,7 @@ fn butj_a_cli_whose_furnish_sources_nothing_holds_both_regimes_kindled() {
 #[test]
 fn butj_a_coordinator_handed_no_readable_file_dies_naming_the_pointer() {
     let lure = bktu_Lure::bktu_compose("substrate-config-pointer");
-    let tabtarget = lure.bktu_substrate_seat(
+    let tabtarget = lure.bktrb_substrate_seat(
         "#!/bin/bash\n\
          set -euo pipefail\n\
          source \"${BURD_BURD_FILE}\"\n\
@@ -440,7 +440,7 @@ fn butj_a_coordinator_handed_no_readable_file_dies_naming_the_pointer() {
          env BURD_BURD_FILE=\"${BURD_TEMP_DIR}/absent.env\" bash \"${z_cli}\" || z_status=$?\n\
          printf 'status=%s\\n' \"${z_status}\"\n",
     );
-    let out = lure.bktu_dispatch(&tabtarget, &[]);
+    let out = lure.bktrb_dispatch(&tabtarget, &[]);
     let said = format!(
         "{}{}",
         String::from_utf8_lossy(&out.stdout),
@@ -477,7 +477,7 @@ fn butj_a_dispatch_line_carrying_a_space_and_a_parenthesis_reads_alike_in_bash_a
     // estate's one regime reader reads the same file outside a shell.
     let value = "a value (with) a space";
     let lure = bktu_Lure::bktu_compose("substrate-config-grammar");
-    let tabtarget = lure.bktu_substrate_seat(&format!(
+    let tabtarget = lure.bktrb_substrate_seat(&format!(
         "#!/bin/bash\n\
          set -euo pipefail\n\
          source \"${{BURD_BURD_FILE}}\"\n\
@@ -486,7 +486,7 @@ fn butj_a_dispatch_line_carrying_a_space_and_a_parenthesis_reads_alike_in_bash_a
          bash -c 'source \"$1\"; printf \"%s\\n\" \"${{BUTJ_SPACED}}\"' butj \"${{z_line}}\" > \"${{BURD_CONFIG_DIR}}/../bash.txt\"\n",
         value = value, //
     ));
-    let out = lure.bktu_dispatch(&tabtarget, &[]);
+    let out = lure.bktrb_dispatch(&tabtarget, &[]);
     assert_eq!(
         out.status.code(),
         Some(0),

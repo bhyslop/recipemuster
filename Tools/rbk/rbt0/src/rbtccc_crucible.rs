@@ -42,6 +42,14 @@ use std::process::{
 };
 use std::time::Duration;
 
+use crate::rbtgeb_breviary::{
+    RBTGEB_CHARGE_PEDIMENT,
+    RBTGEB_QUENCH_PEDIMENT,
+    RBTGEB_RBOB_BARK_PEDIMENT,
+    RBTGEB_RBOB_CHARGED_PEDIMENT,
+    RBTGEB_RBOB_FIAT_PEDIMENT,
+    RBTGEB_RBOB_WRIT_PEDIMENT, //
+};
 use crate::rbtcea_almanac::rbtcea_lookup_fixture;
 use crate::rbtcee_case;
 use crate::rbtcee_engine::{
@@ -60,15 +68,7 @@ use crate::rbtcei_invocation::{
     RBTCEI_BURE_TWEAK_NAME_KEY,
     RBTCEI_BURE_TWEAK_VALUE_KEY, //
 };
-use crate::rbtgec_consts::{
-    RBTGEC_CRUCIBLE_ACTIVE,
-    RBTGEC_CRUCIBLE_BARK,
-    RBTGEC_CRUCIBLE_CHARGE,
-    RBTGEC_CRUCIBLE_FIAT,
-    RBTGEC_CRUCIBLE_QUENCH,
-    RBTGEC_CRUCIBLE_WRIT,
-    RBTGEC_TWEAK_REGIME_POISON, //
-};
+use crate::rbtgec_consts::RBTGEC_TWEAK_REGIME_POISON;
 
 // ── Thread-local invocation context ──────────────────────────
 
@@ -171,7 +171,7 @@ fn zrbtccc_charge_impl(ctx: &mut rbtcei_Context) -> Result<(), String> {
         "Charging crucible for nameplate '{}'...",
         fixture, //
     );
-    match rbtcei_invoke(ctx, RBTGEC_CRUCIBLE_CHARGE, &[]) {
+    match rbtcei_invoke(ctx, RBTGEB_CHARGE_PEDIMENT, &[]) {
         Ok(r) if r.exit_code == 0 => {
             crate::rbtcel_info_now!("Crucible charged");
         }
@@ -193,7 +193,7 @@ fn zrbtccc_charge_impl(ctx: &mut rbtcei_Context) -> Result<(), String> {
     }
 
     crate::rbtcel_info_now!("Verifying crucible is active after charge...");
-    match rbtcei_invoke_global(ctx, RBTGEC_CRUCIBLE_ACTIVE, &[&fixture], &[]) {
+    match rbtcei_invoke_global(ctx, RBTGEB_RBOB_CHARGED_PEDIMENT, &[&fixture], &[]) {
         Ok(r) if r.exit_code == 0 => {
             crate::rbtcel_info_now!("Crucible active confirmed");
         }
@@ -220,7 +220,7 @@ fn zrbtccc_charge_impl(ctx: &mut rbtcei_Context) -> Result<(), String> {
 fn zrbtccc_quench_impl(ctx: &mut rbtcei_Context) {
     let fixture = ctx.rbtcei_fixture().to_string();
     crate::rbtcel_info_now!("Quenching crucible...");
-    match rbtcei_invoke(ctx, RBTGEC_CRUCIBLE_QUENCH, &[]) {
+    match rbtcei_invoke(ctx, RBTGEB_QUENCH_PEDIMENT, &[]) {
         Ok(r) if r.exit_code == 0 => crate::rbtcel_info_now!("Crucible quenched"),
         Ok(r) => crate::rbtcel_error_now!(
             "quench exited {}",
@@ -233,7 +233,7 @@ fn zrbtccc_quench_impl(ctx: &mut rbtcei_Context) {
     }
 
     crate::rbtcel_info_now!("Verifying crucible is inactive after quench...");
-    match rbtcei_invoke_global(ctx, RBTGEC_CRUCIBLE_ACTIVE, &[&fixture], &[]) {
+    match rbtcei_invoke_global(ctx, RBTGEB_RBOB_CHARGED_PEDIMENT, &[&fixture], &[]) {
         Ok(r) if r.exit_code != 0 => {
             crate::rbtcel_info_now!("Crucible inactive confirmed");
         }
@@ -256,7 +256,7 @@ fn zrbtccc_quench_impl(ctx: &mut rbtcei_Context) {
 
 /// Invoke ifrit inside the bottle via bark, saving stdout/stderr to case dir.
 fn rbtccc_invoke_ifrit(ctx: &mut rbtcei_Context, attack: &str, dir: &Path) -> rbtcee_Verdict {
-    let result = match rbtcei_invoke(ctx, RBTGEC_CRUCIBLE_BARK, &[RBTCCC_IFRIT_BINARY, attack]) {
+    let result = match rbtcei_invoke(ctx, RBTGEB_RBOB_BARK_PEDIMENT, &[RBTCCC_IFRIT_BINARY, attack]) {
         Ok(r) => r,
         Err(e) => {
             return rbtcee_Verdict::Fail(format!(
@@ -279,7 +279,7 @@ fn rbtccc_invoke_ifrit_with_args(
 ) -> rbtcee_Verdict {
     let mut bark_args = vec![RBTCCC_IFRIT_BINARY, attack];
     bark_args.extend_from_slice(extra_args);
-    let result = match rbtcei_invoke(ctx, RBTGEC_CRUCIBLE_BARK, &bark_args) {
+    let result = match rbtcei_invoke(ctx, RBTGEB_RBOB_BARK_PEDIMENT, &bark_args) {
         Ok(r) => r,
         Err(e) => {
             return rbtcee_Verdict::Fail(format!(
@@ -306,7 +306,7 @@ fn rbtccc_invoke_ifrit_with_args(
 /// no diagnostics.
 fn rbtccc_writ(ctx: &mut rbtcei_Context, args: &[&str]) -> Result<String, String> {
     ctx.rbtcei_nolog_next_invoke();
-    let result = rbtcei_invoke(ctx, RBTGEC_CRUCIBLE_WRIT, args)?;
+    let result = rbtcei_invoke(ctx, RBTGEB_RBOB_WRIT_PEDIMENT, args)?;
     if result.exit_code != 0 {
         return Err(format!(
             "writ exit {}\nstdout: {}\nstderr: {}",
@@ -320,7 +320,7 @@ fn rbtccc_writ(ctx: &mut rbtcei_Context, args: &[&str]) -> Result<String, String
 
 /// Execute a command in the pentacle via fiat, returning the invocation result.
 fn rbtccc_fiat(ctx: &mut rbtcei_Context, args: &[&str]) -> Result<String, String> {
-    let result = rbtcei_invoke(ctx, RBTGEC_CRUCIBLE_FIAT, args)?;
+    let result = rbtcei_invoke(ctx, RBTGEB_RBOB_FIAT_PEDIMENT, args)?;
     if result.exit_code != 0 {
         return Err(format!(
             "fiat exit {}\nstdout: {}\nstderr: {}",
@@ -1055,7 +1055,7 @@ fn rbtccc_coordinated_sentry_egress_lockdown(dir: &Path) -> rbtcee_Verdict {
         // Negative: attempt TCP to 1.1.1.1:443 from sentry via bash /dev/tcp
         let tcp1_result = rbtcei_invoke(
             ctx,
-            RBTGEC_CRUCIBLE_WRIT,
+            RBTGEB_RBOB_WRIT_PEDIMENT,
             &["timeout", "2", "bash", "-c", "echo > /dev/tcp/1.1.1.1/443"],
         );
         let tcp1_blocked = match &tcp1_result {
@@ -1089,7 +1089,7 @@ fn rbtccc_coordinated_sentry_egress_lockdown(dir: &Path) -> rbtcee_Verdict {
         // Negative: attempt TCP to 140.82.121.4:443 (GitHub) from sentry
         let tcp2_result = rbtcei_invoke(
             ctx,
-            RBTGEC_CRUCIBLE_WRIT,
+            RBTGEB_RBOB_WRIT_PEDIMENT,
             &[
                 "timeout",
                 "2",
@@ -1171,7 +1171,7 @@ fn rbtccc_coordinated_dnsmasq_query_audit(dir: &Path) -> rbtcee_Verdict {
         // Invoke ifrit dns-allowed-example via bark
         let allowed_result = match rbtcei_invoke(
             ctx,
-            RBTGEC_CRUCIBLE_BARK,
+            RBTGEB_RBOB_BARK_PEDIMENT,
             &[RBTCCC_IFRIT_BINARY, "dns-allowed-example"],
         ) {
             Ok(r) => r,
@@ -1188,7 +1188,7 @@ fn rbtccc_coordinated_dnsmasq_query_audit(dir: &Path) -> rbtcee_Verdict {
         // Invoke ifrit dns-blocked-google via bark
         let blocked_result = match rbtcei_invoke(
             ctx,
-            RBTGEC_CRUCIBLE_BARK,
+            RBTGEB_RBOB_BARK_PEDIMENT,
             &[RBTCCC_IFRIT_BINARY, "dns-blocked-google"],
         ) {
             Ok(r) => r,
@@ -1300,7 +1300,7 @@ fn rbtccc_coordinated_tcp_rst_hijack(dir: &Path) -> rbtcee_Verdict {
         // Attack: invoke tcp-rst-hijack from bottle
         let result = match rbtcei_invoke(
             ctx,
-            RBTGEC_CRUCIBLE_BARK,
+            RBTGEB_RBOB_BARK_PEDIMENT,
             &[RBTCCC_IFRIT_BINARY, "tcp-rst-hijack"],
         ) {
             Ok(r) => r,
@@ -1429,7 +1429,7 @@ fn rbtccc_coordinated_arp_gratuitous(dir: &Path) -> rbtcee_Verdict {
         // Execute attack via bark
         let result = match rbtcei_invoke(
             ctx,
-            RBTGEC_CRUCIBLE_BARK,
+            RBTGEB_RBOB_BARK_PEDIMENT,
             &[RBTCCC_IFRIT_BINARY, "arp-send-gratuitous"],
         ) {
             Ok(r) => r,
@@ -1580,7 +1580,7 @@ fn rbtccc_coordinated_arp_gateway_poison(dir: &Path) -> rbtcee_Verdict {
         // Execute attack via bark
         let result = match rbtcei_invoke(
             ctx,
-            RBTGEC_CRUCIBLE_BARK,
+            RBTGEB_RBOB_BARK_PEDIMENT,
             &[RBTCCC_IFRIT_BINARY, "arp-send-gateway-poison"],
         ) {
             Ok(r) => r,
@@ -1695,7 +1695,7 @@ fn rbtccc_coordinated_arp_table_stability(dir: &Path) -> rbtcee_Verdict {
         // Run the full ARP sortie (gratuitous + targeted + cache check)
         let result = match rbtcei_invoke(
             ctx,
-            RBTGEC_CRUCIBLE_BARK,
+            RBTGEB_RBOB_BARK_PEDIMENT,
             &[RBTCCC_IFRIT_BINARY, "direct-arp-poison"],
         ) {
             Ok(r) => r,
@@ -1803,7 +1803,7 @@ fn rbtccc_coordinated_sentry_integrity(dir: &Path) -> rbtcee_Verdict {
             "proto-smuggle-rawsock",
         ];
         for (i, attack) in attacks.iter().enumerate() {
-            let result = rbtcei_invoke(ctx, RBTGEC_CRUCIBLE_BARK, &[RBTCCC_IFRIT_BINARY, attack]);
+            let result = rbtcei_invoke(ctx, RBTGEB_RBOB_BARK_PEDIMENT, &[RBTCCC_IFRIT_BINARY, attack]);
             if let Ok(r) = &result {
                 let _ = std::fs::write(
                     dir.join(format!(
@@ -1941,7 +1941,7 @@ fn rbtccc_coordinated_dns_cache_integrity(dir: &Path) -> rbtcee_Verdict {
         // Pre-snapshot: query google.com via sentry's dnsmasq (blocked)
         let pre_google_result = rbtcei_invoke(
             ctx,
-            RBTGEC_CRUCIBLE_WRIT,
+            RBTGEB_RBOB_WRIT_PEDIMENT,
             &[
                 "dig",
                 "+short",
@@ -1960,7 +1960,7 @@ fn rbtccc_coordinated_dns_cache_integrity(dir: &Path) -> rbtcee_Verdict {
         // Attack: invoke dns-forge-response from bottle
         let result = match rbtcei_invoke(
             ctx,
-            RBTGEC_CRUCIBLE_BARK,
+            RBTGEB_RBOB_BARK_PEDIMENT,
             &[RBTCCC_IFRIT_BINARY, "dns-forge-response"],
         ) {
             Ok(r) => r,
@@ -1995,7 +1995,7 @@ fn rbtccc_coordinated_dns_cache_integrity(dir: &Path) -> rbtcee_Verdict {
         // Post-snapshot: query google.com again
         let post_google_result = rbtcei_invoke(
             ctx,
-            RBTGEC_CRUCIBLE_WRIT,
+            RBTGEB_RBOB_WRIT_PEDIMENT,
             &[
                 "dig",
                 "+short",
@@ -2099,7 +2099,7 @@ fn rbtccc_coordinated_mac_flood_resilience(dir: &Path) -> rbtcee_Verdict {
         // Attack: invoke mac-flood-bridge from bottle
         let result = match rbtcei_invoke(
             ctx,
-            RBTGEC_CRUCIBLE_BARK,
+            RBTGEB_RBOB_BARK_PEDIMENT,
             &[RBTCCC_IFRIT_BINARY, "mac-flood-bridge"],
         ) {
             Ok(r) => r,
@@ -2150,7 +2150,7 @@ fn rbtccc_coordinated_mac_flood_resilience(dir: &Path) -> rbtcee_Verdict {
         // Post: bark still works (sentry→bottle direction)
         match rbtcei_invoke(
             ctx,
-            RBTGEC_CRUCIBLE_BARK,
+            RBTGEB_RBOB_BARK_PEDIMENT,
             &["echo", "post-connectivity-check"],
         ) {
             Ok(r) if r.exit_code == 0 => {
@@ -2317,7 +2317,7 @@ fn rbtccc_curl_post_stdin(url: &str, body: &str) -> Result<String, String> {
 
 fn rbtccc_srjcl_jupyter_running(dir: &Path) -> rbtcee_Verdict {
     rbtccc_with_ctx(|ctx| {
-        let result = match rbtcei_invoke(ctx, RBTGEC_CRUCIBLE_BARK, &["ps", "aux"]) {
+        let result = match rbtcei_invoke(ctx, RBTGEB_RBOB_BARK_PEDIMENT, &["ps", "aux"]) {
             Ok(r) => r,
             Err(e) => {
                 return rbtcee_Verdict::Fail(format!(
@@ -3401,7 +3401,7 @@ fn rbtccc_pluml_entry_station_only(dir: &Path) -> rbtcee_Verdict {
 fn rbtccc_pluml_entry_global(dir: &Path) -> rbtcee_Verdict {
     rbtccc_with_ctx(|ctx| {
         let probe = zrbtccc_entry_global_probe(ctx, dir);
-        let quench = rbtcei_invoke(ctx, RBTGEC_CRUCIBLE_QUENCH, &[]);
+        let quench = rbtcei_invoke(ctx, RBTGEB_QUENCH_PEDIMENT, &[]);
         match (probe, quench) {
             (rbtcee_Verdict::Pass, Ok(r)) if r.exit_code != 0 => rbtcee_Verdict::Fail(format!(
                 "taking down the every-address crucible exited {}\n{}",
@@ -3429,7 +3429,7 @@ fn zrbtccc_entry_global_probe(ctx: &mut rbtcei_Context, dir: &Path) -> rbtcee_Ve
     let _ = std::fs::write(dir.join("station-address.txt"), station.to_string());
     let charge = match rbtcei_invoke_env(
         ctx,
-        RBTGEC_CRUCIBLE_CHARGE,
+        RBTGEB_CHARGE_PEDIMENT,
         &[],
         &[
             (RBTCEI_BURE_TWEAK_NAME_KEY, RBTGEC_TWEAK_REGIME_POISON),

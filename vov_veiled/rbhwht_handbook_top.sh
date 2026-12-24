@@ -24,17 +24,16 @@ rbhwht_handbook_top() {
   buh_e
   buh_section  "Onboarding — role-based walkthroughs"
   buh_line     "  Per-role setup guides with health probes."
-  buh_tt       "  Start here:   " "${RBZ_ONBOARD_START_HERE}"
-  buh_tt       "  Crash course: " "${RBZ_ONBOARD_CRASH_COURSE}"
+  buh_tt       "  Start here:   " "${RBCG_RBHOSH_START_HERE_PEDIMENT}"
+  buh_tt       "  Crash course: " "${RBCG_RBHOCC_CRASH_COURSE_PEDIMENT}"
   buh_e
   buh_section  "Payor — billing and OAuth ceremonies"
   buh_line     "  GCP project ownership, OAuth consent, credential refresh."
-  buh_tt       "  Establish: " "${RBZ_PAYOR_ESTABLISH}"
-  buh_tt       "  Quota:     " "${RBZ_QUOTA_BUILD}"
+  buh_tt       "  Establish: " "${RBCG_PAYOR_ESTABLISH_PEDIMENT}"
+  buh_tt       "  Quota:     " "${RBCG_QUOTA_BUILD_PEDIMENT}"
   buh_e
   buh_section  "Windows — test infrastructure"
   buh_line     "  SSH access, WSL, Cygwin, Docker for Windows-hosted testing."
-  buh_tt       "  Full setup: " "${RBZ_HANDBOOK_WINDOWS}"
 
 }
 

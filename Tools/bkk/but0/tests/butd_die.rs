@@ -110,7 +110,7 @@ fn butd_the_die_path_speaks_with_no_transcript_standing() {
         ));
     }
 
-    let tabtarget = lure.bktu_substrate_seat(&format!(
+    let tabtarget = lure.bktrb_substrate_seat(&format!(
         "#!/bin/bash\n\
          set -euo pipefail\n\
          unset BURD_TRANSCRIPT\n\
@@ -126,7 +126,7 @@ fn butd_the_die_path_speaks_with_no_transcript_standing() {
     let mut first = String::new();
 
     for trial in 0..BUTD_TRIALS {
-        let out = lure.bktu_dispatch(&tabtarget, &[]);
+        let out = lure.bktrb_dispatch(&tabtarget, &[]);
 
         // THE DISPATCH MERGES THE COORDINATOR'S STREAMS into one record, which is
         // the substrate's own law rather than a fact about this hurdle, so the

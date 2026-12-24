@@ -163,7 +163,7 @@ rbhpf_federation_entra() {
   buh_e
   buh_section  "7. Validate and Commit:"
   buh_line     "   Run:"
-  buh_tt       "      " "${RBZ_VALIDATE_FEDERATION}" "" ""
+  buh_tt       "      " "${RBCG_RBRF_VALIDATE_PEDIMENT}" "" ""
   buh_line     "   Every value is a public identifier, so the file ships committed — commit it"
   buh_line     "   with your usual workflow before founding anything against it."
   buh_e
@@ -188,7 +188,7 @@ rbhpf_federation_entra() {
   buh_line     "   With the ${RBCG_FOEDUS_BASE} values committed, ${RBCG_MANOR_AFFIANCE_BASE} seats the provider under the"
   buh_line     "   ${RBCG_MANOR_POSSESSIVE} workforce pool (${RBCG_PAYOR_BASE} work, autonomous from here), naming the"
   buh_line     "   ${RBCG_FOEDUS_BASE} directory from step 6:"
-  buh_tt       "      " "${RBZ_AFFIANCE_MANOR}" "" " rbef_entrada"
+  buh_tt       "      " "${RBCG_MANOR_AFFIANCE_PEDIMENT}" "" " rbef_entrada"
 
 }
 

@@ -126,7 +126,7 @@ buc_step "Regenerating derived files"
 rbz_generate_context "${BURD_TABTARGET_DIR}" "${RBCC_tabtarget_context_file}" \
   || buc_die_now "Failed to regenerate tabtarget context"
 rbz_generate_consts  "${RBCC_rbtdgc_consts_file}" \
-  || buc_die_now "Failed to regenerate colophon consts"
+  || buc_die_now "Failed to regenerate Rust consts"
 
 buc_success "Tree lustrated and derived files regenerated"
 

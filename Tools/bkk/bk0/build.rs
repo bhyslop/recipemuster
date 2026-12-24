@@ -79,13 +79,13 @@ use std::process::Command;
 #[path = "src/bkcf_guard.rs"]
 mod bkcf_guard;
 
-// EVERY DECLARATION HERE STANDS INSIDE `main`, and that is the naming law rather
-// than a style. A file cargo names carries no prefix of its own, so a prefixed
-// declaration at this file's margin wears a prefix the file cannot answer for.
-// What the law exempts is the function body: a const or a nested fn declared
-// inside one is exported by nothing and reachable from nowhere else, so no grep
-// can land wrong and no discussion can be ambiguous about which one is meant.
-// Moving them inward is therefore the repair, not a dodge around the reading.
+// EVERY DECLARATION HERE STANDS INSIDE `main`, by choice and not by law. A file
+// cargo names carries no prefix of its own, so what it declares wears the
+// crate's own letters extended by the one letter fixed for a build script, `b`:
+// `ZBKB_` and `zbkb_` here, as `ZBKM_` in `main.rs`. A declaration at this file's
+// margin is lawful wearing them, and one inside `main` wears them as well. The
+// choice is for reach: a const or a nested fn declared inside a function body is
+// exported by nothing and reachable from nowhere else.
 fn main() {
     /// The kennel's own pin file, beside this script.
     const ZBKB_PIN_FILE: &str = "rust-toolchain.toml";

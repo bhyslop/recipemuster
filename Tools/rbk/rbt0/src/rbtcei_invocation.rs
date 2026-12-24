@@ -32,16 +32,14 @@ use std::path::{
 use std::process::Command;
 use std::sync::OnceLock;
 
+use crate::rbtgeb_breviary::RBTGEB_ARK_ORDAIN_PEDIMENT;
 use crate::rbtcee_engine::rbtcee_Verdict;
 use crate::rbtcep_platform::{
     rbtcep_is_cygwin,
     rbtcep_native_to_posix,
     rbtcep_posix_to_native, //
 };
-use crate::rbtgec_consts::{
-    RBTGEC_ORDAIN_HALLMARK,
-    RBTGEC_VERB_ORDAIN, //
-};
+use crate::rbtgec_consts::RBTGEC_VERB_ORDAIN;
 
 /// BUK dispatch output subdirectory — tabtargets write facts to BURV_OUTPUT_ROOT_DIR/current.
 /// Matches BURD_OUTPUT_DIR = "${BURC_OUTPUT_ROOT_DIR}/current" from bud_dispatch.sh.
@@ -973,7 +971,7 @@ pub(crate) fn rbtcei_ordain_capture(
         ctx,
         RBTGEC_VERB_ORDAIN,
         vessel_dir,
-        RBTGEC_ORDAIN_HALLMARK,
+        RBTGEB_ARK_ORDAIN_PEDIMENT,
         &[vessel_dir],
         extra_env,
         dir,
@@ -1011,7 +1009,7 @@ pub(crate) fn rbtcei_ordain_capture_full(
         ctx,
         RBTGEC_VERB_ORDAIN,
         vessel_dir,
-        RBTGEC_ORDAIN_HALLMARK,
+        RBTGEB_ARK_ORDAIN_PEDIMENT,
         &[vessel_dir],
         extra_env,
         dir,

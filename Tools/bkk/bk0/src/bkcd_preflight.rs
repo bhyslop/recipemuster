@@ -88,11 +88,13 @@ use crate::bkco_output::{
 };
 use crate::bkcq_kibble;
 use crate::bkcq_kibble::BKCQ_NEXTEST;
-use crate::bkcr_resolve::bkcr_Collar;
+use crate::bkcra_palisade;
+use crate::bkcre_resolve::bkcre_Collar;
+use crate::bkcrs_seat;
+use crate::bkcrs_seat::bkcrs_Seat;
 use crate::bkcx_python;
 use crate::bkcx_python::{
     bkcx_Collar,
-    bkcx_Seat,
     BKCX_UV, //
 };
 
@@ -148,7 +150,7 @@ pub struct bkcd_Ready {
     pub absent: Vec<bkcd_Absence>,
     /// Every python suite collar unhitched here, beside its project's
     /// declaration, in walk order.
-    pub unhitched: Vec<(String, bkcx_python::bkcx_Unhitched)>,
+    pub unhitched: Vec<(String, bkcra_palisade::bkcra_Unhitched)>,
 }
 
 /// Every precondition the walk's own declarations state and this tree does not
@@ -181,18 +183,18 @@ pub struct bkcd_Ready {
 /// writing.
 pub fn bkcd_preflight_at(
     repository: &Path,
-    dispatch: &crate::bkcr_resolve::bkcr_Dispatch,
+    dispatch: &crate::bkcrd_dispatch::bkcrd_Dispatch,
     feedroom: &bkcq_kibble::bkcq_Feedroom,
     geography: &bkce_Geography,
-    collars: &[bkcr_Collar],
-    python: &[(&bkcx_Collar, &bkcx_Seat)],
+    collars: &[bkcre_Collar],
+    python: &[(&bkcx_Collar, &bkcrs_Seat)],
 ) -> Result<bkcd_Ready, String> {
     let mut absent: Vec<bkcd_Absence> = Vec::new();
-    let mut unhitched: Vec<(String, bkcx_python::bkcx_Unhitched)> = Vec::new();
+    let mut unhitched: Vec<(String, bkcra_palisade::bkcra_Unhitched)> = Vec::new();
     let mut uv_absent = false;
     let mut uv_declared = false;
 
-    for instance in bkcq_kibble::bkcq_walk(repository, dispatch.bkcr_weaned())? {
+    for instance in bkcq_kibble::bkcq_walk(repository, dispatch.bkcrd_weaned())? {
         let name = match instance.file_name() {
             Some(name) => name.to_string_lossy().into_owned(),
             None => continue,
@@ -200,7 +202,7 @@ pub fn bkcd_preflight_at(
 
         uv_declared |= name == BKCX_UV;
 
-        let resolved = bkcq_kibble::bkcq_resolve(repository, dispatch.bkcr_weaned(), &name)?;
+        let resolved = bkcq_kibble::bkcq_resolve(repository, dispatch.bkcrd_weaned(), &name)?;
 
         // AN UNSOUND KIBBLE IS NOT AN ABSENCE, and is stepped over here rather
         // than reported as one. Its findings are the collar walk's to report and
@@ -226,7 +228,7 @@ pub fn bkcd_preflight_at(
                 ),
                 at: residence,
                 stands: None,
-                supply: bkco_call(dispatch.bkcr_tabtargets(), BKCO_VERB_HEEL, Some(&name)),
+                supply: bkco_call(dispatch.bkcrd_tabtargets(), BKCO_VERB_HEEL, Some(&name)),
                 heel: Some(name.clone()),
                 strike: Vec::new(),
                 brood: None,
@@ -235,7 +237,7 @@ pub fn bkcd_preflight_at(
     }
 
     for collar in collars {
-        if !collar.bkcr_app() {
+        if !collar.bkcre_app() {
             continue;
         }
 
@@ -243,12 +245,17 @@ pub fn bkcd_preflight_at(
             repository,
             geography,
             collar,
-            dispatch.bkcr_tabtargets(),
+            dispatch.bkcrd_tabtargets(),
             &mut absent,
         )?;
     }
 
-    zbkcd_exergues(repository, collars, dispatch.bkcr_tabtargets(), &mut absent)?;
+    zbkcd_exergues(
+        repository,
+        collars,
+        dispatch.bkcrd_tabtargets(),
+        &mut absent,
+    )?;
 
     zbkcd_sets(repository, dispatch, collars, &mut absent)?;
 
@@ -305,7 +312,7 @@ pub const BKCD_EXEMPLAR: &str = "bkepn_suite";
 /// path.
 ///
 /// THE DECLARATION IS READ FROM THE BROOD THAT CARRIES IT, through this dispatch
-/// reading that brood as its set (`bkcr_from_brood`), so every reading below is
+/// reading that brood as its set (`bkcrd_from_brood`), so every reading below is
 /// the one a weaned copy would be read by. A tree whose tools carry no brood of
 /// that name holds nothing to read, and its suite of that name is its own.
 ///
@@ -319,10 +326,10 @@ pub const BKCD_EXEMPLAR: &str = "bkepn_suite";
 /// it would send a reader to a converge that refuses.
 fn zbkcd_reached(
     repository: &Path,
-    dispatch: &crate::bkcr_resolve::bkcr_Dispatch,
+    dispatch: &crate::bkcrd_dispatch::bkcrd_Dispatch,
     feedroom: &bkcq_kibble::bkcq_Feedroom,
-    collars: &[bkcr_Collar],
-    python: &[(&bkcx_Collar, &bkcx_Seat)],
+    collars: &[bkcre_Collar],
+    python: &[(&bkcx_Collar, &bkcrs_Seat)],
     absent: &mut Vec<bkcd_Absence>,
 ) -> Result<(), String> {
     let mut reached: Vec<(&str, &str)> = Vec::new();
@@ -346,7 +353,7 @@ fn zbkcd_reached(
         return Ok(());
     }
 
-    let weaned = dispatch.bkcr_weaned();
+    let weaned = dispatch.bkcrd_weaned();
     let mut held: Vec<String> = Vec::new();
     for instance in bkcq_kibble::bkcq_walk(repository, weaned)?
         .into_iter()
@@ -364,7 +371,7 @@ fn zbkcd_reached(
             continue;
         }
 
-        let Some(brood) = crate::bkcr_resolve::bkcr_brood_of(repository, need)? else {
+        let Some(brood) = crate::bkcrd_dispatch::bkcrd_brood_of(repository, need)? else {
             continue;
         };
 
@@ -397,7 +404,7 @@ fn zbkcd_reached(
             ),
             at: residence,
             stands: None,
-            supply: bkco_call(dispatch.bkcr_tabtargets(), BKCO_VERB_REBED, None),
+            supply: bkco_call(dispatch.bkcrd_tabtargets(), BKCO_VERB_REBED, None),
             heel: Some(need.to_string()),
             strike: Vec::new(),
             brood: Some(brood),
@@ -405,7 +412,7 @@ fn zbkcd_reached(
     }
 
     for (need, suite, brood) in environments {
-        let bred = dispatch.bkcr_from_brood(&brood);
+        let bred = dispatch.bkcrd_from_brood(&brood);
 
         let resolved = bkcx_python::bkcx_resolve(repository, &bred, need)?;
         if !resolved.findings.is_empty() {
@@ -413,7 +420,7 @@ fn zbkcd_reached(
         }
 
         let collar = resolved.collar;
-        let seat = bkcx_python::bkcx_seat(&bred, &collar)?;
+        let seat = bkcrs_seat::bkcrs_seat(&bred, &collar)?;
 
         if python
             .iter()
@@ -434,18 +441,18 @@ fn zbkcd_reached(
                 .is_file();
 
         let unanswered = if uv_placed {
-            bkcx_python::bkcx_unanswered_at(repository, &bred, &collar, &seat)?
+            bkcra_palisade::bkcra_unanswered_at(repository, &bred, &collar, &seat)?
         } else {
-            bkcx_python::bkcx_marque_at(repository, &collar, &seat)?
+            bkcra_palisade::bkcra_marque_at(repository, &collar, &seat)?
         };
 
         let Some(unanswered) = unanswered else {
             continue;
         };
 
-        let heel = unanswered.bkcx_heel(&collar);
+        let heel = unanswered.bkcra_heel(&collar);
         let supply = match heel {
-            Some(_) => bkco_call(dispatch.bkcr_tabtargets(), BKCO_VERB_REBED, None),
+            Some(_) => bkco_call(dispatch.bkcrd_tabtargets(), BKCO_VERB_REBED, None),
             None => format!(
                 "the kit's own lock at {} no longer answers its manifest — a defect of the kit, \
                  repaired where the kit is made and carried here by its next delivery",
@@ -459,11 +466,11 @@ fn zbkcd_reached(
                  the kit's own suite '{}' reaches",
                 need,
                 collar.bkcx_project().display(),
-                bkcx_python::bkcx_pinned(repository, &collar)?,
+                bkcrs_seat::bkcrs_pinned(repository, &collar)?,
                 suite, //
             ),
             at: seat.environment.clone(),
-            stands: unanswered.bkcx_plaint(&collar, &seat),
+            stands: unanswered.bkcra_plaint(&collar, &seat),
             supply,
             heel,
             strike: Vec::new(),
@@ -502,14 +509,14 @@ fn zbkcd_reached(
 /// declaration reading either, the environment's record standing alone.
 fn zbkcd_environments(
     repository: &Path,
-    dispatch: &crate::bkcr_resolve::bkcr_Dispatch,
-    python: &[(&bkcx_Collar, &bkcx_Seat)],
+    dispatch: &crate::bkcrd_dispatch::bkcrd_Dispatch,
+    python: &[(&bkcx_Collar, &bkcrs_Seat)],
     uv_absent: bool,
     uv_declared: bool,
     absent: &mut Vec<bkcd_Absence>,
-    unhitched: &mut Vec<(String, bkcx_python::bkcx_Unhitched)>,
+    unhitched: &mut Vec<(String, bkcra_palisade::bkcra_Unhitched)>,
 ) -> Result<(), String> {
-    let mut seen: Vec<(&Path, Option<bkcx_python::bkcx_Unhitched>)> = Vec::new();
+    let mut seen: Vec<(&Path, Option<bkcra_palisade::bkcra_Unhitched>)> = Vec::new();
 
     for (collar, seat) in python {
         if let Some((_, declared)) = seen
@@ -525,7 +532,7 @@ fn zbkcd_environments(
         let declared = if uv_absent || !uv_declared {
             None
         } else {
-            bkcx_python::bkcx_unhitched_at(repository, dispatch, collar, seat)?
+            bkcra_palisade::bkcra_unhitched_at(repository, dispatch, collar, seat)?
         };
 
         seen.push((seat.environment.as_path(), declared.clone()));
@@ -536,9 +543,9 @@ fn zbkcd_environments(
         }
 
         let unanswered = if uv_absent {
-            bkcx_python::bkcx_marque_at(repository, collar, seat)?
+            bkcra_palisade::bkcra_marque_at(repository, collar, seat)?
         } else {
-            bkcx_python::bkcx_unanswered_at(repository, dispatch, collar, seat)?
+            bkcra_palisade::bkcra_unanswered_at(repository, dispatch, collar, seat)?
         };
 
         let Some(unanswered) = unanswered else {
@@ -551,9 +558,9 @@ fn zbkcd_environments(
                 collar.name, //
             ),
             at: seat.environment.clone(),
-            stands: unanswered.bkcx_plaint(collar, seat),
-            supply: unanswered.bkcx_supply(collar, dispatch.bkcr_tabtargets()),
-            heel: unanswered.bkcx_heel(collar),
+            stands: unanswered.bkcra_plaint(collar, seat),
+            supply: unanswered.bkcra_supply(collar, dispatch.bkcrd_tabtargets()),
+            heel: unanswered.bkcra_heel(collar),
             strike: Vec::new(),
             brood: None,
         });
@@ -570,8 +577,8 @@ fn zbkcd_environments(
 /// names the doors that strike this collar, in the order the tree fixes, and
 /// every one of them is named. A collar declaring none is handed the kennel's
 /// own converge, which is the one act this kit can promise.
-fn zbkcd_supply(collar: &bkcr_Collar, tabtargets: Option<&Path>) -> String {
-    let strike = collar.bkcr_strike();
+fn zbkcd_supply(collar: &bkcre_Collar, tabtargets: Option<&Path>) -> String {
+    let strike = collar.bkcre_strike();
 
     if strike.is_empty() {
         bkco_call(tabtargets, BKCO_VERB_HEEL, Some(&collar.name))
@@ -587,8 +594,8 @@ fn zbkcd_supply(collar: &bkcr_Collar, tabtargets: Option<&Path>) -> String {
 /// though heel would build its crate: the strike is the tree's own build door,
 /// and a heel standing in for it would skip whatever else that door does — an
 /// exergue struck, a seat laid — and seat a residence the tree never asked for.
-fn zbkcd_heel(collar: &bkcr_Collar) -> Option<String> {
-    if collar.bkcr_strike().is_empty() {
+fn zbkcd_heel(collar: &bkcre_Collar) -> Option<String> {
+    if collar.bkcre_strike().is_empty() {
         Some(collar.name.clone())
     } else {
         None
@@ -598,9 +605,9 @@ fn zbkcd_heel(collar: &bkcr_Collar) -> Option<String> {
 /// The strike doors that supply an app collar's residence or its exergues, as
 /// the collar declares them — the reading `zbkcd_supply` renders, as names a
 /// converge runs.
-fn zbkcd_strike(collar: &bkcr_Collar) -> Vec<String> {
+fn zbkcd_strike(collar: &bkcre_Collar) -> Vec<String> {
     collar
-        .bkcr_strike()
+        .bkcre_strike()
         .into_iter()
         .map(str::to_string)
         .collect()
@@ -633,7 +640,7 @@ fn zbkcd_strike(collar: &bkcr_Collar) -> Vec<String> {
 fn zbkcd_residence(
     repository: &Path,
     geography: &bkce_Geography,
-    collar: &bkcr_Collar,
+    collar: &bkcre_Collar,
     tabtargets: Option<&Path>,
     absent: &mut Vec<bkcd_Absence>,
 ) -> Result<(), String> {
@@ -729,7 +736,7 @@ fn zbkcd_app_absence(
     subject: String,
     at: PathBuf,
     stands: Option<String>,
-    collar: &bkcr_Collar,
+    collar: &bkcre_Collar,
     tabtargets: Option<&Path>,
     away: Option<&Path>,
 ) -> bkcd_Absence {
@@ -778,7 +785,7 @@ fn zbkcd_app_absence(
 /// repair a strike rather than a fetch.
 fn zbkcd_exergues(
     repository: &Path,
-    collars: &[bkcr_Collar],
+    collars: &[bkcre_Collar],
     tabtargets: Option<&Path>,
     absent: &mut Vec<bkcd_Absence>,
 ) -> Result<(), String> {
@@ -786,7 +793,7 @@ fn zbkcd_exergues(
     let mut fork: Option<Result<(String, String), String>> = None;
 
     for collar in collars {
-        for declared in collar.bkcr_exergue() {
+        for declared in collar.bkcre_exergue() {
             if seen.contains(&declared) {
                 continue;
             }
@@ -895,18 +902,18 @@ fn zbkcd_exergues(
 /// set after its build — so the absence names it as an outrun exergue does.
 fn zbkcd_sets(
     repository: &Path,
-    dispatch: &crate::bkcr_resolve::bkcr_Dispatch,
-    collars: &[bkcr_Collar],
+    dispatch: &crate::bkcrd_dispatch::bkcrd_Dispatch,
+    collars: &[bkcre_Collar],
     absent: &mut Vec<bkcd_Absence>,
 ) -> Result<(), String> {
     for collar in collars {
-        let crate::bkcr_resolve::bkcr_Measure::Elected(files) = &collar.measure else {
+        let crate::bkcrm_measure::bkcrm_Measure::Elected(files) = &collar.measure else {
             continue;
         };
 
         let record_at = bkce_election::bkce_record_path(repository, dispatch, collar)?;
         let Some(record) =
-            bkce_election::bkce_record_at(repository, &record_at, &collar.bkcr_exergue())?
+            bkce_election::bkce_record_at(repository, &record_at, &collar.bkcre_exergue())?
         else {
             continue;
         };
@@ -930,7 +937,7 @@ fn zbkcd_sets(
             ),
             at: repository
                 .join(&collar.instance)
-                .join(crate::bkcr_resolve::BKCR_SET),
+                .join(crate::bkcrm_measure::BKCRM_SET),
             stands: Some(format!(
                 "the dep-info the last build here wrote at {} names {} path(s) the set does \
                  not list: {}",
@@ -938,7 +945,7 @@ fn zbkcd_sets(
                 outrun.len(),
                 outrun.join(", "), //
             )),
-            supply: zbkcd_supply(collar, dispatch.bkcr_tabtargets()),
+            supply: zbkcd_supply(collar, dispatch.bkcrd_tabtargets()),
             heel: None,
             strike: zbkcd_strike(collar),
             brood: None,

@@ -133,9 +133,12 @@ zbuur_workbench_kit_capture() {
 ######################################################################
 # External Functions (buur_*)
 
-# buur_roll_call() - Hold the installed kits' enrollments against the doors standing
+# Names every Tabtarget here that asks an installed kit's workbench for a
+# command that kit does not offer, and fails where one stands. Beside them it
+# lists each command an installed kit offers that no Tabtarget here reaches
+# yet, for you to add if you want it.
 buur_roll_call() {
-  buc_doc_brief "Name each door whose colophon no installed kit enrolls (red), and each enrolled colophon no door stands for"
+  buc_doc_brief "Names every ${BUBG_TABTARGET_BASE} here that asks an installed kit's workbench for a command that kit does not offer, and fails where one stands. Beside them it lists each command an installed kit offers that no ${BUBG_TABTARGET_BASE} here reaches yet, for you to add if you want it."
   buc_doc_shown || return 0
 
   local -r z_tt_dir="${BURC_TABTARGET_DIR}"
@@ -193,11 +196,12 @@ buur_roll_call() {
     test ! -e "${z_matches[0]}" || continue
 
     # Channel to plain words, as the help-door face says them (buz_emit_roll).
-    z_takes="takes nothing"
     case "${z_buz_channel_roll[z_i]}" in
-      "param1")          z_takes="takes one argument"           ;;
-      "imprint")         z_takes="named in the file"            ;;
+      "buz_none")        z_takes="takes nothing"                ;;
+      "buz_param1")      z_takes="takes one argument"           ;;
+      "buz_imprint")     z_takes="named in the file"            ;;
       "buz_passthrough") z_takes="takes its arguments as typed" ;;
+      *) buc_die_now "Unknown channel: ${z_buz_channel_roll[z_i]}" ;;
     esac
     z_unstood+=("${z_buz_colophon_roll[z_i]}  [${z_takes}]  ${z_buz_describe_roll[z_i]}")
   done

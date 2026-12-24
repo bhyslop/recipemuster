@@ -34,7 +34,7 @@
 // The first four and calibrant-tariff-drift declare empty
 // rbtcem_required_colophons — their cases never shell out to bash tabtargets,
 // so the manifest-coupling check is vacuous. The three coverage fixtures invoke
-// (or deliberately don't invoke) the synthetic RBTGEC_THEURGE_NIHIL colophon to
+// (or deliberately don't invoke) the synthetic RBTGEB_RBTE_NIHIL_PEDIMENT colophon to
 // exercise the census enforcement itself; their manifest declarations are what
 // differ between them. calibrant-tariff-drift's needle is instead its TARIFF —
 // a declared invocation count no case can meet.
@@ -49,6 +49,7 @@
 
 use std::path::Path;
 
+use crate::rbtgeb_breviary::RBTGEB_RBTE_NIHIL_PEDIMENT;
 use crate::rbtccc_crucible::rbtccc_with_ctx;
 use crate::rbtccp_probe::{
     rbtccp_Probe,
@@ -73,7 +74,6 @@ use crate::rbtcem_manifest::{
     RBTCEM_FIXTURE_CALIBRANT_TARIFF_DRIFT,
     RBTCEM_FIXTURE_CALIBRANT_VERDICTS, //
 };
-use crate::rbtgec_consts::RBTGEC_THEURGE_NIHIL;
 
 /// Sentinel filename written into a case's temp dir to mark execution. The
 /// touchstone fixture asserts presence/absence under the BURV_TEMP_ROOT_DIR
@@ -218,7 +218,7 @@ pub static RBTCHL_CASES_SENTINEL: &[rbtcee_Case] = &[rbtcee_case!(rbtchl_sentine
 // ── calibrant-coverage-aligned / -undeclared / -unused ───────
 //
 // Three single-case Independent fixtures proving the RBTDRI colophon census
-// enforcement lands its diagnostics against the synthetic RBTGEC_THEURGE_NIHIL
+// enforcement lands its diagnostics against the synthetic RBTGEB_RBTE_NIHIL_PEDIMENT
 // colophon — zero cloud/filesystem side effects. Manifest declaration
 // (rbtcem_required_colophons) is the only difference between the three; the
 // touchstone surface fixture spawns each as a child rbt run and asserts the
@@ -230,7 +230,7 @@ pub static RBTCHL_CASES_SENTINEL: &[rbtcee_Case] = &[rbtcee_case!(rbtchl_sentine
 /// their fixtures' manifest declarations are what differ.
 fn zrbtchl_invoke_nihil() -> rbtcee_Verdict {
     rbtccc_with_ctx(
-        |ctx| match rbtcei_invoke_global(ctx, RBTGEC_THEURGE_NIHIL, &[], &[]) {
+        |ctx| match rbtcei_invoke_global(ctx, RBTGEB_RBTE_NIHIL_PEDIMENT, &[], &[]) {
             Ok(result) if result.exit_code == 0 => rbtcee_Verdict::Pass,
             Ok(result) => rbtcee_Verdict::Fail(format!(
                 "nihil tabtarget exited {}",

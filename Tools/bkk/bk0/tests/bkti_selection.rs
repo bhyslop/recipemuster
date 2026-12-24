@@ -31,6 +31,24 @@
 
 #![deny(warnings)]
 
+#[path = "../src/bktrb_substrate.rs"]
+#[allow(dead_code, non_camel_case_types)]
+mod bktrb_substrate;
+#[path = "../src/bktrh_toolchain.rs"]
+#[allow(dead_code, non_camel_case_types)]
+mod bktrh_toolchain;
+#[path = "../src/bktri_drive.rs"]
+#[allow(dead_code, non_camel_case_types)]
+mod bktri_drive;
+#[path = "../src/bktrq_haynet.rs"]
+#[allow(dead_code, non_camel_case_types)]
+mod bktrq_haynet;
+#[path = "../src/bktrw_wheel.rs"]
+#[allow(dead_code, non_camel_case_types)]
+mod bktrw_wheel;
+#[path = "../src/bktrx_exemplar.rs"]
+#[allow(dead_code, non_camel_case_types)]
+mod bktrx_exemplar;
 #[path = "../src/bktu_lure.rs"]
 #[allow(dead_code, non_camel_case_types)]
 mod bktu_lure;
@@ -148,7 +166,7 @@ fn zbkti_drive(lure: &bktu_Lure, args: &[&str]) -> Output {
 /// this: a seat the surface composes for every drive is a seat the second spawn
 /// does not get.
 fn zbkti_drive_at(lure: &bktu_Lure, args: &[&str], dial: &str) -> Output {
-    lure.bktu_drive_stating(
+    lure.bktri_drive_stating(
         zbkti_kennel(),
         args,
         &[(bkk::bkco_output::BKCO_VERBOSE_VAR, OsStr::new(dial))],

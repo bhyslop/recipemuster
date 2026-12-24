@@ -127,7 +127,7 @@ zbuut_create_tabtargets() {
 ######################################################################
 # External Functions (buut_*)
 
-# EVERY ARGUMENT-TAKING DOOR BELOW IS ENROLLED param1, so the dispatch takes the
+# EVERY ARGUMENT-TAKING DOOR BELOW IS ENROLLED buz_param1, so the dispatch takes the
 # first argument off the line and hands it over in BUZ_FOLIO rather than in the
 # positional parameters. Each such function binds its leading argument from
 # BUZ_FOLIO and reads the rest positionally, which is why none of them shifts.
@@ -135,11 +135,13 @@ zbuut_create_tabtargets() {
 # bare invocation has always raised. The internal helpers keep the ordinary
 # positional shape: the folio is decoded once, at the door.
 
-# Create batch+logging tabtargets (default)
+# Writes one Tabtarget for each name given, each launching the workbench whose
+# path beneath the tools directory comes first, and each keeping a Station Log
+# of every run. A path where no workbench stands is refused.
 buut_tabtarget_batch_logging() {
   local z_workbench_path="${BUZ_FOLIO:-}"
 
-  buc_doc_brief "Create batch tabtarget(s) keeping a ${BUBG_STATION_LOG_BASE} (default mode)"
+  buc_doc_brief "Writes one ${BUBG_TABTARGET_BASE} for each name given, each launching the workbench whose path beneath the tools directory comes first, and each keeping a ${BUBG_STATION_LOG_BASE} of every run. A path where no workbench stands is refused."
   buc_doc_param "workbench_path" "Path of the workbench beneath the tools directory (e.g., rbk/rbw_workbench.sh)"
   buc_doc_param "tabtarget_name" "One or more tabtarget names (e.g., rbw-ri.RegimeInfo)"
   buc_doc_shown || return 0
@@ -151,11 +153,13 @@ buut_tabtarget_batch_logging() {
   zbuut_create_tabtargets "" "${z_workbench_path}" "$@"
 }
 
-# Create batch+nolog tabtargets (buuc_nolog)
+# Writes one Tabtarget for each name given, each launching the workbench whose
+# path beneath the tools directory comes first, and each keeping no Station Log
+# of its runs. A path where no workbench stands is refused.
 buut_tabtarget_batch_nolog() {
   local z_workbench_path="${BUZ_FOLIO:-}"
 
-  buc_doc_brief "Create batch+nolog tabtarget(s) (buuc_nolog)"
+  buc_doc_brief "Writes one ${BUBG_TABTARGET_BASE} for each name given, each launching the workbench whose path beneath the tools directory comes first, and each keeping no ${BUBG_STATION_LOG_BASE} of its runs. A path where no workbench stands is refused."
   buc_doc_param "workbench_path" "Path of the workbench beneath the tools directory (e.g., rbk/rbw_workbench.sh)"
   buc_doc_param "tabtarget_name" "One or more tabtarget names (e.g., rbw-ri.RegimeInfo)"
   buc_doc_shown || return 0
@@ -167,19 +171,21 @@ buut_tabtarget_batch_nolog() {
   zbuut_create_tabtargets "${BUBC_word_nolog}" "${z_workbench_path}" "$@"
 }
 
-# Create batch+own-log tabtargets (buuc_ownlog)
-#
-# For a door whose command writes its own station log: under this word the dispatch
-# composes the three log names and creates no file. The word follows the
-# workbench path on the configuration line, as every form's does, which is the shape
-# the structural qualification in buq_qualify.sh holds every tabtarget to.
+# Writes one Tabtarget for each name given, each launching the workbench whose
+# path beneath the tools directory comes first, and each for a command that
+# writes its own Station Log. A path where no workbench stands is refused.
 buut_tabtarget_batch_amanuensis() {
   local z_workbench_path="${BUZ_FOLIO:-}"
 
-  buc_doc_brief "Create batch tabtarget(s) whose command writes its own ${BUBG_STATION_LOG_BASE} (buuc_ownlog)"
-  buc_doc_param "workbench_path" "Path of the workbench beneath the tools directory (e.g., buk/buw0/buw_workbench.sh)"
+  buc_doc_brief "Writes one ${BUBG_TABTARGET_BASE} for each name given, each launching the workbench whose path beneath the tools directory comes first, and each for a command that writes its own ${BUBG_STATION_LOG_BASE}. A path where no workbench stands is refused."
+  buc_doc_param "workbench_path" "Path of the workbench beneath the tools directory (e.g., buk/buw0/buw0_workbench.sh)"
   buc_doc_param "tabtarget_name" "One or more tabtarget names (e.g., buw-rcv.ValidateConfigRegime)"
   buc_doc_shown || return 0
+
+  # For a door whose command writes its own station log: under this word the dispatch
+  # composes the three log names and creates no file. The word follows the
+  # workbench path on the configuration line, as every form's does, which is the shape
+  # the structural qualification in buq_qualify.sh holds every tabtarget to.
 
   zbuut_sentinel
   test -n "${z_workbench_path}" || buc_usage_die
@@ -188,11 +194,14 @@ buut_tabtarget_batch_amanuensis() {
   zbuut_create_tabtargets "${BUBC_word_ownlog}" "${z_workbench_path}" "$@"
 }
 
-# Create interactive+logging tabtargets (buuc_interactive)
+# Writes one Tabtarget for each name given, each launching the workbench whose
+# path beneath the tools directory comes first, and each showing its command's
+# output at the terminal as it comes while keeping a Station Log of every run.
+# A path where no workbench stands is refused.
 buut_tabtarget_interactive_logging() {
   local z_workbench_path="${BUZ_FOLIO:-}"
 
-  buc_doc_brief "Create interactive tabtarget(s) keeping a ${BUBG_STATION_LOG_BASE} (buuc_interactive)"
+  buc_doc_brief "Writes one ${BUBG_TABTARGET_BASE} for each name given, each launching the workbench whose path beneath the tools directory comes first, and each showing its command's output at the terminal as it comes while keeping a ${BUBG_STATION_LOG_BASE} of every run. A path where no workbench stands is refused."
   buc_doc_param "workbench_path" "Path of the workbench beneath the tools directory (e.g., ccck/cccw_workbench.sh)"
   buc_doc_param "tabtarget_name" "One or more tabtarget names (e.g., ccck-s.ConnectShell)"
   buc_doc_shown || return 0
@@ -204,11 +213,14 @@ buut_tabtarget_interactive_logging() {
   zbuut_create_tabtargets "${BUBC_word_interactive}" "${z_workbench_path}" "$@"
 }
 
-# Create interactive+nolog tabtargets (both words)
+# Writes one Tabtarget for each name given, each launching the workbench whose
+# path beneath the tools directory comes first, and each leaving the terminal
+# to its command and keeping no Station Log of its runs. A path where no
+# workbench stands is refused.
 buut_tabtarget_interactive_nolog() {
   local z_workbench_path="${BUZ_FOLIO:-}"
 
-  buc_doc_brief "Create interactive+nolog tabtarget(s) (buuc_interactive buuc_nolog)"
+  buc_doc_brief "Writes one ${BUBG_TABTARGET_BASE} for each name given, each launching the workbench whose path beneath the tools directory comes first, and each leaving the terminal to its command and keeping no ${BUBG_STATION_LOG_BASE} of its runs. A path where no workbench stands is refused."
   buc_doc_param "workbench_path" "Path of the workbench beneath the tools directory (e.g., rbk/rbw_workbench.sh)"
   buc_doc_param "tabtarget_name" "One or more tabtarget names (e.g., rbw-PI.PayorInstall)"
   buc_doc_shown || return 0

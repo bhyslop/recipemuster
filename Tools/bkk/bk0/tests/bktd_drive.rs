@@ -37,8 +37,8 @@
 //! alone.
 //!
 //! THE COMPOSING SURFACE IS STILL THE ONLY HOME. It is reached below by `#[path]`
-//! at the very file the unit hurdles reach as a module, so this is the same
-//! source and not a second lure surface.
+//! at the very files the unit hurdles reach as modules, every one the surface
+//! stands in, so this is the same source and not a second lure surface.
 //!
 //! IT IS REACHED THAT WAY HERE AND BY FEATURE ELSEWHERE, and the two are not a
 //! contradiction. The surface is published under the crate's `lure` feature so a
@@ -54,18 +54,36 @@
 
 #![deny(warnings)]
 
-// The one home, reached rather than copied. `dead_code` is allowed for the
-// module and not for this file: an integration test uses part of the surface,
+// The one home, reached rather than copied. `dead_code` is allowed for its
+// modules and not for this file: an integration test uses part of the surface,
 // and the unused remainder is a fact about this hurdle rather than about the
 // surface.
+#[path = "../src/bktrb_substrate.rs"]
+#[allow(dead_code, non_camel_case_types)]
+mod bktrb_substrate;
+#[path = "../src/bktrh_toolchain.rs"]
+#[allow(dead_code, non_camel_case_types)]
+mod bktrh_toolchain;
+#[path = "../src/bktri_drive.rs"]
+#[allow(dead_code, non_camel_case_types)]
+mod bktri_drive;
+#[path = "../src/bktrq_haynet.rs"]
+#[allow(dead_code, non_camel_case_types)]
+mod bktrq_haynet;
+#[path = "../src/bktrw_wheel.rs"]
+#[allow(dead_code, non_camel_case_types)]
+mod bktrw_wheel;
+#[path = "../src/bktrx_exemplar.rs"]
+#[allow(dead_code, non_camel_case_types)]
+mod bktrx_exemplar;
 #[path = "../src/bktu_lure.rs"]
 #[allow(dead_code, non_camel_case_types)]
 mod bktu_lure;
 
 /// The suite's own dispatch, read through the kennel library's edge, for a drive
 /// asking where the station's store stands. No voice is opened over it.
-fn zbktd_station() -> bkk::bkcr_resolve::bkcr_Dispatch {
-    bkk::bkcr_resolve::bkcr_dispatched().unwrap_or_else(|err| {
+fn zbktd_station() -> bkk::bkcrd_dispatch::bkcrd_Dispatch {
+    bkk::bkcrd_dispatch::bkcrd_dispatched().unwrap_or_else(|err| {
         panic!(
             "the suite is driven through a door that writes its dispatch: {}",
             err, //
@@ -75,9 +93,9 @@ fn zbktd_station() -> bkk::bkcr_resolve::bkcr_Dispatch {
 
 /// A lure's own dispatch, read the way a door face reads one, for a drive that
 /// calls a library face in-process over the lure a child is driven over.
-fn zbktd_lured(lure: &bktu_Lure) -> bkk::bkcr_resolve::bkcr_Dispatch {
-    let file = lure.bktu_dispatch_file();
-    bkk::bkcr_resolve::bkcr_Dispatch::bkcr_read(&file).unwrap_or_else(|err| {
+fn zbktd_lured(lure: &bktu_Lure) -> bkk::bkcrd_dispatch::bkcrd_Dispatch {
+    let file = lure.bktri_dispatch_file();
+    bkk::bkcrd_dispatch::bkcrd_Dispatch::bkcrd_read(&file).unwrap_or_else(|err| {
         panic!(
             "the lure's dispatch file at {} reads: {}",
             file.display(),
@@ -97,7 +115,9 @@ use bkk::bkcf_guard::BKCF_REPOINT;
 use bkk::bkcl_leash;
 use bkk::bkco_output;
 use bkk::bkcq_kibble;
-use bkk::bkcr_resolve::bkcr_resolve;
+use bkk::bkcre_resolve::bkcre_resolve;
+use bkk::bkcrf_fence;
+use bkk::bkcru_uv;
 use bkk::bkcv_voice;
 use bkk::bkcy_sweep::{
     bkcy_Sighting,
@@ -188,7 +208,7 @@ const ZBKTD_SCOOP: &str = "scoop";
 /// what the door removes is cargo's own answer and a hurdle that composed the
 /// path would prove nothing about that answer.
 fn zbktd_warm(lure: &bktu_Lure, collar: &str) -> std::path::PathBuf {
-    let resolved = bkcr_resolve(lure.bktu_root(), &zbktd_lured(lure), collar)
+    let resolved = bkcre_resolve(lure.bktu_root(), &zbktd_lured(lure), collar)
         .expect("the collar should resolve");
 
     let sighted = bkcy_sight(lure.bktu_root(), &zbktd_lured(lure), None, &resolved.collar)
@@ -212,7 +232,7 @@ fn bktd_the_door_refuses_a_dirty_lure_and_names_the_remedy() {
     let lure = bktu_Lure::bktu_compose("drive-door-dirty");
     lure.bktu_write(BKTD_STRAY, "// planted by the hurdle\n");
 
-    let out = lure.bktu_drive(zbktd_kennel());
+    let out = lure.bktri_drive(zbktd_kennel());
 
     // NON-ZERO, and deliberately not the door's own code: the exit it takes is
     // declared private to the binary, and a hurdle spelling that number would be
@@ -244,7 +264,7 @@ fn bktd_the_door_refuses_a_dangling_include_and_names_it() {
     lure.bktu_write("CLAUDE.md", "# context\n\n@Tools/kit/held.md\n");
     lure.bktu_commit("bank a CLAUDE.md whose include names nothing yet");
 
-    let out = lure.bktu_drive(zbktd_kennel());
+    let out = lure.bktri_drive(zbktd_kennel());
 
     assert!(
         !out.status.success(),
@@ -271,7 +291,7 @@ fn bktd_the_door_refuses_a_dangling_include_and_names_it() {
     lure.bktu_write("Tools/kit/held.md", "held\n");
     lure.bktu_commit("stand the file the include names");
 
-    let out = lure.bktu_drive(zbktd_kennel());
+    let out = lure.bktri_drive(zbktd_kennel());
 
     assert!(
         out.status.success(),
@@ -291,7 +311,7 @@ fn bktd_the_door_refuses_a_dangling_include_and_names_it() {
 fn bktd_a_door_reads_its_dispatch_from_the_file_alone() {
     let lure = zbktd_voice_seat("dispatch-file-alone");
 
-    let out = lure.bktu_drive_door(zbktd_kennel(), &[BKTD_DOOR, bktu_Lure::BKTU_COLLAR_CARGO]);
+    let out = lure.bktri_drive_door(zbktd_kennel(), &[BKTD_DOOR, bktu_Lure::BKTRX_COLLAR_CARGO]);
 
     assert!(
         out.status.success(),
@@ -309,10 +329,10 @@ fn bktd_a_pointer_naming_no_file_ends_the_door_broke() {
     let lure = zbktd_voice_seat("dispatch-file-absent");
     let absent = lure.bktu_temp().join("no-such-dispatch.env");
 
-    let out = lure.bktu_drive_stating(
+    let out = lure.bktri_drive_stating(
         zbktd_kennel(),
-        &[BKTD_DOOR, bktu_Lure::BKTU_COLLAR_CARGO],
-        &[(bktu_lure::BKTU_DISPATCH_FILE_VAR, absent.as_os_str())],
+        &[BKTD_DOOR, bktu_Lure::BKTRX_COLLAR_CARGO],
+        &[(bktri_drive::BKTRI_DISPATCH_FILE_VAR, absent.as_os_str())],
     );
     let said = String::from_utf8_lossy(&out.stderr);
 
@@ -323,7 +343,7 @@ fn bktd_a_pointer_naming_no_file_ends_the_door_broke() {
         said, //
     );
     assert!(
-        said.contains(bkk::bkcr_resolve::BKCR_DISPATCH_FILE_VAR),
+        said.contains(bkk::bkcrd_dispatch::BKCRD_DISPATCH_FILE_VAR),
         "the refusal names the pointer: {}",
         said, //
     );
@@ -336,10 +356,10 @@ fn bktd_a_pointer_naming_no_file_ends_the_door_broke() {
 fn bktd_the_bare_report_needs_no_pointer() {
     let lure = bktu_Lure::bktu_compose("dispatch-bare-report");
 
-    let out = lure.bktu_drive_stating(
+    let out = lure.bktri_drive_stating(
         zbktd_kennel(),
         &[],
-        &[(bktu_lure::BKTU_DISPATCH_FILE_VAR, OsStr::new(""))],
+        &[(bktri_drive::BKTRI_DISPATCH_FILE_VAR, OsStr::new(""))],
     );
     let said = format!(
         "{}{}",
@@ -370,14 +390,14 @@ const BKTD_EXPORTED_RULE: &str = "exported-name rule";
 #[test]
 fn bktd_the_start_admits_the_pointer_the_kit_directory_and_the_environment_regime() {
     let lure = zbktd_voice_seat("start-handoffs");
-    let file = lure.bktu_dispatch_file();
+    let file = lure.bktri_dispatch_file();
     let kit = lure.bktu_root().join("Tools").join("buk");
 
-    let out = lure.bktu_drive_planting(
+    let out = lure.bktri_drive_planting(
         zbktd_kennel(),
-        &[BKTD_DOOR, bktu_Lure::BKTU_COLLAR_CARGO],
+        &[BKTD_DOOR, bktu_Lure::BKTRX_COLLAR_CARGO],
         &[
-            (bktu_lure::BKTU_DISPATCH_FILE_VAR, file.as_os_str()),
+            (bktri_drive::BKTRI_DISPATCH_FILE_VAR, file.as_os_str()),
             ("BURD_BUK_DIR", kit.as_os_str()),
             ("BURE_LABEL", OsStr::new("quobd-label")),
         ],
@@ -397,9 +417,9 @@ fn bktd_the_start_admits_the_pointer_the_kit_directory_and_the_environment_regim
 fn bktd_a_dispatch_name_planted_at_the_start_is_fenced_naming_it() {
     let lure = zbktd_voice_seat("start-planted");
 
-    let out = lure.bktu_drive_planting(
+    let out = lure.bktri_drive_planting(
         zbktd_kennel(),
-        &[BKTD_DOOR, bktu_Lure::BKTU_COLLAR_CARGO],
+        &[BKTD_DOOR, bktu_Lure::BKTRX_COLLAR_CARGO],
         &[(bktu_lure::BKTU_TEMP_ROOT_VAR, lure.bktu_temp().as_os_str())],
     );
     let said = String::from_utf8_lossy(&out.stderr);
@@ -428,9 +448,9 @@ fn bktd_a_dispatch_name_planted_at_the_start_is_fenced_naming_it() {
 fn bktd_a_seam_set_at_the_start_is_fenced_naming_it() {
     let lure = zbktd_voice_seat("start-seam");
 
-    let out = lure.bktu_drive_planting(
+    let out = lure.bktri_drive_planting(
         zbktd_kennel(),
-        &[BKTD_DOOR, bktu_Lure::BKTU_COLLAR_CARGO],
+        &[BKTD_DOOR, bktu_Lure::BKTRX_COLLAR_CARGO],
         &[("BURE_TWEAK_NAME", OsStr::new("buost_example"))],
     );
     let said = String::from_utf8_lossy(&out.stderr);
@@ -469,9 +489,9 @@ const BKTD_FLAGS_PLANT: &str = "RUSTFLAGS";
 fn zbktd_hazard_refused(name: &str, planted: &str, value: &str) {
     let lure = zbktd_voice_seat(name);
 
-    let out = lure.bktu_drive_planting(
+    let out = lure.bktri_drive_planting(
         zbktd_kennel(),
-        &[BKTD_DOOR, bktu_Lure::BKTU_COLLAR_CARGO],
+        &[BKTD_DOOR, bktu_Lure::BKTRX_COLLAR_CARGO],
         &[(planted, OsStr::new(value))],
     );
     let said = String::from_utf8_lossy(&out.stderr);
@@ -510,7 +530,7 @@ fn bktd_a_hazard_name_planted_at_a_door_is_refused_naming_a_rustflags_value() {
 fn bktd_the_door_stands_over_a_clean_lure() {
     let lure = bktu_Lure::bktu_compose("drive-door-clean");
 
-    let out = lure.bktu_drive(zbktd_kennel());
+    let out = lure.bktri_drive(zbktd_kennel());
 
     // THE CONTROL FOR THE REFUSAL ABOVE, and it is not decoration: a binary that
     // exited non-zero over anything at all would clear that hurdle. This is what
@@ -684,7 +704,7 @@ BKRR_BYNAME=\"lurex\"
         residence.display(), //
     );
 
-    let out = lure.bktu_drive_door(zbktd_kennel(), &[BKTD_DOOR_HEEL, "app-lure"]);
+    let out = lure.bktri_drive_door(zbktd_kennel(), &[BKTD_DOOR_HEEL, "app-lure"]);
     let said = zbktd_heard(&out);
 
     assert!(
@@ -816,7 +836,7 @@ fn bktd_derby_runs_through_both_red_courses() {
 
     let mark = lure.bktu_root().join("Tools/bravo/ran.txt");
 
-    let out = lure.bktu_drive_door(zbktd_kennel(), &[BKTD_DOOR_DERBY]);
+    let out = lure.bktri_drive_door(zbktd_kennel(), &[BKTD_DOOR_DERBY]);
     let said = zbktd_said(&out);
 
     assert_eq!(
@@ -873,7 +893,7 @@ fn bktd_derby_steps_past_a_muzzle_refused_course() {
 
     let mark = lure.bktu_root().join("Tools/bravo/ran.txt");
 
-    let out = lure.bktu_drive_door(zbktd_kennel(), &[BKTD_DOOR_DERBY]);
+    let out = lure.bktri_drive_door(zbktd_kennel(), &[BKTD_DOOR_DERBY]);
     let said = zbktd_said(&out);
 
     assert_eq!(
@@ -934,7 +954,7 @@ fn bktd_futurity_runs_through_both_red_courses() {
 
     let mark = lure.bktu_root().join("Tools/bravo/ran.txt");
 
-    let out = lure.bktu_drive_door(
+    let out = lure.bktri_drive_door(
         zbktd_kennel(),
         &[BKTD_DOOR_FUTURITY, "bktd_red", "bktd_marked_red"],
     );
@@ -989,7 +1009,7 @@ fn bktd_a_red_course_reports_every_red_case() {
     lure.bktu_write("Tools/twice/src/lib.rs", BKTD_TWICE_RED);
     lure.bktu_commit("compose a suite holding two failing cases");
 
-    let out = lure.bktu_drive_door(zbktd_kennel(), &[BKTD_DOOR, "suite-twice"]);
+    let out = lure.bktri_drive_door(zbktd_kennel(), &[BKTD_DOOR, "suite-twice"]);
     let said = zbktd_said(&out);
 
     assert!(
@@ -1051,7 +1071,7 @@ BKRR_TONGUE=\"bknre_harness\"
 
     let mark = lure.bktu_root().join("Tools/bravo/ran.txt");
 
-    let out = lure.bktu_drive_door(zbktd_kennel(), &[BKTD_DOOR_DERBY]);
+    let out = lure.bktri_drive_door(zbktd_kennel(), &[BKTD_DOOR_DERBY]);
     let said = String::from_utf8_lossy(&out.stderr);
 
     assert!(
@@ -1088,7 +1108,7 @@ fn bktd_futurity_runs_only_the_course_holding_the_match() {
 
     let mark = lure.bktu_root().join("Tools/bravo/ran.txt");
 
-    let out = lure.bktu_drive_door(zbktd_kennel(), &[BKTD_DOOR_FUTURITY, "bktd_marked"]);
+    let out = lure.bktri_drive_door(zbktd_kennel(), &[BKTD_DOOR_FUTURITY, "bktd_marked"]);
     let said = format!(
         "{}{}",
         String::from_utf8_lossy(&out.stdout),
@@ -1126,7 +1146,7 @@ fn bktd_futurity_matching_nothing_refuses_and_spawns_no_runner() {
 
     let mark = lure.bktu_root().join("Tools/bravo/ran.txt");
 
-    let out = lure.bktu_drive_door(
+    let out = lure.bktri_drive_door(
         zbktd_kennel(),
         &[BKTD_DOOR_FUTURITY, "bktd_nowhere_in_the_yard"],
     );
@@ -1203,7 +1223,7 @@ fn bktd_futurity_names_a_runner_that_died_after_passing() {
         .map(|(name, path)| (*name, path.as_os_str()))
         .collect();
 
-    let out = lure.bktu_drive_stating(
+    let out = lure.bktri_drive_stating(
         zbktd_kennel(),
         &[BKTD_DOOR_FUTURITY, "bktd_alive", "bktd_dies"],
         &stated,
@@ -1293,7 +1313,7 @@ fn bktd_futurity_bare_refuses_naming_the_derby() {
 
     let mark = lure.bktu_root().join("Tools/bravo/ran.txt");
 
-    let out = lure.bktu_drive_door(zbktd_kennel(), &[BKTD_DOOR_FUTURITY]);
+    let out = lure.bktri_drive_door(zbktd_kennel(), &[BKTD_DOOR_FUTURITY]);
     let said = String::from_utf8_lossy(&out.stderr);
 
     assert!(
@@ -1377,7 +1397,7 @@ fn bktd_a_suite_with_no_tests_is_red_under_nextest() {
     );
     lure.bktu_commit("compose a suite collar over a crate declaring no test");
 
-    let out = lure.bktu_drive_door(zbktd_kennel(), &[BKTD_DOOR_DERBY]);
+    let out = lure.bktri_drive_door(zbktd_kennel(), &[BKTD_DOOR_DERBY]);
 
     assert!(
         !out.status.success(),
@@ -1399,7 +1419,7 @@ fn bktd_a_suite_with_no_tests_is_red_under_cargo() {
     );
     lure.bktu_commit("compose a suite collar over a crate declaring no test");
 
-    let out = lure.bktu_drive_door(zbktd_kennel(), &[BKTD_DOOR_DERBY]);
+    let out = lure.bktri_drive_door(zbktd_kennel(), &[BKTD_DOOR_DERBY]);
 
     assert!(
         !out.status.success(),
@@ -1427,18 +1447,18 @@ fn bktd_a_suite_with_no_tests_is_red_under_cargo() {
 #[test]
 fn bktd_a_nextest_on_the_path_is_never_spawned_and_the_launch_names_the_residence() {
     let lure = bktu_Lure::bktu_compose("drive-nextest-shimmed");
-    let station = lure.bktu_stationed();
-    lure.bktu_collar_seat();
-    station.bktu_nextest_seat(&lure);
+    let station = lure.bktrq_stationed();
+    lure.bktrx_collar_seat();
+    station.bktrq_nextest_seat(&lure);
 
-    let path = lure.bktu_shimmed("nextest-shimmed", BKTD_STRANGE);
+    let path = lure.bktri_shimmed("nextest-shimmed", BKTD_STRANGE);
 
     // THE RESIDENCE IS NAMED AT THE DIAL'S TOP POSITION, where the frozen shape
     // puts every election the kennel computed, so the dial is armed here; the
     // quiet console a green course keeps is the verdict alone.
-    let out = lure.bktu_drive_stating(
+    let out = lure.bktri_drive_stating(
         zbktd_kennel(),
-        &[BKTD_DOOR, bktu_Lure::BKTU_COLLAR_NEXTEST],
+        &[BKTD_DOOR, bktu_Lure::BKTRX_COLLAR_NEXTEST],
         &[
             ("PATH", path.as_os_str()),
             (bkco_output::BKCO_VERBOSE_VAR, OsStr::new("2")),
@@ -1488,11 +1508,11 @@ fn bktd_a_nextest_on_the_path_is_never_spawned_and_the_launch_names_the_residenc
 #[test]
 fn bktd_a_narrowed_path_still_runs_the_nextest_collar_through_the_residence() {
     let lure = bktu_Lure::bktu_compose("drive-nextest-absent");
-    let station = lure.bktu_stationed();
-    lure.bktu_collar_seat();
-    station.bktu_nextest_seat(&lure);
+    let station = lure.bktrq_stationed();
+    lure.bktrx_collar_seat();
+    station.bktrq_nextest_seat(&lure);
 
-    let path = lure.bktu_nextestless("nextest-absent", BKTD_CARRIED);
+    let path = lure.bktri_nextestless("nextest-absent", BKTD_CARRIED);
     // The dial at its top position, where the residence the launch names is
     // said, on the hurdle above's ground.
     let stated: &[(&str, &OsStr)] = &[
@@ -1500,9 +1520,9 @@ fn bktd_a_narrowed_path_still_runs_the_nextest_collar_through_the_residence() {
         (bkco_output::BKCO_VERBOSE_VAR, OsStr::new("2")),
     ];
 
-    let ran = lure.bktu_drive_stating(
+    let ran = lure.bktri_drive_stating(
         zbktd_kennel(),
-        &[BKTD_DOOR, bktu_Lure::BKTU_COLLAR_NEXTEST],
+        &[BKTD_DOOR, bktu_Lure::BKTRX_COLLAR_NEXTEST],
         stated,
     );
 
@@ -1526,9 +1546,9 @@ fn bktd_a_narrowed_path_still_runs_the_nextest_collar_through_the_residence() {
         said, //
     );
 
-    let control = lure.bktu_drive_stating(
+    let control = lure.bktri_drive_stating(
         zbktd_kennel(),
-        &[BKTD_DOOR, bktu_Lure::BKTU_COLLAR_CARGO],
+        &[BKTD_DOOR, bktu_Lure::BKTRX_COLLAR_CARGO],
         stated,
     );
 
@@ -1554,12 +1574,14 @@ fn bktd_a_narrowed_path_still_runs_the_nextest_collar_through_the_residence() {
 #[test]
 fn bktd_an_unplaced_kibble_refuses_a_nextest_collar_and_names_heel() {
     let lure = bktu_Lure::bktu_compose("drive-nextest-unplaced");
-    lure.bktu_collar_seat();
-    lure.bktu_stationed()
-        .bktu_nextest_seat_unplaced(&lure, BKTD_UNPLACED);
+    lure.bktrx_collar_seat();
+    lure.bktrq_stationed()
+        .bktrq_nextest_seat_unplaced(&lure, BKTD_UNPLACED);
 
-    let refused =
-        lure.bktu_drive_door(zbktd_kennel(), &[BKTD_DOOR, bktu_Lure::BKTU_COLLAR_NEXTEST]);
+    let refused = lure.bktri_drive_door(
+        zbktd_kennel(),
+        &[BKTD_DOOR, bktu_Lure::BKTRX_COLLAR_NEXTEST],
+    );
 
     assert!(
         !refused.status.success(),
@@ -1587,7 +1609,8 @@ fn bktd_an_unplaced_kibble_refuses_a_nextest_collar_and_names_heel() {
         said, //
     );
 
-    let control = lure.bktu_drive_door(zbktd_kennel(), &[BKTD_DOOR, bktu_Lure::BKTU_COLLAR_CARGO]);
+    let control =
+        lure.bktri_drive_door(zbktd_kennel(), &[BKTD_DOOR, bktu_Lure::BKTRX_COLLAR_CARGO]);
 
     assert!(
         control.status.success(),
@@ -1606,7 +1629,7 @@ fn bktd_an_unplaced_kibble_refuses_a_nextest_collar_and_names_heel() {
 /// reading with it, and BENEATH THE ROOT THE KENNEL'S OWN READER ANSWERS, so the
 /// station's store is reached the way a door reaches it and never spelled here.
 /// The station seat is what a hurdle holds to ask.
-fn zbktd_nextest_residence(_station: &bktu_lure::bktu_Stationed) -> String {
+fn zbktd_nextest_residence(_station: &bktrq_haynet::bktrq_Stationed) -> String {
     let feedroom = bkcq_kibble::bkcq_feedroom(&zbktd_station()).unwrap_or_else(|err| {
         panic!(
             "the suite is driven through a door that states the store: {}",
@@ -1733,8 +1756,8 @@ fn bktd_gangline_refuses_a_dirty_lure_before_it_touches_the_lock() {
 #[test]
 fn bktd_scoop_takes_every_collar_and_reports_each() {
     let lure = bktu_Lure::bktu_compose("scoop-both");
-    lure.bktu_crate("one", "suite-one");
-    lure.bktu_crate("two", "suite-two");
+    lure.bktrx_crate("one", "suite-one");
+    lure.bktrx_crate("two", "suite-two");
     lure.bktu_commit("stand two crates up");
 
     let first = zbktd_warm(&lure, "suite-one");
@@ -1749,7 +1772,7 @@ fn bktd_scoop_takes_every_collar_and_reports_each() {
         "two crates must build into two directories", //
     );
 
-    let out = lure.bktu_drive_door(zbktd_kennel(), &[ZBKTD_SCOOP]);
+    let out = lure.bktri_drive_door(zbktd_kennel(), &[ZBKTD_SCOOP]);
 
     let said = zbktd_heard(&out);
 
@@ -1783,7 +1806,7 @@ fn bktd_scoop_takes_every_collar_and_reports_each() {
 #[test]
 fn bktd_scoop_refuses_a_planted_invalid_collar_before_deleting() {
     let lure = bktu_Lure::bktu_compose("scoop-invalid");
-    lure.bktu_crate("one", "suite-one");
+    lure.bktrx_crate("one", "suite-one");
     lure.bktu_commit("stand a sound crate up");
 
     let yard = zbktd_warm(&lure, "suite-one");
@@ -1802,7 +1825,7 @@ fn bktd_scoop_refuses_a_planted_invalid_collar_before_deleting() {
     );
     lure.bktu_commit("plant an invalid collar");
 
-    let out = lure.bktu_drive_door(zbktd_kennel(), &[ZBKTD_SCOOP]);
+    let out = lure.bktri_drive_door(zbktd_kennel(), &[ZBKTD_SCOOP]);
 
     let said = String::from_utf8_lossy(&out.stderr);
 
@@ -1831,7 +1854,7 @@ fn bktd_scoop_refuses_a_planted_invalid_collar_before_deleting() {
 #[test]
 fn bktd_scoop_refuses_a_build_directory_outside_the_tree() {
     let lure = bktu_Lure::bktu_compose("scoop-outside");
-    lure.bktu_crate("one", "suite-one");
+    lure.bktrx_crate("one", "suite-one");
     lure.bktu_commit("stand a sound crate up");
 
     let yard = zbktd_warm(&lure, "suite-one");
@@ -1851,7 +1874,7 @@ fn bktd_scoop_refuses_a_build_directory_outside_the_tree() {
     );
     lure.bktu_commit("redirect the build directory out of the tree");
 
-    let out = lure.bktu_drive_door(zbktd_kennel(), &[ZBKTD_SCOOP]);
+    let out = lure.bktri_drive_door(zbktd_kennel(), &[ZBKTD_SCOOP]);
 
     let said = String::from_utf8_lossy(&out.stderr);
 
@@ -1885,7 +1908,7 @@ fn bktd_a_green_course_banks_its_record_in_both_seats() {
     zbktd_two_courses(&lure);
     lure.bktu_commit("compose two tremmocks, the second of them green");
 
-    let out = lure.bktu_drive_door(zbktd_kennel(), &[BKTD_DOOR, ZBKTD_GREEN]);
+    let out = lure.bktri_drive_door(zbktd_kennel(), &[BKTD_DOOR, ZBKTD_GREEN]);
 
     assert!(
         out.status.success(),
@@ -1995,7 +2018,7 @@ fn bktd_a_red_course_banks_nothing() {
     zbktd_two_courses(&lure);
     lure.bktu_commit("compose two tremmocks, the first of them red");
 
-    let out = lure.bktu_drive_door(zbktd_kennel(), &[BKTD_DOOR, ZBKTD_RED_COURSE]);
+    let out = lure.bktri_drive_door(zbktd_kennel(), &[BKTD_DOOR, ZBKTD_RED_COURSE]);
 
     assert!(
         !out.status.success(),
@@ -2040,7 +2063,7 @@ fn bktd_a_green_course_with_nowhere_to_bank_refuses_naming_the_variable() {
     // states it back to nothing — the last statement wins.
     let stated: &[(&str, &OsStr)] = &[(bkcc_record::BKCC_OUTPUT_DIR_VAR, OsStr::new(""))];
 
-    let out = lure.bktu_drive_stating(zbktd_kennel(), &[BKTD_DOOR, ZBKTD_GREEN], stated);
+    let out = lure.bktri_drive_stating(zbktd_kennel(), &[BKTD_DOOR, ZBKTD_GREEN], stated);
 
     let said = String::from_utf8_lossy(&out.stderr);
 
@@ -2103,7 +2126,7 @@ fn bktd_a_record_that_already_stands_refuses_rather_than_overwriting() {
 
     std::fs::write(&standing, ZBKTD_STANDING).expect("the hurdle seeds the seat");
 
-    let out = lure.bktu_drive_door(zbktd_kennel(), &[BKTD_DOOR, ZBKTD_GREEN]);
+    let out = lure.bktri_drive_door(zbktd_kennel(), &[BKTD_DOOR, ZBKTD_GREEN]);
 
     let said = String::from_utf8_lossy(&out.stderr);
 
@@ -2148,9 +2171,9 @@ fn bktd_heel_over_a_cold_haynet_fetches_proves_builds_and_places() {
     // registry is reached and no network is touched, so what this measures is
     // the door rather than crates.io's uptime.
     let lure = bktu_Lure::bktu_compose("drive-kibble-cold");
-    let haynet = lure.bktu_haynet();
-    haynet.bktu_kibble_seat(&lure, ZBKTD_HEEL_KIBBLE, &lure.bktu_kibble_seal());
-    let residence = haynet.bktu_kibble_residence(ZBKTD_HEEL_KIBBLE);
+    let haynet = lure.bktrq_haynet();
+    haynet.bktrq_kibble_seat(&lure, ZBKTD_HEEL_KIBBLE, &lure.bktrq_kibble_seal());
+    let residence = haynet.bktrq_kibble_residence(ZBKTD_HEEL_KIBBLE);
 
     // THE COLD STATE IS ASSERTED RATHER THAN ASSUMED. Without this the hurdle
     // below could pass over a residence some earlier drive had left standing,
@@ -2161,7 +2184,7 @@ fn bktd_heel_over_a_cold_haynet_fetches_proves_builds_and_places() {
         residence.display(), //
     );
 
-    let out = haynet.bktu_drive_door(&lure, zbktd_kennel(), &[ZBKTD_HEEL, ZBKTD_HEEL_KIBBLE]);
+    let out = haynet.bktrq_drive_door(&lure, zbktd_kennel(), &[ZBKTD_HEEL, ZBKTD_HEEL_KIBBLE]);
 
     // THE CONSOLE NAMES THE PLACEMENT BENEATH THE POSED ROOT, in the door's own
     // words: a converge that placed anywhere else read the station and never
@@ -2204,7 +2227,7 @@ fn bktd_heel_over_a_cold_haynet_fetches_proves_builds_and_places() {
     // DRIVEN AGAIN IT REPORTS CURRENT AND FETCHES NOTHING. The discriminator is
     // the console rather than the residence, which stands either way, and it is
     // read in the door's own words for each arm.
-    let again = haynet.bktu_drive_door(&lure, zbktd_kennel(), &[ZBKTD_HEEL, ZBKTD_HEEL_KIBBLE]);
+    let again = haynet.bktrq_drive_door(&lure, zbktd_kennel(), &[ZBKTD_HEEL, ZBKTD_HEEL_KIBBLE]);
     assert!(again.status.success());
 
     let said = String::from_utf8_lossy(&again.stderr).into_owned()
@@ -2235,14 +2258,14 @@ fn bktd_a_kibble_carrying_a_wrong_seal_refuses_naming_both_digests_and_places_no
     // two drives is the DECLARATION alone, which is what makes this a proof
     // about the seal rather than about a broken download.
     let lure = bktu_Lure::bktu_compose("drive-kibble-seal");
-    let honest = lure.bktu_kibble_seal();
+    let honest = lure.bktrq_kibble_seal();
     let wrong = zbktd_altered(&honest);
 
-    let haynet = lure.bktu_haynet();
-    haynet.bktu_kibble_seat(&lure, ZBKTD_HEEL_KIBBLE, &wrong);
-    let residence = haynet.bktu_kibble_residence(ZBKTD_HEEL_KIBBLE);
+    let haynet = lure.bktrq_haynet();
+    haynet.bktrq_kibble_seat(&lure, ZBKTD_HEEL_KIBBLE, &wrong);
+    let residence = haynet.bktrq_kibble_residence(ZBKTD_HEEL_KIBBLE);
 
-    let out = haynet.bktu_drive_door(&lure, zbktd_kennel(), &[ZBKTD_HEEL, ZBKTD_HEEL_KIBBLE]);
+    let out = haynet.bktrq_drive_door(&lure, zbktd_kennel(), &[ZBKTD_HEEL, ZBKTD_HEEL_KIBBLE]);
 
     assert!(
         zbktd_broke(out.status.code()),
@@ -2273,9 +2296,9 @@ fn bktd_a_kibble_carrying_a_wrong_seal_refuses_naming_both_digests_and_places_no
     // THE ROOT STANDS, which the seat never made: the converge's lock made it,
     // so the child read the root this drive stated.
     assert!(
-        haynet.bktu_root().is_dir(),
+        haynet.bktrq_root().is_dir(),
         "the haynet's root does not stand at {}, so the child never read it",
-        haynet.bktu_root().display(), //
+        haynet.bktrq_root().display(), //
     );
 }
 
@@ -2317,7 +2340,7 @@ fn zbktd_day(lure: &bktu_Lure) -> std::path::PathBuf {
 #[test]
 fn bktd_the_converge_delouses_a_yard_with_no_day() {
     let lure = bktu_Lure::bktu_compose("delouse-converge");
-    lure.bktu_crate("one", "suite-one");
+    lure.bktrx_crate("one", "suite-one");
     zbktd_app(&lure);
     lure.bktu_commit("stand a suite and an app up");
 
@@ -2337,7 +2360,7 @@ fn bktd_the_converge_delouses_a_yard_with_no_day() {
     // own freeze: the day file below is what the quiet drive itself must get
     // right, and the dial is armed here only to make the naming assertion
     // meaningful again.
-    let out = lure.bktu_drive_stating(
+    let out = lure.bktri_drive_stating(
         zbktd_kennel(),
         &[BKTD_DOOR_HEEL, "app-lure"],
         &[(bkco_output::BKCO_VERBOSE_VAR, OsStr::new("1"))],
@@ -2457,8 +2480,8 @@ fn bktd_a_build_door_that_delouses_first_leaves_the_derby_its_artifact() {
         "no day may stand before the first drive", //
     );
 
-    let swept = lure.bktu_drive_door(zbktd_kennel(), &[bkco_output::BKCO_VERB_DELOUSE]);
-    let built = lure.bktu_drive_door(
+    let swept = lure.bktri_drive_door(zbktd_kennel(), &[bkco_output::BKCO_VERB_DELOUSE]);
+    let built = lure.bktri_drive_door(
         zbktd_kennel(),
         &[
             ZBKTD_BUILD,
@@ -2481,7 +2504,7 @@ fn bktd_a_build_door_that_delouses_first_leaves_the_derby_its_artifact() {
         residence.display(), //
     );
 
-    let out = lure.bktu_drive_door(zbktd_kennel(), &[BKTD_DOOR_DERBY]);
+    let out = lure.bktri_drive_door(zbktd_kennel(), &[BKTD_DOOR_DERBY]);
     let said = String::from_utf8_lossy(&out.stderr);
 
     assert!(
@@ -2527,11 +2550,11 @@ fn bktd_a_build_door_that_delouses_first_leaves_the_derby_its_artifact() {
 #[test]
 fn bktd_a_second_converge_the_same_day_sweeps_nothing() {
     let lure = bktu_Lure::bktu_compose("delouse-cadence");
-    lure.bktu_crate("one", "suite-one");
+    lure.bktrx_crate("one", "suite-one");
     zbktd_app(&lure);
     lure.bktu_commit("stand a suite and an app up");
 
-    let first = lure.bktu_drive_door(zbktd_kennel(), &[BKTD_DOOR_HEEL, "app-lure"]);
+    let first = lure.bktri_drive_door(zbktd_kennel(), &[BKTD_DOOR_HEEL, "app-lure"]);
     assert!(
         first.status.success(),
         "the first converge should land: {}",
@@ -2547,7 +2570,7 @@ fn bktd_a_second_converge_the_same_day_sweeps_nothing() {
     // THE ALREADY-SWEPT REPORT RIDES THE VERBOSE POSITION TOO, so the dial is
     // armed here to keep this assertion meaningful under the quiet flavor's
     // freeze.
-    let out = lure.bktu_drive_stating(
+    let out = lure.bktri_drive_stating(
         zbktd_kennel(),
         &[BKTD_DOOR_HEEL, "app-lure"],
         &[(bkco_output::BKCO_VERBOSE_VAR, OsStr::new("1"))],
@@ -2583,7 +2606,7 @@ fn bktd_a_second_converge_the_same_day_sweeps_nothing() {
 /// residence could never exercise it: no lure collar's build directory is an
 /// ancestor of a binary standing in this repository. Copying the kennel into one
 /// collar's yard puts the two in exactly the relation the delouse must
-/// recognize, and `bktu_drive_door` taking the binary as a parameter is what
+/// recognize, and `bktri_drive_door` taking the binary as a parameter is what
 /// makes that composable at all.
 ///
 /// IT IS THE DOOR'S OWN ARM AND NOT THE PREDICATE'S. `bkcy_shelters` is proven
@@ -2594,8 +2617,8 @@ fn bktd_a_second_converge_the_same_day_sweeps_nothing() {
 #[test]
 fn bktd_the_delouse_spares_the_yard_its_own_binary_stands_in() {
     let lure = bktu_Lure::bktu_compose("delouse-sheltered");
-    lure.bktu_crate("one", "suite-one");
-    lure.bktu_crate("two", "suite-two");
+    lure.bktrx_crate("one", "suite-one");
+    lure.bktrx_crate("two", "suite-two");
     zbktd_app(&lure);
     lure.bktu_commit("stand two suites and an app up");
 
@@ -2620,7 +2643,7 @@ fn bktd_the_delouse_spares_the_yard_its_own_binary_stands_in() {
         "both yards must be warm before the sweep", //
     );
 
-    let out = lure.bktu_drive_door(&posed, &[BKTD_DOOR_HEEL, "app-lure"]);
+    let out = lure.bktri_drive_door(&posed, &[BKTD_DOOR_HEEL, "app-lure"]);
     let said = String::from_utf8_lossy(&out.stderr);
 
     assert!(
@@ -2654,11 +2677,11 @@ fn bktd_the_delouse_spares_the_yard_its_own_binary_stands_in() {
 #[test]
 fn bktd_a_converge_on_a_new_day_sweeps_again() {
     let lure = bktu_Lure::bktu_compose("delouse-newday");
-    lure.bktu_crate("one", "suite-one");
+    lure.bktrx_crate("one", "suite-one");
     zbktd_app(&lure);
     lure.bktu_commit("stand a suite and an app up");
 
-    let first = lure.bktu_drive_door(zbktd_kennel(), &[BKTD_DOOR_HEEL, "app-lure"]);
+    let first = lure.bktri_drive_door(zbktd_kennel(), &[BKTD_DOOR_HEEL, "app-lure"]);
     assert!(
         first.status.success(),
         "the first converge should land: {}",
@@ -2671,11 +2694,11 @@ fn bktd_a_converge_on_a_new_day_sweeps_again() {
         "the yard must be warm again before the second drive", //
     );
 
-    let out = lure.bktu_drive_stating(
+    let out = lure.bktri_drive_stating(
         zbktd_kennel(),
         &[BKTD_DOOR_HEEL, "app-lure"],
         &[(
-            bktu_lure::BKTU_NOW_VAR,
+            bktri_drive::BKTRI_NOW_VAR,
             std::ffi::OsStr::new(ZBKTD_NEXT_DAY),
         )],
     );
@@ -2708,7 +2731,7 @@ fn bktd_a_converge_on_a_new_day_sweeps_again() {
 #[test]
 fn bktd_the_delouse_refuses_a_planted_invalid_collar_before_deleting() {
     let lure = bktu_Lure::bktu_compose("delouse-invalid");
-    lure.bktu_crate("one", "suite-one");
+    lure.bktrx_crate("one", "suite-one");
     zbktd_app(&lure);
     lure.bktu_commit("stand a suite and an app up");
 
@@ -2725,7 +2748,7 @@ fn bktd_the_delouse_refuses_a_planted_invalid_collar_before_deleting() {
     );
     lure.bktu_commit("plant an invalid collar");
 
-    let out = lure.bktu_drive_door(zbktd_kennel(), &[BKTD_DOOR_HEEL, "app-lure"]);
+    let out = lure.bktri_drive_door(zbktd_kennel(), &[BKTD_DOOR_HEEL, "app-lure"]);
     let said = String::from_utf8_lossy(&out.stderr);
 
     assert!(
@@ -2764,7 +2787,7 @@ fn bktd_the_launch_seam_does_not_delouse() {
         "no day may stand before the drive", //
     );
 
-    let out = lure.bktu_drive_door(zbktd_kennel(), &[BKTD_DOOR, ZBKTD_GREEN]);
+    let out = lure.bktri_drive_door(zbktd_kennel(), &[BKTD_DOOR, ZBKTD_GREEN]);
 
     assert!(
         out.status.success(),
@@ -2798,7 +2821,7 @@ fn bktd_the_walk_delouses_before_its_courses() {
     // THE PRE-SWEEP ANNOUNCEMENT RIDES THE VERBOSE POSITION, so the dial is
     // armed here to keep this assertion meaningful; the day FILE below is what
     // proves the ordering under the quiet flavor's own freeze.
-    let out = lure.bktu_drive_stating(
+    let out = lure.bktri_drive_stating(
         zbktd_kennel(),
         &[BKTD_DOOR_DERBY],
         &[(bkco_output::BKCO_VERBOSE_VAR, OsStr::new("1"))],
@@ -2973,7 +2996,7 @@ fn bktd_a_dispatched_seat_spawns_its_own_current_build() {
     // puts every election the kennel computed, so the dial is armed here to keep
     // the election assertion meaningful; what the app itself said is the proof
     // the quiet flavor carries.
-    let out = lure.bktu_drive_stating(
+    let out = lure.bktri_drive_stating(
         zbktd_kennel(),
         &[BKTD_DOOR, "app-lure"],
         &[(bkco_output::BKCO_VERBOSE_VAR, OsStr::new("2"))],
@@ -3046,7 +3069,7 @@ fn zbktd_ruling(named: &str, code: i32) -> bktu_Lure {
 /// Drive the launch door over a ruling lure's app collar: the exit, what the app
 /// said, and what the door said.
 fn zbktd_relayed(lure: &bktu_Lure) -> (Option<i32>, String, String) {
-    let out = lure.bktu_drive_door(zbktd_kennel(), &[BKTD_DOOR, "app-lure"]);
+    let out = lure.bktri_drive_door(zbktd_kennel(), &[BKTD_DOOR, "app-lure"]);
 
     (
         out.status.code(),
@@ -3170,7 +3193,7 @@ fn bktd_the_derby_refuses_an_outrun_app_residence_ahead_of_its_walk() {
 
     let mark = lure.bktu_root().join("Tools/bravo/ran.txt");
 
-    let out = lure.bktu_drive_door(zbktd_kennel(), &[BKTD_DOOR_DERBY]);
+    let out = lure.bktri_drive_door(zbktd_kennel(), &[BKTD_DOOR_DERBY]);
     let said = String::from_utf8_lossy(&out.stderr);
 
     assert!(
@@ -3193,7 +3216,7 @@ fn bktd_the_derby_refuses_an_outrun_app_residence_ahead_of_its_walk() {
     );
     lure.bktu_commit("the seat moves an elected root past the standing binary");
 
-    let out = lure.bktu_drive_door(zbktd_kennel(), &[BKTD_DOOR_DERBY]);
+    let out = lure.bktri_drive_door(zbktd_kennel(), &[BKTD_DOOR_DERBY]);
     let said = String::from_utf8_lossy(&out.stderr);
 
     assert_eq!(
@@ -3253,7 +3276,7 @@ fn bktd_a_linked_worktree_derives_and_names_its_delivered_root() {
         "nothing stands at the seat's own residence, so a borrow cannot be the seat reading itself", //
     );
 
-    let out = lure.bktu_drive_door(zbktd_kennel(), &[ZBKTD_DOOR_TATTOO, "app-lure"]);
+    let out = lure.bktri_drive_door(zbktd_kennel(), &[ZBKTD_DOOR_TATTOO, "app-lure"]);
     let said = String::from_utf8_lossy(&out.stdout);
     let aside = String::from_utf8_lossy(&out.stderr);
 
@@ -3301,7 +3324,7 @@ fn bktd_a_main_worktree_runs_self_geography() {
     let worktree = lure.bktu_worktree("geography-self");
     zbktd_answerer(&worktree, ZBKTD_SAYS_DELIVERED, &struck);
 
-    let out = lure.bktu_drive_door(zbktd_kennel(), &[ZBKTD_DOOR_TATTOO, "app-lure"]);
+    let out = lure.bktri_drive_door(zbktd_kennel(), &[ZBKTD_DOOR_TATTOO, "app-lure"]);
     let said = String::from_utf8_lossy(&out.stdout);
 
     assert!(
@@ -3348,7 +3371,7 @@ fn bktd_a_geography_that_does_not_derive_refuses_at_its_own_exit() {
 
     let lure = delivered.bktu_worktree_of_bare("geography-underived");
 
-    let out = lure.bktu_drive_door(zbktd_kennel(), &[ZBKTD_DOOR_TATTOO, "app-lure"]);
+    let out = lure.bktri_drive_door(zbktd_kennel(), &[ZBKTD_DOOR_TATTOO, "app-lure"]);
     let said = String::from_utf8_lossy(&out.stderr);
 
     assert_eq!(
@@ -3371,7 +3394,7 @@ fn bktd_a_geography_that_does_not_derive_refuses_at_its_own_exit() {
     // exit above is the bare repository and not the worktree.
     let control = delivered.bktu_worktree("geography-underived-control");
 
-    let out = control.bktu_drive_door(zbktd_kennel(), &[ZBKTD_DOOR_TATTOO, "app-lure"]);
+    let out = control.bktri_drive_door(zbktd_kennel(), &[ZBKTD_DOOR_TATTOO, "app-lure"]);
 
     assert!(
         out.status.success(),
@@ -3396,7 +3419,7 @@ fn bktd_the_bare_self_report_never_reads_a_geography() {
     // the bare report derived it, this drive would exit 82.
     let lure = delivered.bktu_worktree_of_bare("geography-bare-report");
 
-    let out = lure.bktu_drive(zbktd_kennel());
+    let out = lure.bktri_drive(zbktd_kennel());
 
     assert!(
         out.status.success(),
@@ -3408,7 +3431,7 @@ fn bktd_the_bare_self_report_never_reads_a_geography() {
     // THE CONTROL IS A DOOR THAT DOES DERIVE ONE, over the identical tree: without
     // it, a bare report that had simply stopped failing for some other reason
     // would clear the assertion above.
-    let refused = lure.bktu_drive_door(zbktd_kennel(), &[ZBKTD_DOOR_TATTOO, "app-lure"]);
+    let refused = lure.bktri_drive_door(zbktd_kennel(), &[ZBKTD_DOOR_TATTOO, "app-lure"]);
 
     assert_eq!(
         refused.status.code(),
@@ -3446,7 +3469,7 @@ fn bktd_a_dispatched_seat_refused_by_both_names_both_and_the_converge() {
     );
     lure.bktu_commit("the seat moves an elected root past the delivered binary");
 
-    let out = lure.bktu_drive_door(zbktd_kennel(), &[BKTD_DOOR, "app-lure"]);
+    let out = lure.bktri_drive_door(zbktd_kennel(), &[BKTD_DOOR, "app-lure"]);
     let said = String::from_utf8_lossy(&out.stderr);
 
     assert_eq!(
@@ -3503,7 +3526,7 @@ fn bktd_heel_refuses_a_residence_inside_the_delivered_root() {
 
     let residence = zbktd_real(lure.bktu_root()).join("Tools/bin/lurex");
 
-    let out = lure.bktu_drive_door(zbktd_kennel(), &[BKTD_DOOR_HEEL, "app-lure"]);
+    let out = lure.bktri_drive_door(zbktd_kennel(), &[BKTD_DOOR_HEEL, "app-lure"]);
     let said = String::from_utf8_lossy(&out.stderr);
 
     assert!(
@@ -3533,7 +3556,7 @@ fn bktd_heel_refuses_a_residence_inside_the_delivered_root() {
     // working would clear every assertion above.
     let beside = delivered.bktu_worktree("geography-heel-beside");
 
-    let out = beside.bktu_drive_door(zbktd_kennel(), &[BKTD_DOOR_HEEL, "app-lure"]);
+    let out = beside.bktri_drive_door(zbktd_kennel(), &[BKTD_DOOR_HEEL, "app-lure"]);
 
     assert!(
         out.status.success(),
@@ -3658,7 +3681,7 @@ fn bktd_heel_refuses_an_absent_exergue_and_names_the_door() {
     zbktd_exergue_crate(&lure, "app-lure", BKTD_KIND_APP);
     lure.bktu_commit("a crate whose exergue no door has struck");
 
-    let out = lure.bktu_drive_door(zbktd_kennel(), &[BKTD_DOOR_HEEL, "app-lure"]);
+    let out = lure.bktri_drive_door(zbktd_kennel(), &[BKTD_DOOR_HEEL, "app-lure"]);
     let said = format!(
         "{}{}",
         String::from_utf8_lossy(&out.stdout),
@@ -3682,7 +3705,7 @@ fn bktd_the_muzzle_refuses_an_absent_exergue_and_names_the_door() {
     zbktd_exergue_crate(&lure, "app-lure", BKTD_KIND_APP);
     lure.bktu_commit("a crate whose exergue no door has struck");
 
-    let out = lure.bktu_drive_door(zbktd_kennel(), &["muzzle"]);
+    let out = lure.bktri_drive_door(zbktd_kennel(), &["muzzle"]);
     let said = format!(
         "{}{}",
         String::from_utf8_lossy(&out.stdout),
@@ -3706,7 +3729,7 @@ fn bktd_the_launch_seam_refuses_an_absent_exergue_and_names_the_door() {
     zbktd_exergue_crate(&lure, "suite-lure", BKTD_KIND_SUITE);
     lure.bktu_commit("a suite whose exergue no door has struck");
 
-    let out = lure.bktu_drive_door(zbktd_kennel(), &[BKTD_DOOR, "suite-lure"]);
+    let out = lure.bktri_drive_door(zbktd_kennel(), &[BKTD_DOOR, "suite-lure"]);
     let said = format!(
         "{}{}",
         String::from_utf8_lossy(&out.stdout),
@@ -3735,7 +3758,7 @@ fn bktd_a_collar_declaring_no_exergue_reaches_cargo() {
     zbktd_app(&lure);
     lure.bktu_commit("a collar declaring no generated source at all");
 
-    let out = lure.bktu_drive_door(zbktd_kennel(), &[BKTD_DOOR_HEEL, "app-lure"]);
+    let out = lure.bktri_drive_door(zbktd_kennel(), &[BKTD_DOOR_HEEL, "app-lure"]);
     let said = format!(
         "{}{}",
         String::from_utf8_lossy(&out.stdout),
@@ -3783,7 +3806,7 @@ fn bktd_heel_names_the_striking_door_on_a_standing_exergue() {
     );
     lure.bktu_commit("a crate whose exergue stands");
 
-    let out = lure.bktu_drive_door(zbktd_kennel(), &[BKTD_DOOR_HEEL, "app-lure"]);
+    let out = lure.bktri_drive_door(zbktd_kennel(), &[BKTD_DOOR_HEEL, "app-lure"]);
     let said = format!(
         "{}{}",
         String::from_utf8_lossy(&out.stdout),
@@ -3811,8 +3834,8 @@ const ZBKTD_GREEN_VERDICT: &str = "green: ";
 /// nextest residence placed so the nextest collar reaches one.
 fn zbktd_voice_seat(name: &str) -> bktu_Lure {
     let lure = bktu_Lure::bktu_compose(name);
-    lure.bktu_collar_seat();
-    lure.bktu_stationed().bktu_nextest_seat(&lure);
+    lure.bktrx_collar_seat();
+    lure.bktrq_stationed().bktrq_nextest_seat(&lure);
     lure
 }
 
@@ -3833,13 +3856,16 @@ fn zbktd_voice_seat(name: &str) -> bktu_Lure {
 /// clear this one, an absence being exactly what it looks for.
 #[test]
 fn bktd_a_green_course_speaks_a_verdict_and_no_case() {
-    for collar in [bktu_Lure::BKTU_COLLAR_NEXTEST, bktu_Lure::BKTU_COLLAR_CARGO] {
+    for collar in [
+        bktu_Lure::BKTRX_COLLAR_NEXTEST,
+        bktu_Lure::BKTRX_COLLAR_CARGO,
+    ] {
         let lure = zbktd_voice_seat(&format!(
             "voice-quiet-{}",
             collar, //
         ));
 
-        let out = lure.bktu_drive_door(zbktd_kennel(), &[BKTD_DOOR, collar]);
+        let out = lure.bktri_drive_door(zbktd_kennel(), &[BKTD_DOOR, collar]);
 
         let console = String::from_utf8_lossy(&out.stdout).into_owned();
 
@@ -3896,7 +3922,7 @@ fn bktd_a_green_course_speaks_a_verdict_and_no_case() {
         }
 
         assert!(
-            !console.contains(bktu_Lure::BKTU_CASE),
+            !console.contains(bktu_Lure::BKTRX_CASE),
             "the quiet flavor names no passing case, under {}: {}",
             collar,
             console, //
@@ -3925,9 +3951,9 @@ fn bktd_a_green_course_speaks_a_verdict_and_no_case() {
 fn bktd_the_dial_renders_a_line_per_case_and_unset_renders_none() {
     let lure = zbktd_voice_seat("voice-dial-loud");
 
-    let loud = lure.bktu_drive_stating(
+    let loud = lure.bktri_drive_stating(
         zbktd_kennel(),
-        &[BKTD_DOOR, bktu_Lure::BKTU_COLLAR_CARGO],
+        &[BKTD_DOOR, bktu_Lure::BKTRX_COLLAR_CARGO],
         &[(bkco_output::BKCO_VERBOSE_VAR, OsStr::new("1"))],
     );
 
@@ -3940,14 +3966,14 @@ fn bktd_the_dial_renders_a_line_per_case_and_unset_renders_none() {
         String::from_utf8_lossy(&loud.stderr), //
     );
     assert!(
-        said.contains(bktu_Lure::BKTU_CASE),
+        said.contains(bktu_Lure::BKTRX_CASE),
         "the dial renders the seat's case: {}",
         said, //
     );
 
     let hush = zbktd_voice_seat("voice-dial-quiet");
 
-    let quiet = hush.bktu_drive_door(zbktd_kennel(), &[BKTD_DOOR, bktu_Lure::BKTU_COLLAR_CARGO]);
+    let quiet = hush.bktri_drive_door(zbktd_kennel(), &[BKTD_DOOR, bktu_Lure::BKTRX_COLLAR_CARGO]);
 
     let hushed = String::from_utf8_lossy(&quiet.stdout).into_owned();
 
@@ -3958,7 +3984,7 @@ fn bktd_the_dial_renders_a_line_per_case_and_unset_renders_none() {
         String::from_utf8_lossy(&quiet.stderr), //
     );
     assert!(
-        !hushed.contains(bktu_Lure::BKTU_CASE),
+        !hushed.contains(bktu_Lure::BKTRX_CASE),
         "the dial unset renders no case: {}",
         hushed, //
     );
@@ -4009,7 +4035,10 @@ fn zbktd_log_family(lure: &bktu_Lure) -> Vec<(&'static str, std::path::PathBuf)>
 /// not the console having stopped speaking.
 #[test]
 fn bktd_a_failing_case_speaks_one_bounded_line_with_the_depth_at_a_path() {
-    for collar in [bktu_Lure::BKTU_COLLAR_NEXTEST, bktu_Lure::BKTU_COLLAR_CARGO] {
+    for collar in [
+        bktu_Lure::BKTRX_COLLAR_NEXTEST,
+        bktu_Lure::BKTRX_COLLAR_CARGO,
+    ] {
         let lure = zbktd_voice_seat(&format!(
             "voice-red-{}",
             collar, //
@@ -4037,7 +4066,7 @@ fn bktd_a_failing_case_speaks_one_bounded_line_with_the_depth_at_a_path() {
             .map(|(name, path)| (*name, path.as_os_str()))
             .collect();
 
-        let out = lure.bktu_drive_stating(zbktd_kennel(), &[BKTD_DOOR, collar], &stated);
+        let out = lure.bktri_drive_stating(zbktd_kennel(), &[BKTD_DOOR, collar], &stated);
 
         let console = String::from_utf8_lossy(&out.stdout).into_owned();
 
@@ -4125,7 +4154,7 @@ fn bktd_no_doors_help_offers_an_option() {
     let lure = zbktd_voice_seat("voice-help");
 
     for door in [BKTD_DOOR, ZBKTD_DOOR_LINEUP] {
-        let out = lure.bktu_drive_door(zbktd_kennel(), &[door]);
+        let out = lure.bktri_drive_door(zbktd_kennel(), &[door]);
 
         let said = String::from_utf8_lossy(&out.stderr).into_owned();
 
@@ -4243,9 +4272,9 @@ fn bktd_the_record_stands_in_three_members_and_digests_the_normalized_one() {
         OsStr::new(ZBKTD_GIT_CONTEXT),
     ));
 
-    let out = lure.bktu_drive_stating(
+    let out = lure.bktri_drive_stating(
         zbktd_kennel(),
-        &[BKTD_DOOR, bktu_Lure::BKTU_COLLAR_CARGO],
+        &[BKTD_DOOR, bktu_Lure::BKTRX_COLLAR_CARGO],
         &stated,
     );
 
@@ -4295,7 +4324,7 @@ fn bktd_the_record_stands_in_three_members_and_digests_the_normalized_one() {
     // THE CHILD'S STREAM STANDS IN THE RECORD whatever the console was shown —
     // the dial moves the console and never the record, and this drive was quiet.
     assert!(
-        written.contains(bktu_Lure::BKTU_CASE),
+        written.contains(bktu_Lure::BKTRX_CASE),
         "the child's own account stands in the {} the quiet console withheld: {}",
         bkk::bkg_breviary::BKG_BUS_STATION_LOG_BASE,
         written, //
@@ -4378,7 +4407,7 @@ BKRR_TONGUE=\"bknre_harness\"
 
 /// Drive the gangline over one collar of the lure.
 fn zbktd_gangline(lure: &bktu_Lure, collar: &str) -> std::process::Output {
-    lure.bktu_drive_door(zbktd_kennel(), &[BKTD_DOOR_GANGLINE, collar])
+    lure.bktri_drive_door(zbktd_kennel(), &[BKTD_DOOR_GANGLINE, collar])
 }
 
 /// Everything a drive said, both streams, as the operator meets it.
@@ -4561,7 +4590,7 @@ fn bktd_the_gangline_stands_green_once_the_debt_is_settled() {
 fn bktd_the_gangline_still_refuses_two_collars() {
     let lure = zbktd_arrears_lure("arrears-two-collars");
 
-    let out = lure.bktu_drive_door(
+    let out = lure.bktri_drive_door(
         zbktd_kennel(),
         &[BKTD_DOOR_GANGLINE, BKTD_COLLAR_HITCH, BKTD_COLLAR_LURE],
     );
@@ -4618,7 +4647,7 @@ fn zbktd_pythoned(named: &str, manifest: &str, baked: &str, files: &[(&str, &str
 
     let (collar, seat) = zbktd_python_seat(&lure);
 
-    bkk::bkch_heel::bkch_python_at(lure.bktu_root(), &zbktd_lured(&lure), &collar, &seat)
+    bkk::bkcrn_environed::bkcrn_python_at(lure.bktu_root(), &zbktd_lured(&lure), &collar, &seat)
         .unwrap_or_else(|err| {
             panic!(
                 "the lure would not converge: {}",
@@ -4644,10 +4673,10 @@ fn zbktd_python_authored(
 ) -> bktu_Lure {
     let lure = bktu_Lure::bktu_compose(named);
 
-    lure.bktu_project(
+    lure.bktrx_project(
         "project",
         ZBKTD_PY_COLLAR,
-        &bktu_lure::bktu_Bent {
+        &bktrx_exemplar::bktrx_Bent {
             pin: ZBKTD_PYTHON_PIN.to_string(),
             requires: ">=3.12".to_string(),
             lockless: true,
@@ -4662,7 +4691,7 @@ fn zbktd_python_authored(
         lure.bktu_write(at, said);
     }
 
-    lure.bktu_stationed().bktu_uv_seat(&lure);
+    lure.bktrq_stationed().bktrq_uv_seat(&lure);
 
     zbktd_python_lock(&lure);
 
@@ -4673,16 +4702,16 @@ fn zbktd_python_authored(
 /// environment at.
 fn zbktd_python_seat(
     lure: &bktu_Lure,
-) -> (bkk::bkcx_python::bkcx_Collar, bkk::bkcx_python::bkcx_Seat) {
+) -> (bkk::bkcx_python::bkcx_Collar, bkk::bkcrs_seat::bkcrs_Seat) {
     let collar =
         bkk::bkcx_python::bkcx_resolve(lure.bktu_root(), &zbktd_lured(lure), ZBKTD_PY_COLLAR)
             .expect("the seated python collar resolves")
             .collar;
 
-    let tackroom = bkcl_leash::bkcl_fenced(&zbktd_station())
+    let tackroom = bkcrf_fence::bkcrf_fenced(&zbktd_station())
         .expect("the suite runs through a door that states the tackroom");
 
-    let seat = bkk::bkcx_python::bkcx_seat_at(lure.bktu_loosebox(), &tackroom, &collar);
+    let seat = bkk::bkcrs_seat::bkcrs_seat_at(lure.bktu_loosebox(), &tackroom, &collar);
 
     (collar, seat)
 }
@@ -4697,8 +4726,8 @@ fn zbktd_python_lock(lure: &bktu_Lure) {
     // ordering in service rather than a wrinkle of the test: the lock-authoring
     // door stands in the reaching posture and may not fetch an interpreter, so on
     // a cold store there is nothing to resolve against until the install has run.
-    let fetching = bkk::bkcx_python::bkcx_stated(&seat, bkk::bkcx_python::bkcx_Posture::Fetching);
-    let installed = bkcl_leash::bkcl_uv(
+    let fetching = bkk::bkcrs_seat::bkcrs_stated(&seat, bkk::bkcrs_seat::bkcrs_Posture::Fetching);
+    let installed = bkcru_uv::bkcru_uv(
         lure.bktu_root(),
         &zbktd_lured(lure),
         lure.bktu_root(),
@@ -4708,7 +4737,7 @@ fn zbktd_python_lock(lure: &bktu_Lure) {
             OsStr::new("--no-bin"),
             OsStr::new(ZBKTD_PYTHON_PIN),
         ],
-        &bkk::bkcx_python::bkcx_borne(&fetching),
+        &bkk::bkcrs_seat::bkcrs_borne(&fetching),
     )
     .expect("the install invocation reaches uv");
     assert!(
@@ -4717,8 +4746,8 @@ fn zbktd_python_lock(lure: &bktu_Lure) {
         installed.spelling, //
     );
 
-    let reaching = bkk::bkcx_python::bkcx_stated(&seat, bkk::bkcx_python::bkcx_Posture::Reaching);
-    let authored = bkcl_leash::bkcl_uv(
+    let reaching = bkk::bkcrs_seat::bkcrs_stated(&seat, bkk::bkcrs_seat::bkcrs_Posture::Reaching);
+    let authored = bkcru_uv::bkcru_uv(
         lure.bktu_root(),
         &zbktd_lured(lure),
         &project,
@@ -4727,7 +4756,7 @@ fn zbktd_python_lock(lure: &bktu_Lure) {
             OsStr::new("--project"),
             project.as_os_str(),
         ],
-        &bkk::bkcx_python::bkcx_borne(&reaching),
+        &bkk::bkcrs_seat::bkcrs_borne(&reaching),
     )
     .expect("the lock-authoring invocation reaches uv");
     assert!(
@@ -4769,7 +4798,7 @@ fn bktd_mush_over_a_python_suite_runs_the_matching_node_ids_and_names_the_narrow
         ZBKTD_PY_CASES,
     );
 
-    let out = lure.bktu_drive_door(zbktd_kennel(), &["mush", ZBKTD_PY_COLLAR, "test_alpha"]);
+    let out = lure.bktri_drive_door(zbktd_kennel(), &["mush", ZBKTD_PY_COLLAR, "test_alpha"]);
 
     let said = format!(
         "{}{}",
@@ -4831,7 +4860,7 @@ fn bktd_mush_over_a_python_suite_runs_the_matching_node_ids_and_names_the_narrow
     std::fs::create_dir_all(&banked).expect("the hurdle composes the second dispatch's output");
     std::fs::create_dir_all(&scratch).expect("the hurdle composes the second dispatch's temp");
 
-    let again = lure.bktu_drive_stating(
+    let again = lure.bktri_drive_stating(
         zbktd_kennel(),
         &["mush", ZBKTD_PY_COLLAR, "test_alpha"],
         &[
@@ -4856,7 +4885,7 @@ fn bktd_mush_over_a_python_suite_refuses_a_pattern_matching_nothing_before_it_sp
         ZBKTD_PY_CASES,
     );
 
-    let out = lure.bktu_drive_door(zbktd_kennel(), &["mush", ZBKTD_PY_COLLAR, "test_absent"]);
+    let out = lure.bktri_drive_door(zbktd_kennel(), &["mush", ZBKTD_PY_COLLAR, "test_absent"]);
 
     let said = String::from_utf8_lossy(&out.stderr);
 
@@ -4898,7 +4927,7 @@ fn bktd_lineup_over_a_python_collar_lists_its_node_ids_and_runs_nothing() {
         ZBKTD_PY_CASES,
     );
 
-    let out = lure.bktu_drive_door(zbktd_kennel(), &["lineup", ZBKTD_PY_COLLAR]);
+    let out = lure.bktri_drive_door(zbktd_kennel(), &["lineup", ZBKTD_PY_COLLAR]);
 
     let said = format!(
         "{}{}",
@@ -4945,7 +4974,7 @@ fn bktd_mush_over_a_python_suite_refuses_a_pattern_matching_nothing_naming_lineu
         ZBKTD_PY_CASES,
     );
 
-    let out = lure.bktu_drive_door(zbktd_kennel(), &["mush", ZBKTD_PY_COLLAR, "test_absent"]);
+    let out = lure.bktri_drive_door(zbktd_kennel(), &["mush", ZBKTD_PY_COLLAR, "test_absent"]);
 
     let said = String::from_utf8_lossy(&out.stderr);
 
@@ -4999,7 +5028,7 @@ fn bktd_mush_over_a_python_suite_collecting_no_case_refuses_at_the_hollow_gate()
         )],
     );
 
-    let control = standing.bktu_drive_door(zbktd_kennel(), &["mush", ZBKTD_PY_COLLAR]);
+    let control = standing.bktri_drive_door(zbktd_kennel(), &["mush", ZBKTD_PY_COLLAR]);
 
     let control_said = format!(
         "{}{}",
@@ -5031,7 +5060,7 @@ fn bktd_mush_over_a_python_suite_collecting_no_case_refuses_at_the_hollow_gate()
         )],
     );
 
-    let hollow = barren.bktu_drive_door(zbktd_kennel(), &["mush", ZBKTD_PY_COLLAR]);
+    let hollow = barren.bktri_drive_door(zbktd_kennel(), &["mush", ZBKTD_PY_COLLAR]);
 
     let hollow_said = String::from_utf8_lossy(&hollow.stderr);
 
@@ -5123,7 +5152,7 @@ fn bktd_mush_over_a_python_app_runs_its_entry_point_and_answers_its_exit_as_a_ve
     );
     lure.bktu_commit("the app collar over the converged lure");
 
-    let out = lure.bktu_drive_door(
+    let out = lure.bktri_drive_door(
         zbktd_kennel(),
         &["mush", ZBKTD_PY_COLLAR, "carried", "verbatim"],
     );
@@ -5191,7 +5220,7 @@ fn bktd_mush_over_a_python_app_naming_an_undeclared_entry_point_refuses() {
     );
     lure.bktu_commit("an app collar naming a script its project never declared");
 
-    let out = lure.bktu_drive_door(
+    let out = lure.bktri_drive_door(
         zbktd_kennel(),
         &[bkco_output::BKCO_VERB_MUSH, ZBKTD_PY_COLLAR],
     );
@@ -5228,10 +5257,10 @@ fn bktd_mush_over_a_python_app_naming_an_undeclared_entry_point_refuses() {
 fn zbktd_lockless(named: &str) -> bktu_Lure {
     let lure = bktu_Lure::bktu_compose(named);
 
-    lure.bktu_project(
+    lure.bktrx_project(
         "project",
         ZBKTD_PY_COLLAR,
-        &bktu_lure::bktu_Bent {
+        &bktrx_exemplar::bktrx_Bent {
             pin: ZBKTD_PYTHON_PIN.to_string(),
             requires: ">=3.12".to_string(),
             lockless: true,
@@ -5239,7 +5268,7 @@ fn zbktd_lockless(named: &str) -> bktu_Lure {
         },
     );
 
-    lure.bktu_stationed().bktu_uv_seat(&lure);
+    lure.bktrq_stationed().bktrq_uv_seat(&lure);
 
     lure.bktu_commit("a python project awaiting its first lock");
 
@@ -5252,10 +5281,14 @@ fn zbktd_lockless(named: &str) -> bktu_Lure {
 fn bktd_tattoo_over_a_python_collar_proclaims_it() {
     let lure = bktu_Lure::bktu_compose("drive-python-tattoo");
 
-    lure.bktu_project("project", ZBKTD_PY_COLLAR, &bktu_lure::bktu_Bent::default());
+    lure.bktrx_project(
+        "project",
+        ZBKTD_PY_COLLAR,
+        &bktrx_exemplar::bktrx_Bent::default(),
+    );
     lure.bktu_commit("a python collar to proclaim");
 
-    let out = lure.bktu_drive_door(
+    let out = lure.bktri_drive_door(
         zbktd_kennel(),
         &[bkco_output::BKCO_VERB_TATTOO, ZBKTD_PY_COLLAR],
     );
@@ -5305,7 +5338,7 @@ fn bktd_a_first_python_lock_runs_heel_then_gangline_then_heel() {
         .join(bkk::bkcx_python::BKCX_LOCK_FILE);
 
     let drive = |door: &str| {
-        let out = lure.bktu_drive_door(zbktd_kennel(), &[door, ZBKTD_PY_COLLAR]);
+        let out = lure.bktri_drive_door(zbktd_kennel(), &[door, ZBKTD_PY_COLLAR]);
         let said = format!(
             "{}{}",
             String::from_utf8_lossy(&out.stdout),
@@ -5399,7 +5432,7 @@ fn bktd_mush_over_a_python_suite_fails_the_case_that_warns() {
         ZBKTD_PY_WARNS,
     );
 
-    let out = lure.bktu_drive_door(
+    let out = lure.bktri_drive_door(
         zbktd_kennel(),
         &[bkco_output::BKCO_VERB_MUSH, ZBKTD_PY_COLLAR],
     );
@@ -5484,7 +5517,7 @@ fn bktd_the_derby_races_a_python_course_beside_a_rust_one() {
 
     let mark = lure.bktu_root().join("Tools/bravo/ran.txt");
 
-    let out = lure.bktu_drive_door(zbktd_kennel(), &[BKTD_DOOR_DERBY]);
+    let out = lure.bktri_drive_door(zbktd_kennel(), &[BKTD_DOOR_DERBY]);
     let said = zbktd_heard(&out);
 
     assert!(
@@ -5571,7 +5604,7 @@ fn bktd_the_futurity_narrows_over_a_python_course() {
 
     let mark = lure.bktu_root().join("Tools/bravo/ran.txt");
 
-    let out = lure.bktu_drive_door(zbktd_kennel(), &[BKTD_DOOR_FUTURITY, "test_alpha"]);
+    let out = lure.bktri_drive_door(zbktd_kennel(), &[BKTD_DOOR_FUTURITY, "test_alpha"]);
     let said = zbktd_heard(&out);
 
     assert!(
@@ -5616,7 +5649,7 @@ fn bktd_the_derby_refuses_an_unconverged_python_collar_naming_the_converge() {
     );
     lure.bktu_commit("a python project locked and never converged");
 
-    let out = lure.bktu_drive_door(zbktd_kennel(), &[BKTD_DOOR_DERBY]);
+    let out = lure.bktri_drive_door(zbktd_kennel(), &[BKTD_DOOR_DERBY]);
     let said = zbktd_heard(&out);
 
     assert_eq!(
@@ -5645,7 +5678,7 @@ fn bktd_the_derby_refuses_an_unconverged_python_collar_naming_the_converge() {
         said, //
     );
 
-    let heeled = lure.bktu_drive_door(
+    let heeled = lure.bktri_drive_door(
         zbktd_kennel(),
         &[bkco_output::BKCO_VERB_HEEL, ZBKTD_PY_COLLAR],
     );
@@ -5655,7 +5688,7 @@ fn bktd_the_derby_refuses_an_unconverged_python_collar_naming_the_converge() {
         zbktd_heard(&heeled), //
     );
 
-    let again = lure.bktu_drive_door(zbktd_kennel(), &[BKTD_DOOR_DERBY]);
+    let again = lure.bktri_drive_door(zbktd_kennel(), &[BKTD_DOOR_DERBY]);
     let said = zbktd_heard(&again);
 
     assert!(
@@ -5699,7 +5732,7 @@ fn bktd_the_derby_refuses_a_python_environment_behind_its_lock() {
         ZBKTD_PY_CASES,
     );
 
-    let control = lure.bktu_drive_door(zbktd_kennel(), &[BKTD_DOOR_DERBY]);
+    let control = lure.bktri_drive_door(zbktd_kennel(), &[BKTD_DOOR_DERBY]);
     assert!(
         control.status.success(),
         "the control: the derby over a converged environment did not land: {}",
@@ -5724,7 +5757,7 @@ fn bktd_the_derby_refuses_a_python_environment_behind_its_lock() {
 
     lure.bktu_commit("the lock moved past the environment");
 
-    let out = lure.bktu_drive_door(zbktd_kennel(), &[BKTD_DOOR_DERBY]);
+    let out = lure.bktri_drive_door(zbktd_kennel(), &[BKTD_DOOR_DERBY]);
     let said = zbktd_heard(&out);
 
     assert_eq!(
@@ -5786,7 +5819,7 @@ fn bktd_the_derby_names_an_unhitched_python_course_and_stays_green() {
 
     let mark = lure.bktu_root().join("Tools/bravo/ran.txt");
 
-    let out = lure.bktu_drive_door(zbktd_kennel(), &[BKTD_DOOR_DERBY]);
+    let out = lure.bktri_drive_door(zbktd_kennel(), &[BKTD_DOOR_DERBY]);
     let said = zbktd_heard(&out);
 
     assert!(
@@ -5848,7 +5881,7 @@ fn bktd_the_futurity_names_an_unhitched_python_course() {
 
     let mark = lure.bktu_root().join("Tools/bravo/ran.txt");
 
-    let out = lure.bktu_drive_door(zbktd_kennel(), &[BKTD_DOOR_FUTURITY, "bktd_marked"]);
+    let out = lure.bktri_drive_door(zbktd_kennel(), &[BKTD_DOOR_FUTURITY, "bktd_marked"]);
     let said = zbktd_heard(&out);
 
     assert!(
@@ -5885,7 +5918,7 @@ fn bktd_mush_refuses_an_unhitched_python_collar_naming_the_declaration() {
     );
     lure.bktu_commit("a python project declared for no wembrot");
 
-    let out = lure.bktu_drive_door(
+    let out = lure.bktri_drive_door(
         zbktd_kennel(),
         &[bkco_output::BKCO_VERB_MUSH, ZBKTD_PY_COLLAR],
     );
@@ -5926,7 +5959,7 @@ fn bktd_tattoo_reads_an_unhitched_python_collar_as_a_verdict_and_no_finding() {
     );
     lure.bktu_commit("a python project declared for no wembrot");
 
-    let out = lure.bktu_drive_door(
+    let out = lure.bktri_drive_door(
         zbktd_kennel(),
         &[bkco_output::BKCO_VERB_TATTOO, ZBKTD_PY_COLLAR],
     );
@@ -5989,7 +6022,7 @@ fn zbktd_wuffle(name: &str, body: &str) -> bktu_Lure {
 /// Drive the leash register's build verb over the planted crate, as the
 /// estate's build doors reach it.
 fn zbktd_wuffle_build(lure: &bktu_Lure, stated: &[(&str, &OsStr)]) -> std::process::Output {
-    lure.bktu_drive_stating(
+    lure.bktri_drive_stating(
         zbktd_kennel(),
         &[
             ZBKTD_BUILD,
@@ -6226,7 +6259,7 @@ fn bktd_with_no_record_the_rendering_rides_the_console_whole() {
 fn bktd_the_register_tree_verb_hands_its_stdout_whole() {
     let lure = zbktd_wuffle("register-tree", ZBKTD_WUFFLE_CLEAN);
 
-    let out = lure.bktu_drive_door(
+    let out = lure.bktri_drive_door(
         zbktd_kennel(),
         &[
             "tree",
@@ -6285,7 +6318,7 @@ fn bktd_rebed_heels_what_the_preflight_names_and_then_reads_ready() {
         residence.display(), //
     );
 
-    let out = lure.bktu_drive_door(zbktd_kennel(), &[BKTD_REBED]);
+    let out = lure.bktri_drive_door(zbktd_kennel(), &[BKTD_REBED]);
     let said = zbktd_heard(&out);
 
     assert!(
@@ -6308,7 +6341,7 @@ fn bktd_rebed_heels_what_the_preflight_names_and_then_reads_ready() {
         said, //
     );
 
-    let again = lure.bktu_drive_door(zbktd_kennel(), &[BKTD_REBED]);
+    let again = lure.bktri_drive_door(zbktd_kennel(), &[BKTD_REBED]);
     let again_said = zbktd_heard(&again);
 
     assert!(
@@ -6366,7 +6399,7 @@ fn bktd_rebed_refuses_what_its_acts_leave_unmet_and_runs_each_once() {
     let mark = lure.bktu_temp().join("rebed-unmet-ran.txt");
     zbktd_struck_app(&lure, &mark);
 
-    let out = lure.bktu_drive_door(zbktd_kennel(), &[BKTD_REBED]);
+    let out = lure.bktri_drive_door(zbktd_kennel(), &[BKTD_REBED]);
     let said = String::from_utf8_lossy(&out.stderr);
 
     assert_eq!(
@@ -6470,7 +6503,7 @@ fn bktd_rebed_from_a_linked_worktree_hands_a_strikeless_writer_to_its_main_workt
         "the control: nothing stands at either residence before the drive", //
     );
 
-    let out = lure.bktu_drive_door(zbktd_kennel(), &[BKTD_REBED]);
+    let out = lure.bktri_drive_door(zbktd_kennel(), &[BKTD_REBED]);
     let said = String::from_utf8_lossy(&out.stderr);
     let entry = zbktd_entry(&said, "the app collar 'app-lure'");
 
@@ -6526,7 +6559,7 @@ fn bktd_rebed_from_a_linked_worktree_hands_a_strikeless_writer_to_its_main_workt
         },
     );
 
-    let again = lure.bktu_drive_door(zbktd_kennel(), &[BKTD_REBED]);
+    let again = lure.bktri_drive_door(zbktd_kennel(), &[BKTD_REBED]);
     let again_said = zbktd_heard(&again);
 
     assert!(
@@ -6587,7 +6620,7 @@ fn bktd_rebed_from_a_linked_worktree_hands_a_struck_writer_to_its_main_worktree(
         "the control: nothing stands at the blessed residence before the drive", //
     );
 
-    let out = lure.bktu_drive_door(zbktd_kennel(), &[BKTD_REBED]);
+    let out = lure.bktri_drive_door(zbktd_kennel(), &[BKTD_REBED]);
     let said = String::from_utf8_lossy(&out.stderr);
     let entry = zbktd_entry(&said, "the app collar 'app-lure'");
 
@@ -6641,7 +6674,7 @@ fn bktd_rebed_from_a_linked_worktree_hands_a_struck_writer_to_its_main_worktree(
         },
     );
 
-    let again = lure.bktu_drive_door(zbktd_kennel(), &[BKTD_REBED]);
+    let again = lure.bktri_drive_door(zbktd_kennel(), &[BKTD_REBED]);
     let again_said = zbktd_heard(&again);
 
     assert!(
@@ -6716,7 +6749,7 @@ fn zbktd_harnessed_yard(name: &str) -> zbktd_Harnessed {
     lure.bktu_git(&["branch", "-M", "trunk"]);
 
     let staged = lure.bktu_temp().join("harnessed-exergue.rs");
-    let seat = lure.bktu_substrate_seat(&format!(
+    let seat = lure.bktrb_substrate_seat(&format!(
         "#!/bin/bash\n\
          set -euo pipefail\n\
          if test \"${{2:-}}\" = '{word}'; then\n\
@@ -6758,7 +6791,7 @@ fn zbktd_harnessed_yard(name: &str) -> zbktd_Harnessed {
         ),
     );
 
-    let tackroom = bktu_lure::bktu_suite_tackroom();
+    let tackroom = bktri_drive::bktri_suite_tackroom();
     let rooted = lure
         .bktu_root()
         .canonicalize()
@@ -6771,7 +6804,7 @@ fn zbktd_harnessed_yard(name: &str) -> zbktd_Harnessed {
         &standing.replace(
             &format!(
                 "BURS_TACKROOM=../{}base\n",
-                bktu_lure::BKTU_TACKROOM_STEM, //
+                bktrh_toolchain::BKTRH_TACKROOM_STEM, //
             ),
             &format!(
                 "BURS_TACKROOM={}{}\n",
@@ -6815,7 +6848,7 @@ fn zbktd_harnessed_yard(name: &str) -> zbktd_Harnessed {
     // day the drive states is the day the strike's dispatch will read off the
     // same clock. A drive straddling midnight is the residual: the strike would
     // then read another day and sweep, and the hurdle would read red.
-    let asked = lure.bktu_dispatch(&seat, &[ZBKTD_HARNESSED_STAMP]);
+    let asked = lure.bktrb_dispatch(&seat, &[ZBKTD_HARNESSED_STAMP]);
     let answered = String::from_utf8_lossy(&asked.stdout).into_owned();
     let stamp = answered
         .lines()
@@ -6851,13 +6884,19 @@ fn zbktd_harnessed_yard(name: &str) -> zbktd_Harnessed {
 /// keyed beneath it and the seat's own stamp — the three values a harness's
 /// dispatch would record.
 fn zbktd_harnessed_rebed(yard: &zbktd_Harnessed) -> std::process::Output {
-    yard.lure.bktu_drive_stating(
+    yard.lure.bktri_drive_stating(
         zbktd_kennel(),
         &[BKTD_REBED],
         &[
-            (bktu_lure::BKTU_NOW_VAR, OsStr::new(&yard.stamp)),
-            (bktu_lure::BKTU_LOOSEBOX_ROOT_DIR_VAR, yard.root.as_os_str()),
-            (bktu_lure::BKTU_LOOSEBOX_DIR_VAR, yard.loosebox.as_os_str()),
+            (bktri_drive::BKTRI_NOW_VAR, OsStr::new(&yard.stamp)),
+            (
+                bktri_drive::BKTRI_LOOSEBOX_ROOT_DIR_VAR,
+                yard.root.as_os_str(),
+            ),
+            (
+                bktri_drive::BKTRI_LOOSEBOX_DIR_VAR,
+                yard.loosebox.as_os_str(),
+            ),
         ],
     )
 }
@@ -7008,7 +7047,7 @@ fn bktd_rebed_fetches_every_manifest_and_syncs_a_python_environment() {
         "the control: no environment stands before the drive", //
     );
 
-    let refused = lure.bktu_drive_door(zbktd_kennel(), &[BKTD_DOOR_DERBY]);
+    let refused = lure.bktri_drive_door(zbktd_kennel(), &[BKTD_DOOR_DERBY]);
     let refusal = zbktd_heard(&refused);
     assert_eq!(
         refused.status.code(),
@@ -7028,7 +7067,7 @@ fn bktd_rebed_fetches_every_manifest_and_syncs_a_python_environment() {
         refusal, //
     );
 
-    let out = lure.bktu_drive_door(zbktd_kennel(), &[BKTD_REBED]);
+    let out = lure.bktri_drive_door(zbktd_kennel(), &[BKTD_REBED]);
     let said = zbktd_heard(&out);
 
     assert!(
@@ -7053,7 +7092,7 @@ fn bktd_rebed_fetches_every_manifest_and_syncs_a_python_environment() {
         seat.environment.display(), //
     );
 
-    let derby = lure.bktu_drive_door(zbktd_kennel(), &[BKTD_DOOR_DERBY]);
+    let derby = lure.bktri_drive_door(zbktd_kennel(), &[BKTD_DOOR_DERBY]);
     let raced = zbktd_heard(&derby);
     assert!(
         derby.status.success(),
@@ -7083,7 +7122,7 @@ fn bktd_rebed_renders_a_refused_fetch_beneath_its_own_line() {
     let lure = zbktd_arrears_lure("rebed-refused-fetch");
     zbktd_admit(&lure);
 
-    let out = lure.bktu_drive_door(zbktd_kennel(), &[BKTD_REBED]);
+    let out = lure.bktri_drive_door(zbktd_kennel(), &[BKTD_REBED]);
     let said = zbktd_heard(&out);
 
     assert!(
@@ -7128,7 +7167,7 @@ fn zbktd_bleach_station(
     Vec<std::path::PathBuf>,
     std::path::PathBuf,
 ) {
-    let tackroom = lure.bktu_tackroom(name);
+    let tackroom = lure.bktrh_tackroom(name);
 
     let provisions = vec![
         tackroom
@@ -7156,7 +7195,7 @@ fn zbktd_bleach_station(
 /// Drive bleach over a posed station, stating its tackroom in the drive's
 /// dispatch file over the station's own; the kennel derives both homes beneath it.
 fn zbktd_bleach_drive(lure: &bktu_Lure, tackroom: &Path, args: &[&str]) -> std::process::Output {
-    lure.bktu_drive_stating(
+    lure.bktri_drive_stating(
         zbktd_kennel(),
         args,
         &[(bkcl_leash::BKCL_TACKROOM_VAR, tackroom.as_os_str())],
@@ -7377,7 +7416,7 @@ fn zbktd_spoken_drive(
         .map(|(name, path)| (*name, path.as_os_str()))
         .collect();
 
-    let out = lure.bktu_drive_stating(zbktd_kennel(), &[BKTD_DOOR, "app-lure"], &stated);
+    let out = lure.bktri_drive_stating(zbktd_kennel(), &[BKTD_DOOR, "app-lure"], &stated);
 
     (out, family)
 }
@@ -7565,7 +7604,7 @@ fn bktd_lineup_and_tattoo_refuse_an_attended_app() {
     let lure = zbktd_speaking("attended-refusals", true, &said, 0);
 
     for door in [ZBKTD_DOOR_LINEUP, ZBKTD_DOOR_TATTOO] {
-        let out = lure.bktu_drive_door(zbktd_kennel(), &[door, "app-lure"]);
+        let out = lure.bktri_drive_door(zbktd_kennel(), &[door, "app-lure"]);
         let console = String::from_utf8_lossy(&out.stdout).into_owned();
         let aside = String::from_utf8_lossy(&out.stderr).into_owned();
 
@@ -7836,7 +7875,7 @@ fn zbktd_copy_matches(lure: &bktu_Lure, what: &str) {
 /// command, and that the line run as printed lays the copy and the next drive
 /// passes.
 fn zbktd_copy_line_alone_mends(lure: &bktu_Lure, what: &str) {
-    let out = lure.bktu_drive_door(zbktd_kennel(), &[ZBKTD_COPY_DOOR]);
+    let out = lure.bktri_drive_door(zbktd_kennel(), &[ZBKTD_COPY_DOOR]);
     let said = zbktd_refused(&out, lure, what);
     assert!(
         !said.contains(&zbktd_laying(lure)),
@@ -7855,7 +7894,7 @@ fn zbktd_copy_line_alone_mends(lure: &bktu_Lure, what: &str) {
     zbktd_run_all_printed(&lines);
     zbktd_copy_matches(lure, what);
 
-    let out = lure.bktu_drive_door(zbktd_kennel(), &[ZBKTD_COPY_DOOR]);
+    let out = lure.bktri_drive_door(zbktd_kennel(), &[ZBKTD_COPY_DOOR]);
     zbktd_unrefused(&out, lure, what);
 }
 
@@ -7867,11 +7906,11 @@ fn zbktd_copy_line_alone_mends(lure: &bktu_Lure, what: &str) {
 fn bktd_the_shared_copy_is_silent_with_no_yard_beside_a_main_checkout() {
     let lure = zbktd_copy_lure("copy-no-yard");
 
-    let out = lure.bktu_drive_door(zbktd_kennel(), &[ZBKTD_COPY_DOOR]);
+    let out = lure.bktri_drive_door(zbktd_kennel(), &[ZBKTD_COPY_DOOR]);
     zbktd_unrefused(&out, &lure, "no yard");
 
     zbktd_stand_yard(&lure, true);
-    let out = lure.bktu_drive_door(zbktd_kennel(), &[ZBKTD_COPY_DOOR]);
+    let out = lure.bktri_drive_door(zbktd_kennel(), &[ZBKTD_COPY_DOOR]);
     zbktd_refused(&out, &lure, "the control, the yard stood");
 }
 
@@ -7884,10 +7923,10 @@ fn bktd_the_shared_copy_is_silent_in_a_linked_worktree() {
     zbktd_stand_yard(&lure, true);
     let linked = lure.bktu_worktree_beside("copy-linked");
 
-    let out = linked.bktu_drive_door(zbktd_kennel(), &[ZBKTD_COPY_DOOR]);
+    let out = linked.bktri_drive_door(zbktd_kennel(), &[ZBKTD_COPY_DOOR]);
     zbktd_unrefused(&out, &lure, "a linked worktree");
 
-    let out = lure.bktu_drive_door(zbktd_kennel(), &[ZBKTD_COPY_DOOR]);
+    let out = lure.bktri_drive_door(zbktd_kennel(), &[ZBKTD_COPY_DOOR]);
     zbktd_refused(&out, &lure, "the control, its main checkout");
 }
 
@@ -7904,7 +7943,7 @@ fn bktd_the_shared_copy_equal_to_the_declaration_passes() {
     });
     zbktd_lay_copy(&lure, &declared);
 
-    let out = lure.bktu_drive_door(zbktd_kennel(), &[ZBKTD_COPY_DOOR]);
+    let out = lure.bktri_drive_door(zbktd_kennel(), &[ZBKTD_COPY_DOOR]);
     zbktd_unrefused(&out, &lure, "an equal copy");
 }
 
@@ -7915,7 +7954,7 @@ fn bktd_the_shared_copy_absent_refuses_and_lays_none() {
     let lure = zbktd_copy_lure("copy-absent");
     zbktd_stand_yard(&lure, true);
 
-    let out = lure.bktu_drive_door(zbktd_kennel(), &[ZBKTD_COPY_DOOR]);
+    let out = lure.bktri_drive_door(zbktd_kennel(), &[ZBKTD_COPY_DOOR]);
     zbktd_refused(&out, &lure, "no copy");
 
     assert!(
@@ -7934,7 +7973,7 @@ fn bktd_the_shared_copy_that_differs_refuses_and_stands_unchanged() {
     let stale: &[u8] = b"BURC_ENDONYM=an-older-name\n";
     zbktd_lay_copy(&lure, stale);
 
-    let out = lure.bktu_drive_door(zbktd_kennel(), &[ZBKTD_COPY_DOOR]);
+    let out = lure.bktri_drive_door(zbktd_kennel(), &[ZBKTD_COPY_DOOR]);
     zbktd_refused(&out, &lure, "a differing copy");
 
     let after = std::fs::read(zbktd_copy(&lure)).unwrap_or_else(|err| {
@@ -7958,7 +7997,7 @@ fn bktd_the_shared_copy_with_no_copies_directory_refuses_and_names_the_setup() {
     zbktd_stand_yard(&lure, false);
     let copies = zbktd_copies(&lure);
 
-    let out = lure.bktu_drive_door(zbktd_kennel(), &[ZBKTD_COPY_DOOR]);
+    let out = lure.bktri_drive_door(zbktd_kennel(), &[ZBKTD_COPY_DOOR]);
     let said = zbktd_refused(&out, &lure, "no copies directory");
 
     let lines = zbktd_printed_lines(&said, &lure);
@@ -7995,7 +8034,7 @@ fn bktd_the_shared_copy_line_run_before_the_copies_directory_speaks_and_lays_not
     zbktd_stand_yard(&lure, false);
     let copies = zbktd_copies(&lure);
 
-    let out = lure.bktu_drive_door(zbktd_kennel(), &[ZBKTD_COPY_DOOR]);
+    let out = lure.bktri_drive_door(zbktd_kennel(), &[ZBKTD_COPY_DOOR]);
     let said = zbktd_refused(&out, &lure, "no copies directory");
     let lines = zbktd_printed_lines(&said, &lure);
     let copy_line = lines.last().unwrap_or_else(|| {
@@ -8040,7 +8079,7 @@ fn bktd_the_shared_copy_lines_run_in_order_lay_the_copies_directory_and_the_copy
     zbktd_stand_yard(&lure, false);
     let copies = zbktd_copies(&lure);
 
-    let out = lure.bktu_drive_door(zbktd_kennel(), &[ZBKTD_COPY_DOOR]);
+    let out = lure.bktri_drive_door(zbktd_kennel(), &[ZBKTD_COPY_DOOR]);
     let said = zbktd_refused(&out, &lure, "no copies directory");
     let lines = zbktd_printed_lines(&said, &lure);
     assert_eq!(
@@ -8069,7 +8108,7 @@ fn bktd_the_shared_copy_lines_run_in_order_lay_the_copies_directory_and_the_copy
     );
     zbktd_copy_matches(&lure, "the lines run in order");
 
-    let out = lure.bktu_drive_door(zbktd_kennel(), &[ZBKTD_COPY_DOOR]);
+    let out = lure.bktri_drive_door(zbktd_kennel(), &[ZBKTD_COPY_DOOR]);
     zbktd_unrefused(&out, &lure, "after the lines run in order");
 }
 
@@ -8102,7 +8141,7 @@ fn bktd_the_shared_copy_refuses_an_endonym_that_is_no_one_segment() {
     lure.bktu_commit("declare a copy's directory that is no one segment");
     zbktd_stand_yard(&lure, true);
 
-    let out = lure.bktu_drive_door(zbktd_kennel(), &[ZBKTD_COPY_DOOR]);
+    let out = lure.bktri_drive_door(zbktd_kennel(), &[ZBKTD_COPY_DOOR]);
     let said = String::from_utf8_lossy(&out.stderr);
 
     assert_eq!(
@@ -8127,7 +8166,7 @@ fn bktd_the_bare_self_report_stands_ahead_of_the_shared_copy() {
     let lure = zbktd_copy_lure("copy-bare-report");
     zbktd_stand_yard(&lure, true);
 
-    let out = lure.bktu_drive(zbktd_kennel());
+    let out = lure.bktri_drive(zbktd_kennel());
     assert!(
         out.status.success(),
         "the bare self-report answers whatever the copy says: {} {}",
@@ -8150,7 +8189,7 @@ fn bktd_the_bare_self_report_stands_ahead_of_the_shared_copy() {
         );
     }
 
-    let out = lure.bktu_drive_door(zbktd_kennel(), &[ZBKTD_COPY_DOOR]);
+    let out = lure.bktri_drive_door(zbktd_kennel(), &[ZBKTD_COPY_DOOR]);
     zbktd_refused(&out, &lure, "the control, a door word");
 }
 
@@ -8225,7 +8264,7 @@ fn zbktd_reaching(named: &str, pin: Option<&str>) -> bktu_Lure {
 fn bktd_the_derby_refuses_an_interpreter_the_kits_own_suite_reaches_naming_rebed() {
     let lure = zbktd_reaching("reached-unplaced", Some(bktu_lure::BKTU_PIN_UNPLACED));
 
-    let refused = lure.bktu_drive_door(zbktd_kennel(), &[BKTD_DOOR_DERBY]);
+    let refused = lure.bktri_drive_door(zbktd_kennel(), &[BKTD_DOOR_DERBY]);
     let refusal = zbktd_heard(&refused);
 
     assert_eq!(
@@ -8270,21 +8309,21 @@ fn bktd_the_derby_refuses_an_interpreter_the_kits_own_suite_reaches_naming_rebed
 fn bktd_rebed_lays_what_the_kits_own_suite_reaches_and_a_sealed_sync_then_lands() {
     let lure = zbktd_reaching("reached-laid", None);
     let brood = lure.bktu_root().join(bktu_lure::BKTU_KIT_BROOD);
-    let bred = zbktd_lured(&lure).bkcr_from_brood(&brood);
+    let bred = zbktd_lured(&lure).bkcrd_from_brood(&brood);
     let collar =
         bkk::bkcx_python::bkcx_resolve(lure.bktu_root(), &bred, bkk::bkcd_preflight::BKCD_EXEMPLAR)
             .expect("the exemplar's collar resolves from the brood")
             .collar;
-    let tackroom = bkcl_leash::bkcl_fenced(&zbktd_station())
+    let tackroom = bkcrf_fence::bkcrf_fenced(&zbktd_station())
         .expect("the suite runs through a door that states the tackroom");
-    let seat = bkk::bkcx_python::bkcx_seat_at(lure.bktu_loosebox(), &tackroom, &collar);
+    let seat = bkk::bkcrs_seat::bkcrs_seat_at(lure.bktu_loosebox(), &tackroom, &collar);
 
     assert!(
         !seat.environment.exists(),
         "the control: no environment stands before the drive", //
     );
 
-    let refused = lure.bktu_drive_door(zbktd_kennel(), &[BKTD_DOOR_DERBY]);
+    let refused = lure.bktri_drive_door(zbktd_kennel(), &[BKTD_DOOR_DERBY]);
     let refusal = zbktd_heard(&refused);
     assert_eq!(
         refused.status.code(),
@@ -8293,7 +8332,7 @@ fn bktd_rebed_lays_what_the_kits_own_suite_reaches_and_a_sealed_sync_then_lands(
         refusal, //
     );
 
-    let out = lure.bktu_drive_door(zbktd_kennel(), &[BKTD_REBED]);
+    let out = lure.bktri_drive_door(zbktd_kennel(), &[BKTD_REBED]);
     let said = zbktd_heard(&out);
     assert!(
         out.status.success(),
@@ -8315,7 +8354,7 @@ fn bktd_rebed_lays_what_the_kits_own_suite_reaches_and_a_sealed_sync_then_lands(
         seat.environment.display(), //
     );
 
-    let derby = lure.bktu_drive_door(zbktd_kennel(), &[BKTD_DOOR_DERBY]);
+    let derby = lure.bktri_drive_door(zbktd_kennel(), &[BKTD_DOOR_DERBY]);
     let raced = zbktd_heard(&derby);
     assert!(
         derby.status.success()
@@ -8327,14 +8366,14 @@ fn bktd_rebed_lays_what_the_kits_own_suite_reaches_and_a_sealed_sync_then_lands(
         raced, //
     );
 
-    let apart = bkk::bkcx_python::bkcx_seat_at(
+    let apart = bkk::bkcrs_seat::bkcrs_seat_at(
         &lure.bktu_temp().join("reached-sealed"),
         &tackroom,
         &collar,
     );
     let project = lure.bktu_root().join(collar.bkcx_project());
-    let stated = bkk::bkcx_python::bkcx_stated(&apart, bkk::bkcx_python::bkcx_Posture::Sealed);
-    let sealed = bkcl_leash::bkcl_uv_recall(
+    let stated = bkk::bkcrs_seat::bkcrs_stated(&apart, bkk::bkcrs_seat::bkcrs_Posture::Sealed);
+    let sealed = bkcru_uv::bkcru_uv_recall(
         lure.bktu_root(),
         &bred,
         &project,
@@ -8344,7 +8383,7 @@ fn bktd_rebed_lays_what_the_kits_own_suite_reaches_and_a_sealed_sync_then_lands(
             OsStr::new("--project"),
             project.as_os_str(),
         ],
-        &bkk::bkcx_python::bkcx_borne(&stated),
+        &bkk::bkcrs_seat::bkcrs_borne(&stated),
     )
     .expect("uv is reached");
     assert!(

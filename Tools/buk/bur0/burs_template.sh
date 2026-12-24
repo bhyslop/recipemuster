@@ -49,9 +49,9 @@ ZBURS_TEMPLATE_VALUES=(
 )
 
 ZBURS_TEMPLATE_COMMENTS=(
-  "Directory of the ${BUBG_STATION_LOG_BASE}. All tabtargets run from the project root, so relative paths resolve from there."
-  "Local developer username (1-32 chars). Per-user profile lookups under the moorings users directory key on this name."
-  "1-3 char tag (lowercase alphanumeric, leading letter, no hyphen). Use 'a' until you have a reason to change it; downstream tooling may compose it into per-station resource names so concurrent stations sharing an upstream account stay disjoint."
+  "Directory of the ${BUBG_STATION_LOG_BASE}. All ${BUBG_TABTARGET_PLURAL} run from the project root, so relative paths resolve from there."
+  "Local developer username (1-32 chars). Per-user profile lookups under the ${BUBG_MOORINGS_BASE} users directory key on this name."
+  "1-3 char tag (lowercase alphanumeric, leading letter, no hyphen). Use 'a' until you have a reason to change it; downstream tooling may compose it into per-${BUBG_STATION_BASE} resource names so concurrent ${BUBG_STATION_PLURAL} sharing an upstream account stay disjoint."
 )
 
 # eof

@@ -78,7 +78,7 @@ rbhocc_crash_course() {
   buh_line "A ${RBYC_REGIME} is a configuration file with a schema, a renderer,"
   buh_line "and a validator. Run the renderer for the project config regime:"
   buh_e
-  buh_tt   "   " "${BUWZ_RC_RENDER}"
+  buh_tt   "   " "${BUBG_CONFIG_RENDER_PEDIMENT}"
   buh_e
   buh_line "${RBYC_BURC} is checked into git — shared project settings that every"
   buh_line "clone gets. It tells the launcher where to find tools and where"
@@ -100,7 +100,7 @@ rbhocc_crash_course() {
   buh_line "it overwrites it with the defaults, losing every value set in it."
   buh_line "Then run the renderer:"
   buh_e
-  buh_tt   "   " "${BUWZ_RS_RENDER}"
+  buh_tt   "   " "${BUBG_STATION_RENDER_PEDIMENT}"
   buh_e
   buh_line "The repo-vs-personal split is deliberate: ${RBYC_BURC} travels with the code; ${RBYC_BURS} stays on your machine."
   buh_e
@@ -112,7 +112,7 @@ rbhocc_crash_course() {
   buh_line "beyond the minimum the launcher required — that is expected."
   buh_line "Run it:"
   buh_e
-  buh_tt   "   " "${BUWZ_RS_VALIDATE}"
+  buh_tt   "   " "${BUBG_STATION_VALIDATE_PEDIMENT}"
   buh_e
   buh_line "Read the error if it fails — it names the field that failed. That is"
   buh_line "the mark of an expected failure: it names a field. A failure that"
@@ -148,8 +148,8 @@ rbhocc_crash_course() {
   buh_e
   buh_line "Run the validators:"
   buh_e
-  buh_tt   "   " "${RBZ_VALIDATE_REPO}"
-  buh_tt   "   " "${RBZ_VALIDATE_DEPOT}"
+  buh_tt   "   " "${RBCG_RBRR_VALIDATE_PEDIMENT}"
+  buh_tt   "   " "${RBCG_RBRD_VALIDATE_PEDIMENT}"
   buh_e
   buh_line "On a bare fork, ${RBYC_RBRD} fields are blank and validation will fail —"
   buh_line "the ${RBYC_PAYOR} must establish a ${RBYC_MANOR} and ${RBYC_LEVY} a ${RBYC_DEPOT} to populate them."
@@ -185,7 +185,7 @@ rbhocc_crash_course() {
   buh_e
   buh_line "Here <cmd> is the first and third dot-separated parts of the ${RBYC_TABTARGET}'s"
   buh_line "file name, joined by a hyphen. In a name with two dots the third part is sh,"
-  buh_line "so for the repo validator of Step 5, <cmd> is ${RBZ_VALIDATE_REPO}-sh."
+  buh_line "so for the repo validator of Step 5, <cmd> is ${RBCG_RBRR_VALIDATE_PEDIMENT}-sh."
   buh_line "<date> and <time> say when it ran, <pid> is its process id, and <n> is a"
   buh_line "number below 1000."
   buh_e
@@ -210,22 +210,22 @@ rbhocc_crash_course() {
   buh_line "Every ${RBYC_REGIME} has a render and a validate ${BUBG_TABTARGET_BASE}."
   buh_line "The letter after \`r\` is all that changes:"
   buh_e
-  buym_tt_yawp "${BUWZ_RC_RENDER}";       local -r z_rc_r="${z_buym_yelp}"
-  buym_tt_yawp "${BUWZ_RC_VALIDATE}";      local -r z_rc_v="${z_buym_yelp}"
-  buym_tt_yawp "${BUWZ_RS_RENDER}";        local -r z_rs_r="${z_buym_yelp}"
-  buym_tt_yawp "${BUWZ_RS_VALIDATE}";      local -r z_rs_v="${z_buym_yelp}"
-  buym_tt_yawp "${RBZ_RENDER_REPO}";       local -r z_rr_r="${z_buym_yelp}"
-  buym_tt_yawp "${RBZ_VALIDATE_REPO}";     local -r z_rr_v="${z_buym_yelp}"
-  buym_tt_yawp "${RBZ_RENDER_DEPOT}";      local -r z_rd_r="${z_buym_yelp}"
-  buym_tt_yawp "${RBZ_VALIDATE_DEPOT}";    local -r z_rd_v="${z_buym_yelp}"
-  buym_tt_yawp "${RBZ_RENDER_PAYOR}";      local -r z_rp_r="${z_buym_yelp}"
-  buym_tt_yawp "${RBZ_VALIDATE_PAYOR}";    local -r z_rp_v="${z_buym_yelp}"
-  buym_tt_yawp "${RBZ_RENDER_OAUTH}";      local -r z_ro_r="${z_buym_yelp}"
-  buym_tt_yawp "${RBZ_VALIDATE_OAUTH}";    local -r z_ro_v="${z_buym_yelp}"
-  buym_tt_yawp "${RBZ_RENDER_VESSEL}";     local -r z_rv_r="${z_buym_yelp}"
-  buym_tt_yawp "${RBZ_VALIDATE_VESSEL}";   local -r z_rv_v="${z_buym_yelp}"
-  buym_tt_yawp "${RBZ_RENDER_NAMEPLATE}";  local -r z_rn_r="${z_buym_yelp}"
-  buym_tt_yawp "${RBZ_VALIDATE_NAMEPLATE}";local -r z_rn_v="${z_buym_yelp}"
+  buym_tt_yawp "${BUBG_CONFIG_RENDER_PEDIMENT}";       local -r z_rc_r="${z_buym_yelp}"
+  buym_tt_yawp "${BUBG_CONFIG_VALIDATE_PEDIMENT}";      local -r z_rc_v="${z_buym_yelp}"
+  buym_tt_yawp "${BUBG_STATION_RENDER_PEDIMENT}";        local -r z_rs_r="${z_buym_yelp}"
+  buym_tt_yawp "${BUBG_STATION_VALIDATE_PEDIMENT}";      local -r z_rs_v="${z_buym_yelp}"
+  buym_tt_yawp "${RBCG_RBRR_RENDER_PEDIMENT}";       local -r z_rr_r="${z_buym_yelp}"
+  buym_tt_yawp "${RBCG_RBRR_VALIDATE_PEDIMENT}";     local -r z_rr_v="${z_buym_yelp}"
+  buym_tt_yawp "${RBCG_RBRD_RENDER_PEDIMENT}";      local -r z_rd_r="${z_buym_yelp}"
+  buym_tt_yawp "${RBCG_RBRD_VALIDATE_PEDIMENT}";    local -r z_rd_v="${z_buym_yelp}"
+  buym_tt_yawp "${RBCG_RBRP_RENDER_PEDIMENT}";      local -r z_rp_r="${z_buym_yelp}"
+  buym_tt_yawp "${RBCG_RBRP_VALIDATE_PEDIMENT}";    local -r z_rp_v="${z_buym_yelp}"
+  buym_tt_yawp "${RBCG_RBRO_RENDER_PEDIMENT}";      local -r z_ro_r="${z_buym_yelp}"
+  buym_tt_yawp "${RBCG_RBRO_VALIDATE_PEDIMENT}";    local -r z_ro_v="${z_buym_yelp}"
+  buym_tt_yawp "${RBCG_RBRV_RENDER_PEDIMENT}";     local -r z_rv_r="${z_buym_yelp}"
+  buym_tt_yawp "${RBCG_RBRV_VALIDATE_PEDIMENT}";   local -r z_rv_v="${z_buym_yelp}"
+  buym_tt_yawp "${RBCG_RBRN_RENDER_PEDIMENT}";  local -r z_rn_r="${z_buym_yelp}"
+  buym_tt_yawp "${RBCG_RBRN_VALIDATE_PEDIMENT}";local -r z_rn_v="${z_buym_yelp}"
   buh_line "   c  ${RBYC_BURC}  ${z_rc_r}   ${z_rc_v}"
   buh_line "   s  ${RBYC_BURS}  ${z_rs_r}  ${z_rs_v}"
   buh_line "   r  ${RBYC_RBRR}  ${z_rr_r}     ${z_rr_v}"
@@ -245,14 +245,14 @@ rbhocc_crash_course() {
   buh_e
   buh_line "List the names they take:"
   buh_e
-  buh_tt   "   " "${RBZ_LIST_VESSELS}"
-  buh_tt   "   " "${RBZ_LIST_NAMEPLATES}"
+  buh_tt   "   " "${RBCG_RBRV_LIST_PEDIMENT}"
+  buh_tt   "   " "${RBCG_RBRN_LIST_PEDIMENT}"
   buh_e
   buh_line "Then hand one to the ${RBYC_TABTARGET}, as here for the ${RBCG_VESSEL_BASE} and"
   buh_line "${RBYC_NAMEPLATE} of ${RBYC_CCYOLO}, the ${RBYC_CRUCIBLE} the next track uses:"
   buh_e
-  buh_tt   "   " "${RBZ_VALIDATE_VESSEL}" "" " rbev_bottle_ccyolo"
-  buh_tt   "   " "${RBZ_VALIDATE_NAMEPLATE}" "" " ccyolo"
+  buh_tt   "   " "${RBCG_RBRV_VALIDATE_PEDIMENT}" "" " rbev_bottle_ccyolo"
+  buh_tt   "   " "${RBCG_RBRN_VALIDATE_PEDIMENT}" "" " ccyolo"
   buh_e
   buh_line "Learn the letter — you can find any regime's tools from it."
   buh_line "One wrinkle: ${RBYC_BURC}/${RBYC_BURS} tools carry the buw- prefix, the Recipe"
@@ -273,7 +273,7 @@ rbhocc_crash_course() {
   fi
   buh_e
   buh_line "Return to the start menu for what to do next:"
-  buh_tt   "   " "${RBZ_ONBOARD_START_HERE}"
+  buh_tt   "   " "${RBCG_RBHOSH_START_HERE_PEDIMENT}"
   buh_e
 }
 

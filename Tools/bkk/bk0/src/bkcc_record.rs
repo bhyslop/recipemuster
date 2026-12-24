@@ -113,10 +113,10 @@ pub fn bkcc_looseboxed(said: &str) -> Result<PathBuf, String> {
 /// The loosebox the dispatch names, so every reading above it can be posed a
 /// value and driven without touching a process-wide setting its neighbours also
 /// read.
-pub fn bkcc_loosebox(dispatch: &crate::bkcr_resolve::bkcr_Dispatch) -> Result<PathBuf, String> {
+pub fn bkcc_loosebox(dispatch: &crate::bkcrd_dispatch::bkcrd_Dispatch) -> Result<PathBuf, String> {
     bkcc_looseboxed(
         dispatch
-            .bkcr_said(BKCC_LOOSEBOX_DIR_VAR)
+            .bkcrd_said(BKCC_LOOSEBOX_DIR_VAR)
             .unwrap_or_default(),
     )
 }
@@ -135,10 +135,10 @@ pub fn bkcc_loosebox(dispatch: &crate::bkcr_resolve::bkcr_Dispatch) -> Result<Pa
 /// that differed from this one would send the child to a loosebox holding no
 /// day, and it would sweep the yard its parent had just laid.
 pub fn bkcc_loosebox_root(
-    dispatch: &crate::bkcr_resolve::bkcr_Dispatch,
+    dispatch: &crate::bkcrd_dispatch::bkcrd_Dispatch,
 ) -> Result<PathBuf, String> {
     let said = dispatch
-        .bkcr_said(BKCC_LOOSEBOX_ROOT_DIR_VAR)
+        .bkcrd_said(BKCC_LOOSEBOX_ROOT_DIR_VAR)
         .unwrap_or_default()
         .trim();
 
@@ -357,7 +357,7 @@ pub fn bkcc_admit(source: &str, whence: &str) -> Result<bkcc_Course, String> {
 /// is the same discipline the composing surface already holds for the temp root.
 pub fn bkcc_write(
     course: &bkcc_Course,
-    dispatch: &crate::bkcr_resolve::bkcr_Dispatch,
+    dispatch: &crate::bkcrd_dispatch::bkcrd_Dispatch,
 ) -> Result<Vec<PathBuf>, String> {
     let body = course.bkcc_body();
     let leaf = course.bkcc_leaf();
@@ -473,10 +473,10 @@ fn zbkcc_counted(
 
 /// The directory one copy lands in, refused where the dispatch named none.
 fn zbkcc_directory(
-    dispatch: &crate::bkcr_resolve::bkcr_Dispatch,
+    dispatch: &crate::bkcrd_dispatch::bkcrd_Dispatch,
     variable: &str,
 ) -> Result<PathBuf, String> {
-    let said = dispatch.bkcr_said(variable).ok_or_else(|| {
+    let said = dispatch.bkcrd_said(variable).ok_or_else(|| {
         format!(
             "the course ran green and its {} has nowhere to land: {} names no directory. \
                  A door reached outside a dispatch has no output seat, and this one writes into no \

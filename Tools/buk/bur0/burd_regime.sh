@@ -55,16 +55,16 @@ zburd_kindle() {
   buv_string_enroll  BURD_CONFIG_DIR            1  256  "Path to the ${BURD_MOORINGS_DIR}/ configuration directory"
   buv_string_enroll  BURD_MOORINGS_DIR          1  256  "Basename of the config directory (repo-root-relative, for operator-facing display)"
   buv_string_enroll  BURD_REGIME_FILE           1  256  "Path to the BURC config regime file"
-  buv_string_enroll  BURD_STATION_FILE          1  256  "Path to the developer's BURS station file"
-  buv_string_enroll  BURD_SEAT                  1  512  "The directory whose tt/ the tabtarget was reached through, absolute and symlink-resolved"
+  buv_string_enroll  BURD_STATION_FILE          1  256  "Path to the developer's BURS ${BUBG_STATION_BASE} file"
+  buv_string_enroll  BURD_SEAT                  1  512  "The directory whose tt/ the ${BUBG_TABTARGET_BASE} was reached through, absolute and symlink-resolved"
   buv_string_enroll  BURD_BURD_FILE             1  512  "Path to this run's dispatch file, the pointer a coordinator sources it through"
   buv_string_enroll  BURD_TERM_COLS             1    8  "Terminal column width at dispatch time"
 
   buv_group_enroll "Directory Paths"
   buv_string_enroll  BURD_TOOLS_DIR             1  256  "Tools directory path (from BURC)"
   buv_string_enroll  BURD_BUK_DIR               1  256  "BUK directory path (derived)"
-  buv_string_enroll  BURD_TABTARGET_DIR         1  256  "Tabtarget directory path (from BURC)"
-  buv_string_enroll  BURD_TACKROOM              0  512  "Tool store root, carried across the dispatch exec boundary from BURS_TACKROOM so a kit's CLI can read it, absolutized against the project root (empty where the station declares none)"
+  buv_string_enroll  BURD_TABTARGET_DIR         1  256  "${BUBG_TABTARGET_BASE_LETTRINE} directory path (from BURC)"
+  buv_string_enroll  BURD_TACKROOM              0  512  "Tool store root, carried across the dispatch exec boundary from BURS_TACKROOM so a kit's CLI can read it, absolutized against the project root (empty where the ${BUBG_STATION_BASE} declares none)"
 
   buv_group_enroll "Computed State"
   buv_string_enroll  BURD_NOW_STAMP             1   64  "Timestamp string computed at dispatch time"
@@ -81,9 +81,9 @@ zburd_kindle() {
   buv_enum_enroll    BURD_HYPERLINKS                "Resolved hyperlink verdict (0/1), computed once at dispatch time from BURE_HYPERLINKS; 0 renders the URL beside the link text in place of the OSC 8 escape" 0 1
   buv_string_enroll  BURD_LABEL                 0  120  "Correlation label taken from BURE_LABEL, written empty where none was handed"
 
-  buv_group_enroll "Parsed Tabtarget"
-  buv_string_enroll  BURD_TARGET                1  256  "Target parsed from tabtarget filename"
-  buv_string_enroll  BURD_TOKEN_3               0   64  "Third token parsed from tabtarget filename, the zipper's imprint folio (optional)"
+  buv_group_enroll "Parsed ${BUBG_TABTARGET_BASE_LETTRINE}"
+  buv_string_enroll  BURD_TARGET                1  256  "Target parsed from ${BUBG_TABTARGET_BASE} filename"
+  buv_string_enroll  BURD_TOKEN_3               0   64  "Third token parsed from ${BUBG_TABTARGET_BASE} filename, the zipper's imprint folio (optional)"
 
   buv_group_enroll "Caller Options"
   buv_string_enroll  BURD_NO_LOG                0   16  "Keep no ${BUBG_STATION_LOG_BASE} when set (the configuration word buuc_nolog)"

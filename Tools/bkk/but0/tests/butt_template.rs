@@ -87,8 +87,8 @@ fn zbutt_emit() -> buth_Bench {
              zbuut_kindle\n\
              cd \"${{BURD_CONFIG_DIR}}/..\"\n\
              mkdir -p tt {emitted}\n\
-             BUZ_FOLIO=buk/buw0/buw_workbench.sh buut_tabtarget_batch_logging {seed}\n\
-             BUZ_FOLIO=buk/buw0/buw_workbench.sh buut_tabtarget_batch_nolog {control}\n\
+             BUZ_FOLIO=buk/buw0/buw0_workbench.sh buut_tabtarget_batch_logging {seed}\n\
+             BUZ_FOLIO=buk/buw0/buw0_workbench.sh buut_tabtarget_batch_nolog {control}\n\
              cp tt/{seed}.sh {emitted}/tabtarget.sh\n\
              cp tt/{control}.sh {emitted}/control.sh\n",
             emitted = BUTT_EMITTED,

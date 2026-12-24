@@ -45,19 +45,21 @@ use super::bkco_output::{
     BKCO_VERB_REBED, //
 };
 use super::bkcq_kibble::BKCQ_NEXTEST;
-use super::bkcr_resolve::bkcr_Collar;
+use super::bkcre_resolve::bkcre_Collar;
+use super::bkcrs_seat::{
+    bkcrs_Seat,
+    bkcrs_seat_at, //
+};
 use super::bkcx_python::{
     bkcx_Collar,
-    bkcx_Seat,
     bkcx_resolve,
-    bkcx_seat_at,
     BKCX_UV, //
 };
 use super::bkte_election::bkte_plant_at;
-use super::bkth_heel::bkth_feedroom;
-use super::bktr_resolve::bktr_lured;
+use super::bktre_resolve::bktre_lured;
+use super::bktrk_kibbled::bktrk_feedroom;
+use super::bktrx_exemplar::bktrx_Bent;
 use super::bktu_lure::{
-    bktu_Bent,
     bktu_Lure,
     BKTU_EXEMPLAR_PROJECT,
     BKTU_KIT_BROOD,
@@ -85,7 +87,7 @@ BKRR_TAMED_CRATES=\"\"
 BKRR_FERAL_CRATES=\"bknre_tamed\"
 BKRR_MUZZLE=\".\"
 BKRR_EXERGUE=\"bknre_unstruck\"
-BKRR_STRIKE=\"vow-b\"
+BKRR_STRIKE=\"lure-b\"
 BKRR_RESIDENCE=\"kennel/bin\"
 BKRR_BYNAME=\"manger\"
 ";
@@ -108,12 +110,12 @@ BKRR_RESIDENCE=\"kennel/bin\"
 BKRR_BYNAME=\"manger\"
 ";
 
-fn zbktd_collar(declared: &str) -> bkcr_Collar {
-    bkcr_Collar {
+fn zbktd_collar(declared: &str) -> bkcre_Collar {
+    bkcre_Collar {
         name: "app-lure".to_string(),
         instance: PathBuf::from("app-lure"),
         regime: brprc_admit(declared, "composed").expect("the collar stands inside the subset"),
-        measure: crate::bkcr_resolve::bkcr_Measure::Packages(vec!["src".to_string()]),
+        measure: crate::bkcrm_measure::bkcrm_Measure::Packages(vec!["src".to_string()]),
     }
 }
 
@@ -151,12 +153,12 @@ BKRR_TONGUE=\"bknre_harness\"
 const ZBKTD_STRUCK_FILE: &str = "src/gen_exergue.rs";
 const ZBKTD_STRIKE_DOOR: &str = "tt/lure-b.Strike.sh";
 
-fn zbktd_suite(declared: &str) -> bkcr_Collar {
-    bkcr_Collar {
+fn zbktd_suite(declared: &str) -> bkcre_Collar {
+    bkcre_Collar {
         name: "suite-lure".to_string(),
         instance: PathBuf::from("suite-lure"),
         regime: brprc_admit(declared, "composed").expect("the collar stands inside the subset"),
-        measure: crate::bkcr_resolve::bkcr_Measure::Packages(vec!["src".to_string()]),
+        measure: crate::bkcrm_measure::bkcrm_Measure::Packages(vec!["src".to_string()]),
     }
 }
 
@@ -236,18 +238,18 @@ pub(crate) fn bktd_strike_at(lure: &bktu_Lure, relative: &str, sha: &str, roots:
 #[test]
 fn bktd_a_kibble_standing_at_its_residence_is_no_absence() {
     let lure = bktu_Lure::bktu_compose("preflight-placed");
-    let haynet = lure.bktu_haynet();
-    let feedroom = bkth_feedroom(&haynet);
-    haynet.bktu_kibble_seat(&lure, ZBKTD_KIBBLE, &lure.bktu_kibble_seal());
+    let haynet = lure.bktrq_haynet();
+    let feedroom = bktrk_feedroom(&haynet);
+    haynet.bktrq_kibble_seat(&lure, ZBKTD_KIBBLE, &lure.bktrq_kibble_seal());
 
-    let residence = haynet.bktu_kibble_residence(ZBKTD_KIBBLE);
+    let residence = haynet.bktrq_kibble_residence(ZBKTD_KIBBLE);
     std::fs::create_dir_all(residence.parent().expect("a residence has a parent"))
         .expect("the residence directory composes");
     std::fs::write(&residence, "placed").expect("the placed binary writes");
 
     let absent = bkcd_preflight_at(
         lure.bktu_root(),
-        &bktr_lured(&lure),
+        &bktre_lured(&lure),
         &feedroom,
         &ZBKTD_SELF,
         &[],
@@ -268,11 +270,11 @@ fn bktd_a_kibble_standing_at_its_residence_is_no_absence() {
 #[test]
 fn bktd_an_unplaced_kibble_is_an_absence_naming_the_converge() {
     let lure = bktu_Lure::bktu_compose("preflight-unplaced");
-    let haynet = lure.bktu_haynet();
-    let feedroom = bkth_feedroom(&haynet);
-    haynet.bktu_kibble_seat(&lure, ZBKTD_KIBBLE, &lure.bktu_kibble_seal());
+    let haynet = lure.bktrq_haynet();
+    let feedroom = bktrk_feedroom(&haynet);
+    haynet.bktrq_kibble_seat(&lure, ZBKTD_KIBBLE, &lure.bktrq_kibble_seal());
 
-    let residence = haynet.bktu_kibble_residence(ZBKTD_KIBBLE);
+    let residence = haynet.bktrq_kibble_residence(ZBKTD_KIBBLE);
     assert!(
         !residence.is_file(),
         "the control: nothing may stand at {} before the reading",
@@ -281,7 +283,7 @@ fn bktd_an_unplaced_kibble_is_an_absence_naming_the_converge() {
 
     let absent = bkcd_preflight_at(
         lure.bktu_root(),
-        &bktr_lured(&lure),
+        &bktre_lured(&lure),
         &feedroom,
         &ZBKTD_SELF,
         &[],
@@ -325,14 +327,14 @@ fn bktd_an_unplaced_kibble_is_an_absence_naming_the_converge() {
 #[test]
 fn bktd_the_estates_uv_kibble_at_a_version_nothing_placed_is_an_absence() {
     let lure = bktu_Lure::bktu_compose("preflight-uv-unplaced");
-    let feedroom = bkth_feedroom(&lure.bktu_haynet());
-    let station = lure.bktu_stationed();
+    let feedroom = bktrk_feedroom(&lure.bktrq_haynet());
+    let station = lure.bktrq_stationed();
 
-    station.bktu_uv_seat(&lure);
+    station.bktrq_uv_seat(&lure);
 
     let standing = bkcd_preflight_at(
         lure.bktu_root(),
-        &bktr_lured(&lure),
+        &bktre_lured(&lure),
         &feedroom,
         &ZBKTD_SELF,
         &[],
@@ -359,7 +361,7 @@ fn bktd_the_estates_uv_kibble_at_a_version_nothing_placed_is_an_absence() {
 
     let ready = bkcd_preflight_at(
         lure.bktu_root(),
-        &bktr_lured(&lure),
+        &bktre_lured(&lure),
         &feedroom,
         &ZBKTD_SELF,
         &[],
@@ -374,11 +376,11 @@ fn bktd_the_estates_uv_kibble_at_a_version_nothing_placed_is_an_absence() {
         ready, //
     );
 
-    station.bktu_uv_seat_unplaced(&lure, ZBKTD_UV_UNPLACED);
+    station.bktrq_uv_seat_unplaced(&lure, ZBKTD_UV_UNPLACED);
 
     let moved = bkcd_preflight_at(
         lure.bktu_root(),
-        &bktr_lured(&lure),
+        &bktre_lured(&lure),
         &feedroom,
         &ZBKTD_SELF,
         &[],
@@ -407,8 +409,8 @@ fn bktd_the_estates_uv_kibble_at_a_version_nothing_placed_is_an_absence() {
 
 /// A suite collar of the given name, composed: the reading of what the kit's
 /// own suites reach asks a collar its name and nothing else.
-fn zbktd_suite_named(name: &str) -> bkcr_Collar {
-    bkcr_Collar {
+fn zbktd_suite_named(name: &str) -> bkcre_Collar {
+    bkcre_Collar {
         name: name.to_string(),
         instance: PathBuf::from(name),
         regime: brprc_admit(
@@ -424,7 +426,7 @@ fn zbktd_suite_named(name: &str) -> bkcr_Collar {
             "composed",
         )
         .expect("the collar stands inside the subset"),
-        measure: crate::bkcr_resolve::bkcr_Measure::Packages(vec!["src".to_string()]),
+        measure: crate::bkcrm_measure::bkcrm_Measure::Packages(vec!["src".to_string()]),
     }
 }
 
@@ -440,7 +442,7 @@ fn zbktd_suite_named(name: &str) -> bkcr_Collar {
 #[test]
 fn bktd_a_kibble_the_kits_own_suite_reaches_is_an_absence_rebed_heels_over_the_brood() {
     let lure = bktu_Lure::bktu_compose("preflight-reached-kibbles");
-    let feedroom = bkth_feedroom(&lure.bktu_haynet());
+    let feedroom = bktrk_feedroom(&lure.bktrq_haynet());
     for kibble in [BKCX_UV, BKCQ_NEXTEST] {
         lure.bktu_kit_plant(&format!(
             "{}/{}",
@@ -454,7 +456,7 @@ fn bktd_a_kibble_the_kits_own_suite_reaches_is_an_absence_rebed_heels_over_the_b
     let read = || {
         bkcd_preflight_at(
             lure.bktu_root(),
-            &bktr_lured(&lure),
+            &bktre_lured(&lure),
             &feedroom,
             &ZBKTD_SELF,
             std::slice::from_ref(&suite),
@@ -491,7 +493,7 @@ fn bktd_a_kibble_the_kits_own_suite_reaches_is_an_absence_rebed_heels_over_the_b
         );
     }
 
-    let said = bkcd_unready(&absent, "tt/bkw-d.Derby.sh", None);
+    let said = bkcd_unready(&absent, "tt/lure-d.Quorble.sh", None);
     assert!(
         said.contains(&format!(
             "supplied by: {}, which performs {} {} over the kit's brood {}",
@@ -563,7 +565,7 @@ fn bktd_a_kibble_the_kits_own_suite_reaches_is_an_absence_rebed_heels_over_the_b
 #[test]
 fn bktd_an_environment_the_kits_own_suite_reaches_names_its_pin_and_rebeds_act() {
     let lure = bktu_Lure::bktu_compose("preflight-reached-environment");
-    let feedroom = bkth_feedroom(&lure.bktu_haynet());
+    let feedroom = bktrk_feedroom(&lure.bktrq_haynet());
     for declared in [BKCX_UV, BKCD_EXEMPLAR] {
         lure.bktu_kit_plant(&format!(
             "{}/{}",
@@ -587,7 +589,7 @@ fn bktd_an_environment_the_kits_own_suite_reaches_names_its_pin_and_rebeds_act()
 
     let absent = bkcd_preflight_at(
         lure.bktu_root(),
-        &bktr_lured(&lure),
+        &bktre_lured(&lure),
         &feedroom,
         &ZBKTD_SELF,
         std::slice::from_ref(&suite),
@@ -620,7 +622,7 @@ fn bktd_an_environment_the_kits_own_suite_reaches_names_its_pin_and_rebeds_act()
         absent, //
     );
 
-    let said = bkcd_unready(&absent, "tt/bkw-d.Derby.sh", None);
+    let said = bkcd_unready(&absent, "tt/lure-d.Quorble.sh", None);
     assert!(
         said.contains(&format!(
             "supplied by: {}, which performs {} {} over the kit's brood",
@@ -642,12 +644,12 @@ const ZBKTD_UV_UNPLACED: &str = "0.0.0-unplaced";
 #[test]
 fn bktd_an_absent_app_residence_names_the_collars_own_strike_door() {
     let lure = bktu_Lure::bktu_compose("preflight-app");
-    let feedroom = bkth_feedroom(&lure.bktu_haynet());
+    let feedroom = bktrk_feedroom(&lure.bktrq_haynet());
     let collar = zbktd_collar(ZBKTD_APP);
 
     let absent = bkcd_preflight_at(
         lure.bktu_root(),
-        &bktr_lured(&lure),
+        &bktre_lured(&lure),
         &feedroom,
         &ZBKTD_SELF,
         std::slice::from_ref(&collar),
@@ -668,7 +670,7 @@ fn bktd_an_absent_app_residence_names_the_collars_own_strike_door() {
         "the absence joins the residence and the byname", //
     );
     assert_eq!(
-        absent[0].supply, "vow-b",
+        absent[0].supply, "lure-b",
         "the act is the collar's declared striking door, read as it stands", //
     );
     assert_eq!(
@@ -677,7 +679,7 @@ fn bktd_an_absent_app_residence_names_the_collars_own_strike_door() {
     );
     assert_eq!(
         absent[0].strike,
-        vec!["vow-b".to_string()],
+        vec!["lure-b".to_string()],
         "the strike doors are the collar's declaration, handed to rebed to run", //
     );
 
@@ -693,7 +695,7 @@ fn bktd_an_absent_app_residence_names_the_collars_own_strike_door() {
 
     let after = bkcd_preflight_at(
         lure.bktu_root(),
-        &bktr_lured(&lure),
+        &bktre_lured(&lure),
         &feedroom,
         &ZBKTD_SELF,
         std::slice::from_ref(&collar),
@@ -714,12 +716,12 @@ fn bktd_an_absent_app_residence_names_the_collars_own_strike_door() {
 #[test]
 fn bktd_an_app_declaring_no_strike_door_is_handed_the_converge() {
     let lure = bktu_Lure::bktu_compose("preflight-app-unstruck");
-    let feedroom = bkth_feedroom(&lure.bktu_haynet());
+    let feedroom = bktrk_feedroom(&lure.bktrq_haynet());
     let collar = zbktd_collar(ZBKTD_APP_UNSTRUCK);
 
     let absent = bkcd_preflight_at(
         lure.bktu_root(),
-        &bktr_lured(&lure),
+        &bktre_lured(&lure),
         &feedroom,
         &ZBKTD_SELF,
         std::slice::from_ref(&collar),
@@ -765,13 +767,13 @@ const ZBKTD_WRITER: &str = "BKRR_SPEND=\"bknre_writer\"";
 fn bktd_a_strikeless_writer_in_a_linked_worktree_is_handed_its_main_worktrees_heel() {
     let lure = bktu_Lure::bktu_compose("preflight-writer-strikeless");
     let delivered = bktu_Lure::bktu_compose("preflight-writer-strikeless-delivered");
-    let feedroom = bkth_feedroom(&lure.bktu_haynet());
+    let feedroom = bktrk_feedroom(&lure.bktrq_haynet());
     let collar = zbktd_collar(&ZBKTD_APP_UNSTRUCK.replace(ZBKTD_READER, ZBKTD_WRITER));
     let main = delivered.bktu_root().display().to_string();
 
     let absent = bkcd_preflight_at(
         lure.bktu_root(),
-        &bktr_lured(&lure),
+        &bktre_lured(&lure),
         &feedroom,
         &bkce_Geography::Dispatched(delivered.bktu_root().to_path_buf()),
         std::slice::from_ref(&collar),
@@ -807,7 +809,7 @@ fn bktd_a_strikeless_writer_in_a_linked_worktree_is_handed_its_main_worktrees_he
 
     let control = bkcd_preflight_at(
         lure.bktu_root(),
-        &bktr_lured(&lure),
+        &bktre_lured(&lure),
         &feedroom,
         &ZBKTD_SELF,
         std::slice::from_ref(&collar),
@@ -830,7 +832,7 @@ fn bktd_a_strikeless_writer_in_a_linked_worktree_is_handed_its_main_worktrees_he
 fn bktd_a_struck_writer_in_a_linked_worktree_is_handed_its_main_worktrees_strike() {
     let lure = bktu_Lure::bktu_compose("preflight-writer-struck");
     let delivered = bktu_Lure::bktu_compose("preflight-writer-struck-delivered");
-    let feedroom = bkth_feedroom(&lure.bktu_haynet());
+    let feedroom = bktrk_feedroom(&lure.bktrq_haynet());
     let collar = zbktd_collar(&ZBKTD_APP.replace(ZBKTD_READER, ZBKTD_WRITER));
     let main = delivered.bktu_root().display().to_string();
 
@@ -838,7 +840,7 @@ fn bktd_a_struck_writer_in_a_linked_worktree_is_handed_its_main_worktrees_strike
 
     let absent = bkcd_preflight_at(
         lure.bktu_root(),
-        &bktr_lured(&lure),
+        &bktre_lured(&lure),
         &feedroom,
         &bkce_Geography::Dispatched(delivered.bktu_root().to_path_buf()),
         std::slice::from_ref(&collar),
@@ -866,7 +868,7 @@ fn bktd_a_struck_writer_in_a_linked_worktree_is_handed_its_main_worktrees_strike
     assert!(
         absent[0]
             .supply
-            .starts_with("vow-b, performed at the main worktree")
+            .starts_with("lure-b, performed at the main worktree")
             && absent[0].supply.contains(&main),
         "the act is the collar's strike door, performed at the main worktree: {}",
         absent[0].supply, //
@@ -884,7 +886,7 @@ fn bktd_a_struck_writer_in_a_linked_worktree_is_handed_its_main_worktrees_strike
 #[test]
 fn bktd_an_app_residence_that_stands_outrun_names_the_collars_own_strike_door() {
     let lure = bktu_Lure::bktu_compose("preflight-app-outrun");
-    let feedroom = bkth_feedroom(&lure.bktu_haynet());
+    let feedroom = bktrk_feedroom(&lure.bktrq_haynet());
     let collar = zbktd_collar(ZBKTD_APP);
     let residence = lure.bktu_root().join("kennel/bin/manger");
 
@@ -895,7 +897,7 @@ fn bktd_an_app_residence_that_stands_outrun_names_the_collars_own_strike_door() 
 
     let current = bkcd_preflight_at(
         lure.bktu_root(),
-        &bktr_lured(&lure),
+        &bktre_lured(&lure),
         &feedroom,
         &ZBKTD_SELF,
         std::slice::from_ref(&collar),
@@ -915,7 +917,7 @@ fn bktd_an_app_residence_that_stands_outrun_names_the_collars_own_strike_door() 
 
     let outrun = bkcd_preflight_at(
         lure.bktu_root(),
-        &bktr_lured(&lure),
+        &bktre_lured(&lure),
         &feedroom,
         &ZBKTD_SELF,
         std::slice::from_ref(&collar),
@@ -935,7 +937,7 @@ fn bktd_an_app_residence_that_stands_outrun_names_the_collars_own_strike_door() 
         "the absence names the residence that stands", //
     );
     assert_eq!(
-        outrun[0].supply, "vow-b",
+        outrun[0].supply, "lure-b",
         "the act is the collar's declared striking door, as for a residence that is absent", //
     );
 
@@ -949,7 +951,7 @@ fn bktd_an_app_residence_that_stands_outrun_names_the_collars_own_strike_door() 
         why, //
     );
 
-    let said = bkcd_unready(&outrun, "tt/bkw-d.Derby.sh", None);
+    let said = bkcd_unready(&outrun, "tt/lure-d.Quorble.sh", None);
     assert!(
         said.contains("stands at") && !said.contains("nothing stands at"),
         "the report parts the outrun shape from the swept one:\n{}",
@@ -974,7 +976,7 @@ fn bktd_an_app_residence_that_stands_outrun_names_the_collars_own_strike_door() 
 #[test]
 fn bktd_a_struck_exergue_the_merge_base_has_outrun_names_the_strike_doors() {
     let lure = bktu_Lure::bktu_compose("preflight-exergue-outrun");
-    let feedroom = bkth_feedroom(&lure.bktu_haynet());
+    let feedroom = bktrk_feedroom(&lure.bktrq_haynet());
     let collar = zbktd_suite(ZBKTD_SUITE_STRUCK);
     let struck_at = lure.bktu_root().join(ZBKTD_STRUCK_FILE);
 
@@ -1002,7 +1004,7 @@ fn bktd_a_struck_exergue_the_merge_base_has_outrun_names_the_strike_doors() {
 
     let absent = bkcd_preflight_at(
         lure.bktu_root(),
-        &bktr_lured(&lure),
+        &bktre_lured(&lure),
         &feedroom,
         &ZBKTD_SELF,
         std::slice::from_ref(&collar),
@@ -1045,7 +1047,7 @@ fn bktd_a_struck_exergue_the_merge_base_has_outrun_names_the_strike_doors() {
 
     let current = bkcd_preflight_at(
         lure.bktu_root(),
-        &bktr_lured(&lure),
+        &bktre_lured(&lure),
         &feedroom,
         &ZBKTD_SELF,
         std::slice::from_ref(&collar),
@@ -1076,7 +1078,7 @@ fn bktd_a_struck_exergue_the_merge_base_has_outrun_names_the_strike_doors() {
 
     let behind = bkcd_preflight_at(
         lure.bktu_root(),
-        &bktr_lured(&lure),
+        &bktre_lured(&lure),
         &feedroom,
         &ZBKTD_SELF,
         std::slice::from_ref(&collar),
@@ -1099,7 +1101,7 @@ fn bktd_a_struck_exergue_the_merge_base_has_outrun_names_the_strike_doors() {
 
     let outrun = bkcd_preflight_at(
         lure.bktu_root(),
-        &bktr_lured(&lure),
+        &bktre_lured(&lure),
         &feedroom,
         &ZBKTD_SELF,
         std::slice::from_ref(&collar),
@@ -1139,7 +1141,7 @@ fn bktd_a_struck_exergue_the_merge_base_has_outrun_names_the_strike_doors() {
 
     let restruck = bkcd_preflight_at(
         lure.bktu_root(),
-        &bktr_lured(&lure),
+        &bktre_lured(&lure),
         &feedroom,
         &ZBKTD_SELF,
         std::slice::from_ref(&collar),
@@ -1186,18 +1188,18 @@ fn bktd_the_unready_report_names_every_absence_then_rebed_then_the_rerun() {
             subject: "the app collar 'app-lure'".to_string(),
             at: PathBuf::from("/seat/kennel/bin/manger"),
             stands: None,
-            supply: "tt/vow-b.Build.sh".to_string(),
+            supply: ZBKTD_STRIKE_DOOR.to_string(),
             heel: None,
-            strike: vec!["tt/vow-b.Build.sh".to_string()],
+            strike: vec![ZBKTD_STRIKE_DOOR.to_string()],
             brood: None,
         },
         bkcd_Absence {
             subject: "the app collar 'app-outrun'".to_string(),
             at: PathBuf::from("/seat/kennel/bin/outrun"),
             stands: Some("the trees differ under the elected roots: src/two.rs".to_string()),
-            supply: "tt/vow-b.Build.sh".to_string(),
+            supply: ZBKTD_STRIKE_DOOR.to_string(),
             heel: None,
-            strike: vec!["tt/vow-b.Build.sh".to_string()],
+            strike: vec![ZBKTD_STRIKE_DOOR.to_string()],
             brood: None,
         },
         bkcd_Absence {
@@ -1211,14 +1213,14 @@ fn bktd_the_unready_report_names_every_absence_then_rebed_then_the_rerun() {
         },
     ];
 
-    let said = bkcd_unready(&absent, "tt/bkw-d.Derby.sh", None);
+    let said = bkcd_unready(&absent, "tt/lure-d.Quorble.sh", None);
 
     for wanted in [
         "bki_uv",
         "app-lure",
         "/tackroom/bkk/bki_uv/0.9.9/uv",
         "/seat/kennel/bin/manger",
-        "tt/bkw-d.Derby.sh",
+        "tt/lure-d.Quorble.sh",
     ] {
         assert!(
             said.contains(wanted),
@@ -1239,8 +1241,9 @@ fn bktd_the_unready_report_names_every_absence_then_rebed_then_the_rerun() {
     );
     assert!(
         said.contains(&format!(
-            "supplied by: {}, which runs tt/vow-b.Build.sh",
-            BKCO_VERB_REBED, //
+            "supplied by: {}, which runs {}",
+            BKCO_VERB_REBED,
+            ZBKTD_STRIKE_DOOR, //
         )),
         "a strike's absence names the collar's door as rebed's to run:\n{}",
         said, //
@@ -1297,7 +1300,7 @@ fn bktd_the_unsupplied_report_names_every_absence_under_its_own_lead() {
 
     let rebed = bkco_call(None, BKCO_VERB_REBED, None);
     let said = bkcd_unsupplied(&absent, &rebed);
-    let derby = bkcd_unready(&absent, "tt/bkw-d.Derby.sh", None);
+    let derby = bkcd_unready(&absent, "tt/lure-d.Quorble.sh", None);
 
     let wanted = [
         "lure-py".to_string(),
@@ -1352,9 +1355,21 @@ fn bktd_the_door_lookup_carries_the_colophon_through_either_arm() {
         "a colophon resolved against an empty directory named a file", //
     );
 
-    std::fs::write(tabtargets.join("bkw-h.Heel.sh"), "#!/bin/bash\n").expect("the door writes");
-    std::fs::write(tabtargets.join("bkw-d.Derby.sh"), "#!/bin/bash\n").expect("the door writes");
-    std::fs::write(tabtargets.join("bkw-h.txt"), "not a door\n").expect("the decoy writes");
+    std::fs::write(
+        tabtargets.join(format!("{BKCO_COLOPHON_HEEL}.Quorble.sh")),
+        "#!/bin/bash\n",
+    )
+    .expect("the door writes");
+    std::fs::write(
+        tabtargets.join(format!("{BKCO_COLOPHON_DERBY}.Quorble.sh")),
+        "#!/bin/bash\n",
+    )
+    .expect("the door writes");
+    std::fs::write(
+        tabtargets.join(format!("{BKCO_COLOPHON_HEEL}.txt")),
+        "not a door\n",
+    )
+    .expect("the decoy writes");
 
     let resolved =
         bkco_tabtarget_in(&tabtargets, BKCO_COLOPHON_HEEL).expect("the standing door resolves");
@@ -1378,7 +1393,11 @@ fn bktd_the_door_lookup_carries_the_colophon_through_either_arm() {
     );
 
     // TWO MATCHES IS AN AMBIGUITY NO CALLER MAY RESOLVE on the reader's behalf.
-    std::fs::write(tabtargets.join("bkw-h.Heeled.sh"), "#!/bin/bash\n").expect("the twin writes");
+    std::fs::write(
+        tabtargets.join(format!("{BKCO_COLOPHON_HEEL}.Brabble.sh")),
+        "#!/bin/bash\n",
+    )
+    .expect("the twin writes");
 
     assert_eq!(
         bkco_tabtarget_in(&tabtargets, BKCO_COLOPHON_HEEL),
@@ -1389,7 +1408,7 @@ fn bktd_the_door_lookup_carries_the_colophon_through_either_arm() {
     // AND A NEIGHBOUR IS NOT REACHED BY IT.
     assert_eq!(
         bkco_tabtarget_in(&tabtargets, BKCO_COLOPHON_DERBY).as_deref(),
-        Some("bkw-d.Derby.sh"),
+        Some(format!("{BKCO_COLOPHON_DERBY}.Quorble.sh").as_str()),
         "the derby's colophon resolved to something else", //
     );
 }
@@ -1472,14 +1491,14 @@ const ZBKTD_POSED_COLLAR: &str = "suite-lure";
 
 /// A python course over a conforming project, its seat posed under the lure's
 /// own loosebox where nothing has ever been converged.
-fn zbktd_python_course(lure: &bktu_Lure) -> (bkcx_Collar, bkcx_Seat) {
-    lure.bktu_project("project", ZBKTD_POSED_COLLAR, &bktu_Bent::default());
+fn zbktd_python_course(lure: &bktu_Lure) -> (bkcx_Collar, bkcrs_Seat) {
+    lure.bktrx_project("project", ZBKTD_POSED_COLLAR, &bktrx_Bent::default());
 
-    let collar = bkcx_resolve(lure.bktu_root(), &bktr_lured(lure), ZBKTD_POSED_COLLAR)
+    let collar = bkcx_resolve(lure.bktu_root(), &bktre_lured(lure), ZBKTD_POSED_COLLAR)
         .expect("the composed python collar resolves")
         .collar;
 
-    let seat = bkcx_seat_at(
+    let seat = bkcrs_seat_at(
         &lure.bktu_loosebox().join("posed"),
         &lure.bktu_root().join("tackroom"),
         &collar,
@@ -1489,7 +1508,7 @@ fn zbktd_python_course(lure: &bktu_Lure) -> (bkcx_Collar, bkcx_Seat) {
 }
 
 /// Pose an environment's own record, carrying the interpreter version given.
-fn zbktd_marqued(seat: &bkcx_Seat, version: &str) {
+fn zbktd_marqued(seat: &bkcrs_Seat, version: &str) {
     std::fs::create_dir_all(&seat.environment).expect("the posed environment composes");
     std::fs::write(
         seat.environment.join("pyvenv.cfg"),
@@ -1508,12 +1527,12 @@ fn zbktd_marqued(seat: &bkcx_Seat, version: &str) {
 #[test]
 fn bktd_an_absent_python_environment_is_an_absence_naming_the_converge() {
     let lure = bktu_Lure::bktu_compose("preflight-python-absent");
-    let feedroom = bkth_feedroom(&lure.bktu_haynet());
+    let feedroom = bktrk_feedroom(&lure.bktrq_haynet());
     let (collar, seat) = zbktd_python_course(&lure);
 
     let absent = bkcd_preflight_at(
         lure.bktu_root(),
-        &bktr_lured(&lure),
+        &bktre_lured(&lure),
         &feedroom,
         &ZBKTD_SELF,
         &[],
@@ -1566,14 +1585,14 @@ fn bktd_an_absent_python_environment_is_an_absence_naming_the_converge() {
 #[test]
 fn bktd_an_unplaced_uv_leaves_the_python_reading_at_the_environments_record() {
     let lure = bktu_Lure::bktu_compose("preflight-python-uvless");
-    let feedroom = bkth_feedroom(&lure.bktu_haynet());
+    let feedroom = bktrk_feedroom(&lure.bktrq_haynet());
     let (collar, seat) = zbktd_python_course(&lure);
-    lure.bktu_stationed().bktu_uv_seat(&lure);
+    lure.bktrq_stationed().bktrq_uv_seat(&lure);
 
     let read = || {
         bkcd_preflight_at(
             lure.bktu_root(),
-            &bktr_lured(&lure),
+            &bktre_lured(&lure),
             &feedroom,
             &ZBKTD_SELF,
             &[],
@@ -1641,15 +1660,15 @@ const ZBKTD_KIBBLE: &str = "kibble-haynet";
 #[test]
 fn bktd_a_record_the_set_does_not_cover_names_the_build_door() {
     let lure = bktu_Lure::bktu_compose("preflight-set-outrun");
-    let feedroom = bkth_feedroom(&lure.bktu_haynet());
-    lure.bktu_crate("", "suite-lure");
+    let feedroom = bktrk_feedroom(&lure.bktrq_haynet());
+    lure.bktrx_crate("", "suite-lure");
     lure.bktu_write("src/extra.rs", "// read by this build\n");
     lure.bktu_commit("plant a crate the dep-info reads two files of");
 
     let mut collar = zbktd_collar(ZBKTD_APP);
-    collar.measure = crate::bkcr_resolve::bkcr_Measure::Elected(vec!["src/lib.rs".to_string()]);
+    collar.measure = crate::bkcrm_measure::bkcrm_Measure::Elected(vec!["src/lib.rs".to_string()]);
 
-    let dispatch = bktr_lured(&lure);
+    let dispatch = bktre_lured(&lure);
     let record = crate::bkce_election::bkce_record_path(lure.bktu_root(), &dispatch, &collar)
         .expect("cargo names the build directory");
     let root = std::fs::canonicalize(lure.bktu_root()).expect("the lure settles");
@@ -1697,7 +1716,7 @@ fn bktd_a_record_the_set_does_not_cover_names_the_build_door() {
         outrun[0].stands, //
     );
     assert_eq!(
-        outrun[0].supply, "vow-b",
+        outrun[0].supply, "lure-b",
         "the act is the collar's declared build door", //
     );
     assert_eq!(
@@ -1706,7 +1725,7 @@ fn bktd_a_record_the_set_does_not_cover_names_the_build_door() {
     );
 
     let mut covered = collar.clone();
-    covered.measure = crate::bkcr_resolve::bkcr_Measure::Elected(vec![
+    covered.measure = crate::bkcrm_measure::bkcrm_Measure::Elected(vec![
         "src/extra.rs".to_string(),
         "src/lib.rs".to_string(),
     ]);

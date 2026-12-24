@@ -40,6 +40,24 @@ use std::path::{
     PathBuf, //
 };
 
+use crate::rbtgeb_breviary::{
+    RBTGEB_ARK_ABJURE_PEDIMENT,
+    RBTGEB_ARK_KLUDGE_PEDIMENT,
+    RBTGEB_ARK_PLUMB_COMPACT_PEDIMENT,
+    RBTGEB_ARK_PLUMB_FULL_PEDIMENT,
+    RBTGEB_ARK_SUMMON_PEDIMENT,
+    RBTGEB_DIRECTOR_ANOINT_PEDIMENT,
+    RBTGEB_DIRECTOR_FEOFF_PEDIMENT,
+    RBTGEB_DIRECTOR_YOKE_PEDIMENT,
+    RBTGEB_IMAGE_DELETE_HALLMARK_PEDIMENT,
+    RBTGEB_IMAGE_REKON_PEDIMENT,
+    RBTGEB_IMAGE_RETRIEVE_HALLMARK_PEDIMENT,
+    RBTGEB_LODE_CONCLAVE_PEDIMENT,
+    RBTGEB_LODE_ENSCONCE_PEDIMENT,
+    RBTGEB_NAMEPLATE_MITRE_PEDIMENT,
+    RBTGEB_RBOB_KLUDGE_BOTTLE_PEDIMENT,
+    RBTGEB_RBOB_KLUDGE_SENTRY_PEDIMENT, //
+};
 use crate::rbtccc_crucible::rbtccc_with_ctx;
 use crate::rbtccp_probe::{
     rbtccp_Probe,
@@ -87,29 +105,13 @@ use crate::rbtcgp_patrol::{
     RBTCGP_GAR_CATEGORY_HALLMARKS, //
 };
 use crate::rbtgec_consts::{
-    RBTGEC_ABJURE_HALLMARK,
-    RBTGEC_ANOINT_GRAFT,
-    RBTGEC_CONCLAVE_RELIQUARY,
     RBTGEC_CONTAINER_BOTTLE,
     RBTGEC_CONTAINER_SENTRY,
-    RBTGEC_CRUCIBLE_KLUDGE_BOTTLE,
-    RBTGEC_CRUCIBLE_KLUDGE_SENTRY,
-    RBTGEC_ENSCONCE_BOLE,
-    RBTGEC_FEOFF_BOLE,
-    RBTGEC_JETTISON_HALLMARK_IMAGE,
-    RBTGEC_KLUDGE_VESSEL,
-    RBTGEC_MITRE_HALLMARK,
-    RBTGEC_PLUMB_COMPACT,
-    RBTGEC_PLUMB_FULL,
     RBTGEC_RBRV_FILE,
-    RBTGEC_REKON_HALLMARK,
-    RBTGEC_SUMMON_HALLMARK,
     RBTGEC_VERB_ANOINT,
     RBTGEC_VERB_KLUDGE,
     RBTGEC_VERB_MITRE,
-    RBTGEC_VERB_YOKE,
-    RBTGEC_WREST_HALLMARK_IMAGE,
-    RBTGEC_YOKE_RELIQUARY, //
+    RBTGEC_VERB_YOKE, //
 };
 
 // ── Vessel directories ────────────────────────────────────────
@@ -342,7 +344,7 @@ fn rbtcgo_yoke(
         ctx,
         RBTGEC_VERB_YOKE,
         "",
-        RBTGEC_YOKE_RELIQUARY,
+        RBTGEB_DIRECTOR_YOKE_PEDIMENT,
         &[touchmark],
         &[],
         dir,
@@ -365,7 +367,7 @@ fn rbtcgo_ensconce(
         ctx,
         crate::rbtgeb_breviary::RBTGEB_LODE_ENSCONCE_BASE,
         vessel_sigil,
-        RBTGEC_ENSCONCE_BOLE,
+        RBTGEB_LODE_ENSCONCE_PEDIMENT,
         &[vessel_sigil],
         &[],
         dir,
@@ -408,7 +410,7 @@ fn rbtcgo_feoff(
         ctx,
         crate::rbtgeb_breviary::RBTGEB_DIRECTOR_FEOFF_BASE,
         vessel_sigil,
-        RBTGEC_FEOFF_BOLE,
+        RBTGEB_DIRECTOR_FEOFF_PEDIMENT,
         &[vessel_sigil],
         &[],
         dir,
@@ -586,7 +588,7 @@ fn rbtcgo_mitre_nameplate(
             field, //
         ),
         nameplate,
-        RBTGEC_MITRE_HALLMARK,
+        RBTGEB_NAMEPLATE_MITRE_PEDIMENT,
         &[nameplate, field, hallmark],
         &[],
         dir,
@@ -620,7 +622,7 @@ fn rbtcgo_kludge_nameplate(
             RBTGEC_CONTAINER_SENTRY, //
         ),
         nameplate,
-        RBTGEC_CRUCIBLE_KLUDGE_SENTRY,
+        RBTGEB_RBOB_KLUDGE_SENTRY_PEDIMENT,
         &[nameplate],
         &[],
         dir,
@@ -654,7 +656,7 @@ fn rbtcgo_kludge_nameplate(
             RBTGEC_CONTAINER_BOTTLE, //
         ),
         nameplate,
-        RBTGEC_CRUCIBLE_KLUDGE_BOTTLE,
+        RBTGEB_RBOB_KLUDGE_BOTTLE_PEDIMENT,
         &[nameplate],
         &[],
         dir,
@@ -694,7 +696,7 @@ fn zrbtcgo_conclave_reliquary_impl(ctx: &mut rbtcei_Context, dir: &Path) -> rbtc
         ctx,
         crate::rbtgeb_breviary::RBTGEB_LODE_CONCLAVE_BASE,
         "",
-        RBTGEC_CONCLAVE_RELIQUARY,
+        RBTGEB_LODE_CONCLAVE_PEDIMENT,
         &[],
         &[],
         dir,
@@ -910,7 +912,7 @@ fn zrbtcgo_kludge_origin_over_anchor_impl(ctx: &mut rbtcei_Context, dir: &Path) 
 
     let drive = rbtcei_invoke_global(
         ctx,
-        RBTGEC_KLUDGE_VESSEL,
+        RBTGEB_ARK_KLUDGE_PEDIMENT,
         &[RBTCGO_VESSEL_DIR_BUSYBOX],
         &[], //
     );
@@ -921,7 +923,7 @@ fn zrbtcgo_kludge_origin_over_anchor_impl(ctx: &mut rbtcei_Context, dir: &Path) 
         Err(e) => {
             return rbtcee_Verdict::Fail(format!(
                 "{} {} invocation: {}",
-                RBTGEC_KLUDGE_VESSEL,
+                RBTGEB_ARK_KLUDGE_PEDIMENT,
                 RBTCGO_VESSEL_DIR_BUSYBOX,
                 e, //
             ));
@@ -939,7 +941,7 @@ fn zrbtcgo_kludge_origin_over_anchor_impl(ctx: &mut rbtcei_Context, dir: &Path) 
     if result.exit_code != 0 {
         return rbtcee_Verdict::Fail(format!(
             "{} {} over a filled anchor exit {}\n{}",
-            RBTGEC_KLUDGE_VESSEL,
+            RBTGEB_ARK_KLUDGE_PEDIMENT,
             RBTCGO_VESSEL_DIR_BUSYBOX,
             result.exit_code,
             result.stderr, //
@@ -976,7 +978,7 @@ fn zrbtcgo_kludge_origin_vessel_base_refused_impl(
 ) -> rbtcee_Verdict {
     let result = match rbtcei_invoke_global(
         ctx,
-        RBTGEC_KLUDGE_VESSEL,
+        RBTGEB_ARK_KLUDGE_PEDIMENT,
         &[RBTCGO_VESSEL_DIR_AIRGAP_BOTTLE],
         &[], //
     ) {
@@ -984,7 +986,7 @@ fn zrbtcgo_kludge_origin_vessel_base_refused_impl(
         Err(e) => {
             return rbtcee_Verdict::Fail(format!(
                 "{} {} invocation: {}",
-                RBTGEC_KLUDGE_VESSEL,
+                RBTGEB_ARK_KLUDGE_PEDIMENT,
                 RBTCGO_VESSEL_DIR_AIRGAP_BOTTLE,
                 e, //
             ));
@@ -1007,7 +1009,7 @@ fn zrbtcgo_kludge_origin_vessel_base_refused_impl(
     if result.exit_code == 0 {
         return rbtcee_Verdict::Fail(format!(
             "{} {} exit 0, expected a refusal:\n{}",
-            RBTGEC_KLUDGE_VESSEL,
+            RBTGEB_ARK_KLUDGE_PEDIMENT,
             RBTCGO_VESSEL_DIR_AIRGAP_BOTTLE,
             capture, //
         ));
@@ -1089,7 +1091,7 @@ fn zrbtcgo_kludge_ccyolo_impl(ctx: &mut rbtcei_Context, dir: &Path) -> rbtcee_Ve
         ctx,
         RBTGEC_VERB_ANOINT,
         RBTCGO_VESSEL_DIR_GRAFT,
-        RBTGEC_ANOINT_GRAFT,
+        RBTGEB_DIRECTOR_ANOINT_PEDIMENT,
         &[RBTCGO_VESSEL_DIR_GRAFT],
         &[],
         dir,
@@ -1167,7 +1169,7 @@ fn zrbtcgo_ordain_conjure_sentry_impl(ctx: &mut rbtcei_Context, dir: &Path) -> r
         ctx,
         "wrest",
         &wrest_locator,
-        RBTGEC_WREST_HALLMARK_IMAGE,
+        RBTGEB_IMAGE_RETRIEVE_HALLMARK_PEDIMENT,
         &[&wrest_locator],
         &[],
         dir,
@@ -1187,7 +1189,7 @@ fn zrbtcgo_ordain_conjure_sentry_impl(ctx: &mut rbtcei_Context, dir: &Path) -> r
         ctx,
         crate::rbtgeb_breviary::RBTGEB_ARK_SUMMON_BASE,
         &hallmark,
-        RBTGEC_SUMMON_HALLMARK,
+        RBTGEB_ARK_SUMMON_PEDIMENT,
         &[&hallmark],
         &[],
         dir,
@@ -1214,7 +1216,7 @@ fn zrbtcgo_ordain_conjure_sentry_impl(ctx: &mut rbtcei_Context, dir: &Path) -> r
         ctx,
         "plumb_full",
         &hallmark,
-        RBTGEC_PLUMB_FULL,
+        RBTGEB_ARK_PLUMB_FULL_PEDIMENT,
         &[&hallmark],
         &[],
         dir,
@@ -1240,7 +1242,7 @@ fn zrbtcgo_ordain_conjure_sentry_impl(ctx: &mut rbtcei_Context, dir: &Path) -> r
         ctx,
         crate::rbtgeb_breviary::RBTGEB_IMAGE_REKON_BASE,
         &hallmark,
-        RBTGEC_REKON_HALLMARK,
+        RBTGEB_IMAGE_REKON_PEDIMENT,
         &[&hallmark],
         &[],
         dir,
@@ -1520,7 +1522,7 @@ fn zrbtcgo_ordain_annex_plantuml_impl(ctx: &mut rbtcei_Context, dir: &Path) -> r
         ctx,
         "wrest",
         &wrest_locator,
-        RBTGEC_WREST_HALLMARK_IMAGE,
+        RBTGEB_IMAGE_RETRIEVE_HALLMARK_PEDIMENT,
         &[&wrest_locator],
         &[],
         dir,
@@ -1536,7 +1538,7 @@ fn zrbtcgo_ordain_annex_plantuml_impl(ctx: &mut rbtcei_Context, dir: &Path) -> r
         ctx,
         "plumb_compact",
         &hallmark,
-        RBTGEC_PLUMB_COMPACT,
+        RBTGEB_ARK_PLUMB_COMPACT_PEDIMENT,
         &[&hallmark],
         &[],
         dir,
@@ -1583,7 +1585,7 @@ fn zrbtcgo_ordain_annex_plantuml_impl(ctx: &mut rbtcei_Context, dir: &Path) -> r
         ctx,
         "jettison",
         &jettison_locator,
-        RBTGEC_JETTISON_HALLMARK_IMAGE,
+        RBTGEB_IMAGE_DELETE_HALLMARK_PEDIMENT,
         &[&jettison_locator],
         &[(RBTCEI_BURE_CONFIRM_KEY, RBTCEI_BURE_CONFIRM_SKIP)],
         dir,
@@ -1599,7 +1601,7 @@ fn zrbtcgo_ordain_annex_plantuml_impl(ctx: &mut rbtcei_Context, dir: &Path) -> r
         ctx,
         crate::rbtgeb_breviary::RBTGEB_IMAGE_REKON_BASE,
         &hallmark,
-        RBTGEC_REKON_HALLMARK,
+        RBTGEB_IMAGE_REKON_PEDIMENT,
         &[&hallmark],
         &[],
         dir,
@@ -1741,7 +1743,7 @@ fn zrbtcgo_ordain_graft_demo_impl(ctx: &mut rbtcei_Context, dir: &Path) -> rbtce
         ctx,
         "wrest",
         &wrest_locator,
-        RBTGEC_WREST_HALLMARK_IMAGE,
+        RBTGEB_IMAGE_RETRIEVE_HALLMARK_PEDIMENT,
         &[&wrest_locator],
         &[],
         dir,
@@ -1784,7 +1786,7 @@ fn zrbtcgo_ordain_graft_demo_impl(ctx: &mut rbtcei_Context, dir: &Path) -> rbtce
         ctx,
         crate::rbtgeb_breviary::RBTGEB_ARK_ABJURE_BASE,
         &hallmark,
-        RBTGEC_ABJURE_HALLMARK,
+        RBTGEB_ARK_ABJURE_PEDIMENT,
         &[&hallmark],
         &[(RBTCEI_BURE_CONFIRM_KEY, RBTCEI_BURE_CONFIRM_SKIP)],
         dir,

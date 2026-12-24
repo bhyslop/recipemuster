@@ -21,19 +21,19 @@ use std::path::PathBuf;
 
 use brp::brprs_scrivener::brprs_program_write;
 
+use super::rbtgeb_breviary::{
+    RBTGEB_ARK_ORDAIN_PEDIMENT,
+    RBTGEB_CHARGE_PEDIMENT,
+    RBTGEB_RBOB_BARK_PEDIMENT,
+    RBTGEB_RBOB_WRIT_PEDIMENT, //
+};
 use super::rbtcee_engine::rbtcee_Verdict;
 use super::rbtcei_invocation::*;
 use super::rbtcem_manifest::{
     RBTCEM_FIXTURE_SRJCL,
     RBTCEM_FIXTURE_TADMOR, //
 };
-use super::rbtgec_consts::{
-    RBTGEC_CRUCIBLE_BARK,
-    RBTGEC_CRUCIBLE_CHARGE,
-    RBTGEC_CRUCIBLE_WRIT,
-    RBTGEC_ORDAIN_HALLMARK,
-    RBTGEC_TWEAK_CREDLESS_GUARD, //
-};
+use super::rbtgec_consts::RBTGEC_TWEAK_CREDLESS_GUARD;
 use super::rbtteh_helpers::rbtteh_make_scratch;
 
 fn rbttei_make_tt_dir(root: &PathBuf) -> PathBuf {
@@ -64,19 +64,19 @@ fn rbttei_finds_matching_tabtarget() {
         &tt,
         &format!(
             "{}.Bark.tadmor.sh",
-            RBTGEC_CRUCIBLE_BARK, //
+            RBTGEB_RBOB_BARK_PEDIMENT, //
         ),
         "exit 0\n",
     );
 
-    let result = rbtcei_find_tabtarget(&tmp, RBTGEC_CRUCIBLE_BARK, "tadmor");
+    let result = rbtcei_find_tabtarget(&tmp, RBTGEB_RBOB_BARK_PEDIMENT, "tadmor");
     assert!(result.is_ok());
     let path = result.unwrap();
     assert!(
         path.file_name().unwrap().to_str().unwrap()
             == &format!(
                 "{}.Bark.tadmor.sh",
-                RBTGEC_CRUCIBLE_BARK, //
+                RBTGEB_RBOB_BARK_PEDIMENT, //
             )
     );
 
@@ -88,7 +88,7 @@ fn rbttei_find_rejects_no_match() {
     let tmp = rbtteh_make_scratch("find-nomatch");
     let _tt = rbttei_make_tt_dir(&tmp);
 
-    let result = rbtcei_find_tabtarget(&tmp, RBTGEC_CRUCIBLE_BARK, "tadmor");
+    let result = rbtcei_find_tabtarget(&tmp, RBTGEB_RBOB_BARK_PEDIMENT, "tadmor");
     assert!(result.is_err());
     assert!(result.unwrap_err().contains("no tabtarget"));
 
@@ -103,7 +103,7 @@ fn rbttei_find_rejects_multiple_matches() {
         &tt,
         &format!(
             "{}.Bark.tadmor.sh",
-            RBTGEC_CRUCIBLE_BARK, //
+            RBTGEB_RBOB_BARK_PEDIMENT, //
         ),
         "exit 0\n",
     );
@@ -111,12 +111,12 @@ fn rbttei_find_rejects_multiple_matches() {
         &tt,
         &format!(
             "{}.AlsoBark.tadmor.sh",
-            RBTGEC_CRUCIBLE_BARK, //
+            RBTGEB_RBOB_BARK_PEDIMENT, //
         ),
         "exit 0\n",
     );
 
-    let result = rbtcei_find_tabtarget(&tmp, RBTGEC_CRUCIBLE_BARK, "tadmor");
+    let result = rbtcei_find_tabtarget(&tmp, RBTGEB_RBOB_BARK_PEDIMENT, "tadmor");
     assert!(result.is_err());
     assert!(result.unwrap_err().contains("2 tabtargets"));
 
@@ -131,12 +131,12 @@ fn rbttei_find_does_not_match_wrong_nameplate() {
         &tt,
         &format!(
             "{}.Bark.tadmor.sh",
-            RBTGEC_CRUCIBLE_BARK, //
+            RBTGEB_RBOB_BARK_PEDIMENT, //
         ),
         "exit 0\n",
     );
 
-    let result = rbtcei_find_tabtarget(&tmp, RBTGEC_CRUCIBLE_BARK, "srjcl");
+    let result = rbtcei_find_tabtarget(&tmp, RBTGEB_RBOB_BARK_PEDIMENT, "srjcl");
     assert!(result.is_err());
 
     let _ = std::fs::remove_dir_all(&tmp);
@@ -150,12 +150,12 @@ fn rbttei_find_does_not_match_wrong_colophon() {
         &tt,
         &format!(
             "{}.Bark.tadmor.sh",
-            RBTGEC_CRUCIBLE_BARK, //
+            RBTGEB_RBOB_BARK_PEDIMENT, //
         ),
         "exit 0\n",
     );
 
-    let result = rbtcei_find_tabtarget(&tmp, RBTGEC_CRUCIBLE_WRIT, "tadmor");
+    let result = rbtcei_find_tabtarget(&tmp, RBTGEB_RBOB_WRIT_PEDIMENT, "tadmor");
     assert!(result.is_err());
 
     let _ = std::fs::remove_dir_all(&tmp);
@@ -169,17 +169,17 @@ fn rbttei_find_no_partial_colophon_match() {
         &tt,
         &format!(
             "{}b.Bark.tadmor.sh",
-            RBTGEC_CRUCIBLE_BARK, //
+            RBTGEB_RBOB_BARK_PEDIMENT, //
         ),
         "exit 0\n",
     );
 
-    let result = rbtcei_find_tabtarget(&tmp, RBTGEC_CRUCIBLE_BARK, "tadmor");
+    let result = rbtcei_find_tabtarget(&tmp, RBTGEB_RBOB_BARK_PEDIMENT, "tadmor");
     assert!(
         result.is_err(),
         "{}b should not match {}",
-        RBTGEC_CRUCIBLE_BARK,
-        RBTGEC_CRUCIBLE_BARK, //
+        RBTGEB_RBOB_BARK_PEDIMENT,
+        RBTGEB_RBOB_BARK_PEDIMENT, //
     );
 
     let _ = std::fs::remove_dir_all(&tmp);
@@ -258,7 +258,7 @@ fn rbttei_invoke_creates_burv_dirs() {
         &tt,
         &format!(
             "{}.Bark.testplate.sh",
-            RBTGEC_CRUCIBLE_BARK, //
+            RBTGEB_RBOB_BARK_PEDIMENT, //
         ),
         "exit 0\n",
     );
@@ -266,7 +266,7 @@ fn rbttei_invoke_creates_burv_dirs() {
     let burv_temp_root = tmp.join("burv-temp");
     let burv_output_root = tmp.join("burv-output");
     let mut ctx = rbtcei_Context::new(&tmp, "testplate", &burv_temp_root, &burv_output_root);
-    let result = rbtcei_invoke(&mut ctx, RBTGEC_CRUCIBLE_BARK, &[]);
+    let result = rbtcei_invoke(&mut ctx, RBTGEB_RBOB_BARK_PEDIMENT, &[]);
 
     assert!(result.is_ok());
     assert!(burv_output_root.join(rbtcei_invoke_dir_name(0)).is_dir());
@@ -284,7 +284,7 @@ fn rbttei_invoke_sequential_burv_isolation() {
         &tt,
         &format!(
             "{}.Bark.testplate.sh",
-            RBTGEC_CRUCIBLE_BARK, //
+            RBTGEB_RBOB_BARK_PEDIMENT, //
         ),
         "exit 0\n",
     );
@@ -293,8 +293,8 @@ fn rbttei_invoke_sequential_burv_isolation() {
     let burv_output_root = tmp.join("burv-output");
     let mut ctx = rbtcei_Context::new(&tmp, "testplate", &burv_temp_root, &burv_output_root);
 
-    let _ = rbtcei_invoke(&mut ctx, RBTGEC_CRUCIBLE_BARK, &[]).unwrap();
-    let _ = rbtcei_invoke(&mut ctx, RBTGEC_CRUCIBLE_BARK, &[]).unwrap();
+    let _ = rbtcei_invoke(&mut ctx, RBTGEB_RBOB_BARK_PEDIMENT, &[]).unwrap();
+    let _ = rbtcei_invoke(&mut ctx, RBTGEB_RBOB_BARK_PEDIMENT, &[]).unwrap();
 
     assert_eq!(ctx.invoke_count, 2);
     assert!(burv_output_root.join(rbtcei_invoke_dir_name(0)).is_dir());
@@ -315,7 +315,7 @@ fn rbttei_chain_next_reuses_prior_burv_root() {
         &tt,
         &format!(
             "{}.Bark.testplate.sh",
-            RBTGEC_CRUCIBLE_BARK, //
+            RBTGEB_RBOB_BARK_PEDIMENT, //
         ),
         "exit 0\n",
     );
@@ -325,14 +325,14 @@ fn rbttei_chain_next_reuses_prior_burv_root() {
     let mut ctx = rbtcei_Context::new(&tmp, "testplate", &burv_temp_root, &burv_output_root);
 
     // First invoke takes a fresh root (invoke-00000) and advances the counter.
-    let first = rbtcei_invoke(&mut ctx, RBTGEC_CRUCIBLE_BARK, &[]).unwrap();
+    let first = rbtcei_invoke(&mut ctx, RBTGEB_RBOB_BARK_PEDIMENT, &[]).unwrap();
     assert_eq!(ctx.invoke_count, 1);
 
     // A chained invoke reuses the prior invoke's root without advancing the
     // counter — the theurge-side condition that lets bud_dispatch promote the
     // prior invoke's current/ into this invoke's previous/.
     ctx.rbtcei_chain_next_invoke();
-    let chained = rbtcei_invoke(&mut ctx, RBTGEC_CRUCIBLE_BARK, &[]).unwrap();
+    let chained = rbtcei_invoke(&mut ctx, RBTGEB_RBOB_BARK_PEDIMENT, &[]).unwrap();
     assert_eq!(chained.burv_output, first.burv_output);
     assert_eq!(
         chained.burv_output,
@@ -344,7 +344,7 @@ fn rbttei_chain_next_reuses_prior_burv_root() {
     );
 
     // Isolation is restored for the next unmarked invoke — it takes a fresh root.
-    let third = rbtcei_invoke(&mut ctx, RBTGEC_CRUCIBLE_BARK, &[]).unwrap();
+    let third = rbtcei_invoke(&mut ctx, RBTGEB_RBOB_BARK_PEDIMENT, &[]).unwrap();
     assert_eq!(
         third.burv_output,
         burv_output_root.join(rbtcei_invoke_dir_name(1))
@@ -363,7 +363,7 @@ fn rbttei_chain_next_without_prior_invoke_errs() {
         &tt,
         &format!(
             "{}.Bark.testplate.sh",
-            RBTGEC_CRUCIBLE_BARK, //
+            RBTGEB_RBOB_BARK_PEDIMENT, //
         ),
         "exit 0\n",
     );
@@ -375,7 +375,7 @@ fn rbttei_chain_next_without_prior_invoke_errs() {
     // chain_next with no prior invoke has nothing to chain from — it must error
     // loud rather than silently reuse a nonexistent root.
     ctx.rbtcei_chain_next_invoke();
-    let result = rbtcei_invoke(&mut ctx, RBTGEC_CRUCIBLE_BARK, &[]);
+    let result = rbtcei_invoke(&mut ctx, RBTGEB_RBOB_BARK_PEDIMENT, &[]);
     assert!(result.is_err());
 
     let _ = std::fs::remove_dir_all(&tmp);
@@ -389,7 +389,7 @@ fn rbttei_invoke_captures_stdout() {
         &tt,
         &format!(
             "{}.Bark.testplate.sh",
-            RBTGEC_CRUCIBLE_BARK, //
+            RBTGEB_RBOB_BARK_PEDIMENT, //
         ),
         "echo 'hello stdout'\n",
     );
@@ -397,7 +397,7 @@ fn rbttei_invoke_captures_stdout() {
     let burv_temp_root = tmp.join("burv-temp");
     let burv_output_root = tmp.join("burv-output");
     let mut ctx = rbtcei_Context::new(&tmp, "testplate", &burv_temp_root, &burv_output_root);
-    let result = rbtcei_invoke(&mut ctx, RBTGEC_CRUCIBLE_BARK, &[]).unwrap();
+    let result = rbtcei_invoke(&mut ctx, RBTGEB_RBOB_BARK_PEDIMENT, &[]).unwrap();
 
     assert!(result.stdout.contains("hello stdout"));
     assert_eq!(result.exit_code, 0);
@@ -413,7 +413,7 @@ fn rbttei_invoke_captures_stderr() {
         &tt,
         &format!(
             "{}.Bark.testplate.sh",
-            RBTGEC_CRUCIBLE_BARK, //
+            RBTGEB_RBOB_BARK_PEDIMENT, //
         ),
         "echo 'hello stderr' >&2\n",
     );
@@ -421,7 +421,7 @@ fn rbttei_invoke_captures_stderr() {
     let burv_temp_root = tmp.join("burv-temp");
     let burv_output_root = tmp.join("burv-output");
     let mut ctx = rbtcei_Context::new(&tmp, "testplate", &burv_temp_root, &burv_output_root);
-    let result = rbtcei_invoke(&mut ctx, RBTGEC_CRUCIBLE_BARK, &[]).unwrap();
+    let result = rbtcei_invoke(&mut ctx, RBTGEB_RBOB_BARK_PEDIMENT, &[]).unwrap();
 
     assert!(result.stderr.contains("hello stderr"));
 
@@ -436,7 +436,7 @@ fn rbttei_invoke_captures_nonzero_exit() {
         &tt,
         &format!(
             "{}.Bark.testplate.sh",
-            RBTGEC_CRUCIBLE_BARK, //
+            RBTGEB_RBOB_BARK_PEDIMENT, //
         ),
         "exit 7\n",
     );
@@ -444,7 +444,7 @@ fn rbttei_invoke_captures_nonzero_exit() {
     let burv_temp_root = tmp.join("burv-temp");
     let burv_output_root = tmp.join("burv-output");
     let mut ctx = rbtcei_Context::new(&tmp, "testplate", &burv_temp_root, &burv_output_root);
-    let result = rbtcei_invoke(&mut ctx, RBTGEC_CRUCIBLE_BARK, &[]).unwrap();
+    let result = rbtcei_invoke(&mut ctx, RBTGEB_RBOB_BARK_PEDIMENT, &[]).unwrap();
 
     assert_eq!(result.exit_code, 7);
 
@@ -459,7 +459,7 @@ fn rbttei_invoke_passes_args() {
         &tt,
         &format!(
             "{}.Bark.testplate.sh",
-            RBTGEC_CRUCIBLE_BARK, //
+            RBTGEB_RBOB_BARK_PEDIMENT, //
         ),
         "echo \"args: $*\"\n",
     );
@@ -467,7 +467,7 @@ fn rbttei_invoke_passes_args() {
     let burv_temp_root = tmp.join("burv-temp");
     let burv_output_root = tmp.join("burv-output");
     let mut ctx = rbtcei_Context::new(&tmp, "testplate", &burv_temp_root, &burv_output_root);
-    let result = rbtcei_invoke(&mut ctx, RBTGEC_CRUCIBLE_BARK, &["alpha", "bravo"]).unwrap();
+    let result = rbtcei_invoke(&mut ctx, RBTGEB_RBOB_BARK_PEDIMENT, &["alpha", "bravo"]).unwrap();
 
     assert!(result.stdout.contains("args: alpha bravo"));
 
@@ -482,7 +482,7 @@ fn rbttei_invoke_sets_burv_env_vars() {
         &tt,
         &format!(
             "{}.Bark.testplate.sh",
-            RBTGEC_CRUCIBLE_BARK, //
+            RBTGEB_RBOB_BARK_PEDIMENT, //
         ),
         "echo \"OUT:${BURV_OUTPUT_ROOT_DIR}\"\necho \"TMP:${BURV_TEMP_ROOT_DIR}\"\n",
     );
@@ -490,7 +490,7 @@ fn rbttei_invoke_sets_burv_env_vars() {
     let burv_temp_root = tmp.join("burv-temp");
     let burv_output_root = tmp.join("burv-output");
     let mut ctx = rbtcei_Context::new(&tmp, "testplate", &burv_temp_root, &burv_output_root);
-    let result = rbtcei_invoke(&mut ctx, RBTGEC_CRUCIBLE_BARK, &[]).unwrap();
+    let result = rbtcei_invoke(&mut ctx, RBTGEB_RBOB_BARK_PEDIMENT, &[]).unwrap();
 
     let expected_output = burv_output_root.join(rbtcei_invoke_dir_name(0));
     let expected_temp = burv_temp_root.join(rbtcei_invoke_dir_name(0));
@@ -516,7 +516,7 @@ fn rbttei_invoke_returns_burv_output_path() {
         &tt,
         &format!(
             "{}.Bark.testplate.sh",
-            RBTGEC_CRUCIBLE_BARK, //
+            RBTGEB_RBOB_BARK_PEDIMENT, //
         ),
         "exit 0\n",
     );
@@ -524,7 +524,7 @@ fn rbttei_invoke_returns_burv_output_path() {
     let burv_temp_root = tmp.join("burv-temp");
     let burv_output_root = tmp.join("burv-output");
     let mut ctx = rbtcei_Context::new(&tmp, "testplate", &burv_temp_root, &burv_output_root);
-    let result = rbtcei_invoke(&mut ctx, RBTGEC_CRUCIBLE_BARK, &[]).unwrap();
+    let result = rbtcei_invoke(&mut ctx, RBTGEB_RBOB_BARK_PEDIMENT, &[]).unwrap();
 
     assert_eq!(
         result.burv_output,
@@ -543,11 +543,11 @@ fn rbttei_find_global_matches() {
     let tt = rbttei_make_tt_dir(&tmp);
     let script_name = format!(
         "{}.DirectorOrdains.sh",
-        RBTGEC_ORDAIN_HALLMARK, //
+        RBTGEB_ARK_ORDAIN_PEDIMENT, //
     );
     rbttei_write_script(&tt, &script_name, "exit 0\n");
 
-    let result = rbtcei_find_tabtarget_global(&tmp, RBTGEC_ORDAIN_HALLMARK);
+    let result = rbtcei_find_tabtarget_global(&tmp, RBTGEB_ARK_ORDAIN_PEDIMENT);
     assert!(result.is_ok());
     assert!(result.unwrap().file_name().unwrap().to_str().unwrap() == script_name);
 
@@ -561,11 +561,11 @@ fn rbttei_find_global_rejects_imprint_suffix() {
     // Only an imprint-scoped tabtarget — global discovery should not find it
     let script_name = format!(
         "{}.DirectorOrdains.tadmor.sh",
-        RBTGEC_ORDAIN_HALLMARK, //
+        RBTGEB_ARK_ORDAIN_PEDIMENT, //
     );
     rbttei_write_script(&tt, &script_name, "exit 0\n");
 
-    let result = rbtcei_find_tabtarget_global(&tmp, RBTGEC_ORDAIN_HALLMARK);
+    let result = rbtcei_find_tabtarget_global(&tmp, RBTGEB_ARK_ORDAIN_PEDIMENT);
     assert!(result.is_err());
     assert!(result.unwrap_err().contains("no global tabtarget"));
 
@@ -577,7 +577,7 @@ fn rbttei_find_global_rejects_no_match() {
     let tmp = rbtteh_make_scratch("global-nomatch");
     let _tt = rbttei_make_tt_dir(&tmp);
 
-    let result = rbtcei_find_tabtarget_global(&tmp, RBTGEC_ORDAIN_HALLMARK);
+    let result = rbtcei_find_tabtarget_global(&tmp, RBTGEB_ARK_ORDAIN_PEDIMENT);
     assert!(result.is_err());
 
     let _ = std::fs::remove_dir_all(&tmp);
@@ -591,7 +591,7 @@ fn rbttei_invoke_global_passes_extra_env() {
     let tt = rbttei_make_tt_dir(&tmp);
     let script_name = format!(
         "{}.DirectorOrdains.sh",
-        RBTGEC_ORDAIN_HALLMARK, //
+        RBTGEB_ARK_ORDAIN_PEDIMENT, //
     );
     rbttei_write_script(&tt, &script_name, "echo \"frobwick:${BURE_TWEAK_NAME}\"\n");
 
@@ -600,7 +600,7 @@ fn rbttei_invoke_global_passes_extra_env() {
     let mut ctx = rbtcei_Context::new(&tmp, "testplate", &burv_temp_root, &burv_output_root);
     let result = rbtcei_invoke_global(
         &mut ctx,
-        RBTGEC_ORDAIN_HALLMARK,
+        RBTGEB_ARK_ORDAIN_PEDIMENT,
         &[],
         &[("BURE_TWEAK_NAME", "buost_example")],
     )
@@ -625,7 +625,7 @@ fn rbttei_credless_armed_applies_guard_env() {
         &tt,
         &format!(
             "{}.DirectorOrdains.sh",
-            RBTGEC_ORDAIN_HALLMARK, //
+            RBTGEB_ARK_ORDAIN_PEDIMENT, //
         ),
         "echo \"frobwick:${BURE_TWEAK_NAME}\"\n",
     );
@@ -635,7 +635,7 @@ fn rbttei_credless_armed_applies_guard_env() {
     let mut ctx = rbtcei_Context::new(&tmp, "testplate", &burv_temp_root, &burv_output_root);
 
     rbtcei_arm_credless(true);
-    let result = rbtcei_invoke_global(&mut ctx, RBTGEC_ORDAIN_HALLMARK, &[], &[]);
+    let result = rbtcei_invoke_global(&mut ctx, RBTGEB_ARK_ORDAIN_PEDIMENT, &[], &[]);
     rbtcei_arm_credless(false);
 
     let result = result.unwrap();
@@ -659,7 +659,7 @@ fn rbttei_credless_armed_rejects_case_tweak() {
         &tt,
         &format!(
             "{}.DirectorOrdains.sh",
-            RBTGEC_ORDAIN_HALLMARK, //
+            RBTGEB_ARK_ORDAIN_PEDIMENT, //
         ),
         "exit 0\n",
     );
@@ -671,7 +671,7 @@ fn rbttei_credless_armed_rejects_case_tweak() {
     rbtcei_arm_credless(true);
     let result = rbtcei_invoke_global(
         &mut ctx,
-        RBTGEC_ORDAIN_HALLMARK,
+        RBTGEB_ARK_ORDAIN_PEDIMENT,
         &[],
         &[(RBTCEI_BURE_TWEAK_NAME_KEY, "buost_example")],
     );
@@ -695,7 +695,7 @@ fn rbttei_credless_disarmed_leaves_tweak_slot_free() {
         &tt,
         &format!(
             "{}.DirectorOrdains.sh",
-            RBTGEC_ORDAIN_HALLMARK, //
+            RBTGEB_ARK_ORDAIN_PEDIMENT, //
         ),
         "echo \"frobwick:${BURE_TWEAK_NAME:-unset}\"\n",
     );
@@ -704,7 +704,7 @@ fn rbttei_credless_disarmed_leaves_tweak_slot_free() {
     let burv_output_root = tmp.join("burv-output");
     let mut ctx = rbtcei_Context::new(&tmp, "testplate", &burv_temp_root, &burv_output_root);
 
-    let result = rbtcei_invoke_global(&mut ctx, RBTGEC_ORDAIN_HALLMARK, &[], &[]).unwrap();
+    let result = rbtcei_invoke_global(&mut ctx, RBTGEB_ARK_ORDAIN_PEDIMENT, &[], &[]).unwrap();
     assert!(
         result.stdout.contains("frobwick:unset"),
         "disarmed invoke must not carry the guard: {}",
@@ -722,12 +722,12 @@ fn rbttei_invoke_imprint_finds_correct_target() {
     let tt = rbttei_make_tt_dir(&tmp);
     let charge_tadmor = format!(
         "{}.Zarnell.{}.sh",
-        RBTGEC_CRUCIBLE_CHARGE,
+        RBTGEB_CHARGE_PEDIMENT,
         RBTCEM_FIXTURE_TADMOR, //
     );
     let charge_srjcl = format!(
         "{}.Zarnell.{}.sh",
-        RBTGEC_CRUCIBLE_CHARGE,
+        RBTGEB_CHARGE_PEDIMENT,
         RBTCEM_FIXTURE_SRJCL, //
     );
     rbttei_write_script(
@@ -751,7 +751,7 @@ fn rbttei_invoke_imprint_finds_correct_target() {
     let burv_output_root = tmp.join("burv-output");
     let mut ctx = rbtcei_Context::new(&tmp, "testplate", &burv_temp_root, &burv_output_root);
     let result =
-        rbtcei_invoke_imprint(&mut ctx, RBTGEC_CRUCIBLE_CHARGE, RBTCEM_FIXTURE_TADMOR, &[])
+        rbtcei_invoke_imprint(&mut ctx, RBTGEB_CHARGE_PEDIMENT, RBTCEM_FIXTURE_TADMOR, &[])
             .unwrap();
 
     assert!(result.stdout.contains(RBTCEM_FIXTURE_TADMOR));
@@ -767,7 +767,7 @@ fn rbttei_read_burv_fact_reads_value() {
     let tt = rbttei_make_tt_dir(&tmp);
     rbttei_write_script(
         &tt,
-        &format!("{}.Bark.testplate.sh", RBTGEC_CRUCIBLE_BARK, //
+        &format!("{}.Bark.testplate.sh", RBTGEB_RBOB_BARK_PEDIMENT, //
         ),
         "mkdir -p \"${BURV_OUTPUT_ROOT_DIR}/current\"\necho 'c260305-r260305' > \"${BURV_OUTPUT_ROOT_DIR}/current/rbgc_fact_hallmark\"\n",
     );
@@ -775,7 +775,7 @@ fn rbttei_read_burv_fact_reads_value() {
     let burv_temp_root = tmp.join("burv-temp");
     let burv_output_root = tmp.join("burv-output");
     let mut ctx = rbtcei_Context::new(&tmp, "testplate", &burv_temp_root, &burv_output_root);
-    let result = rbtcei_invoke(&mut ctx, RBTGEC_CRUCIBLE_BARK, &[]).unwrap();
+    let result = rbtcei_invoke(&mut ctx, RBTGEB_RBOB_BARK_PEDIMENT, &[]).unwrap();
 
     let fact = rbtcei_read_burv_fact(&result, "rbgc_fact_hallmark").unwrap();
     assert_eq!(fact, "c260305-r260305");
@@ -791,7 +791,7 @@ fn rbttei_read_burv_fact_rejects_missing() {
         &tt,
         &format!(
             "{}.Bark.testplate.sh",
-            RBTGEC_CRUCIBLE_BARK, //
+            RBTGEB_RBOB_BARK_PEDIMENT, //
         ),
         "exit 0\n",
     );
@@ -799,7 +799,7 @@ fn rbttei_read_burv_fact_rejects_missing() {
     let burv_temp_root = tmp.join("burv-temp");
     let burv_output_root = tmp.join("burv-output");
     let mut ctx = rbtcei_Context::new(&tmp, "testplate", &burv_temp_root, &burv_output_root);
-    let result = rbtcei_invoke(&mut ctx, RBTGEC_CRUCIBLE_BARK, &[]).unwrap();
+    let result = rbtcei_invoke(&mut ctx, RBTGEB_RBOB_BARK_PEDIMENT, &[]).unwrap();
 
     let fact = rbtcei_read_burv_fact(&result, "rbgc_fact_hallmark");
     assert!(fact.is_err());
@@ -824,7 +824,7 @@ fn rbttei_census_refuses_undeclared_colophon() {
         &tt,
         &format!(
             "{}.Bark.testplate.sh",
-            RBTGEC_CRUCIBLE_BARK, //
+            RBTGEB_RBOB_BARK_PEDIMENT, //
         ),
         "exit 0\n",
     );
@@ -834,13 +834,13 @@ fn rbttei_census_refuses_undeclared_colophon() {
     let mut ctx = rbtcei_Context::new(&tmp, "testplate", &burv_temp_root, &burv_output_root);
 
     // Declares ORDAIN_HALLMARK only — BARK is not in the declared set.
-    rbtcei_census_arm(Some(&[RBTGEC_ORDAIN_HALLMARK]), &[]);
-    let result = rbtcei_invoke(&mut ctx, RBTGEC_CRUCIBLE_BARK, &[]);
+    rbtcei_census_arm(Some(&[RBTGEB_ARK_ORDAIN_PEDIMENT]), &[]);
+    let result = rbtcei_invoke(&mut ctx, RBTGEB_RBOB_BARK_PEDIMENT, &[]);
     rbtcei_census_arm(None, &[]);
 
     let err = result.unwrap_err();
     assert!(
-        err.contains(RBTGEC_CRUCIBLE_BARK),
+        err.contains(RBTGEB_RBOB_BARK_PEDIMENT),
         "error must name the offending colophon: {}",
         err, //
     );
@@ -863,7 +863,7 @@ fn rbttei_census_allows_declared_colophon_and_records_usage() {
         &tt,
         &format!(
             "{}.Bark.testplate.sh",
-            RBTGEC_CRUCIBLE_BARK, //
+            RBTGEB_RBOB_BARK_PEDIMENT, //
         ),
         "exit 0\n",
     );
@@ -872,13 +872,13 @@ fn rbttei_census_allows_declared_colophon_and_records_usage() {
     let burv_output_root = tmp.join("burv-output");
     let mut ctx = rbtcei_Context::new(&tmp, "testplate", &burv_temp_root, &burv_output_root);
 
-    rbtcei_census_arm(Some(&[RBTGEC_CRUCIBLE_BARK]), &[]);
-    let result = rbtcei_invoke(&mut ctx, RBTGEC_CRUCIBLE_BARK, &[]);
+    rbtcei_census_arm(Some(&[RBTGEB_RBOB_BARK_PEDIMENT]), &[]);
+    let result = rbtcei_invoke(&mut ctx, RBTGEB_RBOB_BARK_PEDIMENT, &[]);
     let used = rbtcei_census_used();
     rbtcei_census_arm(None, &[]);
 
     assert!(result.is_ok());
-    assert!(used.contains(RBTGEC_CRUCIBLE_BARK));
+    assert!(used.contains(RBTGEB_RBOB_BARK_PEDIMENT));
 
     let _ = std::fs::remove_dir_all(&tmp);
 }
@@ -897,7 +897,7 @@ fn rbttei_census_allows_permitted_colophon_and_records_usage() {
         &tt,
         &format!(
             "{}.Bark.testplate.sh",
-            RBTGEC_CRUCIBLE_BARK, //
+            RBTGEB_RBOB_BARK_PEDIMENT, //
         ),
         "exit 0\n",
     );
@@ -906,8 +906,8 @@ fn rbttei_census_allows_permitted_colophon_and_records_usage() {
     let burv_output_root = tmp.join("burv-output");
     let mut ctx = rbtcei_Context::new(&tmp, "testplate", &burv_temp_root, &burv_output_root);
 
-    rbtcei_census_arm(Some(&[]), &[RBTGEC_CRUCIBLE_BARK]);
-    let result = rbtcei_invoke(&mut ctx, RBTGEC_CRUCIBLE_BARK, &[]);
+    rbtcei_census_arm(Some(&[]), &[RBTGEB_RBOB_BARK_PEDIMENT]);
+    let result = rbtcei_invoke(&mut ctx, RBTGEB_RBOB_BARK_PEDIMENT, &[]);
     let used = rbtcei_census_used();
     rbtcei_census_arm(None, &[]);
 
@@ -916,7 +916,7 @@ fn rbttei_census_allows_permitted_colophon_and_records_usage() {
         "a permitted colophon must not be refused: {:?}",
         result.err(), //
     );
-    assert!(used.contains(RBTGEC_CRUCIBLE_BARK));
+    assert!(used.contains(RBTGEB_RBOB_BARK_PEDIMENT));
 
     let _ = std::fs::remove_dir_all(&tmp);
 }
@@ -929,17 +929,17 @@ fn rbttei_census_records_bypass_launches() {
     // negative census direction. The colophon is derived from the script
     // filename's leading dot-segment; building the Command records, no spawn
     // needed (same moment the tariff bumps).
-    rbtcei_census_arm(Some(&[RBTGEC_CRUCIBLE_BARK]), &[]);
+    rbtcei_census_arm(Some(&[RBTGEB_RBOB_BARK_PEDIMENT]), &[]);
     let path = PathBuf::from(format!(
         "tt/{}.Bark.testplate.sh",
-        RBTGEC_CRUCIBLE_BARK, //
+        RBTGEB_RBOB_BARK_PEDIMENT, //
     ));
     let _cmd = rbtcei_tabtarget_command(&path);
     let used = rbtcei_census_used();
     rbtcei_census_arm(None, &[]);
 
     assert!(
-        used.contains(RBTGEC_CRUCIBLE_BARK),
+        used.contains(RBTGEB_RBOB_BARK_PEDIMENT),
         "bypass launch must record its colophon into the used-set: {:?}",
         used, //
     );
@@ -953,7 +953,7 @@ fn rbttei_census_disabled_when_no_manifest_entry() {
         &tt,
         &format!(
             "{}.Bark.testplate.sh",
-            RBTGEC_CRUCIBLE_BARK, //
+            RBTGEB_RBOB_BARK_PEDIMENT, //
         ),
         "exit 0\n",
     );
@@ -967,7 +967,7 @@ fn rbttei_census_disabled_when_no_manifest_entry() {
     // behavior every other test in this file relies on implicitly (an
     // unregistered "testplate" fixture name never arms census).
     rbtcei_census_arm(None, &[]);
-    let result = rbtcei_invoke(&mut ctx, RBTGEC_CRUCIBLE_BARK, &[]);
+    let result = rbtcei_invoke(&mut ctx, RBTGEB_RBOB_BARK_PEDIMENT, &[]);
     let used = rbtcei_census_used();
 
     assert!(result.is_ok());
@@ -986,7 +986,7 @@ fn rbttei_invoke_fails_no_tabtarget() {
     let burv_temp_root = tmp.join("burv-temp");
     let burv_output_root = tmp.join("burv-output");
     let mut ctx = rbtcei_Context::new(&tmp, "testplate", &burv_temp_root, &burv_output_root);
-    let result = rbtcei_invoke(&mut ctx, RBTGEC_CRUCIBLE_BARK, &[]);
+    let result = rbtcei_invoke(&mut ctx, RBTGEB_RBOB_BARK_PEDIMENT, &[]);
 
     assert!(result.is_err());
     assert!(result.unwrap_err().contains("no tabtarget"));

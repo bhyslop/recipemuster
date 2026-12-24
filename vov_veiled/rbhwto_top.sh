@@ -27,11 +27,11 @@ rbhwto_top() {
   buh_line "   Docker context:    ${z_docker_context_yelp}"
   buh_e
   buh_section  "Phase 1: SSH Reachability (BUK — operator-manual prerequisite)"
-  buh_tt       "  1. Jurisdiction handbook walkthrough:  " "${BUWZ_HJ0_TOP}"
+  buh_line     "  1. Jurisdiction handbook walkthrough"
   buh_line     "  2. SSH client key generation:          Generate SSH client key per vendor docs (e.g., 'ssh-keygen -t ed25519')"
   buh_e
   buh_section  "Phase 2: Admin Trust + sshd Harden (BUK — jurisdiction)"
-  buh_tt       "  3. Caparison-Windows (admin SSH + harden): " "${BUWZ_JP_CAPARISON_WIN}" "" " <investiture>"
+  buh_line     "  3. Caparison-Windows (admin SSH + harden)"
   buh_e
   buh_section  "Phase 3: Environments (BUK — generic OS install)"
   buh_line     "  4. WSL distribution setup:             Install WSL and create distribution per vendor docs"
@@ -42,12 +42,12 @@ rbhwto_top() {
   buh_line     "     (Windows-native curl.exe cannot write -o output to /cygdrive paths; breaks OAuth + HTTP steps)"
   buh_e
   buh_section  "Phase 4: Workload Provisioning (BUK — jurisdiction)"
-  buh_tt       "  6. Garrison-Cygwin (workload):         " "${BUWZ_JP_GARRISON_CYGWIN}" "" " <investiture>"
-  buh_tt       "  7. Garrison-WSL (workload):            " "${BUWZ_JP_GARRISON_WSL}" "" " <investiture>"
+  buh_line     "  6. Garrison-Cygwin (workload)"
+  buh_line     "  7. Garrison-WSL (workload)"
   buh_e
   buh_section  "Phase 5: Docker (RBK — project-specific)"
-  buh_tt       "  8. Docker Desktop install:             " "${RBZ_HW_DOCKER_DESKTOP}"
-  buh_tt       "  9. Docker context discipline:          " "${RBZ_HW_DOCKER_CONTEXT}"
+  buh_line     "  8. Docker Desktop install"
+  buh_line     "  9. Docker context discipline"
 
 }
 

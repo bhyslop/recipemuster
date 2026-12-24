@@ -112,7 +112,7 @@ zrbte_codegen() {
   rbz_generate_context "${BURD_TABTARGET_DIR}" "${RBCC_tabtarget_context_file}" \
     || buc_die_now "Failed to generate ${BUBG_TABTARGET_BASE} context"
   rbz_generate_consts "${RBCC_rbtdgc_consts_file}" \
-    || buc_die_now "Failed to generate colophon consts"
+    || buc_die_now "Failed to generate Rust consts"
 }
 
 # The channel a pin states, stated on every invocation.

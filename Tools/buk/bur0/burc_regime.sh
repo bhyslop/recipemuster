@@ -46,12 +46,12 @@ zburc_kindle() {
 
   buv_regime_enroll BURC
 
-  buv_group_enroll "Station Reference"
-  buv_string_enroll  BURC_STATION_FILE          1  512  "Path to developer's BURS station file"
+  buv_group_enroll "${BUBG_STATION_BASE_LETTRINE} Reference"
+  buv_string_enroll  BURC_STATION_FILE          1  512  "Path to developer's BURS ${BUBG_STATION_BASE} file"
 
-  buv_group_enroll "Tabtarget Infrastructure"
+  buv_group_enroll "${BUBG_TABTARGET_BASE_LETTRINE} Infrastructure"
   buv_string_enroll  BURC_TABTARGET_DIR         1  128  "Project dir containing entry scripts"
-  buv_string_enroll  BURC_TABTARGET_DELIMITER   1    1  "Token separator in tabtarget filenames"
+  buv_string_enroll  BURC_TABTARGET_DELIMITER   1    1  "Token separator in ${BUBG_TABTARGET_BASE} filenames"
 
   buv_group_enroll "Project Structure"
   buv_string_enroll  BURC_TOOLS_DIR             1  128  "Project dir containing tool scripts"

@@ -54,8 +54,10 @@ use crate::rbtcep_platform::{
     rbtcep_native_to_posix,
     rbtcep_posix_to_native, //
 };
-use crate::rbtgeb_breviary::RBTGEB_BUSX_ENROLL_DENTIL;
-use crate::rbtgec_consts::RBTGEC_THEURGE_CASE;
+use crate::rbtgeb_breviary::{
+    RBTGEB_BUSX_ENROLL_DENTIL,
+    RBTGEB_RBTE_SINGLE_PEDIMENT, //
+};
 
 pub const RBTDRY_NAME_ENVIRONMENT_QUIET: &str = "environment-quiet";
 pub const RBTDRY_NAME_QUIET_HUSH: &str = "quiet-hush";
@@ -217,7 +219,7 @@ fn zrbtdry_drive(case: &str, planted: &[(&str, &str)]) -> Result<rbtcei_InvokeRe
     rbtccc_with_ctx(|ctx| {
         driven = Some(rbtcei_invoke_global(
             ctx,
-            RBTGEC_THEURGE_CASE,
+            RBTGEB_RBTE_SINGLE_PEDIMENT,
             &[RBTDRY_NAME_QUIET_HUSH, case],
             planted,
         ));

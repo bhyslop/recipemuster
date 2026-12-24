@@ -9,11 +9,7 @@ The road from an installed parcel to a whistle that answers is the kit's handboo
 
 ## What the kennel holds to
 
-<a id="bksk_platform_blind"></a>
-**Platform-Blind Premise**
-
-The kennel carries no platform-specific aspect: no platform name enters its source, its collars, its config regime files, or its hurdles, and no door branches on what the host is.
-What differs between hosts is met by a tool's presence or by a declared fact: a step only one platform's tooling can perform is guarded on the tool standing or declared on the collar, and any key a residence ever carries is opaque text the kennel joins and never reads.
+**No door asks what the host is.** Under the [Platform-Blind Premise](GLOSSARY.md#bk.platform-blind-premise) a station that cannot run a door is told which tool it lacks, never which platform it should have been.
 
 **Every door refuses an uncommitted repository.** A kennel door reads the repository a collar stands in and refuses while anything is uncommitted, a source file, a test file and an untracked file alike, so every verdict maps to a position.
 
@@ -32,16 +28,16 @@ The verbosity dial is the substrate's own `BURE_VERBOSE`.
 | --- | --- | --- |
 | `bkw-m.Mush` | collar | Launch what one collar names: a suite under its declared runner, an app under the binary election |
 | `bkw-d.Derby` | none | Run every suite collar the weaned set holds, sequentially, running through every red course and naming each in the set verdict |
-| `bkw-f.Futurity` | patterns | Run the hurdles the patterns name across every suite collar the weaned set holds, running through every red course and naming each red course and each course not launched |
+| `bkw-f.Futurity` | patterns | Run the [hurdles](GLOSSARY.md#bk.hurdle) the patterns name across every suite collar the weaned set holds, running through every red [course](GLOSSARY.md#bk.course) and naming each red course and each course not launched |
 | `bkw-l.Lineup` | collar | List a suite's hurdles as its runner names them, running nothing |
 | `bkw-t.Tattoo` | collar | Proclaim one collar and report every conformance finding, changing nothing on disk |
-| `bkw-h.Heel` | collar | Build a collar's launchable current through the leash and install it at its residence |
+| `bkw-h.Heel` | collar | Build a collar's launchable current through the [leash](GLOSSARY.md#bk.leash) and install it at its residence |
 | `bkw-z.Muzzle` | none | Lint every collar the weaned set holds at the muzzle directory it declares |
 | `bkw-g.Gangline` | collar | Re-derive one collar's lock, the one act in which the leash lifts the lock flag |
 | `bkw-s.Scoop` | none | Remove every collar's build output, and every build directory no collar owns, on your word alone |
 | `bkw-B.Bleach` | none | Empty what the kennel keeps on the station for every tree, and this worktree's python environments, on your word alone: nothing calls it, and rebed lays it all again |
 | `bkw-c.Scent` | collar | Derive an app collar's elected set from the dep-info its build left: written beside the collar in a linked worktree for you to commit, refused without writing anywhere else |
-| `bkw-n.Delouse` | none | Take the day's sweep of every collar's build directory, and every build directory no collar owns, where none has landed today; derby and heel take it themselves, and a build door calls it ahead of its build |
+| `bkw-n.Delouse` | none | Take the day's sweep of every collar's build directory, and every build directory no collar owns, where none has succeeded today; derby and heel take it themselves, and a build door calls it ahead of its build |
 | `bkw-w.Whistle` | none | Report the kennel's own making, building it first where the seat has outrun it |
 | `bkw-r.Rebed` | none | Lay each required channel whose compiler does not answer, leaving every answering one as it stands, then converge the kennel and perform the heels and strikes the derby's preflight names; safe to drive at any time |
 | `bkw-k.Kennelman` | filter | Run this kit's own hurdles outside the kennel, so a broken kennel can still be told it is broken |
@@ -51,6 +47,8 @@ The verbosity dial is the substrate's own `BURE_VERBOSE`.
 The first twelve are the kennel's own doors.
 The last five are tabtargets of the kit standing outside that register: the whistle is the bootstrap and is bash, rebed re-lays the toolchain in bash for the same reason, the kennelman runs the kennel's suite when the kennel cannot, and bale and unbale each launch the kit's archive tool as one step of its own.
 No door is reached through another.
+
+The kit proves its own doors on seats made for the purpose: a [hurdle](GLOSSARY.md#bk.hurdle) that needs a repository to drive a door over composes a [lure](GLOSSARY.md#bk.lure) rather than use yours.
 
 A collar is a declaration, one per launchable, named by the directory it sits in; "Declaring a collar" below is how to write one.
 The kennel runs only the declarations your moorings' weaned set holds, `«moorings»/bkd_weaned/`, one instance directory per declaration, and a kit ships the declarations it offers in its brood, `Tools/«kit»/bkd_brood/`, which no door reads.
@@ -86,11 +84,7 @@ The first reads the collar and reports; the second runs it.
 This is the whole contract a collar is declared to.
 It is read off the kennel's own collar reader, which is the authority: where this text and a finding disagree, the finding is right and this text is the defect.
 
-<a id="bkscl_collar"></a>
-**Collar**
-
-The kennel's declaration config regime at launchable grain: one instance per launchable, proclaiming to the system what may be launched and on what terms.
-The genus across every language tenant — a rust crate's binary, a python venv's entry point, a typescript package's runner all wear one — so a door reads one shape whatever produced the thing it names.
+You write one [collar](GLOSSARY.md#bk.collar) for each thing the kennel is to launch, and the kennel launches nothing without one.
 
 ### Where it stands
 
@@ -120,7 +114,7 @@ BKRR_TAMED_CRATES="serde \
 
 ### A rust collar
 
-The kit ships a rust hello crate, `Tools/bkk/bke0/bker`, with two app collars and a suite collar in the kit's brood (`bkern_app`, `bkercn_app`, `bkern_suite`): std alone, no dependencies, every field in its plainest lawful shape, and the one obligation a reader app owes shown in a build script and a few lines of its output module.
+The kit ships a rust hello crate, `Tools/bkk/bke0/bker0`, with two app collars and a suite collar in the kit's brood (`bkern_app`, `bkercn_app`, `bkern_suite`): std alone, no dependencies, every field in its plainest lawful shape, and the one obligation a reader app owes shown in a build script and a few lines of its output module.
 Its second binary, under `bkercn_app`, is an attended app: it declares `BKRR_TONGUE` and prints one line per case, one of them skipped on purpose, so the launch door runs it as it runs a suite and names the skip in its verdict.
 Read it beside this section, and wean it to prove the rust tenant on your station.
 
@@ -160,7 +154,8 @@ The kennel measures whether a binary is current by the newest commit touching wh
 **The crate lists** part the manifest's direct dependencies, local and registry alike.
 Every one is named in `BKRR_TAMED_CRATES`, except that an app does not name its dev-dependencies, since they are never compiled into it.
 Only direct edges are named, since the lock pins everything beyond them.
-A crate whose build script fetches during compilation is refused outright, so `BKRR_FERAL_CRATES` carries `bknre_tamed` alone: naming a crate there is a finding, and the remedy is to take the crate out of the closure.
+Each crate named there is [tamed](GLOSSARY.md#bk.tamed).
+A [feral](GLOSSARY.md#bk.feral) crate, whose build script fetches during compilation, is refused outright, so `BKRR_FERAL_CRATES` carries `bknre_tamed` alone: naming a crate there is a finding, and the remedy is to take the crate out of the closure.
 
 **The spend** says whether the launchable writes shared durable state.
 A `bknre_reader` holding an elected set borrows an installed binary wherever that binary is current with the set; a reader holding none never borrows, and runs its own build.
@@ -256,7 +251,7 @@ A warning a case raises fails that case, and one raised while the suite is colle
 
 **A project may declare the platforms its lock covers**, in uv's own `environments` key of its `[tool.uv]` table, such as `environments = ["sys_platform == 'linux'"]`.
 uv resolves for those platforms alone and writes them into the lock.
-On a station outside them, every door reports the project's collars as `unhitched`: the derby and the `bkw-f` door name each such course in their verdict, launch nothing of it, write it no course record and stay green; heel and mush refuse, naming the declaration; tattoo says so beside its clean verdict.
+On a station outside them, every door reports the project's collars as [unhitched](GLOSSARY.md#bk.unhitched): the derby and the `bkw-f` door name each such course in their verdict, launch nothing of it, write it no course record and stay green; heel and mush refuse, naming the declaration; tattoo says so beside its clean verdict.
 Nothing on that station is missing, so there is nothing to converge.
 A station that lacks a tool is never so reported: its course stays red, naming the tool.
 Name the platform in the project's manifest and nowhere else, never in a collar.
@@ -281,7 +276,7 @@ A project with an app declares its entry point under `[project.scripts]` and a b
 | `BKRP_RUNNER` | a suite | `bknre_pytest`, closed |
 | `BKRP_TONGUE` | a suite | `bknre_pytest`, closed |
 
-No residence is declared: an app's entry point stands only in the environment the kennel builds for the project, under the [loosebox](#bkspy_loosebox), outside your tree.
+No residence is declared: an app's entry point stands only in the environment the kennel builds for the project, under the [loosebox](GLOSSARY.md#bk.loosebox), outside your tree.
 
 **The package lists** part the project's direct dependencies by how they arrive.
 Every direct dependency the lock's own account of the manifest carries is named in `BKRP_BAKED_PACKAGES`, the dev group's included for an app and a suite alike, since one environment per project carries both; a name is spelled as the lock spells it, so `Jinja2` is `jinja2`.
@@ -421,42 +416,4 @@ Everything else about the kennel's design lives with its authors, and declaring 
 
 ## Glossary
 
-<a id="bksnc_leash"></a>
-**Leash**
-
-The chokepoint every toolchain call the kennel makes passes through: the pin stated, the lock flag on every call, the tackroom fence.
-
-<a id="bksnc_hurdle"></a>
-**Hurdle**
-
-One test case, a launch carrying an expectation.
-
-<a id="bksnc_course"></a>
-**Course**
-
-A suite: the set of hurdles one collar launches as one unit.
-
-<a id="bkslr_lure"></a>
-**Lure**
-
-A seat composed for one of the kennel's own hurdles, which the kennel is driven over as over a real one.
-
-<a id="bkscl_tamed"></a>
-**Tamed**
-
-A crate whose build reaches nothing past the repository, the tackroom and cargo's registry cache, so nothing is fetched on the way.
-
-<a id="bkscl_feral"></a>
-**Feral**
-
-A crate whose build fetches during compilation; the kennel refuses it and never provisions for it.
-
-<a id="bksnc_unhitched"></a>
-**Unhitched**
-
-A course whose project declares the platforms its lock covers, on a station outside them: neither red nor skipped, and named in the verdict.
-
-<a id="bkspy_loosebox"></a>
-**Loosebox**
-
-The place a worktree's environments and other rebuildable build products stand, beside the worktree and outside every source tree, each path beneath it opening on the worktree's own directory name.
+Every word this file links is defined in the kit's glossary, `Tools/bkk/GLOSSARY.md`, beside this file.

@@ -21,16 +21,16 @@
 //! can go wrong is the linter answering differently than the door reads it, and
 //! only a drive asks that.
 
-use super::bkcr_resolve::{
-    bkcr_Collar,
-    bkcr_resolve, //
+use super::bkcre_resolve::{
+    bkcre_Collar,
+    bkcre_resolve, //
 };
 use super::bkcz_muzzle::{
     bkcz_Verdict,
     bkcz_asked,
     bkcz_lint, //
 };
-use super::bktr_resolve::bktr_lured;
+use super::bktre_resolve::bktre_lured;
 use super::bktu_lure::bktu_Lure;
 use brp::brprc_catena::brprc_admit;
 use std::path::PathBuf;
@@ -119,7 +119,7 @@ fn zbktz_kennel(name: &str, muzzle_at: &str, body: &str) -> bktu_Lure {
 
 /// Lint the lure's one collar.
 fn zbktz_lint(lure: &bktu_Lure) -> bkcz_Verdict {
-    let resolved = bkcr_resolve(lure.bktu_root(), &bktr_lured(lure), "suite-lure")
+    let resolved = bkcre_resolve(lure.bktu_root(), &bktre_lured(lure), "suite-lure")
         .expect("the lure's collar should resolve");
 
     assert!(
@@ -128,13 +128,13 @@ fn zbktz_lint(lure: &bktu_Lure) -> bkcz_Verdict {
         resolved.findings, //
     );
 
-    bkcz_lint(lure.bktu_root(), &bktr_lured(lure), &resolved.collar)
+    bkcz_lint(lure.bktu_root(), &bktre_lured(lure), &resolved.collar)
         .expect("the linter should be reachable")
 }
 
 /// A suite collar in hand, composed without a disk, its profile line handed in
 /// whole.
-fn zbktz_in_hand(profile_line: &str) -> bkcr_Collar {
+fn zbktz_in_hand(profile_line: &str) -> bkcre_Collar {
     let text = format!(
         "\
 BKRR_COLLAR=\"suite-lure\"
@@ -154,16 +154,16 @@ BKRR_TONGUE=\"bknre_nextest\"
         profile_line, //
     );
 
-    bkcr_Collar {
+    bkcre_Collar {
         name: "suite-lure".to_string(),
         instance: PathBuf::from("suite-lure"),
         regime: brprc_admit(&text, "composed").expect("the collar stands inside the subset"),
-        measure: crate::bkcr_resolve::bkcr_Measure::Elected(vec!["src".to_string()]),
+        measure: crate::bkcrm_measure::bkcrm_Measure::Elected(vec!["src".to_string()]),
     }
 }
 
 /// What the muzzle asks, as words.
-fn zbktz_words(collar: &bkcr_Collar) -> Vec<String> {
+fn zbktz_words(collar: &bkcre_Collar) -> Vec<String> {
     bkcz_asked(collar)
         .iter()
         .map(|word| word.to_string_lossy().into_owned())
@@ -203,7 +203,7 @@ fn bktz_the_declared_profile_rides_ahead_of_the_separator_and_an_empty_field_is_
     );
     assert_eq!(
         asked.get(flag + 1).map(String::as_str),
-        Some(declared.bkcr_field("BKRR_PROFILE")),
+        Some(declared.bkcre_field("BKRR_PROFILE")),
         "the flag carries the collar's own declared profile: {:?}",
         asked, //
     );

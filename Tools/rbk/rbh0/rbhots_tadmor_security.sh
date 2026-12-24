@@ -84,7 +84,7 @@ rbhots_tadmor_security() {
     buh_error "Docker is not available on this machine."
     buh_line  "Install Docker Desktop (or dockerd in WSL) and re-run this handbook."
     buh_e
-    buh_tt  "Return to start: " "${RBZ_ONBOARD_START_HERE}"
+    buh_tt  "Return to start: " "${RBCG_RBHOSH_START_HERE_PEDIMENT}"
     buh_e
     return 0
   fi
@@ -205,7 +205,7 @@ rbhots_tadmor_security() {
   buh_line "folder in the trace directory, then run that case alone against a"
   buh_line "${RBYC_CRUCIBLE} you ${RBYC_CHARGE} and leave running:"
   buh_e
-  buh_tt  "   " "${RBZ_CRUCIBLE_CHARGE}" "${z_moniker}"
+  buh_tt  "   " "${RBCG_CHARGE_PEDIMENT}" "${z_moniker}"
   buh_tt  "   " "rbw-tc" "" " ${z_moniker} [case-name]"
   buh_e
   buh_line "Omit the case name to list the fixture's cases; the listing needs"
@@ -239,7 +239,7 @@ rbhots_tadmor_security() {
   buh_line "build provenance is evaluated separately."
   buh_e
 
-  buh_tt  "Return to start: " "${RBZ_ONBOARD_START_HERE}"
+  buh_tt  "Return to start: " "${RBCG_RBHOSH_START_HERE_PEDIMENT}"
   buh_e
 }
 

@@ -39,11 +39,9 @@ use std::path::{
     PathBuf, //
 };
 
-use crate::bkcr_resolve::{
-    bkcr_Collar,
-    bkcr_target_directory, //
-};
-use crate::bkcx_python::bkcx_Seat;
+use crate::bkcre_resolve::bkcre_Collar;
+use crate::bkcrm_measure::bkcrm_target_directory;
+use crate::bkcrs_seat::bkcrs_Seat;
 
 /// A collar's build directory, and whether it is one this sweep may delete.
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -90,12 +88,12 @@ pub struct bkcy_Swept {
 /// against the repository the collar stands in.
 pub fn bkcy_sight(
     repository: &Path,
-    dispatch: &crate::bkcr_resolve::bkcr_Dispatch,
+    dispatch: &crate::bkcrd_dispatch::bkcrd_Dispatch,
     loosebox: Option<&Path>,
-    collar: &bkcr_Collar,
+    collar: &bkcre_Collar,
 ) -> Result<bkcy_Sighting, String> {
-    let manifest = repository.join(collar.bkcr_field("BKRR_MANIFEST"));
-    let directory = bkcr_target_directory(repository, dispatch, &manifest)?;
+    let manifest = repository.join(collar.bkcre_field("BKRR_MANIFEST"));
+    let directory = bkcrm_target_directory(repository, dispatch, &manifest)?;
 
     let root = zbkcy_rooted(repository)?;
 
@@ -132,7 +130,7 @@ pub fn bkcy_sight(
 pub fn bkcy_sight_python(
     repository: &Path,
     loosebox: &Path,
-    seat: &bkcx_Seat,
+    seat: &bkcrs_Seat,
 ) -> Result<bkcy_Sighting, String> {
     let root = zbkcy_rooted(repository)?;
 

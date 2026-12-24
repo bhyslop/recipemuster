@@ -42,6 +42,7 @@
 use std::path::PathBuf;
 use std::process::ExitCode;
 
+use rbt::rbtgeb_breviary::RBTGEB_RBOB_CHARGED_PEDIMENT;
 use rbt::rbtccc_crucible::{
     rbtccc_set_context,
     rbtccc_take_context, //
@@ -73,7 +74,6 @@ use rbt::rbtcei_invocation::{
     RBTCEI_BURD_TEMP_DIR_KEY, //
 };
 use rbt::rbtcep_platform::rbtcep_path_from_dispatch;
-use rbt::rbtgec_consts::RBTGEC_CRUCIBLE_ACTIVE;
 
 /// The flag the election that asks puts to a standing binary before it launches
 /// or borrows one. It is spelled here because this crate links no such home
@@ -539,7 +539,7 @@ fn rbtm_run_single(args: &[String]) -> ExitCode {
     };
 
     if fixture_def.setup.is_some() {
-        match rbtcei_invoke_global(&mut ctx, RBTGEC_CRUCIBLE_ACTIVE, &[fixture], &[]) {
+        match rbtcei_invoke_global(&mut ctx, RBTGEB_RBOB_CHARGED_PEDIMENT, &[fixture], &[]) {
             Ok(r) if r.exit_code == 0 => {}
             _ => rbt::rbtcel_fatal_now!(
                 "rbt single: crucible not charged for '{}'\n\
