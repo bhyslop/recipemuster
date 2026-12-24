@@ -421,26 +421,38 @@ pub(crate) const ZRBTCHX_SHAPES: &[zrbtchx_Shape] = &[
     }, //
 ];
 
-// ── README anchor check ─────────────────────────────────────
+// ── Link anchor check ───────────────────────────────────────
 
-/// Repo-relative root walked for the calls that print a link into the README:
-/// every Bash file beneath it is read, so a call stands swept in whichever file
+/// Repo-relative root walked for the calls that print a link into a rendered
+/// page: every Bash file beneath it is read, so a call stands swept in whichever file
 /// it is written.
 pub(crate) const ZRBTCHX_ANCHOR_ROOT: &str = "Tools/rbk";
 
 /// The extension of the files the call walk reads.
 pub(crate) const ZRBTCHX_ANCHOR_EXT: &str = "sh";
 
-/// Repo-relative document that must define every anchor pointed at. It is also
-/// the second consumer: its own internal cross-references must land on its own
-/// anchors.
-pub(crate) const ZRBTCHX_ANCHOR_TARGET: &str = "README.md";
+/// The two rendered pages a link opens or stands on, repo-relative: the README
+/// and the glossary page its terms are defined on. Each must stand, each defines
+/// anchors, and each carries references of its own that must land.
+pub(crate) const ZRBTCHX_ANCHOR_README: &str = "README.md";
+pub(crate) const ZRBTCHX_ANCHOR_GLOSSARY: &str = "Tools/rbk/GLOSSARY.md";
+pub(crate) const ZRBTCHX_ANCHOR_PAGES: &[&str] = &[
+    ZRBTCHX_ANCHOR_README,
+    ZRBTCHX_ANCHOR_GLOSSARY, //
+];
 
-/// The call whose second argument names an anchor in the target document.
+/// The call whose first argument names a page and whose second an anchor on it.
 pub(crate) const ZRBTCHX_ANCHOR_CALL: &str = "buym_link_yawp";
 
+/// How a call opens its page argument: the directory every page stands beneath,
+/// the page's own constant following it.
+pub(crate) const ZRBTCHX_DOCS_BASE: &str = "${RBYC_DOCS_BASE}/";
+
+/// The suffix of every generated constant that names a page.
+pub(crate) const ZRBTCHX_PAGE_SUFFIX: &str = "_PAGE";
+
 /// Repo-relative file of rb's generated constants, where a call's `${NAME}`
-/// argument is resolved to the fragment it carries.
+/// arguments are resolved to the page and the fragment they carry.
 pub(crate) const ZRBTCHX_ANCHOR_CONSTANTS: &str = "Tools/rbk/rbc0/rbcg_breviary.sh";
 
 /// How the generated constants declare a value: the line opens with this, then
@@ -451,27 +463,34 @@ pub(crate) const ZRBTCHX_CONSTANT_DECL: &str = "readonly ";
 pub(crate) const ZRBTCHX_VARIABLE_OPEN: &str = "${";
 pub(crate) const ZRBTCHX_VARIABLE_CLOSE: &str = "}";
 
-/// How an anchor is declared in the target document. The consumer-facing README
+/// How an anchor is declared on a rendered page. Each consumer-facing page
 /// carries explicit `<a id="…">` anchors rather than relying on a renderer's
 /// heading-slug derivation, so the anchor a handbook link resolves is a literal
 /// present in the source and checkable without a Markdown parser.
 pub(crate) const ZRBTCHX_ANCHOR_DECL: &str = "<a id=\"";
 
-/// How the target document references its own anchors: the tail of a Markdown
-/// inline link whose destination is a same-page fragment.
-pub(crate) const ZRBTCHX_ANCHOR_REF_OPEN: &str = "](#";
+/// How a rendered page opens a Markdown inline link's destination, how a
+/// destination parts its page from its fragment, and what marks one as an
+/// address outside the tree.
+pub(crate) const ZRBTCHX_ANCHOR_REF_OPEN: &str = "](";
+pub(crate) const ZRBTCHX_FRAGMENT_OPEN: char = '#';
+pub(crate) const ZRBTCHX_ADDRESS_MARK: &str = "://";
 
 /// Names the consumed set a dangling anchor was reached from, so a finding says
 /// where to go and fix it.
 pub(crate) const ZRBTCHX_CONSUMER_YELP: &str = "handbook linked term";
-pub(crate) const ZRBTCHX_CONSUMER_README: &str = "README internal reference";
+pub(crate) const ZRBTCHX_CONSUMER_PAGE: &str = "rendered page reference";
 
-/// The ruled form of every id the README defines and every fragment a link
-/// carries: this cipher, this mark, then one or more lowercase letters and
-/// digits. The mark is one no generated heading link can hold, so an id in this
-/// form never equals one.
+/// The ruled form of every id a page defines and every fragment a link carries:
+/// this cipher, this mark, then lowercase letters and digits in one part or
+/// several, each part joined to the next by a single hyphen, as a name of
+/// several words folds. The mark is one no generated heading link can hold, so
+/// an id in this form never equals one.
 pub(crate) const ZRBTCHX_ANCHOR_CIPHER: &str = "rb";
 pub(crate) const ZRBTCHX_ANCHOR_MARK: char = '.';
+pub(crate) const ZRBTCHX_ANCHOR_JOIN: char = '-';
+pub(crate) const ZRBTCHX_RULED_WORDS: &str =
+    "lowercase letters and digits, in parts joined by single hyphens";
 
 // ── Findings ────────────────────────────────────────────────
 
@@ -935,7 +954,7 @@ fn rbtchx_secret_shapes(dir: &Path) -> rbtcee_Verdict {
     )
 }
 
-// ── Case: README anchors ────────────────────────────────────
+// ── Case: link anchors ──────────────────────────────────────
 
 /// The value of each constant the generated constants declare, by name.
 pub(crate) fn zrbtchx_constant_values(constants: &str) -> BTreeMap<String, String> {
@@ -954,7 +973,7 @@ pub(crate) fn zrbtchx_constant_values(constants: &str) -> BTreeMap<String, Strin
     values
 }
 
-/// Extract every anchor the target document defines.
+/// Extract every anchor a rendered page defines.
 pub(crate) fn zrbtchx_defined_anchors(target: &str) -> BTreeSet<String> {
     let mut anchors = BTreeSet::new();
     for line in target.lines() {
@@ -972,31 +991,70 @@ pub(crate) fn zrbtchx_defined_anchors(target: &str) -> BTreeSet<String> {
     anchors
 }
 
-/// Extract every same-page fragment the target document links to — the anchor
-/// between `](#` and the closing paren. A destination carrying anything but a
-/// bare fragment (a path, a URL) is not a same-page reference and is skipped.
-pub(crate) fn zrbtchx_referenced_anchors(target: &str) -> BTreeSet<String> {
-    let mut anchors = BTreeSet::new();
-    for line in target.lines() {
+/// One reference a rendered page carries: the repo-relative page it opens and
+/// the fragment it names there.
+#[derive(Clone, Debug, PartialEq, Eq, PartialOrd, Ord)]
+pub(crate) struct zrbtchx_Reference {
+    pub(crate) page: String,
+    pub(crate) fragment: String,
+}
+
+/// A link's path read from the page it stands on, as a browser reads it: from
+/// that page's own directory, each `..` climbing one.
+fn zrbtchx_page_beside(page: &str, path: &str) -> String {
+    let mut parts: Vec<&str> = page.split('/').collect();
+    parts.pop();
+    for part in path.split('/') {
+        match part {
+            "" | "." => {}
+            ".." => {
+                parts.pop();
+            }
+            _ => parts.push(part),
+        }
+    }
+    parts.join("/")
+}
+
+/// Extract every reference to an anchor in this tree that `text`, standing at
+/// `page`, links to: a bare fragment opens the page itself, and a path with a
+/// fragment opens the page the path names. A destination carrying no fragment
+/// and an address outside the tree are no such reference, and are skipped.
+pub(crate) fn zrbtchx_references(page: &str, text: &str) -> BTreeSet<zrbtchx_Reference> {
+    let mut references = BTreeSet::new();
+    for line in text.lines() {
         let mut rest = line;
         while let Some(at) = rest.find(ZRBTCHX_ANCHOR_REF_OPEN) {
             rest = &rest[at + ZRBTCHX_ANCHOR_REF_OPEN.len()..];
-            if let Some(end) = rest.find(')') {
-                let anchor = &rest[..end];
-                if !anchor.is_empty() {
-                    anchors.insert(anchor.to_string());
-                }
-                rest = &rest[end..];
-            } else {
+            let Some(end) = rest.find(')') else {
                 break;
+            };
+            let destination = &rest[..end];
+            rest = &rest[end..];
+            if destination.contains(ZRBTCHX_ADDRESS_MARK) {
+                continue;
             }
+            let Some((path, fragment)) = destination.split_once(ZRBTCHX_FRAGMENT_OPEN) else {
+                continue;
+            };
+            let opened = if path.is_empty() {
+                page.to_string()
+            } else {
+                zrbtchx_page_beside(page, path)
+            };
+            references.insert(zrbtchx_Reference {
+                page: opened,
+                fragment: fragment.to_string(),
+            });
         }
     }
-    anchors
+    references
 }
 
 /// Whether an id or a fragment stands in the ruled form: the cipher, the mark,
-/// then one or more lowercase ASCII letters and digits and nothing else.
+/// then parts of lowercase ASCII letters and digits joined by single hyphens and
+/// nothing else, so a leading, a trailing and a doubled hyphen each leave a part
+/// empty and stand off the form.
 pub(crate) fn zrbtchx_ruled_form(id: &str) -> bool {
     let Some(rest) = id.strip_prefix(ZRBTCHX_ANCHOR_CIPHER) else {
         return false;
@@ -1004,25 +1062,29 @@ pub(crate) fn zrbtchx_ruled_form(id: &str) -> bool {
     let Some(face) = rest.strip_prefix(ZRBTCHX_ANCHOR_MARK) else {
         return false;
     };
-    !face.is_empty()
-        && face
-            .bytes()
-            .all(|b| b.is_ascii_lowercase() || b.is_ascii_digit())
+    face.split(ZRBTCHX_ANCHOR_JOIN).all(|part| {
+        !part.is_empty()
+            && part
+                .bytes()
+                .all(|b| b.is_ascii_lowercase() || b.is_ascii_digit())
+    })
 }
 
-/// One call that prints a link: the line it stands on and its second argument
-/// as written, its quotes and any statement-ending semicolon stripped.
+/// One call that prints a link: the line it stands on and its first two
+/// arguments as written, the page and the fragment, their quotes and any
+/// statement-ending semicolon stripped.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub(crate) struct zrbtchx_LinkCall {
     pub(crate) line: usize,
-    pub(crate) argument: String,
+    pub(crate) page: String,
+    pub(crate) fragment: String,
 }
 
 /// Every call to the link function in one Bash text. A call is the function's
 /// name standing as a command word, opening the line or following a separator,
-/// and followed by whitespace, on a line that is no comment. A call carrying no
-/// second argument is returned with an empty one, so the judgment refuses it
-/// rather than this reader dropping it.
+/// and followed by whitespace, on a line that is no comment. An argument a call
+/// does not carry is returned empty, so the judgment refuses it rather than this
+/// reader dropping it.
 pub(crate) fn zrbtchx_link_calls(text: &str) -> Vec<zrbtchx_LinkCall> {
     let mut calls = Vec::new();
     for (index, line) in text.lines().enumerate() {
@@ -1038,85 +1100,115 @@ pub(crate) fn zrbtchx_link_calls(text: &str) -> Vec<zrbtchx_LinkCall> {
                 continue;
             }
             let fields: Vec<&str> = line[at..].split_whitespace().collect();
-            let argument = fields
-                .get(2)
-                .map(|f| f.trim_end_matches(';').trim_matches('"').to_string())
-                .unwrap_or_default();
+            let argument = |place: usize| {
+                fields
+                    .get(place)
+                    .map(|f| f.trim_end_matches(';').trim_matches('"').to_string())
+                    .unwrap_or_default()
+            };
             calls.push(zrbtchx_LinkCall {
                 line: index + 1,
-                argument,
+                page: argument(1),
+                fragment: argument(2),
             });
         }
     }
     calls
 }
 
-/// The README-anchor judgment over the call sources, each a repo-relative path
-/// beside its text, the README's text and the generated constants' text. Pure,
-/// so a hurdle reaches it with planted text and the case with the tree's own.
+/// The value a call's argument resolves to through the generated constants, or
+/// what is wrong with it: an argument that is not `${NAME}`, spelled by hand, or
+/// a NAME the constants do not declare. `what` says which argument it is.
+fn zrbtchx_resolved<'a>(
+    values: &'a BTreeMap<String, String>,
+    argument: &str,
+    what: &str,
+) -> Result<&'a String, String> {
+    let name = argument
+        .strip_prefix(ZRBTCHX_VARIABLE_OPEN)
+        .and_then(|a| a.strip_suffix(ZRBTCHX_VARIABLE_CLOSE))
+        .ok_or_else(|| {
+            format!(
+                "{} spells its {} {:?} by hand, not as a constant {} declares",
+                ZRBTCHX_CONSUMER_YELP,
+                what,
+                argument,
+                ZRBTCHX_ANCHOR_CONSTANTS, //
+            )
+        })?;
+    values.get(name).ok_or_else(|| {
+        format!(
+            "{} names constant {:?}, which {} does not declare",
+            ZRBTCHX_CONSUMER_YELP,
+            name,
+            ZRBTCHX_ANCHOR_CONSTANTS, //
+        )
+    })
+}
+
+/// The link-anchor judgment over the call sources, each a repo-relative path
+/// beside its text, the rendered pages that stand, each path beside its text, and
+/// the generated constants' text. Pure, so a hurdle reaches it with planted text
+/// and the case with the tree's own.
 ///
-/// It refuses, each as a finding: a call whose second argument is not `${NAME}`,
-/// a name spelled by hand; a NAME the constants do not declare; an id the README
-/// defines, or a fragment a call or the README's own cross-reference carries,
-/// off the ruled form; a fragment no id the README defines equals; and an
-/// extractor that matched nothing, since a reader matching literals fails by
-/// finding none and would otherwise report a clean tree.
+/// Every link is held to THE PAGE IT OPENS, so a fragment standing on another
+/// page is refused. It refuses, each as a finding: a call whose page or fragment
+/// is not a constant the constants declare; a call or a page's own reference
+/// opening a page that does not stand among `pages`; an id a page defines, or a
+/// fragment a link carries, off the ruled form; a fragment no id on the opened
+/// page equals; and an extractor that matched nothing, no call, no id on a page
+/// or no reference on one, since a reader matching literals fails by finding none
+/// and would otherwise report a clean tree.
 ///
 /// This proves agreement, the two ends of every link spelled alike, and never a
 /// landing: where a browser comes to rest is read by a browser alone.
 pub(crate) fn zrbtchx_anchor_judgment(
     sources: &[(String, String)],
-    readme: &str,
+    pages: &BTreeMap<String, String>,
     constants: &str,
 ) -> (Vec<zrbtchx_Finding>, BTreeSet<String>) {
     let values = zrbtchx_constant_values(constants);
-    let defined = zrbtchx_defined_anchors(readme);
     let ruled = format!(
-        "{}{}",
+        "{}{} then {}",
         ZRBTCHX_ANCHOR_CIPHER,
-        ZRBTCHX_ANCHOR_MARK, //
+        ZRBTCHX_ANCHOR_MARK,
+        ZRBTCHX_RULED_WORDS, //
     );
     let mut findings = Vec::new();
     let mut inventory = BTreeSet::new();
-    let mut consumed: Vec<(String, usize, String, &str)> = Vec::new();
+    let mut consumed: Vec<(String, usize, zrbtchx_Reference, &str)> = Vec::new();
 
     let mut call_count = 0usize;
     for (file, text) in sources {
         for call in zrbtchx_link_calls(text) {
             call_count += 1;
-            let name = call
-                .argument
-                .strip_prefix(ZRBTCHX_VARIABLE_OPEN)
-                .and_then(|a| a.strip_suffix(ZRBTCHX_VARIABLE_CLOSE));
-            match name {
-                None => findings.push(zrbtchx_Finding {
-                    file: file.clone(),
-                    line: call.line,
-                    detail: format!(
-                        "{} spells its anchor {:?} by hand, not as a constant {} declares",
-                        ZRBTCHX_CONSUMER_YELP,
-                        call.argument,
-                        ZRBTCHX_ANCHOR_CONSTANTS, //
-                    ),
-                }),
-                Some(name) => match values.get(name) {
-                    None => findings.push(zrbtchx_Finding {
-                        file: file.clone(),
-                        line: call.line,
-                        detail: format!(
-                            "{} names constant {:?}, which {} does not declare",
-                            ZRBTCHX_CONSUMER_YELP,
-                            name,
-                            ZRBTCHX_ANCHOR_CONSTANTS, //
-                        ),
-                    }),
-                    Some(value) => consumed.push((
-                        file.clone(),
-                        call.line,
-                        value.clone(),
-                        ZRBTCHX_CONSUMER_YELP,
-                    )),
-                },
+            let page = zrbtchx_resolved(
+                &values,
+                call.page
+                    .strip_prefix(ZRBTCHX_DOCS_BASE)
+                    .unwrap_or(&call.page),
+                "page",
+            );
+            let fragment = zrbtchx_resolved(&values, &call.fragment, "anchor");
+            match (page, fragment) {
+                (Ok(page), Ok(fragment)) => consumed.push((
+                    file.clone(),
+                    call.line,
+                    zrbtchx_Reference {
+                        page: page.clone(),
+                        fragment: fragment.clone(),
+                    },
+                    ZRBTCHX_CONSUMER_YELP,
+                )),
+                (page, fragment) => {
+                    for detail in [page.err(), fragment.err()].into_iter().flatten() {
+                        findings.push(zrbtchx_Finding {
+                            file: file.clone(),
+                            line: call.line,
+                            detail,
+                        });
+                    }
+                }
             }
         }
     }
@@ -1132,50 +1224,52 @@ pub(crate) fn zrbtchx_anchor_judgment(
         });
     }
 
-    if defined.is_empty() {
-        findings.push(zrbtchx_Finding {
-            file: ZRBTCHX_ANCHOR_TARGET.to_string(),
-            line: 0,
-            detail: "defines no anchors at all: the extractor matched nothing".to_string(),
-        });
-    }
-    for id in &defined {
-        if !zrbtchx_ruled_form(id) {
+    let mut defined: BTreeMap<&str, BTreeSet<String>> = BTreeMap::new();
+    for (page, text) in pages {
+        let ids = zrbtchx_defined_anchors(text);
+        if ids.is_empty() {
             findings.push(zrbtchx_Finding {
-                file: ZRBTCHX_ANCHOR_TARGET.to_string(),
+                file: page.clone(),
+                line: 0,
+                detail: "defines no anchors at all: the extractor matched nothing".to_string(),
+            });
+        }
+        for id in &ids {
+            if !zrbtchx_ruled_form(id) {
+                findings.push(zrbtchx_Finding {
+                    file: page.clone(),
+                    line: 0,
+                    detail: format!(
+                        "defines anchor {:?}, off the ruled form: {}",
+                        id,
+                        ruled, //
+                    ),
+                });
+            }
+        }
+        defined.insert(page, ids);
+
+        let references = zrbtchx_references(page, text);
+        if references.is_empty() {
+            findings.push(zrbtchx_Finding {
+                file: page.clone(),
                 line: 0,
                 detail: format!(
-                    "defines anchor {:?}, off the ruled form: {} then lowercase letters and digits",
-                    id,
-                    ruled, //
+                    "no {} found: the extractor matched nothing",
+                    ZRBTCHX_CONSUMER_PAGE, //
                 ),
             });
         }
+        for reference in references {
+            consumed.push((page.clone(), 0, reference, ZRBTCHX_CONSUMER_PAGE));
+        }
     }
 
-    let references = zrbtchx_referenced_anchors(readme);
-    if references.is_empty() {
-        findings.push(zrbtchx_Finding {
-            file: ZRBTCHX_ANCHOR_TARGET.to_string(),
-            line: 0,
-            detail: format!(
-                "no {} anchors found: the extractor matched nothing",
-                ZRBTCHX_CONSUMER_README, //
-            ),
-        });
-    }
-    for reference in references {
-        consumed.push((
-            ZRBTCHX_ANCHOR_TARGET.to_string(),
-            0,
-            reference,
-            ZRBTCHX_CONSUMER_README,
-        ));
-    }
-
-    for (file, line, fragment, consumer) in consumed {
+    for (file, line, reference, consumer) in consumed {
+        let zrbtchx_Reference { page, fragment } = reference;
         inventory.insert(format!(
-            "{}\t{}",
+            "{}\t{}\t{}",
+            page,
             fragment,
             consumer, //
         ));
@@ -1184,49 +1278,69 @@ pub(crate) fn zrbtchx_anchor_judgment(
                 file: file.clone(),
                 line,
                 detail: format!(
-                    "{} carries fragment {:?}, off the ruled form: {} then lowercase letters and digits",
+                    "{} carries fragment {:?}, off the ruled form: {}",
                     consumer,
                     fragment,
                     ruled, //
                 ),
             });
         }
-        if !defined.contains(&fragment) {
-            findings.push(zrbtchx_Finding {
-                file,
-                line,
-                detail: format!(
-                    "{} points at anchor {:?}, which no id {} defines equals",
-                    consumer,
-                    fragment,
-                    ZRBTCHX_ANCHOR_TARGET, //
-                ),
-            });
-        }
+        let detail = match defined.get(page.as_str()) {
+            None => format!(
+                "{} opens page {:?}, which does not stand",
+                consumer,
+                page, //
+            ),
+            Some(ids) if !ids.contains(&fragment) => format!(
+                "{} points at anchor {:?}, which no id {} defines equals",
+                consumer,
+                fragment,
+                page, //
+            ),
+            Some(_) => continue,
+        };
+        findings.push(zrbtchx_Finding { file, line, detail });
     }
 
     (findings, inventory)
 }
 
-/// Read the tree's own call sources, README and generated constants, and hand
-/// them to the judgment. The sources are every Bash file beneath the anchor
-/// root, found by walk.
+/// Read the tree's own call sources, rendered pages and generated constants, and
+/// hand them to the judgment. The sources are every Bash file beneath the anchor
+/// root, found by walk. The pages are the README and the glossary page, which
+/// must stand, and every page a generated constant names that does.
 fn rbtchx_readme_anchors(dir: &Path) -> rbtcee_Verdict {
     let root = match zrbtchx_root() {
         Ok(r) => r,
         Err(e) => return rbtcee_Verdict::Fail(e),
     };
+    let read = |rel: &str| {
+        std::fs::read_to_string(root.join(rel)).map_err(|e| {
+            format!(
+                "cannot read {}: {}",
+                rel,
+                e, //
+            )
+        })
+    };
 
-    let mut texts = Vec::new();
-    for rel in [ZRBTCHX_ANCHOR_TARGET, ZRBTCHX_ANCHOR_CONSTANTS] {
-        match std::fs::read_to_string(root.join(rel)) {
-            Ok(s) => texts.push(s),
-            Err(e) => {
-                return rbtcee_Verdict::Fail(format!(
-                    "cannot read {}: {}",
-                    rel,
-                    e, //
-                ));
+    let constants = match read(ZRBTCHX_ANCHOR_CONSTANTS) {
+        Ok(text) => text,
+        Err(e) => return rbtcee_Verdict::Fail(e),
+    };
+    let mut pages = BTreeMap::new();
+    for rel in ZRBTCHX_ANCHOR_PAGES {
+        match read(rel) {
+            Ok(text) => {
+                pages.insert(rel.to_string(), text);
+            }
+            Err(e) => return rbtcee_Verdict::Fail(e),
+        }
+    }
+    for (name, page) in zrbtchx_constant_values(&constants) {
+        if name.ends_with(ZRBTCHX_PAGE_SUFFIX) && !pages.contains_key(&page) {
+            if let Ok(text) = read(&page) {
+                pages.insert(page, text);
             }
         }
     }
@@ -1256,13 +1370,13 @@ fn rbtchx_readme_anchors(dir: &Path) -> rbtcee_Verdict {
         }
     }
 
-    let (findings, inventory) = zrbtchx_anchor_judgment(&sources, &texts[0], &texts[1]);
+    let (findings, inventory) = zrbtchx_anchor_judgment(&sources, &pages, &constants);
     zrbtchx_report(
         dir,
         "anchor",
         &findings,
         &inventory,
-        "README anchor violation(s)",
+        "link anchor violation(s)",
     )
 }
 
@@ -1412,10 +1526,11 @@ fn rbtchx_no_adoc(dir: &Path) -> rbtcee_Verdict {
 /// this source carries none of its own.
 pub(crate) const ZRBTCHX_EM_DASH: char = '\u{2014}';
 
-/// Repo-relative rendered documents the no-em-dash case reads. Both ship, so
-/// both stand in the stripped candidate as well as the maintainer tree.
+/// Repo-relative rendered documents the no-em-dash case reads. Each ships, so
+/// each stands in the stripped candidate as well as the maintainer tree.
 pub(crate) const ZRBTCHX_EM_DASH_FILES: &[&str] = &[
-    "README.md",
+    ZRBTCHX_ANCHOR_README,
+    ZRBTCHX_ANCHOR_GLOSSARY,
     "CLAUDE.md", //
 ];
 
@@ -1475,7 +1590,7 @@ fn zrbtchx_em_dash_self_proof() -> Vec<zrbtchx_Finding> {
 
 /// No em-dash in the rendered documents that ship. Their prose is rendered from
 /// sources outside this tree, so a dash reappears there only by a render, and
-/// this case is what notices. Both files ship, so an unreadable one is a
+/// this case is what notices. Every one ships, so an unreadable one is a
 /// finding, never a skip: the stripped candidate carries them too.
 fn rbtchx_no_em_dash(dir: &Path) -> rbtcee_Verdict {
     let root = match zrbtchx_root() {

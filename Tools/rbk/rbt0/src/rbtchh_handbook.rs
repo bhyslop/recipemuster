@@ -184,7 +184,8 @@ const ZRBTCHH_BUYM_YELP: &str = "Tools/buk/buy0/buym_yelp.sh";
 /// Where the kit's own address opens, ahead of the olympiad's name.
 const ZRBTCHH_PUBLIC_BLOB: &str = "https://github.com/scaleinv/recipebottle/blob/";
 
-/// The page every standing link opens.
+/// The page the kit's own address names, whose directory every page a link opens
+/// stands beneath.
 const ZRBTCHH_README_PAGE: &str = "README.md";
 
 /// An override as a fork would write it: no real address, its ref unlike any the
@@ -193,13 +194,13 @@ const ZRBTCHH_OVERRIDE: &str = "https://docs.example.invalid/fork/blob/elsewhere
 
 /// Build the link vocabulary once with the setting at `setting`, and read back
 /// the name the constant holds, the README's address, one linked term, and the
-/// fragment that term's constant gives it.
+/// page and the fragment that term's constants give it.
 fn zrbtchh_address(
     root: &Path,
     dir: &Path,
     label: &str,
     setting: &str,
-) -> Result<[String; 4], String> {
+) -> Result<[String; 5], String> {
     let rbk = rbtcep_native_to_posix(&root.join(RBTCHF_RBK_ROOT));
     let script = format!(
         "set -euo pipefail\n\
@@ -210,7 +211,7 @@ fn zrbtchh_address(
          buym_plain\n\
          RBRR_PUBLIC_DOCS_URL='{setting}'\n\
          zrbyc_kindle\n\
-         printf '%s\\n' \"${{RBCC_olympiad_name}}\" \"${{RBYC_README_URL}}\" \"${{RBYC_DEPOT}}\" \"${{RBCG_RBSGI_DEPOT_PROSOPON_FRAGMENT}}\"\n",
+         printf '%s\\n' \"${{RBCC_olympiad_name}}\" \"${{RBYC_README_URL}}\" \"${{RBYC_DEPOT}}\" \"${{RBCG_RBSGI_DEPOT_MASCARON_PAGE}}\" \"${{RBCG_RBSGI_DEPOT_MASCARON_FRAGMENT}}\"\n",
         buc = rbtcep_native_to_posix(&root.join(ZRBTCHH_BUC_COMMAND)),
         buym = rbtcep_native_to_posix(&root.join(ZRBTCHH_BUYM_YELP)),
         rbk = rbk,
@@ -219,14 +220,15 @@ fn zrbtchh_address(
     let (code, stdout, stderr) = rbtchf_run_bash(root, &script, dir, label)?;
     let lines: Vec<&str> = stdout.lines().collect();
     match (code, lines.as_slice()) {
-        (0, [name, readme, depot, fragment]) => Ok([
+        (0, [name, readme, depot, page, fragment]) => Ok([
             name.to_string(),
             readme.to_string(),
             depot.to_string(),
+            page.to_string(),
             fragment.to_string(),
         ]),
         _ => Err(format!(
-            "{}: the address read exited {} with {} line(s), not 0 with 4: {}",
+            "{}: the address read exited {} with {} line(s), not 0 with 5: {}",
             label,
             code,
             lines.len(),
@@ -238,7 +240,7 @@ fn zrbtchh_address(
 /// A BLANK SETTING GIVES THE KIT'S OWN ADDRESS AND A FILLED ONE OVERRIDES IT:
 /// blank, the README's address is the public repository's at the name the
 /// constant holds, whatever that name is; filled, it is the setting's own. In
-/// both arms a linked term opens that same address.
+/// both arms a linked term opens its own page beneath that README's directory.
 fn rbtchh_link_address(dir: &Path) -> rbtcee_Verdict {
     let judged = (|| {
         let root = std::env::current_dir().map_err(|e| {
@@ -248,17 +250,20 @@ fn rbtchh_link_address(dir: &Path) -> rbtcee_Verdict {
             )
         })?;
         for (label, setting) in [("blank", ""), ("filled", ZRBTCHH_OVERRIDE)] {
-            let [name, readme, depot, fragment] = zrbtchh_address(&root, dir, label, setting)?;
+            let [name, readme, depot, page, fragment] =
+                zrbtchh_address(&root, dir, label, setting)?;
             if name.is_empty() {
                 return Err(format!(
                     "{}: the constant holds no name",
                     label, //
                 ));
             }
-            if fragment.is_empty() {
+            if page.is_empty() || fragment.is_empty() {
                 return Err(format!(
-                    "{}: the linked term's constant holds no fragment",
-                    label, //
+                    "{}: the linked term's constants hold page {:?} and fragment {:?}, neither to be empty",
+                    label,
+                    page,
+                    fragment, //
                 ));
             }
             let expected = if setting.is_empty() {
@@ -279,9 +284,18 @@ fn rbtchh_link_address(dir: &Path) -> rbtcee_Verdict {
                     expected, //
                 ));
             }
+            let Some(base) = expected.strip_suffix(ZRBTCHH_README_PAGE) else {
+                return Err(format!(
+                    "{}: the address {} names no {}",
+                    label,
+                    expected,
+                    ZRBTCHH_README_PAGE, //
+                ));
+            };
             let opened = format!(
-                "{}#{}",
-                expected,
+                "{}{}#{}",
+                base,
+                page,
                 fragment, //
             );
             if !depot.contains(&opened) {
