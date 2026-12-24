@@ -723,7 +723,7 @@ pub fn rbvcex_cut(
     // adds, swept fatally below.
     rbvcel_log::rbvcel_step("Surveying the public base (inventory)");
     let base_graph = zrbvcex_graph_paths(&clone_dir, &["--all"], "base");
-    let base_inventory = rbvcem_perambulation::rbvcem_sweep(&base_graph);
+    let base_inventory = zrbvcex_base_inventory(&base_graph);
     if base_inventory.is_empty() {
         rbvcel_log::rbvcel_line("Base object graph clean: no withheld path in the public history");
     } else {
@@ -1629,6 +1629,20 @@ fn zrbvcex_graph_paths(clone_dir: &Path, range: &[&str], label: &str) -> Vec<Str
         .filter(|path| !path.is_empty())
         .map(|path| path.to_string())
         .collect()
+}
+
+/// The base inventory, pure: each withheld path of the base's object graph
+/// once, in the graph's order. The graph lists a path once for every stored
+/// version of its file, so the sweep's own list repeats one; the delta's fatal
+/// sweep reads that list whole.
+pub(crate) fn zrbvcex_base_inventory(base_graph: &[String]) -> Vec<String> {
+    let mut inventory: Vec<String> = Vec::new();
+    for path in rbvcem_perambulation::rbvcem_sweep(base_graph) {
+        if !inventory.contains(&path) {
+            inventory.push(path);
+        }
+    }
+    inventory
 }
 
 /// The staged reading: git diff --cached --quiet in the clone, whose exit

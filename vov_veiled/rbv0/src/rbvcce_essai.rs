@@ -479,8 +479,10 @@ pub(crate) fn zrbvcce_standin_verdict(
 /// The stand-in's recreate and seed steps, exactly as the procedure's "Opening
 /// a round" renders them: the console sentences, each followed by its link
 /// whole on a line of its own (the settings page that deletes, then the form
-/// that creates), the six seed lines in order, and the closing re-read, each
-/// command line split as every printed command is (rbvcel_command_block). Pure.
+/// that creates), the five seed lines in order, and the closing re-read, each
+/// command line split as every printed command is (rbvcel_command_block). No
+/// line moves the terminal: the clone is deleted at the end, and a terminal
+/// left standing in it can run no later git command. Pure.
 pub(crate) fn zrbvcce_standin_steps(standin_url: &str, seed_url: &str) -> String {
     let main = RBVCCE_MAIN_BRANCH;
     let branch = rbvcex_expede::RBVCEX_REGULUS_BRANCH;
@@ -520,10 +522,9 @@ pub(crate) fn zrbvcce_standin_steps(standin_url: &str, seed_url: &str) -> String
         ),
         block(&["export", &assign]),
         block(&["git", "clone", seed_url, &quoted]),
-        block(&["cd", &quoted]),
-        block(&["git", "remote", "remove", "origin"]),
-        block(&["git", "push", standin_url, &main_refspec]),
-        block(&["git", "push", standin_url, &branch_refspec]),
+        block(&["git", "-C", &quoted, "remote", "remove", "origin"]),
+        block(&["git", "-C", &quoted, "push", standin_url, &main_refspec]),
+        block(&["git", "-C", &quoted, "push", standin_url, &branch_refspec]),
         "Then read the stand-in again and confirm both branches stand at real public main's commit:".to_string(),
         block(&["git", "ls-remote", standin_url]),
         format!(

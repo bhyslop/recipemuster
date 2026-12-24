@@ -25,6 +25,7 @@ use crate::rbvcem_perambulation::{
 use crate::rbvcex_expede::{
     zrbvcex_Index,
     zrbvcex_Kit,
+    zrbvcex_base_inventory,
     zrbvcex_carried_kits,
     zrbvcex_engine_verdict,
     zrbvcex_index_reads,
@@ -133,6 +134,29 @@ fn rbvtex_the_engine_stands_where_its_collar_says() {
             value("BKRR_RESIDENCE"),
             value("BKRR_BYNAME"), //
         ),
+    );
+}
+
+// ── What the public history already holds ────────────────────
+
+/// A withheld path the public history stores in three versions is inventoried
+/// once, a second withheld path beside it once, and a shipped path never.
+#[test]
+fn rbvtex_the_inventory_counts_a_path_once() {
+    let graph: Vec<String> = [
+        "podman-gateway-proposal.md",
+        "README.md",
+        "podman-gateway-proposal.md",
+        "RELEASE.md",
+        "README.md",
+        "podman-gateway-proposal.md",
+    ]
+    .iter()
+    .map(|path| path.to_string())
+    .collect();
+    assert_eq!(
+        zrbvcex_base_inventory(&graph),
+        ["podman-gateway-proposal.md", "RELEASE.md"], //
     );
 }
 
