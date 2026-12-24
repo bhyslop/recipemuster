@@ -1893,7 +1893,8 @@ fn zrbtdrt_marshal_refuses(
 /// clone's, zero refuses under the marshal gate before any write.
 fn rbtdrt_marshal_zero_wrong_tree(dir: &Path) -> rbtcee_Verdict {
     zrbtdrt_verdict((|| {
-        let (clone, door) = zrbtdrt_marshal_clone(dir, RBTGEB_RBLM_ZERO_PEDIMENT, ZRBTDRT_FRONT_ZERO)?;
+        let (clone, door) =
+            zrbtdrt_marshal_clone(dir, RBTGEB_RBLM_ZERO_PEDIMENT, ZRBTDRT_FRONT_ZERO)?;
         zrbtdrt_marshal_refuses(
             dir,
             &clone,
@@ -1909,7 +1910,8 @@ fn rbtdrt_marshal_zero_wrong_tree(dir: &Path) -> rbtcee_Verdict {
 /// of the case's own naming, feign refuses under the marshal gate.
 fn rbtdrt_marshal_feign_off_probe(dir: &Path) -> rbtcee_Verdict {
     zrbtdrt_verdict((|| {
-        let (clone, door) = zrbtdrt_marshal_clone(dir, RBTGEB_RBLM_FEIGN_PEDIMENT, ZRBTDRT_FRONT_FEIGN)?;
+        let (clone, door) =
+            zrbtdrt_marshal_clone(dir, RBTGEB_RBLM_FEIGN_PEDIMENT, ZRBTDRT_FRONT_FEIGN)?;
         zrbtdrt_git(
             &clone,
             &["remote", "remove", ZRBTDRT_ORIGIN],
@@ -1935,7 +1937,8 @@ fn rbtdrt_marshal_feign_off_probe(dir: &Path) -> rbtcee_Verdict {
 /// keeps its remote, feign refuses under the marshal gate.
 fn rbtdrt_marshal_feign_remote(dir: &Path) -> rbtcee_Verdict {
     zrbtdrt_verdict((|| {
-        let (clone, door) = zrbtdrt_marshal_clone(dir, RBTGEB_RBLM_FEIGN_PEDIMENT, ZRBTDRT_FRONT_FEIGN)?;
+        let (clone, door) =
+            zrbtdrt_marshal_clone(dir, RBTGEB_RBLM_FEIGN_PEDIMENT, ZRBTDRT_FRONT_FEIGN)?;
         let probe = zrbtdrt_probe_branch(&clone)?;
         zrbtdrt_git(
             &clone,

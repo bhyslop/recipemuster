@@ -193,17 +193,18 @@ fn zrbtcgl_depot_stand_up_impl(ctx: &mut rbtcei_Context, dir: &Path) -> rbtcee_V
         ));
     }
 
-    let list_pre = match rbtcgf_invoke_logged(ctx, RBTGEB_DEPOT_LIST_PEDIMENT, &[], &[], dir, "list-pre") {
-        Ok(r) => r,
-        Err(e) => {
-            return rbtcee_Verdict::Fail(format!(
-                "{} list (pre-{}): {}",
-                crate::rbtgeb_breviary::RBTGEB_DEPOT_BASE,
-                crate::rbtgeb_breviary::RBTGEB_DEPOT_LEVY_BASE,
-                e, //
-            ));
-        }
-    };
+    let list_pre =
+        match rbtcgf_invoke_logged(ctx, RBTGEB_DEPOT_LIST_PEDIMENT, &[], &[], dir, "list-pre") {
+            Ok(r) => r,
+            Err(e) => {
+                return rbtcee_Verdict::Fail(format!(
+                    "{} list (pre-{}): {}",
+                    crate::rbtgeb_breviary::RBTGEB_DEPOT_BASE,
+                    crate::rbtgeb_breviary::RBTGEB_DEPOT_LEVY_BASE,
+                    e, //
+                ));
+            }
+        };
     if list_pre.exit_code != 0 {
         return rbtcee_Verdict::Fail(format!(
             "{} list (pre-{}) exit {}\n{}",
@@ -279,18 +280,24 @@ fn zrbtcgl_depot_stand_up_impl(ctx: &mut rbtcei_Context, dir: &Path) -> rbtcee_V
         ));
     }
 
-    let list_present =
-        match rbtcgf_invoke_logged(ctx, RBTGEB_DEPOT_LIST_PEDIMENT, &[], &[], dir, "list-present") {
-            Ok(r) => r,
-            Err(e) => {
-                return rbtcee_Verdict::Fail(format!(
-                    "{} list (after {}): {}",
-                    crate::rbtgeb_breviary::RBTGEB_DEPOT_BASE,
-                    crate::rbtgeb_breviary::RBTGEB_DEPOT_LEVY_BASE,
-                    e, //
-                ));
-            }
-        };
+    let list_present = match rbtcgf_invoke_logged(
+        ctx,
+        RBTGEB_DEPOT_LIST_PEDIMENT,
+        &[],
+        &[],
+        dir,
+        "list-present",
+    ) {
+        Ok(r) => r,
+        Err(e) => {
+            return rbtcee_Verdict::Fail(format!(
+                "{} list (after {}): {}",
+                crate::rbtgeb_breviary::RBTGEB_DEPOT_BASE,
+                crate::rbtgeb_breviary::RBTGEB_DEPOT_LEVY_BASE,
+                e, //
+            ));
+        }
+    };
     if list_present.exit_code != 0 {
         return rbtcee_Verdict::Fail(format!(
             "{} list (after {}) exit {}\n{}",
@@ -360,15 +367,16 @@ fn zrbtcgl_tripwire_recover_impl(ctx: &mut rbtcei_Context, dir: &Path) -> rbtcee
         ));
     }
 
-    let inscribe = match rbtcgf_invoke_logged(ctx, RBTGEB_RBGP_INCUSE_PEDIMENT, &[], &[], dir, "incuse") {
-        Ok(r) => r,
-        Err(e) => {
-            return rbtcee_Verdict::Fail(format!(
-                "tripwire inscribe: {}",
-                e, //
-            ));
-        }
-    };
+    let inscribe =
+        match rbtcgf_invoke_logged(ctx, RBTGEB_RBGP_INCUSE_PEDIMENT, &[], &[], dir, "incuse") {
+            Ok(r) => r,
+            Err(e) => {
+                return rbtcee_Verdict::Fail(format!(
+                    "tripwire inscribe: {}",
+                    e, //
+                ));
+            }
+        };
     if inscribe.exit_code != 0 {
         return rbtcee_Verdict::Fail(format!(
             "tripwire inscribe exit {}\n{}",
@@ -402,15 +410,16 @@ fn rbtcgl_tripwire_confirm(dir: &Path) -> rbtcee_Verdict {
 }
 
 fn zrbtcgl_tripwire_confirm_impl(ctx: &mut rbtcei_Context, dir: &Path) -> rbtcee_Verdict {
-    let check = match rbtcgf_invoke_logged(ctx, RBTGEB_RBGP_COLLATE_PEDIMENT, &[], &[], dir, "collate") {
-        Ok(r) => r,
-        Err(e) => {
-            return rbtcee_Verdict::Fail(format!(
-                "tripwire check: {}",
-                e, //
-            ));
-        }
-    };
+    let check =
+        match rbtcgf_invoke_logged(ctx, RBTGEB_RBGP_COLLATE_PEDIMENT, &[], &[], dir, "collate") {
+            Ok(r) => r,
+            Err(e) => {
+                return rbtcee_Verdict::Fail(format!(
+                    "tripwire check: {}",
+                    e, //
+                ));
+            }
+        };
     if check.exit_code != 0 {
         return rbtcee_Verdict::Fail(format!(
             "tripwire check exit {}\n{}",

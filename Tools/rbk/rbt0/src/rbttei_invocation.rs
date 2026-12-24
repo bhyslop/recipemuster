@@ -21,17 +21,17 @@ use std::path::PathBuf;
 
 use brp::brprs_scrivener::brprs_program_write;
 
-use super::rbtgeb_breviary::{
-    RBTGEB_ARK_ORDAIN_PEDIMENT,
-    RBTGEB_CHARGE_PEDIMENT,
-    RBTGEB_RBOB_BARK_PEDIMENT,
-    RBTGEB_RBOB_WRIT_PEDIMENT, //
-};
 use super::rbtcee_engine::rbtcee_Verdict;
 use super::rbtcei_invocation::*;
 use super::rbtcem_manifest::{
     RBTCEM_FIXTURE_SRJCL,
     RBTCEM_FIXTURE_TADMOR, //
+};
+use super::rbtgeb_breviary::{
+    RBTGEB_ARK_ORDAIN_PEDIMENT,
+    RBTGEB_CHARGE_PEDIMENT,
+    RBTGEB_RBOB_BARK_PEDIMENT,
+    RBTGEB_RBOB_WRIT_PEDIMENT, //
 };
 use super::rbtgec_consts::RBTGEC_TWEAK_CREDLESS_GUARD;
 use super::rbtteh_helpers::rbtteh_make_scratch;

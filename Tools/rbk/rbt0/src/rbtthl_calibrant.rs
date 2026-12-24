@@ -26,7 +26,6 @@
 
 use std::path::PathBuf;
 
-use crate::rbtgeb_breviary::RBTGEB_RBTE_NIHIL_PEDIMENT;
 use crate::rbtcea_almanac::rbtcea_lookup_fixture;
 use crate::rbtcee_engine::{
     rbtcee_Disposition,
@@ -47,6 +46,7 @@ use crate::rbtchl_calibrant::{
     RBTCHL_OUTPUT_FILE,
     RBTCHL_SENTINEL_FILE, //
 };
+use crate::rbtgeb_breviary::RBTGEB_RBTE_NIHIL_PEDIMENT;
 use crate::rbtteh_helpers::rbtteh_make_scratch;
 
 fn rbtthl_run_case(fixture: &'static str, case_name: &str) -> (rbtcee_Verdict, PathBuf) {

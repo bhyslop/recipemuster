@@ -139,17 +139,18 @@ fn rbtcgk_freehold_ensure_impl(ctx: &mut rbtcei_Context, dir: &Path) -> rbtcee_V
         ));
     }
 
-    let list_pre = match rbtcgf_invoke_logged(ctx, RBTGEB_DEPOT_LIST_PEDIMENT, &[], &[], dir, "list-pre") {
-        Ok(r) => r,
-        Err(e) => {
-            return rbtcee_Verdict::Fail(format!(
-                "{} list (pre-{}): {}",
-                crate::rbtgeb_breviary::RBTGEB_DEPOT_BASE,
-                crate::rbtgeb_breviary::RBTGEB_DEPOT_LEVY_BASE,
-                e, //
-            ));
-        }
-    };
+    let list_pre =
+        match rbtcgf_invoke_logged(ctx, RBTGEB_DEPOT_LIST_PEDIMENT, &[], &[], dir, "list-pre") {
+            Ok(r) => r,
+            Err(e) => {
+                return rbtcee_Verdict::Fail(format!(
+                    "{} list (pre-{}): {}",
+                    crate::rbtgeb_breviary::RBTGEB_DEPOT_BASE,
+                    crate::rbtgeb_breviary::RBTGEB_DEPOT_LEVY_BASE,
+                    e, //
+                ));
+            }
+        };
     if list_pre.exit_code != 0 {
         return rbtcee_Verdict::Fail(format!(
             "{} list (pre-{}) exit {}\n{}",
@@ -266,7 +267,14 @@ fn rbtcgk_freehold_ensure_impl(ctx: &mut rbtcei_Context, dir: &Path) -> rbtcee_V
     let fact_list = if reuse {
         list_pre
     } else {
-        match rbtcgf_invoke_logged(ctx, RBTGEB_DEPOT_LIST_PEDIMENT, &[], &[], dir, "list-present") {
+        match rbtcgf_invoke_logged(
+            ctx,
+            RBTGEB_DEPOT_LIST_PEDIMENT,
+            &[],
+            &[],
+            dir,
+            "list-present",
+        ) {
             Ok(r) if r.exit_code == 0 => r,
             Ok(r) => {
                 return rbtcee_Verdict::Fail(format!(

@@ -24,15 +24,6 @@
 
 use std::path::Path;
 
-use crate::rbtgeb_breviary::{
-    RBTGEB_PAYOR_ESTABLISH_PEDIMENT,
-    RBTGEB_QUOTA_BUILD_PEDIMENT,
-    RBTGEB_RBHOCC_CRASH_COURSE_PEDIMENT,
-    RBTGEB_RBHODF_DIRECTOR_FIRST_BUILD_PEDIMENT,
-    RBTGEB_RBHOFC_FIRST_CRUCIBLE_PEDIMENT,
-    RBTGEB_RBHOPW_PAYOR_HANDBOOK_PEDIMENT,
-    RBTGEB_RBHOSH_START_HERE_PEDIMENT, //
-};
 use crate::rbtcee_case;
 use crate::rbtcee_engine::{
     rbtcee_Case,
@@ -50,6 +41,15 @@ use crate::rbtcep_platform::rbtcep_native_to_posix;
 use crate::rbtchf_fast::{
     rbtchf_run_bash,
     RBTCHF_RBK_ROOT, //
+};
+use crate::rbtgeb_breviary::{
+    RBTGEB_PAYOR_ESTABLISH_PEDIMENT,
+    RBTGEB_QUOTA_BUILD_PEDIMENT,
+    RBTGEB_RBHOCC_CRASH_COURSE_PEDIMENT,
+    RBTGEB_RBHODF_DIRECTOR_FIRST_BUILD_PEDIMENT,
+    RBTGEB_RBHOFC_FIRST_CRUCIBLE_PEDIMENT,
+    RBTGEB_RBHOPW_PAYOR_HANDBOOK_PEDIMENT,
+    RBTGEB_RBHOSH_START_HERE_PEDIMENT, //
 };
 
 // ── Helper ───────────────────────────────────────────────────
@@ -123,11 +123,19 @@ fn rbtchh_hb_onboard_start_here(dir: &Path) -> rbtcee_Verdict {
 }
 
 fn rbtchh_hb_onboard_crash_course(dir: &Path) -> rbtcee_Verdict {
-    rbtchh_hb_render(dir, RBTGEB_RBHOCC_CRASH_COURSE_PEDIMENT, "onboard-crash-course")
+    rbtchh_hb_render(
+        dir,
+        RBTGEB_RBHOCC_CRASH_COURSE_PEDIMENT,
+        "onboard-crash-course",
+    )
 }
 
 fn rbtchh_hb_onboard_first_crucible(dir: &Path) -> rbtcee_Verdict {
-    rbtchh_hb_render(dir, RBTGEB_RBHOFC_FIRST_CRUCIBLE_PEDIMENT, "onboard-first-crucible")
+    rbtchh_hb_render(
+        dir,
+        RBTGEB_RBHOFC_FIRST_CRUCIBLE_PEDIMENT,
+        "onboard-first-crucible",
+    )
 }
 
 fn rbtchh_hb_onboard_dir_first_build(dir: &Path) -> rbtcee_Verdict {

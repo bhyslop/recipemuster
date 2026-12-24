@@ -42,14 +42,6 @@ use std::process::{
 };
 use std::time::Duration;
 
-use crate::rbtgeb_breviary::{
-    RBTGEB_CHARGE_PEDIMENT,
-    RBTGEB_QUENCH_PEDIMENT,
-    RBTGEB_RBOB_BARK_PEDIMENT,
-    RBTGEB_RBOB_CHARGED_PEDIMENT,
-    RBTGEB_RBOB_FIAT_PEDIMENT,
-    RBTGEB_RBOB_WRIT_PEDIMENT, //
-};
 use crate::rbtcea_almanac::rbtcea_lookup_fixture;
 use crate::rbtcee_case;
 use crate::rbtcee_engine::{
@@ -67,6 +59,14 @@ use crate::rbtcei_invocation::{
     rbtcei_parse_ifrit_verdict,
     RBTCEI_BURE_TWEAK_NAME_KEY,
     RBTCEI_BURE_TWEAK_VALUE_KEY, //
+};
+use crate::rbtgeb_breviary::{
+    RBTGEB_CHARGE_PEDIMENT,
+    RBTGEB_QUENCH_PEDIMENT,
+    RBTGEB_RBOB_BARK_PEDIMENT,
+    RBTGEB_RBOB_CHARGED_PEDIMENT,
+    RBTGEB_RBOB_FIAT_PEDIMENT,
+    RBTGEB_RBOB_WRIT_PEDIMENT, //
 };
 use crate::rbtgec_consts::RBTGEC_TWEAK_REGIME_POISON;
 
@@ -256,7 +256,11 @@ fn zrbtccc_quench_impl(ctx: &mut rbtcei_Context) {
 
 /// Invoke ifrit inside the bottle via bark, saving stdout/stderr to case dir.
 fn rbtccc_invoke_ifrit(ctx: &mut rbtcei_Context, attack: &str, dir: &Path) -> rbtcee_Verdict {
-    let result = match rbtcei_invoke(ctx, RBTGEB_RBOB_BARK_PEDIMENT, &[RBTCCC_IFRIT_BINARY, attack]) {
+    let result = match rbtcei_invoke(
+        ctx,
+        RBTGEB_RBOB_BARK_PEDIMENT,
+        &[RBTCCC_IFRIT_BINARY, attack],
+    ) {
         Ok(r) => r,
         Err(e) => {
             return rbtcee_Verdict::Fail(format!(
@@ -1803,7 +1807,11 @@ fn rbtccc_coordinated_sentry_integrity(dir: &Path) -> rbtcee_Verdict {
             "proto-smuggle-rawsock",
         ];
         for (i, attack) in attacks.iter().enumerate() {
-            let result = rbtcei_invoke(ctx, RBTGEB_RBOB_BARK_PEDIMENT, &[RBTCCC_IFRIT_BINARY, attack]);
+            let result = rbtcei_invoke(
+                ctx,
+                RBTGEB_RBOB_BARK_PEDIMENT,
+                &[RBTCCC_IFRIT_BINARY, attack],
+            );
             if let Ok(r) = &result {
                 let _ = std::fs::write(
                     dir.join(format!(

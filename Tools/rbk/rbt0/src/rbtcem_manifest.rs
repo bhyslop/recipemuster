@@ -426,9 +426,10 @@ pub fn rbtcem_required_colophons(fixture: &str) -> Option<&'static [&'static str
         crate::rbtdrt_publish::RBTDRT_NAME_PUBLISH_PATH => {
             Some(&[RBTGEB_RBLM_ZERO_PEDIMENT, RBTGEB_RBLM_FEIGN_PEDIMENT])
         }
-        RBTCEM_FIXTURE_DOCKERFILE_HYGIENE => {
-            Some(&[RBTGEB_RBFH_CHECK_PEDIMENT, RBTGEB_RBFH_CHECK_VESSEL_PEDIMENT])
-        }
+        RBTCEM_FIXTURE_DOCKERFILE_HYGIENE => Some(&[
+            RBTGEB_RBFH_CHECK_PEDIMENT,
+            RBTGEB_RBFH_CHECK_VESSEL_PEDIMENT,
+        ]),
         RBTCEM_FIXTURE_DEPOT_LIFECYCLE => Some(&[
             RBTGEB_DEPOT_LEVY_PEDIMENT,
             RBTGEB_DEPOT_LIST_PEDIMENT,
@@ -444,12 +445,15 @@ pub fn rbtcem_required_colophons(fixture: &str) -> Option<&'static [&'static str
             RBTGEB_CITIZEN_BREVET_PEDIMENT,
             RBTGEB_ACCESS_MANTLE_PROBE_PEDIMENT,
         ]),
-        RBTCEM_FIXTURE_FREEHOLD_CHURN => Some(&[RBTGEB_DEPOT_UNMAKE_PEDIMENT, RBTGEB_DEPOT_LIST_PEDIMENT]),
+        RBTCEM_FIXTURE_FREEHOLD_CHURN => {
+            Some(&[RBTGEB_DEPOT_UNMAKE_PEDIMENT, RBTGEB_DEPOT_LIST_PEDIMENT])
+        }
         // kludge-tadmor builds both vessels locally; only the two kludge
         // colophons are exercised (no charge/credential colophons here).
-        RBTCEM_FIXTURE_KLUDGE_TADMOR => {
-            Some(&[RBTGEB_RBOB_KLUDGE_SENTRY_PEDIMENT, RBTGEB_RBOB_KLUDGE_BOTTLE_PEDIMENT])
-        }
+        RBTCEM_FIXTURE_KLUDGE_TADMOR => Some(&[
+            RBTGEB_RBOB_KLUDGE_SENTRY_PEDIMENT,
+            RBTGEB_RBOB_KLUDGE_BOTTLE_PEDIMENT,
+        ]),
         // kludge-origin drives the local build door alone, once per case.
         RBTCEM_FIXTURE_KLUDGE_ORIGIN => Some(&[RBTGEB_ARK_KLUDGE_PEDIMENT]),
         // dogfight captures and elects busybox's base, then ordains/summons/
@@ -506,9 +510,11 @@ pub fn rbtcem_required_colophons(fixture: &str) -> Option<&'static [&'static str
         // Chaining-fact-livery's producer->consumer arc (ensconce -> feoff)
         // and the reset's divine both fire every run; banish is the
         // banish-if-present cleanup, declared permitted below.
-        RBTCEM_FIXTURE_CHAINING_LIVERY => {
-            Some(&[RBTGEB_LODE_DIVINE_PEDIMENT, RBTGEB_LODE_ENSCONCE_PEDIMENT, RBTGEB_DIRECTOR_FEOFF_PEDIMENT])
-        }
+        RBTCEM_FIXTURE_CHAINING_LIVERY => Some(&[
+            RBTGEB_LODE_DIVINE_PEDIMENT,
+            RBTGEB_LODE_ENSCONCE_PEDIMENT,
+            RBTGEB_DIRECTOR_FEOFF_PEDIMENT,
+        ]),
         // Every regime-poison case launches its validate colophon, so all eight
         // are required — the operator-local pair (oauth, station tincture)
         // included. Their self-skip elides only the POISONED invocation: the

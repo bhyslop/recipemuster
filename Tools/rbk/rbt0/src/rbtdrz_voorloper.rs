@@ -811,7 +811,13 @@ fn rbtdrz_prepare_field_filled(dir: &Path) -> rbtcee_Verdict {
         )?;
         zrbtdrz_commit(&clone, "one site value planted")?;
         let station = zrbtdrz_station(&clone)?;
-        let (code, said) = zrbtdrz_drive(dir, &clone, RBTGEB_RBLM_VOORLOPER_PREPARE_PEDIMENT, label, &[])?;
+        let (code, said) = zrbtdrz_drive(
+            dir,
+            &clone,
+            RBTGEB_RBLM_VOORLOPER_PREPARE_PEDIMENT,
+            label,
+            &[],
+        )?;
         zrbtdrz_expect_shape_refusal(
             label,
             code,
@@ -836,7 +842,13 @@ fn rbtdrz_prepare_blanked_state(dir: &Path) -> rbtcee_Verdict {
         zrbtdrz_zero_clone(&clone)?;
         zrbtdrz_zero_clone(&clone)?;
         let station = zrbtdrz_station(&clone)?;
-        let (code, said) = zrbtdrz_drive(dir, &clone, RBTGEB_RBLM_VOORLOPER_PREPARE_PEDIMENT, label, &[])?;
+        let (code, said) = zrbtdrz_drive(
+            dir,
+            &clone,
+            RBTGEB_RBLM_VOORLOPER_PREPARE_PEDIMENT,
+            label,
+            &[],
+        )?;
         zrbtdrz_expect_shape_refusal(
             label,
             code,
@@ -1217,7 +1229,13 @@ fn rbtdrz_vessel_doors_fresh_clone(dir: &Path) -> rbtcee_Verdict {
             label,
             crate::rbtgeb_breviary::RBTGEB_DEPOT_BASE, //
         );
-        let (code, said) = zrbtdrz_drive(dir, &clone, RBTGEB_RBRD_VALIDATE_PEDIMENT, &depot_label, &[])?;
+        let (code, said) = zrbtdrz_drive(
+            dir,
+            &clone,
+            RBTGEB_RBRD_VALIDATE_PEDIMENT,
+            &depot_label,
+            &[],
+        )?;
         if code == 0 {
             return Err(format!(
                 "{}: exited 0 over a blank {}\n{}",

@@ -45,10 +45,6 @@
 use std::path::Path;
 use std::process::Command;
 
-use crate::rbtgeb_breviary::{
-    RBTGEB_ARK_ABJURE_PEDIMENT,
-    RBTGEB_ARK_SUMMON_PEDIMENT, //
-};
 use crate::rbtccc_crucible::rbtccc_with_ctx;
 use crate::rbtcee_case;
 use crate::rbtcee_engine::{
@@ -72,6 +68,10 @@ use crate::rbtcgp_patrol::{
     rbtcgp_docker_inspect,
     RBTCGP_ARK_BASENAME_IMAGE,
     RBTCGP_BUSYBOX_VESSEL_DIR, //
+};
+use crate::rbtgeb_breviary::{
+    RBTGEB_ARK_ABJURE_PEDIMENT,
+    RBTGEB_ARK_SUMMON_PEDIMENT, //
 };
 use crate::rbtgec_consts::RBTGEC_RBRV_FILE;
 

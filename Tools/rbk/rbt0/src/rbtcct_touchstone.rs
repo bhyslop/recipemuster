@@ -54,12 +54,6 @@ use std::path::{
     PathBuf, //
 };
 
-use crate::rbtgeb_breviary::{
-    RBTGEB_RBTE_NIHIL_PEDIMENT,
-    RBTGEB_RBTE_RUN_PEDIMENT,
-    RBTGEB_RBTE_SINGLE_PEDIMENT,
-    RBTGEB_RBTE_SUITE_PEDIMENT, //
-};
 use crate::rbtccc_crucible::{
     rbtccc_with_ctx,
     RBTCCC_FIXTURE_TADMOR, //
@@ -107,6 +101,12 @@ use crate::rbtchl_calibrant::{
     RBTCHL_CASES_VERDICTS,
     RBTCHL_OUTPUT_FILE,
     RBTCHL_SENTINEL_FILE, //
+};
+use crate::rbtgeb_breviary::{
+    RBTGEB_RBTE_NIHIL_PEDIMENT,
+    RBTGEB_RBTE_RUN_PEDIMENT,
+    RBTGEB_RBTE_SINGLE_PEDIMENT,
+    RBTGEB_RBTE_SUITE_PEDIMENT, //
 };
 
 /// Child dispatch's trace-tree subdir under its BURD_TEMP_DIR — pinned to the

@@ -49,7 +49,6 @@
 
 use std::path::Path;
 
-use crate::rbtgeb_breviary::RBTGEB_RBTE_NIHIL_PEDIMENT;
 use crate::rbtccc_crucible::rbtccc_with_ctx;
 use crate::rbtccp_probe::{
     rbtccp_Probe,
@@ -74,6 +73,7 @@ use crate::rbtcem_manifest::{
     RBTCEM_FIXTURE_CALIBRANT_TARIFF_DRIFT,
     RBTCEM_FIXTURE_CALIBRANT_VERDICTS, //
 };
+use crate::rbtgeb_breviary::RBTGEB_RBTE_NIHIL_PEDIMENT;
 
 /// Sentinel filename written into a case's temp dir to mark execution. The
 /// touchstone fixture asserts presence/absence under the BURV_TEMP_ROOT_DIR

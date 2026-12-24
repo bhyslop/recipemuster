@@ -560,7 +560,8 @@ fn rbtcgp_hallmark_lifecycle(dir: &Path) -> rbtcee_Verdict {
 
         // Step 1: baseline audit.
         let _ = std::fs::write(dir.join("01-audit-baseline.txt"), "auditing baseline");
-        let baseline_audit = match rbtcei_invoke_global(ctx, RBTGEB_IMAGE_AUDIT_PEDIMENT, &[], &[]) {
+        let baseline_audit = match rbtcei_invoke_global(ctx, RBTGEB_IMAGE_AUDIT_PEDIMENT, &[], &[])
+        {
             Ok(r) if r.exit_code == 0 => r,
             Ok(r) => {
                 return rbtcee_Verdict::Fail(format!(
@@ -646,24 +647,25 @@ fn rbtcgp_hallmark_lifecycle(dir: &Path) -> rbtcee_Verdict {
                 crate::rbtgeb_breviary::rbtgeb_ark_ordain_base!(), //
             ),
         );
-        let after_ordain_audit = match rbtcei_invoke_global(ctx, RBTGEB_IMAGE_AUDIT_PEDIMENT, &[], &[]) {
-            Ok(r) if r.exit_code == 0 => r,
-            Ok(r) => {
-                return rbtcee_Verdict::Fail(format!(
-                    "post-{} audit failed (exit {})\n{}",
-                    crate::rbtgeb_breviary::RBTGEB_ARK_ORDAIN_BASE,
-                    r.exit_code,
-                    r.stderr, //
-                ));
-            }
-            Err(e) => {
-                return rbtcee_Verdict::Fail(format!(
-                    "post-{} audit invocation: {}",
-                    crate::rbtgeb_breviary::RBTGEB_ARK_ORDAIN_BASE,
-                    e, //
-                ));
-            }
-        };
+        let after_ordain_audit =
+            match rbtcei_invoke_global(ctx, RBTGEB_IMAGE_AUDIT_PEDIMENT, &[], &[]) {
+                Ok(r) if r.exit_code == 0 => r,
+                Ok(r) => {
+                    return rbtcee_Verdict::Fail(format!(
+                        "post-{} audit failed (exit {})\n{}",
+                        crate::rbtgeb_breviary::RBTGEB_ARK_ORDAIN_BASE,
+                        r.exit_code,
+                        r.stderr, //
+                    ));
+                }
+                Err(e) => {
+                    return rbtcee_Verdict::Fail(format!(
+                        "post-{} audit invocation: {}",
+                        crate::rbtgeb_breviary::RBTGEB_ARK_ORDAIN_BASE,
+                        e, //
+                    ));
+                }
+            };
         let _ = std::fs::write(
             dir.join("03-audit-after-ordain-stdout.txt"),
             &after_ordain_audit.stdout,
@@ -794,7 +796,8 @@ fn rbtcgp_hallmark_lifecycle(dir: &Path) -> rbtcee_Verdict {
         // sole-caller vessel-resolve (no vouch ark), whose band the outer
         // buc_die_now propagates unchanged through the band membrane. Both are
         // read-only, so they leave the restored-baseline invariant untouched.
-        let summon = match rbtcei_invoke_global(ctx, RBTGEB_ARK_SUMMON_PEDIMENT, &[&hallmark], &[]) {
+        let summon = match rbtcei_invoke_global(ctx, RBTGEB_ARK_SUMMON_PEDIMENT, &[&hallmark], &[])
+        {
             Ok(r) => r,
             Err(e) => {
                 return rbtcee_Verdict::Fail(format!(
@@ -818,17 +821,18 @@ fn rbtcgp_hallmark_lifecycle(dir: &Path) -> rbtcee_Verdict {
         ) {
             return v;
         }
-        let plumb = match rbtcei_invoke_global(ctx, RBTGEB_ARK_PLUMB_FULL_PEDIMENT, &[&hallmark], &[]) {
-            Ok(r) => r,
-            Err(e) => {
-                return rbtcee_Verdict::Fail(format!(
-                    "post-{} {} invocation: {}",
-                    crate::rbtgeb_breviary::RBTGEB_ARK_ABJURE_BASE,
-                    crate::rbtgeb_breviary::RBTGEB_ARK_PLUMB_BASE,
-                    e, //
-                ));
-            }
-        };
+        let plumb =
+            match rbtcei_invoke_global(ctx, RBTGEB_ARK_PLUMB_FULL_PEDIMENT, &[&hallmark], &[]) {
+                Ok(r) => r,
+                Err(e) => {
+                    return rbtcee_Verdict::Fail(format!(
+                        "post-{} {} invocation: {}",
+                        crate::rbtgeb_breviary::RBTGEB_ARK_ABJURE_BASE,
+                        crate::rbtgeb_breviary::RBTGEB_ARK_PLUMB_BASE,
+                        e, //
+                    ));
+                }
+            };
         if let Some(v) = zrbtcgp_expect_vacant(
             &plumb,
             concat!(
@@ -1159,7 +1163,8 @@ fn zrbtcgp_member_jettison_proof(
         }
     }
 
-    let post_list = match rbtcei_invoke_global(ctx, RBTGEB_RBFLN_LIST_PEDIMENT, &[&lode_path], &[]) {
+    let post_list = match rbtcei_invoke_global(ctx, RBTGEB_RBFLN_LIST_PEDIMENT, &[&lode_path], &[])
+    {
         Ok(r) if r.exit_code == 0 => r,
         Ok(r) => {
             return Some(rbtcee_Verdict::Fail(format!(
@@ -1219,24 +1224,25 @@ fn rbtcgp_lode_lifecycle(dir: &Path) -> rbtcee_Verdict {
                 " busybox base", //
             ),
         );
-        let ensconce = match rbtcei_invoke_global(ctx, RBTGEB_LODE_ENSCONCE_PEDIMENT, &[vessel_dir], &[]) {
-            Ok(r) if r.exit_code == 0 => r,
-            Ok(r) => {
-                return rbtcee_Verdict::Fail(format!(
-                    "{} failed (exit {})\n{}",
-                    crate::rbtgeb_breviary::RBTGEB_LODE_ENSCONCE_BASE,
-                    r.exit_code,
-                    r.stderr, //
-                ));
-            }
-            Err(e) => {
-                return rbtcee_Verdict::Fail(format!(
-                    "{} invocation: {}",
-                    crate::rbtgeb_breviary::RBTGEB_LODE_ENSCONCE_BASE,
-                    e, //
-                ));
-            }
-        };
+        let ensconce =
+            match rbtcei_invoke_global(ctx, RBTGEB_LODE_ENSCONCE_PEDIMENT, &[vessel_dir], &[]) {
+                Ok(r) if r.exit_code == 0 => r,
+                Ok(r) => {
+                    return rbtcee_Verdict::Fail(format!(
+                        "{} failed (exit {})\n{}",
+                        crate::rbtgeb_breviary::RBTGEB_LODE_ENSCONCE_BASE,
+                        r.exit_code,
+                        r.stderr, //
+                    ));
+                }
+                Err(e) => {
+                    return rbtcee_Verdict::Fail(format!(
+                        "{} invocation: {}",
+                        crate::rbtgeb_breviary::RBTGEB_LODE_ENSCONCE_BASE,
+                        e, //
+                    ));
+                }
+            };
         let _ = std::fs::write(dir.join("01-ensconce-stdout.txt"), &ensconce.stdout);
 
         // The host-side capture handoff is the bare touchmark fact.
@@ -1261,7 +1267,8 @@ fn rbtcgp_lode_lifecycle(dir: &Path) -> rbtcee_Verdict {
         // asserts the envelope's own fields surfaced — the trust grade and a
         // member's verification — proving augur read vouch.json, not merely
         // enumerated tags.
-        let augur = match rbtcei_invoke_global(ctx, RBTGEB_LODE_AUGUR_PEDIMENT, &[&touchmark], &[]) {
+        let augur = match rbtcei_invoke_global(ctx, RBTGEB_LODE_AUGUR_PEDIMENT, &[&touchmark], &[])
+        {
             Ok(r) if r.exit_code == 0 => r,
             Ok(r) => {
                 return rbtcee_Verdict::Fail(format!(
@@ -1351,17 +1358,18 @@ fn rbtcgp_lode_lifecycle(dir: &Path) -> rbtcee_Verdict {
         // Step 5: the banished Lode is now vacant — augur must reject with the
         // vacant band (its empty-tags "Lode not present" signal), never a bare
         // death.
-        let augur_gone = match rbtcei_invoke_global(ctx, RBTGEB_LODE_AUGUR_PEDIMENT, &[&touchmark], &[]) {
-            Ok(r) => r,
-            Err(e) => {
-                return rbtcee_Verdict::Fail(format!(
-                    "post-{} {} invocation: {}",
-                    crate::rbtgeb_breviary::RBTGEB_LODE_BANISH_BASE,
-                    crate::rbtgeb_breviary::RBTGEB_LODE_AUGUR_BASE,
-                    e, //
-                ));
-            }
-        };
+        let augur_gone =
+            match rbtcei_invoke_global(ctx, RBTGEB_LODE_AUGUR_PEDIMENT, &[&touchmark], &[]) {
+                Ok(r) => r,
+                Err(e) => {
+                    return rbtcee_Verdict::Fail(format!(
+                        "post-{} {} invocation: {}",
+                        crate::rbtgeb_breviary::RBTGEB_LODE_BANISH_BASE,
+                        crate::rbtgeb_breviary::RBTGEB_LODE_AUGUR_BASE,
+                        e, //
+                    ));
+                }
+            };
         if let Some(v) = zrbtcgp_expect_vacant(
             &augur_gone,
             concat!(
@@ -1422,24 +1430,25 @@ fn rbtcgp_lode_collision(dir: &Path) -> rbtcee_Verdict {
                 " busybox (fresh, natural mint)", //
             ),
         );
-        let fresh = match rbtcei_invoke_global(ctx, RBTGEB_LODE_ENSCONCE_PEDIMENT, &[busybox_dir], &[]) {
-            Ok(r) if r.exit_code == 0 => r,
-            Ok(r) => {
-                return rbtcee_Verdict::Fail(format!(
-                    "fresh {} failed (exit {})\n{}",
-                    crate::rbtgeb_breviary::RBTGEB_LODE_ENSCONCE_BASE,
-                    r.exit_code,
-                    r.stderr, //
-                ));
-            }
-            Err(e) => {
-                return rbtcee_Verdict::Fail(format!(
-                    "fresh {} invocation: {}",
-                    crate::rbtgeb_breviary::RBTGEB_LODE_ENSCONCE_BASE,
-                    e, //
-                ));
-            }
-        };
+        let fresh =
+            match rbtcei_invoke_global(ctx, RBTGEB_LODE_ENSCONCE_PEDIMENT, &[busybox_dir], &[]) {
+                Ok(r) if r.exit_code == 0 => r,
+                Ok(r) => {
+                    return rbtcee_Verdict::Fail(format!(
+                        "fresh {} failed (exit {})\n{}",
+                        crate::rbtgeb_breviary::RBTGEB_LODE_ENSCONCE_BASE,
+                        r.exit_code,
+                        r.stderr, //
+                    ));
+                }
+                Err(e) => {
+                    return rbtcee_Verdict::Fail(format!(
+                        "fresh {} invocation: {}",
+                        crate::rbtgeb_breviary::RBTGEB_LODE_ENSCONCE_BASE,
+                        e, //
+                    ));
+                }
+            };
         let _ = std::fs::write(dir.join("01-ensconce-fresh-stdout.txt"), &fresh.stdout);
         let touchmark = match rbtcei_read_burv_fact(&fresh, RBTCGP_FACT_LODE_TOUCHMARK) {
             Ok(v) => v,
@@ -1466,24 +1475,25 @@ fn rbtcgp_lode_collision(dir: &Path) -> rbtcee_Verdict {
                 " busybox pinned to S (identical digest)", //
             ),
         );
-        let idem = match rbtcei_invoke_global(ctx, RBTGEB_LODE_ENSCONCE_PEDIMENT, &[busybox_dir], pin) {
-            Ok(r) if r.exit_code == 0 => r,
-            Ok(r) => {
-                return rbtcee_Verdict::Fail(format!(
+        let idem =
+            match rbtcei_invoke_global(ctx, RBTGEB_LODE_ENSCONCE_PEDIMENT, &[busybox_dir], pin) {
+                Ok(r) if r.exit_code == 0 => r,
+                Ok(r) => {
+                    return rbtcee_Verdict::Fail(format!(
                 "idempotent {} (same base, same touchmark) should pass but failed (exit {})\n{}",
                 crate::rbtgeb_breviary::RBTGEB_LODE_ENSCONCE_BASE,
                 r.exit_code,
                 r.stderr, //
             ));
-            }
-            Err(e) => {
-                return rbtcee_Verdict::Fail(format!(
-                    "idempotent {} invocation: {}",
-                    crate::rbtgeb_breviary::RBTGEB_LODE_ENSCONCE_BASE,
-                    e, //
-                ));
-            }
-        };
+                }
+                Err(e) => {
+                    return rbtcee_Verdict::Fail(format!(
+                        "idempotent {} invocation: {}",
+                        crate::rbtgeb_breviary::RBTGEB_LODE_ENSCONCE_BASE,
+                        e, //
+                    ));
+                }
+            };
         let _ = std::fs::write(dir.join("03-ensconce-idempotent-stdout.txt"), &idem.stdout);
 
         // Step 3: ensconce debian pinned to S — different digest under the same
@@ -1495,16 +1505,17 @@ fn rbtcgp_lode_collision(dir: &Path) -> rbtcee_Verdict {
                 " debian pinned to S (different digest -> collision)", //
             ),
         );
-        let collision = match rbtcei_invoke_global(ctx, RBTGEB_LODE_ENSCONCE_PEDIMENT, &[deb_dir], pin) {
-            Ok(r) => r,
-            Err(e) => {
-                return rbtcee_Verdict::Fail(format!(
-                    "collision {} invocation: {}",
-                    crate::rbtgeb_breviary::RBTGEB_LODE_ENSCONCE_BASE,
-                    e, //
-                ));
-            }
-        };
+        let collision =
+            match rbtcei_invoke_global(ctx, RBTGEB_LODE_ENSCONCE_PEDIMENT, &[deb_dir], pin) {
+                Ok(r) => r,
+                Err(e) => {
+                    return rbtcee_Verdict::Fail(format!(
+                        "collision {} invocation: {}",
+                        crate::rbtgeb_breviary::RBTGEB_LODE_ENSCONCE_BASE,
+                        e, //
+                    ));
+                }
+            };
         let _ = std::fs::write(
             dir.join("04-ensconce-collision-stdout.txt"),
             &collision.stdout,
@@ -1740,24 +1751,25 @@ fn zrbtcgp_chaining_livery_body(ctx: &mut rbtcei_Context, dir: &Path) -> rbtcee_
         (RBTCEI_BURE_TWEAK_NAME_KEY, RBTCGP_ENSCONCE_STAMP_TWEAK_NAME),
         (RBTCEI_BURE_TWEAK_VALUE_KEY, RBTCGP_LIVERY_TOUCHMARK),
     ];
-    let ensconce = match rbtcei_invoke_global(ctx, RBTGEB_LODE_ENSCONCE_PEDIMENT, &[busybox_dir], pin) {
-        Ok(r) if r.exit_code == 0 => r,
-        Ok(r) => {
-            return rbtcee_Verdict::Fail(format!(
-                "{} failed (exit {})\n{}",
-                crate::rbtgeb_breviary::RBTGEB_LODE_ENSCONCE_BASE,
-                r.exit_code,
-                r.stderr, //
-            ));
-        }
-        Err(e) => {
-            return rbtcee_Verdict::Fail(format!(
-                "{} invocation: {}",
-                crate::rbtgeb_breviary::RBTGEB_LODE_ENSCONCE_BASE,
-                e, //
-            ));
-        }
-    };
+    let ensconce =
+        match rbtcei_invoke_global(ctx, RBTGEB_LODE_ENSCONCE_PEDIMENT, &[busybox_dir], pin) {
+            Ok(r) if r.exit_code == 0 => r,
+            Ok(r) => {
+                return rbtcee_Verdict::Fail(format!(
+                    "{} failed (exit {})\n{}",
+                    crate::rbtgeb_breviary::RBTGEB_LODE_ENSCONCE_BASE,
+                    r.exit_code,
+                    r.stderr, //
+                ));
+            }
+            Err(e) => {
+                return rbtcee_Verdict::Fail(format!(
+                    "{} invocation: {}",
+                    crate::rbtgeb_breviary::RBTGEB_LODE_ENSCONCE_BASE,
+                    e, //
+                ));
+            }
+        };
     let _ = std::fs::write(dir.join("01-ensconce-stdout.txt"), &ensconce.stdout);
 
     // The producer's handoff is the bare touchmark fact in current/. Read it
@@ -1948,7 +1960,8 @@ fn rbtcgp_reliquary_lifecycle(dir: &Path) -> rbtcee_Verdict {
         // Step 3: augur inspects the cohort Lode — member tags AND the decoded
         // :rbi_vouch envelope. The trust-grade assertion proves augur decodes the
         // N-member (cardinality-N) envelope, not just the bole singleton's.
-        let augur = match rbtcei_invoke_global(ctx, RBTGEB_LODE_AUGUR_PEDIMENT, &[&touchmark], &[]) {
+        let augur = match rbtcei_invoke_global(ctx, RBTGEB_LODE_AUGUR_PEDIMENT, &[&touchmark], &[])
+        {
             Ok(r) if r.exit_code == 0 => r,
             Ok(r) => {
                 return rbtcee_Verdict::Fail(format!(
@@ -2499,27 +2512,28 @@ fn rbtcgp_foedus_reuse(dir: &Path) -> rbtcee_Verdict {
         // (provider presence under the one manor pool). A clean probe exits 0 and
         // reports its verdict via the foedus-health fact; only an unresolvable
         // name or broken read rejects (descry's own band).
-        let descry = match rbtcei_invoke_global(ctx, RBTGEB_FOEDUS_DESCRY_PEDIMENT, &[foedus.as_str()], &[])
-        {
-            Ok(r) if r.exit_code == 0 => r,
-            Ok(r) => {
-                return rbtcee_Verdict::Fail(format!(
-                    "{} {} errored (exit {}) — could not determine {} health\n{}",
-                    crate::rbtgeb_breviary::RBTGEB_FOEDUS_DESCRY_BASE,
-                    foedus,
-                    r.exit_code,
-                    crate::rbtgeb_breviary::RBTGEB_FOEDUS_BASE,
-                    r.stderr, //
-                ));
-            }
-            Err(e) => {
-                return rbtcee_Verdict::Fail(format!(
-                    "{} invocation: {}",
-                    crate::rbtgeb_breviary::RBTGEB_FOEDUS_DESCRY_BASE,
-                    e, //
-                ));
-            }
-        };
+        let descry =
+            match rbtcei_invoke_global(ctx, RBTGEB_FOEDUS_DESCRY_PEDIMENT, &[foedus.as_str()], &[])
+            {
+                Ok(r) if r.exit_code == 0 => r,
+                Ok(r) => {
+                    return rbtcee_Verdict::Fail(format!(
+                        "{} {} errored (exit {}) — could not determine {} health\n{}",
+                        crate::rbtgeb_breviary::RBTGEB_FOEDUS_DESCRY_BASE,
+                        foedus,
+                        r.exit_code,
+                        crate::rbtgeb_breviary::RBTGEB_FOEDUS_BASE,
+                        r.stderr, //
+                    ));
+                }
+                Err(e) => {
+                    return rbtcee_Verdict::Fail(format!(
+                        "{} invocation: {}",
+                        crate::rbtgeb_breviary::RBTGEB_FOEDUS_DESCRY_BASE,
+                        e, //
+                    ));
+                }
+            };
         let _ = std::fs::write(
             dir.join("02-descry.txt"),
             format!(
@@ -2568,7 +2582,8 @@ fn rbtcgp_foedus_reuse(dir: &Path) -> rbtcee_Verdict {
                     health, //
                 ),
             );
-            match rbtcei_invoke_global(ctx, RBTGEB_MANOR_AFFIANCE_PEDIMENT, &[foedus.as_str()], &[]) {
+            match rbtcei_invoke_global(ctx, RBTGEB_MANOR_AFFIANCE_PEDIMENT, &[foedus.as_str()], &[])
+            {
                 Ok(r) if r.exit_code == 0 => {}
                 Ok(r) => {
                     return rbtcee_Verdict::Fail(format!(
@@ -3753,7 +3768,8 @@ fn rbtcgp_wsl_lifecycle(dir: &Path) -> rbtcee_Verdict {
 
         // Step 3: augur inspects the rootfs Lode — member tags AND the decoded
         // :rbi_vouch envelope (the rootfs singleton).
-        let augur = match rbtcei_invoke_global(ctx, RBTGEB_LODE_AUGUR_PEDIMENT, &[&touchmark], &[]) {
+        let augur = match rbtcei_invoke_global(ctx, RBTGEB_LODE_AUGUR_PEDIMENT, &[&touchmark], &[])
+        {
             Ok(r) if r.exit_code == 0 => r,
             Ok(r) => {
                 return rbtcee_Verdict::Fail(format!(
@@ -3995,7 +4011,8 @@ fn rbtcgp_podvm_lifecycle(dir: &Path) -> rbtcee_Verdict {
         // recorded-at-acquisition envelope (distinct from the verified grade the bole
         // and reliquary kinds carry); the posture-fragment assertion proves the honest-
         // posture prose block was rendered (struct proof, not digest assertion).
-        let augur = match rbtcei_invoke_global(ctx, RBTGEB_LODE_AUGUR_PEDIMENT, &[&touchmark], &[]) {
+        let augur = match rbtcei_invoke_global(ctx, RBTGEB_LODE_AUGUR_PEDIMENT, &[&touchmark], &[])
+        {
             Ok(r) if r.exit_code == 0 => r,
             Ok(r) => {
                 return rbtcee_Verdict::Fail(format!(
@@ -4189,24 +4206,25 @@ fn rbtcgp_batch_vouch_lifecycle(dir: &Path) -> rbtcee_Verdict {
                 " for pending", //
             ),
         );
-        let tally_pending = match rbtcei_invoke_global(ctx, RBTGEB_HALLMARK_TALLY_PEDIMENT, &[], &[]) {
-            Ok(r) if r.exit_code == 0 => r,
-            Ok(r) => {
-                return rbtcee_Verdict::Fail(format!(
-                    "{} (pending) failed (exit {})\n{}",
-                    crate::rbtgeb_breviary::RBTGEB_HALLMARK_TALLY_BASE,
-                    r.exit_code,
-                    r.stderr, //
-                ));
-            }
-            Err(e) => {
-                return rbtcee_Verdict::Fail(format!(
-                    "{} (pending) invocation: {}",
-                    crate::rbtgeb_breviary::RBTGEB_HALLMARK_TALLY_BASE,
-                    e, //
-                ));
-            }
-        };
+        let tally_pending =
+            match rbtcei_invoke_global(ctx, RBTGEB_HALLMARK_TALLY_PEDIMENT, &[], &[]) {
+                Ok(r) if r.exit_code == 0 => r,
+                Ok(r) => {
+                    return rbtcee_Verdict::Fail(format!(
+                        "{} (pending) failed (exit {})\n{}",
+                        crate::rbtgeb_breviary::RBTGEB_HALLMARK_TALLY_BASE,
+                        r.exit_code,
+                        r.stderr, //
+                    ));
+                }
+                Err(e) => {
+                    return rbtcee_Verdict::Fail(format!(
+                        "{} (pending) invocation: {}",
+                        crate::rbtgeb_breviary::RBTGEB_HALLMARK_TALLY_BASE,
+                        e, //
+                    ));
+                }
+            };
         let _ = std::fs::write(
             dir.join("03-tally-pending-stdout.txt"),
             &tally_pending.stdout,
@@ -4268,26 +4286,27 @@ fn rbtcgp_batch_vouch_lifecycle(dir: &Path) -> rbtcee_Verdict {
                 crate::rbtgeb_breviary::rbtgeb_ark_vouch_past!(), //
             ),
         );
-        let tally_vouched = match rbtcei_invoke_global(ctx, RBTGEB_HALLMARK_TALLY_PEDIMENT, &[], &[]) {
-            Ok(r) if r.exit_code == 0 => r,
-            Ok(r) => {
-                return rbtcee_Verdict::Fail(format!(
-                    "{} ({}) failed (exit {})\n{}",
-                    crate::rbtgeb_breviary::RBTGEB_HALLMARK_TALLY_BASE,
-                    crate::rbtgeb_breviary::RBTGEB_ARK_VOUCH_PAST,
-                    r.exit_code,
-                    r.stderr, //
-                ));
-            }
-            Err(e) => {
-                return rbtcee_Verdict::Fail(format!(
-                    "{} ({}) invocation: {}",
-                    crate::rbtgeb_breviary::RBTGEB_HALLMARK_TALLY_BASE,
-                    crate::rbtgeb_breviary::RBTGEB_ARK_VOUCH_PAST,
-                    e, //
-                ));
-            }
-        };
+        let tally_vouched =
+            match rbtcei_invoke_global(ctx, RBTGEB_HALLMARK_TALLY_PEDIMENT, &[], &[]) {
+                Ok(r) if r.exit_code == 0 => r,
+                Ok(r) => {
+                    return rbtcee_Verdict::Fail(format!(
+                        "{} ({}) failed (exit {})\n{}",
+                        crate::rbtgeb_breviary::RBTGEB_HALLMARK_TALLY_BASE,
+                        crate::rbtgeb_breviary::RBTGEB_ARK_VOUCH_PAST,
+                        r.exit_code,
+                        r.stderr, //
+                    ));
+                }
+                Err(e) => {
+                    return rbtcee_Verdict::Fail(format!(
+                        "{} ({}) invocation: {}",
+                        crate::rbtgeb_breviary::RBTGEB_HALLMARK_TALLY_BASE,
+                        crate::rbtgeb_breviary::RBTGEB_ARK_VOUCH_PAST,
+                        e, //
+                    ));
+                }
+            };
         let _ = std::fs::write(
             dir.join("05-tally-vouched-stdout.txt"),
             &tally_vouched.stdout,

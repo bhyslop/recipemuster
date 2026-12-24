@@ -1173,7 +1173,13 @@ fn rbtchf_rv_rbrr_repo(dir: &Path) -> rbtcee_Verdict {
             ));
         }
     };
-    match rbtchf_run_tt(&root, RBTGEB_RBRR_VALIDATE_PEDIMENT, &[], dir, "rbrr-repo-validate") {
+    match rbtchf_run_tt(
+        &root,
+        RBTGEB_RBRR_VALIDATE_PEDIMENT,
+        &[],
+        dir,
+        "rbrr-repo-validate",
+    ) {
         Ok(()) => rbtcee_Verdict::Pass,
         Err(e) => rbtcee_Verdict::Fail(e),
     }
@@ -1374,11 +1380,21 @@ fn rbtchf_rs_render_validate(
 }
 
 fn rbtchf_rs_burc(dir: &Path) -> rbtcee_Verdict {
-    rbtchf_rs_render_validate(dir, RBTGEB_BURC_CONFIG_RENDER_PEDIMENT, RBTGEB_BURC_CONFIG_VALIDATE_PEDIMENT, "burc")
+    rbtchf_rs_render_validate(
+        dir,
+        RBTGEB_BURC_CONFIG_RENDER_PEDIMENT,
+        RBTGEB_BURC_CONFIG_VALIDATE_PEDIMENT,
+        "burc",
+    )
 }
 
 fn rbtchf_rs_burs(dir: &Path) -> rbtcee_Verdict {
-    rbtchf_rs_render_validate(dir, RBTGEB_BURS_STATION_RENDER_PEDIMENT, RBTGEB_BURS_STATION_VALIDATE_PEDIMENT, "burs")
+    rbtchf_rs_render_validate(
+        dir,
+        RBTGEB_BURS_STATION_RENDER_PEDIMENT,
+        RBTGEB_BURS_STATION_VALIDATE_PEDIMENT,
+        "burs",
+    )
 }
 
 fn rbtchf_rs_rbrn(dir: &Path) -> rbtcee_Verdict {
@@ -1453,7 +1469,12 @@ fn rbtchf_rs_rbrn(dir: &Path) -> rbtcee_Verdict {
 }
 
 fn rbtchf_rs_rbrr(dir: &Path) -> rbtcee_Verdict {
-    rbtchf_rs_render_validate(dir, RBTGEB_RBRR_RENDER_PEDIMENT, RBTGEB_RBRR_VALIDATE_PEDIMENT, "rbrr")
+    rbtchf_rs_render_validate(
+        dir,
+        RBTGEB_RBRR_RENDER_PEDIMENT,
+        RBTGEB_RBRR_VALIDATE_PEDIMENT,
+        "rbrr",
+    )
 }
 
 fn rbtchf_rs_rbrr_nonempty_prefix(dir: &Path) -> rbtcee_Verdict {
@@ -1635,7 +1656,12 @@ fn rbtchf_rs_rbrv(dir: &Path) -> rbtcee_Verdict {
 }
 
 fn rbtchf_rs_rbrp(dir: &Path) -> rbtcee_Verdict {
-    rbtchf_rs_render_validate(dir, RBTGEB_RBRP_RENDER_PEDIMENT, RBTGEB_RBRP_VALIDATE_PEDIMENT, "rbrp")
+    rbtchf_rs_render_validate(
+        dir,
+        RBTGEB_RBRP_RENDER_PEDIMENT,
+        RBTGEB_RBRP_VALIDATE_PEDIMENT,
+        "rbrp",
+    )
 }
 
 fn rbtchf_rs_burd(dir: &Path) -> rbtcee_Verdict {
@@ -1653,7 +1679,13 @@ fn rbtchf_rs_burd(dir: &Path) -> rbtcee_Verdict {
             ));
         }
     };
-    if let Err(e) = rbtchf_run_tt(&root, RBTGEB_BURC_CONFIG_VALIDATE_PEDIMENT, &[], dir, "burd-dispatch") {
+    if let Err(e) = rbtchf_run_tt(
+        &root,
+        RBTGEB_BURC_CONFIG_VALIDATE_PEDIMENT,
+        &[],
+        dir,
+        "burd-dispatch",
+    ) {
         return rbtcee_Verdict::Fail(e);
     }
     rbtcee_Verdict::Pass
@@ -1842,13 +1874,7 @@ fn rbtchf_dh_run_synthetic(
     }
     let path_str = dockerfile.to_string_lossy().into_owned();
     let result = if expect_code == 0 {
-        rbtchf_run_tt(
-            &root,
-            RBTGEB_RBFH_CHECK_PEDIMENT,
-            &[&path_str],
-            dir,
-            label,
-        )
+        rbtchf_run_tt(&root, RBTGEB_RBFH_CHECK_PEDIMENT, &[&path_str], dir, label)
     } else {
         rbtchf_run_tt_neg(
             &root,
