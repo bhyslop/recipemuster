@@ -134,10 +134,9 @@ Type each line in order, editing only the first to give an absolute path for a n
 
 - `export FRESH_CLONE=«an absolute path for a new directory»`
 - `git clone git@github.com:scaleinv/recipebottle.git "${FRESH_CLONE}"`
-- `cd "${FRESH_CLONE}"`
-- `git remote remove origin`
-- `git push git@github.com:bhyslop/recipebottle-grandstand-practice.git main:main`
-- `git push git@github.com:bhyslop/recipebottle-grandstand-practice.git main:POSTULANT_LOCAL`
+- `git -C "${FRESH_CLONE}" remote remove origin`
+- `git -C "${FRESH_CLONE}" push git@github.com:bhyslop/recipebottle-grandstand-practice.git main:main`
+- `git -C "${FRESH_CLONE}" push git@github.com:bhyslop/recipebottle-grandstand-practice.git main:POSTULANT_LOCAL`
 
 Then read the stand-in again with the first line above and confirm both branches stand at real public main's commit.
 
