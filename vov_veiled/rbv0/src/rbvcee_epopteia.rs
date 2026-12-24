@@ -373,9 +373,7 @@ fn zrbvcee_glossary_sight(reading: &rbvcee_Reading) -> Option<rbvcee_Sight> {
 /// The kind of page a load shows, with what its controls and links are read by:
 /// a README by its heading link, a glossary page by its mark, and any other page
 /// refused, naming the title it came to rest under. Pure.
-pub(crate) fn rbvcee_kind_judged(
-    reading: &rbvcee_Reading,
-) -> Result<rbvcee_Sight, rbvcee_Refusal> {
+pub(crate) fn rbvcee_kind_judged(reading: &rbvcee_Reading) -> Result<rbvcee_Sight, rbvcee_Refusal> {
     let refusal = match rbvcee_readme_judged(reading) {
         Ok(()) => {
             return Ok(rbvcee_Sight {

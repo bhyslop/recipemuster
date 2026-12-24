@@ -566,8 +566,7 @@ fn rbvtee_every_page_the_kit_prints_has_a_kind() {
             std::process::id(), //
         ));
     std::fs::create_dir_all(&scratch).expect("scratch must be creatable");
-    let (_, links) =
-        rbvcee_printed(&top, &scratch, "7.8.9").expect("the kit must print its links");
+    let (_, links) = rbvcee_printed(&top, &scratch, "7.8.9").expect("the kit must print its links");
     for link in &links {
         let (page, _) = rbvcee_parted(link).expect("each link carries a page and a fragment");
         assert!(
