@@ -250,7 +250,8 @@ fn rbtchh_link_address(dir: &Path) -> rbtcee_Verdict {
             )
         })?;
         for (label, setting) in [("blank", ""), ("filled", ZRBTCHH_OVERRIDE)] {
-            let [name, readme, depot, page, fragment] = zrbtchh_address(&root, dir, label, setting)?;
+            let [name, readme, depot, page, fragment] =
+                zrbtchh_address(&root, dir, label, setting)?;
             if name.is_empty() {
                 return Err(format!(
                     "{}: the constant holds no name",

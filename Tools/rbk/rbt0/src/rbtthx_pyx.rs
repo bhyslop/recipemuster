@@ -40,8 +40,7 @@ const ZRBTTHX_HANDBOOK: &str = "Tools/rbk/rbh0/rbhozz_planted.sh";
 
 /// Generated constants declaring one linked term's page and fragment, a fragment
 /// no page defines, one the README alone defines, and a page that does not stand.
-const ZRBTTHX_CONSTANTS: &str =
-    "readonly RBCG_PLINCH_PAGE=\"Tools/rbk/GLOSSARY.md\"\n\
+const ZRBTTHX_CONSTANTS: &str = "readonly RBCG_PLINCH_PAGE=\"Tools/rbk/GLOSSARY.md\"\n\
      readonly RBCG_PLINCH_FRAGMENT=\"rb.plinch\"\n\
      readonly RBCG_LOST_FRAGMENT=\"rb.lost\"\n\
      readonly RBCG_SECTION_FRAGMENT=\"rb.pavel-stave\"\n\
@@ -51,7 +50,8 @@ const ZRBTTHX_CONSTANTS: &str =
 const ZRBTTHX_README: &str = "<a id=\"rb.pavel-stave\"></a>\n## Pavel Stave\n\nSee [the plinch](Tools/rbk/GLOSSARY.md#rb.plinch).\n";
 
 /// A glossary page defining the one term and linking to it from its own text.
-const ZRBTTHX_GLOSSARY: &str = "<a id=\"rb.plinch\"></a>\n**Plinch**\n\nSee [the plinch](#rb.plinch).\n";
+const ZRBTTHX_GLOSSARY: &str =
+    "<a id=\"rb.plinch\"></a>\n**Plinch**\n\nSee [the plinch](#rb.plinch).\n";
 
 /// A link-table line citing the constants, as the kit spells one.
 const ZRBTTHX_GOOD_CALL: &str = "  buym_link_yawp \"${RBYC_DOCS_BASE}/${RBCG_PLINCH_PAGE}\" \"${RBCG_PLINCH_FRAGMENT}\" \"Plinch\"; local -r z_plinch=\"${z_buym_yelp}\"\n";
@@ -188,7 +188,8 @@ fn rbtthx_refuses_id_off_ruled_form() {
 #[test]
 fn rbtthx_refuses_fragment_off_ruled_form() {
     let constants = "readonly RBCG_PLINCH_PAGE=\"Tools/rbk/GLOSSARY.md\"\nreadonly RBCG_PLINCH_FRAGMENT=\"rb.Plinch\"\n";
-    let glossary = "<a id=\"rb.plinch\"></a>\n<a id=\"rb.Plinch\"></a>\nSee [the plinch](#rb.plinch).\n";
+    let glossary =
+        "<a id=\"rb.plinch\"></a>\n<a id=\"rb.Plinch\"></a>\nSee [the plinch](#rb.plinch).\n";
     let findings = zrbtthx_judge(
         &[(ZRBTTHX_TABLE, ZRBTTHX_GOOD_CALL)],
         ZRBTTHX_README,
@@ -236,7 +237,12 @@ fn rbtthx_refuses_page_reference_no_id_equals() {
     let astray = "See [the section](Tools/rbk/GLOSSARY.md#rb.pavel-stave).\n";
     let gone = "See [the gone](Tools/rbk/GONE.md#rb.plinch).\n";
     for (readme_tail, glossary_tail, file, words) in [
-        ("", lost, ZRBTCHX_ANCHOR_GLOSSARY, "\"rb.lost\", which no id"),
+        (
+            "",
+            lost,
+            ZRBTCHX_ANCHOR_GLOSSARY,
+            "\"rb.lost\", which no id",
+        ),
         (lost, "", ZRBTCHX_ANCHOR_README, "\"rb.lost\", which no id"),
         (
             astray,
@@ -244,7 +250,12 @@ fn rbtthx_refuses_page_reference_no_id_equals() {
             ZRBTCHX_ANCHOR_README,
             "\"rb.pavel-stave\", which no id Tools/rbk/GLOSSARY.md defines",
         ),
-        (gone, "", ZRBTCHX_ANCHOR_README, "\"Tools/rbk/GONE.md\", which"),
+        (
+            gone,
+            "",
+            ZRBTCHX_ANCHOR_README,
+            "\"Tools/rbk/GONE.md\", which",
+        ),
     ] {
         let readme = format!(
             "{}{}",
