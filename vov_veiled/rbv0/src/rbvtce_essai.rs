@@ -31,6 +31,7 @@ use std::process::Command;
 use crate::rbvcce_essai::{
     rbvcce_elect,
     zrbvcce_standin_reads,
+    zrbvcce_standin_steps,
     zrbvcce_standin_verdict, //
 };
 use crate::rbvcew_world::rbvcew_World;
@@ -66,14 +67,13 @@ const ZRBVTCE_STANDIN_SETTINGS: &str =
 const ZRBVTCE_STANDIN_NEW: &str =
     "https://github.com/new?owner=bhyslop&name=recipebottle-grandstand-practice&visibility=private";
 
-/// The six seed lines, in order, exactly as the procedure renders them.
-const ZRBVTCE_SEED_LINES: [&str; 6] = [
+/// The five seed lines, in order, exactly as the procedure renders them.
+const ZRBVTCE_SEED_LINES: [&str; 5] = [
     "export FRESH_CLONE=«an absolute path for a new directory»",
     "git clone git@github.com:scaleinv/recipebottle.git \"${FRESH_CLONE}\"",
-    "cd \"${FRESH_CLONE}\"",
-    "git remote remove origin",
-    "git push git@github.com:bhyslop/recipebottle-grandstand-practice.git main:main",
-    "git push git@github.com:bhyslop/recipebottle-grandstand-practice.git main:POSTULANT_LOCAL",
+    "git -C \"${FRESH_CLONE}\" remote remove origin",
+    "git -C \"${FRESH_CLONE}\" push git@github.com:bhyslop/recipebottle-grandstand-practice.git main:main",
+    "git -C \"${FRESH_CLONE}\" push git@github.com:bhyslop/recipebottle-grandstand-practice.git main:POSTULANT_LOCAL",
 ];
 
 /// The closing re-read the steps end on.
@@ -266,6 +266,27 @@ fn zrbvtce_assert_steps(case: &str, refusal: &str) {
         );
         at += found.unwrap() + 1;
     }
+}
+
+/// No printed step moves the terminal, and every git line after the clone
+/// names it: the last step deletes that clone, and a terminal left standing in
+/// it can run no later git command.
+#[test]
+fn rbvtce_no_seed_step_moves_the_terminal() {
+    let steps = zrbvcce_standin_steps(
+        "git@github.com:bhyslop/recipebottle-grandstand-practice.git",
+        "git@github.com:scaleinv/recipebottle.git", //
+    );
+    let joined = steps.replace("\\\n", "");
+    let moved = joined
+        .lines()
+        .any(|line| line.split_whitespace().next() == Some("cd"));
+    assert!(!moved, "a step moves the terminal:\n{}", steps);
+    let named = joined
+        .lines()
+        .filter(|line| line.trim_start().starts_with("git -C \"${FRESH_CLONE}\""))
+        .count();
+    assert_eq!(named, 3, "the git lines after the clone:\n{}", steps);
 }
 
 /// Exactly main and the regulus branch at public main's commit passes, and
