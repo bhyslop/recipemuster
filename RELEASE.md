@@ -91,7 +91,7 @@ From the maintainer repository, run `tt/rbvw-p.PracticeSeat.palaestra.sh «pract
 It clones the maintainer repository at its checked-out branch into `«practice home»/seat/rb`, adds the practice base remote there with its push side neutered, writes the [exedra's](#rb.exedra) station file and an empty secrets directory under `«practice home»/seat/station-files`, the station file naming this station's own tool store, and builds the [exedra's](#rb.exedra) kennel.
 It contacts no remote, and refuses a home where an [exedra](#rb.exedra) already stands.
 An [exedra](#rb.exedra) needs none of steps 2, 3 and 5: it builds its own kennel, the opening of each round reads the public repository, and no retired instrument ever stood beside it.
-Run the practice doors from the [exedra](#rb.exedra) and never from the maintainer repository: its [regulus](#rb.regulus) lands inside the practice home.
+Run the practice doors from the [exedra](#rb.exedra) and never from the maintainer repository: its [regulus](#rb.regulus) is written inside the practice home.
 
 <a id="rb.practiceopening"></a>
 ### Opening a round
@@ -160,7 +160,7 @@ Run the three commands under their practice doors, reading each stop as the real
    It asks for no sign-in and runs no `gauntlet`, hands off the private reading, and grants a practice [cachet](#rb.cachet).
    Take the reading as the reveal describes it: open the pull request in the practice [narthex](#rb.narthex), read its files and merge it, never deleting its branch.
 4. Run `tt/rbvw-o.Ostend.palaestra.sh`.
-   It refuses until the main of the practice [narthex](#rb.narthex) holds the [regulus](#rb.regulus) tree, then stops four times, exactly as the real [ostend](#rb.ostend) does (the file list with the prepared text and the public name, the staging push, the promotion, the tag), but every push it makes lands on the stand-in, never the public repository.
+   It refuses until the main of the practice [narthex](#rb.narthex) holds the [regulus](#rb.regulus) tree, then stops four times, exactly as the real [ostend](#rb.ostend) does (the file list with the prepared text and the public name, the staging push, the promotion, the tag), but every push it makes is accepted on the stand-in, never the public repository.
 
 A practice cohobation whose battery is green has run dry for the round.
 The reading's pull request is a console act, yours in practice as in the reveal.
@@ -196,7 +196,7 @@ At the practice staging, promotion and tag stops, [ostend](#rb.ostend) makes eac
 5. On a green battery, have a run of the walk scripts made on the delivered tree the cohobation cut, from the guide `RBSEO-ephebeia_order.adoc` and its handbook `RBSEG-ephebeia_ground.adoc`, which lays the run from a cut taken in the [palaestra](#rb.palaestra); the test is the delivered tree, never the world that cut it.
    No further run is owed where one has already run dry on the delivered tree this [regulus](#rb.regulus) carries.
    Every step of the run stands in those two and the texts they cite, and none stands here.
-6. Where the run did not run dry, run another cohobation once its repairs have landed, and have a fresh run made on the delivered tree that one cuts.
+6. Where the run did not run dry, run another cohobation once its repairs have been delivered, and have a fresh run made on the delivered tree that one cuts.
 
 A cohobation has run dry when its battery is green and a run made from the guide has run dry, as the guide defines that, on a cut carrying the same delivered tree as the cohobation's [regulus](#rb.regulus); only then do the two steps below follow.
 A cohobation whose delivered tree no run has judged still owes its run.
@@ -210,7 +210,7 @@ If it does not, repair and run another cohobation.
 <a id="rb.quiettrunk"></a>
 ### Hold the trunk quiet
 
-From the dry cohobation until promotion, land nothing on the trunk that changes delivered bytes, a kit parcel install above all.
+From the dry cohobation until promotion, commit nothing on the trunk that changes delivered bytes, a kit parcel install above all.
 The reveal re-checks that the [regulus](#rb.regulus) still matches the maintainer tree, and drift sends the cycle back to cohobations.
 The commits [docimasy](#rb.docimasy) itself makes, marshal zero's and those of the `gauntlet`, change only site-scoped settings, which the cut scrubs, so they are not drift; but a run red inside the depot-lifecycle fixture of the `gauntlet` before its tear-down case leaves a commit that is, and a re-cut over it refuses until that commit is reverted.
 
@@ -264,7 +264,7 @@ The [regulus](#rb.regulus) is one commit atop public main, so that commit is eve
 Signed in to GitHub, open the compare link [docimasy](#rb.docimasy) printed, `main...POSTULANT_LOCAL`, its base `main` and its head `POSTULANT_LOCAL`, never the reverse, and press "Create pull request"; its title and description fill from the prepared text.
 Read its "Files changed" through, then merge it by "Squash and merge", which the merge button's menu offers, looking before you confirm that the commit's text shows the brief and its bullets and no branch name, and never press "Delete branch": [ostend](#rb.ostend) needs `POSTULANT_LOCAL` standing in the [narthex](#rb.narthex).
 Before you give your word that it is merged, see the merge by a read: the main of the [narthex](#rb.narthex) has moved off the base [docimasy](#rb.docimasy) pushed, public main's tip, and an agent beside you may make the read.
-The two lines name different commits once the merge has landed; where they name the same one, no pull request was merged, so return to the compare link:
+The two lines name different commits once the merge has been accepted; where they name the same one, no pull request was merged, so return to the compare link:
 
 ```
 git ls-remote git@github.com:scaleinv/recipebottle-staging.git main
@@ -315,8 +315,8 @@ Then it stops four times:
    Answer `y` and it pushes that one tag, never forced.
    It confirms the tag on the public repository comes to the [regulus](#rb.regulus) tip; from then on the links a delivered kit prints open.
 
-If a push fails, [ostend](#rb.ostend) stops and names git's exit: fix the cause, relaxing the ruleset at its editable page and restoring it at once if it refused, and run [ostend](#rb.ostend) again; a staging push that already landed lands again as no change and is confirmed.
-Where the promotion landed and the tag did not, declined or refused, run [ostend](#rb.ostend) again too, before any delete of the closeout: it passes the freshness check by, since public main already stands at the [regulus](#rb.regulus) tip, makes the two landed pushes again as no change, and asks for the tag.
+If a push fails, [ostend](#rb.ostend) stops and names git's exit: fix the cause, relaxing the ruleset at its editable page and restoring it at once if it refused, and run [ostend](#rb.ostend) again; a staging push that was already accepted is accepted again as no change and is confirmed.
+Where the promotion was accepted and the tag did not, declined or refused, run [ostend](#rb.ostend) again too, before any delete of the closeout: it passes the freshness check by, since public main already stands at the [regulus](#rb.regulus) tip, makes the two accepted pushes again as no change, and asks for the tag.
 If promotion is refused as a non-fast-forward, public main moved since the cut: stop, never force, and re-cut atop it.
 
 <a id="rb.freshclonerecipe"></a>

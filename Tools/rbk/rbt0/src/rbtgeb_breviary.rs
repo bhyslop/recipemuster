@@ -17,7 +17,7 @@
 // The human-presentation surface forms of the governed words homed in RBK.
 // A string that spells one of these words in its own bytes has left the home.
 // Beside them, the colophons and exit codes attached at definitions, each named for the definition it is attached at.
-// Held in this file, values other kits attach that the code beside it cites: busx_regime, busx_enroll, busx_clean.
+// Held in this file, values other kits attach that the code beside it cites: busx_regime, busx_enroll, busx_clean, burc_config_render, burc_config_validate, burs_station_render, burs_station_validate.
 // Each constant carries a macro twin of its own spelling lower-cased, for the
 // literal-demanding positions a const item cannot reach.
 
@@ -4032,5 +4032,17 @@ pub const RBTGEB_BUSX_ENROLL_DENTIL: i32 = rbtgeb_busx_enroll_dentil!();
 macro_rules! rbtgeb_busx_clean_dentil { () => { 108 }; }
 pub(crate) use rbtgeb_busx_clean_dentil;
 pub const RBTGEB_BUSX_CLEAN_DENTIL: i32 = rbtgeb_busx_clean_dentil!();
+macro_rules! rbtgeb_burc_config_render_pediment { () => { "buw-rcr" }; }
+pub(crate) use rbtgeb_burc_config_render_pediment;
+pub const RBTGEB_BURC_CONFIG_RENDER_PEDIMENT: &str = rbtgeb_burc_config_render_pediment!();
+macro_rules! rbtgeb_burc_config_validate_pediment { () => { "buw-rcv" }; }
+pub(crate) use rbtgeb_burc_config_validate_pediment;
+pub const RBTGEB_BURC_CONFIG_VALIDATE_PEDIMENT: &str = rbtgeb_burc_config_validate_pediment!();
+macro_rules! rbtgeb_burs_station_render_pediment { () => { "buw-rsr" }; }
+pub(crate) use rbtgeb_burs_station_render_pediment;
+pub const RBTGEB_BURS_STATION_RENDER_PEDIMENT: &str = rbtgeb_burs_station_render_pediment!();
+macro_rules! rbtgeb_burs_station_validate_pediment { () => { "buw-rsv" }; }
+pub(crate) use rbtgeb_burs_station_validate_pediment;
+pub const RBTGEB_BURS_STATION_VALIDATE_PEDIMENT: &str = rbtgeb_burs_station_validate_pediment!();
 
 // eof
