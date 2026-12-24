@@ -90,6 +90,7 @@ Or stand up an [exedra](#rb.exedra), a clone that keeps the practice rounds apar
 From the maintainer repository, run `tt/rbvw-p.PracticeSeat.palaestra.sh «practice home»`, naming the home by its absolute path.
 It clones the maintainer repository at its checked-out branch into `«practice home»/seat/rb`, adds the practice base remote there with its push side neutered, writes the [exedra's](#rb.exedra) station file and an empty secrets directory under `«practice home»/seat/station-files`, the station file naming this station's own tool store, and builds the [exedra's](#rb.exedra) kennel.
 It contacts no remote, and refuses a home where an [exedra](#rb.exedra) already stands.
+An [exedra](#rb.exedra) stays at the commit it was cloned from: once a repair is committed, stand up another in a new home, and build the parcel engine in it before its first command.
 An [exedra](#rb.exedra) needs none of steps 2, 3 and 5: it builds its own kennel, the opening of each round reads the public repository, and no retired instrument ever stood beside it.
 Run the practice doors from the [exedra](#rb.exedra) and never from the maintainer repository: its [regulus](#rb.regulus) is written inside the practice home.
 
@@ -159,6 +160,9 @@ Run the three commands under their practice doors, reading each stop as the real
    It gates the practice [narthex](#rb.narthex), confirms the [regulus](#rb.regulus) still matches the maintainer tree, and stops twice, for the base push and then the preview push into the practice [narthex](#rb.narthex): answer `y` to each and it makes the push, then confirms both by remote read.
    It asks for no sign-in and runs no `gauntlet`, hands off the private reading, and grants a practice [cachet](#rb.cachet).
    Take the reading as the reveal describes it: open the pull request in the practice [narthex](#rb.narthex), read its files and merge it, never deleting its branch.
+   Then see the merge by a read; the two lines name different commits once the merge has been accepted:
+   - `git ls-remote git@github.com:bhyslop/recipebottle-picadero-practice.git main`
+   - `git ls-remote git@github.com:bhyslop/recipebottle-grandstand-practice.git main`
 4. Run `tt/rbvw-o.Ostend.palaestra.sh`.
    It refuses until the main of the practice [narthex](#rb.narthex) holds the [regulus](#rb.regulus) tree, then stops four times, exactly as the real [ostend](#rb.ostend) does (the file list with the prepared text and the public name, the staging push, the promotion, the tag), but every push it makes is accepted on the stand-in, never the public repository.
 
@@ -172,7 +176,7 @@ At the practice staging, promotion and tag stops, [ostend](#rb.ostend) makes eac
 ### Closing a round
 
 1. Delete the stand-in's `POSTULANT_LOCAL` branch at its branches page, `https://github.com/bhyslop/recipebottle-grandstand-practice/branches`, as the real closeout deletes the public one.
-2. Delete every `palaestra_*` directory beside the maintainer repository.
+2. Delete every `palaestra_*` directory beside the repository the round ran from: from an [exedra](#rb.exedra), those in `«practice home»/seat`, and none beside the maintainer repository.
 3. Record what the round surfaced.
    A finding in the procedure is an edit to this ordinatio and a re-render; a finding in the instrument is a repair and another round.
    The next round opens by recreating the practice [narthex](#rb.narthex), and the stand-in too where it no longer carries the real repository's two branches and nothing else, so neither is deleted here, and neither is the tag the round left.
