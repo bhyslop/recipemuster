@@ -44,7 +44,7 @@ rbhocq_crucible_quench() {
   buh_step1 "${RBYC_QUENCH} the ${RBYC_CRUCIBLE}"
   buh_e
   buh_line "${RBYC_QUENCH} stops and removes all three containers and the"
-  buh_line "${RBYC_ENCLAVE} network:"
+  buh_line "${RBYC_ENCLAVE}:"
   buh_e
   buh_tt  "   " "${RBCG_QUENCH_PEDIMENT}" "${z_moniker}"
   buh_e

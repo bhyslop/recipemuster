@@ -306,9 +306,9 @@ rbhodb_director_annex() {
   buh_e
   buh_tt "   " "${RBCG_CHARGE_PEDIMENT}" "${z_moniker}"
   buh_e
-  buh_line "The ${RBYC_SENTRY} container starts first and installs the network"
+  buh_line "The ${RBYC_SENTRY} starts first and installs the network"
   buh_line "policy. The ${RBYC_PENTACLE} starts next and holds the shared network"
-  buh_line "namespace. The ${RBYC_BOTTLE} container starts third, behind the ${RBYC_SENTRY}"
+  buh_line "namespace. The ${RBYC_BOTTLE} starts third, behind the ${RBYC_SENTRY}"
   buh_line "— it can only reach what the ${RBYC_SENTRY} permits. PlantUML's"
   buh_line "Docker Hub image cannot phone home from inside the ${RBYC_CRUCIBLE}"
   buh_line "regardless of what the upstream image contains."

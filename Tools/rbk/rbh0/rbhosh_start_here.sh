@@ -64,9 +64,9 @@ rbhosh_start_here() {
 
   buh_section "Foundation"
   buh_e
-  buh_line "  Foundation sets up two things on your workstation: the repository"
-  buh_line "  ${RBYC_REGIME} (${RBYC_RBRR}, shared project settings) and the ${BUBG_STATION_BASE} ${RBYC_REGIME}"
-  buh_line "  (${RBYC_BURS}, per-developer local settings). Local-only — no cloud ceremony yet."
+  buh_line "  Foundation sets up two ${RBYC_REGIMES} on your workstation: the repository's"
+  buh_line "  ${RBYC_RBRR} (shared project settings) and the ${BUBG_STATION_BASE}'s ${RBYC_BURS}"
+  buh_line "  (per-developer local settings). Local-only — no cloud ceremony yet."
   buh_e
   buh_line "    Configure your Repo's Environment (~5 min)"
   buh_line "      Universal prerequisite. ${RBYC_TABTARGETS}, ${RBYC_REGIMES},"
@@ -154,10 +154,10 @@ rbhosh_start_here() {
   buh_line "      an ${RBCG_VESSEL_MODE_ANNEX_PAST} ${RBYC_BOTTLE} — two build roads in one ${RBYC_CRUCIBLE} is the"
   buh_line "      expected shape, not a defect."
   buh_line "      Steps:"
-  buh_line "        * Prepare the guard image                  (${RBYC_KLUDGE} the ${RBYC_SENTRY})"
-  buh_line "        * Pin the upstream image by digest         (${RBYC_ANNEX} PlantUML)"
-  buh_line "        * Check the provenance verdict             (${RBYC_PLUMB} reads DIGEST_PIN_VERIFIED — image not built here)"
-  buh_line "        * Render a diagram behind the ${RBYC_SENTRY}   (${RBYC_CHARGE} the ${z_pluml} ${RBYC_CRUCIBLE})"
+  buh_line "        * Prepare the guard image                      (${RBYC_KLUDGE} the ${RBYC_SENTRY})"
+  buh_line "        * Pin the upstream image by digest             (${RBYC_ANNEX} PlantUML)"
+  buh_line "        * Check the provenance verdict                 (${RBYC_PLUMB} reads DIGEST_PIN_VERIFIED — image not built here)"
+  buh_line "        * Render a diagram behind the ${RBYC_SENTRY} (${RBYC_CHARGE} the ${z_pluml} ${RBYC_CRUCIBLE})"
   buh_tt   "        " "${RBCG_RBHODB_DIRECTOR_ANNEX_PEDIMENT}"
   buh_e
   buh_line "    ${RBYC_GRAFT} — Local Image Publishing (~10 min)"

@@ -125,7 +125,7 @@ rbhoct_crucible_trunk() {
   buh_e
   buh_line "A ${RBYC_NAMEPLATE} is the file that defines a ${RBYC_CRUCIBLE} — it specifies"
   buh_line "which ${RBYC_HALLMARK} to use for the ${RBYC_SENTRY}, ${RBYC_PENTACLE}, and"
-  buh_line "${RBYC_BOTTLE} containers. It lives at:"
+  buh_line "${RBYC_BOTTLE}. It lives at:"
   buh_e
   buh_code "   ${z_nameplate_file}"
   buh_e
@@ -140,7 +140,7 @@ rbhoct_crucible_trunk() {
 
   buh_step2 "${RBYC_KLUDGE} the ${RBYC_SENTRY}"
   buh_e
-  buh_line "The ${RBYC_SENTRY} is the gatekeeper container. It runs iptables"
+  buh_line "The ${RBYC_SENTRY} is the gatekeeper. It runs iptables"
   buh_line "and dnsmasq to enforce network policy — only domains on the"
   buh_line "${RBYC_NAMEPLATE}'s allowlist are reachable from inside."
   buh_e
@@ -173,7 +173,7 @@ rbhoct_crucible_trunk() {
 
   buh_step2 "${RBYC_KLUDGE} the ${RBYC_BOTTLE}"
   buh_e
-  buh_line "The ${RBYC_BOTTLE} is the workload container — the unprivileged target"
+  buh_line "The ${RBYC_BOTTLE} is the workload — the unprivileged target"
   buh_line "the ${RBYC_SENTRY} protects. Build it and ${RBCG_NAMEPLATE_MITRE_BASE} the ${RBYC_HALLMARK}"
   buh_line "into the ${RBYC_NAMEPLATE}:"
   buh_e
@@ -207,21 +207,21 @@ rbhoct_crucible_trunk() {
   buh_e
   buh_line "  ${RBYC_SENTRY}    — runs iptables + dnsmasq, enforces the network allowlist"
   buh_line "  ${RBYC_PENTACLE}  — establishes the network namespace shared with the ${RBYC_BOTTLE}"
-  buh_line "  ${RBYC_BOTTLE}    — the unprivileged workload container"
+  buh_line "  ${RBYC_BOTTLE}    — the unprivileged workload"
   buh_e
   buh_line "The ${RBYC_SENTRY} mediates all traffic. The ${RBYC_BOTTLE} never touches the"
-  buh_line "network directly — everything routes through the ${RBYC_SENTRY_P} rules."
+  buh_line "network directly — everything routes through the ${RBYC_SENTRY}'s rules."
   buh_e
   buh_tt  "   " "${RBCG_CHARGE_PEDIMENT}" "${z_moniker}"
   buh_e
   buh_line "${RBYC_CHARGE} takes 10-30 seconds. It pulls the images from local"
-  buh_line "Docker, creates the ${RBYC_ENCLAVE} network, starts the containers,"
+  buh_line "Docker, creates the ${RBYC_ENCLAVE}, starts the containers,"
   buh_line "waits for the ${RBYC_SENTRY} to confirm its iptables rules are"
   buh_line "applied, then starts the ${RBYC_BOTTLE}."
   buh_e
 
   if test "${z_crucible_charged}" = "1"; then
-    buh_line "${RBYC_PROBE_YES}${RBYC_CRUCIBLE} ${z_moniker} is ${RBCG_CHARGE_PAST} (${RBYC_BOTTLE} container running)"
+    buh_line "${RBYC_PROBE_YES}${RBYC_CRUCIBLE} ${z_moniker} is ${RBCG_CHARGE_PAST} (${RBYC_BOTTLE} running)"
   else
     buh_line "${RBYC_PROBE_NO}${RBYC_CRUCIBLE} ${z_moniker} is not ${RBCG_CHARGE_PAST}"
   fi

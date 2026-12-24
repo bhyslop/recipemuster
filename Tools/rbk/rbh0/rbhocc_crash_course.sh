@@ -130,12 +130,12 @@ rbhocc_crash_course() {
 
   buh_step1 "Validate the repo and ${RBCG_DEPOT_BASE} regimes"
   buh_e
-  buh_line "The repository regime (${RBYC_RBRR}) holds installation-wide settings —"
+  buh_line "The repository's ${RBYC_RBRR} holds installation-wide settings —"
   buh_line "runtime container prefix, ${RBCG_VESSEL_BASE} directory, Cloud Build timeouts."
-  buh_line "The ${RBCG_DEPOT_BASE} regime (${RBYC_RBRD}) holds your team's ${RBYC_DEPOT} identity —"
+  buh_line "The ${RBCG_DEPOT_BASE}'s ${RBYC_RBRD} holds your team's ${RBYC_DEPOT} identity —"
   buh_line "the GCP project where container images are built and stored, frozen at ${RBYC_LEVY}."
   buh_e
-  buh_line "${RBYC_RBRR} names a secrets directory, RBRR_SECRETS_DIR, kept outside"
+  buh_line "The ${RBYC_RBRR} names a secrets directory, RBRR_SECRETS_DIR, kept outside"
   buh_line "the clone and never committed, and the bootstrap above does not create"
   buh_line "it. Make it now, with the client_secrets subdirectory the ${RBYC_PAYOR}'s"
   buh_line "OAuth client will be saved into:"
@@ -158,7 +158,7 @@ rbhocc_crash_course() {
   buh_e
   buh_line "A blank ${RBYC_RBRD} does not block local ${RBYC_CRUCIBLE} work — the next track"
   buh_line "on the start menu ${RBCG_ARK_KLUDGE_THIRD_SINGULAR} and ${RBCG_CHARGE_THIRD_SINGULAR} the ${RBYC_CCYOLO} ${RBYC_NAMEPLATE} entirely"
-  buh_line "on Docker, no cloud identity required. ${RBYC_RBRD} only gates ${RBYC_DEPOT}-backed"
+  buh_line "on Docker, no cloud identity required. The ${RBYC_RBRD} only gates ${RBYC_DEPOT}-backed"
   buh_line "builds (Cloud Build, GAR-hosted images) — the ${RBYC_PAYOR} track further down."
   buh_e
   if test "${z_rbrd_populated}" = "1"; then
@@ -226,8 +226,8 @@ rbhocc_crash_course() {
   buym_tt_yawp "${RBCG_RBRV_VALIDATE_PEDIMENT}";   local -r z_rv_v="${z_buym_yelp}"
   buym_tt_yawp "${RBCG_RBRN_RENDER_PEDIMENT}";  local -r z_rn_r="${z_buym_yelp}"
   buym_tt_yawp "${RBCG_RBRN_VALIDATE_PEDIMENT}";local -r z_rn_v="${z_buym_yelp}"
-  buh_line "   c  ${RBYC_BURC}  ${z_rc_r}   ${z_rc_v}"
-  buh_line "   s  ${RBYC_BURS}  ${z_rs_r}  ${z_rs_v}"
+  buh_line "   c  ${RBYC_BURC}         ${z_rc_r}   ${z_rc_v}"
+  buh_line "   s  ${RBYC_BURS}         ${z_rs_r}  ${z_rs_v}"
   buh_line "   r  ${RBYC_RBRR}  ${z_rr_r}     ${z_rr_v}"
   buh_line "   d  ${RBYC_RBRD}  ${z_rd_r}    ${z_rd_v}"
   buh_line "   p  ${RBYC_RBRP}  ${z_rp_r}    ${z_rp_v}"
@@ -267,7 +267,7 @@ rbhocc_crash_course() {
   else
     buh_line "Your local tooling is configured — the tools work, errors explain"
     buh_line "themselves, and ${RBYC_LOGS} land where you told them to. The ${RBCG_DEPOT_BASE}"
-    buh_line "probe above found ${RBYC_RBRD} blank, so team-facing builds stay out"
+    buh_line "probe above found the ${RBYC_RBRD} blank, so team-facing builds stay out"
     buh_line "of reach until the ${RBYC_PAYOR} establishes a ${RBYC_MANOR} and a ${RBYC_DEPOT} —"
     buh_line "that is the ${RBYC_PAYOR} track on the start menu."
   fi
