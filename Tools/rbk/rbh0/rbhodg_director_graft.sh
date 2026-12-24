@@ -112,7 +112,7 @@ rbhodg_director_graft() {
     fi
   fi
 
-  buym_link_yawp "${RBYC_DOCS_BASE}/${RBCG_RBSGA_VESSEL_PROSOPON_PAGE}" "${RBCG_RBSGA_VESSEL_PROSOPON_FRAGMENT}" "${z_vessel}"; local -r z_lk_vessel="${z_buym_yelp}"
+  buym_link_yawp "${RBYC_DOCS_BASE}/${RBCG_RBSGA_VESSEL_MASCARON_PAGE}" "${RBCG_RBSGA_VESSEL_MASCARON_FRAGMENT}" "${z_vessel}"; local -r z_lk_vessel="${z_buym_yelp}"
 
   buh_section "${RBCG_ARK_GRAFT_BASE_LETTRINE} — Push a Local Image to the ${RBCG_DEPOT_BASE_LETTRINE}"
   buh_e

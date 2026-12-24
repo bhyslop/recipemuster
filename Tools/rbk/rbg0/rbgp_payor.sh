@@ -3259,7 +3259,7 @@ zrbgp_depot_leftovers_read() {
 rbgp_depot_info() {
   zrbgp_sentinel
 
-  buc_doc_brief "Checks the egress posture of the live ${RBCG_DEPOT_BASE_LETTRINE}: as the ${RBCG_PAYOR_BASE_LETTRINE}, it submits a probe to each of the two build worker pools, ${RBCG_RBSGI_TETHERED_PROSOPON} and ${RBCG_RBSGI_AIRGAP_PROSOPON}, and reports whether each answers the two addresses the probe asks as its posture predicts: example.com reached from the ${RBCG_RBSGI_TETHERED_PROSOPON} pool and refused from the ${RBCG_RBSGI_AIRGAP_PROSOPON} one, and Google's storage reached from both."
+  buc_doc_brief "Checks the egress posture of the live ${RBCG_DEPOT_BASE_LETTRINE}: as the ${RBCG_PAYOR_BASE_LETTRINE}, it submits a probe to each of the two build worker pools, ${RBCG_RBSGI_TETHERED_MASCARON} and ${RBCG_RBSGI_AIRGAP_MASCARON}, and reports whether each answers the two addresses the probe asks as its posture predicts: example.com reached from the ${RBCG_RBSGI_TETHERED_MASCARON} pool and refused from the ${RBCG_RBSGI_AIRGAP_MASCARON} one, and Google's storage reached from both."
   buc_doc_shown || return 0
 
   buc_step 'Authenticate as Payor'
@@ -3317,7 +3317,7 @@ rbgp_incuse() {
 rbgp_collate() {
   zrbgp_sentinel
 
-  buc_doc_brief "Compares the local RBRD ${RBCG_RBSUW_REGIME_PROSOPON} file against the RBRD Tripwire standing in the registry and prints its verdict, a match on a line of its own where the two agree, the drift and its recovery where they part, authenticating as the ${RBCG_PAYOR_BASE_LETTRINE} itself and changing neither."
+  buc_doc_brief "Compares the local RBRD ${RBCG_RBSUW_REGIME_MASCARON} file against the RBRD Tripwire standing in the registry and prints its verdict, a match on a line of its own where the two agree, the drift and its recovery where they part, authenticating as the ${RBCG_PAYOR_BASE_LETTRINE} itself and changing neither."
   buc_doc_shown || return 0
 
   buc_step 'Authenticate as Payor'

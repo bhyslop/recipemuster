@@ -96,10 +96,10 @@ rbhoda_director_airgap() {
     test -z "${z_moriah_hallmark}" || z_airgap_ordained=1
   fi
 
-  buym_link_yawp "${RBYC_DOCS_BASE}/${RBCG_RBSGA_VESSEL_PROSOPON_PAGE}" "${RBCG_RBSGA_VESSEL_PROSOPON_FRAGMENT}" "${z_forge_vessel}";   local -r z_lk_forge="${z_buym_yelp}"
-  buym_link_yawp "${RBYC_DOCS_BASE}/${RBCG_RBSGA_VESSEL_PROSOPON_PAGE}" "${RBCG_RBSGA_VESSEL_PROSOPON_FRAGMENT}" "${z_airgap_vessel}";  local -r z_lk_airgap="${z_buym_yelp}"
-  buym_link_yawp "${RBYC_DOCS_BASE}/${RBCG_RBSAT_NAMEPLATE_PROSOPON_PAGE}" "${RBCG_RBSAT_NAMEPLATE_PROSOPON_FRAGMENT}" "${z_moniker}";        local -r z_lk_moriah="${z_buym_yelp}"
-  buym_link_yawp "${RBYC_DOCS_BASE}/${RBCG_RBSAT_NAMEPLATE_PROSOPON_PAGE}" "${RBCG_RBSAT_NAMEPLATE_PROSOPON_FRAGMENT}" "${z_tether_moniker}"; local -r z_lk_tadmor="${z_buym_yelp}"
+  buym_link_yawp "${RBYC_DOCS_BASE}/${RBCG_RBSGA_VESSEL_MASCARON_PAGE}" "${RBCG_RBSGA_VESSEL_MASCARON_FRAGMENT}" "${z_forge_vessel}";   local -r z_lk_forge="${z_buym_yelp}"
+  buym_link_yawp "${RBYC_DOCS_BASE}/${RBCG_RBSGA_VESSEL_MASCARON_PAGE}" "${RBCG_RBSGA_VESSEL_MASCARON_FRAGMENT}" "${z_airgap_vessel}";  local -r z_lk_airgap="${z_buym_yelp}"
+  buym_link_yawp "${RBYC_DOCS_BASE}/${RBCG_RBSAT_NAMEPLATE_MASCARON_PAGE}" "${RBCG_RBSAT_NAMEPLATE_MASCARON_FRAGMENT}" "${z_moniker}";        local -r z_lk_moriah="${z_buym_yelp}"
+  buym_link_yawp "${RBYC_DOCS_BASE}/${RBCG_RBSAT_NAMEPLATE_MASCARON_PAGE}" "${RBCG_RBSAT_NAMEPLATE_MASCARON_FRAGMENT}" "${z_tether_moniker}"; local -r z_lk_tadmor="${z_buym_yelp}"
 
   buh_section "${RBHO0_TRACK_AIRGAP} — Your Own Supply Chain"
   buh_e

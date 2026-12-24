@@ -179,8 +179,8 @@ pub const RBTCEM_FIXTURE_CHAINING_LIVERY: &str = "chaining-fact-livery";
 pub const RBTCEM_FIXTURE_CUPEL: &str = "cupel";
 // Pyx — release-hygiene tree-invariants: crate-license allowlist over the
 // committed Cargo.lock, root LICENSE presence, a curated secret-shape scan over
-// the shipping roots, and the handbook-anchor check against README. No external
-// dependency; every root is existence-tolerant so the checks hold on the
+// the shipping roots, and the link-anchor check, each link held to the page it
+// opens. No external dependency; every root is existence-tolerant so the checks hold on the
 // stripped candidate tree as well as on main.
 pub const RBTCEM_FIXTURE_PYX: &str = "pyx";
 
